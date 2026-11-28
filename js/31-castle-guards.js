@@ -333,7 +333,8 @@ let _guardPanelSig = '', _guardPanelAt = 0;
 function guardTeamSignature() {
     try {
         let list = guardV2List();
-        return list.map(s => [s.uid, s.form, s.lv || 1, s._downed ? -1 : Math.round((s.hp || 0) / Math.max(1, s.mhp || 1) * 20)].join(':')).join('|');
+        // ⚡ 11-29：血量不再進簽章（每 5% 就整個隊伍面板重建，次元每秒約 2 次）；血條與復活倒數改由 _squadLiveBars 就地更新
+        return list.map(s => [s.uid, s.form, s.lv || 1, s._downed ? -1 : 1].join(':')).join('|');
     } catch (e) { return ''; }
 }
 function renderGuardTeamHTML() {
@@ -347,8 +348,8 @@ function renderGuardTeamHTML() {
             return `<div class="bg-slate-800/80 border border-cyan-800 rounded px-2 py-1 text-xs flex items-center gap-2">
                 <span class="text-cyan-300 font-bold shrink-0 overflow-hidden text-ellipsis whitespace-nowrap" style="width:5.5rem;">${s.form}</span>
                 <div class="bar-bg flex-1 !h-3">
-                    <div class="bar-fill ${s._downed ? 'bg-slate-600' : 'bg-red-600'}" style="width:${hpPct}%;"></div>
-                    <div class="bar-text text-white" style="font-size:10px;line-height:12px;">${s._downed ? '復活 ' + reviveSec + 's' : (s.hp || 0) + '/' + (s.mhp || 0)}</div>
+                    <div class="bar-fill ${s._downed ? 'bg-slate-600' : 'bg-red-600'}" data-live-hp="${s.uid}" style="width:${hpPct}%;"></div>
+                    <div class="bar-text text-white" data-live-hptxt="${s.uid}" style="font-size:10px;line-height:12px;">${s._downed ? '復活 ' + reviveSec + 's' : (s.hp || 0) + '/' + (s.mhp || 0)}</div>
                 </div>
             </div>`;
         }).join('');

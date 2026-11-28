@@ -459,11 +459,12 @@
         var sid=el.dataset.sk, v=el.querySelector('.hb-cdv');if(!v)return;
         var record=displayed.get(sid), remaining=Math.max(0,cdLeft(sid),P()?.manualCd?.[sid]||0,(record?.end||0)-tk());
         var total=Math.max(remaining,record?.duration||cdLen(sid));
-        v.style.transform='scaleY('+(remaining/total).toFixed(3)+')';
+        var sc='scaleY('+(remaining/total).toFixed(3)+')';if(v._sc!==sc){v.style.transform=sc;v._sc=sc;}   // 11-29：沒變就不寫
         var label=el.querySelector('.hb-remaining');
-        if(label)label.textContent=remaining>0?(remaining>=10?Math.ceil(remaining/10):(remaining/10).toFixed(1)):'';
+        var lt=remaining>0?String(remaining>=10?Math.ceil(remaining/10):(remaining/10).toFixed(1)):'';
+        if(label&&label.textContent!==lt)label.textContent=lt;
         if(!remaining)displayed.delete(sid);
-        el.classList.toggle('hb-q', !!(queue && queue.sk === el.getAttribute('data-sk')));
+        var qq=!!(queue && queue.sk === el.getAttribute('data-sk'));if(el.classList.contains('hb-q')!==qq)el.classList.toggle('hb-q', qq);
       });
     }, 100);
     return { on: hcOn, lane: lane, magic: magic, press: press, step: step, queued: function () { return queue && queue.sk; }, cdLeft: cdLeft, stats: stats, CD: CD, observed: observed,

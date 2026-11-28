@@ -179,9 +179,16 @@ function mapForm(form,who,isAlly) {
   }
   return supported?form:(_classForm(who,isAlly)||form);
 }
+// 11-29 量測：每幀每個角色都會問一次外型（整條外掛包裝鏈＋聖衣判斷），每秒約 820 次。
+//   同一個角色、同一個朝向，0.1 秒內沿用上次的結果（變身、換裝最多晚 0.1 秒反映在走路圖上）。
+const formMemo=new WeakMap();
 function battleForm(who,isAlly) {
+  const now=performance.now(), m=who&&typeof who==='object'?formMemo.get(who):null;
+  if(m&&m.a===isAlly&&m.d===who._faceD&&now-m.t<100)return m.f;
   const form=window._actorBattleForm(who,isAlly);
-  return window.__dimMapForm?window.__dimMapForm(form,who,isAlly):form;
+  const out=window.__dimMapForm?window.__dimMapForm(form,who,isAlly):form;
+  if(who&&typeof who==='object')formMemo.set(who,{a:isAlly,d:who._faceD,t:now,f:out});
+  return out;
 }
 
 function memberSpec(who,isAlly,dir) {

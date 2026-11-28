@@ -376,6 +376,15 @@
       var orig = window.renderStatusEffects;
       if (typeof orig !== 'function' || orig.__afkPerfStage) return;
       var stage = document.createElement('div');
+      var lastBuff = null, lastBuffEl = null;
+      // 11-29 量測：次元每秒被呼叫約 16 次（每拍、每次受傷、每個增益變動都叫），每次約 0.8 毫秒。
+      //   改成最多每 0.2 秒畫一次；期間再被叫就排一次補畫，最後的狀態一定會畫上去。
+      var lastRun = 0, trail = 0;
+      var throttled = function () {
+        var now = performance.now();
+        if (now - lastRun >= 200 || (typeof state !== 'undefined' && state.ff)) { lastRun = now; return staged.apply(this, arguments); }
+        if (!trail) trail = setTimeout(function () { trail = 0; lastRun = performance.now(); try { staged(); } catch (e) {} }, 200 - (now - lastRun));
+      };
       var staged = function () {
         var real = document.getElementById('dt-buffs');
         if ((typeof state !== 'undefined' && state.ff) || !real || !real.parentNode) return orig.apply(this, arguments);
@@ -384,14 +393,16 @@
         var r;
         try {
           r = orig.apply(this, arguments);
-          if (stage.innerHTML !== real.innerHTML) real.replaceChildren(...stage.childNodes);
+          // 11-29：不再每次把畫面上那一欄序列化來比對（每秒十幾次）；記住上次換上去的內容，畫面那欄被換掉或清空才重比
+          var sh = stage.innerHTML;
+          if (sh !== lastBuff || real !== lastBuffEl || !real.firstChild) { real.replaceChildren(...stage.childNodes); lastBuff = sh; lastBuffEl = real; }
         } finally {
           delete window.__afkBuffTextTarget;
         }
         return r;
       };
-      staged.__afkPerfStage = true;
-      window.renderStatusEffects = staged;
+      throttled.__afkPerfStage = true;
+      window.renderStatusEffects = throttled;
     };
     if (document.readyState === 'complete') setTimeout(installBuffStage, 0);
     else window.addEventListener('load', function () { setTimeout(installBuffStage, 0); });
@@ -490,6 +501,32 @@
   if (on('perf-vfx')) {
     var raf = function (fn) { if (document.hidden) setTimeout(fn, 0); else requestAnimationFrame(fn); };
     var pickRect = { on: false, at: 0, m: {} };
+    // 11-29 量測（次元、7 傭兵）：怪物格每秒被整個重建約 7 次，每次重建後量位置都逼瀏覽器重排版面，
+    //   getBoundingClientRect 每秒約 69 毫秒。次元的怪物站位固定，同一隻怪的位置 1.5 秒內沿用（怪物站位不動，只差上下晃動的幾個像素）；視窗大小改變就清掉。
+    var SLOT_TTL = 1500, slotMem = new Map();
+    var rcopy = function (r) { return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top }; };
+    var slotGet = function (uid) { var m = slotMem.get(uid); return (m && performance.now() - m.at < SLOT_TTL) ? rcopy(m.r) : null; };
+    var slotPut = function (uid, r) {
+      if (!r || !(r.width > 0)) return;
+      if (slotMem.size > 300) slotMem.clear();
+      slotMem.set(uid, { r: rcopy(r), at: performance.now() });
+    };
+    window.addEventListener('resize', function () { slotMem.clear(); });
+    window.__afkSlotRectCached = function (uid) { return uid == null ? null : slotGet(uid); };
+    window.__afkSlotRectPut = slotPut;
+    if (typeof window._vfxBodyRect === 'function' && !window._vfxBodyRect.__afkPerf) {
+      var oBody = window._vfxBodyRect;
+      window._vfxBodyRect = function (uid, list) {
+        var proj = window.GiranCombat && window.GiranCombat.field && window.GiranCombat.field.mobRect(uid, 'body');
+        if (proj) return proj;   // 自由走動：本來就不量網頁
+        var c = slotGet(uid); if (c) return c;
+        var r = oBody.apply(this, arguments);
+        slotPut(uid, r);
+        return r;
+      };
+      window._vfxBodyRect.__afkPerf = true;
+      try { (0, eval)('_vfxBodyRect = window._vfxBodyRect'); } catch (e) {}
+    }
     if (typeof window._vfxSlotRect === 'function') {
       var oRect = window._vfxSlotRect, rectCache = null;
       window._vfxSlotRect = function (uid) {
@@ -499,7 +536,11 @@
           return pr0 ? { left: pr0.left, top: pr0.top, width: pr0.width, height: pr0.height } : null;
         }
         if (!rectCache) { rectCache = {}; raf(function () { rectCache = null; }); }
-        if (!(uid in rectCache)) rectCache[uid] = oRect(uid);
+        if (!(uid in rectCache)) {
+          var proj0 = window.GiranCombat && window.GiranCombat.field && window.GiranCombat.field.mobRect(uid);
+          if (proj0) rectCache[uid] = oRect(uid);
+          else { var c0 = slotGet(uid); if (!c0) { c0 = oRect(uid); slotPut(uid, c0); } rectCache[uid] = c0; }
+        }
         var r = rectCache[uid];
         return r ? { left: r.left, top: r.top, width: r.width, height: r.height } : null;
       };
@@ -523,7 +564,7 @@
       window._classFacing8 = function (who, el) {
         if (!who || typeof who !== 'object') return oFace.apply(this, arguments);
         var now = Date.now(), m = faceMemo.get(who);
-        if (m && who._faceD != null && m.uid === who._faceTgtUid && now - m.at < 1000) return who._faceD;   // 11-11：同一目標 1 秒內沿用（原 0.2 秒；目標不動時朝向不會變）
+        if (m && who._faceD != null && m.uid === who._faceTgtUid && now - m.at < 3000) return who._faceD;   // 11-29：1 秒→3 秒（次元每次重算都要逼整頁重排，約 5 毫秒）   // 11-11：同一目標 1 秒內沿用（原 0.2 秒；目標不動時朝向不會變）
         var r = oFace.apply(this, arguments);
         faceMemo.set(who, { uid: who._faceTgtUid, at: now });
         return r;
@@ -554,6 +595,16 @@
       };
       window._petPickTarget.__afkPerf = true;
     }
+    var bvMem = { el: null, r: null, at: 0 };
+    var bvRo = (typeof ResizeObserver === 'function') ? new ResizeObserver(function () { bvMem.r = null; }) : null;
+    window.addEventListener('resize', function () { bvMem.r = null; });
+    window.__afkBattleViewRect = function () {
+      var bv = document.getElementById('battle-view'); if (!bv) return null;
+      var now = performance.now();
+      if (bvMem.el !== bv) { bvMem.el = bv; bvMem.r = null; if (bvRo) { try { bvRo.disconnect(); bvRo.observe(bv); } catch (e) {} } }
+      if (!bvMem.r || now - bvMem.at > 1000) { var r0 = bv.getBoundingClientRect(); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
+      return rcopy(bvMem.r);
+    };
     var hostSize = new WeakMap();
     var ro = (typeof ResizeObserver === 'function') ? new ResizeObserver(function (ents) { ents.forEach(function (e) { hostSize.delete(e.target); }); }) : null;
     window.__afkHostRect = function (host) {

@@ -877,7 +877,7 @@ function vfxKill(mob) {
         let box = slot.querySelector('.mob-img-inner') || slot.querySelector('.mob-img-wrap') || slot;   // 🎯 v2.6.41 VFX 錨定「圖層 .mob-img-inner」(帶 translateY/scale·getBoundingClientRect 反映實際位置) 而非「容器 .mob-img-wrap」→修 v2.6.39 單排景深(後排上移30px/前排放大1.55)後 死亡殘影/擊殺特效/傷害數字 錯位
         const field = window.GiranCombat?.field;
         const hitBody = field?.mobRect(mob.uid,'body');
-        let r = field?.mobRect(mob.uid) || hitBody || box.getBoundingClientRect();
+        let r = field?.mobRect(mob.uid) || hitBody || window.__afkSlotRectCached?.(mob.uid) || box.getBoundingClientRect();   // 11-29：1.5 秒內量過就沿用，不再逼重排
         if (r.width === 0) return;
         const _img = box.querySelector('img:not(.mob-anim-shadow):not(.mob-anim-weapon):not(.mob-anim-weapon2)');
         let bcx = r.left + r.width / 2, bcy = r.top + r.height / 2;   // 方框幾何中心(殘影全圖覆蓋用)

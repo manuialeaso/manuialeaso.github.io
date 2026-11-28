@@ -717,10 +717,12 @@ function summonTeamSignature() {
         const necro = necroSkeletonList().filter(s => s && !s._downed && (s.hp || 0) > 0);
         const skId = summonV2ActiveSk();
         const remain = Math.max(0, Math.ceil((player && player.buffs && player.buffs[skId]) || 0));
-        return list.map(s => [s.uid, s.form, s.lv || 1, Math.round((s.hp || 0) / Math.max(1, s.mhp || 1) * 20)].join(':')).join('|')
-            + '#' + skId + '#' + (player && player._summonV2On ? 1 : 0) + '#' + remain   // v3.2.42 稽核修：倒數逐秒刷新（原 /10 分桶＝顯示最多滯後 10 秒）
-            + '#N:' + necro.map(s => [s.uid, s._necroOwnerKey, s.lv || 1, Math.round((s.hp || 0) / Math.max(1, s.mhp || 1) * 20)].join(':')).join('|')
-            + '#M:' + ((typeof mercSummonList === 'function') ? mercSummonList().map(s => [s.uid, s.form, Math.round((s.hp || 0) / Math.max(1, s.mhp || 1) * 20)].join(':')).join('|') : '');   // 🧱 v3.4.51 傭兵召喚物血量(5%階)入簽章→掉血/死亡/重施 500ms 內刷新 team 分頁
+        // ⚡ 11-29：血量（5% 階）與倒數秒數不再進簽章——每變一次就整個隊伍面板重建；改由 _squadLiveBars 就地更新血條與倒數。
+        //   名單、等級、有沒有倒數（0 / 非 0）變動才重建。
+        return list.map(s => [s.uid, s.form, s.lv || 1].join(':')).join('|')
+            + '#' + skId + '#' + (player && player._summonV2On ? 1 : 0) + '#' + (remain > 0 ? 1 : 0)
+            + '#N:' + necro.map(s => [s.uid, s._necroOwnerKey, s.lv || 1].join(':')).join('|')
+            + '#M:' + ((typeof mercSummonList === 'function') ? mercSummonList().map(s => [s.uid, s.form].join(':')).join('|') : '');   // 🧱 v3.4.51 傭兵召喚物血量(5%階)入簽章→掉血/死亡/重施 500ms 內刷新 team 分頁
     } catch (e) { return ''; }
 }
 
@@ -741,15 +743,15 @@ function renderSummonTeamHTML() {
             return `<div class="bg-slate-800/80 border border-purple-800 rounded px-2 py-1 text-xs flex items-center gap-2">
                 <span class="text-purple-300 font-bold shrink-0 overflow-hidden text-ellipsis whitespace-nowrap" style="width:7rem;" title="${label} Lv.${s.lv || 1}">${label}</span>
                 <div class="bar-bg flex-1 !h-3">
-                    <div class="bar-fill bg-red-600" style="width:${hpPct}%;"></div>
-                    <div class="bar-text text-white" style="font-size:10px;line-height:12px;">${s.hp || 0}/${s.mhp || 0}</div>
+                    <div class="bar-fill bg-red-600" data-live-hp="${s.uid}" style="width:${hpPct}%;"></div>
+                    <div class="bar-text text-white" data-live-hptxt="${s.uid}" style="font-size:10px;line-height:12px;">${s.hp || 0}/${s.mhp || 0}</div>
                 </div>
             </div>`;
         }).join('');
         let title = regular.length ? (SUMMON_V2_TITLES[skId] || '召喚物') : '骷髏隨從';
         return `<div class="flex items-center justify-between gap-2 pt-1 border-t border-purple-900/70">
                 <span class="text-purple-300 font-bold text-xs">${title}${list.length ? `（${list.length}）` : ''}</span>
-                <span class="text-slate-400 text-xs">${remain > 0 ? time : ''}</span>
+                <span class="text-slate-400 text-xs" data-live-sumtime="1">${remain > 0 ? time : ''}</span>
             </div>
             ${rows || '<div class="bg-slate-800/80 border border-purple-900 rounded px-2 py-1 text-xs text-slate-400">等待重新召喚</div>'}
             ${regular.length ? '<button onclick="summonV2Recast()" class="btn w-full text-xs font-bold" style="padding:3px 0;background:linear-gradient(135deg,#4c1d95,#6d28d9);border:1px solid #7c3aed;color:#ddd6fe;border-radius:4px;">重新施放</button>' : ''}`;
@@ -768,8 +770,8 @@ function renderMercSummonTeamHTML() {
             rows.push(`<div class="bg-slate-800/80 border border-purple-800 rounded px-2 py-1 text-xs flex items-center gap-2">
                 <span class="shrink-0 overflow-hidden text-ellipsis whitespace-nowrap" style="width:8rem;" title="${(a._allyName || '協力')} 的召喚物"><span class="text-emerald-300">${a._allyName || '協力'}</span><span class="text-slate-500">·</span><span class="text-purple-300 font-bold">${s.form || s.n || '召喚物'}</span></span>
                 <div class="bar-bg flex-1 !h-3">
-                    <div class="bar-fill bg-red-600" style="width:${hpPct}%;"></div>
-                    <div class="bar-text text-white" style="font-size:10px;line-height:12px;">${s.hp || 0}/${s.mhp || 0}</div>
+                    <div class="bar-fill bg-red-600" data-live-hp="${s.uid}" style="width:${hpPct}%;"></div>
+                    <div class="bar-text text-white" data-live-hptxt="${s.uid}" style="font-size:10px;line-height:12px;">${s.hp || 0}/${s.mhp || 0}</div>
                 </div>
             </div>`);
         }

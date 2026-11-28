@@ -945,7 +945,7 @@ function whRemoveStackByUid(uid, n) {
     } catch (e) { return false; }
 }
 // 試煉兌換用：背包＋倉庫合併計數 / 扣除
-function questCountId(id) { return player.inv.filter(i => i.id === id && !i.lock).reduce((s, i) => s + i.cnt, 0) + whCountId(id); }   // 🔒 鎖定件不列入
+function questCountId(id) { let s = 0, inv = player.inv; for (let k = 0; k < inv.length; k++) { const i = inv[k]; if (i.id === id && !i.lock) s += i.cnt; } return s + whCountId(id); }   // ⚡ 11-29：改成單一迴圈（背包上千件時不再每次建立暫存陣列）；結果相同   // 🔒 鎖定件不列入
 // 🔒 v3.5.87 鎖定件另計（背包＋倉庫）：材料/任務道具「不足」時用來判斷是否因上鎖造成，
 //    讓玩家知道「明明背包看得到卻說不足」的原因，而不是靜默卡死（製作/試煉交付共用）。
 // ⚡ v3.5.89 倉庫端改「鎖定件索引＋500ms TTL 快取」：原本每次呼叫都整份 loadWarehouse()

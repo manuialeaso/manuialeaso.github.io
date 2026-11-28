@@ -1465,6 +1465,16 @@ function renderStatusEffects() {
 }
 
 let nativeStatusOwner, nativeStatusMap, nativeStatusTime = -Infinity;
+// ⚡ 11-29：介面數值跟畫面上一樣就不重寫（能力值欄每格每秒被重寫十幾次，每次都讓瀏覽器重排）
+//    有些外掛會在這之後把同一格改寫成自己的格式（轉生的「200(+480)」、抗性的「500(+X)」、藥水倍率…），
+//    兩邊輪流寫會讓這些格子每次更新都被改兩次。核心要寫的值沒變、而畫面被外掛改過時，2 秒內不去蓋它。
+function _txt(el, v) {
+    if (!el) return; v = String(v);
+    if (el.textContent === v) { el.__coreTxt = v; return; }
+    const now = Date.now();
+    if (el.__coreTxt === v && now - (el.__coreAt || 0) < 2000) return;
+    el.__coreTxt = v; el.__coreAt = now; el.textContent = v;
+}
 function _updateUIImpl(force) {
     if(state.ff) return;
     const now=performance.now(), fused=document.body.classList.contains('giran-running');
@@ -1479,7 +1489,7 @@ function _updateUIImpl(force) {
     try { renderPandoraBanner(); } catch (e) {}   // 🔧 潘朵拉黑市稀有商品公告橫幅
     try { if (typeof updatePvpButtonTone === 'function') updatePvpButtonTone(); } catch (e) {}
     try { renderSyslogPandora(); } catch (e) {}   // 🔧 系統日誌標題列右側：黑市拍賣中商品
-    document.getElementById('st-lv').innerText = player.lv;
+    _txt(document.getElementById('st-lv'), player.lv);
     { let _inTown = mapState.current.startsWith('town_');   // 🔧 村莊→藍色「出發」一鍵回上一張戰鬥地圖；戰鬥地圖→綠色回村/回城
       let _txt = _inTown ? '出發' : '回最近村莊';
       let _fn  = _inTown ? departToLastBattle : returnToTown;
@@ -1512,7 +1522,7 @@ function _updateUIImpl(force) {
     else if (player.cls === 'dragon') clsDisplayName = '龍騎士';   // 🐉 龍騎士職業名
     else if (player.cls === 'warrior') clsDisplayName = '戰士';   // ⚔️ 戰士職業名
     else if (player.cls === 'royal') clsDisplayName = '王族';   // 👑 王族職業名
-    if(document.getElementById('st-classname')) document.getElementById('st-classname').innerText = clsDisplayName;   // 🏅 精通徽記已移除，僅顯示職業名
+    if(document.getElementById('st-classname')) _txt(document.getElementById('st-classname'), clsDisplayName);   // 🏅 精通徽記已移除，僅顯示職業名
     let _nameEl = document.getElementById('st-class');
     if(_nameEl) {
         if(!window._editingName) _nameEl.innerText = player.name || '點擊取名';
@@ -1527,88 +1537,88 @@ function _updateUIImpl(force) {
     document.getElementById('status-panel').style.backgroundImage = `url('assets/character/${bgImageName}.webp')`;
     document.getElementById('status-panel').classList.add('bg-top'); // 確保圖片從頂部對齊
 
-    document.getElementById('st-ac').innerText = Math.round(Number(player.d.ac) || 0);   // 天賦／巔峰的百分比 AC 會算出小數（Ping 11-11）
-    document.getElementById('st-mr').innerText = player.d.mr;
-    document.getElementById('st-gold').innerText = player.gold.toLocaleString();
+    _txt(document.getElementById('st-ac'), Math.round(Number(player.d.ac) || 0));   // 天賦／巔峰的百分比 AC 會算出小數（Ping 11-11）
+    _txt(document.getElementById('st-mr'), player.d.mr);
+    _txt(document.getElementById('st-gold'), player.gold.toLocaleString());
     
-    document.getElementById('txt-hp').innerText = `${Math.floor(player.hp)}/${Math.floor(player.mhp)}`;
+    _txt(document.getElementById('txt-hp'), `${Math.floor(player.hp)}/${Math.floor(player.mhp)}`);
     document.getElementById('bar-hp').style.width = `${Math.max(0, (player.hp/player.mhp)*100)}%`;
-    document.getElementById('txt-mp').innerText = `${Math.floor(player.mp)}/${Math.floor(player.mmp)}`;
+    _txt(document.getElementById('txt-mp'), `${Math.floor(player.mp)}/${Math.floor(player.mmp)}`);
     document.getElementById('bar-mp').style.width = `${Math.max(0, (player.mp/player.mmp)*100)}%`;
     // 📱 手機置頂常駐 HP/MP 細條：同步主血條數值（桌機隱藏，更新無副作用）
     { let _mh = document.getElementById('mv-hp-fill'); if (_mh) {
         _mh.style.width = `${Math.max(0, (player.hp/player.mhp)*100)}%`;
-        document.getElementById('mv-hp-txt').innerText = `${Math.floor(player.hp)}/${Math.floor(player.mhp)}`;
+        _txt(document.getElementById('mv-hp-txt'), `${Math.floor(player.hp)}/${Math.floor(player.mhp)}`);
         document.getElementById('mv-mp-fill').style.width = `${Math.max(0, (player.mp/player.mmp)*100)}%`;
-        document.getElementById('mv-mp-txt').innerText = `${Math.floor(player.mp)}/${Math.floor(player.mmp)}`;
+        _txt(document.getElementById('mv-mp-txt'), `${Math.floor(player.mp)}/${Math.floor(player.mmp)}`);
     } }
     // 🏰 v3.7.96 城堡護衛 v2：改為隊伍面板實體 HP 卡（renderGuardTeamHTML·js/31）；舊「主狀態欄承擔傷害護衛條」已移除。
     let nxtE = getExpReq(player.lv);
     let pct = player.lv >= (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100) ? 100 :   /* 🔌 加掛版補丁 */ (nxtE > 0 && isFinite(nxtE) ? (player.exp / nxtE) * 100 : 0);
-    document.getElementById('txt-exp').innerText = `${pct.toFixed(2)}%`;
+    _txt(document.getElementById('txt-exp'), `${pct.toFixed(2)}%`);
     document.getElementById('bar-exp').style.width = `${Math.min(100, pct)}%`;
     try { if (typeof renderSquadPanel === 'function') renderSquadPanel(); } catch (e) {}   // 🤝 協力傭兵隊伍面板：每幀同步血/魔/經驗條（名單變動才重建結構）
 
     if (_respec) {   // 🕯️ 回憶蠟燭配點重置中：六大屬性顯示「Lv1 基礎 + 草稿配點」（確認後才真正套用）
         let _b = createBase[player.cls];
-        ['str','dex','con','int','wis','cha'].forEach(s => { let el = document.getElementById('dt-'+s); if (el) el.innerText = _b[s] + _respec.draft[s]; });
+        ['str','dex','con','int','wis','cha'].forEach(s => { let el = document.getElementById('dt-'+s); if (el) _txt(el, _b[s] + _respec.draft[s]); });
     } else {
-        document.getElementById('dt-str').innerText = player.d.str;
-        document.getElementById('dt-dex').innerText = player.d.dex;
-        document.getElementById('dt-con').innerText = player.d.con;
-        document.getElementById('dt-int').innerText = player.d.int;
-        document.getElementById('dt-wis').innerText = player.d.wis;
-        if(document.getElementById('dt-cha')) document.getElementById('dt-cha').innerText = player.d.cha;
+        _txt(document.getElementById('dt-str'), player.d.str);
+        _txt(document.getElementById('dt-dex'), player.d.dex);
+        _txt(document.getElementById('dt-con'), player.d.con);
+        _txt(document.getElementById('dt-int'), player.d.int);
+        _txt(document.getElementById('dt-wis'), player.d.wis);
+        if(document.getElementById('dt-cha')) _txt(document.getElementById('dt-cha'), player.d.cha);
     }
     
     const sign = v => formatBonus(Math.round(Number(v) || 0));   // Ping 11-12 21:49：面板固定數值不顯示小數
     // 額外傷害/命中：折入近距離與遠距離的顯示（兩者都 +）
     let _ed = player.d.extraDmg || 0, _eh = player.d.extraHit || 0;
     // 近距離
-    document.getElementById('dt-mdmg').innerText = sign(player.d.meleeDmg + _ed);
-    document.getElementById('dt-mhit').innerText = sign(player.d.meleeHit + _eh);
-    document.getElementById('dt-mcrit-p').innerText = `${formatStatNumber(player.d.meleeCrit)}%`;
-    { let _el = document.getElementById('dt-mcritdmg'); if (_el) _el.innerText = `${formatStatNumber(player.d.meleeCritDmg || 0)}%`; }
+    _txt(document.getElementById('dt-mdmg'), sign(player.d.meleeDmg + _ed));
+    _txt(document.getElementById('dt-mhit'), sign(player.d.meleeHit + _eh));
+    _txt(document.getElementById('dt-mcrit-p'), `${formatStatNumber(player.d.meleeCrit)}%`);
+    { let _el = document.getElementById('dt-mcritdmg'); if (_el) _txt(_el, `${formatStatNumber(player.d.meleeCritDmg || 0)}%`); }
     // 遠距離
-    document.getElementById('dt-rdmg').innerText = sign(player.d.rangedDmg + _ed);
-    document.getElementById('dt-rhit').innerText = sign(player.d.rangedHit + _eh);
-    document.getElementById('dt-rcrit').innerText = `${formatStatNumber(player.d.rangedCrit)}%`;
-    { let _el = document.getElementById('dt-rcritdmg'); if (_el) _el.innerText = `${formatStatNumber(player.d.rangedCritDmg || 0)}%`; }
+    _txt(document.getElementById('dt-rdmg'), sign(player.d.rangedDmg + _ed));
+    _txt(document.getElementById('dt-rhit'), sign(player.d.rangedHit + _eh));
+    _txt(document.getElementById('dt-rcrit'), `${formatStatNumber(player.d.rangedCrit)}%`);
+    { let _el = document.getElementById('dt-rcritdmg'); if (_el) _txt(_el, `${formatStatNumber(player.d.rangedCritDmg || 0)}%`); }
     // 額外（已折入近/遠距離，列固定隱藏）
-    document.getElementById('dt-edmg').innerText = sign(_ed);
-    document.getElementById('dt-ehit').innerText = sign(_eh);
+    _txt(document.getElementById('dt-edmg'), sign(_ed));
+    _txt(document.getElementById('dt-ehit'), sign(_eh));
     // 依目前武器類型切換顯示：弓(遠距離武器)→隱藏近距離列；否則→隱藏遠距離列。箭矢在 arrow 欄，不影響判定。
     let _wpnRanged = !!(player.eq.wpn && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].ranged === true);
     document.querySelectorAll('[data-grp="melee"]').forEach(e => e.classList.toggle('row-hidden', _wpnRanged));
     document.querySelectorAll('[data-grp="ranged"]').forEach(e => e.classList.toggle('row-hidden', !_wpnRanged));
     document.querySelectorAll('[data-grp="extra"]').forEach(e => e.classList.add('row-hidden'));
     // 魔法
-    document.getElementById('dt-mgdmg').innerText = sign(player.d.magicDmg);
-    document.getElementById('dt-sp').innerText = sign(player.d.extraMp);
-    document.getElementById('dt-mhit-mag').innerText = sign(player.d.magicHit);
-    document.getElementById('dt-mcrit').innerText = `${formatStatNumber(player.d.magicCrit)}%`;
-    { let _el = document.getElementById('dt-mgcritdmg'); if (_el) _el.innerText = `${formatStatNumber(player.d.magicCritDmg || 0)}%`; }
-    document.getElementById('dt-mpreduce').innerText = `${formatStatNumber(player.d.mpReduce)}%`;
-	if(document.getElementById('dt-mpr')) document.getElementById('dt-mpr').innerText = formatBonus(player.d.mpR);
-	if(document.getElementById('dt-hpr')) document.getElementById('dt-hpr').innerText = formatBonus(player.d.hpR || 0);
-    document.getElementById('dt-er').innerText = `${formatStatNumber(Math.min(window.__afkEvadeCap || 100, effResistPct(player.d.er)))}%`; /* 🔌 加掛版補丁:迴避上限 */   // 🔧 顯示有效迴避率（>50 每+5才+1%）
-    document.getElementById('dt-dr').innerText = formatStatNumber(Math.round(Number(player.d.dr) || 0));
+    _txt(document.getElementById('dt-mgdmg'), sign(player.d.magicDmg));
+    _txt(document.getElementById('dt-sp'), sign(player.d.extraMp));
+    _txt(document.getElementById('dt-mhit-mag'), sign(player.d.magicHit));
+    _txt(document.getElementById('dt-mcrit'), `${formatStatNumber(player.d.magicCrit)}%`);
+    { let _el = document.getElementById('dt-mgcritdmg'); if (_el) _txt(_el, `${formatStatNumber(player.d.magicCritDmg || 0)}%`); }
+    _txt(document.getElementById('dt-mpreduce'), `${formatStatNumber(player.d.mpReduce)}%`);
+	if(document.getElementById('dt-mpr')) _txt(document.getElementById('dt-mpr'), formatBonus(player.d.mpR));
+	if(document.getElementById('dt-hpr') && !window.__afkHealStat) _txt(document.getElementById('dt-hpr'), formatBonus(player.d.hpR || 0));   // ⚡ 11-29：恢復統計外掛（afk-healstat）會改寫成完整算式；兩邊輪流寫會讓這格每秒被改十幾次
+    _txt(document.getElementById('dt-er'), `${formatStatNumber(Math.min(window.__afkEvadeCap || 100, effResistPct(player.d.er)))}%`); /* 🔌 加掛版補丁:迴避上限 */   // 🔧 顯示有效迴避率（>50 每+5才+1%）
+    _txt(document.getElementById('dt-dr'), formatStatNumber(Math.round(Number(player.d.dr) || 0)));
     { let _attackSec = (typeof playerAttackIntervalTicks === 'function')
             ? playerAttackIntervalTicks(false) / 10
             : Math.max(0.1, Number(player.d.aspd) || 0.1);
-      document.getElementById('dt-spd').innerText = `${_attackSec.toFixed(2)}s`; }
+      _txt(document.getElementById('dt-spd'), `${_attackSec.toFixed(2)}s`); }
     { let _potionPct = (typeof getConPotionPct === 'function' ? getConPotionPct(player.d.con || 0) : 0);
       try { _potionPct += (typeof dollFieldVal === 'function' ? dollFieldVal('potionBonus') : 0) + (typeof playerEquipPotionBonusPct === 'function' ? playerEquipPotionBonusPct() : 0) + (player._miscPotionBonus || 0); } catch (e) {}
-      let _el = document.getElementById('dt-potion'); if (_el) _el.innerText = `${formatStatNumber(_potionPct)}%`;
-      _el = document.getElementById('dt-movespeed'); if (_el) _el.innerText = `${typeof playerEffectiveMoveSpeedPct === 'function' ? playerEffectiveMoveSpeedPct() : 100 + (player.d.moveSpeedPct || 0)}%`;
-      _el = document.getElementById('dt-mpkill'); if (_el) { let _mpIv = (typeof wisMpRegenIntervalTicks === 'function' ? wisMpRegenIntervalTicks(player.d.wis || 0) : 160); _el.innerText = `${_mpIv / 10}秒`; }
-      _el = document.getElementById('dt-mr'); if (_el) _el.innerText = formatStatNumber(player.d.mr || 0);
-      _el = document.getElementById('dt-resnone'); if (_el) _el.innerText = Math.round(player.d.resNone || 0); }
+      let _el = document.getElementById('dt-potion'); if (_el) _txt(_el, `${formatStatNumber(_potionPct)}%`);
+      _el = document.getElementById('dt-movespeed'); if (_el) _txt(_el, `${typeof playerEffectiveMoveSpeedPct === 'function' ? playerEffectiveMoveSpeedPct() : 100 + (player.d.moveSpeedPct || 0)}%`);
+      _el = document.getElementById('dt-mpkill'); if (_el) { let _mpIv = (typeof wisMpRegenIntervalTicks === 'function' ? wisMpRegenIntervalTicks(player.d.wis || 0) : 160); _txt(_el, `${_mpIv / 10}秒`); }
+      _el = document.getElementById('dt-mr'); if (_el) _txt(_el, formatStatNumber(player.d.mr || 0));
+      _el = document.getElementById('dt-resnone'); if (_el) _txt(_el, Math.round(player.d.resNone || 0)); }
     if(document.getElementById('dt-resfire')) {
-        document.getElementById('dt-resfire').innerText  = Math.round(player.d.resFire  || 0);
-        document.getElementById('dt-reswater').innerText = Math.round(player.d.resWater || 0);
-        document.getElementById('dt-reswind').innerText  = Math.round(player.d.resWind  || 0);
-        document.getElementById('dt-researth').innerText = Math.round(player.d.resEarth || 0);
+        _txt(document.getElementById('dt-resfire'), Math.round(player.d.resFire  || 0));
+        _txt(document.getElementById('dt-reswater'), Math.round(player.d.resWater || 0));
+        _txt(document.getElementById('dt-reswind'), Math.round(player.d.resWind  || 0));
+        _txt(document.getElementById('dt-researth'), Math.round(player.d.resEarth || 0));
     }
     
     renderStatusEffects();

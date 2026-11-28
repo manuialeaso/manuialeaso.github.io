@@ -620,13 +620,13 @@
 <script src="js/05-kill-progression.js?v=1de205ec4e9d"></script>
     <script src="js/06-status-allies.js?v=caba48cd9dd8"></script>
     <script src="js/07-skills-cast.js?v=9fe9cce1602f"></script>
-<script src="js/08-items-equip.js?v=9e6f9cdaf184"></script>
-<script src="js/09-vfx-render.js?v=966887e82cba"></script>
-    <script src="js/10-ui-tabs.js?v=5f1f6db0fd44"></script>
+<script src="js/08-items-equip.js?v=104afb23653f"></script>
+<script src="js/09-vfx-render.js?v=752933178d0d"></script>
+    <script src="js/10-ui-tabs.js?v=88c2411deae0"></script>
 <script src="js/11-world-map.js?v=81e0dfd3bc54"></script>
 <script src="js/12-npc-quests.js?v=f5d76213b0d0"></script>
 <script src="js/13-shop-save.js?v=3f4b5f27bf6f"></script>
-<script src="js/14-craft-pandora.js?v=46cbff766060"></script>
+<script src="js/14-craft-pandora.js?v=fe359e292d77"></script>
 <script src="js/15-cards.js?v=b23b33a60b1e"></script>
 <script src="js/16-equip-book.js?v=dc36fce0c460"></script>
 <script src="js/18-misc-book.js?v=6b4d7427692f"></script>
@@ -634,15 +634,15 @@
 <script src="js/19-equipment-window.js?v=186d9171c24c"></script>
 <script src="js/20-warehouse-window.js?v=92e5e1d96a5a"></script>
 <script src="js/21-relic-book.js?v=6aa0c4e456b6"></script>
-    <script src="js/23-summons.js?v=48ae6bcf8675"></script>
-    <script src="js/22-pets.js?v=3a44f676553a"></script>
+    <script src="js/23-summons.js?v=be50cb8f9b1a"></script>
+    <script src="js/22-pets.js?v=3028bd15fa7e"></script>
     <script src="js/24-pandora-relic-market.js?v=5cd98ef37566"></script>
     <script src="js/25-clan-system.js?v=f3617b1d9533"></script>
     <script src="js/26-world-channel.js?v=f03d4f92d3f4"></script>
 <script src="js/28-pvp-arena.js?v=8736041e5e38"></script>
 <script src="js/29-siege-v2-data.js?v=9e6e76f0aade"></script>
 <script src="js/30-siege-v2.js?v=8a077a240cf8"></script>
-<script src="js/31-castle-guards.js?v=361ecf0e6539"></script>
+<script src="js/31-castle-guards.js?v=8d8880568c5e"></script>
 <script src="js/32-threat.js?v=9df8772926f8"></script>
     <!-- ═══════════ 加掛版外掛層（核心永遠是原作者原版；我們的功能全部是外掛疊上去） ═══════════ -->
 
@@ -684,7 +684,7 @@
     <!-- 存檔解壓快取：必須排在所有會讀 localStorage 的外掛之前（核心每殺一隻怪都重解壓一次血盟狀態） -->
     <script src="afk-lzcache.js?v=c466838d97c0"></script>
     <!-- afk-perf：卡頓修正（日誌批次寫入／背包分頁按需重建）。必須排在 afk-toast（包 logSys）與 afk-itemsearch（包 renderTabs）之前 -->
-    <script src="afk-perf.js?v=8896bb012e25"></script>
+    <script src="afk-perf.js?v=e86c637e1477"></script>
     <script src="afk-display.js?v=d126f73ab790"></script>
     <!-- afk-mapsync：地圖下拉自我校正（回城／出發後地區/地圖下拉與所在地不符時自動校正） -->
     <script src="afk-mapsync.js?v=3349ebbc7cc1"></script>
@@ -1000,7 +1000,7 @@
     <!-- afk-classic：經典模式補正（256K 撥接：斷線／LAG／怪中BUG、頭目皆不死系＋起死回生、古魯丁地監 1～7 樓攀爬與歐林、黑妖之後職業封印、影子打法、歐林房、無敵狗、開服夜爆機、等級上限、時代地圖、席琳神殿進入黑妖三部曲、原版經驗表／組隊分配／死亡懲罰／掉錢、一般轉經典、能力值上限、四人隊伍、贖回冷卻）；包 tick，放在後面 -->
     <script src="afk-classic.js?v=de44d76b83a0"></script>
     <!-- afk-hotbar：兩組道具熱鍵 F5～F12（左右滑動；可自動使用補給） -->
-    <script src="afk-hotbar.js?v=f9dc16bed178"></script>
+    <script src="afk-hotbar.js?v=eea06832fc0f"></script>
     <script src="merged/hotbar-items.js?v=0534acb983c5"></script>
     <!-- afk-npcspace：村莊 NPC 名牌重疊時自動換到附近空位（包 renderTownNPCMap，排在所有加 NPC 的外掛之後） -->
     <script src="afk-npcspace.js?v=821735d54129"></script>
@@ -1074,7 +1074,7 @@
     <!-- afk-caps：轉生雙持的副手武器固定加成計入能力；爆擊率上限 80%（包 recomputeStats 最外層，必須最後載入）；迴避上限見核心補丁 patchEvadeCap -->
     <script src="afk-caps.js?v=8fab74fdc330"></script>
     <!-- afk-overflow：命中／迴避溢出（命中超過上限每 50 點多 5 點真實傷害、迴避超過 200 每 50 點最終減傷 +5）；包 AFK_CARD_COMBAT.damage／finalDR 最外層，排在 afk-caps 之後 -->
-    <script src="afk-overflow.js?v=898d3f2a3b80"></script>
+    <script src="afk-overflow.js?v=ea804493b47c"></script>
     <!-- afk-mech1031：戰鬥機制調整（深蝕、戰士雙鈍器暈眩 ×1.5、妖精拿弓幻影、王暈眩破綻）；開關併入夢域鏡模式；傷害倍率排在 afk-caps 之外 -->
     <script src="afk-mech1031.js?v=03c3b1a813a5"></script>
     <!-- afk-fix1031：實測回報修正（equipItem 容錯、抵達地圖提示、+N 遺物登錄收集冊）；要在其他包 equipItem 的外掛之後（最外層） -->
@@ -1112,7 +1112,7 @@
     <!-- afk-bracelet：手環系統（靈魂石訓練所的王掉深淵靈魂、意志抵抗精華；席琳神殿手環工匠換六種手環、升到 3 階）；要在 afk-expedition、afk-soulstone 之前也可以（只看 _afkSoul 旗標） -->
     <script src="afk-bracelet.js?v=7fbed2237cfc"></script>
     <!-- afk-procfx：觸發型特效的共用底層（密奧之卡、聖紋共用；沒有開關，本身不做事） -->
-    <script src="afk-procfx.js?v=9cb562b29755"></script>
+    <script src="afk-procfx.js?v=ae33003f885c"></script>
     <!-- afk-mio：密奧之卡（22 張塔羅牌，夢域鏡掉密奧碎片；偉特→托特→馬賽；裝備視窗第二頁刻印下面那格）；要在 afk-rebirth（__afkMaxAdd）之後 -->
     <!-- afk-craftlock：暫停用到次元裂縫材料的製作（Ping 11-12 22:30） -->
     <script src="afk-craftlock.js?v=c9f67d1480ca"></script>
@@ -1286,7 +1286,7 @@
 <script src="afk-awaken-wiki.js?v=898eaff26408"></script>
 <script src="afk-awaken-road.js?v=a41d410b470d"></script>
 <script src="afk-newzones.js?v=29ad2ff57997"></script>
-<link rel="stylesheet" href="merged/class-ui.css?v=7b2995ac4112">
+<link rel="stylesheet" href="merged/class-ui.css?v=bb7b04e1a47a">
 <link rel="stylesheet" href="merged/progression-desktop.css?v=06d8032b656b" media="(min-width: 821px)">
 <link rel="stylesheet" href="merged/progression-mobile.css?v=d80f498480cf" media="(max-width: 820px)">
 <link rel="stylesheet" href="merged/growth-dark.css?v=796389004d0d">
@@ -1302,7 +1302,7 @@
 <script src="merged/owner-policy.js?v=5d30b761f044"></script>
 <script src="merged/admin-guard.js?v=af0321ad96e9"></script>
 <script src="merged/class-native.js?v=8ec7cf4ccac5"></script>
-<script src="merged/class-ui.js?v=129c7691163f"></script>
+<script src="merged/class-ui.js?v=deb259379333"></script>
 <script src="merged/attribute-help.js?v=833211d58841"></script>
 <!-- 本機測試員（merged/test-npc.js）：玩家 11-10 關閉，正式版不載入 -->
     <script src="merged/save-health.js?v=f6d5844a6394"></script>
@@ -1372,7 +1372,7 @@
     <script data-fusion-only src="dimension-map/hunting-field.js?v=f453f775d49e"></script>
     <script data-fusion-only src="dimension-map/battle-formation.js?v=fc49b65fba3f"></script>
     <script data-fusion-only src="dimension-map/terrain-view.js?v=0dcdfe484000"></script>
-    <script data-fusion-only src="dimension-map/stride-view.js?v=55b6667d8a46"></script>
+    <script data-fusion-only src="dimension-map/stride-view.js?v=61fa47f5f212"></script>
     <script data-fusion-only src="dimension-map/gpu-pixi.js?v=cedfdb069c08"></script>
     <script data-fusion-only src="dimension-map/gpu-sprites.js?v=2af7f3dda060"></script>
     <script data-fusion-only src="dimension-map/battle-actions.js?v=3727af609dbe"></script>
@@ -1403,7 +1403,7 @@
     <script data-fusion-only src="world/boss-rooms.js?v=4c48b1b1b06a"></script>
     <script data-fusion-only src="world/bosses.js?v=6e4217f0fd5b"></script>
     <script data-fusion-only src="world/spawn-points.js?v=179b7f60d154"></script>
-    <script data-fusion-only src="world/open-world.js?v=f1fc54b2a5dc"></script>
+    <script data-fusion-only src="world/open-world.js?v=56861b4aea2e"></script>
     <script data-fusion-only src="world/field-ui.js?v=00f9b00c07bb"></script>
     <script data-fusion-only src="world/field.js?v=48510528b8e3"></script>
     <!-- DIMENSION_BATTLE_END -->

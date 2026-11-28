@@ -103,12 +103,17 @@
     try { if (typeof W.__afkDimPanelF === 'function') pct = Math.floor(pct * W.__afkDimPanelF(p)); } catch (e) {}   // 次元裂縫的面板壓制
     return pct;
   };
+  var tit0 = '冰凍、暈眩、麻痺、睡眠、緩速、中毒、燒傷、弱化等負面狀態都有機會抵抗；全身裝備相加，最高 100%（個別狀態的抵抗另外加上去）';
   var paintAbn = function () {
+    var tit = tit0;
     var p = P(), erEl = document.getElementById('dt-er'); if (!p || !erEl) return;
     var a = row('afk-abn-res', '異常狀態抵抗', erEl.parentNode, false); if (!a) return;
+    // 11-29：雕刻（afk-carve）有異常抵抗加成時由它寫總和；這裡也寫的話兩邊每次輪流改成不同的值，畫面每秒被改十幾次
+    var cv = 0; try { var cf = W.__afkCarve && typeof W.__afkCarve.fx === 'function' ? W.__afkCarve.fx(p) : null; cv = cf && cf.abn > 0 ? cf.abn : 0; } catch (e) {}
+    if (cv > 0) { if (a.parentNode.title !== tit0) a.parentNode.title = tit0; return; }
     var t = abnPct(p) + '%';
     if (a.textContent !== t) a.textContent = t;
-    var tit = '冰凍、暈眩、麻痺、睡眠、緩速、中毒、燒傷、弱化等負面狀態都有機會抵抗；全身裝備相加，最高 100%（個別狀態的抵抗另外加上去）';
+
     if (a.parentNode.title !== tit) a.parentNode.title = tit;
   };
   if (typeof W._updateUIImpl === 'function') {

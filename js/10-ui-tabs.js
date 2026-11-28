@@ -2698,6 +2698,7 @@ function renderSquadPanel() {
         _squadRebuilt = true;
     }
     if (_squadRebuilt) switchSquadTab(_squadTab);   // 有任一分頁重建→還原目前分頁與按鈕高亮
+    _squadLiveBars();
     // 每幀更新血/魔/經驗條（不重建 DOM）
     allies.forEach(a => {
         let s = a._slot, el;
@@ -2722,19 +2723,19 @@ function renderSquadPanel() {
         }
         if ((el = document.getElementById('squad-hp-' + s))) {
             let mhp = Math.max(1, Math.floor(a.mhp || 1)), cur = Math.max(0, Math.floor(a.curHp || 0));
-            el.style.width = Math.max(0, (cur / mhp) * 100) + '%';
-            let t = document.getElementById('squad-hp-txt-' + s); if (t) t.innerText = cur + '/' + mhp;
+            let w = Math.max(0, (cur / mhp) * 100) + '%'; if (el.style.width !== w) el.style.width = w;
+            let t = document.getElementById('squad-hp-txt-' + s), tv = cur + '/' + mhp; if (t && t.textContent !== tv) t.textContent = tv;
         }
         if ((el = document.getElementById('squad-mp-' + s))) {
             let mmp = Math.max(1, Math.floor(a.mmp || 1)), cur = Math.max(0, Math.floor(a.mp || 0));
-            el.style.width = Math.max(0, (cur / mmp) * 100) + '%';
-            let t = document.getElementById('squad-mp-txt-' + s); if (t) t.innerText = cur + '/' + mmp;
+            let w = Math.max(0, (cur / mmp) * 100) + '%'; if (el.style.width !== w) el.style.width = w;
+            let t = document.getElementById('squad-mp-txt-' + s), tv = cur + '/' + mmp; if (t && t.textContent !== tv) t.textContent = tv;
         }
         if ((el = document.getElementById('squad-exp-' + s))) {
             let req = (typeof getExpReq === 'function') ? getExpReq(a.lv || 1) : 0;
             let pct = (req > 0 && isFinite(req)) ? ((a.exp || 0) / req) * 100 : 0;
-            el.style.width = Math.min(100, Math.max(0, pct)) + '%';
-            let t = document.getElementById('squad-exp-txt-' + s); if (t) t.innerText = pct >= 100 ? '滿' : pct.toFixed(1) + '%';   // 不即時升級→累積超過一級顯「滿」（解雇可回收）
+            let w = Math.min(100, Math.max(0, pct)) + '%'; if (el.style.width !== w) el.style.width = w;
+            let t = document.getElementById('squad-exp-txt-' + s), tv = pct >= 100 ? '滿' : pct.toFixed(1) + '%'; if (t && t.textContent !== tv) t.textContent = tv;   // 不即時升級→累積超過一級顯「滿」（解雇可回收）
         }
         if ((el = document.getElementById('squad-status-' + s))) {   // 🤝 Phase4：傭兵異常狀態小字（無狀態時空白不佔版面）
             let _ss = a.statuses || {}, _out = [];
@@ -2743,6 +2744,41 @@ function renderSquadPanel() {
         }
     });
 }
+
+// ⚡ 11-29：隊伍分頁裡召喚物／傭兵召喚物／城堡護衛的血條與倒數就地更新（原本血量每變 5% 就整個分頁重建）
+function _squadLiveBars() {
+    try {
+        const box = document.getElementById('squad-tab-team');
+        if (!box || !box.firstChild || typeof player === 'undefined' || !player || !player.cls) return;
+        const bars = box.querySelectorAll('[data-live-hp]');
+        const timeEl = box.querySelector('[data-live-sumtime]');
+        if (!bars.length && !timeEl) return;
+        const byUid = new Map();
+        const add = s => { if (s && s.uid != null) byUid.set(String(s.uid), s); };
+        try { if (typeof summonV2List === 'function') summonV2List().forEach(add); } catch (e) {}
+        try { if (typeof necroSkeletonList === 'function') necroSkeletonList().forEach(add); } catch (e) {}
+        try { if (typeof mercSummonList === 'function') mercSummonList().forEach(add); } catch (e) {}
+        try { (player.allies || []).forEach(a => { if (a && a.summon) add(a.summon); }); } catch (e) {}
+        try { if (typeof guardV2List === 'function') guardV2List().forEach(add); } catch (e) {}
+        const now = Date.now();
+        bars.forEach(el => {
+            const s = byUid.get(el.dataset.liveHp); if (!s) return;
+            const pct = s._downed ? 0 : Math.max(0, Math.min(100, Math.floor((s.hp || 0) / Math.max(1, s.mhp || 1) * 100)));
+            const w = pct + '%'; if (el.style.width !== w) el.style.width = w;
+        });
+        box.querySelectorAll('[data-live-hptxt]').forEach(el => {
+            const s = byUid.get(el.dataset.liveHptxt); if (!s) return;
+            const t = s._downed ? ('復活 ' + (s._reviveAt ? Math.max(0, Math.ceil((s._reviveAt - now) / 1000)) : 0) + 's') : ((s.hp || 0) + '/' + (s.mhp || 0));
+            if (el.textContent !== t) el.textContent = t;
+        });
+        if (timeEl && typeof summonV2ActiveSk === 'function') {
+            const sk = summonV2ActiveSk(), remain = Math.max(0, Math.ceil((player.buffs && player.buffs[sk]) || 0));
+            const t = remain > 0 ? Math.floor(remain / 60) + ':' + String(remain % 60).padStart(2, '0') : '';
+            if (timeEl.textContent !== t) timeEl.textContent = t;
+        }
+    } catch (e) {}
+}
+setInterval(() => { if (!document.hidden && !(typeof catchupActive === 'function' && catchupActive())) _squadLiveBars(); }, 500);
 
 function switchSquadTab(t) {
     _squadTab = t;

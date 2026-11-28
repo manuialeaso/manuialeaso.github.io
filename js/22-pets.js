@@ -491,7 +491,18 @@ window.addEventListener('storage', ev => {
     } catch (e) {}
 });
 
-function petsOutList() { let owner = _petCurrentOwnerKey(); if (!owner) return []; let r = petRoster(), out = []; for (let i = 0; i < r.length; i++) { if (!(i in r)) continue; let p = r[i], o = p.outOwner || ''; if ((typeof o === 'string' ? o : String(o)) === owner) out.push(p); } return out; }   /* 🔌 加掛版補丁:寵物光環快取 */
+// ⚡ 11-29：補跑時同一拍內被叫上千次（每次都重新掃整個寵物名冊）；補跑期間同一拍、同一份名冊只掃一次，回傳複本。
+//   平常遊玩不記（領出、收回當下就要反映）。
+let _petsOutMemo = { t: -1, r: null, n: -1, owner: '', out: null };
+function petsOutList() {
+    let owner = _petCurrentOwnerKey(); if (!owner) return [];
+    let r = petRoster();
+    const ff = typeof state !== 'undefined' && state && state.ff;
+    if (ff && _petsOutMemo.t === state.ticks && _petsOutMemo.r === r && _petsOutMemo.n === r.length && _petsOutMemo.owner === owner) return _petsOutMemo.out.slice();
+    let out = []; for (let i = 0; i < r.length; i++) { if (!(i in r)) continue; let p = r[i], o = p.outOwner || ''; if ((typeof o === 'string' ? o : String(o)) === owner) out.push(p); }
+    if (ff) _petsOutMemo = { t: state.ticks, r: r, n: r.length, owner: owner, out: out.slice() };
+    return out;
+}   /* 🔌 加掛版補丁:寵物光環快取 */
 function petChaUsed() { return petsOutList().reduce((s, p) => s + ((PET_BOOK[p.form] || {}).cha || 6), 0); }
 function _petEnforceCarry() {   // 換角色載入：魅力不足/超過4隻→自動收回超出的
     let out = petsOutList();

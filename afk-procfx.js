@@ -44,7 +44,7 @@
       if (S().ff || (typeof _vfxMute === 'function' && _vfxMute())) return;
       if (W.__dimMapProc && W.__dimMapProc(key,img,text,color,arguments[4])) return;
       var t = Date.now(); if (lastPop[key] && t - lastPop[key] < 800) return; lastPop[key] = t;
-      var bv = document.getElementById('battle-view'), r = bv ? bv.getBoundingClientRect() : null;
+      var bv = document.getElementById('battle-view'), r = bv ? (W.__afkBattleViewRect ? W.__afkBattleViewRect() : bv.getBoundingClientRect()) : null;
       if (!r || !(r.width > 0)) return;
       css();
       var el = document.createElement('div'); el.className = 'afk-proc-pop'; el.style.setProperty('--c', color || '#f0abfc');

@@ -212,14 +212,39 @@ window.GiranRoam=(()=>{
   const FIXED_CAP=()=>GiranPartyView.mobile()?24:60, FIXED_REACH=30, FIXED_RELEASE=34;
   let fixedPts={map:null}, fixedFloor={floor:null,set:null}, fixedSlots=0;
   function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  // 11-29 Ping 回報「幾乎不出怪／一走近就一口氣冒一堆」：原版很多出生資料是「一整片範圍＋幾十隻」，
+  //   舊寫法用那一筆的登記座標判斷遠近，人站在範圍裡卻離登記點遠就一隻不出，走近登記點整筆一起冒出來又被收回。
+  //   改成：每一隻怪先在原版範圍內算好自己固定的位置（同一張圖每次一樣），出不出看「那一隻」離隊長多遠；
+  //   沒有範圍、又不只一隻（含密度 ×2／×3）的，散在登記點周圍 2 格內，不再疊在同一格。
+  const MAX_MULT=3;
+  function slotBox(p,k){
+    if(p.box)return p.box;
+    if(p.rx||p.ry)return [p.x-p.rx,p.y-p.ry,p.x+p.rx,p.y+p.ry];
+    return k?[p.x-2,p.y-2,p.x+2,p.y+2]:null;
+  }
+  function slotCell(P,p,k,t){
+    const box=slotBox(p,k);
+    if(!box)return [p.x,p.y];
+    const w=Math.max(1,box[2]-box[0]+1),h=Math.max(1,box[3]-box[1]+1),r=hash32(P.map+'/'+p.i+'/'+k+'/'+t);
+    return [box[0]+r%w,box[1]+(r>>>12)%h];
+  }
+  function addSlots(P,p){
+    const n=Math.max(1,p.c)*MAX_MULT;
+    for(let k=0;k<n;k++){
+      const [x,y]=slotCell(P,p,k,0),b=(x>>4)+','+(y>>4);
+      let g=P.slots.get(b);if(!g)P.slots.set(b,g=[]);
+      g.push({p,k,x,y});
+    }
+  }
   function fixedPoints(f){
     const map=f.terrain.sourceMap??f.terrain.world.map?.id;
     if(fixedPts.map===map&&fixedPts.zone===zone)return fixedPts;
-    const list=[],grid=new Map();
+    const list=[];
     if(fieldSource&&map===fieldSource.map){for(const rows of Object.values(fieldSource.buckets))for(const [n,x,y,c] of rows)list.push({npc:n,x,y,c:Math.max(1,c||1)});}
     else for(const r of window.GiranSpawnPoints?.maps?.[map]||[])list.push({npc:r[0],x:r[1],y:r[2],c:Math.max(1,r[3]||1),rx:r[4]||0,ry:r[5]||0,box:r[6]||r[8]?[r[6],r[7],r[8],r[9]]:null});
-    list.forEach((p,i)=>{p.i=i;const k=(p.x>>4)+','+(p.y>>4);let g=grid.get(k);if(!g)grid.set(k,g=[]);g.push(p);});
-    return fixedPts={map,zone,list,grid,made:new Set(),generated:!list.length};
+    fixedPts={map,zone,list,slots:new Map(),made:new Set(),generated:!list.length};
+    list.forEach((p,i)=>{p.i=i;addSlots(fixedPts,p);});
+    return fixedPts;
   }
   function fixedPool(){return (DB.maps[mapState.current]||[]).filter(id=>DB.mobs[id]&&!DB.mobs[id].boss&&!DB.mobs[id].trollPlayer);}
   function fixedMob(p,pool){
@@ -243,13 +268,11 @@ window.GiranRoam=(()=>{
     const cells=[];
     for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(w.pass(x0+x,y0+y)&&w.hasGround(x0+x,y0+y))cells.push([bx*16+x,by*16+y]);
     const n=Math.floor((cells.length+hash32(P.map+'/'+key)%100)/100);
-    const out=[];
     for(let i=0;i<n&&cells.length;i++){
       const h=hash32(P.map+'/'+key+'/'+i),[x,y]=cells[h%cells.length];
       const p={i:P.list.length,x,y,c:1+(h>>>8)%2,id:pool[(h>>>12)%pool.length]};
-      P.list.push(p);out.push(p);
+      P.list.push(p);addSlots(P,p);
     }
-    if(out.length)P.grid.set(key,(P.grid.get(key)||[]).concat(out));
   }
   function floorSet(f){
     if(fixedFloor.floor!==f.board.floor){const s=new Set();for(const [x,y] of f.board.floor)s.add(x*131072+y);fixedFloor={floor:f.board.floor,set:s};}
@@ -258,22 +281,20 @@ window.GiranRoam=(()=>{
   function fixedSites(f){
     const P=fixedPoints(f),pool=fixedPool(),floor=floorSet(f),leader=f.leader,mult=GiranHunt.activePopulation(player?.giranHunt);
     const out=[],bx0=(leader.x-FIXED_REACH)>>4,bx1=(leader.x+FIXED_REACH)>>4,by0=(leader.y-FIXED_REACH)>>4,by1=(leader.y+FIXED_REACH)>>4;
+    const ok=(x,y)=>floor.has(x*131072+y)&&gap({x,y},leader)<=FIXED_REACH&&GiranGates.outsideVillage(f.terrain,x,y);
+    if(P.generated)for(let bx=bx0;bx<=bx1;bx++)for(let by=by0;by<=by1;by++)generateBlock(f,P,bx,by,pool);
     for(let bx=bx0;bx<=bx1;bx++)for(let by=by0;by<=by1;by++){
-      if(P.generated)generateBlock(f,P,bx,by,pool);
-      for(const p of P.grid.get(bx+','+by)||[]){
-        if(gap(p,leader)>FIXED_REACH)continue;
+      for(const s of P.slots.get(bx+','+by)||[]){
+        const p=s.p;
+        if(s.k>=p.c*mult||gap(s,leader)>FIXED_REACH)continue;
         const id=fixedMob(p,pool);if(!id)continue;
-        const n=p.c*mult;
-        for(let k=0;k<n;k++){
-          let x=p.x,y=p.y;
-          const box=p.box||(p.rx||p.ry?[p.x-p.rx,p.y-p.ry,p.x+p.rx,p.y+p.ry]:null);
-          if(box){   // 原版的隨機範圍：在範圍內固定挑一格可站的地
-            const w=Math.max(1,box[2]-box[0]+1),h=Math.max(1,box[3]-box[1]+1);
-            for(let t=0;t<8;t++){const r=hash32(P.map+'/'+p.i+'/'+k+'/'+t),cx=box[0]+r%w,cy=box[1]+(r>>>12)%h;if(floor.has(cx*131072+cy)){x=cx;y=cy;break;}}
-          }
-          if(!floor.has(x*131072+y)||!GiranGates.outsideVillage(f.terrain,x,y))continue;
-          out.push({x,y,id,key:'sp/'+P.map+'/'+p.i+'/'+k});
+        let x=s.x,y=s.y;
+        if(!ok(x,y)){   // 算到的格子站不了人：在同一個範圍內再挑（固定的順序，同一張圖每次一樣）
+          x=null;
+          if(slotBox(p,s.k))for(let t=1;t<8;t++){const c=slotCell(P,p,s.k,t);if(ok(c[0],c[1])){[x,y]=c;break;}}
+          if(x===null)continue;
         }
+        out.push({x,y,id,key:'sp/'+P.map+'/'+p.i+'/'+s.k});
       }
     }
     out.sort((a,b)=>gap(a,leader)-gap(b,leader));

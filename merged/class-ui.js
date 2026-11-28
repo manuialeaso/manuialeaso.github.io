@@ -120,12 +120,13 @@ await A.release(s.id)
     const skill=C.skills.get(slot.dataset.autoId);if(!skill)continue;
     const left=W.LineageClassCombat?.cooldown(player,skill)||0;
     const total=left>0?Math.max(Number(slot.dataset.tot)||0,left,skill.plan.cd||0):0;
-    const height=(total>0?Math.min(1,left/total)*100:0).toFixed(1)+'%',seconds=left>0?String(Math.ceil(left)):'';
-    if(slot.dataset.tot!==String(total))slot.dataset.tot=total;
+    // 11-29：冷卻遮罩改用 transform（只需合成，不必重排版面）；原本每 0.25 秒改每格的 height
+    const height=(total>0?Math.min(1,left/total):0).toFixed(3),seconds=left>0?String(Math.ceil(left)):'';
+    if(slot._tot!==total){slot._tot=total;slot.dataset.tot=total;}
     const cd=slot.querySelector('.cab-cd'),label=slot.querySelector('.cab-left');
-    if(cd&&cd.dataset.height!==height){cd.style.height=height;cd.dataset.height=height;}
+    if(cd&&cd._h!==height){cd.style.transform='scaleY('+height+')';cd._h=height;}
     if(label&&label.textContent!==seconds)label.textContent=seconds;
-    slot.classList.toggle('cooling',left>0);
+    if(slot.classList.contains('cooling')!==(left>0))slot.classList.toggle('cooling',left>0);
    }
   }
  }
