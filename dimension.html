@@ -19,7 +19,7 @@
 <script src="merged/media-dom.js?v=e591ed95353d"></script>
 <script src="merged/save-summary.js?v=a8254966822e"></script>
 <script src="merged/transfer-client.js?v=966f71f59c41"></script>
-    <script defer src="merged/play-mode.js?v=4a43a258b9a3"></script>
+    <script defer src="merged/play-mode.js?v=784ff8a1db5a"></script>
     <link rel="stylesheet" href="merged/play-mode.css?v=ba92e4a384b5">
     <!-- 11-11 玩家：App 第一次開要等很久、整片白 → 先上深色底與載入畫面，程式全部載完才拿掉 -->
     <style>html,body{background:#0f141d}#afk-boot{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f141d;color:#e8d8b6;font:15px/1.5 system-ui,sans-serif;transition:opacity .3s}#afk-boot img{width:88px;height:88px;border-radius:18px}#afk-boot .bar{width:180px;height:4px;border-radius:2px;background:#2a2f3a;overflow:hidden}#afk-boot .bar i{display:block;height:100%;width:0;background:#c9a55a;transition:width .2s}</style>
@@ -632,7 +632,7 @@
          無開關：這是顯示正確性，不是功能。實測 forceDarkModeEnabled+darkModeImagePolicy=smart 可重現、加這行即解。 -->
     <style>:root{color-scheme:dark}</style>
     <!-- afk-toggles 必須最先載入：外掛開關中樞（逃生門，自己不可被關；某支外掛壞掉時玩家關掉它就能用原版繼續玩） -->
-    <script src="afk-toggles.js?v=48ea4e2c78ec"></script>
+    <script src="afk-toggles.js?v=2d5c1d71cacd"></script>
     <!-- afk-dup-frames：重複動畫幀改指向同一張圖（公開版只留一張；清單由 scripts/build-dup-frames.py 產生） -->
     <!-- afk-webp-frames-data：動畫幀改讀 WebP 的開關（開發版關、公開版部署時換成開；scripts/build-webp-frames.py） -->
     <script src="afk-webp-frames-data.js?v=5f5a153623eb"></script>
@@ -979,7 +979,7 @@
     <!-- afk-craftinfo：製作清單每列多一行「成品能力」（點開看成品資料，手機不用長按）；手機版製作按鈕換到下一行 -->
     <script src="afk-craftinfo.js?v=2f6839046b8f"></script>
     <!-- afk-classic：經典模式補正（256K 撥接：斷線／LAG／怪中BUG、頭目皆不死系＋起死回生、古魯丁地監 1～7 樓攀爬與歐林、黑妖之後職業封印、影子打法、歐林房、無敵狗、開服夜爆機、等級上限、時代地圖、席琳神殿進入黑妖三部曲、原版經驗表／組隊分配／死亡懲罰／掉錢、一般轉經典、能力值上限、四人隊伍、贖回冷卻）；包 tick，放在後面 -->
-    <script src="afk-classic.js?v=7077428c0ca9"></script>
+    <script src="afk-classic.js?v=de44d76b83a0"></script>
     <!-- afk-hotbar：兩組道具熱鍵 F5～F12（左右滑動；可自動使用補給） -->
     <script src="afk-hotbar.js?v=f9dc16bed178"></script>
     <script src="merged/hotbar-items.js?v=0534acb983c5"></script>

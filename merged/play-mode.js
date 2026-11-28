@@ -32,6 +32,13 @@ window.LineagePlayMode = (() => {
   const testerKey = 'giran.tester.v1', testerHash = 'c7ff2d65a1b82d566dd4fef8aebca877d3288f9cfcf8967a30b43feb6ff7bce9';
   const fusionOption = picker.querySelector('option[value="fusion"]');
   let tester = false, loaded = false;
+  // 11-29 Ping：經典角色只能玩自由走動。這個分頁正在玩經典角色（afk-toggles 經典開機分流記在 sessionStorage）就不擋
+  let classicPass = false;
+  try { classicPass = sessionStorage.getItem('afk_classic_boot') === '1'; } catch {}
+  const classicSlot = () => {
+    try { const sp = typeof _roleReadSavePlayer === 'function' && typeof _loadSelectedSlot !== 'undefined' ? _roleReadSavePlayer(_loadSelectedSlot) : null; return !!(sp && sp.classicMode); }
+    catch { return false; }
+  };
   document.addEventListener('DOMContentLoaded', () => { loaded = true; }, {once:true});
   fusionOption.disabled = true;
   fusionOption.textContent = '融合版（自由走動）暫停開放';
@@ -57,7 +64,7 @@ window.LineagePlayMode = (() => {
   })().then(ok => {
     tester = ok;
     // 11-27 Ping：沒有測試口令的人一打開自由走動頁（index.html）就直接換到舊版次元，不論從哪個按鈕進遊戲（建角、讀檔、快速繼續）都進不了自由走動
-    if (!ok && current === 'fusion') {
+    if (!ok && current === 'fusion' && !classicPass) {
       const target = new URL(entries.dimension, location.href);
       target.search = location.search;
       location.replace(target.href);
@@ -75,7 +82,10 @@ window.LineagePlayMode = (() => {
     for (const name of ['openLoadSelect', 'loadEnterSelected']) {
       const original = window[name];
       if (typeof original === 'function') window[name] = function () {
-        if (!tester) { verified.then(ok => ok ? original.apply(this, arguments) : toDimension()); return; }
+        if (!tester) {
+          if (name === 'loadEnterSelected' ? classicSlot() : classicPass) return original.apply(this, arguments);
+          verified.then(ok => ok ? original.apply(this, arguments) : toDimension()); return;
+        }
         return original.apply(this, arguments);
       };
     }
