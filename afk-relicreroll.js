@@ -143,7 +143,7 @@
       delete p._afkReroll;
       lastRef = pd.f.slot ? 'eq:' + pd.f.slot : 'inv:' + it.uid;
       if (!replace) { done('<span class="text-slate-300">' + esc(nm(q.base)) + '保留原本的第二詞綴「' + esc(nm(x.oldFx)) + '」。</span>'); return null; }
-      var id = r.makeId(q.base, q.n, x.newFx, q.asc, q.evo, q.fx3);
+      var id = r.makeId(q.base, q.n, x.newFx, q.asc, q.evo, q.fx3, 0, q.u3);   // 11-30：換掉第二詞綴＝它的提升階段歸零（第三詞綴照舊）
       if (!r.ensure(id)) { p._afkReroll = x; return '無法建立新的遺物資料，什麼都沒有改變。'; }
       r.remember(id);
       it.id = id;

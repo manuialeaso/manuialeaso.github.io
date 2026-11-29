@@ -3,12 +3,16 @@
 window.TwistedSpace = (() => {
   const map = 'twisted_spacetime', proof = 'dimensional_hunt_proof', limit = 30;
   const here = () => mapState.current === map;
+  // 11-30 Ping：GD之子的期待也套用暈眩與王出場（王出場最多扣到剩 50%）；扭亂時空的王出場改成最多扣到剩 70%
+  const gdHere = () => !!(state.riftRun && state._r2Mode === 'gd' && mapState.current === 'rift_battle');
+  const zone = () => here() || gdHere();
+  const ESS = 'afk_affix_shard_ess';
   const open = () => !!window.__afkDimRift?.on();
   const live = m => m && !m._dead && m.curHp > 0;
   const canPlace = idx => open() && (live(mapState.mobs[idx]) || mapState.mobs.filter(live).length < limit);
   DB.items[proof] = {n:'次元獵殺證明', type:'etc', p:0, weight:0, gachaWeight:0,
     noUse:true, noSell:true, c:'text-cyan-300', img:'assets/icons/items/法令軍王徽印.png',
-    d:'扭亂時空每次擊殺有 1% 機會掉落 1 張。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'};
+    d:'時光屋每次擊殺有 1% 機會掉落 1 張。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'};
   MAP_CATEGORIES.wild.push({v:map,t:'扭亂時空',c:'#c4b5fd',classicHide:true,requiresDimRift:true});
   MAP_REGIONS.find(r => r.key === 'sherine').maps.push({v:map,t:'扭亂時空'});
   SPECIAL_AREA_BG[map] = 'assets/area/1920x1080/rift_altar.jpg';
@@ -77,7 +81,7 @@ window.TwistedSpace = (() => {
   //   stunHit／stunHitSec：一般怪每次命中有 stunHit 機率暈眩被打的人 stunHitSec 秒
   //   stunBossSec：王出場暈眩全隊；stunGuardSec：同一人被暈後這段時間內不會再被暈（王出場與一般怪共用）
   //   entryPct／entryFloor：每隻王出場扣最大 HP entryPct，出場傷害最多打到剩 entryFloor
-  const R3 = Object.freeze({fee:500000, feeSec:60, stunHit:0.05, stunHitSec:2, stunBossSec:3, stunGuardSec:5, entryPct:0.10, entryFloor:0.5});
+  const R3 = Object.freeze({fee:500000, feeSec:60, stunHit:0.05, stunHitSec:2, stunBossSec:3, stunGuardSec:5, entryPct:0.10, entryFloor:0.7, gdEntryFloor:0.5});
   function scale(m) {
     if (!m || m._twisted || !m._dream) return;
     m._twisted = true;
@@ -107,8 +111,9 @@ window.TwistedSpace = (() => {
     return rates.map(([tier,rate]) => ({names,tier,rate}));
   }
   function settle(m, kills, sample, item, card) {
-    const proofs = sample(kills,0.01);
-    if (proofs) item(proof,proofs);
+    // 11-30 Ping：次元獵殺證明改到時光屋掉；這裡改掉破碎詞綴的精華（每次擊殺 0.1%）
+    const ess = DB.items[ESS] ? sample(kills,0.001) : 0;
+    if (ess) item(ESS,ess);
     for (const [id,pct] of relics(m)) {
       const count = sample(kills,pct/100);
       if (count) item(id,count);
@@ -138,7 +143,7 @@ window.TwistedSpace = (() => {
     } finally { awarding = before; }
   }
   function preview(m) {
-    const rows = [[proof,DB.items[proof].n,1,'',true]];
+    const rows = DB.items[ESS] ? [[ESS,DB.items[ESS].n,0.1,'',true]] : [];
     for (const [id,pct] of relics(m)) rows.push([id,DB.items[id].n,pct,'',true]);
     for (const {names,tier,rate} of cardRows(m)) for (const name of names) {
       const id = cardId(name,tier);
@@ -225,11 +230,11 @@ window.TwistedSpace = (() => {
     return true;
   }
   function onHit(ent, mob, kind) {
-    if (!here() || !mob || mob.boss || kind === 'dot' || Math.random() >= R3.stunHit) return;
+    if (!zone() || !mob || (mob.boss && !gdHere()) || kind === 'dot' || Math.random() >= R3.stunHit) return;   // GD 只出頭目：頭目打中也判定
     if (stunOne(ent, R3.stunHitSec, mob)) try { if (!state.ff) logCombat('<span class="text-yellow-300">' + (ent === player ? '你' : (ent._allyName || '傭兵')) + '被' + mob.n + '打暈了（' + R3.stunHitSec + ' 秒）。</span>', 'enemy'); } catch (e) {}
   }
   function bossEntryStun(mob) {
-    if (!here()) return 0;
+    if (!zone()) return 0;
     let n = 0;
     [player].concat(GiranPartyView.combatAllies(player)).forEach(e => { if (stunOne(e, R3.stunBossSec, mob)) n++; });
     if (n) try { if (!state.ff) logCombat('<span class="text-yellow-300 font-bold">' + (mob && mob.n || '王') + '出場的威壓讓 ' + n + ' 人暈眩（' + R3.stunBossSec + ' 秒）。</span>', 'enemy'); } catch (e) {}
@@ -238,13 +243,13 @@ window.TwistedSpace = (() => {
   const regional = window.__afkRbRegionOf;
   window.__afkRbRegionOf = (id,keys) => id === map && keys.length ?
     keys[Math.floor(Math.random()*keys.length)] : regional?.(id,keys);
-  return {map,proof,limit,here,open,canPlace,pickBossOrMob,scale,settle,killRewards,preview,cardBoss,
+  return {map,proof,limit,here,gdHere,ESS,open,canPlace,pickBossOrMob,scale,settle,killRewards,preview,cardBoss,
     baseSlots:5,bossSlots:BOSS_KEEP,resident,needsBoss,X,R3,onHit,bossEntryStun,feeSecond,startVisit,hasFeeReturn,reportFeeReturn,
     monsterDamage:(m,dmg) => m?._twisted ? dmg*X.dmg : dmg,
     blockItem(id) {
       if (!killDepth) return false;
       const d = DB.items[id];
-      return !(d?.cardMob || d?.eff === 'afk_pcard' || d?.bossCard || id.startsWith('bcard_') || (awarding && (id===proof || d?.relic)));
+      return !(d?.cardMob || d?.eff === 'afk_pcard' || d?.bossCard || id.startsWith('bcard_') || (awarding && (id===ESS || d?.relic)));
     },
     blockingSideRewards:() => killDepth>0,
   };
