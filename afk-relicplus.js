@@ -341,9 +341,16 @@
           if (!inh || !inh.length || r.indexOf('」的特效〕') < 0) return r;
           inh.forEach(function (x) {
             var nm = (DB.items[x.key] || {}).n; if (!nm || !x.fields || !x.fields.length) return;
-            var txt = detail(it.id, d, x.key, x.fields); if (!txt) return;
+            var txt = detail(it.id, d, x.key, x.fields), tail;
+            if (txt) tail = '：' + txt + '〕';
+            else {   // 說明產生器不認得的特效（只寫在原遺物說明裡）→ 附上原遺物的說明，去掉第一句的外觀描述
+              var dd = String((DB.items[x.key] || {}).d || '').replace(/^【遺物】/, ''), cut = dd.indexOf('。');
+              dd = (cut >= 0 && cut < dd.length - 1 ? dd.slice(cut + 1) : dd).trim();
+              if (!dd) return;
+              tail = '的特效（原遺物說明：' + esc(dd) + '）〕';
+            }
             ['第二詞綴', '第三詞綴'].forEach(function (lab) {
-              r = r.split('〔' + lab + '：繼承「' + nm + '」的特效〕').join('〔' + lab + '：繼承「' + nm + '」：' + txt + '〕');
+              r = r.split('〔' + lab + '：繼承「' + nm + '」的特效〕').join('〔' + lab + '：繼承「' + nm + '」' + tail);
             });
           });
         } catch (e) {}
