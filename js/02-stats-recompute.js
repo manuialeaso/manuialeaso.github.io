@@ -347,7 +347,9 @@ function recomputeStats() {
 
     let setCheck = {}, _setSeen = {};
     p._equipHaste = false;   // 裝備常駐加速（如伊娃之盾）：每次重算先清除，卸下即消失（同 _setPoly 模式）
-    if (p.eq.wpn) { let _hw = DB.items[p.eq.wpn.id]; if (_hw && (_hw.eff === 'haste' || _hw.equipHaste)) p._equipHaste = true; }   // 🔧 武器常駐加速（惡魔之劍 eff:haste／惡魔雙刀·鋼爪·十字弓 equipHaste）
+    // 11-30 Ping：武器給的攻擊加速改成跟一段加速藥水「可以疊加」→ 武器另外記在 _wpnHaste（攻速另外 ×1.33；移動速度照舊不疊）
+    p._wpnHaste = false;
+    if (p.eq.wpn) { let _hw = DB.items[p.eq.wpn.id]; if (_hw && (_hw.eff === 'haste' || _hw.equipHaste)) p._wpnHaste = true; }   // 🔧 武器常駐加速（惡魔之劍 eff:haste／惡魔雙刀·鋼爪·十字弓 equipHaste）
     for (let k in p.eq) {
         let e = p.eq[k];
         if (!e || k === 'wpn' || k === 'offwpn') continue;   // ⚔️ offwpn=副手武器：不走防具/飾品加成（只作第二攻擊來源，stats 不重複計）
@@ -432,7 +434,7 @@ d.mr += (baseMr + bonusMr);
             let _agV = (_ag.base || 0) + (_agEn >= 9 ? _agTh[2] : _agEn >= 7 ? _agTh[1] : _agEn >= 5 ? _agTh[0] : 0);
             if(_agV) { if(_ag.stat === 'dr') d.dr += _agV; else if(_ag.stat === 'magicDmg') d.magicDmg += _agV; else if(_ag.stat === 'mhp') p.mhp += _agV; else if(_ag.stat === 'rangedDmg') d.rangedDmg += _agV; else if(_ag.stat === 'meleeDmg') d.meleeDmg += _agV; }
         }
-        if((ed.eff && ed.eff === 'haste') || ed.equipHaste) p._equipHaste = true;   // 不再借用 buffs.haste 計時通道，避免卸裝後永久加速殘留；🔧 equipHaste：eff 已被 combo/連射等佔用時仍可賦予加速
+        if(k !== 'wpn' && ((ed.eff && ed.eff === 'haste') || ed.equipHaste)) p._equipHaste = true;   // 不再借用 buffs.haste 計時通道，避免卸裝後永久加速殘留；🔧 equipHaste：eff 已被 combo/連射等佔用時仍可賦予加速
         
         // 祝福的：防具→AC-1、傷害減免+1；飾品→AC-1、MR+1
         applyBlessStats(d, e.bless, (ed.slot==='ring'||ed.slot==='amulet'||ed.slot==='belt'||ed.slot==='ear') ? 'acc' : 'arm');   // 祝福的/詛咒的
@@ -572,7 +574,8 @@ d.mr += (baseMr + bonusMr);
     
     let spdMult = 1.0;
     const permanent = key => mercPermanentPotionFor(p,key);
-    if(p.buffs.haste > 0 || p._equipHaste || permanent('haste') || window.GiranMagicMerchant?.seconds(p,'haste')>0) spdMult *= (1/1.33);   // 加速術／加速藥水／裝備加速：攻速+33%（🔧 v3.5.37 名實相符：1/1.33＝速度×1.33，取代舊 0.67＝實際+49%）；傭兵全職常駐
+    if(p.buffs.haste > 0 || p._equipHaste || permanent('haste') || window.GiranMagicMerchant?.seconds(p,'haste')>0) spdMult *= (1/1.33);
+    if(p._wpnHaste) spdMult *= (1/1.33);   // 11-30：武器加速另外算，跟一段藥水疊加   // 加速術／加速藥水／裝備加速：攻速+33%（🔧 v3.5.37 名實相符：1/1.33＝速度×1.33，取代舊 0.67＝實際+49%）；傭兵全職常駐
     if(p.buffs.brave > 0 || permanent('brave')) spdMult *= (1/1.33);   // 勇敢藥水：攻速+33%（🔧 v3.5.37 1/1.33）；可用職業傭兵常駐
     if(p.buffs.elfcookie > 0 || permanent('elfcookie')) spdMult *= (1/1.15); // 精靈餅乾：攻速+15%（🔧 v3.5.37 1/1.15·取代舊 0.85＝實際+17.6%）；妖精傭兵常駐
     if(p.buffs.sk_dark_walkhaste > 0) spdMult *= (1/1.15); // 🔧 行走加速：攻速+15%（v3.5.37 1/1.15）（與加速術等相乘疊加）
@@ -1073,7 +1076,7 @@ function playerMoveDelayMultiplier() {
     let _pfT = p._setPoly || ((buffs.poly > 0 && p.poly) ? p.poly : null);   // 🧝 v3.5.21 真夏納：走速依當前武器（單手劍96/分→wlk15·其餘90/分→wlk16）
     if (_pfT && _pfT.trueShanna && typeof trueShannaSpeedForActor === 'function') pfW = trueShannaSpeedForActor(p).wlk;
     let mult = pfW / 16;
-    if (buffs.haste > 0 || p._equipHaste) mult *= (1/1.33);   // 加速術／加速藥水／裝備加速：移速+33%（🔧 v3.5.37 名實相符 1/1.33＝速度×1.33·取代舊 0.67＝實際+49%→兩瓶疊加 223%→177%）
+    if (buffs.haste > 0 || p._equipHaste || p._wpnHaste) mult *= (1/1.33);   // 加速術／加速藥水／裝備加速：移速+33%（🔧 v3.5.37 名實相符 1/1.33＝速度×1.33·取代舊 0.67＝實際+49%→兩瓶疊加 223%→177%）
     if (buffs.brave > 0) mult *= (1/1.33);                     // 勇敢藥水：移速+33%（🔧 v3.5.37 1/1.33）
     let windDashOn = (buffs.sk_elf_winddash || 0) > 0;
     let dashSid = windDashOn ? 'sk_elf_winddash' : (((buffs.sk_holy_dash || 0) > 0) ? 'sk_holy_dash' : null);

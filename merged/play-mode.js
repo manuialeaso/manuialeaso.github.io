@@ -40,9 +40,11 @@ window.LineagePlayMode = (() => {
     catch { return false; }
   };
   document.addEventListener('DOMContentLoaded', () => { loaded = true; }, {once:true});
-  fusionOption.disabled = true;
-  fusionOption.textContent = '融合版（自由走動）暫停開放';
-  picker.value = 'dimension';
+  // 11-30 Ping：自由走動開放給所有人（不再需要測試口令）
+  fusionOption.disabled = false;
+  fusionOption.textContent = '融合版（自由走動）';
+  picker.value = url.searchParams.get('selectCharacter') === '1' ? current : preferred;
+  tester = true;
   function toDimension() {
     const target = new URL(entries.dimension, location.href);
     target.searchParams.set('selectCharacter', '1');
@@ -62,7 +64,7 @@ window.LineagePlayMode = (() => {
       return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('') === testerHash;
     } catch { return false; }
   })().then(ok => {
-    tester = ok;
+    ok = true; tester = true;
     // 11-27 Ping：沒有測試口令的人一打開自由走動頁（index.html）就直接換到舊版次元，不論從哪個按鈕進遊戲（建角、讀檔、快速繼續）都進不了自由走動
     if (!ok && current === 'fusion' && !classicPass) {
       const target = new URL(entries.dimension, location.href);

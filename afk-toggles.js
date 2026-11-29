@@ -162,14 +162,14 @@
                 if (document.getElementById('afk-classic-cover')) return;
                 var d = document.createElement('div'); d.id = 'afk-classic-cover';
                 d.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#05070b;color:#a39a8e;display:flex;align-items:center;justify-content:center;font:15px/1.6 system-ui,sans-serif;text-align:center;padding:20px';
-                d.textContent = c ? '🕰️ 經典角色在自由走動模式遊玩，正在切換，馬上進入角色…' : '🔄 正在切換回一般模式，馬上進入角色…';
+                d.textContent = c ? '🕰️ 正在切換成經典模式，馬上進入角色…' : '🔄 正在切換回一般模式，馬上進入角色…';
                 (document.body || document.documentElement).appendChild(d);
                 setTimeout(function () { try { d.remove(); } catch (e) {} }, 20000);
             } catch (e) {}
         };
         // 2026-11-29 Ping：經典角色只能玩自由走動（index.html），在舊版次元頁進經典角色就換頁過去
         var page = document.documentElement.dataset.playMode || '';
-        var wrongPage = function (c) { return c && page === 'dimension'; };
+        var wrongPage = function (c) { return false; };   // 11-30 Ping：經典角色不再強制自由走動，兩種模式都能玩
         var relaunch = function (slot, c) {
             if (switching) return; switching = true;
             try { sessionStorage.setItem(BOOT, c ? '1' : '0'); sessionStorage.setItem(RES, JSON.stringify({ slot: slot, at: Date.now(), c: c })); } catch (e) { switching = false; return false; }

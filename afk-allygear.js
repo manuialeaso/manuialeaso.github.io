@@ -182,7 +182,7 @@
     var rows = [], seen = {}, add = function (name, sec, label, ic) { if (!name || seen[name]) return; seen[name] = 1; rows.push({ label: label || name, sec: Math.max(0, Math.ceil(N(sec))), icon: ic || name }); };
     var b = a.buffs || {};
     if (N(b.sk_greater_haste) > 0) add('加速術', b.sk_greater_haste, '強力加速術');
-    if (N(b.haste) > 0 || a._equipHaste || a._mercPermanentPotions) add('加速術', b.haste, '加速');
+    if (N(b.haste) > 0 || a._equipHaste || a._wpnHaste || a._mercPermanentPotions) add('加速術', b.haste, '加速');
     if (N(b.brave) > 0) add('勇敢藥水', b.brave); if (N(b.blue) > 0) add('藍色藥水', b.blue); if (N(b.cautious) > 0) add('慎重藥水', b.cautious); if (N(b.elfcookie) > 0) add('精靈餅乾', b.elfcookie);
     if (a._setPoly || (N(b.poly) > 0 && a.poly)) add('變形術', b.poly, '變身');
     try { Object.keys(STATUS_ICON_SKILLS).forEach(function (id) { if (N(b[id]) > 0) add(STATUS_ICON_SKILLS[id], b[id], DB.skills[id] ? DB.skills[id].n : STATUS_ICON_SKILLS[id]); }); } catch (e) {}

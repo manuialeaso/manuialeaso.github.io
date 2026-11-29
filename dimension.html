@@ -19,7 +19,7 @@
 <script src="merged/media-dom.js?v=e591ed95353d"></script>
 <script src="merged/save-summary.js?v=a8254966822e"></script>
 <script src="merged/transfer-client.js?v=966f71f59c41"></script>
-    <script defer src="merged/play-mode.js?v=784ff8a1db5a"></script>
+    <script defer src="merged/play-mode.js?v=8b3b37b0f6d9"></script>
     <link rel="stylesheet" href="merged/play-mode.css?v=ba92e4a384b5">
     <!-- 11-11 玩家：App 第一次開要等很久、整片白 → 先上深色底與載入畫面，程式全部載完才拿掉 -->
     <style>html,body{background:#0f141d}#afk-boot{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f141d;color:#e8d8b6;font:15px/1.5 system-ui,sans-serif;transition:opacity .3s}#afk-boot img{width:88px;height:88px;border-radius:18px}#afk-boot .bar{width:180px;height:4px;border-radius:2px;background:#2a2f3a;overflow:hidden}#afk-boot .bar i{display:block;height:100%;width:0;background:#c9a55a;transition:width .2s}</style>
@@ -595,13 +595,13 @@
     <script src="world/party-lineup.js?v=8cc25a583657"></script>
     <script src="js/00-data.js?v=53419fdcc4e2"></script>
 <script src="js/01-drops-config.js?v=87c73bd705f1"></script>
-<script src="js/02-stats-recompute.js?v=570a23d036e4"></script>
-    <script src="js/03-combat-core.js?v=87cdf24cacc5"></script>
+<script src="js/02-stats-recompute.js?v=46d01435fe58"></script>
+    <script src="js/03-combat-core.js?v=fa8b8d26c7a1"></script>
     <script src="js/04-combat-attack.js?v=ebb971717f7c"></script>
 <script src="js/05-kill-progression.js?v=1de205ec4e9d"></script>
     <script src="js/06-status-allies.js?v=caba48cd9dd8"></script>
     <script src="js/07-skills-cast.js?v=9fe9cce1602f"></script>
-<script src="js/08-items-equip.js?v=104afb23653f"></script>
+<script src="js/08-items-equip.js?v=10f601e19325"></script>
 <script src="js/09-vfx-render.js?v=752933178d0d"></script>
     <script src="js/10-ui-tabs.js?v=88c2411deae0"></script>
 <script src="js/11-world-map.js?v=81e0dfd3bc54"></script>
@@ -632,7 +632,7 @@
          無開關：這是顯示正確性，不是功能。實測 forceDarkModeEnabled+darkModeImagePolicy=smart 可重現、加這行即解。 -->
     <style>:root{color-scheme:dark}</style>
     <!-- afk-toggles 必須最先載入：外掛開關中樞（逃生門，自己不可被關；某支外掛壞掉時玩家關掉它就能用原版繼續玩） -->
-    <script src="afk-toggles.js?v=2d5c1d71cacd"></script>
+    <script src="afk-toggles.js?v=39d54d6340a0"></script>
     <!-- afk-dup-frames：重複動畫幀改指向同一張圖（公開版只留一張；清單由 scripts/build-dup-frames.py 產生） -->
     <!-- afk-webp-frames-data：動畫幀改讀 WebP 的開關（開發版關、公開版部署時換成開；scripts/build-webp-frames.py） -->
     <script src="afk-webp-frames-data.js?v=5f5a153623eb"></script>
@@ -1321,7 +1321,7 @@
     <!-- afk-abnforce：次元裂縫／GD之子的期待的強制異常（隱藏規則，Ping 11-13）；要在 afk-carve、afk-guardring 之後 -->
     <script src="afk-abnforce.js?v=89425fe81415"></script>
     <!-- afk-allygear：傭兵公會圖形換裝畫面、隊伍名單點名字的即時視窗（Ping 11-13） -->
-    <script src="afk-allygear.js?v=b246546ffdf5"></script>
+    <script src="afk-allygear.js?v=f316bbb93988"></script>
     <!-- afk-raid：多人討伐（奇岩 次元討伐隊長 薇拉；非同步三人一隊、每天 20:00 結算；Ping 11-17）；要在 afk-lore-kit、afk-npc-kit、afk-heartbeat 之後 -->
     <script src="afk-raid.js?v=00bdadfb1008"></script>
     <!-- afk-mobtags：怪物標籤（頭目、神族、人形、不死…；對標籤增加傷害的掛鉤；Ping 11-17） -->
@@ -1397,7 +1397,7 @@
 
 
 
-    <script src="world/twisted-space.js?v=7d737df99b1d"></script>
+    <script src="world/twisted-space.js?v=29c83c03f9fa"></script>
     
     
     <link rel="stylesheet" href="world/journal.css?v=adb6ed4fa075">

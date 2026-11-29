@@ -1,3 +1,19 @@
+// 11-30 Ping：自由走動的移動速度只算藥水加速與變身，最多三段（加速藥水、勇敢藥水、精靈餅乾），合計上限 +150%；裝備、遺物、天賦等移速加成都不算
+window.GiranMoveSpeed ||= function(who){
+  const b=who?.buffs||{};
+  const wlk=(who?._setPoly&&who._setPoly.wlk)||(b.poly>0&&who?.poly&&who.poly.wlk)||16;
+  let m=16/wlk;
+  if(b.haste>0)m*=1.33;
+  if(b.brave>0)m*=1.33;
+  if(b.elfcookie>0)m*=1.15;
+  return Math.max(-95,Math.min(150,(m-1)*100));
+};
+// 能力面板的「移動速度」在自由走動照同一條規則顯示
+if(typeof window.playerEffectiveMoveSpeedPct==='function'&&!window.playerEffectiveMoveSpeedPct.__giran){
+  const fsp=function(){return Math.round(100+window.GiranMoveSpeed(typeof player==='object'?player:null));};
+  fsp.__giran=true;window.playerEffectiveMoveSpeedPct=fsp;
+  try{(0,eval)('playerEffectiveMoveSpeedPct = window.playerEffectiveMoveSpeedPct');}catch(e){}
+}
 (() => {
 'use strict';
 const {TerrainView, BattleFormation, walker, advance, route, loadStrideData, mapForm, battleForm, stride, finishStride, alignFeet, trainingHealth, battleActions} = window.AFK_DIMENSION_VIEW;
@@ -607,7 +623,7 @@ function install() {
     return false;
   }
   function moveMember(el,actor,who,kind,seconds) {
-    const strideSeconds=(kind==='hero'?0.47:0.50)/(1+(who.d?.moveSpeedPct||0)/100);
+    const strideSeconds=(kind==='hero'?0.47:0.50)/(1+window.GiranMoveSpeed(who)/100);
     if (!el) {
       advance(actor,seconds,strideSeconds,terrain,(x,y)=>board.occupied(actor,x,y));
       return;
