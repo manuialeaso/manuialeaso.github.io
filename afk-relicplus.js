@@ -307,6 +307,51 @@
     } catch (e) {}
   };
   setInterval(migrateNow, 3000);
+  // ── 11-30 Ping：道具說明要把每個詞綴給了什麼都寫出來 ──
+  //   第二／第三詞綴繼承的是一般特效時，說明只寫「繼承「X」的特效」。這裡把繼承到的欄位單獨拿去給遊戲自己的說明產生器，
+  //   取出「特效：」那一段，改寫成「繼承「X」：……」。沒取到就維持原樣。
+  (function () {
+    var PEEK = '__afk_fx_peek', busy = false, memo = {};
+    var peek = function (d, fields) {
+      var t = { n: '', type: d.type, slot: d.slot, relic: true };
+      fields.forEach(function (f) { if (f in d) t[f] = d[f]; });
+      var html = '';
+      busy = true;
+      try { DB.items[PEEK] = t; html = window.buildItemDescHTML({ id: PEEK, uid: PEEK, en: 0 }) || ''; } catch (e) { html = ''; }
+      finally { busy = false; try { delete DB.items[PEEK]; } catch (e) {} }
+      var m = /特效：([\s\S]*?)<\/span>/.exec(html);
+      if (!m) return '';
+      return m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    };
+    var detail = function (id, d, key, fields) {
+      var k = id + '|' + key;
+      if (memo[k] == null) memo[k] = peek(d, fields);
+      return memo[k];
+    };
+    var hook = function () {
+      var o = window.buildItemDescHTML; if (typeof o !== 'function' || o.__afkFxDetail) return;
+      var f = function (it) {
+        var r = o.apply(this, arguments);
+        if (busy || typeof r !== 'string' || !it || !it.id) return r;
+        try {
+          var d = DB.items[it.id], inh = d && d.relicInheritedEffects;
+          if (!inh || !inh.length || r.indexOf('」的特效〕') < 0) return r;
+          inh.forEach(function (x) {
+            var nm = (DB.items[x.key] || {}).n; if (!nm || !x.fields || !x.fields.length) return;
+            var txt = detail(it.id, d, x.key, x.fields); if (!txt) return;
+            ['第二詞綴', '第三詞綴'].forEach(function (lab) {
+              r = r.split('〔' + lab + '：繼承「' + nm + '」的特效〕').join('〔' + lab + '：繼承「' + nm + '」：' + txt + '〕');
+            });
+          });
+        } catch (e) {}
+        return r;
+      };
+      f.__afkFxDetail = true; f.__afkDL = o.__afkDL; f.__afkTagDesc = o.__afkTagDesc;
+      window.buildItemDescHTML = f;
+      try { (0, eval)('buildItemDescHTML = window.buildItemDescHTML'); } catch (e) {}
+    };
+    hook();
+  })();
   window.__afkRelicData = { migrateEn: migrateEn, migrateNow: migrateNow, ensure: ensure, buildDef: buildDef, makeId: makeId, parseId: parseId, scanAll: scanAll, refresh: refreshData, enabled: enabled };
   scanAll();
   // 讀檔／招募傭兵／載入倉庫之前再補一次（匯入其他電腦的存檔時用得到）

@@ -346,7 +346,7 @@
     var f = function (it) {
       var r = o.apply(this, arguments);
       try {
-        if (it && typeof it === 'object' && it.id && eligible(it) && typeof r === 'string') {
+        if (it && typeof it === 'object' && it.id && eligible(it) && typeof r === 'string' && r.indexOf('標籤卡卡洞 ') < 0) {   // 11-30：說明被包了兩層時卡洞會列兩次 → 已經列過就不再加
           var n = holes(it), sk = socks(it), h = '<div class="mt-1 pt-1 border-t border-slate-600"><div class="text-amber-300 font-bold">標籤卡卡洞 ' + n + '／' + HOLES + '</div>';
           for (var i = 0; i < HOLES; i++) {
             var x = sk[i];
