@@ -319,9 +319,10 @@
       busy = true;
       try { DB.items[PEEK] = t; html = window.buildItemDescHTML({ id: PEEK, uid: PEEK, en: 0 }) || ''; } catch (e) { html = ''; }
       finally { busy = false; try { delete DB.items[PEEK]; } catch (e) {} }
-      var m = /特效：([\s\S]*?)<\/span>/.exec(html);
-      if (!m) return '';
-      return m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      var lines = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '\n').replace(/<[^>]+>/g, '').split('\n')
+        .map(function (l) { return l.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().replace(/^特效：/, ''); })
+        .filter(function (l) { return l && !/^(適用職業|重量|道具情報|標籤卡|◆|×|關閉|請至|已達|可進化)/.test(l); });
+      return lines.join('；');
     };
     var detail = function (id, d, key, fields) {
       var k = id + '|' + key;
