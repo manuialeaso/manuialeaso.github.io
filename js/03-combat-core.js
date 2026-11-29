@@ -564,12 +564,39 @@ function _initMobListGuard() {   // 在 #mob-list(穩定父節點·只換其 inn
 }
 // 玩家一般攻擊間隔保留小數 tick，避免 0.19 秒被向下取整成 0.1 秒。
 // 0.1 秒主迴圈仍維持每 tick 最多攻擊一次，因此技術上限為 600 次／分鐘。
-function playerAttackIntervalTicks(includeTemporarySlow) {
+function playerAttackIntervalTicks(includeTemporarySlow, rawTicks) {
     let aspd = (player && player.d) ? Number(player.d.aspd) : 0.1;
     if (!Number.isFinite(aspd) || aspd <= 0) aspd = 0.1;
-    let ticks = Math.max(1, aspd * 10);
+    let ticks = rawTicks ? aspd * 10 : Math.max(1, aspd * 10);
     if (includeTemporarySlow !== false && player.statuses && player.statuses.slowAtk > 0) ticks *= 2;
     return ticks;
+}
+// 隱藏規則：攻擊間隔鎖在 0.1 秒；算出來的間隔到 0.05 秒以下，每 0.1 秒多打 floor(0.1/間隔)-1 下（最多 9 下）。
+//   多打的只算普通攻擊傷害：不判爆擊、重擊，不觸發任何特效（走原生傷害函式、不經任何外掛包裝）。只限玩家本人。
+function playerExtraHitCount(rawTicks) {
+    if (!(rawTicks > 0) || rawTicks > 0.5 + 1e-9) return 0;
+    return Math.max(0, Math.min(9, Math.floor(1 / rawTicks + 1e-6) - 1));
+}
+function playerExtraPlainHits(n) {
+    for (let k = 0; k < n; k++) {
+        let t = getTarget();
+        if (!t || !(t.curHp > 0) || t._dead) return;
+        if (t.er && roll(1, 100) <= t.er) continue;
+        let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
+        let arrow = null;
+        if (wpn && wpn.isBow) { arrow = (player.eq.arrow && player.eq.arrow.cnt > 0) ? DB.items[player.eq.arrow.id] : null; if (!arrow) return; }
+        let large = t.s === 'L';
+        let dice = wpn ? (large ? wpn.dmgL : wpn.dmgS) : 2;
+        if (arrow) dice = large ? (wpn.dmgL + (arrow.dmgL || 0)) : (wpn.dmgS + (arrow.dmgS || 0));
+        let d = player.d, mc = d.meleeCrit, rc = d.rangedCrit, res;
+        try { d.meleeCrit = 0; d.rangedCrit = 0; res = __nativePhysDmg(dice, t, wpn, arrow, false, true, false, false, null, false, true); }
+        finally { d.meleeCrit = mc; d.rangedCrit = rc; }
+        if (!res || !res.hit) continue;
+        let dmg = res.dmg;
+        if (window.AFK_CARD_COMBAT) dmg = window.AFK_CARD_COMBAT.damage(player, t, dmg, { nativeRefund: null, kind: window.AFK_CARD_COMBAT.physicalKind(player) });
+        t.curHp -= dmg;
+        if (t.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); return; }
+    }
 }
 // ⚔️ v3.5.100 副手攻擊間隔（tick）：與主手同公式，只是讀 d.aspdOff（js/02 以「副手/主手 基礎間隔比」推導）。
 //   回傳 0＝沒有可用副手 → 呼叫端不跑副手計時器。
@@ -626,7 +653,9 @@ function maybeSpawnMobs() {
                     let _mv = playerMoveDelayMultiplier();
                     if (player.buffs.sk_sunlight > 0) _mv *= 0.8;                     // ☀️ v3.4.26 日光術：重生延遲 ×0.8（原「固定 −1 秒」→乘算）
                     if (sherineWorldActive() && !isSiegeArea(mapState.current)) _mv *= 0.8;   // 🔮 v3.4.26 席琳的世界：重生延遲 ×0.8（與日光術相乘疊加）
-                    delay = Math.max(5, Math.round(50 * _mv));                       // 🚧 下限 5 tick＝0.5 秒
+                    // 11-30 Ping：舊版次元的扭亂時空出怪下限 0.1 秒（1 tick）；其他地圖照舊 0.5 秒
+                    const _twFast = window.TwistedSpace?.here() && document.documentElement.dataset.playMode === 'dimension';
+                    delay = Math.max(_twFast ? 1 : 5, Math.round(50 * _mv));                       // 🚧 下限 5 tick＝0.5 秒
                     if (typeof window.__afkSpawnDelayAdj === 'function') delay = window.__afkSpawnDelayAdj(delay);   /* 🔌 加掛版補丁:夢艷地獄出怪 −3 秒 */
                     if (isSiegeArea(mapState.current) && typeof npcClanSiegeRespawnMultiplier === 'function') {
                         delay = Math.max(1, Math.round(delay * npcClanSiegeRespawnMultiplier()));
@@ -813,7 +842,8 @@ function tick() {
     
     // 🔧 slowAtk / cleave 的遞減已由上方 statuses 通用迴圈處理（先前此處第二次遞減導致持續時間減半：寒冰吐息 8 秒變 4 秒、切割 2 秒變 1 秒）
     if(canAct) {
-        let aspdTicks = playerAttackIntervalTicks(true);
+        let _rawAtkTicks = playerAttackIntervalTicks(true, true);
+        let aspdTicks = Math.max(1, Number(_rawAtkTicks) || 1);
         let attackProgress = Number(state.pDmgTick);
         if (!Number.isFinite(attackProgress)) attackProgress = 0;
         let previousInterval = Number(state._pAtkIntervalTicks);
@@ -824,7 +854,7 @@ function tick() {
         state._pAtkIntervalTicks = aspdTicks;
         state.pDmgTick = attackProgress + 1;
         if(state.pDmgTick >= aspdTicks) {
-            if (!bindSelfBlocked(player)) playerAttack();   // 🕸️ v3.7.75 束縛：非遠距離武器時打不出一般攻擊（攻擊節奏照跑·施法/技能不受影響）
+            if (!bindSelfBlocked(player)) { playerAttack(); let _xh = playerExtraHitCount(_rawAtkTicks); if (_xh > 0 && !player.dead) playerExtraPlainHits(_xh); }   // 🕸️ v3.7.75 束縛：非遠距離武器時打不出一般攻擊（攻擊節奏照跑·施法/技能不受影響）
             state.pDmgTick = Math.max(0, state.pDmgTick - aspdTicks);   // 保留小數餘額，長期平均攻速才正確
             state._pStunCycle = false;   // ⚔️ 硬直：每次攻擊後重置「本週期已硬直」旗標（下週期被擊可再延遲一次）
         }
@@ -2542,6 +2572,7 @@ function markBossPhysicalHit(m) {
     if (m && m.boss && typeof state !== 'undefined') m._lastPhysicalHitTick = state.ticks;
 }
 
+var __nativePhysDmg = getPhysicalDmg;   // 隱藏攻速規則用：外掛包裝之前的原生傷害函式
 function consumeArrow() {
     if (!player.eq.arrow || player.eq.arrow.cnt <= 0) {
         // 1. 嘗試從背包尋找任何箭矢自動裝上
