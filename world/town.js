@@ -1,4 +1,14 @@
 'use strict';
+// 11-30 Ping：自由走動的移動速度只算藥水加速與變身，最多三段（加速藥水、勇敢藥水、精靈餅乾），合計上限 +200%；裝備、遺物、天賦等移速加成都不算
+window.GiranMoveSpeed ||= function(who){
+  const b=who?.buffs||{};
+  const wlk=(who?._setPoly&&who._setPoly.wlk)||(b.poly>0&&who?.poly&&who.poly.wlk)||16;
+  let m=16/wlk;
+  if(b.haste>0)m*=1.33;
+  if(b.brave>0)m*=1.33;
+  if(b.elfcookie>0)m*=1.15;
+  return Math.max(-95,Math.min(200,(m-1)*100));
+};
 window.GiranTown=(()=>{
   const view=document.getElementById('town-npc-map');
   const flags=document.getElementById('town-view');
@@ -210,7 +220,7 @@ window.GiranTown=(()=>{
         const c=board.seat(actor,leader,offset);
         if(c)api.route(actor,c,terrain,(x,y)=>board.occupied(actor,x,y));
       }
-      api.advance(actor,dt,(.32+(i?.015:0))/(1+(who.d?.moveSpeedPct||0)/100),terrain,i?(x,y)=>board.occupied(actor,x,y):null);
+      api.advance(actor,dt,(.32+(i?.015:0))/(1+window.GiranMoveSpeed(who)/100),terrain,i?(x,y)=>board.occupied(actor,x,y):null);
       if(!GiranPartyView.shows(who)){
         if(unit.el){unit.el.remove();unit.el=null;}
         return;
