@@ -138,16 +138,21 @@
     if (!quiet && back.length) sys('<span class="text-sky-300">傭兵回到了隊伍（' + back.length + ' 人）。</span>');
     return true;
   };
-  var place = function (id) {
+  // 11-29 Ping：一次可以扣 1～5 顆、同時叫出 1～5 隻（同一種王）。格子順序：中間先放，再往兩邊、後排
+  var SLOTS = [1, 0, 2, 3, 4];
+  var soulN = function () { var p = P(), n = Math.floor(Number(p && p.afkSoulN) || 1); return Math.max(1, Math.min(5, n)); };
+  var placeMany = function (id, n) { var first = null; for (var i = 0; i < n; i++) { var m = place(id, SLOTS[i]); if (m && !first) first = m; } return first; };
+  var place = function (id, idx) {
+    if (idx == null) idx = 1;
     var base = DB.mobs[id], B = W.__afkLore && W.__afkLore.boss;
     try { if (MB.test(id) && W.__afkMapBoss && W.__afkMapBoss.scaledFor) base = W.__afkMapBoss.scaledFor(id) || base; } catch (e) {}
     var m;
-    if (B && B.place) m = B.place(1, base, { mobId: id, _afkSoul: true });
+    if (B && B.place) m = B.place(idx, base, { mobId: id, _afkSoul: true });
     else {
       m = Object.assign(JSON.parse(JSON.stringify(base)), { mobId: id, _afkSoul: true });
-      mapState.mobs[1] = Object.assign(m, { curHp: m.hp, uid: uid(), _born: ++_mobBornSeq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
-      try { if (typeof applySherineBuff === 'function') applySherineBuff(1); } catch (e) {}
-      m = mapState.mobs[1]; try { if (m.hard && typeof initHardSkin === 'function') initHardSkin(m); } catch (e) {}
+      mapState.mobs[idx] = Object.assign(m, { curHp: m.hp, uid: uid(), _born: ++_mobBornSeq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
+      try { if (typeof applySherineBuff === 'function') applySherineBuff(idx); } catch (e) {}
+      m = mapState.mobs[idx]; try { if (m.hard && typeof initHardSkin === 'function') initHardSkin(m); } catch (e) {}
     }
     return m;
   };
@@ -163,10 +168,11 @@
   };
   // 連續挑戰（玩家 2026-11-02 19:23）：打倒後自動用下一顆同一個王的靈魂石，直到用完；扎爾那裡可以關掉
   var chainOn = function () { var p = P(); return !p || p.afkSoulChain !== false; };
-  var enter = function (bossId) {
+  var enter = function (bossId, want) {
     var p = P(), why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
-    var sid = PREFIX + bossId; if (!DB.mobs[bossId] || !take(sid, 1)) { sys('<span class="text-amber-300">背包裡沒有這顆靈魂石。</span>'); return false; }
-    try { if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(ROOM)) { give(sid, 1); return false; } } catch (e) {}
+    var sid = PREFIX + bossId, n = Math.max(1, Math.min(5, Math.floor(Number(want) || soulN()), countOf(sid)));
+    if (!DB.mobs[bossId] || !take(sid, n)) { sys('<span class="text-amber-300">背包裡沒有這顆靈魂石。</span>'); return false; }
+    try { if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(ROOM)) { give(sid, n); return false; } } catch (e) {}
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeWarehouseWindow === 'function') closeWarehouseWindow(); } catch (e) {}
     try { if (typeof saveSiegeBossHp === 'function') saveSiegeBossHp(); } catch (e) {}
@@ -175,11 +181,12 @@
     mapState.current = ROOM;
     mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null];
     mapState.targetIdx = -1; mapState.forceBoss = false;
-    var m = place(bossId);
-    run = { boss: bossId, from: from, uid: m && m.uid, done: false, t0: tk() };
-    p._afkSoulRun = { boss: bossId, from: from };
-    p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.used++;
-    sys('<span class="font-bold" style="color:#e879f9">靈魂石碎成了紫色的煙。煙散去的時候，' + esc(DB.mobs[bossId].n) + '（Lv' + DB.mobs[bossId].lv + '）就站在你面前——這裡只有你們兩個。</span>');
+    var m = placeMany(bossId, n);
+    run = { boss: bossId, from: from, uid: m && m.uid, n: n, done: false, t0: tk() };
+    p._afkSoulRun = { boss: bossId, from: from, n: n };
+    p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.used += n;
+    if (n > 1) sys('<span class="font-bold" style="color:#e879f9">' + n + ' 顆靈魂石一起碎成了紫色的煙。煙散去的時候，' + n + ' 隻' + esc(DB.mobs[bossId].n) + '（Lv' + DB.mobs[bossId].lv + '）把你團團圍住。</span>');
+    else sys('<span class="font-bold" style="color:#e879f9">靈魂石碎成了紫色的煙。煙散去的時候，' + esc(DB.mobs[bossId].n) + '（Lv' + DB.mobs[bossId].lv + '）就站在你面前——這裡只有你們兩個。</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { if (typeof auditReset === 'function') auditReset(); } catch (e) {}
     showBattle();
@@ -201,21 +208,22 @@
       if (p._afkSoulBench || p._afkSoulRun) { run = null; delete p._afkSoulRun; unbench(); }
       return;
     }
-    if (!run) { run = { boss: p._afkSoulRun && p._afkSoulRun.boss, from: (p._afkSoulRun && p._afkSoulRun.from) || HOME, done: false, t0: tk() }; }
+    if (!run) { run = { boss: p._afkSoulRun && p._afkSoulRun.boss, from: (p._afkSoulRun && p._afkSoulRun.from) || HOME, n: (p._afkSoulRun && p._afkSoulRun.n) || 1, done: false, t0: tk() }; }
     if (run.done || bossAlive()) return;
     run.done = true;
-    p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.won++;
+    p.afkSoulStats = p.afkSoulStats || { used: 0, won: 0 }; p.afkSoulStats.won += run.n || 1;
     var sid = PREFIX + run.boss, left = run.boss ? countOf(sid) : 0, r0 = run;
     if (chainOn() && left > 0 && DB.mobs[run.boss]) {
-      sys('<span class="text-yellow-300 font-bold">🏆 ' + esc(DB.mobs[run.boss].n) + ' 的魂魄散成了紫色的煙。</span>還有 ' + left + ' 顆它的靈魂石——3 秒後再叫出來。');
+      sys('<span class="text-yellow-300 font-bold">🏆 ' + esc(DB.mobs[run.boss].n) + ' 的魂魄散成了紫色的煙。</span>還有 ' + left + ' 顆它的靈魂石——3 秒後再叫' + (Math.min(r0.n || 1, left) > 1 ? ' ' + Math.min(r0.n || 1, left) + ' 隻' : '') + '出來。');
       setTimeout(function () {
         try {
           if (!inRoom() || run !== r0 || P().dead) return;
-          if (!take(sid, 1)) { leave(r0.from); return; }
+          var k = Math.min(r0.n || 1, countOf(sid));
+          if (!(k > 0) || !take(sid, k)) { leave(r0.from); return; }
           mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null]; mapState.targetIdx = -1;
-          var m = place(r0.boss); r0.uid = m && m.uid; r0.done = false;
-          var q = P(); q.afkSoulStats = q.afkSoulStats || { used: 0, won: 0 }; q.afkSoulStats.used++;
-          sys('<span class="font-bold" style="color:#e879f9">又一顆靈魂石碎成紫煙——' + esc(DB.mobs[r0.boss].n) + '再次站在你面前。（還剩 ' + countOf(sid) + ' 顆）</span>');
+          var m = placeMany(r0.boss, k); r0.uid = m && m.uid; r0.n = k; r0.done = false;
+          var q = P(); q.afkSoulStats = q.afkSoulStats || { used: 0, won: 0 }; q.afkSoulStats.used += k; if (q._afkSoulRun) q._afkSoulRun.n = k;
+          sys('<span class="font-bold" style="color:#e879f9">' + (k > 1 ? '又有 ' + k + ' 顆靈魂石碎成紫煙——' + k + ' 隻' : '又一顆靈魂石碎成紫煙——') + esc(DB.mobs[r0.boss].n) + '再次站在你面前。（還剩 ' + countOf(sid) + ' 顆）</span>');
           try { if (m && typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(m); } catch (e) {}
           try { renderMobs(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
         } catch (e) { console.warn('[AFK-soulstone] chain', e); }
@@ -270,11 +278,13 @@
     var d = DB.items[it.id], bid = d.soulBoss, m = DB.mobs[bid];
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return; }
     var p = P(), nAl = (p.allies || []).length;
-    var msg = '使用「' + d.n + '」？\n\n進入靈魂石訓練所，自己一個人挑戰 ' + m.n + '（Lv' + m.lv + '，HP ' + Number(m.hp || 0).toLocaleString() + '）。'
-      + (nAl ? '\n傭兵 ' + nAl + ' 人留在外面，打完或離開時回到隊伍。' : '') + '\n頭目的能力與掉落物跟原本相同；倒下或離開＝這次挑戰結束（靈魂石會用掉）。'
-      + (chainOn() && countOf(it.id) > 1 ? '\n\n你有 ' + countOf(it.id) + ' 顆：打倒後會自動用下一顆再打，直到用完（在扎爾那裡可以改成一次一顆）。' : '');
-    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '靈魂石', message: msg, align: 'left', okText: '進入訓練所', cancelText: '取消', onOk: function () { enter(bid); } });
-    else if (W.confirm(msg)) enter(bid);
+    var n = Math.min(soulN(), countOf(it.id));
+    var msg = '使用「' + d.n + '」' + (n > 1 ? '×' + n : '') + '？\n\n進入靈魂石訓練所，自己一個人挑戰 ' + (n > 1 ? n + ' 隻' : '') + m.n + '（Lv' + m.lv + '，每隻 HP ' + Number(m.hp || 0).toLocaleString() + '）。'
+      + '\n一次叫幾隻（1～5）可以在扎爾的「我的靈魂石」裡設定，現在是 ' + soulN() + ' 隻' + (n < soulN() ? '（你只有 ' + n + ' 顆）' : '') + '。'
+      + (nAl ? '\n傭兵 ' + nAl + ' 人留在外面，打完或離開時回到隊伍。' : '') + '\n頭目的能力與掉落物跟原本相同，每隻各自掉落；倒下或離開＝這次挑戰結束（這次扣的靈魂石都會用掉）。'
+      + (chainOn() && countOf(it.id) > n ? '\n\n你有 ' + countOf(it.id) + ' 顆：全部打倒後會自動再扣 ' + n + ' 顆再打，直到用完（在扎爾那裡可以關掉連續挑戰）。' : '');
+    if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '靈魂石', message: msg, align: 'left', okText: '進入訓練所', cancelText: '取消', onOk: function () { enter(bid, n); } });
+    else if (W.confirm(msg)) enter(bid, n);
   };
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
@@ -426,6 +436,9 @@
     var why = busy();
     if (ui.tab === 'mine') h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>連續挑戰：打倒後自動用下一顆同一個王的靈魂石，直到用完。</span>'
       + '<button type="button" class="btn zs-tab' + (chainOn() ? ' on' : '') + '" data-zs="chain:1">' + (chainOn() ? '開' : '關') + '</button></div>';
+    if (ui.tab === 'mine') { var sn = soulN(); h += '<div class="zs-say" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>一次叫幾隻：一次扣幾顆同一個王的靈魂石，同時叫出那麼多隻。</span><span style="display:flex;gap:4px">';
+      for (var qn = 1; qn <= 5; qn++) h += '<button type="button" class="btn zs-tab' + (sn === qn ? ' on' : '') + '" data-zs="num:' + qn + '">' + qn + '</button>';
+      h += '</span></div>'; }
     if (ui.tab === 'mine') {
       var list = mine();
       if (!list.length) h += '<div class="zs-empty">背包裡沒有靈魂石。Lv60 以上的怪物與頭目偶爾會掉，也可以在「製作」用碎片或失去光芒的傳說裝備換。</div>';
@@ -444,7 +457,7 @@
     } else {
       h += '<div class="zs-card zs-note">'
         + '‧遊戲原本的頭目（野外王、軍王、傲慢之塔與支配者、冰之女王、底比斯、提卡爾、日出之國…）與謀叛者的低語、哈汀的時空的頭目，以及王者系列（地圖王、副本王），各有一種靈魂石，共 <b>' + BOSSES.length + '</b> 種（四龍、世界事件、地區霸主沒有）。<br>'
-        + '‧使用＝進入<b>' + ROOM_N + '</b>，自己一個人挑戰那隻頭目；傭兵留在外面，打完或離開就歸隊。頭目的能力、掉落物跟原本一樣（訓練所裡不會再掉靈魂石）。<br>'
+        + '‧使用＝進入<b>' + ROOM_N + '</b>，自己一個人挑戰那隻頭目（「我的靈魂石」可以設定一次扣 1～5 顆、同時叫出 1～5 隻）；傭兵留在外面，打完或離開就歸隊。頭目的能力、掉落物跟原本一樣（訓練所裡不會再掉靈魂石）。<br>'
         + '‧打倒後 3 秒回到原本的地方；倒下或自己換地圖＝挑戰結束。<br>'
         + '‧取得：Lv' + RATE.minLv + ' 以上的怪物 ' + (RATE.stone * 100) + '% 掉隨機靈魂石、' + (RATE.shard * 100) + '% 掉靈魂石碎片；頭目 ' + (RATE.boss * 100) + '% 掉隨機靈魂石；王者系列（地圖王、副本王）' + (RATE.boss * 100) + '% 掉牠自己的靈魂石（攻城、時空裂痕、暗夢星迴不掉）。<br>'
         + '‧製作：碎片 ×' + COST.shard + '，或失去光芒的傳說裝備 ×' + COST.legend + '，各換一顆隨機靈魂石（全部 ' + BOSSES.length + ' 種平均抽，王者系列也抽得到）。'
@@ -457,6 +470,7 @@
       var v = b.getAttribute('data-zs'), k = v.slice(0, v.indexOf(':')), a = v.slice(v.indexOf(':') + 1);
       if (k === 'souls') { if (W.LineageClassUI) W.LineageClassUI.open('souls'); return; }
       if (k === 'tab') { ui.tab = a; render(div); return; }
+      if (k === 'num') { var pn = P(); pn.afkSoulN = Math.max(1, Math.min(5, Number(a) || 1)); try { saveGame(); } catch (e) {} render(div); return; }
       if (k === 'chain') { var pc = P(); pc.afkSoulChain = !chainOn(); try { saveGame(); } catch (e) {} render(div); return; }
       if (k === 'use') { var it = (P().inv || []).find(function (i) { return i && i.uid === a; }); if (it) ask(it); return; }
       if (k === 'shard') { craftShard(Number(a) || 1); try { renderTabs(true); } catch (e) {} render(div); return; }

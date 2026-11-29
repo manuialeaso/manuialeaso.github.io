@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-8f9c13d24f17",
+  "build": "giran-0.8.25-34cb7af3984f",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1548,8 +1548,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-soulstone.js?v=896cb9a333e0",
-      "sha256": "896cb9a333e0f17bed0ea02e23320e10a9a44622b12cb1fb47d5fe6fb65f7b2e",
+      "url": "afk-soulstone.js?v=1e139e90c02c",
+      "sha256": "1e139e90c02c67e51cf4632ce13923af7f2986e7b74ad755af56787ad7fadc6c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1793,8 +1793,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=87834d5b057f",
-      "sha256": "87834d5b057f2105ab16feb44642cd2ae854ab78a5fc6d9dc45e3e9f2ceb8ea1",
+      "url": "afk-wiki.js?v=268cd22a97dc",
+      "sha256": "268cd22a97dcf856aa38102f941008cbce5052d1f1498b20dffdf4a1153b8c46",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1959,7 +1959,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "b7d811db6930fc1af40f8d7cb4ad711dc7caf39d54ad819be8277fc165e30712",
+      "sha256": "77bde3e65e2c32c559c0118ae58dec3561225fcd9f61d4701deeb8894cb42845",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1969,7 +1969,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "455c9bed9ff039886b78e40f1cc3823800a588b6e74fb7cbd3480f442a520dff",
+      "sha256": "0d75c6a1b494d1c3c5bc7fadbb8033e2376c1fdafb783d86f7ed49e0ffe73f63",
       "type": "text/html; charset=utf-8"
     },
     {
