@@ -257,15 +257,18 @@ window.TwistedSpace = (() => {
 
 // ── 11-30 Ping：效能（目標 30 幀以上）──
 //   ‧扭亂時空的王出場動畫最多每 5 秒播一次（扣血、暈眩照常）
-//   ‧同時播放的法術特效、死亡特效設上限：最近 0.7 秒內已經開始 5 個法術特效／4 個死亡特效，就跳過新的（只是不畫，傷害照算）
+//   ‧同時播放的法術特效、死亡特效、飄字、噴血設上限：最近 0.7 秒內已經開始的數量到上限，就跳過新的（只是不畫，傷害照算）
 (() => {
-  const W = window, WIN = 700, LIM = {spell:5, kill:4}, win = {spell:[], kill:[]};
+  const W = window, WIN = 700, LIM = {spell:5, kill:4, num:10, numBig:8, blood:8}, win = {spell:[], kill:[], num:[], numBig:[], blood:[]};
   const allow = k => { const t = performance.now(), a = win[k]; while (a.length && t - a[0] > WIN) a.shift(); if (a.length >= LIM[k]) return false; a.push(t); return true; };
   const rebind = n => { try { (0, eval)(n + ' = window.' + n); } catch (e) {} };
   const wrap = (n, f) => { const o = W[n]; if (typeof o !== 'function' || o.__fxCap) return; const g = f(o); g.__fxCap = true; W[n] = g; rebind(n); };
   wrap('playSpellFx', o => function () { if (!allow('spell')) return; return o.apply(this, arguments); });
   wrap('playSelfFx', o => function () { if (!allow('spell')) return; return o.apply(this, arguments); });
   wrap('vfxKill', o => function (mob) { if (!allow('kill')) { try { W.__dimMapHit?.(mob, mob && mob.justHit); } catch (e) {} return; } return o.apply(this, arguments); });
+  // 飄字傷害與噴血粒子：同樣最近 0.7 秒內的數量設上限（一般數字 10、爆擊／重擊 8、噴血 8）
+  wrap('_vfxNumber', o => function (x, y, dmg, ele, big) { if (!allow(big === 'crit' || big === 'heavy' ? 'numBig' : 'num')) return; return o.apply(this, arguments); });
+  wrap('_vfxBlood', o => function () { if (!allow('blood')) return; return o.apply(this, arguments); });
   let lastEntry = -1e9;
   wrap('vfxBossEntrance', o => function () {
     if (W.TwistedSpace?.here()) { const t = performance.now(); if (t - lastEntry < 5000) return; lastEntry = t; }
