@@ -272,7 +272,7 @@
   var inDragon = function () { try { var R = W.__afkRiftDg && W.__afkRiftDg.run(); if (R && R.id === 'dragons') return true; } catch (e) {} var s = S(); return !!s.antharas; };
   var isDragon = function (m) { return !!(m && /安塔瑞斯|法利昂|林德拜爾|巴拉卡斯/.test(m.n || '')); };
   W.__afkDimRelic = {
-    LIST: LIST, BY: BY, SETS: SETS, ULT: ULT, fx: fx,
+    LIST: LIST, BY: BY, SETS: SETS, ULT: ULT, fx: fx, rowOf: function (it) { return rowOf(it); },
     dragonTier: function () { return inDragon() ? dragonTier() : -1; },
     roomCut: function () { var t = inDragon() ? dragonTier() : -1; return t >= 3 ? 0.75 : t === 2 ? 0.5 : t === 1 ? 0.3 : 0; },
     ignoreArmor: function () { return inDragon() && dragonTier() >= 0; },
@@ -720,10 +720,11 @@
   var VIEW = { tab: 'mine', slot: '' };
   // 分頁：上排是次元遺物本身，下排是其他裂縫裝備
   var TABS = [
-    ['次元遺物', [['mine', '我的次元遺物'], ['craft', '製作'], ['sets', '套裝與遺物絕技'], ['synth', '材料合成']]],
+    ['次元遺物', [['mine', '我的次元遺物'], ['craft', '製作'], ['sets', '套裝與遺物絕技'], ['synth', '材料合成'], ['affix', '詞綴提升']]],
     ['裂縫裝備', [['lib', '次元支配'], ['ref', '裂縫淬鍊'], ['phantom', '幻聖紋'], ['horn', '阿納金的號角'], ['dragon', '次元時空'], ['sherine', '席琳界約']]]
   ];
   var TAB_INFO = {
+    affix: ['解放、提升次元遺物的第二詞綴與第三詞綴。', '解放：第二詞綴要破碎詞綴的精華 100、第三詞綴要詞綴期望精華 100。之後一步步提升到 +5、+10、昇華支配、昇華支配 +5，詞綴繼承的特效改用原遺物在那個階段的版本。', ['afk_affix_shard_ess', 'afk_affix_hope_ess', 'afk_affix_shard', 'afk_affix_hope', BLOOD, XCRY, MERGE]],
     mine: ['強化、重抽你身上與背包裡的次元遺物。', '強化用異化星塵，失敗不降級、不扣材料；強化到 +3 另外要時光之鏡 1 個、+5 要 5 個。+3 隨機得到一種套裝，+5 隨機得到一招遺物絕技；+3 的套裝不喜歡可以用時光之鏡 1 個重抽（遺物絕技不能重抽）。', [DUST, TMIR]],
     craft: ['把一件「至高的支配」遺物做成次元遺物：同一件遺物，強化、昇華、詞綴、屬性、符文孔、縫天★全部保留，「至高的支配」換成「次元」。', '① 選一件至高的支配遺物（武器要先在「次元支配」分頁解放）　② 選一個主題（決定 +1、+2、+4 的特效與台詞）。每件異化次元結晶 ' + COST.craft + '。舊版（大小傷 5／5）的次元遺物保留，但不能再做新的。', [XCRY]],
     sets: ['次元遺物 +3 與 +5 會抽到的效果一覽。', '套裝看同一套的件數生效；遺物絕技每個部位類別各有一組可以抽。', []],
@@ -746,6 +747,7 @@
     var ml = info[2].filter(function (id) { return DB.items[id]; });
     if (ml.length) h += '<div style="margin-bottom:10px">' + K.matBar(ml) + '</div>';
     if (VIEW.tab === 'sherine') { K.repaint(box,h);if(W.LineageSherineForge)W.LineageSherineForge.mount(box);return; }
+    if (VIEW.tab === 'affix') { h += W.__afkAffixUp ? W.__afkAffixUp.html() : '<div class="ax-desc">詞綴提升目前關閉。</div>'; K.repaint(box, h); return; }
     if (VIEW.tab === 'mine') {
       var eqd = equipped(p), mine = eqd.concat(inv().filter(function (x) { return x && rowOf(x); }));
       if (!mine.length) h += '<div class="ax-row off"><div class="ax-main"><div class="ax-desc">你還沒有次元遺物。到「製作」分頁，用一件 +0 遺物＋異化次元結晶 ' + COST.craft + ' 做第一件。</div></div><div class="ax-act"><button type="button" data-dr="tab:craft">去製作</button></div></div>';
@@ -833,6 +835,7 @@
     var box = document.createElement('div'); box.className = 'afk-ax'; box.id = 'afk-dimr'; div.appendChild(box); paint(div);
     if (!div.__afkDimrBound) { div.__afkDimrBound = true; div.addEventListener('click', async function (ev) {
       var b = ev.target.closest('[data-dr]'); if (!b || b.disabled || !div.querySelector('#afk-dimr')) return; var k = (b.getAttribute('data-dr') || '').split(':');
+      if (k[0] === 'af') { if (W.__afkAffixUp) W.__afkAffixUp.act(k.slice(1)); paint(div); return; }
       if (k[0] === 'tab') VIEW.tab = k[1]; else if (k[0] === 'src') VIEW.src = k[1]; else if (k[0] === 'mk') craft(k[1], k[2]); else if (k[0] === 'en') enhance(k[1]);
       else if (k[0] === 'rs') reroll(k[1], 'set'); else if (k[0] === 'dv') evolveDragon(k[1]); else if (k[0] === 'sy') synth(+k[1]); else if (k[0] === 'mg') mergeSynth(+k[1]); else if (k[0] === 'ls') lstoneSwap(+k[1]); else if (k[0] === 'lib') liberate(); else if (k[0] === 'len') libEnhance(); else if (k[0] === 'horn') hornUp(); else if (k[0] === 'pk') pickStone(k[1]); else if (k[0] === 'rr') await riftRefine(k[1]); else if (k[0] === 'soul') soulMem(); else if (k[0] === 'ph') phantomUp();
       paint(div);

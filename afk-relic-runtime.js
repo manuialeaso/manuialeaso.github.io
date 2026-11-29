@@ -78,6 +78,16 @@
       var e = actor.eq[k]; if (!e || e._relicVirtual) return;
       var d = DB.items[e.id], data=W.__afkRelicData||W.__afkRelicPlus; if (!d && data) { data.ensure(e.id); d = DB.items[e.id]; }
       var s = sourceInfo(e.id, d, e); if (s && (!selected[s.key] || selected[s.key].stage < s.stage || selected[s.key].stage === s.stage && selected[s.key].n < s.n)) selected[s.key] = s;
+      // 11-30（afk-affixup）：第二／第三詞綴提升到 +5 以上 → 繼承的那件遺物照那個階段算分段效果（跟自己身上同一件比，取高的）
+      try {
+        [[d && d.relicFx, d && d.relicFxStage], [d && d.relicFx3, d && d.relicFx3Stage]].forEach(function (x) {
+          var fk = x[0], st = x[1] | 0; if (!fk || st < 2 || !byKey[fk] || !data || !data.buildDef) return;
+          var mx = 15; try { var bd = DB.items[fk]; mx = bd && bd.type === 'acc' ? 10 : 15; } catch (e2) {}
+          var a = st === 2 ? [5, null] : st === 3 ? [10, null] : st === 4 ? [mx, 0] : [mx, 5];
+          var dd = data.buildDef(fk, a[0], null, a[1], null, null), si = sourceInfo(fk, dd, e);
+          if (si && (!selected[si.key] || selected[si.key].stage < si.stage)) selected[si.key] = si;
+        });
+      } catch (e3) {}
     });
     if (isGM(actor)) catalog.forEach(function (c) {
       var d = ultimate(c.key); if (d) selected[c.key] = sourceInfo(c.key, d, { id: c.key, en: 0, _relicProjection: true });

@@ -37,7 +37,7 @@
 
   var MAX = 15;
   var REG_KEY = 'afk_relicplus_ids';
-  var ID_RE = /(?:relic_|wpn_)[a-z0-9_]+~r\d{1,2}(?:~(?:relic_|wpn_)[a-z0-9_]+)?(?:~a\d)?(?:~e\d)?(?:~g(?:relic_|wpn_)[a-z0-9_]+)?/g;
+  var ID_RE = /(?:relic_|wpn_)[a-z0-9_]+~r\d{1,2}(?:~(?:relic_|wpn_)[a-z0-9_]+)?(?:~a\d)?(?:~e\d)?(?:~g(?:relic_|wpn_)[a-z0-9_]+)?(?:~u\d\d)?/g;
   var WHITE = ['hit', 'dmgBonus', 'bowHit', 'bowDmg', 'magicHit', 'mdmg', 'extraDmg', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'mr', 'dr', 'extraMp'];   // 武器每 +3 各 +1（HP/MP 恢復另有規則）
   var RATE_TOP = /^(comboRate|pierceChance|procRateBase|dblStrikeRate|missGrazeRate|heavyRatePct|windSpellProcRate|procFireSkillRate|procPoisonRate)$/;
   // +10 繼承特效時「不算特效」的欄位（基本數值、武器型態、說明文字…）
@@ -54,7 +54,7 @@
   var ASC_RES = 2, FX_RES = 3, CHASE_FX = 2.5;
   // 沒有可繼承的特效：武器給追擊 2.5%（11-18 18:24）；防具、飾品照舊四屬性抗性 +3（全身都給追擊會疊到 30～40%，只限武器）
   var noFx = function (d) { if (d.type === 'wpn') d.relicChase = (Number(d.relicChase) || 0) + CHASE_FX; else RES4.forEach(function (f) { d[f] = (Number(d[f]) || 0) + FX_RES; }); };
-  var mechTxt = function (k) { try { return W2().__afkRelicMechTxt(k) || ''; } catch (e) { return ''; } }; var W2 = function () { return window; };
+  var mechTxt = function (k, st) { try { return W2().__afkRelicMechTxt(k, st) || ''; } catch (e) { return ''; } }; var W2 = function () { return window; };
   var noFxTxt = function (d) { return d && d.type === 'wpn' ? '追擊 2.5%' : '四屬性抗性 +3'; };   // 玩家 2026-10-25 抗性下修：昇華每 +1 四抗 +2；第二、第三詞綴保底四抗 +3（全身昇華 +5 約 500）
   var KIND_OK = function (d) { return !!(d && isRelic(d) && !d.gmOnly && !d.relicNoStack && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'doll'].indexOf(d.slot) < 0); };   // 寵物的武器、盔甲遺物也能合成、昇華（Ping 11-15）
   var PET_SLOT = { petwpn: 1, petarm: 1 };
@@ -106,9 +106,11 @@
     return out;
   }
   var parseId = function (id) {
-    var m = /^((?:relic_|wpn_)[a-z0-9_]+)~r(\d{1,2})(?:~((?:relic_|wpn_)[a-z0-9_]+))?(?:~a(\d))?(?:~e(\d))?(?:~g((?:relic_|wpn_)[a-z0-9_]+))?$/.exec(String(id || ''));
+    var m = /^((?:relic_|wpn_)[a-z0-9_]+)~r(\d{1,2})(?:~((?:relic_|wpn_)[a-z0-9_]+))?(?:~a(\d))?(?:~e(\d))?(?:~g((?:relic_|wpn_)[a-z0-9_]+))?(?:~u(\d)(\d))?$/.exec(String(id || ''));
     if (!m) return null;
-    return { base: m[1], n: Math.min(MAX, parseInt(m[2], 10)), fx: m[3] || null, asc: m[4] != null ? Math.min(5, parseInt(m[4], 10)) : null, evo: m[5] != null ? parseInt(m[5], 10) : null, fx3: m[6] || null };
+    // 11-30：~uXY＝第二、第三詞綴的提升階段（0 未解放、1 已解放 +0、2 +5、3 +10、4 昇華支配、5 昇華支配 +5；afk-affixup）
+    return { base: m[1], n: Math.min(MAX, parseInt(m[2], 10)), fx: m[3] || null, asc: m[4] != null ? Math.min(5, parseInt(m[4], 10)) : null, evo: m[5] != null ? parseInt(m[5], 10) : null, fx3: m[6] || null,
+      u2: m[7] != null ? Math.min(5, parseInt(m[7], 10)) : 0, u3: m[8] != null ? Math.min(5, parseInt(m[8], 10)) : 0 };
   };
   var baseOf = function (id) { var p = parseId(id); return p ? p.base : id; };
   var levelOf = function (id) { var p = parseId(id); return p ? p.n : 0; };
@@ -116,7 +118,7 @@
   var ascOf = function (id) { var p = parseId(id); return p ? p.asc : null; };
   var evoOf = function (id) { var p = parseId(id); return p ? p.evo : null; };
   var fx3Of = function (id) { var p = parseId(id); return p ? p.fx3 : null; };
-  var makeId = function (base, n, fx, asc, evo, fx3) { return n <= 0 ? base : base + '~r' + n + (fx ? '~' + fx : '') + (asc != null ? '~a' + asc : '') + (evo != null && asc === 5 ? '~e' + evo : '') + (fx3 && evo != null && asc === 5 ? '~g' + fx3 : ''); };
+  var makeId = function (base, n, fx, asc, evo, fx3, u2, u3) { if (n <= 0) return base; var id = base + '~r' + n + (fx ? '~' + fx : '') + (asc != null ? '~a' + asc : '') + (evo != null && asc === 5 ? '~e' + evo : '') + (fx3 && evo != null && asc === 5 ? '~g' + fx3 : ''); u2 = fx ? (u2 | 0) : 0; u3 = (fx3 && evo != null && asc === 5) ? (u3 | 0) : 0; if (u2 || u3) id += '~u' + Math.min(5, u2) + Math.min(5, u3); return id; };
   // 至高的支配（昇華支配 +5 進化）：8 種特效，9＝遺物・司祭苦行套裝（全部 8 種）
   var EVO = [null, '克特套裝', '死亡騎士套裝', '惡魔套裝', '四大軍王套裝', '真．冥皇套裝', '全能力 +30', '面板能力 +50', '四屬性抗性 +100', '全部八種特效'];
   // 武器的至高的支配（玩家 2026-10-27 二改）：不給八種特效，進化時直接附上第三詞綴（10/25 的第三詞綴規則）
@@ -126,8 +128,32 @@
   var isWpnBase = function (base) { var d = DB.items[base]; return !!(d && d.type === 'wpn'); };
   var catOf = function (id) { try { return equipCatKey(id, DB.items[id]); } catch (e) { return null; } };
 
+  // ── 11-30 詞綴提升（afk-affixup）：第二／第三詞綴照原遺物在某個強化階段的版本繼承 ──
+  //   階段 0、1＝原遺物 +0（原規則）；2＝+5；3＝+10；4＝昇華支配；5＝昇華支配 +5。
+  //   強化、昇華的「基本成長」（大小傷、白字、AC、MR、全屬性、四抗、HP/MP 恢復）不跟著過來，只拿特效和分段效果。
+  var GROWTH = new Set(['dmgS', 'dmgL', 'ac', 'mr', 'er', 'dr', 'hpR', 'mpR', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'resFire', 'resWater', 'resWind', 'resEarth', 'relicBleedBonus', 'petDmg', 'petHit', 'petAc', 'petMr', 'petDmgReduce']);
+  var STAGE_N = ['+0', '+0', '+5', '+10', '昇華支配', '昇華支配 +5'];
+  var stageArgs = function (fx, st) { var mx = maxOf(fx); return st <= 1 ? null : st === 2 ? [5, null] : st === 3 ? [10, null] : st === 4 ? [mx, 0] : [mx, 5]; };
+  var tierDonor = function (fx, st, orig) {
+    var a = stageArgs(fx, st); if (!a || !KIND_OK(DB.items[fx])) return { d: orig, txt: '' };
+    var t; try { t = buildDef(fx, a[0], null, a[1], null, null); } catch (e) { return { d: orig, txt: '' }; }
+    var out = {};
+    Object.keys(t).forEach(function (k) { if (GROWTH.has(k) && !(k in orig)) return; out[k] = t[k]; });
+    var bd = String(orig.d || ''), td = String(t.d || ''), txt = td.indexOf(bd) === 0 ? td.slice(bd.length).split(' 〔遺物合成')[0].trim() : '';
+    return { d: out, txt: txt };
+  };
+  // 宿主本身已經有分段命中效果（rfx）時，詞綴帶來的分段命中效果併進去（不覆蓋）
+  var mergeRfx = function (d, t) {
+    if (!t || !t.rfx || !d.rfx || d.rfx === t.rfx) return;
+    (t.rfx.hit || []).forEach(function (h) { d.rfx.hit.push(clone(h)); });
+    Object.keys(t.rfx.dmg || {}).forEach(function (k) { if (!(k in d.rfx.dmg)) d.rfx.dmg[k] = clone(t.rfx.dmg[k]); });
+    Object.keys(t.rfx).forEach(function (k) { if (k !== 'hit' && k !== 'dmg' && !(k in d.rfx)) d.rfx[k] = clone(t.rfx[k]); });
+  };
+  var mechStage = function (st) { return st >= 5 ? 4 : st === 4 ? 3 : st === 3 ? 2 : 1; };
+
   // ── 衍生物品定義 ──
-  function buildDef(base, n, fx, asc, evo, fx3) {
+  function buildDef(base, n, fx, asc, evo, fx3, u2, u3) {
+    u2 = u2 | 0; u3 = u3 | 0;
     var b = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.originalBase(base)) || DB.items[base];
     var d = clone(b);
     d.relicBase = base; d.relicPlus = n; d.relicFx = fx || null; d.relicAsc = (asc != null) ? asc : null; d.relicEvo = (evo != null && asc === 5) ? evo : null;
@@ -182,7 +208,10 @@
       // Inheritance uses the original base effect. Runtime metadata and the
       // donor's upgraded stage must never become effects on the recipient.
       var donor = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.originalBase(fx)) || DB.items[fx];
-      var fields = inheritEffects(d, b, donor); fields = fields.concat(inheritMix(d, b, fx, donor)); var copied = fields.length;
+      var tf = tierDonor(fx, u2, donor), hadRfx = !!d.rfx;
+      var fields = inheritEffects(d, b, tf.d); fields = fields.concat(inheritMix(d, b, fx, donor)); var copied = fields.length;
+      if (hadRfx) mergeRfx(d, tf.d);
+      if (u2) { d.relicFxStage = u2; d.relicFxMechS = mechStage(u2); d.relicFxTierTxt = copied ? tf.txt.replace(/\u200b/g, '') : ''; }
       if (copied) inherited.push({key:fx,fields:fields});
       // 抽到沒有特效的遺物，或抽到的特效跟本身完全重複（例如兩把都只有出血）→ 改給四屬性抗性 +3，避免「繼承了卻什麼都沒有」
       // 11-21（Ping 選 B）：抽到原本沒特效、但有新機制的遺物 → 繼承它的新機制（強化 +5 那一階），不再給保底
@@ -193,7 +222,10 @@
     var fx3Name = '', fx3Res = false;
     if (fx3 && DB.items[fx3]) {
       var donor3 = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.originalBase(fx3)) || DB.items[fx3];
-      var fields3 = inheritEffects(d, b, donor3); fields3 = fields3.concat(inheritMix(d, b, fx3, donor3)); var copied3 = fields3.length;
+      var tf3 = tierDonor(fx3, u3, donor3), hadRfx3 = !!d.rfx;
+      var fields3 = inheritEffects(d, b, tf3.d); fields3 = fields3.concat(inheritMix(d, b, fx3, donor3)); var copied3 = fields3.length;
+      if (hadRfx3) mergeRfx(d, tf3.d);
+      if (u3) { d.relicFx3Stage = u3; d.relicFx3MechS = mechStage(u3); d.relicFx3TierTxt = copied3 ? tf3.txt.replace(/\u200b/g, '') : ''; }
       if (copied3) inherited.push({key:fx3,fields:fields3});
       var fx3Mech = false; if (!copied3) { if (window.__afkRelicMechHas && window.__afkRelicMechHas(fx3)) { d.relicFx3Mech = fx3; fx3Mech = true; } else { noFx(d); fx3Res = true; } }
       fx3Name = donor3.n; d.relicFx3 = fx3;
@@ -214,8 +246,11 @@
         RES4.forEach(function (f) { d[f] = (Number(d[f]) || 0) + ASC_RES * A; });   // 玩家 2026-10-25：每 +1 四抗 +10 → +2
       }
     }
-    d.d = (d.d || b.d || '') + ' 〔遺物合成 +' + n + '〕' + (asc != null ? '〔昇華支配 +' + asc + '〕' : '') + (fxName ? (d.relicFxMech ? '〔第二詞綴：繼承「' + fxName + '」：' + mechTxt(d.relicFxMech) + '〕' : d.relicFxRes ? '〔第二詞綴：抽到「' + fxName + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第二詞綴：繼承「' + fxName + '」的特效〕') : '') + (asc != null && asc >= 5 ? (d.relicEvo != null ? (EVO[d.relicEvo] ? '〔至高的支配：' + EVO[d.relicEvo] + '〕' : '〔至高的支配〕') : '〔可進化：至高的支配〕') : '');
-    if (fx3Name) d.d += fx3Mech ? '〔第三詞綴：繼承「' + fx3Name + '」：' + mechTxt(d.relicFx3Mech) + '〕' : fx3Res ? '〔第三詞綴：抽到「' + fx3Name + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第三詞綴：繼承「' + fx3Name + '」的特效〕';
+    d.d = (d.d || b.d || '') + ' 〔遺物合成 +' + n + '〕' + (asc != null ? '〔昇華支配 +' + asc + '〕' : '') + (fxName ? (d.relicFxMech ? '〔第二詞綴：繼承「' + fxName + '」：' + mechTxt(d.relicFxMech, d.relicFxMechS) + '〕' : d.relicFxRes ? '〔第二詞綴：抽到「' + fxName + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第二詞綴：繼承「' + fxName + '」的特效〕') : '') + (asc != null && asc >= 5 ? (d.relicEvo != null ? (EVO[d.relicEvo] ? '〔至高的支配：' + EVO[d.relicEvo] + '〕' : '〔至高的支配〕') : '〔可進化：至高的支配〕') : '');
+    if (fx3Name) d.d += fx3Mech ? '〔第三詞綴：繼承「' + fx3Name + '」：' + mechTxt(d.relicFx3Mech, d.relicFx3MechS) + '〕' : fx3Res ? '〔第三詞綴：抽到「' + fx3Name + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第三詞綴：繼承「' + fx3Name + '」的特效〕';
+    // 11-30：詞綴提升的階段寫進說明
+    var stg = function (lab, st, tt) { if (!st) return; var nm = st === 1 ? '已解放（+0）' : '已提升到 ' + STAGE_N[st]; d.d = d.d.replace('〔' + lab + '：', '〔' + lab + '（' + nm + '）：'); if (tt) d.d += '〔' + lab + ' ' + STAGE_N[st] + ' 分段效果：' + tt + '〕'; };
+    stg('第二詞綴', u2, d.relicFxTierTxt); stg('第三詞綴', u3, d.relicFx3TierTxt);
     if (d.fxResonance) d.d += '〔繼承：共鳴（機率減半）〕';
     if (d.fxMagicStrike) d.d += '〔繼承：魔擊（機率減半）〕';
     return d;
@@ -230,7 +265,7 @@
     if (p.fx && !DB.items[p.fx]) p.fx = null;
     // Identity belongs to the save; combat definitions belong to the toggle.
     // Never rewrite the instance ID or affixes when temporarily disabling it.
-    var def = on ? buildDef(p.base, p.n, p.fx, p.asc, p.evo, p.fx3) : buildDef(p.base, 0, null, null, null);
+    var def = on ? buildDef(p.base, p.n, p.fx, p.asc, p.evo, p.fx3, p.u2, p.u3) : buildDef(p.base, 0, null, null, null);
     if (!on) def.d = (def.d || '').replace(/ 〔遺物合成 \+0〕$/, '');
     Object.defineProperty(def, '_relicDataEnabled', { value: on, configurable: true });
     Object.defineProperty(DB.items, id, { value: def, writable: true, configurable: true, enumerable: false });
@@ -349,8 +384,9 @@
               if (!dd) return;
               tail = '的特效（原遺物說明：' + esc(dd) + '）〕';
             }
+            var nmRe = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             ['第二詞綴', '第三詞綴'].forEach(function (lab) {
-              r = r.split('〔' + lab + '：繼承「' + nm + '」的特效〕').join('〔' + lab + '：繼承「' + nm + '」' + tail);
+              r = r.replace(new RegExp('〔' + lab + '((?:（[^）]*）)?)：繼承「' + nmRe + '」的特效〕', 'g'), function (_, st) { return '〔' + lab + st + '：繼承「' + nm + '」' + tail; });
             });
           });
         } catch (e) {}
@@ -475,7 +511,7 @@
   function matGroup(g, lv) { return groups(true).filter(function (x) { return x.base === g.base && x.n === lv && x.asc == null && x.key !== g.key; }).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null; }
   var keyOf = function (it) {
     var base = baseOf(it.id), n = levelOf(it.id), asc = ascOf(it.id), evo = evoOf(it.id);
-    return base + '|' + n + '|' + (fxOf(it.id) || '') + '|' + (asc != null ? asc : '') + '|' + (evo != null ? evo : '') + '|' + (fx3Of(it.id) || '');
+    return base + '|' + n + '|' + (fxOf(it.id) || '') + '|' + (asc != null ? asc : '') + '|' + (evo != null ? evo : '') + '|' + (fx3Of(it.id) || '') + (/~u\d\d$/.test(it.id) ? '|' + it.id.slice(-2) : '');
   };
   // 身上裝備中、沒有鎖定的遺物（玩家 2026-10-27：裝備在身上的也要能直接強化，而且排前面）
   // 穿在身上的遺物：你自己、傭兵、寵物（寵物武器、盔甲）都算（Ping 11-15：傭兵身上的箭筒、寵物裝備原本找不到）
@@ -1815,7 +1851,7 @@
     var pool = donorsFor(g.base).filter(function (id) { return id !== g.fx && id !== g.fx3 && !/~/.test(id); });
     if (!pool.length) return { ok: false, msg: '沒有可以繼承的遺物。' };
     var fx3 = pool[Math.floor(Math.random() * pool.length)];
-    var newId = makeId(g.base, g.n, g.fx, 5, g.evo, fx3);
+    var gu = /\|(\d)(\d)$/.exec(g.key || ''); var newId = makeId(g.base, g.n, g.fx, 5, g.evo, fx3, gu ? +gu[1] : 0, 0);   // 11-30：重抽第三詞綴＝它的提升階段歸零，第二詞綴的階段保留
     if (!ensure(newId)) return { ok: false, msg: '無法建立第三詞綴資料。' };
     var undo = snapInv();
     if (!TS_MATS.every(function (id) { return takeId(id, 1); }) || !takeId('afk_dark_stardust', FX3_COST.stardust)) { undo(); return { ok: false, msg: '背包資料變動，什麼都沒有改變。' }; }

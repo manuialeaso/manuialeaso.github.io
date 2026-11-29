@@ -842,7 +842,7 @@
       }
       var hf = s >= 2 ? hunterAffix(b, q.fx) : null; if (hf) add({ hunt: hf, affix: 1 }, null, Math.min(4, s), d, slot);
       // 11-21（Ping 選 B）：第二、第三詞綴抽到原本沒特效、但有新機制的遺物 → 帶它的新機制（強化 +5 那一階）
-      (W.__afkRelicMechAllTest ? [d.relicFx, d.relicFx3] : [d.relicFxMech, d.relicFx3Mech]).forEach(function (k) {   /* AllTest＝內部評估做法 C 用，遊戲內不開 */ if (!k || !M[k] || k === b) return; var dd = Object.create(d); dd._b = k; add(M[k], scale(M[k].v[0], (TMUL[k] || 1.15) / 1.15), 1, dd, slot); });
+      (W.__afkRelicMechAllTest ? [d.relicFx, d.relicFx3] : [d.relicFxMech, d.relicFx3Mech]).forEach(function (k) {   /* AllTest＝內部評估做法 C 用，遊戲內不開 */ if (!k || !M[k] || k === b) return; var dd = Object.create(d); dd._b = k; var st = Math.max(1, Math.min(M[k].v.length, (k === d.relicFx3Mech ? d.relicFx3MechS : d.relicFxMechS) || 1)); /* 11-30：詞綴提升到 +10／昇華支配／昇華支配 +5 → 第二～四階（afk-affixup） */ add(M[k], scale(M[k].v[st - 1], (TMUL[k] || 1.15) / 1.15), st, dd, slot); });
       if (s >= 4 && CATKEY[b]) add({ cat: CAT[CATKEY[b]] }, null, s, d, slot);
       if (s === 3 && CATKEY[b] && CAT[CATKEY[b]].asc) add({ cat: CAT[CATKEY[b]] }, null, s, d, slot);   /* 11-21：昇華 +5（s4）上一行已加過，避免重複 */
     };
@@ -1085,6 +1085,6 @@
   W.addEventListener('load', function () { setTimeout(init, 0); setTimeout(function () { hookHeal(); hookEco(); rebuild(); }, 800); });
   W.__afkRelicMechHas = function (k) { return !!M[k]; };
   W.__afkRelicMechTxtS = function (k, st) { var h = M[k]; if (!h || !(st >= 1)) return ''; try { return h.t(scale(h.v[Math.min(st, h.v.length) - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
-  W.__afkRelicMechTxt = function (k) { var h = M[k]; if (!h) return ''; try { return h.t(scale(h.v[0], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
+  W.__afkRelicMechTxt = function (k, st) { var h = M[k]; if (!h) return ''; st = Math.max(1, Math.min(h.v.length, st || 1)); try { return h.t(scale(h.v[st - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };   // 11-30：第二個參數＝詞綴提升後的階（afk-affixup）
   W.__afkRelicMech = { M: M, ECHO: ECHO, HUNT: HUNT, CAT: CAT, CATKEY: CATKEY, TMUL: TMUL, SRCF: SRCF, collect: collect, textFor: textFor, hunterAffix: hunterAffix, tier: tier, _dealt: dealt, _taken: taken, _tick: tick, _kill: kill, _death: death, init: init, scale: scale, bump: function () { GEN++; } };
 })();

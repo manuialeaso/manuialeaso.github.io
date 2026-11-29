@@ -260,6 +260,7 @@
   W.__afkTaken = function (ent, dmg, mob, kind) {
     if (!(dmg > 0)) return dmg;
     if (mob?._twisted) { dmg = W.TwistedSpace.monsterDamage(mob,dmg); try { if (W.TwistedSpace.onHit) W.TwistedSpace.onHit(ent, mob, kind); } catch (e) {} }   // 11-26 Ping：扭亂時空一般怪命中暈眩
+    else if (mob && W.TwistedSpace?.gdHere?.()) { try { W.TwistedSpace.onHit(ent, mob, kind); } catch (e) {} }   // 11-30 Ping：GD之子的期待也會被打暈
     var m = multFor(ent, mob, kind), v;
     if (typeof W.__afkArtsTaken === 'function') v = W.__afkArtsTaken(ent, dmg, mob, kind, m);   // 百分比減傷合計最多 75%（在技藝那邊一起夾）
     else v = dmg * Math.max(0.25, m);

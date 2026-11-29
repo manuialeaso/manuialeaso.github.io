@@ -234,6 +234,18 @@
   // 不管用什麼方式出場（自然出怪、傳送控制戒指、王房、變身成下一階…），只要場上出現沒放過衝擊的王就放一次
   var scanBossEntry = function () {
     try {
+      // 11-30 Ping：GD之子的期待——每隻王出場扣全隊最大 HP 10%、暈 3 秒，連續出場最多扣到剩 50%（取代這裡原本的裂痕出場衝擊）
+      if (window.TwistedSpace && TwistedSpace.gdHere && TwistedSpace.gdHere()) {
+        var gms = mapState.mobs || [];
+        for (var gi = 0; gi < gms.length; gi++) {
+          var gm = gms[gi];
+          if (!gm || !gm.boss || gm._dead || !(gm.curHp > 0) || gm._afkEntryBlast || gm.race === '血盟' || gm.race === '建築') continue;
+          gm._afkEntryBlast = true;
+          bossEntryBlast(gm, TwistedSpace.R3.entryPct, TwistedSpace.R3.gdEntryFloor);
+          TwistedSpace.bossEntryStun(gm);
+        }
+        return;
+      }
       if (!dreamOn() || siege()) return;
       if (typeof window.__afkGraceOn === 'function' && window.__afkGraceOn()) return;   // 開場保護中：衝擊延到保護結束（afk-bossrules）
       var ms = mapState.mobs || [], ring = !!mapState._afkRingBoss, any = false;
@@ -262,7 +274,7 @@
   }
   if (typeof window.tick === 'function') {
     var oTickE = window.tick;
-    window.tick = function () { var r = oTickE.apply(this, arguments); if (dreamOn()) scanBossEntry(); return r; };
+    window.tick = function () { var r = oTickE.apply(this, arguments); if (dreamOn() || (window.TwistedSpace && TwistedSpace.gdHere && TwistedSpace.gdHere())) scanBossEntry(); return r; };
   }
   if (typeof window.doTeleport === 'function') {   // 傳送控制戒指：記下「下一波王是戒指引來的」（換地圖或傳送沒戒指就清掉）
     var oTp = window.doTeleport;
