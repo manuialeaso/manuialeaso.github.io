@@ -299,6 +299,8 @@
   function nativeTab(t){
     const old=[...document.querySelectorAll('.tab-bar button')].find(b=>(b.getAttribute('onclick')||'').includes("switchTab('"+t+"'"));
     if(old)old.click();else switchTab(t,tabs.firstElementChild||quick.firstElementChild);
+    // 11-30 Ping：自由走動的背包也要有名稱搜尋（afk-itemsearch 的搜尋框放在原本的分頁面板外層，這裡一起搬進來）
+    if(['items','weapons','armors'].includes(t)){const search=$('afk-isearch');if(search){mount(search,content,'ga-native-search');search.classList.add('is-on');}}
     const original=$('tab-'+t);mount(original,content,'ga-native-body');
     if(t==='skill')window.LineageClassUI?.tabSkills();
   }

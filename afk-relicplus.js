@@ -307,6 +307,61 @@
     } catch (e) {}
   };
   setInterval(migrateNow, 3000);
+  // ── 11-30 Ping：道具說明要把每個詞綴給了什麼都寫出來 ──
+  //   第二／第三詞綴繼承的是一般特效時，說明只寫「繼承「X」的特效」。這裡把繼承到的欄位單獨拿去給遊戲自己的說明產生器，
+  //   取出「特效：」那一段，改寫成「繼承「X」：……」。沒取到就維持原樣。
+  (function () {
+    var PEEK = '__afk_fx_peek', busy = false, memo = {};
+    var peek = function (d, fields) {
+      var t = { n: '', type: d.type, slot: d.slot, relic: true };
+      fields.forEach(function (f) { if (f in d) t[f] = d[f]; });
+      var html = '';
+      busy = true;
+      try { DB.items[PEEK] = t; html = window.buildItemDescHTML({ id: PEEK, uid: PEEK, en: 0 }) || ''; } catch (e) { html = ''; }
+      finally { busy = false; try { delete DB.items[PEEK]; } catch (e) {} }
+      var fxm = /特效：([\s\S]*?)<\/span>/.exec(html);
+      if (fxm) { var one = fxm[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); if (one) return one; }
+      var lines = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '\n').replace(/<[^>]+>/g, '').split('\n')
+        .map(function (l) { return l.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().replace(/^特效：/, ''); })
+        .filter(function (l) { return l && !/^(適用職業|重量|道具情報|標籤卡|◆|×|關閉|請至|已達|可進化|安定值|攻擊速度: 每分鐘|硬直|小型傷害)/.test(l) && l.indexOf('undefined') < 0; });
+      return lines.join('；');
+    };
+    var detail = function (id, d, key, fields) {
+      var k = id + '|' + key;
+      if (memo[k] == null) memo[k] = peek(d, fields);
+      return memo[k];
+    };
+    var hook = function () {
+      var o = window.buildItemDescHTML; if (typeof o !== 'function' || o.__afkFxDetail) return;
+      var f = function (it) {
+        var r = o.apply(this, arguments);
+        if (busy || typeof r !== 'string' || !it || !it.id) return r;
+        try {
+          var d = DB.items[it.id], inh = d && d.relicInheritedEffects;
+          if (!inh || !inh.length || r.indexOf('」的特效〕') < 0) return r;
+          inh.forEach(function (x) {
+            var nm = (DB.items[x.key] || {}).n; if (!nm || !x.fields || !x.fields.length) return;
+            var txt = detail(it.id, d, x.key, x.fields), tail;
+            if (txt) tail = '：' + txt + '〕';
+            else {   // 說明產生器不認得的特效（只寫在原遺物說明裡）→ 附上原遺物的說明，去掉第一句的外觀描述
+              var dd = String((DB.items[x.key] || {}).d || '').replace(/^【遺物】/, ''), cut = dd.indexOf('。');
+              dd = (cut >= 0 && cut < dd.length - 1 ? dd.slice(cut + 1) : dd).trim();
+              if (!dd) return;
+              tail = '的特效（原遺物說明：' + esc(dd) + '）〕';
+            }
+            ['第二詞綴', '第三詞綴'].forEach(function (lab) {
+              r = r.split('〔' + lab + '：繼承「' + nm + '」的特效〕').join('〔' + lab + '：繼承「' + nm + '」' + tail);
+            });
+          });
+        } catch (e) {}
+        return r;
+      };
+      f.__afkFxDetail = true; f.__afkDL = o.__afkDL; f.__afkTagDesc = o.__afkTagDesc;
+      window.buildItemDescHTML = f;
+      try { (0, eval)('buildItemDescHTML = window.buildItemDescHTML'); } catch (e) {}
+    };
+    hook();
+  })();
   window.__afkRelicData = { migrateEn: migrateEn, migrateNow: migrateNow, ensure: ensure, buildDef: buildDef, makeId: makeId, parseId: parseId, scanAll: scanAll, refresh: refreshData, enabled: enabled };
   scanAll();
   // 讀檔／招募傭兵／載入倉庫之前再補一次（匯入其他電腦的存檔時用得到）
