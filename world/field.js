@@ -680,7 +680,7 @@ function install() {
       if (visual?.el) position(visual.el,actor);
     });
     for (const id of allies.keys()) if (!seen.has(id)) allies.delete(id);
-    marker.hidden = !destination;
+    if (marker.hidden !== !destination) marker.hidden = !destination;   // 11-29：沒變就不重設（每幀都在重設）
     if (destination) {
       const [x,y] = terrain.project(...destination);
       marker.style.left = Math.round(x)+'px'; marker.style.top = Math.round(y)+'px';

@@ -219,11 +219,11 @@ function battleActions(field,resolve,available) {
   }
   function draw(event,label,now,secondary,avoid) {
     const s=point(event?.source);
-    if(!s){label.hidden=true;return;}
+    if(!s){if(!label.hidden)label.hidden=true;return;}
     const age=now-event.time, color=tones[event.kind]||tones.passive;
     const alpha=cap((event.until-now)/280,0,1);
     const same=secondary && avoid?.id===s.id;
-    label.hidden=!!same;
+    if(label.hidden!==!!same)label.hidden=!!same;   // 11-29：重設同一個 hidden 也會讓瀏覽器重算樣式，每幀都在重設
     if(!same) {
       const text=secondary?s.short+' · '+event.name:s.name;
       if(label.textContent!==text)label.textContent=text;
@@ -320,7 +320,7 @@ function battleActions(field,resolve,available) {
     const link=(featured?.refs.some(t=>t.id!==featured.source.id)?featured:null) ||
       (passive?.kind==='heal'?passive:null);
     const ref=link?.refs.find(t=>t.id!==link.source?.id && point(t)), receiver=point(ref);
-    targetTag.hidden=!receiver || now-link.time<250;
+    {const hide=!receiver || now-link.time<250;if(targetTag.hidden!==hide)targetTag.hidden=hide;}
     if(!targetTag.hidden) {
       const label=({heal:'受治療',guard:'受護盾',buff:'受強化'})[ref.kind]||'目標';
       const text=label+'・'+receiver.short;
@@ -368,7 +368,7 @@ function battleActions(field,resolve,available) {
     serial++;viewport=null;dirty=false;nativePending.clear();poses.clear();lastFeatured.clear();lastProc.clear();arrivals.clear();impacts.clear();
     extraIds=new WeakMap();nextExtra=0;
     featured=passive=null;
-    tag.hidden=passiveTag.hidden=targetTag.hidden=true;ctx.clearRect(0,0,fx.width,fx.height);
+    for(const t of [tag,passiveTag,targetTag])if(!t.hidden)t.hidden=true;ctx.clearRect(0,0,fx.width,fx.height);
     lit?.classList.remove('dm-lit');lit=null;
     for(const el of field.querySelectorAll('.dm-performing'))el.classList.remove('dm-performing');
     for(const el of field.querySelectorAll('#player-morph-sprite,.party-sprite')){
