@@ -17,9 +17,11 @@ window.GiranPartyView = (() => {
   function allyCap(leader) {
     return Number(leader?.rebirth) >= 1 ? 15 : 7;
   }
+  // 11-29 Ping：「手機不能 16 人上場」是講自由走動（那邊本來就是隊長＋3 人）；舊版次元手機也照電腦，轉生後 15 個傭兵都上場戰鬥。
+  //   手機畫面上一次只畫前 3 個傭兵（visibleAllies／shows），其餘照常戰鬥、只是不畫。
   function combatCap(leader) {
     if (fusion) return FUSION_CAP;
-    return mobile() ? 7 : allyCap(leader);
+    return allyCap(leader);
   }
   // 11-27 Ping：自由走動一次只上場隊長＋3 人，其餘留在隊上待命，玩家在「隊伍」自己選誰上場（player.giranDeploy＝上場的 _slot）。舊版次元不受影響。
   const fusion = document.documentElement.dataset.playMode === 'fusion';
