@@ -120,7 +120,9 @@
     wallFrom: 50, wallBase: 0.004, wallStep: 0.003,   // 11-30 Ping：50 分鐘起全場每秒扣 0.4% 最大 HP，每分鐘再 +0.3%（60 分鐘 3.4%；原本 45 分鐘起 0.54%＋0.45%／分、60 分鐘 7.3%）
     clearMin: 60,
     lvFull: 45, bossHalf: 15,
-    dmgCurve: [[0, 0.27], [40, 0.6], [45, 1], [50, 3], [52, 5], [55, 10], [58, 18], [60, 30]],   // 11-30 Ping：後段改平緩（原本 47→55 分 ×0.68→×40、60 分 ×54）
+    dmgCurve: [[0, 0.27], [40, 0.6], [47, 0.675], [50, 2], [52, 4], [55, 8], [58, 15], [60, 25]],   // 12-01 Ping：45–47 分不高於舊版、後段再放緩（11-30 版 45 分 ×1、60 分 ×30）
+    enrageCap: 0.5,   // 12-01 Ping：暴走每秒扣血最多 50%（侵蝕另計）
+    allyHitCap: 0.35, reviveInv: 30,   // 12-01 Ping：裂痕中頭目單次打傭兵最多扣最大 HP 35%；復活卷軸滿血復活＋3 秒（30 tick）無敵
     enrageLateFrom: 0, enrageStepLate: 0.05,
     erodeFrom: 180, erodeStep: 0.15,
     dragonWaves: [25, 45]   // 四大龍難度牆
@@ -349,10 +351,45 @@
   // ── 難度 ──
   var hpMult = function (mode, m, gd) { var TT = gd ? TUNE_GD : TUNE, rate = (TT.hpRate || {})[mode] || 0, base = (TT.hpBase || {})[mode] || 1; return base * (m > TT.hpFrom ? Math.exp(rate * (m - TT.hpFrom)) : 1); };
   var members = function () { var out = []; if (!player.dead) out.push(player); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }); return out; };
+  // ── 12-01 Ping：傭兵在裂痕裡的存活 ──
+  var allyInv = function (a) { return !!(a && a._r2Inv && (S().ticks || 0) < a._r2Inv); };
+  var guardAlly = function () {
+    var R = W.AFK_RELIC_RUNTIME;
+    if (R && typeof R.incoming === 'function' && !R.incoming.__r2Ally) {
+      var oInc = R.incoming;
+      R.incoming = function (actor, amount, attacker) {
+        var d = oInc.apply(this, arguments);
+        try {
+          if (actor && actor !== player && actor._allyName != null && inRift()) {
+            if (allyInv(actor)) d = 0;
+            else if (attacker && attacker.boss && TUNE.allyHitCap) d = Math.min(d, Math.max(1, Math.floor((actor.mhp || 1) * TUNE.allyHitCap)));
+            var st = actor._incoming || null; if (st && st.pending) st.pending.damage = d;
+          }
+        } catch (e) {}
+        return d;
+      };
+      R.incoming.__r2Ally = true;
+    }
+    if (typeof W._reviveAllyDone === 'function' && !W._reviveAllyDone.__r2Ally) {
+      var oRev = W._reviveAllyDone;
+      W._reviveAllyDone = function (ally, via) {
+        if (!inRift()) return oRev.apply(this, arguments);
+        var oLog = W.logSys, r;
+        if (typeof oLog === 'function') W.logSys = function (h) { return oLog.call(this, String(h).replace('（HP 50%）', '（滿血、3 秒無敵）')); };
+        try { r = oRev.apply(this, arguments); } finally { if (typeof oLog === 'function') W.logSys = oLog; }
+        if (ally && !ally._downed) { ally.curHp = ally.mhp || ally.curHp; ally._r2Inv = (S().ticks || 0) + (TUNE.reviveInv || 30); }
+        return r;
+      };
+      W._reviveAllyDone.__r2Ally = true;
+      try { (0, eval)('_reviveAllyDone = window._reviveAllyDone'); } catch (e) {}
+    }
+  };
+  guardAlly(); W.addEventListener('load', function () { setTimeout(guardAlly, 3000); });
   var hurtAll = function (pct, why) {
     var dead = false;
     members().forEach(function (t) {
       if (dead) return;
+      if (t !== player && allyInv(t)) return;
       var dmg = Math.max(1, Math.floor((t.mhp || 1) * pct));
       if (typeof W.__afkTrueCut === 'function') dmg = W.__afkTrueCut(t, dmg);   // 符文「骸」
       if (t === player) { player.hp -= dmg; if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); dead = true; } }
@@ -372,6 +409,7 @@
       if (age >= sec) {
         var from = Math.max(sec, x._r2.calm != null ? (x._r2.calm - x._r2.born) / 10 : 0);
         var k = Math.floor(Math.max(0, age - from) / TUNE.enrageEvery), e = TUNE.enragePct + (minutes() >= (TUNE.enrageLateFrom || 1e9) ? (TUNE.enrageStepLate || TUNE.enrageStep) : TUNE.enrageStep) * k;
+        if (TUNE.enrageCap) e = Math.min(e, TUNE.enrageCap);
         if (TUNE.erodeFrom && age >= TUNE.erodeFrom) e += (TUNE.erodeStep || 0) * (1 + Math.floor((age - TUNE.erodeFrom) / TUNE.enrageEvery));
         if (e > worst) { worst = e; who = x; stacks = k; }
       }
