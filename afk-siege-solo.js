@@ -217,7 +217,7 @@
   var onKill = function (m) {
     if (!run) return;
     var t = tk();
-    if (m._ssKind === 'guard') { var act = Math.max(0.2, (t - run.lastKillT) / 10); run.lastKillT = t; run.gHp *= Math.max(0.4, Math.min(4, CFG.ttkGuard / act)); run.kills++; if (run.stage === 0 && run.kills >= CFG.guardGoal) next(1); return; }
+    if (m._ssKind === 'guard') { var act = Math.max(0.2, (t - run.lastKillT) / 10); run.lastKillT = t; run.gHp *= Math.max(0.6, Math.min(1.6, Math.sqrt(CFG.ttkGuard / act))); run.kills++; if (run.stage === 0 && run.kills >= CFG.guardGoal) next(1); return; }
     if (m._ssKind === 'gate') { run.gateSec = Math.round((t - run.stageT0) / 10); next(2); return; }
     if (m._ssKind === 'general') { var ga = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.5, Math.min(2, CFG.ttkGeneral / ga)); run.genSec = Math.round(ga); next(3); return; }
     if (m._ssKind === 'elite') { var ea = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.5, Math.min(2, CFG.ttkElite * (m._ssK || 1) / ea)); run.wheel++; run.nextSpawn = tk() + CFG.wheelGap; if (run.wheel >= CFG.wheelGoal) finish('win'); }
@@ -241,9 +241,15 @@
     if (t === lastT) return; lastT = t;
     var ms = mapState.mobs;
     (p.allies || []).forEach(function (a) { if (a && a._ssBench && !a._downed) { a._downed = true; a.curHp = 0; a._reviveCd = 99999; } });
-    if (run.stage >= 2) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) { if (!m._ssHeavyAt) m._ssHeavyAt = t + CFG.heavyEvery; else if (t >= m._ssHeavyAt) { m._ssHeavyAt = t + CFG.heavyEvery; heavy(m); } } });
+    if (run.stage >= 2) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
+      var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
+      if (t - (m._ssBornT || t) > lim && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.8)); m.curHp = Math.min(m.curHp, m.hp); run.eAdj *= 0.85; } if (!m._ssHeavyAt) m._ssHeavyAt = t + CFG.heavyEvery; else if (t >= m._ssHeavyAt) { m._ssHeavyAt = t + CFG.heavyEvery; heavy(m); } } });
     var empty = function () { for (var i = 0; i < 5; i++) if (!ms[i]) return i; return -1; };
     if (run.stage <= 1) {
+      if (t - run.lastKillT > CFG.ttkGuard * 30 && t >= (run.decayAt || 0)) {   // 太久打不倒：守軍變弱（現場的也一起）
+        run.decayAt = t + CFG.ttkGuard * 20; run.gHp *= 0.7;
+        ms.forEach(function (m) { if (m && m._ssKind === 'guard') { m.hp = Math.max(50, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); } });
+      }
       if (t >= run.nextVolley) { run.nextVolley = t + CFG.volleyEvery; volley(); }
       var mages = ms.some(function (m) { return m && m._ssMage; });
       if (run.stage === 1 && t >= run.nextCancel) { run.nextCancel = t + CFG.cancelEvery; cancel(); }
