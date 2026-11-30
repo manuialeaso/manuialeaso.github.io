@@ -146,6 +146,19 @@
   var ACCT_KEY = 'lineage_ac_acct_v1';
   var acctSig = function (a) { return fnv(ACCT_SALT + a.ms + '|' + a.sh); };
   var acct = function () { var a = null; try { a = JSON.parse(localStorage.getItem(ACCT_KEY) || 'null'); } catch (e) {} if (!a || a.k !== acctSig(a)) a = { ms: 0, sh: 0 }; return a; };
+  // 11-30 23:19 Ping：帳號時數改成跟存檔走——取「這台裝置的帳號時數」和「所有角色存檔的遊玩時數加總」較大的那個（換手機、換電腦不再從頭算）
+  var charCache = { t: 0, v: 0 };
+  var charSumH = function () {
+    if (Date.now() - charCache.t < 60000) return charCache.v;
+    var sum = 0, seen = {};
+    var add = function (q) { try { if (!q || !q.cls) return; var x = q.afkPlay; if (!x || x.sig !== signOf(q, x)) return; var id = ident(q) || ('#' + (q.name || '') + '|' + q.cls + '|' + (x.since || 0)); if (seen[id]) return; seen[id] = 1; sum += (Number(x.ms) || 0) / 3600000; } catch (e) {} };
+    try { add(P()); } catch (e) {}
+    try { var mx = typeof SAVE_SLOT_MAX !== 'undefined' ? SAVE_SLOT_MAX : 16; for (var s = 1; s <= mx; s++) add(typeof _roleReadSavePlayer === 'function' ? _roleReadSavePlayer(s) : null); } catch (e) {}
+    charCache = { t: Date.now(), v: sum }; return sum;
+  };
+  var availH = function (a) { return Math.max((a || acct()).ms / 3600000, charSumH()); };
+  // 11-30 23:19 Ping：封印一次全部解除——12/1 00:00（台北）之前封印的道具，到時間全部解除；之後封印的照 500 小時、看上面的帳號時數
+  var ONCE_DUE = Date.UTC(2026, 10, 30, 16, 0);
   var acctSave = function (a) { a.k = acctSig(a); try { localStorage.setItem(ACCT_KEY, JSON.stringify(a)); } catch (e) {} };
   var acctMs = 0;
   var costNow = function (it) {
@@ -156,7 +169,7 @@
   // 帳號時數 a.ms 已經是「掛機打對折」後的時數（Ping 11-11 16:46：掛機時間 ÷ 2）
   var charge = function (x, cost) {
     var need = cost - (Number(x.c) || 0); if (need <= 0 || x.f) return x;
-    var a = acct(); if (a.sh + need > a.ms / 3600000) x.f = 1; else { a.sh += need; x.c = cost; acctSave(a); }
+    var a = acct(); if (a.sh + need > availH(a)) x.f = 1; else { a.sh += need; x.c = cost; acctSave(a); }
     x.k = stSig(x); return x;
   };
   var mkStamp = function (cost, free) {
@@ -180,7 +193,7 @@
     if (!it.acs) { it.acs = mkStamp(cost, true); return stampOk(it.acs); }   // Ping 11-21：沒有印記的＝遊戲正常給的（原本 gainItem 漏蓋印記），直接給正當印記、不扣時數
     var x = it.acs; if (x.k !== stSig(x)) return false;
     var need = cost - (Number(x.c) || 0), a = acct();
-    if (need > 0 && a.sh + need > a.ms / 3600000) return false;
+    if (need > 0 && a.sh + need > availH(a)) return false;
     if (need > 0) { a.sh += need; acctSave(a); }
     x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); return true;
   };
@@ -208,7 +221,7 @@
     if (hit) kSet(OLD_KEY, 'old', 1);
     return hit;
   };
-  var acctH = function () { return acct().ms / 3600000; };
+  var acctH = function () { return availH(); };
   var dueAt = function () {   // 期滿時間（0＝還沒到、新帳號）
     if (isOldAcct()) return OLD_DUE;
     var d = kGet(DUE_KEY, 'due'); if (d) return d;
@@ -240,7 +253,7 @@
           if (!x) { m.acg[i] = mkStamp(cost, true); fixed++; return; }
           if (x.k !== stSig(x)) return;
           var need = cost - (Number(x.c) || 0), a = acct();
-          if (need > 0 && a.sh + need > a.ms / 3600000) return;
+          if (need > 0 && a.sh + need > availH(a)) return;
           if (need > 0) { a.sh += need; acctSave(a); }
           x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); fixed++;
           try { sys('<span class="text-emerald-300">密奧卡的封印解除了。</span>'); } catch (e) {}
@@ -256,6 +269,12 @@
         list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free(it.acs, costNow(it)); });
         mioXs.forEach(function (x) { if (sealedStamp(x)) free(x, SEAL_H.genesis); });
         if (freed) { fixed += freed; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印期滿，封印中的道具（' + freed + ' 件）全部解除了。</span>'); } catch (e) {} }
+      }
+      if (Date.now() >= ONCE_DUE) {
+        var freed2 = 0, free2 = function (x, cost) { if (!(Number(x.t) < ONCE_DUE)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed2++; };
+        list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free2(it.acs, costNow(it)); });
+        mioXs.forEach(function (x) { if (sealedStamp(x)) free2(x, SEAL_H.genesis); });
+        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印一次解除：12/1 之前封印的道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
       }
       var n = 0; list.forEach(function (it) { if (unsealOne(it)) { n++; try { sys('<span class="text-emerald-300">「' + (DB.items[it.id] ? DB.items[it.id].n : it.id) + '」的封印解除了。</span>'); } catch (e) {} } });
       if (n || fixed) { sealCache = new WeakMap(); try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }
@@ -313,7 +332,7 @@
   var mioSealed = function (it) { var p = P(), i = mioIdx(it); if (i < 0 || !p || exempt()) return false; var m = p.afkMio; return !!(m && m.cards && Number(m.cards[i]) >= 6 && !stampOk((m.acg || {})[i])); };
   var sealLeft = function (target, mioI) {   // 回傳 { h: 還要幾小時 } 或 { never: 原因 }
     var p = P(); if (!p) return null;
-    var a = acct(), have = a.ms / 3600000 - a.sh, acc = 0, found = null;
+    var a = acct(), have = availH(a) - a.sh, acc = 0, found = null;
     var step = function (x, cost, isT) {
       if (found) return;
       if (!x) { if (isT) found = { h: 0 }; return; }
@@ -330,6 +349,7 @@
     if (!found && target && target.afkDup) found = { never: '複本' };
     try {
       var D = W.__afkAcSealDue(), tx = target ? target.acs : (mioI >= 0 && p.afkMio && p.afkMio.acg ? p.afkMio.acg[mioI] : null);
+      if (found && !found.never && tx && Number(tx.t) < ONCE_DUE && Date.now() < ONCE_DUE) { var h2 = Math.max(0, (ONCE_DUE - Date.now()) / 3600000); if (h2 < found.h) return { h: found.h, t: h2, due: ONCE_DUE }; }
       if (found && !found.never && D) {
         if (D.at && (!tx || Number(tx.t) < D.at)) { var hh = Math.max(0, (D.at - Date.now()) / 3600000); if (hh < found.h) found = { h: found.h, t: hh, due: D.at }; }
         else if (D.h != null && D.h < found.h) found = { h: D.h };
@@ -552,5 +572,5 @@
       report: function () { if (!unlocked && !isOwner(P())) return '需要管理密碼。'; var p = P(); if (!p) return null; var r = recOf(p); return { hours: Object.keys(r.h).sort().map(function (k) { var v = r.h[k]; return new Date(Number(k) * 3600000).toLocaleString('zh-TW') + '  龍鑽 +' + v[0] + '（正規 ' + v[1] + '）  血龍鑽 +' + v[2] + '（正規 ' + v[3] + '）'; }), anomalies: r.an.map(function (x) { return new Date(x[0]).toLocaleString('zh-TW') + ' ' + (x[1] === 'dia' ? '龍鑽' : '血龍鑽') + ' +' + x[2] + ' ' + x[3]; }) }; }
     };
   })();
-  W.__afkAntiCheat = { scan: scan, costOf: costOf, isOwner: isOwner, hours: hours, external: external, store: store, sKind: sKind, sealOf: sealOf, stampOk: stampOk, acct: acct, acctSave: acctSave };
+  W.__afkAntiCheat = { scan: scan, costOf: costOf, isOwner: isOwner, hours: hours, external: external, store: store, sKind: sKind, sealOf: sealOf, stampOk: stampOk, acct: acct, acctSave: acctSave, availH: availH, charSumH: charSumH, onceDue: ONCE_DUE };
 })(window);
