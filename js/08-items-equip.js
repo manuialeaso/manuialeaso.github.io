@@ -1491,7 +1491,7 @@ function _updateUIImpl(force) {
     try { renderSyslogPandora(); } catch (e) {}   // 🔧 系統日誌標題列右側：黑市拍賣中商品
     _txt(document.getElementById('st-lv'), player.lv);
     { let _inTown = mapState.current.startsWith('town_');   // 🔧 村莊→藍色「出發」一鍵回上一張戰鬥地圖；戰鬥地圖→綠色回村/回城
-      let _txt = _inTown ? '出發' : '回最近村莊';
+      let _txt = _inTown ? '出發' : '回村';   // 11-30 Ping：按鈕字改短
       let _fn  = _inTown ? departToLastBattle : returnToTown;
       let _riftLock = (state.riftRun && mapState.current === 'rift_battle');   // 🌀 裂痕內：回村/出發 → 紫色「撤離」（主動結算，照樣記時間＋發獎勵；不可一般回村/傳送）
       if (_riftLock) { _txt = '撤離'; _fn = riftEvacuate; }

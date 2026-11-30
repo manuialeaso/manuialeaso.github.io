@@ -1,0 +1,41 @@
+/* 11-30 Ping：地圖列的按鈕、地圖名稱、事件文字太長時不要換行，依欄位寬度自動縮小字體，保持一行。 */
+(function(){
+ 'use strict';
+ const SEL=['#map-view-panel > .panel-header button','#lm-map-controls button','#map-category','#map-select',
+  '#pride-floor-indicator','#merc-role-hint','#siege-timer','#status-alerts','#growth-clock',
+  '#lm-event-text','.lm-world-events','.ga-no-events'].join(',');
+ const MIN=8,last=new WeakMap(),canvas=document.createElement('canvas').getContext('2d');
+ function textOf(el){if(el.tagName==='SELECT'){const o=el.options[el.selectedIndex];return o?o.textContent:'';}return el.textContent;}
+ function fit(el){
+  if(!el.isConnected||el.offsetParent===null)return;
+  const txt=textOf(el),w=el.clientWidth,key=txt+'|'+w,prev=last.get(el);
+  if(prev===key)return;
+  el.style.removeProperty('font-size');
+  el.style.setProperty('white-space','nowrap','important');el.style.setProperty('text-overflow',el.tagName==='SELECT'?'ellipsis':'clip','important');
+  const cs=getComputedStyle(el),base=parseFloat(cs.fontSize)||14;
+  let need,room;
+  if(el.tagName==='SELECT'){
+   canvas.font=cs.fontWeight+' '+base+'px '+cs.fontFamily;
+   need=canvas.measureText(txt).width;room=w-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-22;
+  }else{need=el.scrollWidth;room=el.clientWidth;}
+  if(room>0&&need>room+1){
+   const size=Math.max(MIN,Math.floor(base*room/need*10)/10);
+   el.style.setProperty('font-size',size+'px','important');
+   if(el.tagName!=='SELECT'&&el.scrollWidth>el.clientWidth+1&&size>MIN)el.style.setProperty('font-size',Math.max(MIN,size*el.clientWidth/el.scrollWidth-0.2)+'px','important');
+  }
+  last.set(el,key);
+ }
+ let queued=false;
+ function run(){queued=false;document.querySelectorAll(SEL).forEach(el=>{try{fit(el);}catch(e){}});}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(run);}}
+ function start(){
+  // 只看地圖標題列與世界事件列（不看整個遊戲畫面，避免戰鬥每幀的變動觸發重排）
+  const mo=new MutationObserver(schedule),seen=new WeakSet();
+  const watch=()=>{for(const q of ['#map-view-panel > .panel-header','.lm-worldbar','.ga-events','#lm-map-controls']){document.querySelectorAll(q).forEach(el=>{if(seen.has(el))return;seen.add(el);mo.observe(el,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});});}};
+  watch();setInterval(()=>{watch();schedule();},2000);
+  document.addEventListener('change',e=>{if(e.target&&e.target.matches&&e.target.matches(SEL))schedule();},true);
+  window.addEventListener('resize',()=>{schedule();});
+  schedule();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
