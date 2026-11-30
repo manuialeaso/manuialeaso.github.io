@@ -27,7 +27,7 @@
   'use strict';
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'rift2', name: '時空裂痕重做（席琳三模式）', group: '遊戲玩法',
-    desc: '時空裂痕改用遊戲時間；席琳三模式一趟 60 分鐘、越後面越難（頭目 60 秒沒倒會暴走、第 25／45 分鐘四龍降臨、45 分鐘起全場扣血），掉哀石系列與失去光芒的符文石，撐滿 60 分鐘給瘴骸·破材料' });
+    desc: '時空裂痕改用遊戲時間；席琳三模式一趟 60 分鐘、越後面越難（頭目 60 秒沒倒會暴走、第 25／45 分鐘四龍降臨、50 分鐘起全場扣血），掉哀石系列與失去光芒的符文石，撐滿 60 分鐘給瘴骸·破材料' });
   var ON = !T || T.enabled('rift2');
   var RD = W.__afkRuneData;
   if (typeof W.enterRift !== 'function' || typeof W.spawnRiftMob !== 'function' || !RD) { console.warn('[AFK-rift2] 找不到時空裂痕，略過'); return; }
@@ -117,10 +117,10 @@
     hpFrom: 15, hpRate: { sherine: 0.0533, mad: 0.0767, dream: 0.0767 },   // 15 分鐘起 HP ×e^(rate×(分鐘−15))；60 分鐘時＝舊版 80 分鐘 ×1.35（席琳 ×11.0、瘋狂／夢域 ×31.5）
     hpBase: { sherine: 1, mad: 1, dream: 0.15 },
     enrageSec: 60, enrageMulti: 90, enragePct: 0.05, enrageStep: 0.05, enrageEvery: 10,
-    wallFrom: 45, wallBase: 0.0054, wallStep: 0.0045,   // 45 分鐘起全場每秒扣 0.54% 最大 HP，每分鐘再 +0.45%（60 分鐘 7.3%＝舊版 5.4% ×1.35）
+    wallFrom: 50, wallBase: 0.004, wallStep: 0.003,   // 11-30 Ping：50 分鐘起全場每秒扣 0.4% 最大 HP，每分鐘再 +0.3%（60 分鐘 3.4%；原本 45 分鐘起 0.54%＋0.45%／分、60 分鐘 7.3%）
     clearMin: 60,
     lvFull: 45, bossHalf: 15,
-    dmgCurve: [[0, 0.27], [47.25, 0.675], [52.5, 16.2], [55.5, 40.5], [60, 54]],   // 舊曲線時間 ×0.75、倍率 ×1.35
+    dmgCurve: [[0, 0.27], [40, 0.6], [45, 1], [50, 3], [52, 5], [55, 10], [58, 18], [60, 30]],   // 11-30 Ping：後段改平緩（原本 47→55 分 ×0.68→×40、60 分 ×54）
     enrageLateFrom: 0, enrageStepLate: 0.05,
     erodeFrom: 180, erodeStep: 0.15,
     dragonWaves: [25, 45]   // 四大龍難度牆
