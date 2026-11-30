@@ -401,7 +401,7 @@
       if(id===75)mult(v(1.2,1.5));
       if(id===78&&s===4&&api.dotLayers&&api.dotLayers(t,'poison',m.key)>=50)mult(1.5);
       if(id===82&&has(t,'stone'))mult(v(1.3,1.6));
-      if(id===84&&s>=2&&c.element==='water')mult(1.3);
+      if(id===84&&s>=2&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water'))mult(1.3);
       if(id===85&&s<3)add((st.grudge||0)*v(30,80));
       if(id===86&&s>=3&&st.oathUntil>now)mult(s===4?3:2);
       if(id===87&&s===4&&ts.soulUntil>now&&c.doubleBlade)mult(2);
@@ -550,7 +550,7 @@
       if(id===80&&sk==='sk_fireball')mult(1.2);
       if(id===81&&s>=3&&slaughter){if(!st.firstSlaughter){st.firstSlaughter=true;st.firstSlaughterAction=c.actionId;}if(st.firstSlaughterAction===c.actionId)mult(3);else if(s===4&&st.chargeUntil>now)mult(2);}
       if(id===82){if(has(t,'stone'))mult(s>=3&&slaughter?(s===4?5:3):v(1.3,1.6));else if(s>=3&&slaughter&&t.boss&&(t.immStone||t.stoneImmune||t.boss))mult(s===4?3:2);}
-      if(id===84&&s>=2&&c.element==='water')mult(1.3);
+      if(id===84&&s>=2&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water'))mult(1.3);
       if(id===87&&sk==='sk_cold_shiver')mult(v(1.2,1.5,2,3));
       if(id===96&&s>=3&&t.boss&&tr<v(0,0,.25,.35))mult(s===4?3:2);
       if(id===100&&dragon(t))mult(v(2,3,5,8));
@@ -566,7 +566,7 @@
       if(id===126&&magic){if(s>=3&&ts.evilUntil>now)mult(s===4?3:2);else if(has(t,'stone'))mult(v(1.25,1.5));}
       if(id===127&&c.origin==='magicStrike')mult(v(1.25,1.5));
       if(id===128&&sk==='sk_thunder')mult(v(1.25,1.5));
-      if(id===129){if(sk==='sk_tornado'&&c.origin==='proc')mult(v(1.25,1.5,1.5,2));if(s===4&&normal&&c.element==='wind')mult(1.5);}
+      if(id===129){if(sk==='sk_tornado'&&c.origin==='proc')mult(v(1.25,1.5,1.5,2));if(s===4&&normal&&(window.__afkElIs?window.__afkElIs(c,'wind'):c.element==='wind'))mult(1.5);}
       if(id===131&&s>=3&&normal)mult(1+(st.study||0)*.05);
       return;
     }
@@ -615,7 +615,7 @@
       if(id===66&&s>=3&&a.eq&&a.eq.shield)mult(s===4?.65:.8);
       if(id===81&&st.chargeUntil>now)mult(v(.85,.75));
       if(id===100&&s>=3&&dragon(source))mult(s===4?.4:.6);
-      if(id===107&&s===4&&c.element==='fire')mult(.5);
+      if(id===107&&s===4&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire'))mult(.5);
       if(id===111&&s===4&&source===st.lastTarget)mult(.7);
       if((id===20&&s>=3||[47,48,79].indexOf(id)>=0&&s===4)&&!st.deathSaved&&(Number(c.damage)||0)>=hp(a)){
         st.deathSaved=true;c.damage=Math.max(0,hp(a)-1);c.preventDeath=true;
@@ -633,7 +633,7 @@
       if(id===73&&s>=3&&mainHit&&enemy)hit(enemy,s===4?Math.max(200,st.lastD||0):200,'water','magic');
       if(id===85&&direct){st.grudge=Math.min(s===1?5:10,(st.grudge||0)+(s===4?2:1));}
       if(id===89&&mainHit){if(s>=3)st.elastic=Math.min(maxhp(a)*(s===4?1:.5),(st.elastic||0)+actual*(s===4?1:.5));else st.reboundUntil=now+5;}
-      if(id===107&&s>=3&&c.element==='fire'&&direct)st.steam=(st.steam||0)+1;
+      if(id===107&&s>=3&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire')&&direct)st.steam=(st.steam||0)+1;
       return;
     }
     if(event==='kill'){
@@ -690,7 +690,7 @@
       return;
     }
     if(event==='elementHit'&&t&&direct){
-      if(id===56&&s>=3&&c.element==='fire'&&ts.fireUntil>now&&!c.generated){ts.fireCount=(ts.fireCount||0)+1;if(ts.fireCount>=(s===4?3:5)){ts.fireCount=0;hit(t,(ts.fireD||D)*(s===4?3:2),'fire','magic');}}
+      if(id===56&&s>=3&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire')&&ts.fireUntil>now&&!c.generated){ts.fireCount=(ts.fireCount||0)+1;if(ts.fireCount>=(s===4?3:5)){ts.fireCount=0;hit(t,(ts.fireD||D)*(s===4?3:2),'fire','magic');}}
       return;
     }
     if(event==='pierce'&&t){
