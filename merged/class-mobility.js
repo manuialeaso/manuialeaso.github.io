@@ -117,13 +117,14 @@
  requestAnimationFrame(tick);
  // 衝刺（號令衝鋒）：自由走動的移動速度暫時加成
  let sprintUntil=0,sprintPct=0;
- const baseSpeed=W.GiranMoveSpeed;
- if(typeof baseSpeed==='function'){W.GiranMoveSpeed=function(who){const v=baseSpeed.apply(this,arguments);if(now()<sprintUntil&&who&&(who===player||player?.allies?.includes(who)))return Math.min(150,v+sprintPct);return v;};}
+ // 自由走動的移動速度函式在本檔之後才載入，所以第一次用到時才包
+ function wrapSpeed(){const base=W.GiranMoveSpeed;if(typeof base!=='function'||base.__sprint)return;const w=function(who){const v=base.apply(this,arguments);if(now()<sprintUntil&&who&&(who===player||player?.allies?.includes(who)))return Math.min(150,v+sprintPct);return v;};w.__sprint=true;W.GiranMoveSpeed=w;}
+ W.addEventListener('load',()=>setTimeout(wrapSpeed,0));
  // ---------- 位移動作（在施放之前做，讓近戰距離成立） ----------
  function before(def,t){
   const f=F(),L=f?.leader;if(!L||!t)return '';const tp=G().point(t);if(!tp)return '';
   const d=dist(L,tp);
-  if(def.act==='dash'){if(d>def.range)return '目標超出 '+def.range+' 格';if(d>1){const [x,y]=slide(f,L,tp.x,tp.y,def.range,1);leaderMove(f,x,y,hd(tp.x-x,tp.y-y));}}
+  if(def.act==='dash'){if(d>def.range)return '目標超出 '+def.range+' 格';if(d>1){let [x,y]=slide(f,L,tp.x,tp.y,def.range,1);if(Math.max(Math.abs(tp.x-x),Math.abs(tp.y-y))>1){const c=bestCell(f,L,tp,1,(cx,cy)=>-dist({x:cx,y:cy},L)+(seeable(f,{x:cx,y:cy},tp)?0:-50));if(c)[x,y]=c;}leaderMove(f,x,y,hd(tp.x-x,tp.y-y));}}
   if(def.act==='behind'||def.act==='flank'){if(d>def.range)return '目標超出 '+def.range+' 格';
    const face=N(tp.heading),bx=def.act==='behind'?-DIRS[face][0]:Math.sign(tp.x-L.x)||1,by=def.act==='behind'?-DIRS[face][1]:Math.sign(tp.y-L.y)||0;
    const c=bestCell(f,L,tp,1,(x,y)=>(x-tp.x)*bx+(y-tp.y)*by-(x===tp.x&&y===tp.y?99:0)+(seeable(f,{x,y},tp)?0:-50));
@@ -135,7 +136,7 @@
   const f=F(),L=f?.leader;if(!L)return;const tp=t&&G().point(t);
   if(def.act==='push'||def.push){if(tp&&!t.boss&&t.curHp>0){const h=hd(tp.x-L.x,tp.y-L.y);if(h>=0){let x=tp.x,y=tp.y;for(let k=0;k<(def.push||3);k++){if(!stepOk(f,tp,x,y,h))break;x+=DIRS[h][0];y+=DIRS[h][1];}place(f,tp,x,y,(h+4)%8);}}}
   if(def.act==='leap'){const from=tp||L;const c=bestCell(f,L,L,def.leap,(x,y)=>dist({x,y},from)*10-Math.abs(dist({x,y},L)-def.leap)*3);if(c)leaderMove(f,c[0],c[1],tp?hd(tp.x-c[0],tp.y-c[1]):-1);}
-  if(def.act==='sprint'){sprintUntil=now()+def.sprintSec;sprintPct=def.sprint;}
+  if(def.act==='sprint'){wrapSpeed();sprintUntil=now()+def.sprintSec;sprintPct=def.sprint;}
   if(def.act==='aura'){for(const m of mapState.mobs||[]){if(!m||m.curHp<=0||m._dead)continue;const a=G().point(m);if(a&&dist(a,L)<=def.radius)slowActor(a,def.slow,def.slowSec);}}
   if(def.act==='snare'&&tp&&t.curHp>0)slowActor(tp,def.slow,def.slowSec);
   if(def.act==='zone'&&tp)zones.push({field:f,x:tp.x,y:tp.y,ratio:def.slow,until:now()+def.zoneSec});
