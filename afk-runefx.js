@@ -79,6 +79,24 @@
     if (cache) cache.set(a, c);
     return c;
   };
+  // 12-01 Ping：跨件符文之語要看得到——哪幾件裝備組成了哪個連線
+  var SLOT_N = { armor: '盔甲', helm: '頭盔', cloak: '斗篷', gloves: '手套', boots: '長靴', shin: '脛甲', tshirt: 'T恤', shield: '盾（臂甲）',
+    ring1: '戒指 1', ring2: '戒指 2', ring3: '戒指 3', ring4: '戒指 4', ear1: '耳環 1', ear2: '耳環 2', amulet: '項鍊', belt: '腰帶' };
+  var lineWords = function (a) {
+    var out = []; if (!a || !a.eq || !on()) return out;
+    [['armorline', LINE_ARMOR], ['accline', ACC]].forEach(function (pr) {
+      var arr = [], own = [];
+      pr[1].forEach(function (k) { var it = a.eq[k]; if (it && Array.isArray(it.sockets)) it.sockets.forEach(function (x) { arr.push(x || null); own.push(k); }); });
+      RD.WORDS.forEach(function (wd) {
+        if (wd.where !== pr[0]) return;
+        for (var i = 0; i + 3 <= arr.length; i++) if (matchSeq(arr.slice(i, i + 3), wd.seq)) {
+          var sl = []; own.slice(i, i + 3).forEach(function (k) { if (sl.indexOf(k) < 0) sl.push(k); });
+          out.push({ w: wd, slots: sl, names: sl.map(function (k) { return SLOT_N[k] || k; }) }); break;
+        }
+      });
+    });
+    return out;
+  };
   var N = function (a, ch) { return stateOf(a).n[ch] || 0; };
   var Wd = function (a, id) { return stateOf(a).w[id] || 0; };
   var STARK = 0.10, STARMAX = 3;   // 每星 +10%；★4、★5 還沒開放
@@ -451,5 +469,34 @@
     };
   });
 
-  W.__afkRuneFx = { WK: WK, STARK: STARK, DIM_LV_K: DIM_LV_K, starK: starK, bump: bump, stateOf: stateOf, wordsOf: wordsOf, wordsOn: wordsOn, N: N, Wd: Wd, SS: SS, SM: SM, classRune: classRune, skillsOf: skillsOf, classTick: classTick, allyClassTick: allyClassTick, extraSkills: extraSkills, castAs: castAs };
+  // 能力的狀態：列出全身成立的符文之語（單件、跨件都列）
+  var escH = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var wordById = {}; RD.WORDS.forEach(function (x) { wordById[x.id] = x; });
+  if (typeof W.renderStatusEffects === 'function') {
+    var oRSE = W.renderStatusEffects;
+    W.renderStatusEffects = function () {
+      var r = oRSE.apply(this, arguments);
+      try {
+        if (S().ff) return r;
+        var p = P(), el = W.__afkBuffTextTarget || document.getElementById('dt-buffs');
+        if (!p || !el || !on()) return r;
+        var old = el.querySelector('.afk-rw-status'); if (old) old.remove();
+        var st = stateOf(p), ids = Object.keys(st.w || {}).filter(function (id) { return wordById[id]; });
+        if (!ids.length) return r;
+        var cross = {}; lineWords(p).forEach(function (x) { cross[x.w.id] = x.names.join('→'); });
+        var rows = ids.map(function (id) {
+          var wd = wordById[id], n = st.w[id];
+          return '<div><span class="text-amber-300 font-bold">「' + escH(wd.n) + '」</span>' + (n > 1 ? '<span class="text-amber-200">×' + n + '</span>' : '')
+            + (cross[id] ? '<span class="text-slate-400">（跨件：' + escH(cross[id]) + '）</span>' : '')
+            + ' <span class="text-slate-300 text-xs">' + escH(wd.d) + '</span></div>';
+        }).join('');
+        var box = document.createElement('div'); box.className = 'mt-2 border-t border-slate-700 pt-1 afk-rw-status';
+        box.innerHTML = '<div class="font-bold text-violet-300">符文之語</div>' + rows;
+        el.appendChild(box);
+      } catch (e) {}
+      return r;
+    };
+    try { (0, eval)('renderStatusEffects = window.renderStatusEffects'); } catch (e) {}
+  }
+  W.__afkRuneFx = { lineWords: lineWords, SLOT_N: SLOT_N, WK: WK, STARK: STARK, DIM_LV_K: DIM_LV_K, starK: starK, bump: bump, stateOf: stateOf, wordsOf: wordsOf, wordsOn: wordsOn, N: N, Wd: Wd, SS: SS, SM: SM, classRune: classRune, skillsOf: skillsOf, classTick: classTick, allyClassTick: allyClassTick, extraSkills: extraSkills, castAs: castAs };
 })();

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-215cdc8ab198",
+  "build": "giran-0.8.25-795f0c0c8b89",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1418,8 +1418,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-rift2.js?v=1b9718aa36a9",
-      "sha256": "1b9718aa36a97dc4a773df29d30098af2918bf4c19d37304ed71b1c9dda0737b",
+      "url": "afk-rift2.js?v=ecfd1c0939ac",
+      "sha256": "ecfd1c0939ac1d5e4e6f364dc6f32e392edc5eed46a5c00b13ddcc6f4675737c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1468,13 +1468,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-runefx.js?v=b0e81a12eca4",
-      "sha256": "b0e81a12eca4a2fd34f3e572575df66236ece8079bdea3fcbaa3113cb8ebae73",
+      "url": "afk-runefx.js?v=0b1353524f68",
+      "sha256": "0b1353524f68b0b2c2db3f0f4d67bf568b75d312ea22be56552115cc60941d67",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-runes.js?v=c8d83cbdb496",
-      "sha256": "c8d83cbdb4961537d6e501d79d52209bb2cd69d7355a787a8fb70e90f159e438",
+      "url": "afk-runes.js?v=3fe612be8ed6",
+      "sha256": "3fe612be8ed6e6b4ab62922ed5bd3aa1005c4adcf176c34f568bb76accda8d2a",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1964,7 +1964,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "7ec9d06cfcf4eca0595a222fbc1e724745d46059f5c059a3913f55aeba4521e4",
+      "sha256": "8d44be9c98c46724b650db455a0b2366ca9aadf13e4e24b79f4bef405005c760",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1974,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "6b1e4cd955596b08ca8edb432919863dace33801b09f5eeeb1a47d8f0a956efa",
+      "sha256": "d8a0d50abae1d94d19a13264abf56c67b04ca6c9c5c42f9b2fbc3e3691b5f2f3",
       "type": "text/html; charset=utf-8"
     },
     {

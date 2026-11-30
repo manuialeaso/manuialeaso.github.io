@@ -353,6 +353,19 @@
   var members = function () { var out = []; if (!player.dead) out.push(player); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }); return out; };
   // ── 12-01 Ping：傭兵在裂痕裡的存活 ──
   var allyInv = function (a) { return !!(a && a._r2Inv && (S().ticks || 0) < a._r2Inv); };
+  W.__afkRiftAllyInv = allyInv;
+  // 無敵期間任何來源都扣不了 HP（侵蝕扣血、鮮血皇帝、擊殺反噬等都直接改 curHp，不走受傷流程）；時間到自動拆掉
+  var shield = function (a) {
+    var v = a.curHp;
+    try {
+      Object.defineProperty(a, 'curHp', { configurable: true, enumerable: true,
+        get: function () { return v; },
+        set: function (n) {
+          if (allyInv(a)) { if (n < v) return; v = n; return; }
+          delete a.curHp; a.curHp = n;
+        } });
+    } catch (e) {}
+  };
   var guardAlly = function () {
     var R = W.AFK_RELIC_RUNTIME;
     if (R && typeof R.incoming === 'function' && !R.incoming.__r2Ally) {
@@ -377,7 +390,7 @@
         var oLog = W.logSys, r;
         if (typeof oLog === 'function') W.logSys = function (h) { return oLog.call(this, String(h).replace('（HP 50%）', '（滿血、3 秒無敵）')); };
         try { r = oRev.apply(this, arguments); } finally { if (typeof oLog === 'function') W.logSys = oLog; }
-        if (ally && !ally._downed) { ally.curHp = ally.mhp || ally.curHp; ally._r2Inv = (S().ticks || 0) + (TUNE.reviveInv || 30); }
+        if (ally && !ally._downed) { ally._r2Inv = 0; ally.curHp = ally.mhp || ally.curHp; ally._r2Inv = (S().ticks || 0) + (TUNE.reviveInv || 30); shield(ally); }
         return r;
       };
       W._reviveAllyDone.__r2Ally = true;
