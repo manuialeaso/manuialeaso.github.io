@@ -157,8 +157,9 @@
     charCache = { t: Date.now(), v: sum }; return sum;
   };
   var availH = function (a) { return Math.max((a || acct()).ms / 3600000, charSumH()); };
-  // 11-30 23:19 Ping：封印一次全部解除——12/1 00:00（台北）之前封印的道具，到時間全部解除；之後封印的照 500 小時、看上面的帳號時數
-  var ONCE_DUE = Date.UTC(2026, 10, 30, 16, 0);
+  // 11-30 23:36 Ping：封印一次全部解除——12/3 00:00（台北）之前封印的道具，帳號時數（上面的算法）滿 400 小時就全部解除；
+  //   12/3 00:00 起才封印的，照每件 500 小時、依序解除
+  var ONCE_DUE = Date.UTC(2026, 11, 2, 16, 0), ONCE_H = 400;
   var acctSave = function (a) { a.k = acctSig(a); try { localStorage.setItem(ACCT_KEY, JSON.stringify(a)); } catch (e) {} };
   var acctMs = 0;
   var costNow = function (it) {
@@ -270,11 +271,11 @@
         mioXs.forEach(function (x) { if (sealedStamp(x)) free(x, SEAL_H.genesis); });
         if (freed) { fixed += freed; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印期滿，封印中的道具（' + freed + ' 件）全部解除了。</span>'); } catch (e) {} }
       }
-      if (Date.now() >= ONCE_DUE) {
+      if (availH() >= ONCE_H) {
         var freed2 = 0, free2 = function (x, cost) { if (!(Number(x.t) < ONCE_DUE)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed2++; };
         list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free2(it.acs, costNow(it)); });
         mioXs.forEach(function (x) { if (sealedStamp(x)) free2(x, SEAL_H.genesis); });
-        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印一次解除：12/1 之前封印的道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
+        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印一次解除：帳號遊玩滿 400 小時，12/3 之前封印的道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
       }
       var n = 0; list.forEach(function (it) { if (unsealOne(it)) { n++; try { sys('<span class="text-emerald-300">「' + (DB.items[it.id] ? DB.items[it.id].n : it.id) + '」的封印解除了。</span>'); } catch (e) {} } });
       if (n || fixed) { sealCache = new WeakMap(); try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }
@@ -349,7 +350,7 @@
     if (!found && target && target.afkDup) found = { never: '複本' };
     try {
       var D = W.__afkAcSealDue(), tx = target ? target.acs : (mioI >= 0 && p.afkMio && p.afkMio.acg ? p.afkMio.acg[mioI] : null);
-      if (found && !found.never && tx && Number(tx.t) < ONCE_DUE && Date.now() < ONCE_DUE) { var h2 = Math.max(0, (ONCE_DUE - Date.now()) / 3600000); if (h2 < found.h) return { h: found.h, t: h2, due: ONCE_DUE }; }
+      if (found && !found.never && tx && Number(tx.t) < ONCE_DUE) { var h2 = Math.max(0, ONCE_H - availH()); if (h2 < found.h) return { h: h2 }; }
       if (found && !found.never && D) {
         if (D.at && (!tx || Number(tx.t) < D.at)) { var hh = Math.max(0, (D.at - Date.now()) / 3600000); if (hh < found.h) found = { h: found.h, t: hh, due: D.at }; }
         else if (D.h != null && D.h < found.h) found = { h: D.h };
