@@ -73,6 +73,8 @@
   const b=free.filter(s=>s!==a).sort((x,y)=>y.stage-x.stage)[0]||null;return [a,b];
  }
  const MOB=new Map(),report=[];
+ // 11-30 Ping：先只開給測試裝置（帶測試口令），一般玩家看到的還是原本的招
+ function apply(){if(MOB.size)return;
  for(const t of C.D.trees){
   const key=t.base||CLS[t.cls];const d=DEF[key];if(!d)continue;
   const [sa,sb]=pick(t);
@@ -88,6 +90,10 @@
    MOB.set(s.id,{def,stand,free,tree:t.id});report.push([t.id,t.name,old,name]);
   }
  }
+ requestAnimationFrame(tick);
+ try{W.LineageClassUI?.refresh?.();}catch(e){}
+ }
+ (function wait(n){if(W.__giranTester===true)return apply();if(W.__giranTester===false||n>120)return;setTimeout(()=>wait(n+1),250);})(0);
  // ---------- 自由走動位置工具 ----------
  const G=()=>W.GiranCombat,F=()=>G()?.field;
  function freeMode(){try{const g=G();return !!(g&&g.inWorld()&&g.field?.ready?.());}catch(e){return false;}}
@@ -114,7 +120,6 @@
    z.prog=a.progress;z.step=a.step;}
   requestAnimationFrame(tick);
  }
- requestAnimationFrame(tick);
  // 衝刺（號令衝鋒）：自由走動的移動速度暫時加成
  let sprintUntil=0,sprintPct=0;
  // 自由走動的移動速度函式在本檔之後才載入，所以第一次用到時才包
