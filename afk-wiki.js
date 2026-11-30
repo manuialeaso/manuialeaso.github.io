@@ -1479,6 +1479,10 @@
     { key: 'map', cls: false, label: '地圖' },
     { key: 'mapguide', cls: false, label: '練功推薦' },   // 玩家 2026-10-29：各地圖幾等怪、建議 AC／魔防
     { key: 'sherine', cls: false, label: '席琳' },
+    { key: 'runes', cls: false, label: '符文系統' },   // 11-30 Ping：符文、符文之語也能搜尋
+    { key: 'engrave', cls: false, label: '刻印與印記' },
+    { key: 'soulstone', cls: false, label: '靈魂石' },
+    { key: 'miosigil', cls: false, label: '密奧與聖紋' },
     { key: 'combat', cls: false, label: '戰鬥機制' },
     { key: 'stats', cls: false, label: '能力值' },
     { key: 'load', cls: false, label: '負重' },
