@@ -64,6 +64,8 @@ window.LineagePlayMode = (() => {
       return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('') === testerHash;
     } catch { return false; }
   })().then(ok => {
+    window.__giranTester = ok;   // 11-30 Ping：地界只開給帶測試口令的裝置
+    if (ok) { try { if (typeof rebuildMapCategoryOptions === 'function' && typeof player !== 'undefined' && player?.cls) rebuildMapCategoryOptions(); } catch {} }
     ok = true; tester = true;
     // 11-27 Ping：沒有測試口令的人一打開自由走動頁（index.html）就直接換到舊版次元，不論從哪個按鈕進遊戲（建角、讀檔、快速繼續）都進不了自由走動
     if (!ok && current === 'fusion' && !classicPass) {
