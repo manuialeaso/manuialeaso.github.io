@@ -381,8 +381,14 @@
         if (t) {
           var rs = it.sockets.filter(Boolean).map(function (rid) { var r = RD.byId[rid]; return r ? '<span class="' + RD.STAGE_C[r.stage] + '">' + esc(nm(rid)) + '</span>：' + esc(r.d) : ''; }).filter(Boolean);
           var ws = W.__afkRuneFx && W.__afkRuneFx.wordsOf ? W.__afkRuneFx.wordsOf(it) : [];
+          var lw = [], pp = typeof player !== 'undefined' ? player : null;   // 跨件符文之語：這件裝備有參與的連線
+          if (pp && pp.eq && W.__afkRuneFx && W.__afkRuneFx.lineWords) {
+            var slot = Object.keys(pp.eq).filter(function (k) { var e = pp.eq[k]; return e && (e === it || (it.uid != null && e.uid === it.uid)); })[0];
+            if (slot) lw = W.__afkRuneFx.lineWords(pp).filter(function (x) { return x.slots.indexOf(slot) >= 0; });
+          }
           h = '<span class="text-violet-300 font-bold">◇ 符文孔：</span>' + t + '<br>' + (rs.length ? '<span class="text-slate-300 text-sm">' + rs.join('<br>') + '</span><br>' : '')
-            + (ws.length ? '<span class="text-amber-300 text-sm">' + ws.map(function (w) { return '符文之語「' + esc(w.n) + '」：' + esc(w.d); }).join('<br>') + '</span><br>' : '') + h;
+            + (ws.length ? '<span class="text-amber-300 text-sm">' + ws.map(function (w) { return '符文之語「' + esc(w.n) + '」：' + esc(w.d); }).join('<br>') + '</span><br>' : '')
+            + (lw.length ? '<span class="text-amber-300 text-sm">' + lw.map(function (x) { return '跨件符文之語「' + esc(x.w.n) + '」（' + esc(x.names.join('→')) + '）：' + esc(x.w.d); }).join('<br>') + '</span><br>' : '') + h;
         }
       } catch (e) {}
       return h;
