@@ -2,7 +2,7 @@
  * afk-siege-solo.js — 單人攻城「一夫萬敵」（原型，只開給測試裝置；Ping 12-01 04:32 提出，未上線）
  *
  * 一個人（傭兵這場不出戰）從城外一路打進城：
- *   第 1 關 箭陣突進：城牆上的妖精箭陣每 3 秒齊射一次（扣最大 HP 3%，並重硬直 0.6 秒），
+ *   第 1 關 箭陣突進：城牆上的妖精箭陣每 3 秒齊射一次（扣最大 HP 4%（越拖越痛，最多 8%），並重硬直 0.6 秒），
  *                    守軍不斷補上，擊倒 30 名才能衝到城門下。
  *   第 2 關 破門：城門要打壞（城門不還手），箭陣照射，左右還有守軍；守軍的法師每 12 秒施放「相消術」，
  *                 把你身上的加速、勇水、藍水、慎水、精靈餅乾等增益全部消掉，並沉默 2 秒。
@@ -21,12 +21,12 @@
   var tk = function () { return S().ticks || 0; };
   var tester = function () { return W.__giranTester === true; };
   var CFG = {
-    volleyEvery: 30, volleyPct: 0.03, volleyStagger: 6,
+    volleyEvery: 30, volleyPct: 0.04, volleyStagger: 6,
     cancelEvery: 120, cancelSilence: 20,
     heavyStagger: 8, poisePer: 25, poiseImmune: 30,
     guardGoal: 30, guardSlots: 4, generalK: 1.2, probeSec: 5,
-    ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 30, ttkElite: 18, volleyRamp: 0.005, volleyMax: 0.06, volleyRampEvery: 200,
-    guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.06,
+    ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 30, ttkElite: 18, volleyRamp: 0.005, volleyMax: 0.08, volleyRampEvery: 200,
+    guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.10,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20
   };
   var STAGE_N = ['箭陣突進', '破門', '守門將', '車輪戰'];
@@ -219,8 +219,8 @@
     var t = tk();
     if (m._ssKind === 'guard') { var act = Math.max(0.2, (t - run.lastKillT) / 10); run.lastKillT = t; run.gHp *= Math.max(0.6, Math.min(1.6, Math.sqrt(CFG.ttkGuard / act))); run.kills++; if (run.stage === 0 && run.kills >= CFG.guardGoal) next(1); return; }
     if (m._ssKind === 'gate') { run.gateSec = Math.round((t - run.stageT0) / 10); next(2); return; }
-    if (m._ssKind === 'general') { var ga = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.5, Math.min(2, CFG.ttkGeneral / ga)); run.genSec = Math.round(ga); next(3); return; }
-    if (m._ssKind === 'elite') { var ea = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.5, Math.min(2, CFG.ttkElite * (m._ssK || 1) / ea)); run.wheel++; run.nextSpawn = tk() + CFG.wheelGap; if (run.wheel >= CFG.wheelGoal) finish('win'); }
+    if (m._ssKind === 'general') { var ga = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.6, Math.min(1.6, Math.sqrt(CFG.ttkGeneral / ga))); run.genSec = Math.round(ga); next(3); return; }
+    if (m._ssKind === 'elite') { var ea = Math.max(1, (t - (m._ssBornT || t)) / 10); run.eAdj *= Math.max(0.6, Math.min(1.6, Math.sqrt(CFG.ttkElite * (m._ssK || 1) / ea))); run.wheel++; run.nextSpawn = tk() + CFG.wheelGap; if (run.wheel >= CFG.wheelGoal) finish('win'); }
   };
   // 守門將、車輪精英的重擊：被打中時重硬直
   if (W.AFK_RELIC_RUNTIME && typeof W.AFK_RELIC_RUNTIME.incoming === 'function') {
