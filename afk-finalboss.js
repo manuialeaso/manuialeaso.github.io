@@ -222,7 +222,9 @@
     var clock = document.getElementById('afk-final-clock'), data = clockState();
     if (!data) { if (clock && !clock.hidden) clock.hidden = true; return; }
     if (S().ff || document.hidden) return;
-    var host = document.getElementById('map-adventure-heading'); if (!host) return;
+    // 11-30 Ping：手機版倒數放進按鈕那一列（同一行），不要自己佔一行、把按鈕擠到下面
+    var phone = document.body.classList.contains('m-unified') && document.getElementById('lm-map-controls');
+    var host = phone || document.getElementById('map-adventure-heading'); if (!host) return;
     if (!clock) {
       clock = document.createElement('span'); clock.id = 'afk-final-clock'; clock.className = 'afk-final-clock';
       clock.setAttribute('role', 'timer'); clock.setAttribute('aria-live', 'off');
@@ -230,6 +232,11 @@
       host.appendChild(clock);
     }
     if (clock.parentElement !== host) host.appendChild(clock);
+    if (phone) {
+      var used = 0; ['btn-pandora-shortcut', 'btn-teleport', 'btn-return-town'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) used++; });
+      var col = (used + 1) + ' / -1';
+      if (clock.style.gridColumn !== col) { clock.style.gridRow = '1'; clock.style.gridColumn = col; clock.style.margin = '0'; clock.style.minWidth = '0'; clock.style.justifySelf = 'stretch'; clock.style.justifyContent = 'center'; clock.style.overflow = 'hidden'; }
+    } else if (clock.style.gridColumn) { clock.style.gridRow = clock.style.gridColumn = clock.style.margin = clock.style.minWidth = clock.style.justifySelf = clock.style.justifyContent = clock.style.overflow = ''; }
     if (clock.hidden) clock.hidden = false;
     var key = data.label + ':' + data.text + ':' + data.waiting;
     if (clock.dataset.value === key) return;
