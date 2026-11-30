@@ -577,19 +577,21 @@ function playerExtraHitCount(rawTicks) {
     if (!(rawTicks > 0) || rawTicks > 0.5 + 1e-9) return 0;
     return Math.max(0, Math.min(9, Math.floor(1 / rawTicks + 1e-6) - 1));
 }
-function playerExtraPlainHits(n) {
+function playerExtraPlainHits(n, offhand) {   // offhand：雙持副手（11-30 Ping：副手也算）
     for (let k = 0; k < n; k++) {
         let t = getTarget();
         if (!t || !(t.curHp > 0) || t._dead) return;
         if (t.er && roll(1, 100) <= t.er) continue;
-        let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
+        let inst = offhand ? player.eq.offwpn : player.eq.wpn;
+        let wpn = inst ? DB.items[inst.id] : null;
+        if (offhand && !wpn) return;
         let arrow = null;
         if (wpn && wpn.isBow) { arrow = (player.eq.arrow && player.eq.arrow.cnt > 0) ? DB.items[player.eq.arrow.id] : null; if (!arrow) return; }
         let large = t.s === 'L';
         let dice = wpn ? (large ? wpn.dmgL : wpn.dmgS) : 2;
         if (arrow) dice = large ? (wpn.dmgL + (arrow.dmgL || 0)) : (wpn.dmgS + (arrow.dmgS || 0));
         let d = player.d, mc = d.meleeCrit, rc = d.rangedCrit, res;
-        try { d.meleeCrit = 0; d.rangedCrit = 0; res = __nativePhysDmg(dice, t, wpn, arrow, false, true, false, false, null, false, true); }
+        try { d.meleeCrit = 0; d.rangedCrit = 0; res = __nativePhysDmg(dice, t, wpn, arrow, false, true, false, false, offhand ? inst : null, false, true); }
         finally { d.meleeCrit = mc; d.rangedCrit = rc; }
         if (!res || !res.hit) continue;
         let dmg = res.dmg;
@@ -600,11 +602,11 @@ function playerExtraPlainHits(n) {
 }
 // ⚔️ v3.5.100 副手攻擊間隔（tick）：與主手同公式，只是讀 d.aspdOff（js/02 以「副手/主手 基礎間隔比」推導）。
 //   回傳 0＝沒有可用副手 → 呼叫端不跑副手計時器。
-function playerOffhandIntervalTicks(includeTemporarySlow) {
+function playerOffhandIntervalTicks(includeTemporarySlow, rawTicks) {
     if (!player || !player.eq || !player.eq.offwpn) return 0;
     let aspd = (player.d) ? Number(player.d.aspdOff) : 0;
     if (!Number.isFinite(aspd) || aspd <= 0) return 0;
-    let ticks = Math.max(1, aspd * 10);
+    let ticks = rawTicks ? aspd * 10 : Math.max(1, aspd * 10);
     if (includeTemporarySlow !== false && player.statuses && player.statuses.slowAtk > 0) ticks *= 2;   // 寒冰吐息等減速：兩手同步吃
     return ticks;
 }
@@ -861,7 +863,8 @@ function tick() {
 
         // ⚔️ v3.5.100 迅猛雙斧副手：獨立計時器（不再掛在主手攻擊後面·js/04 的 piggyback 已移除）。
         //   與主手同一套「保留已完成比例＋小數餘額」寫法，兩手因此各自跑自己的節奏、可不同步。
-        let offTicks = playerOffhandIntervalTicks(true);
+        let _rawOffTicks = playerOffhandIntervalTicks(true, true);
+        let offTicks = _rawOffTicks > 0 ? Math.max(1, _rawOffTicks) : 0;
         if (offTicks > 0) {
             let offProgress = Number(state.pOffDmgTick);
             if (!Number.isFinite(offProgress)) offProgress = 0;
@@ -873,7 +876,7 @@ function tick() {
             state.pOffDmgTick = offProgress + 1;
             if (state.pOffDmgTick >= offTicks) {
                 let _ot = getTarget();   // 副手自行取目標（不依賴主手這一拍有沒有攻擊）
-                if (_ot && !bindSelfBlocked(player)) dualWieldOffhandAttack(_ot);   // 🕸️ v3.7.75 束縛：副手必為近戰→被束縛時同樣打不出去
+                if (_ot && !bindSelfBlocked(player)) { dualWieldOffhandAttack(_ot); let _xo = playerExtraHitCount(_rawOffTicks); if (_xo > 0 && !player.dead) playerExtraPlainHits(_xo, true); }   // 🕸️ v3.7.75 束縛：副手必為近戰→被束縛時同樣打不出去
                 state.pOffDmgTick = Math.max(0, state.pOffDmgTick - offTicks);
             }
         } else { state.pOffDmgTick = 0; state._pOffAtkIntervalTicks = 0; }   // 卸下副手：歸零，避免下次裝上時瞬間觸發

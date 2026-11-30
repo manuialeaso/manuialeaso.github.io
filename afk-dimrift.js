@@ -273,7 +273,7 @@
   };
   var wrapG = function (fn, make) { var o = W[fn]; if (typeof o !== 'function' || o.__afkDimPanel) return; var f = make(o); f.__afkDimPanel = true; W[fn] = f; try { (0, eval)(fn + ' = window.' + fn); } catch (e) {} };
   var hookPanel = function () {
-    wrapG('playerAttackIntervalTicks', function (o) { return function () { var v = o.apply(this, arguments); var f = W.__afkDimPanelF(); return f < 1 && v > 0 ? Math.ceil(v / f) : v; }; });
+    wrapG('playerAttackIntervalTicks', function (o) { return function () { var v = o.apply(this, arguments); var f = W.__afkDimPanelF(); return f < 1 && v > 0 ? v / f : v; }; });   // 11-30 Ping：攻擊間隔照比例放大，不再無條件進位到下一個 0.1 秒
     wrapG('playerEffectiveMoveSpeedPct', function (o) { return function () { var v = o.apply(this, arguments); var f = W.__afkDimPanelF(); return f < 1 ? Math.round(v * f) : v; }; });
     wrapG('wisMpRegenIntervalTicks', function (o) { return function () { var v = o.apply(this, arguments); var f = W.__afkDimPanelF(); return f < 1 && v > 0 ? Math.ceil(v / f) : v; }; });
     wrapG('getConPotionPct', function (o) { return function () { var v = o.apply(this, arguments); var f = W.__afkDimPanelF(); return f < 1 && v > 0 ? v * f : v; }; });

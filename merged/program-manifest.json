@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-0262f26e7720",
+  "build": "giran-0.8.25-3ba28b5adbc5",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -53,8 +53,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-anim-sheets-data.js?v=a385d9bd2a43",
-      "sha256": "a385d9bd2a435feb000403b3be687009545384decee24784c1b34880aa268a00",
+      "url": "afk-anim-sheets-data.js?v=07cd9ce1d15b",
+      "sha256": "07cd9ce1d15be49a671a4cae634806cfa42df0cabbcdcce36c246c9ff3abbab2",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -493,8 +493,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-dimrift.js?v=cbb118d713c4",
-      "sha256": "cbb118d713c4f1641a9c29a1c27cc3830c680a85f6be5ac1ae8f3a7afd0a2ec4",
+      "url": "afk-dimrift.js?v=be8d32962cc9",
+      "sha256": "be8d32962cc9bbfca2d25626c7c69f8b98fbddcfce414b7911f01615e836fecd",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -663,8 +663,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-finalboss.js?v=5e4d213ebdae",
-      "sha256": "5e4d213ebdae596f3e7eae3520ddc3f6ba5f78f77e688244e69bff9407c1b529",
+      "url": "afk-finalboss.js?v=b549d1b675f8",
+      "sha256": "b549d1b675f8a80ff6ac491804db78f7dc0cd7b2f554b49ee6c0b688527e58c7",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1313,8 +1313,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic-runtime.js?v=37107f618f6a",
-      "sha256": "37107f618f6a42483d01558df38c3405b078414b44e67f04280bd5093285e1f9",
+      "url": "afk-relic-runtime.js?v=f001a08885bc",
+      "sha256": "f001a08885bc9b696aa9ca3ceb79a7a69ae868b06470889ece8ca5a11de5bf9e",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1353,8 +1353,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relicmech.js?v=5e3c73e15ef3",
-      "sha256": "5e3c73e15ef370ee5d03d62a5bfde1a2823b24bf4d5cb48f31fa46823f3f8730",
+      "url": "afk-relicmech.js?v=663e5f64bae5",
+      "sha256": "663e5f64bae58d12866696b897e04e0105de490761542074eefaba80f37d33aa",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1854,7 +1854,7 @@
     },
     {
       "url": "class-preview.html",
-      "sha256": "ac7582d51270afea5bc404b112b25d389a6888c315d6801393c111be0284071c",
+      "sha256": "3ce02d0b64a4734fb982beea1cdaf86adf7d88d59b259cbfd86421fe96a17562",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1909,7 +1909,7 @@
     },
     {
       "url": "dimension-map/idle-meta.json",
-      "sha256": "3cafccba2df5c36bf3ce4984c3f7e5174f21262aa883edd7a2631ff1f94ec428",
+      "sha256": "7fc72b4813ece8c5291c7ba96eaf115eb5dbc21ae885ace77531074eaf026aec",
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1923,13 +1923,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "dimension-map/stride-view.js?v=67c10e10aaa6",
-      "sha256": "67c10e10aaa6015717d210bf1ff32793757ad8a94f7135ca6f30c841670d6d83",
+      "url": "dimension-map/stride-view.js?v=0ced55cf00db",
+      "sha256": "0ced55cf00db3cafd26cd192f1d8c5235ac6f9a59db15d1cf69a8f1d6a926b22",
       "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "dimension-map/strides.json",
-      "sha256": "43afcec076dc4ff5b8252116ec664a841265ca5b7204f07f52b605eedb5b932e",
+      "sha256": "978111db6de378fbdcd1c1966b63877587cacb90c0baa02db53bbb55129c4854",
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1964,17 +1964,17 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "a7465d6d224e4f0bcd7d5449d2e68dc745cb2f878e2cc816dcb329f73c4f3836",
+      "sha256": "9f06522a50ba7aeb64e3a65b7947acefaf64c105eea95eedf3126cf1b30ee1c1",
       "type": "text/html; charset=utf-8"
     },
     {
       "url": "growth-preview.html",
-      "sha256": "b3c5c7e6fc9b312f93d42471125af9af0b129b0b29e631b0f754189063842162",
+      "sha256": "1c3e92998401ae3a6809fe6523c24613b8b6129aadd5e2b980aefaa2038fcb2d",
       "type": "text/html; charset=utf-8"
     },
     {
       "url": "index.html",
-      "sha256": "1e912bdbe58f842f65acfb0673d418e1823f216cf505fff3cbf9e97fdacfa9cf",
+      "sha256": "777fe7e12de6546d63a6e418668a5be348fe405fadf9968802f847f7940df804",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1988,13 +1988,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/02-stats-recompute.js?v=46d01435fe58",
-      "sha256": "46d01435fe5827d8ad2225d31ee4252f88571826d5c958d32ce93c9d4e53620e",
+      "url": "js/02-stats-recompute.js?v=eed9ca1cf2fc",
+      "sha256": "eed9ca1cf2fc7cb3180829723b1499ad124b25928f92660c3a1142701308fedc",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/03-combat-core.js?v=fa8b8d26c7a1",
-      "sha256": "fa8b8d26c7a15d28a09ee19434a4336dd8119af28a1d634976e73bd6e2649282",
+      "url": "js/03-combat-core.js?v=b54e0a314804",
+      "sha256": "b54e0a314804917237667bf1283b2c81942177edc7b9f1c3115da7d1c9562585",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2278,8 +2278,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/fit-one-line.js?v=3bc36cdced38",
-      "sha256": "3bc36cdced38404565a928579fa109d82cdbae270b4fed62d71046211887dc08",
+      "url": "merged/fit-one-line.js?v=737b8f6820f3",
+      "sha256": "737b8f6820f3bffc234bd9b857b79aa71a85454a7107fb3cf0ac7f9946dd4630",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2368,13 +2368,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/media-paths.js?v=ea76430edb3f",
-      "sha256": "ea76430edb3f753a9e5c438e7ce6c1915700d30a7278eeedfdcb40d37dab9d10",
+      "url": "merged/media-paths.js?v=d4a9412c0016",
+      "sha256": "d4a9412c00162d4c80941e248e9c42062b8b58c6782dc2fd7ea74b529c60790b",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/media-router.js?v=04ceab898d86",
-      "sha256": "04ceab898d86995df48f24f4e2e6ae19eb483ffa8b9fb186875f90bd8413cb62",
+      "url": "merged/media-router.js?v=c2c23a16f35a",
+      "sha256": "c2c23a16f35ae4cecd63484fc7dd3de8555134c2cc6d9b66d690c4fab2aed3a9",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2534,7 +2534,7 @@
     },
     {
       "url": "recovery.html",
-      "sha256": "5561b3d8cd4b17c05d23ca1e126a9c0af1cb24f384d0a722e456428fc8f27164",
+      "sha256": "4a5295003875d3284f6c421f50f706fb3e86feeed063296e4e0d3f8aa3b26f0c",
       "type": "text/html; charset=utf-8"
     },
     {
