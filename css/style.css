@@ -587,6 +587,10 @@
         #battle-view.area-fit .boss-slot > :nth-child(4) { position: absolute; bottom: 13px; left: 0; right: 0; margin: 0; z-index: 5; text-shadow: 0 1px 3px #000; }
         #battle-view.area-fit .boss-slot > :nth-child(5) { position: absolute; bottom: 2px; left: 6px; right: 6px; margin: 0; z-index: 5; box-shadow: 0 0 5px #000; }
         #battle-view.area-fit .boss-slot > .mob-hp-bar { box-shadow: none; }   /* 🩸 龍窟血量條沿用 nth-child(5) 絕對定位於底部，但移除舊全寬血條的陰影(短條置中) */
+        /* 11-30 Ping：龍窟頭目血條原本貼在框底，手機上會被框邊切掉、被隊伍擋住 → 改到「頭目」標籤正下方，硬皮值接在血條下面 */
+        #battle-view.area-fit .boss-slot > .mob-hp-bar { top: 41px; bottom: auto; }
+        #battle-view.area-fit .boss-slot > .mob-hp-bar > div { box-shadow: 0 0 0 1px #000, 0 0 4px #000; }
+        #battle-view.area-fit .boss-slot > .mob-img-wrap + div { top: 49px; bottom: auto; }
         /* 👹 一般頭目輕度放大(非龍窟)：純 transform 視覺放大1.2×(不reflow·框架/卡片/其餘列完全不動)，腳錨定往上長；名字/徽章提到圖上層(relative+z-index·無offset故不影響版面)避免被放大的圖蓋住 */
         #battle-view.area-fit .boss-zoom { overflow: visible; }                                  /* 👑 頭目放大需溢出卡邊(由戰鬥框 overflow:hidden 收邊)，避免被單格裁切 */
         #battle-view.area-fit .boss-zoom .mob-img-wrap { overflow: visible; }
