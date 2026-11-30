@@ -96,10 +96,13 @@
     ['menagerie', '萬獸', 'armorline', '鬃契牙', '寵物能力再 +15%、繼承主人面板再 +5%'],
     ['soulreturn', '魂歸', 'weapon', '魂冥魘', '夢域套裝吸血再 ×1.3、受到的傷害再 −5%']
   ].map(function (w) { return { id: w[0], n: w[1], where: w[2], seq: w[3].split(''), d: w[4] }; });
+  // 11-30 Ping：符文說明加上「可組成的符文之語」，升星符文的說明改成分句好讀
+  var wordsOf = function (r) { return WORDS.filter(function (w) { return w.seq.indexOf(r.ch) >= 0 || (r.cls && w.seq.indexOf('職') >= 0); }).map(function (w) { return '「' + w.n + '」'; }); };
+  var wordTxt = function (r) { var a = wordsOf(r); return a.length ? '可組成的符文之語：' + a.join('、') + '。' : ''; };
   var ITEMS = {};
   list.forEach(function (r) {
     ITEMS[r.id] = { n: r.ch + '之符文' + (r.stage === 4 ? '（傳說）' : ''), c: STAGE_C[r.stage], img: IMG('符文(' + (IMG_CH[r.key] || r.ch) + ')'),
-      d: '【符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '】' + r.d + '。在燃柳村的符文師佐爾頓那裡鑲進' + (r.cat === 'aid' ? '飾品或腰帶' : (SLOT_CATS.armor.indexOf(r.cat) >= 0 ? '防具' : '武器')) + '的星蝕·解孔。' };
+      d: '【符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '】' + r.d + '。在燃柳村的符文師佐爾頓那裡鑲進' + (r.cat === 'aid' ? '飾品或腰帶' : (SLOT_CATS.armor.indexOf(r.cat) >= 0 ? '防具' : '武器')) + '的星蝕·解孔。' + wordTxt(r) };
   });
   list.forEach(function (r) { if (r.stage === 4) ITEMS[r.id].d += '取得：燃柳村的符文師佐爾頓用解命石 1＋哀石結晶 30 換取；或在時空裂痕（席琳模式）前 9 分鐘，每次擊殺 1% 掉落（一趟最多一顆）。鑲嵌費哀石結晶 40。'; });
   // ── 升星（玩家 2026-10-30 20:54，設計稿 docs/rune-stars-design.md）──
@@ -153,9 +156,9 @@
       byId[id] = Object.assign({}, r, { id: id, star: n, base: r.id, dim: true });
       byId[idn] = Object.assign({}, r, { id: idn, star: n, base: r.id });
       ITEMS[id] = { n: '次元 ' + r.ch + '之符文 ' + STARS[n], c: STAGE_C[r.stage], img: IMG('符文(' + r.ch + ')'),
-        d: '【次元符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '・' + STARS[n] + '】' + STAR_TXT[r.key][n - 1] + '（未升星：' + r.d + '）。符文之語跟著星數加成（每星 +10%）。' + COST_TXT_D };
+        d: '【次元符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '・' + STARS[n] + '】' + STAR_TXT[r.key][n - 1] + '。原本效果：' + r.d + '。' + wordTxt(r) + '符文之語跟著星數加成（每星 +10%）。' + COST_TXT_D };
       ITEMS[idn] = { n: r.ch + '之符文 ' + STARS[n], c: STAGE_C[r.stage], img: IMG('符文(' + r.ch + ')'),
-        d: '【符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '・' + STARS[n] + '】' + STAR_TXT[r.key][n - 1] + '（未升星：' + r.d + '）。' + COST_TXT_N + '符文之語不跟星數（開了符文次元模式才跟）。' };
+        d: '【符文石・' + STAGE_N[r.stage] + '・' + CAT_N[r.cat] + '・' + STARS[n] + '】' + STAR_TXT[r.key][n - 1] + '。原本效果：' + r.d + '。' + wordTxt(r) + '符文之語不跟星數（開了符文次元模式才跟）。' + COST_TXT_N };
     }
   });
   var BOX = { 1: 'afk_runebox_1', 2: 'afk_runebox_2', 3: 'afk_runebox_3' };
@@ -257,7 +260,7 @@
       return oUse.apply(this, arguments);
     };
   }
-  W.__afkRuneData = { list: list, byId: byId, WORDS: WORDS, CAT_N: CAT_N, SLOT_CATS: SLOT_CATS, STAGE_N: STAGE_N, STAGE_C: STAGE_C, BOX: BOX, CLASS_OF: CLASS_OF,
+  W.__afkRuneData = { wordsOf: wordsOf, list: list, byId: byId, WORDS: WORDS, CAT_N: CAT_N, SLOT_CATS: SLOT_CATS, STAGE_N: STAGE_N, STAGE_C: STAGE_C, BOX: BOX, CLASS_OF: CLASS_OF,
     DUST: { sherine: 'afk_lament_dust', mad: 'afk_lament_shard', dream: 'afk_lament_stone' },
     CUR: { 1: 'afk_lament_crystal', 2: 'afk_lament_essence', 3: 'afk_lament_gem', 4: 'afk_lament_gem' },
     EXCHANGE: { afk_lament_dust: 'afk_lament_crystal', afk_lament_shard: 'afk_lament_essence', afk_lament_stone: 'afk_lament_gem' }, EX_RATE: 150,

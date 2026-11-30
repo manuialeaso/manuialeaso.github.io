@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-0e1bc72f48ed",
+  "build": "giran-0.8.25-127984f9740a",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1463,8 +1463,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-runedata.js?v=b16a5336097e",
-      "sha256": "b16a5336097e72c8189ee80111f65c8e7053d72b4e18620ae67ab797981a0c22",
+      "url": "afk-runedata.js?v=91ce384e6572",
+      "sha256": "91ce384e657256e29f994cc28eb24008dace3c7bc1a78595af67a088d8fcb17d",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1798,8 +1798,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=0adaf8e884fb",
-      "sha256": "0adaf8e884fba7dc4b4d88219b60f37b651ad57d497a2b9f96f66bb57650b437",
+      "url": "afk-wiki.js?v=34d989c63c03",
+      "sha256": "34d989c63c0331d4f4b70f0658583637a6fa273db1d199722bf23323e5c797d5",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1964,7 +1964,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "13a1a32c098dfbeef70ff852a766187624d705e3edc5708a62e101bd31b3e1c1",
+      "sha256": "f732a26f81b2642493985e693e4ff502f1afc7dea98672e8468eb064b45ab554",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1974,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "8ac707decd9c8b93037cf20935fc6fbd1e6e8acc263d03bcd1a5b0bc84dd3972",
+      "sha256": "af637e409e5c84b859366421156a7727bea18428aef9cab9569777b9c01a71bb",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2218,6 +2218,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "merged/class-cores.js?v=453d19d5624d",
+      "sha256": "453d19d5624d326f3e6bce214d01108b101a18575aa5ea168abed0ddc3ecdb91",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "merged/class-mobility.js?v=44630e3f46fb",
       "sha256": "44630e3f46fbea038eaddf1df32327580bfdce743b19ffeb1e52e10df681d7e1",
       "type": "text/javascript; charset=utf-8"
@@ -2356,6 +2361,11 @@
       "url": "merged/interface-mobile.css?v=75d60158e379",
       "sha256": "75d60158e379339f39d85fcbf2a24e72e7e80e76466fdad7effaefe2045a8c24",
       "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "merged/item-text.js?v=8acc02cce948",
+      "sha256": "8acc02cce948488fa89418ec3dc3174907a8c062ec98540b701eb87097953396",
+      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/legacy-codec.js?v=fe92258855d8",
