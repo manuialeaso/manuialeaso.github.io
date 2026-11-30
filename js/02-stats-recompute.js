@@ -1389,3 +1389,19 @@ function doOpenOsirisBox(uid, n) {
 // 主迴圈：依「真實經過的時間」補跑對應數量的邏輯 tick。
 // 這樣即使分頁切到背景被瀏覽器降速、或機器卡頓導致 setInterval 延遲，
 // 遊戲時間仍會以正確速率前進（回到分頁時自動快轉補上落後的進度）。
+
+// 11-30 Ping：次元裂縫在村莊裡 HP 會無故掉一截——重算時基礎層先用「還沒加完的最大 HP」把 HP 夾下去，外層加成後最大 HP 回升，HP 卻少了。
+//   所有外掛包裝都裝好之後，在最外層記下重算前的 HP／MP，重算後照最終上限還原（只防誤夾，不會補超過原本的量）。
+window.addEventListener('load', function () {
+    setTimeout(function () {
+        var inner = window.recomputeStats; if (typeof inner !== 'function' || inner.__hpKeep) return;
+        var outer = function () {
+            var p = (typeof player !== 'undefined') ? player : null, hp0 = p ? p.hp : 0, mp0 = p ? p.mp : 0;
+            var r = inner.apply(this, arguments);
+            try { if (p && p === player && !p.dead) { if (hp0 > p.hp) p.hp = Math.min(hp0, p.mhp); if (mp0 > p.mp) p.mp = Math.min(mp0, p.mmp); } } catch (e) {}
+            return r;
+        };
+        outer.__hpKeep = true; window.recomputeStats = outer;
+        try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
+    }, 0);
+});
