@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-96fb6bf75336",
+  "build": "giran-0.8.25-f576c882df8a",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -588,8 +588,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-dualele.js?v=e9ab75bebbdc",
-      "sha256": "e9ab75bebbdc93eb16558b9d00a8f6edfb55c30f4ddd52c21d80cd3cc5e271f4",
+      "url": "afk-dualele.js?v=17cc67162471",
+      "sha256": "17cc6716247106a47fee119d2f9d2fbc79bfe8a55592d99179d257603535dc38",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1293,8 +1293,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic-defense.js?v=86c0ec7fc393",
-      "sha256": "86c0ec7fc393359bafafbb29f4adb896b9d8d87aeb9830c8f834bae801dc9d14",
+      "url": "afk-relic-defense.js?v=e4b3d224d53e",
+      "sha256": "e4b3d224d53efeaa4ccbc53eef0b4b99d0e395afa041a7331c05c51ad3d48972",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1313,8 +1313,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic-runtime.js?v=f001a08885bc",
-      "sha256": "f001a08885bc9b696aa9ca3ceb79a7a69ae868b06470889ece8ca5a11de5bf9e",
+      "url": "afk-relic-runtime.js?v=17d14ed8db80",
+      "sha256": "17d14ed8db80d5a3ec1dc58cf22b7afcec731076b54d41e4b2ff80bcceee9cac",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1323,8 +1323,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic-weapons.js?v=cff2a350921a",
-      "sha256": "cff2a350921aac064d0307aed8b746b826b8e02878e32203d7c1bb7552b4cf87",
+      "url": "afk-relic-weapons.js?v=4234f243738e",
+      "sha256": "4234f243738e47951b1f4730e3b204783a47e1c6e137a18b4069b869d2470ef1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1964,7 +1964,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "060d978628f08f1688822979b622822da2faf0eb9bb8474934c23e8eaf8b6a44",
+      "sha256": "21032fee4afbc465f0e9e284f1d4e076c8a4e9cb6035839f0206cfa500fc03a0",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1974,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "a994f23f74ae969bf426895f52f7b1d16433a0f75866b36e6b665d5a93350e22",
+      "sha256": "2ab70ede88fce7f1d68806d4f6dfb3677a5911c17aafe28e08ddfb5dff705f8f",
       "type": "text/html; charset=utf-8"
     },
     {

@@ -381,10 +381,10 @@
       case 147: if(kind==='melee'&&t&&pct(t)>=.5)mul(pick(s,1.1,1.25,1.5,2));break;
       case 154: if(direct&&!(c.targetingSelf||t&&t._target===p))mul(s>=2?1.25:1.1);break;
       case 156: if(normal&&t&&hp(t)>=mhp(t)){if(s>=2)mul(a5?8:2);if(!isBoss(t))c.relicFullExecuteChance=asc?1:s>=2?.25:.1;}break;
-      case 159: if(direct&&c.element==='wind')mul(s>=2?1.4:1.2);break;
+      case 159: if(direct&&(window.__afkElIs?window.__afkElIs(c,'wind'):c.element==='wind'))mul(s>=2?1.4:1.2);break;
       case 164: if(a5&&active('meleeForm')&&active('rangedForm')&&active('magicForm')&&direct)mul(1.5);break;
-      case 166: if(direct&&c.element==='fire')mul(s>=2?1.4:1.2);break;
-      case 160: if(direct&&c.element==='water')mul(s>=2?1.4:1.2);break;
+      case 166: if(direct&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire'))mul(s>=2?1.4:1.2);break;
+      case 160: if(direct&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water'))mul(s>=2?1.4:1.2);break;
       case 167: if(c.skillId==='sk_fireball_burst')mul(s>=2?1.6:1.3);break;
       case 169: if(asc&&kind==='melee'&&(a5||st.rageUntil>now))mul(1+.1*(st.rage||0));break;
       case 170: if(normal&&kind==='ranged'&&st.sameTarget===t){if((st.combo||0)>=2)add(s>=2?30:10);if(asc&&(st.combo||0)>=(a5?2:3)){c.forceCrit=true;c.critMultAdd=(c.critMultAdd||0)+(a5?1:.5);if(a5)c.forceHit=true;c._relicCalibrated=true;}}break;
@@ -438,13 +438,13 @@
       case 183: if(asc&&normal&&st.stoneReady){trueHit(t,st.stoneReady*(a5?1:.5));if(a5)healSelf(st.stoneReady*.25);st.stoneReady=0;}break;
       case 190: if(normal&&active('retaliate')){st.retaliate=null;if(a5)healSelf(mhp(p)*.1);}break;
       case 192: if(normal){if(rand(pick(s,.05,.15,.15,.3)))status(t,'freeze',pick(s,1,1.5,1.5,2));if(asc&&(has(t,'freeze')||has(t,'slow')))for(var k=0;k<(a5?4:2);k++)snapshot(t,D*(a5?.75:.5),'water');}break;
-      case 193: if(normal&&c.element==='earth'&&s>=2){var prior=marked(t,'earthArmor'),layers=prior?prior.value:0;if(a5&&layers>=3)foes().forEach(function(x){hit(x,D,'earth');});mark(t,'earthArmor',Math.min(asc?3:1,layers+1),8);}break;
+      case 193: if(normal&&(window.__afkElIs?window.__afkElIs(c,'earth'):c.element==='earth')&&s>=2){var prior=marked(t,'earthArmor'),layers=prior?prior.value:0;if(a5&&layers>=3)foes().forEach(function(x){hit(x,D,'earth');});mark(t,'earthArmor',Math.min(asc?3:1,layers+1),8);}break;
       case 194: if(normal){var had=marked(t,'enthrall');if(rand(pick(s,.1,.25,1,1)))mark(t,'enthrall',pick(s,.2,.3,.5,.5),pick(s,5,8,10,10));if(a5&&had&&rand(.25))cast(t,'sk_vampire',1,2);}break;
       case 195: if(normal&&rand(s>=2?1:.2)){var inflicted=dot(t,'poison',D*pick(s,.1,.2,.5,1),pick(s,1,3,3,5),asc?5:10);if(asc&&inflicted===false)trueHit(t,D*(a5?3:1));}break;
-      case 197: if(normal&&c.element==='water'&&s>=2){if(a5)healGroup(team(),function(){return lost*.1;},10,{overhealShield:{ratio:1,cap:.2,duration:3}});else if(asc){var low=lowest(others());if(healReady()){heal(p,lost*.1);if(low)heal(low,lost*.05);}}else healSelf(lost*.05);}break;
-      case 198: if(normal&&c.element==='fire'){if(s>=2)hit(t,a5?500:100,'fire');if(asc){var ts=sourceState(t);ts.embers=(ts.embers||0)+1;if(ts.embers>=5){ts.embers=0;foes().forEach(function(x){hit(x,D*1.5,'fire');});}}}break;
+      case 197: if(normal&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water')&&s>=2){if(a5)healGroup(team(),function(){return lost*.1;},10,{overhealShield:{ratio:1,cap:.2,duration:3}});else if(asc){var low=lowest(others());if(healReady()){heal(p,lost*.1);if(low)heal(low,lost*.05);}}else healSelf(lost*.05);}break;
+      case 198: if(normal&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire')){if(s>=2)hit(t,a5?500:100,'fire');if(asc){var ts=sourceState(t);ts.embers=(ts.embers||0)+1;if(ts.embers>=5){ts.embers=0;foes().forEach(function(x){hit(x,D*1.5,'fire');});}}}break;
       case 200: if(asc&&normal&&kind==='melee')for(var j=0;j<3;j++)snapshot(t,D*.5,c.element);break;
-      case 201: if(asc&&normal&&c.element==='wind'){var other=foes().filter(function(x){return x!==t;});for(var j=0;j<(a5?4:2);j++)snapshot(other.length?other[j%other.length]:t,D*(a5?.75:.5),'wind');}break;
+      case 201: if(asc&&normal&&(window.__afkElIs?window.__afkElIs(c,'wind'):c.element==='wind')){var other=foes().filter(function(x){return x!==t;});for(var j=0;j<(a5?4:2);j++)snapshot(other.length?other[j%other.length]:t,D*(a5?.75:.5),'wind');}break;
       case 202: if(asc&&normal&&st.shedDamage){hit(t,st.shedDamage*(a5?1.5:1));if(a5)healSelf(st.shedDamage*.25);st.shedDamage=0;}break;
       case 204: if(asc&&normal&&count('goatHits',a5?3:5))foes().forEach(function(x){var ok=status(x,'stun',a5?1.5:1);hit(x,(a5?2500:1000)*(a5&&!ok?2:1),'earth');});break;
       case 205: if(s>=2&&normal&&st.evadeStrike){snapshot(t,D*pick(s,0,.5,1,2),c.element);st.evadeStrike=false;if(a5)healSelf(mhp(p)*.05);}break;
@@ -469,19 +469,19 @@
       switch(id) {
       case 133: if(physical&&normal){c.damage=Math.max(0,c.damage-(s>=2?50:25));var link=marked(enemy,'chain');if(asc&&link)mul(Math.max(0,1-link.value*(a5?.15:.1)));}break;
       case 144: {var acid=marked(enemy,'acid');if(normal&&acid)mul(1-acid.value);break;}
-      case 148: if(s>=2&&c.element==='water'&&direct)mul(.9);break;
+      case 148: if(s>=2&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water')&&direct)mul(.9);break;
       case 151: if(direct){var rs=sourceState(enemy),typ=kind+':'+(c.element||'none');if(!rs.firstHurt)mul(s>=2?.5:.75);else if(asc&&rs.riddleType===typ){if(a5&&rs.riddleCount>=2){c.damage=0;rs.riddleCount=0;c._riddleReset=true;}else mul(.5);}}break;
       case 153: if(a5&&physical&&direct)mul(.7);break;
       case 155: if(direct&&enemy&&st.races){var rc=st.races[enemy.race||'unknown'];if(rc&&rc>now)mul(1-pick(s,.1,.2,.3,.3));}break;
       case 157: if(asc&&direct&&still>=(a5?2:3))mul(a5?.5:.75);break;
-      case 159: if(direct){if(c.element==='water')mul(s>=2?.5:.75);if(asc&&c.element==='wind'){var prevented=c.damage;c.damage=0;healSelf(prevented*(a5?1:.5));}if(asc)c.ignoreAvatarWeakness='wind';}break;
-      case 160: if(direct){if(c.element==='fire')mul(s>=2?.5:.75);if(a5&&c.element==='water'){var prevented=c.damage;c.damage=0;healSelf(prevented*.5);}if(a5)c.ignoreAvatarWeakness='water';}break;
+      case 159: if(direct){if((window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water'))mul(s>=2?.5:.75);if(asc&&(window.__afkElIs?window.__afkElIs(c,'wind'):c.element==='wind')){var prevented=c.damage;c.damage=0;healSelf(prevented*(a5?1:.5));}if(asc)c.ignoreAvatarWeakness='wind';}break;
+      case 160: if(direct){if((window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire'))mul(s>=2?.5:.75);if(a5&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water')){var prevented=c.damage;c.damage=0;healSelf(prevented*.5);}if(a5)c.ignoreAvatarWeakness='water';}break;
       case 161: if(direct&&(physical||kind==='magic'&&(!c.element||c.element==='none')))mul(pick(s,.9,.8,.8,.6));break;
       case 162: if(kind==='dot'&&c.dotKind==='bleed')mul(a5?0:s>=2?.5:.75);break;
       case 163: if(kind==='dot'&&c.dotKind==='poison'){var raw=c.damage;c.damage=0;if(healReady()){var effective=heal(p,raw*(s>=2?2:1),asc?{overhealShield:{ratio:1,cap:1,duration:10}}:null);if(a5)others().forEach(function(x){heal(x,effective*.2);});}}break;
-      case 166: if(asc){if(c.dotKind==='burn')c.damage=0;if(direct&&c.element==='fire'){var raw=c.damage;c.damage=0;healSelf(raw*(a5?1:.5));}if(a5)c.ignoreAvatarWeakness='fire';}if(direct&&c.element==='earth')mul(s>=2?.5:.75);break;
-      case 168: if(direct&&c.element==='fire')mul(s>=2?.5:.75);break;
-      case 171: if(direct&&c.element==='water')mul(s>=2?.8:.9);break;
+      case 166: if(asc){if(c.dotKind==='burn')c.damage=0;if(direct&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire')){var raw=c.damage;c.damage=0;healSelf(raw*(a5?1:.5));}if(a5)c.ignoreAvatarWeakness='fire';}if(direct&&(window.__afkElIs?window.__afkElIs(c,'earth'):c.element==='earth'))mul(s>=2?.5:.75);break;
+      case 168: if(direct&&(window.__afkElIs?window.__afkElIs(c,'fire'):c.element==='fire'))mul(s>=2?.5:.75);break;
+      case 171: if(direct&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water'))mul(s>=2?.8:.9);break;
       case 173: if(normal&&physical&&rand(pick(s,.2,.35,.6,1))){var raw=c.damage;c.damage=0;c.reflected=true;hit(enemy,raw*pick(s,1,1.25,1.5,2),'none',{kind:'physical',reflection:true});if(asc)mp(p,(p.mmp||0)*.03);}break;
       case 175:case 177:case 179:case 185:case 186:case 187: {
         if(!normal||!physical)break;
@@ -525,7 +525,7 @@
       switch(id) {
       case 133: if(asc&&normal&&physical&&!c.evaded){var ln=marked(enemy,'chain');mark(enemy,'chain',Math.min(5,(ln?ln.value:0)+1),5);}break;
       case 144: if(normal&&physical&&!c.evaded&&rand(asc?1:s>=2?.4:.2)){mark(enemy,'acid',a5?.4:s>=2?.2:.1,a5?86400:10);if(asc){var ar=marked(enemy,'acidArmor');mark(enemy,'acidArmor',Math.min(10,(ar?ar.value:0)+1),a5?86400:10);}}break;
-      case 148: if(asc&&direct&&c.element==='water'&&!c.evaded&&cd('snowCounter',a5?3:5)){hit(enemy,a5?1500:500,'water');if(!status(enemy,'freeze',a5?2:1)&&a5)hit(enemy,1500,'water');}break;
+      case 148: if(asc&&direct&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water')&&!c.evaded&&cd('snowCounter',a5?3:5)){hit(enemy,a5?1500:500,'water');if(!status(enemy,'freeze',a5?2:1)&&a5)hit(enemy,1500,'water');}break;
       case 151: if(direct&&!c.evaded){var rr=sourceState(enemy),typ=kind+':'+(c.element||'none');rr.firstHurt=true;if(c._riddleReset){rr.riddleCount=0;}else rr.riddleCount=rr.riddleType===typ?(rr.riddleCount||0)+1:1;rr.riddleType=typ;}break;
       case 153: if(asc&&direct&&lost>0)others().forEach(function(x){shield(x,lost*(a5?.6:.3),10,mhp(p)*(a5?1:.5),{additive:true});});break;
       case 155: if(direct&&!c.evaded&&enemy){st.races=st.races||{};st.raceOrder=st.raceOrder||[];var race=enemy.race||'unknown';st.races[race]=now+(a5?86400:s>=2?20:10);st.raceOrder=st.raceOrder.filter(function(x){return x!==race;});st.raceOrder.push(race);while(st.raceOrder.length>(a5?1000:asc?2:1))delete st.races[st.raceOrder.shift()];}break;

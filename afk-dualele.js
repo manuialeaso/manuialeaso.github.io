@@ -44,22 +44,46 @@
     if (!ELES[b] || a === b) return null;
     return { a: a, b: b };
   }
+  // 12-01 Ping：左右手的屬性都算——一般攻擊的屬性＝主手（含雙屬性）＋副手。副手是武器用它的屬性；四之牙臂甲用臂甲對應的屬性。
+  //   屬性剋制取最有利的那個；「這一下是 X 屬性」的效果（臂甲倍率、追加火傷、餘燼復燃…）主手或副手任一邊有 X 就算。
+  function eleSet(owner, inst) {
+    if (!on()) return null;
+    var p = P(); if (p && p.classicMode) return null;
+    var o = owner || p; if (!o || !o.eq || typeof DB === 'undefined') return null;
+    var out = [], add = function (e) { if (ELES[e] && out.indexOf(e) < 0) out.push(e); };
+    try {
+      var w = inst || o.eq.wpn, wd = w && DB.items[w.id];
+      if (w && wd) { add(typeof getWpnEle === 'function' ? getWpnEle(w, wd, o) : wd.ele); var pr = pairOf(o, w); if (pr) { add(pr.a); add(pr.b); } }
+      var off = o.eq.offwpn, od = off && typeof off === 'object' && DB.items[off.id];
+      if (od && od.type === 'wpn') { add(od.ele); try { var af = typeof getAttrAffix === 'function' && getAttrAffix(off.attr); if (af) add(af.ele); } catch (e) {} }
+      var sh = o.eq.shield, sd = sh && typeof sh === 'object' && DB.items[sh.id];
+      if (sd && sd.eleWpnMult) add(sd.eleWpnMult.ele);
+      if (o.d && o.d.eleWpnMult) add(o.d.eleWpnMult.ele);
+    } catch (e) {}
+    return out.length > 1 ? out : null;
+  }
+  W.__afkEleSet = function (owner, inst) { return eleSet(owner, inst); };
+  W.__afkElIs = function (c, x) { return !!c && (c.element === x || c.element2 === x || !!(c.elements && c.elements.indexOf(x) >= 0)); };
   function ecm(e, te) { return typeof elementCounterMult === 'function' ? elementCounterMult(e, te) : 1; }
 
   // 一般攻擊的屬性剋制：取兩種屬性裡較有利的倍率
   W.__afkDualEleMult = function (m, owner, inst, defEle) {
+    var set = eleSet(owner, inst);
+    if (set) { var best = m; set.forEach(function (e) { best = Math.max(best, ecm(e, defEle)); }); return best; }
     var pr = pairOf(owner, inst); if (!pr) return m;
     return Math.max(m, ecm(pr.a, defEle), ecm(pr.b, defEle));
   };
   // 這一擊的屬性 ele 是否也算 want（雙屬性武器的 A、B 互相算）
   W.__afkDualEleHas = function (ele, want, owner, inst) {
     if (ele === want) return true;
+    var set = eleSet(owner, inst); if (set && set.indexOf(want) >= 0) return true;
     var pr = pairOf(owner, inst); if (!pr) return false;
     return (ele === pr.a || ele === pr.b) && (want === pr.a || want === pr.b);
   };
   // 另一個屬性（ele 是 A 回 B、是 B 回 A；不是雙屬性回 null）
   W.__afkDualElePartner = function (ele, owner, inst, def) {
-    var pr = pairOf(owner, inst, def); if (!pr) return null;
+    var pr = pairOf(owner, inst, def);
+    if (!pr) { var set = eleSet(owner); if (set) { for (var i = 0; i < set.length; i++) if (set[i] !== ele) return set[i]; } return null; }
     return ele === pr.a ? pr.b : ele === pr.b ? pr.a : null;
   };
   W.__afkDualElePair = function (inst) { return pairOf(null, inst); };

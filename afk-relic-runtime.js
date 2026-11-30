@@ -423,6 +423,7 @@
     c.now=now();if(target&&!target._relicDefenseMarks)transient(target,'_relicDefenseMarks',{});
     if(typeof getWpnEle==='function'&&!result.element)c.element=getWpnEle(actor.eq&&actor.eq.wpn,weapon,actor)||'none';
     c.element2=typeof W.__afkDualElePartner==='function'&&W.__afkDualElePartner(c.element,actor,actor.eq&&actor.eq.wpn,weapon)||null;   // 雙屬性武器（afk-dualele）：另一個屬性的印記、易傷也算
+    c.elements=typeof W.__afkEleSet==='function'&&W.__afkEleSet(c.actor)||null;   // 12-01：左右手屬性都算
     applyVulnerability(c);
     if(W.AFK_RELIC_DEFENSE&&W.AFK_RELIC_DEFENSE.targetModifiers)W.AFK_RELIC_DEFENSE.targetModifiers(c,api);
     dispatch('beforeHit', c);
