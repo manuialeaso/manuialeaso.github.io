@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-52967c9c1792",
+  "build": "giran-0.8.25-409773a58abc",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1964,7 +1964,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "f58cf05caa5a2b8d9c52977cb1b3e9b8b2b557c8abd71d3957b37d233e16513f",
+      "sha256": "39a5aa8859c9ccbea0e3f3e0210ea2574a651b9c78addf2dcd40b1e43c3ac5c8",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1974,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "57c54207285707abe02ac693fa418345a0a0d0ed9f53e65fb57152124b506913",
+      "sha256": "7674989beb300141d508e5cb12e09942759f174bacccb28b143f0613166b0045",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2248,8 +2248,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/current-profile.js?v=b3f0d5f22efe",
-      "sha256": "b3f0d5f22efe2a5773c5b2054a917de6ccb08d5d490f553ba729a3b37941a599",
+      "url": "merged/current-profile.js?v=41242be79865",
+      "sha256": "41242be798658bd1ad06cb3a95e86634a6cc7f34b90ed3c5b39cd61b96a4b821",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2473,8 +2473,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/save-bridge.js?v=97c3145f24ef",
-      "sha256": "97c3145f24ef99828e74c79c094d96b3538c6fcfe4e828044d7df73b617ec994",
+      "url": "merged/save-bridge.js?v=51a54c7e9f95",
+      "sha256": "51a54c7e9f959ab162a1e19220ceec32d68fb5d1e99aafa5c3d0281dee6ebf57",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2529,7 +2529,7 @@
     },
     {
       "url": "recovery.html",
-      "sha256": "c8083f6c5be97ebd6356fbd4e66151c5a9dbedafd441a56e5086eb56d420201e",
+      "sha256": "5561b3d8cd4b17c05d23ca1e126a9c0af1cb24f384d0a722e456428fc8f27164",
       "type": "text/html; charset=utf-8"
     },
     {
