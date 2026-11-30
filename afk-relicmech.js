@@ -36,8 +36,8 @@
   var mhpOf = function (x) { return Math.max(1, N(x.mhp)); };
   var mpOf = function (x) { return isPlayer(x) ? N(x.mp) : N(x.curMp != null ? x.curMp : x.mp); };
   var setMp = function (x, v) { tr(); if (isPlayer(x)) x.mp = Math.max(0, Math.min(N(x.mmp), v)); else if (x.curMp != null) x.curMp = Math.max(0, Math.min(N(x.mmp), v)); };
-  var heal = function (x, n) { n = Math.floor(n); if (!(n > 0) || !x) return 0; tr(); var b = hpOf(x); if (isPlayer(x)) { if (x.dead) return 0; x.hp = Math.min(x.mhp, N(x.hp) + n); return x.hp - b; } if (N(x.curHp) > 0) { x.curHp = Math.min(mhpOf(x), N(x.curHp) + n); return x.curHp - b; } return 0; };
-  var shield = function (x, n, capPct) { if (!(n > 0)) return; tr(); if (isPlayer(x)) { try { X().shield.add(n, Math.floor(mhpOf(x) * (capPct || 20) / 100)); } catch (e) {} } else heal(x, n * 0.5); };
+  var heal = function (x, n) { n = Math.floor(HF(n)); if (!(n > 0) || !x) return 0; tr(); var b = hpOf(x); if (isPlayer(x)) { if (x.dead) return 0; x.hp = Math.min(x.mhp, N(x.hp) + n); return x.hp - b; } if (N(x.curHp) > 0) { x.curHp = Math.min(mhpOf(x), N(x.curHp) + n); return x.curHp - b; } return 0; };
+  var shield = function (x, n, capPct) { n = HF(n); if (!(n > 0)) return; tr(); if (isPlayer(x)) { try { X().shield.add(n, Math.floor(mhpOf(x) * (capPct || 20) / 100)); } catch (e) {} } else heal(x, n * 0.5); };
   var alive = function (m) { return m && !m._dead && N(m.curHp) > 0; };
   var mobs = function () { try { return (mapState.mobs || []).filter(alive); } catch (e) { return []; } };
   var target = function () { try { var t = typeof getTarget === 'function' ? getTarget() : null; return alive(t) ? t : mobs()[0] || null; } catch (e) { return null; } };
@@ -45,7 +45,8 @@
   var nearest = function (m) { return others(m, 1)[0] || null; };
   // 追加傷害；W.__afkRMHitCap（內部測試用，預設關）＝每隻怪每刻最多幾下，超過的累加到下一刻一次打出
   var PEND = new Set();
-  var hit = function (m, n) { var x = X(); if (!(x && n > 0 && alive(m))) return 0; tr(); var cap = W.__afkRMHitCap; if (cap > 0) { var t = tk(); if (m._rmHitT !== t) { m._rmHitT = t; m._rmHitN = 0; } if (++m._rmHitN > cap) { m._rmPend = N(m._rmPend) + n; PEND.add(m); return 0; } } return x.hitMob(m, n); };
+  var HF = function (n) { try { var T = W.TwistedSpace; return T && (T.here() || (T.gdHere && T.gdHere())) ? n * 0.5 : n; } catch (e) { return n; } };   // 11-30 Ping（隱藏規則）：扭亂時空、GD之子的期待裡詞綴效果減半
+  var hit = function (m, n) { n = HF(n); var x = X(); if (!(x && n > 0 && alive(m))) return 0; tr(); var cap = W.__afkRMHitCap; if (cap > 0) { var t = tk(); if (m._rmHitT !== t) { m._rmHitT = t; m._rmHitN = 0; } if (++m._rmHitN > cap) { m._rmPend = N(m._rmPend) + n; PEND.add(m); return 0; } } return x.hitMob(m, n); };
   var flushPend = function () { if (!PEND.size) return; var x = X(); PEND.forEach(function (m) { var v = N(m._rmPend); m._rmPend = 0; if (x && v > 0 && alive(m)) x.hitMob(m, v); }); PEND.clear(); };
   var later = function (fn, ms) { var k = CURK; setTimeout(function () { var pk = CURK; CURK = k; try { fn(); } catch (e) { if (W.__afkRMErr) W.__afkRMErr.push((k || '?') + ' later ' + e.message); } CURK = pk; }, ms || 0); };
   var panel = function (a) { var v = 0; try { v = N(W.__afkPanelDmg(a)); } catch (e) {} if (!(v > 0)) { try { var d = a.d || {}; v = Math.max(N(d.meleeDmg), N(d.rangedDmg), N(d.magicDmg)) || 50; } catch (e2) { v = 50; } } return v; };
