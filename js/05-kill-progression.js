@@ -1,12 +1,32 @@
 let _audit = { start: Date.now(), gold0: 0, exp: 0, kills: 0, scrollWpn: 0, scrollArm: 0, watch: [], watchCnt: {} };
 let _auditView = 'stats';   // 'stats' = 本圖效率統計；'drops' = 本圖掉落物品
 const AUDIT_WATCH_KEY = 'lineage_idle_audit_watch';
-function saveAuditWatch() { try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.stringify(_audit.watch)); } catch(e) {} }
-(function loadAuditWatch() {   // 自訂掉落追蹤清單跨重開保留（只存名稱；計數仍每段觀測重置）
+// 11-30 Ping：掉落追蹤改版——取代「強化卷軸掉落」，放在最上面；最多 5 種、可從最近追蹤找回
+//   追蹤鍵：tier:s/g/w/d（銀／金／白金／鑽石卡，不分怪物；普卡不算一級）、id:<物品 id>（含指定某隻怪的某級卡）、txt:<文字>（模糊比對名稱，舊版清單沿用）
+const AUDIT_HIST_KEY = 'lineage_idle_audit_hist';
+const AUDIT_MAX = 5, AUDIT_HIST_MAX = 10;
+const AUDIT_TIERS = { s: '銀卡', g: '金卡', w: '白金卡', d: '鑽石卡' };
+let _auditHist = [];
+function auditKeyOf(x) { x = String(x || '').trim(); if (!x) return ''; return /^(tier|id|txt):/.test(x) ? x : 'txt:' + x; }
+function auditLabel(k) {
+    if (k.startsWith('tier:')) return AUDIT_TIERS[k.slice(5)] || k;
+    if (k.startsWith('id:')) { let id = k.slice(3); return (typeof DB !== 'undefined' && DB.items[id] && DB.items[id].n) || id; }
+    return '「' + k.slice(4) + '」';
+}
+function auditMatch(k, id, nm) {
+    if (k.startsWith('tier:')) return new RegExp('^b?card_' + k.slice(5) + '_').test(id);
+    if (k.startsWith('id:')) return id === k.slice(3);
+    return !!nm && nm.toLowerCase().includes(k.slice(4).toLowerCase());
+}
+function saveAuditWatch() { try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.stringify(_audit.watch)); localStorage.setItem(AUDIT_HIST_KEY, JSON.stringify(_auditHist)); } catch(e) {} }
+(function loadAuditWatch() {   // 追蹤清單與最近追蹤跨重開保留（計數每段觀測重置）
     try {
         let arr = JSON.parse(localStorage.getItem(AUDIT_WATCH_KEY));
-        if (Array.isArray(arr)) { _audit.watch = arr.filter(x => typeof x === 'string'); _audit.watch.forEach(t => { _audit.watchCnt[t] = 0; }); }
+        if (Array.isArray(arr)) _audit.watch = arr.filter(x => typeof x === 'string').map(auditKeyOf).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, AUDIT_MAX);
+        let h = JSON.parse(localStorage.getItem(AUDIT_HIST_KEY));
+        if (Array.isArray(h)) _auditHist = h.filter(x => typeof x === 'string').map(auditKeyOf).filter(Boolean).slice(0, AUDIT_HIST_MAX);
     } catch(e) {}
+    _audit.watch.forEach(t => { _audit.watchCnt[t] = 0; });
 })();
 const TROLL_DEFEAT_ENDINGS = [
     '對方悻悻然地下線了。',
@@ -74,7 +94,7 @@ function _trollDefeatEnding() {
 function auditReset() {
     _audit.start = Date.now();
     _audit.gold0 = (typeof player !== 'undefined' && player) ? (player.gold || 0) : 0;
-    _audit.exp = 0; _audit.kills = 0; _audit.scrollWpn = 0; _audit.scrollArm = 0;
+    _audit.exp = 0; _audit.kills = 0;
     _audit.watch.forEach(t => _audit.watchCnt[t] = 0);
     if (typeof _dpsReset === 'function') _dpsReset();   // 🎯 DPS 統計同步歸零（換地圖/重置）
     renderAuditTab();
@@ -93,24 +113,49 @@ function auditTrackGain(res) {
     if (!res || !res.id || typeof DB === 'undefined' || !DB.items[res.id]) return;
     let nm = DB.items[res.id].n || '';
     let amt = Number(res.cnt) || 1;
-    if (nm.includes('武器施法的卷軸')) _audit.scrollWpn += amt;   // 一般＋祝福的對武器施法卷軸
-    else if (nm.includes('盔甲施法的卷軸')) _audit.scrollArm += amt;   // 一般＋祝福的對盔甲施法卷軸
-    let lo = nm.toLowerCase();
-    _audit.watch.forEach(t => { if (lo.includes(t.toLowerCase())) _audit.watchCnt[t] = (_audit.watchCnt[t] || 0) + amt; });
+    _audit.watch.forEach(t => { if (auditMatch(t, res.id, nm)) _audit.watchCnt[t] = (_audit.watchCnt[t] || 0) + amt; });
 }
 function auditAddTarget(name) {
-    name = (name || '').trim(); if (!name) return;
-    if (!_audit.watch.includes(name)) { _audit.watch.push(name); if (_audit.watchCnt[name] === undefined) _audit.watchCnt[name] = 0; saveAuditWatch(); }
-    renderAuditTab();
+    let k = auditKeyOf(name); if (!k) return;
+    if (!_audit.watch.includes(k)) {
+        if (_audit.watch.length >= AUDIT_MAX) { try { logSys('<span class="text-amber-300">掉落追蹤最多 ' + AUDIT_MAX + ' 種，請先移除一個</span>'); } catch(e) {} renderAuditTab(); return; }
+        _audit.watch.push(k); _audit.watchCnt[k] = 0;
+    }
+    _auditHist = [k].concat(_auditHist.filter(x => x !== k)).slice(0, AUDIT_HIST_MAX);
+    saveAuditWatch(); renderAuditTab();
 }
 function auditRemoveIdx(i) {
     let t = _audit.watch[i];
     if (t !== undefined) { _audit.watch.splice(i, 1); delete _audit.watchCnt[t]; saveAuditWatch(); }
     renderAuditTab();
 }
+function auditAddHist(i) { if (_auditHist[i]) auditAddTarget(_auditHist[i]); }
+function auditAddPick() { let el = document.getElementById('audit-pick'); if (el && el.value) auditAddTarget(el.value); }
 function auditAddFromInput() {
-    let inp = document.getElementById('audit-add-input');
-    if (inp && inp.value.trim()) auditAddTarget(inp.value.trim());
+    let inp = document.getElementById('audit-add-input'); if (!inp) return;
+    let v = inp.value.trim(); if (!v) return;
+    let norm = x => String(x || '').replace(/\s+/g, '');
+    let hit = Object.keys(DB.items).find(id => norm(DB.items[id].n) === norm(v));   // 名稱完全相同 → 追蹤那一個物品；否則模糊比對
+    inp.value = '';
+    auditAddTarget(hit ? 'id:' + hit : 'txt:' + v);
+}
+let _auditPickCache = { map: null, html: '' };
+function auditPickOptions() {
+    let key = typeof mapState !== 'undefined' ? mapState.current : '';
+    if (_auditPickCache.map === key) return _auditPickCache.html;
+    let esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    let html = '<optgroup label="卡片（不分怪物）">' + Object.keys(AUDIT_TIERS).map(t => `<option value="tier:${t}">${AUDIT_TIERS[t]}</option>`).join('') + '</optgroup>';
+    let pool = (typeof DB !== 'undefined' && DB.maps && DB.maps[key]) || [];
+    let items = [], cards = [];
+    pool.forEach(mid => {
+        let mob = DB.mobs[mid]; if (!mob) return;
+        (typeof _auditMobDrops === 'function' ? _auditMobDrops(mob.n) : []).forEach(id => { if (items.indexOf(id) < 0) items.push(id); });
+        ['s', 'g', 'w', 'd'].forEach(t => ['card_', 'bcard_'].forEach(pre => { let id = pre + t + '_' + mob.n; if (DB.items[id] && cards.indexOf(id) < 0) cards.push(id); }));
+    });
+    if (items.length) html += '<optgroup label="本圖掉落">' + items.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
+    if (cards.length) html += '<optgroup label="本圖怪物卡片（單獨顯示）">' + cards.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
+    _auditPickCache = { map: key, html: html };
+    return html;
 }
 function renderAuditTab() {
     let el = document.getElementById('tab-audit');
@@ -118,6 +163,8 @@ function renderAuditTab() {
     if (_auditView === 'drops') { renderAuditDrops(el); return; }   // 🔧 本圖掉落物品檢視
     let inp = document.getElementById('audit-add-input');
     if (inp && document.activeElement === inp) return;   // 使用者正在輸入 → 跳過此次重繪
+    let _pick = document.getElementById('audit-pick');
+    if (_pick && document.activeElement === _pick) return;   // 正在選追蹤項目 → 跳過重繪，避免選單被關掉
     let _val = inp ? inp.value : '';
     let mins = (Date.now() - _audit.start) / 60000;
     let gold = (typeof player !== 'undefined' && player) ? ((player.gold || 0) - _audit.gold0) : 0;
@@ -126,10 +173,12 @@ function renderAuditTab() {
     // 📊 v3.6.58 滿等：經驗不再入帳，但統計仍記「應得經驗」當練功效率指標 → 標註參考值免得誤會成還在升等
     const levelCap = typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100;
     let expNote = player && (player.lv || 1) >= levelCap ? '<span class="text-slate-500">（滿等·參考值）</span>' : '';
+    let _esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     let watchHtml = _audit.watch.length ? _audit.watch.map((t, i) => {
         let c = _audit.watchCnt[t] || 0;
-        return `<div class="flex justify-between items-center bg-slate-800/60 rounded px-2 py-1"><span>🎯 ${t}：<b class="${c>0?'text-green-400':'text-slate-300'}">${c}</b> 個</span><button onclick="auditRemoveIdx(${i})" class="btn px-2 py-0.5 text-xs bg-red-900 border-red-700 text-red-200">移除</button></div>`;
-    }).join('') : '<div class="text-slate-500 text-sm">尚無追蹤目標，於下方輸入物品名稱（模糊比對）新增。</div>';
+        return `<div class="flex justify-between items-center bg-slate-900/60 rounded px-2 py-1"><span>🎯 ${_esc(auditLabel(t))}：<b class="${c>0?'text-green-400':'text-slate-300'}">${c.toLocaleString()}</b> 個</span><button onclick="auditRemoveIdx(${i})" class="btn px-2 py-0.5 text-xs bg-rose-900 border-rose-700 text-rose-200">移除</button></div>`;
+    }).join('') : '<div class="text-slate-500 text-xs">尚未追蹤任何掉落，從下方選單選擇或輸入名稱。</div>';
+    let histHtml = _auditHist.filter(k => !_audit.watch.includes(k)).length ? '<div class="flex flex-wrap items-center gap-1 text-xs"><span class="text-slate-500">最近追蹤：</span>' + _auditHist.map((k, i) => _audit.watch.includes(k) ? '' : `<button onclick="auditAddHist(${i})" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500 text-slate-200">${_esc(auditLabel(k))}</button>`).join('') + '</div>' : '';
     // 🎯 DPS 統計：玩家／每個傭兵／召喚／夥伴（本圖累積傷害÷觀測秒數），水平長條圖
     let _dpsSecs = Math.max(0.001, (Date.now() - _audit.start) / 1000);
     let _dpsRows = [{ name: '玩家', dps: (_dps.player || 0) / _dpsSecs, color: '#38bdf8' }];   // 玩家＝天藍
@@ -163,6 +212,19 @@ function renderAuditTab() {
             </div>
         </div>
         <div class="text-slate-400 text-xs">已觀測 ${mins.toFixed(2)} 分鐘・擊殺 ${_audit.kills.toLocaleString()}（換地圖會自動重置）</div>
+        <div class="bg-slate-800/60 rounded p-2 flex flex-col gap-1.5">
+            <div class="text-cyan-300 font-bold">掉落追蹤 <span class="text-slate-500 text-xs font-normal">（最多 ${AUDIT_MAX} 種·卡片只分等級，選指定怪的卡才單獨顯示）</span></div>
+            <div class="flex flex-col gap-1">${watchHtml}</div>
+            ${histHtml}
+            <div class="flex items-center gap-2">
+                <select id="audit-pick" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm"><option value="">選擇要追蹤的掉落…</option>${auditPickOptions()}</select>
+                <button onclick="auditAddPick()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">追蹤</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <input id="audit-add-input" type="text" placeholder="或輸入物品名稱（如：死亡騎士 的鑽石卡）" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm" value="${_val.replace(/"/g,'&quot;')}">
+                <button onclick="auditAddFromInput()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">新增</button>
+            </div>
+        </div>
         <div class="grid grid-cols-2 gap-2">
             <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">累積經驗${expNote}</div><div class="text-yellow-300 font-bold text-base">${_audit.exp.toLocaleString()}</div></div>
             <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">純金幣淨增</div><div class="text-yellow-400 font-bold text-base">${gold.toLocaleString()}</div></div>
@@ -170,21 +232,8 @@ function renderAuditTab() {
             <div class="bg-slate-800/60 rounded p-2"><div class="text-slate-400 text-xs">金幣 / 10分</div><div class="text-green-300 font-bold text-base">${gold10.toLocaleString()}</div></div>
         </div>
         <div class="border-t border-slate-700 pt-2">
-            <div class="text-amber-300 font-bold mb-1">強化卷軸掉落</div>
-            <div class="flex justify-between"><span>⚔️ 對武器施法的卷軸</span><b class="text-rose-300">${_audit.scrollWpn}</b></div>
-            <div class="flex justify-between"><span>🛡️ 對盔甲施法的卷軸</span><b class="text-blue-300">${_audit.scrollArm}</b></div>
-        </div>
-        <div class="border-t border-slate-700 pt-2">
             <div class="text-emerald-300 font-bold mb-2">DPS 統計 <span class="text-slate-500 text-xs font-normal">（本圖每秒輸出·各傭兵獨立）</span></div>
             <div class="flex flex-col gap-1.5">${_dpsHtml}</div>
-        </div>
-        <div class="border-t border-slate-700 pt-2">
-            <div class="text-cyan-300 font-bold mb-1">自訂掉落追蹤</div>
-            <div class="flex flex-col gap-1 mb-2">${watchHtml}</div>
-            <div class="flex items-center gap-2">
-                <input id="audit-add-input" type="text" placeholder="輸入物品名稱（如：相消）" class="flex-1 bg-slate-900 border border-slate-600 text-white rounded px-2 py-1 text-sm" value="${_val.replace(/"/g,'&quot;')}">
-                <button onclick="auditAddFromInput()" class="btn px-3 py-1 text-sm bg-cyan-900 border-cyan-700 text-cyan-200 font-bold">新增</button>
-            </div>
         </div>
     </div>`;
 }

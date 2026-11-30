@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-518fcfb3576d",
+  "build": "giran-0.8.25-b3f3bb25b82b",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1964,7 +1964,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "32d2de69771129b469922a53574be0e8ea1d737c82ddc62d4ba184f509f8ff89",
+      "sha256": "323bf429fadc6f669db4701b660de1bea95ce0ddb3b146a635602b61ce4097b0",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1974,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "0145e69181f50a883f9a939d61a9892e058cb0415356a507755221a6fc5593cd",
+      "sha256": "f6baf1aa9225ebc3c214a9d532f7faedb559804ef827f2bd11d93a48fbe55439",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2003,8 +2003,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/05-kill-progression.js?v=1de205ec4e9d",
-      "sha256": "1de205ec4e9dc727681516b5b772a29eeeb5bba2442d4575a82763d29a39722b",
+      "url": "js/05-kill-progression.js?v=25f4b7babcfe",
+      "sha256": "25f4b7babcfefdc4371f75373f369fab9d01473b12acf6eca6b46fa6b6ab5234",
       "type": "text/javascript; charset=utf-8"
     },
     {
