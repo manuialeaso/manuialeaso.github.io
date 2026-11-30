@@ -70,11 +70,17 @@ window.GiranTown=(()=>{
   function stillOf(who,isAlly){
     const form=api.battleForm(who,isAlly);if(!form?.base)return null;
     const folder=decodeURIComponent(form.base).replace(/^\/|\/$/g,'');
-    const url=new URL('../'+folder.split('/').map(encodeURIComponent).join('/')+'/'+(form.wpn?form.wpn+'_':'')+'idle_0.png',window.AFK_DIMENSION_VIEW.mediaBase).href;
+    const prefix=(form.wpn?form.wpn+'_':'')+'idle_';
+    const url=new URL('../'+folder.split('/').map(encodeURIComponent).join('/')+'/'+prefix+'0.png',window.AFK_DIMENSION_VIEW.mediaBase).href;
     let set=stills.get(url);
     if(!set){
-      const im=new Image();set={body:[im],ready:false,missing:false,anchor:null};
-      im.onload=()=>{set.ready=true;};im.onerror=()=>{set.missing=true;};im.src=url;
+      // 11-30 Ping：神聖衣在城鎮也要播戰鬥待機的整組圖（翅膀會動），不是只站第一張；腳點固定用第一張量，避免原地抖動
+      let n=1;try{n=Math.max(1,Math.min(40,Number(ANIM_MANIFEST?.[folder]?.[prefix])||1));}catch{}
+      const body=[];for(let i=0;i<n;i++)body.push(new Image());
+      set={body,ready:false,missing:false,anchor:null,period:Math.max(1000,n*110)};
+      body[0].onload=()=>{set.ready=true;};body[0].onerror=()=>{set.missing=true;};
+      body.forEach((im,i)=>{im.src=i?url.replace(/idle_0\.png$/,'idle_'+i+'.png'):url;});
+      set.anchor=()=>set.foot||(set.foot=api.foot(body[0]));
       if(stills.size>32)stills.delete(stills.keys().next().value);stills.set(url,set);
     }
     return set;
@@ -91,8 +97,9 @@ window.GiranTown=(()=>{
       const alt=pick(plain);if(alt){set=alt;who=plain;}
     }
     if(!set?.ready)return;
-    const phase=actor.walking?actor.progress:(performance.now()%1000)/1000;
-    const i=Math.min(set.body.length-1,Math.floor(phase*set.body.length)), im=set.body[i];
+    const period=set.period||1000,phase=actor.walking?actor.progress:(performance.now()%period)/period;
+    let i=Math.min(set.body.length-1,Math.floor(phase*set.body.length)), im=set.body[i];
+    if(!im?.naturalWidth&&set.period){i=0;im=set.body[0];}   // 還沒載完的那張先用第一張
     if(!im?.naturalWidth)return;
     const foot=set.anchor?.(i)||api.foot(im);
     let body=el.firstChild;
