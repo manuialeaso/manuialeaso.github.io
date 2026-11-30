@@ -22,6 +22,7 @@ window.GiranGates=(()=>{
       player.giranWorld={key:terrain.key,map,sourceMap:terrain.sourceMap,x:leader.x,y:leader.y,sheltered};
   }
   function allowed(key){
+    if(String(key).startsWith('giran_floor_')&&!window.__giranTester&&mapState.current!==key)return false;   // 11-30 Ping：地界只留給測試裝置
     if(/^pride_f\d+$/.test(key))return !!DB.maps[key]&&(mapState.current===key||key==='pride_f2'&&mapState.current==='town_pride');
     const city=Object.values(SIEGE_CITY).find(c=>c.castle===key||c.outer===key||c.inner===key);
     if(city){
