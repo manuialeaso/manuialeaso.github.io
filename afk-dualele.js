@@ -60,7 +60,7 @@
       if (sd && sd.eleWpnMult) add(sd.eleWpnMult.ele);
       if (o.d && o.d.eleWpnMult) add(o.d.eleWpnMult.ele);
     } catch (e) {}
-    return out.length > 1 ? out : null;
+    return out.length ? out : null;
   }
   W.__afkEleSet = function (owner, inst) { return eleSet(owner, inst); };
   W.__afkElIs = function (c, x) { return !!c && (c.element === x || c.element2 === x || !!(c.elements && c.elements.indexOf(x) >= 0)); };
