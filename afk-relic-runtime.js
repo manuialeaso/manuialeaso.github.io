@@ -161,6 +161,8 @@
       if(!skip)out.push(s);}
     r={wm:wm,dm:dm,list:out,tail:tail};byEvent[event]=r;return r;
   }
+  var HALF_EV={beforeAttack:1,beforeHit:1,afterHit:1,miss:1,counter:1,beforeCounter:1,beforeSkill:1,skill:1,resonance:1,magicStrike:1,combo:1,doubleBlade:1,pierce:1,elementHit:1,directHit:1,trackingHit:1,trackingChance:1,petHit:1,onKill:1,beforeHurt:1,afterHurt:1,beforeAllyHurt:1,beforeDot:1,afterDot:1,beforeCast:1,castPaid:1,onHeal:1,beforeHeal:1,regen:1,shieldBreak:1,knockback:1,beforeStatus:1,onStatusAttempt:1,beforeDeath:1,beforePetSkillCost:1};
+  function riftHalf(a){try{var D=W.__afkDimRift;if(!D||!D.on||!D.on())return false;var p=typeof player!=='undefined'?player:null;return !!(a&&p&&(a===p||(p.allies||[]).indexOf(a)>=0));}catch(e){return false;}}
   function dispatch(event, ctx, only) {
     if (!enabled() || !ctx || !ctx.actor || depth > 16) return ctx;
     ctx.now = now(); ctx.actionId = ctx.actionId || (action && action.id) || ++seq; ctx.battleId = battle;
@@ -171,10 +173,13 @@
     var weaponModule=W.AFK_RELIC_WEAPONS,defenseModule=W.AFK_RELIC_DEFENSE,weaponEvent=aliasesWeapon[event]||event,once=gmOnceEvents[event];
     var tail=null;
     if(!only&&!(action&&action.gm)){var run=runnable(list,event,weaponEvent,weaponModule,defenseModule);list=run.list;tail=run.tail;}
+    // 11-30 Ping（隱藏規則）：次元裂縫裡，我方遺物特效每次觸發時機各有一半機率不發動（狀態、統計類事件不受影響）
+    var halfGate=HALF_EV[event]&&riftHalf(ctx.actor);
     depth++;
     try {
       for(var ix=0,length=list.length;ix<length;ix++) {
         var s=list[ix];if(!s||!s.def)continue;
+        if(halfGate&&Math.random()<0.5)continue;
         if (action && action.gm && s.catalogId > 131 && once) {
           var uk = event + ':' + s.key + ':' + (ctx.target && ctx.target.uid || '');
           if (action.seen[uk]) continue; action.seen[uk] = true;
