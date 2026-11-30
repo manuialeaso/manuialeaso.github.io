@@ -81,7 +81,7 @@
   var TIERS = /。(偉特|托特|馬賽|淵源|起源|創世)：/g;
   function lines(s) {
     s = String(s || '');
-    if (!s) return s;
+    if (!s || /^【遺物】/.test(s) && s.indexOf('<') < 0) return s;   // 遺物說明交給遺物模組自己分行
     s = s.replace(/\n/g, '<br>');
     s = s.replace(/\s*(【\+\d+】)/g, function (m, t, off) { return off > 0 ? '<br>' + t : t; });
     s = s.replace(TIERS, '。<br>$1：').replace(/。(沒裝著的點亮卡)/g, '。<br>$1');
@@ -92,6 +92,7 @@
     var f = W.tooltipItemDescription;
     if (typeof f !== 'function' || f.__lines) return;
     var g = function () { return lines(f.apply(this, arguments)); };
+    Object.keys(f).forEach(function (k) { g[k] = f[k]; });   // 保留其他模組的「已包過」記號，不然它們會再包一次（說明重複）
     g.__lines = true; W.tooltipItemDescription = g;
     try { (0, eval)('tooltipItemDescription = window.tooltipItemDescription'); } catch (e) {}
   }
