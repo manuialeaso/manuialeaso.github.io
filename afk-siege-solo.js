@@ -24,7 +24,9 @@
     volleyEvery: 30, volleyPct: 0.03, volleyStagger: 6,
     cancelEvery: 120, cancelSilence: 20,
     heavyStagger: 8, poisePer: 25, poiseImmune: 30,
-    guardGoal: 30, guardSlots: 4, gateHpK: 8, generalK: 1.2,
+    guardGoal: 30, guardSlots: 4, generalK: 1.2, probeSec: 5,
+    ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 30, ttkElite: 18, volleyRamp: 0.005, volleyMax: 0.06, volleyRampEvery: 200,
+    guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.06,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20
   };
   var STAGE_N = ['箭陣突進', '破門', '守門將', '車輪戰'];
@@ -62,27 +64,27 @@
   };
   var FODDER = ['de_gate_soldier', 'de_gate_spear', 'de_gate_patrol', 'de_gate_xbow', 'de_gate_apprentice'];
   var fodder = function () {
-    var pn = run.pn, k = 0.22 + 0.01 * run.kills;
+    var pn = run.pn, k = 1 + 0.02 * run.kills;
     var tpl = FODDER[Math.floor(Math.random() * FODDER.length)];
-    var hit = Math.max(1, Math.round(pn.atk * 0.35));
-    return mk(tpl, { lv: pn.lv, hp: Math.max(50, Math.round(pn.hp * k)), dmg: [1, Math.max(1, Math.round(hit * 0.5))], db: hit,
-      hit: Math.round(pn.hit * 0.9 + 20), ac: Math.round(pn.ac * 0.3), er: 0, mr: Math.round(pn.mr * 0.3), atkSpd: 1.6, _ssKind: 'guard',
+    var hit = Math.max(1, Math.round(pn.hp * CFG.guardHitPct * k));
+    return mk(tpl, { lv: pn.lv, hp: Math.max(50, Math.round(run.dps * CFG.ttkGuard * k)), dmg: [1, Math.max(1, Math.round(hit * 0.4))], db: hit,
+      hit: Math.round(pn.hit + pn.lv * 2), ac: 0, er: 0, mr: 0, atkSpd: 1.6, _ssKind: 'guard',
       _ssMage: tpl === 'de_gate_apprentice' });
   };
   var gate = function () {
     var pn = run.pn;
-    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '城門', lv: pn.lv, hp: Math.round(pn.hp * CFG.gateHpK), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
+    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '城門', lv: pn.lv, hp: Math.max(100, Math.round(run.dps * CFG.ttkGate)), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
       atkSpd: 99, beh: '被動', _ssKind: 'gate', noMove: true });
   };
   var CLS = ['knight', 'royal', 'elf', 'mage', 'dark', 'dragon', 'illusion', 'warrior'];
   var CLS_N = { knight: '騎士', royal: '王族', elf: '妖精', mage: '法師', dark: '黑暗妖精', dragon: '龍騎士', illusion: '幻術士', warrior: '戰士' };
   var elite = function (k, name, kind, cls) {
     var pn = panel(); cls = cls || CLS[Math.floor(Math.random() * CLS.length)];
-    var e = Math.max(1, Math.round(pn.atk * k));
-    return mk('troll_' + cls, { n: name || ('守城精英・' + CLS_N[cls]), lv: pn.lv, hp: Math.max(100, Math.round(pn.hp * k * 1.6)),
-      dmg: [1, Math.max(1, Math.round(e * 0.4))], db: Math.round(e * 0.8), hit: Math.round(pn.hit * k + 10), ac: Math.round(pn.ac * k),
-      er: Math.min(40, Math.round(pn.er * k * 0.5)), mr: Math.round(pn.mr * k), dr: Math.round(pn.dr * k * 0.5), atkSpd: Math.max(0.5, pn.spd * 1.1),
-      _ssKind: kind || 'elite', boss: kind === 'general' });
+    var e = Math.max(1, Math.round(pn.hp * CFG.eliteHitPct * k));
+    var ttk = kind === 'general' ? CFG.ttkGeneral : CFG.ttkElite;
+    return mk('troll_' + cls, { n: name || ('守城精英・' + CLS_N[cls]), lv: pn.lv, hp: Math.max(100, Math.round(run.dps * ttk * k)),
+      dmg: [1, Math.max(1, Math.round(e * 0.4))], db: e, hit: Math.round(pn.hit + pn.lv * 3), ac: 0,
+      er: 0, mr: 0, dr: 0, atkSpd: 1.2, _ssKind: kind || 'elite', _ssK: k, boss: kind === 'general' });
   };
 
   // ── 重硬直與不動 ──
@@ -100,12 +102,23 @@
   var flash = function (c) { try { if (S().ff) return; var bv = document.getElementById('battle-view'); if (bv && bv.animate) bv.animate([{ boxShadow: 'inset 0 0 60px ' + c }, { boxShadow: 'inset 0 0 0 transparent' }], { duration: 350 }); } catch (e) {} };
   var volley = function () {
     var p = P(); if (!p || p.dead) return;
-    var dmg = Math.max(1, Math.floor((p.mhp || 1) * CFG.volleyPct));
+    var pct = Math.min(CFG.volleyMax, CFG.volleyPct + CFG.volleyRamp * Math.floor((tk() - run.t0) / CFG.volleyRampEvery));
+    var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct));
     if (typeof W.__afkTrueCut === 'function') dmg = W.__afkTrueCut(p, dmg);
     p.hp -= dmg; run.volleys++; run.volleyDmg += dmg;
     var st = stagger(CFG.volleyStagger, 'volley');
     flash('rgba(250,204,21,.55)');
     if (run.volleys % 5 === 1) clog('<span class="text-amber-300 font-bold">【妖精箭陣】</span>城牆上的箭雨落下，你受到 ' + dmg + ' 點傷害' + (st ? '，動作被打斷' : '') + '。');
+    if (p.hp <= 0 && typeof killPlayer === 'function') killPlayer();
+  };
+  // ── 守門將、車輪精英的重擊：每 4 秒一次，扣最大 HP 6%×強度（真實傷害）並重硬直 ──
+  var heavy = function (m) {
+    var p = P(); if (!p || p.dead) return;
+    var dmg = Math.max(1, Math.floor((p.mhp || 1) * CFG.heavyPct * (m._ssK || 1)));
+    if (typeof W.__afkTrueCut === 'function') dmg = W.__afkTrueCut(p, dmg);
+    p.hp -= dmg; run.heavies = (run.heavies || 0) + 1;
+    var st = stagger(CFG.heavyStagger, 'heavy'); flash('rgba(239,68,68,.55)');
+    if (run.heavies % 3 === 1) clog('<span class="text-red-400 font-bold">【重擊】</span>' + m.n + ' 一記重擊打在你身上：' + dmg + ' 點' + (st ? '，被打得踉蹌' : '') + '。');
     if (p.hp <= 0 && typeof killPlayer === 'function') killPlayer();
   };
   // ── 相消術 ──
@@ -151,7 +164,7 @@
   var start = function () {
     var why = busy(); if (why) { try { alert(why); } catch (e) {} return false; }
     var p = P();
-    run = { t0: tk(), stage: 0, stageT0: tk(), kills: 0, wheel: 0, poise: 0, immuneUntil: 0, nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery,
+    run = { t0: tk(), stage: 0, stageT0: tk(), probe: tk() + CFG.probeSec * 10, dps: 0, dealt: 0, hpSeen: {}, kills: 0, wheel: 0, poise: 0, immuneUntil: 0, nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery,
       nextSpawn: 0, volleys: 0, volleyDmg: 0, staggers: 0, immunes: 0, cancels: 0, pn: panel(), from: mapState.current, done: false };
     bench();
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
@@ -161,7 +174,8 @@
     showBattle();
     try { applyAreaBackground(); } catch (e) {}
     try { recomputeStats(); if (!S().ff) { renderMobs(); syncMapSelectors(); updateUI(); } } catch (e) {}
-    log('⚔ 單人攻城開始：' + STAGE_N[0] + '——頂著妖精箭陣擊倒 ' + CFG.guardGoal + ' 名守軍。');
+    place(2, mk('siege_gate', { n: '城外拒馬', lv: p.lv, hp: 1e15, dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0, atkSpd: 99, beh: '被動', _ssKind: 'probe' }));
+    log('⚔ 單人攻城開始：先劈開城外拒馬，衝到城牆下（' + CFG.probeSec + ' 秒）。');
     return true;
   };
   var REC = 'afk_siege_solo_rec';
@@ -226,6 +240,17 @@
     if (!p || p.dead || mapState.current !== MAP) { finish(p && p.dead ? 'dead' : 'leave'); return; }
     if (t === lastT) return; lastT = t;
     var ms = mapState.mobs;
+    (p.allies || []).forEach(function (a) { if (a && a._ssBench && !a._downed) { a._downed = true; a.curHp = 0; a._reviveCd = 99999; } });
+    ms.forEach(function (m) { if (!m || !m._ss) return; var k = m.uid, last = run.hpSeen[k]; if (last != null && m.curHp < last) run.dealt += last - m.curHp; run.hpSeen[k] = m.curHp; });
+    if (run.probe) {
+      if (t < run.probe) return;
+      run.dps = Math.max(1, run.dealt / CFG.probeSec); run.probe = 0; run.dealt = 0; run.dealT0 = t;
+      ms.forEach(function (m, i) { if (m && m._ssKind === 'probe') ms[i] = null; });
+      run.nextVolley = t + 20; run.nextCancel = t + CFG.cancelEvery; run.t0 = t; run.stageT0 = t;
+      log('⚔ 拒馬劈開了（你的輸出約每秒 ' + Math.round(run.dps).toLocaleString() + '）。第 1 關「' + STAGE_N[0] + '」——頂著妖精箭陣擊倒 ' + CFG.guardGoal + ' 名守軍。');
+    }
+    if (run.dealT0 && t - run.dealT0 >= 100) { var now = run.dealt / ((t - run.dealT0) / 10); if (now > 0) run.dps = run.dps * 0.6 + now * 0.4; run.dealt = 0; run.dealT0 = t; }
+    if (run.stage >= 2) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) { if (!m._ssHeavyAt) m._ssHeavyAt = t + CFG.heavyEvery; else if (t >= m._ssHeavyAt) { m._ssHeavyAt = t + CFG.heavyEvery; heavy(m); } } });
     var empty = function () { for (var i = 0; i < 5; i++) if (!ms[i]) return i; return -1; };
     if (run.stage <= 1) {
       if (t >= run.nextVolley) { run.nextVolley = t + CFG.volleyEvery; volley(); }
