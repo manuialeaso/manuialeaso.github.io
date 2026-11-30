@@ -4,11 +4,11 @@
 //   做法：包住 LineageClassCombat.event，在「打出去／被打／治療」時套用加成；不改存檔、不改招式資料。
 (function(W){
  const CC=W.LineageClassCombat,C=W.LineageClassCore;if(!CC||!C||CC.__cores)return;
- const N=v=>Number(v)||0,T=()=>N(W.state&&state.ticks)/10;
+ const N=v=>Number(v)||0,T=()=>N(typeof state!=='undefined'&&state.ticks)/10;
  const hp=x=>N(x===player?x.hp:x.curHp==null?x.hp:x.curHp),mhp=x=>N(x.mhp||x.maxHp)||1;
  const live=x=>!!(x&&!x.dead&&!x._dead&&!x._downed&&hp(x)>0);
  const API=()=>W.AFK_RELIC_RUNTIME&&AFK_RELIC_RUNTIME.api;
- const mobs=()=>(W.mapState&&mapState.mobs||[]).filter(live);
+ const mobs=()=>(typeof mapState!=='undefined'&&mapState.mobs||[]).filter(live);
  const team=()=>{try{return CC.team();}catch(e){return [player];}};
  const isTeam=x=>!!x&&(x===player||(player.allies||[]).includes(x));
  const typeOf=k=>k==='magic'?'magic':k==='melee'||k==='ranged'||k==='physical'?'phys':'';
@@ -37,14 +37,14 @@
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
  // ---------- 每 0.5 秒的節拍 ----------
  function tick(){
-  if(!on||!W.player||!player.classPath||player.dead)return;const now=T(),c=cls(),n=sch();
+  if(!on||typeof player==='undefined'||!player||!player.classPath||player.dead)return;const now=T(),c=cls(),n=sch();
   // 王族 號令
   if(c==='royal'&&now-P.orderAt>=15){P.orderAt=now;const type=ORDER[n]||'focus';let mult=1,dur=6;
    if(n===7){const API_=API();if(API_)API_.payHp(player,mhp(player)*.05);mult=1.5;dur=9;}
    P.order={type,mult};P.orderUntil=now+dur;
    if(n===6){const a=API();for(const m of team())if(live(m)&&a)a.heal(m,mhp(m)*.03,{owner:player,source:'class-core'});}
    log('號令：'+(type==='focus'?'集火':'固守'));}
-  if(c==='royal'&&P.order&&now<P.orderUntil&&P.order.type==='focus'){const t=W.mapState&&mapState.mobs[mapState.targetIdx];if(live(t)){const base=n===4?.2:.15;addVuln(t,'royal',(base+(n===4&&isMixed(t)?.1:0))*P.order.mult,1);}}
+  if(c==='royal'&&P.order&&now<P.orderUntil&&P.order.type==='focus'){const t=typeof mapState!=='undefined'&&mapState.mobs[mapState.targetIdx];if(live(t)){const base=n===4?.2:.15;addVuln(t,'royal',(base+(n===4&&isMixed(t)?.1:0))*P.order.mult,1);}}
   // 妖精 四季
   if(n===9&&now-P.seasonAt>=10){P.seasonAt=now;P.season=(P.season+1)%4;log('四季：'+['春','夏','秋','冬'][P.season]);}
   if(n===9&&P.season===1)for(const m of mobs())addVuln(m,'summer',.08,1);
@@ -64,7 +64,7 @@
   // 騎士 血咒：扣 2% HP 補印
   if(n===3&&P.stack<3&&now-P.bloodAt>=3&&hp(player)>mhp(player)*.5){P.bloodAt=now;const a=API();if(a)a.payHp(player,mhp(player)*.02);P.stack++;}
   // 妖精 風矢遊俠 疾風
-  if(n===8){const t=W.mapState&&mapState.mobs[mapState.targetIdx];const r=freeMode()&&t?cells(player,t):null;const near=r&&r.d<=2;if(near)P.lastNear=now;if(!near&&now-P.galeAt>=3){P.galeAt=now;P.gale=Math.min(3,P.gale+1);}if(near)P.gale=0;}
+  if(n===8){const t=typeof mapState!=='undefined'&&mapState.mobs[mapState.targetIdx];const r=freeMode()&&t?cells(player,t):null;const near=r&&r.d<=2;if(near)P.lastNear=now;if(!near&&now-P.galeAt>=3){P.galeAt=now;P.gale=Math.min(3,P.gale+1);}if(near)P.gale=0;}
  }
  setInterval(()=>{try{tick();}catch(e){}},500);
  // ---------- 出手加成 ----------
@@ -101,7 +101,7 @@
   if(v===player){
    if(k==='knight'&&n===1)m*=1-.04*P.stack;
    if(k==='warrior'&&now<P.rageUntil)m*=n===21?.7:.85;
-   if(k==='dragon'&&n===25){const t=W.mapState&&mapState.mobs[mapState.targetIdx];m*=1-.03*(t?ms(t).weak:0);}
+   if(k==='dragon'&&n===25){const t=typeof mapState!=='undefined'&&mapState.mobs[mapState.targetIdx];m*=1-.03*(t?ms(t).weak:0);}
    if(n===18)m*=1-.03*P.shadow;
    if(k==='illusion'&&P.clones>0&&n!==29){P.clones--;c.damage=0;if(n===31&&live(c.attacker)){const ap=API();if(ap)ap.damage(c.attacker,B()*1.2,{actor:player,type:'magic',source:'class-core'});}return;}
   }
