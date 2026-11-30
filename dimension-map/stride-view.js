@@ -146,7 +146,7 @@ function townFigureRatio(reference,terrain) {
 }
 // 11-28：這幾隻的方向走路圖畫錯角色（或大小跟站立圖差太多），在 GPT 重畫好之前一律不用，走路時用站立圖擺腿代替。
 // 11-29：斯芬克斯、火蜥蜴、火焰戰士、水靈之主、希爾黛斯已換成正確的走路圖（第 75 卷），解除停用；剩下 5 隻 GPT 還沒找到正確素材
-const WALK_OFF=new Set(['底比斯 巴斯','底比斯 曼陀羅草','底比斯 聖甲蟲','高等蜥蜴人','地獄束縛犬']);
+const WALK_OFF=new Set([]);   // 11-30 Ping：五隻怪換上 GPT 重畫的八方向走路圖（第 77 卷），全部解除停用
 function monsterSpec(name,dir) {
   if(WALK_OFF.has(name))return null;
   const anchor=window.GiranBossArt?.anchors[name];
