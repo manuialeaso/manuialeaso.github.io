@@ -705,6 +705,7 @@
     var ids = {}, k;
     for (k in before.inv) ids[k] = 1; for (k in now.inv) ids[k] = 1;
     for (var id in ids) {
+      if (id === 'afk_blood_dia') continue;   // 12-01：血龍鑽是帳號共用的鏡像，絕不照比例補（之前因此暴增）
       var d = (now.inv[id] || 0) - (before.inv[id] || 0); if (!d) continue;
       var n = scaleRound(Math.abs(d) * r); if (n <= 0) continue;
       if (d > 0) { try { gainItem(id, n, true); } catch (e) {} }
