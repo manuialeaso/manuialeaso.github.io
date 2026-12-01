@@ -218,10 +218,12 @@
       if (party().some(function (e) { return e.cls === 'royal' && (e === p ? !p.dead : !e._downed); }) && t - royalAt >= 50) {
         royalAt = t; var total = 0, deaths = [];
         party().forEach(function (e) {
-          if (e === p) { if (p.dead) return; var a = Math.floor(N(p.mhp) * .15); total += Math.min(a, N(p.hp)); p.hp -= a; if (p.hp <= 0) deaths.push(p); }
-          else if (!e._downed) { var b = Math.floor(N(e.mhp) * .15); total += Math.min(b, N(e.curHp)); e.curHp -= b; if (e.curHp <= 0) { e.curHp = 0; e._downed = true; e._reviveCd = 150; } }
+          var fd = typeof W.__afkFlagDrain === 'function' ? W.__afkFlagDrain : function () { return 1; };   // 12-02 流派核心：王旗範圍內被吸的量減半
+          if (e === p) { if (p.dead) return; var a = Math.floor(N(p.mhp) * .15 * fd(p)); total += Math.min(a, N(p.hp)); p.hp -= a; if (p.hp <= 0) deaths.push(p); }
+          else if (!e._downed) { var b = Math.floor(N(e.mhp) * .15 * fd(e)); total += Math.min(b, N(e.curHp)); e.curHp -= b; if (e.curHp <= 0) { e.curHp = 0; e._downed = true; e._reviveCd = 150; } }
         });
         minions().forEach(function (x) { var mx = maxOf(x); if (!(mx > 0)) return; var c = Math.floor(mx * .15); total += Math.min(c, N(x.hp)); x.hp -= c; if (x.hp <= 0) { x.hp = 0; try { if (typeof _petDown === 'function' && x.form && PET_BOOK && PET_BOOK[x.form]) _petDown(x); else if (typeof _guardDown === 'function' && typeof CASTLE_GUARD_BOOK !== 'undefined' && guardV2List().indexOf(x) >= 0) _guardDown(x); else { x._downed = true; x._diedAt = Date.now(); } } catch (er) { x._downed = true; } } });
+        W.__afkRoyalLast = total;
         if (total > 0 && G() && G().secondaryHit) {
           log(tag('鮮血皇帝', '#f87171') + '吸收全隊 ' + total.toLocaleString() + ' 點生命，化為血之暴雨。');
           var actor = p.dead ? null : p;
