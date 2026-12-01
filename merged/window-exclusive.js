@@ -21,11 +21,12 @@
   const openedAt={};let seq=0,busy=false;const watched=new Set();
   let mo=null;
   function hook(){
-    if(!mo)mo=new MutationObserver(()=>requestAnimationFrame(check));
+    if(!mo)mo=new MutationObserver(()=>{if(!mobile())requestAnimationFrame(check);});
     for(const id of IDS){const e=el(id);if(e&&!watched.has(e)){watched.add(e);mo.observe(e,{attributes:true,attributeFilter:['class','style','hidden','data-panel']});}}
   }
   function check(){
-    if(busy)return;busy=true;
+    // 12-01：手機版面本來就不做互斥 → 直接返回，不再每 0.5 秒量 5 個視窗的版面（大 DOM 上會逼瀏覽器重算樣式，手機發燙）
+    if(busy||mobile())return;busy=true;
     try{
       hook();
       const open=[];const pass=++seq;
