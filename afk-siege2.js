@@ -812,6 +812,8 @@
     run.lvl = 0; if (kind === 'def') { var oc = store().cur; run.lvl = (oc && oc.lvl != null) ? oc.lvl : lvOf(); }
     run.lk = kind === 'def' ? lvK(run.lvl) : 1; run.la = kind === 'def' ? lvA(run.lvl) : 1;
     run.party = partySize(); run.pk = partyK(run.party); run.pa = partyK(run.party, CFG.partyAtkStep);   // 隊伍人數照進場（或回到戰場）當下
+    // 12-01 Ping：守城戰改成單人（測試裝置先行）：傭兵這場不出戰，強度照 1 人算
+    if (kind === 'def' && W.__giranTester === true && W.__afkSiegeSolo && W.__afkSiegeSolo.bench) { run.solo = true; W.__afkSiegeSolo.bench(); run.party = 1; run.pk = partyK(1); run.pa = partyK(1, CFG.partyAtkStep); }
     return run;
   };
   // 守城戰進度（存在 o.cur.prog）：wave＝正在打的那一波（0 起算）、used＝已用掉的 tick、at＝最後記錄的現實時間
@@ -881,7 +883,7 @@
   var scanDowns = function () {
     var r = run; if (!r) return;
     var p = P(), list = (p && p.allies) || [], was = r.downed || [], now1 = [];
-    list.forEach(function (a) { if (a && (a._downed || (a.curHp != null && a.curHp <= 0))) { now1.push(a); if (was.indexOf(a) < 0) { r.downs++; downMsg(a._allyName ? '協力·' + a._allyName : '傭兵'); } } });
+    list.forEach(function (a) { if (a && !a._ssBench && (a._downed || (a.curHp != null && a.curHp <= 0))) { now1.push(a); if (was.indexOf(a) < 0) { r.downs++; downMsg(a._allyName ? '協力·' + a._allyName : '傭兵'); } } });
     r.downed = now1;
   };
   var downMsg = function (who) { var r = run; if (!r) return; var left = CFG.downs - r.downs; sys('<span class="text-red-300">' + esc(who) + ' 倒下（全隊第 ' + r.downs + ' 次）</span><span class="text-slate-300">' + (left >= 0 ? '　還能倒下 ' + left + ' 次。' : '') + '</span>'); };
@@ -993,6 +995,7 @@
       return r.settlement;
     }
     if (result === 'leave' && r.kind === 'def') saveProg(r);
+    if (r.solo && W.__afkSiegeSolo && W.__afkSiegeSolo.unbench) { try { W.__afkSiegeSolo.unbench(); } catch (e) {} }
     run = null; unguardAll();
     try { (mapState.mobs || []).forEach(function (m, i) { if (m && m._s2Mirror) mapState.mobs[i] = null; }); } catch (e) {}
     var o = store(), c = o.cur;
@@ -1138,6 +1141,7 @@
     var oLoad = W.loadGame;
     W.loadGame = function () {
       var hadRun = run; if (hadRun && hadRun.kind === 'def') { try { saveProg(hadRun); } catch (e) {} }   // 守城戰：進度保留、計時不停
+      if (hadRun && hadRun.solo && W.__afkSiegeSolo && W.__afkSiegeSolo.unbench) { try { W.__afkSiegeSolo.unbench(); } catch (e) {} }
       run = null; unguardAll();
       var r = oLoad.apply(this, arguments);
       try {
