@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
  * afk-blooddia.js — 潘朵拉黑市「血龍鑽兌換」分頁（玩家 2026-11-03；外掛開關 blooddia，預設開；經典模式看不到）
  *
  *   龍之鑽石 50 顆 → 血龍鑽 1 顆，沒有每日上限；只能單向兌換。
@@ -286,12 +286,43 @@
       if (n > 0) try { logSys('<span class="text-rose-300">倉庫裡的血龍鑽 ' + n.toLocaleString() + ' 顆已搬進帳號共用（所有角色共用）。</span>'); } catch (e) {}
     } catch (e) { console.warn('[AFK-blooddia] 倉庫搬家', e); }
   };
+  // ── 12-01 修正：離線「比例結算」（12-01 15:24～20:49 上線）把整個血龍鑽帳戶當成新撿到的再放大，帳戶暴增 ──
+  //   這台裝置只修一次：有比例結算紀錄（或帳戶超過 1 兆）→ 帳戶退回「15:24 之前最後一次存檔」時的數量
+  //   （每個角色存檔裡的鏡像＝存檔當下的帳戶數字）。沒有 15:24 之前的存檔就用最早的那份存檔。
+  //   代價：15:24 之後正常拿到的血龍鑽也會一起退掉（玩家可回報補回）。
+  var FIX = 'afk_blood_fix1201', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12;
+  var repair = function (a) {
+    try {
+      if (localStorage.getItem(FIX)) return;
+      var hit = a.b > CRAZY, before = null, beforeAt = 0, first = null, firstAt = Infinity;
+      for (var s = 1; s <= 40; s++) {
+        try {
+          var hs = JSON.parse(localStorage.getItem('afk_hist_' + s) || '[]');
+          if (Array.isArray(hs) && hs.some(function (r) { return r && r.fastWhy === 'scaled' && Number(r.loginTs) >= BUG0; })) hit = true;
+        } catch (e) {}
+        try {
+          var raw = typeof _lzGet === 'function' ? _lzGet('lineage_idle_save_' + s) : null; if (!raw) continue;
+          var sp = JSON.parse(_saveUnwrap(raw).payload).p; if (!sp || sp.classicMode) continue;
+          var at = Number(sp._savedAt) || 0, c = (sp.inv || []).reduce(function (n, i) { return n + (i && i.id === ID ? (Number(i.cnt) || 1) : 0); }, 0);
+          if (!(c >= 0) || c > CRAZY) continue;
+          if (at && at < BUG0 && at > beforeAt) { beforeAt = at; before = c; }
+          if (at && at < firstAt) { firstAt = at; first = c; }
+        } catch (e) {}
+      }
+      var to = before != null ? before : first != null ? first : 0, from = a.b;
+      localStorage.setItem(FIX, JSON.stringify({ at: Date.now(), hit: hit, from: String(from), to: to, ref: before != null ? beforeAt : firstAt }));
+      if (!hit || !(from > to)) return;
+      a.b = to; write(a);
+      setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">血龍鑽數量修正：今天下午離線結算的錯誤讓血龍鑽暴增，已退回 ' + new Date(before != null ? beforeAt : firstAt).toLocaleString() + ' 存檔時的 ' + to.toLocaleString() + ' 顆。之後正常拿到的如果少了，請回報。</span>'); } catch (e) {} }, 1500);
+    } catch (e) { console.warn('[AFK-blooddia] 修正', e); }
+  };
   var sync = W.__afkBloodSync = function () {
     if (busy || (W.__afkBloodAcct && W.__afkBloodAcct.pause)) return; var p = P(); if (!ok(p)) { curP = null; return; }
     busy = true;
     try {
       var a = read();
       if (curP !== p) {   // 剛讀檔／換角色
+        if (W.__afkBloodRepairOn) repair(a);   // 12-01 Ping：先止血，資料怎麼還原之後再決定 → 自動還原先不開
         migrateWh(a);
         var k = slotKey(p), ik = idKey(p), lg = loadGain; loadGain = 0;
         // 11-23：搬家改認角色本身（原本認存檔位＋角色名 → 同一份舊匯出檔匯到別的位置會再搬一次）
@@ -302,6 +333,12 @@
         write(a); setInv(p, a.b); last = a.b; curP = p; return;
       }
       var c = invCount(p);
+      // 12-01 防護：一次增加超過 500 萬顆、而且超過原本的 10 倍 → 視為程式錯誤，不入帳（記一筆、提示玩家）；帳戶也永遠不超過 1 兆
+      if (c - last > Math.max(5e6, a.b * 10) || a.b + (c - last) > CRAZY) {
+        try { console.warn('[AFK-blooddia] 擋下異常增加', c - last); logSys('<span class="text-red-400">血龍鑽一次增加 ' + (c - last).toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
+        try { var lg2 = JSON.parse(localStorage.getItem('afk_blood_block') || '[]'); lg2.push([Date.now(), String(c - last), a.b]); localStorage.setItem('afk_blood_block', JSON.stringify(lg2.slice(-20))); } catch (e) {}
+        setInv(p, a.b); last = a.b; return;
+      }
       if (c !== last) { a.b = Math.max(0, a.b + (c - last)); try { if (W.__afkAcctNet) W.__afkAcctNet.onBlood(p, c - last, a); } catch (e) {} write(a); }
       if (invCount(p) !== a.b) setInv(p, a.b);
       last = a.b;
@@ -313,6 +350,23 @@
   if (typeof W.loadGame === 'function') { var oL = W.loadGame; W.loadGame = function () { try { sync(); } catch (e) {} curP = null; loading = true; loadGain = 0; var r; try { r = oL.apply(this, arguments); } finally { loading = false; } try { sync(); } catch (e) {} return r; }; Object.keys(oL).forEach(function (k) { if (!(k in W.loadGame)) W.loadGame[k] = oL[k]; }); }
   if (typeof W.gainItem === 'function') { var oG = W.gainItem; W.gainItem = function (id, n) { var r = oG.apply(this, arguments); if (id === ID) { if (loading && curP === null) { if (r) loadGain += Math.max(1, Math.floor(Number(n) || 1)); } else try { sync(); } catch (e) {} } return r; }; }
   setInterval(function () { try { sync(); } catch (e) {} }, 500);
+  // 12-01 防護：龍之鑽石一次增加超過 5,000 萬、而且超過原本的 10 倍 → 視為程式錯誤，不入帳
+  (function guardDia(n) {
+    var o = W.pandoraAdjustSharedDiamonds;
+    if (typeof o !== 'function') { if (n < 240) setTimeout(function () { guardDia(n + 1); }, 250); return; }   // 黑市程式比這支晚載入：等它出現再掛
+    if (o.__afkDiaGuard) return;
+    var f = function (delta) {
+      var d = Number(delta) || 0, cur = 0; try { cur = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {}
+      if (d > Math.max(5e7, cur * 10)) {
+        try { console.warn('[AFK-blooddia] 擋下異常的龍之鑽石增加', d); logSys('<span class="text-red-400">龍之鑽石一次增加 ' + d.toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
+        try { var lg = JSON.parse(localStorage.getItem('afk_dia_block') || '[]'); lg.push([Date.now(), String(d), cur]); localStorage.setItem('afk_dia_block', JSON.stringify(lg.slice(-20))); } catch (e) {}
+        return { ok: false, error: '數量不合理，已擋下。' };
+      }
+      return o.apply(this, arguments);
+    };
+    f.__afkDiaGuard = true; W.__afkDiaGuardOn = Date.now(); Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
+    W.pandoraAdjustSharedDiamonds = f; try { (0, eval)('pandoraAdjustSharedDiamonds = window.pandoraAdjustSharedDiamonds'); } catch (e) {}
+  })(0);
   try { W.addEventListener('storage', function (e) { if (e && e.key === KEY) try { sync(); } catch (x) {} }); } catch (e) {}
   // 背包不顯示鏡像：主背包以外，倉庫、商店（賣）、各 NPC 的背包清單也一起藏（11-24 Ping：倉庫還看得到、還能存）
   var hideIn = function (name) {
