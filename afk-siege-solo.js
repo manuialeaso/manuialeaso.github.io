@@ -148,19 +148,29 @@
       + '.ss-stun .st{display:block;font-size:13px;color:#fde047;letter-spacing:6px;animation:ssStar .5s linear infinite}'
       + '.ss-stun.poise{color:#fde68a;font-size:16px;text-shadow:0 0 3px #000,0 0 8px #f59e0b,1px 1px 0 #000}'
       + '@keyframes ssStar{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}'
-      + '#player-morph-sprite.ss-poise{filter:drop-shadow(0 0 2px #facc15) drop-shadow(0 0 4px #f59e0b) drop-shadow(0 0 7px #fbbf24) !important}';
+      + '#player-morph-sprite.ss-poise{filter:drop-shadow(0 0 2px #facc15) drop-shadow(0 0 4px #f59e0b) drop-shadow(0 0 7px #fbbf24) !important}'
+      + '#player-morph-sprite.ss-flash{filter:brightness(3) saturate(0) !important}';
     document.head.appendChild(st);
   };
-  var fxLabels = [], fxRaf = 0;
+  var fxLabels = [], fxRaf = 0, knock = null;
+  // 往後退半格：自己逐格改 margin（遊戲把 Element.animate 關掉了，不能用）
+  var knockStep = function (t) {
+    if (!knock) return;
+    var el = document.getElementById('player-morph-sprite'), k = (t - knock.t0) / knock.ms;
+    if (!el || k >= 1) { if (el) { el.style.marginLeft = ''; el.style.marginBottom = ''; } knock = null; return; }
+    var a = k < 0.2 ? k / 0.2 : k < 0.75 ? 1 : 1 - (k - 0.75) / 0.25;
+    el.style.marginLeft = (knock.dx * a).toFixed(1) + 'px'; el.style.marginBottom = (knock.dy * a).toFixed(1) + 'px';
+  };
   var fxTrack = function () {
     fxRaf = 0;
     var f = W.GiranCombat && GiranCombat.field, L = f && f.point && f.point(P()), t = performance.now();
+    knockStep(t);
     for (var i = fxLabels.length - 1; i >= 0; i--) {
       var o = fxLabels[i];
       if (t >= o.end || !L) { o.el.remove(); fxLabels.splice(i, 1); continue; }
       try { var q = f.terrain.project(L.fx != null ? L.fx : L.x, L.fy != null ? L.fy : L.y); o.el.style.translate = Math.round(q[0] - 40) + 'px ' + Math.round(q[1] - o.up) + 'px'; } catch (e) {}
     }
-    if (fxLabels.length) fxRaf = requestAnimationFrame(fxTrack);
+    if (fxLabels.length || knock) fxRaf = requestAnimationFrame(fxTrack);
   };
   var fxLabel = function (html, cls, ms, up) {
     var bv = document.getElementById('battle-view'); if (!bv) return;
@@ -174,14 +184,13 @@
     try {
       if (S().ff || !run) return;
       var f = W.GiranCombat && GiranCombat.field, el = document.getElementById('player-morph-sprite');
-      if (!f || !el || !el.animate) return;
+      if (!f || !el) return;
       fxCss();
       var ms = t * 100, dir = run.mode === 'def' ? -1 : 1;   // 攻城：箭從城牆（北邊）來 → 往南退；守城反過來
       // 往後退半格（等角地圖半格＝右 12、下 6 像素）再站回來
-      el.animate([{ marginLeft: '0px', marginBottom: '0px' }, { marginLeft: 12 * dir + 'px', marginBottom: -6 * dir + 'px', offset: 0.2 },
-        { marginLeft: 12 * dir + 'px', marginBottom: -6 * dir + 'px', offset: 0.75 }, { marginLeft: '0px', marginBottom: '0px' }], { duration: ms + 150, easing: 'ease-out' });
+      knock = { t0: performance.now(), ms: ms + 150, dx: 12 * dir, dy: -6 * dir };
       // 閃白
-      el.animate([{ filter: 'brightness(3) saturate(0)' }, { filter: 'brightness(1.6) saturate(.4)', offset: 0.4 }, { filter: 'none' }], { duration: 260 });
+      el.classList.add('ss-flash'); setTimeout(function () { try { el.classList.remove('ss-flash'); } catch (e) {} }, 220);
       fxLabel('僵直！<span class="st">★★★</span>', 'stun', ms + 150, 150);
       if (imm) {
         el.classList.add('ss-poise'); clearTimeout(poiseTimer);
@@ -299,9 +308,9 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof SPECIAL_AREA_BG !== 'undefined') SPECIAL_AREA_BG[MAP] = BG[mode]; } catch (e) {}
     // 自由模式的戰場地形照地圖名稱挑主題：名稱帶「攻城／外門／內城」就是城堡地形
-    try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = mode === 'def' ? '一夫萬敵・守城內城' : '一夫萬敵・攻城外門'; } catch (e) {}
+    try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = mode === 'def' ? '一夫萬敵・守城外門' : '一夫萬敵・攻城外門'; } catch (e) {}
     ssTerrain(mode);
-    try { var HF = W.AFK_HUNTING_FIELDS; if (HF) HF[MAP] = { theme: 'keep', art: mode === 'def' ? '肯特內城' : '肯特外門區' }; } catch (e) {}
+    try { var HF = W.AFK_HUNTING_FIELDS; if (HF) HF[MAP] = { theme: 'keep', art: '肯特外門區' }; } catch (e) {}
     mapState.current = MAP;
     mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null];
     mapState.targetIdx = -1; mapState.forceBoss = false;
