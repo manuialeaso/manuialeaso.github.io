@@ -137,7 +137,8 @@
     return { dmg: dmg, st: s };
   };
   var volley = function () {
-    var r = hurt(CFG.volleyPct, 'volley', 'rgba(250,204,21,.55)', CFG.volleyStagger); if (!r) return;
+    var vm = 1; try { if (W.__afkSiegeCrowd && W.__afkSiegeCrowd.volleyMult) vm = W.__afkSiegeCrowd.volleyMult(); } catch (e) {}   // 自由模式：箭陣人越少箭雨越輕
+    var r = hurt(CFG.volleyPct * vm, 'volley', 'rgba(250,204,21,.55)', CFG.volleyStagger); if (!r) return;
     run.volleys++;
     if (run.volleys % 5 === 1) clog('<span class="text-amber-300 font-bold">' + (run.mode === 'def' ? '【攻城弩】' : '【妖精箭陣】') + '</span>箭雨落下，你受到 ' + r.dmg + ' 點傷害' + (r.st ? '，動作被打斷' : '') + '。');
   };

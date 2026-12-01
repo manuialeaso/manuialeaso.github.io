@@ -1,0 +1,248 @@
+﻿'use strict';
+// 12-01 Ping：一夫萬敵（自由模式）的戰場氣氛——兩軍混戰、妖精箭陣、血盟徽章。
+//   ・盟軍（玩家職業的騎士、戰士、妖精…）和守軍（黑暗妖精）在城門前兩側互砍：有攻擊動作、會倒下、過幾秒補人。
+//   ・妖精箭陣：城門前兩排弓手，站著不動像木樁。箭雨就是他們射的，衝到旁邊就砍得倒（點一下弓手＝衝過去）；
+//     箭陣人越少，箭雨越輕（全滅時只剩 4 成）。每 30 秒補 1 名弓手。
+//   ・我方弓手在後排跟箭陣互射，偶爾射倒一名。
+//   ・頭上有血盟徽章：我方是自己血盟的字，敵方是「守」（守城時敵方是「攻」）。
+//   ・背景軍隊不能選取、不會打你、不算擊殺。手機人數減半。只在自由模式出現。
+(function (W) {
+  if (W.__afkSiegeCrowd) return;
+  var SS = function () { return W.__afkSiegeSolo; };
+  var MF = function () { try { return typeof ANIM_MANIFEST !== 'undefined' ? ANIM_MANIFEST : null; } catch (e) { return null; } };
+  var fc = function (name, st) { var m = MF(), e = m && m['assets/anim/' + name]; return (e && e[st + '_']) || 1; };
+  var src = function (name, st, i) { return 'assets/anim/' + name + '/' + st + '_' + i + '.png'; };
+  var mobile = function () { try { return !!(W.GiranPartyView && GiranPartyView.mobile && GiranPartyView.mobile()); } catch (e) { return false; } };
+  var now = function () { return performance.now(); };
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+
+  var ALLY_MELEE = ['玩家男騎士', '玩家女騎士', '玩家男戰士', '玩家女戰士', '玩家男龍騎士', '玩家王子', '玩家男黑暗妖精'];
+  var ALLY_ARCH = ['玩家男妖精', '玩家女妖精'];
+  var FOE_MELEE = ['黑暗妖精士兵', '黑暗妖精警衛(矛)', '黑暗妖精殘兵(劍)', '黑暗妖精殘兵(雙手劍)', '黑暗妖精巡守'];
+  var FOE_ARCH = ['黑暗妖精殘兵(弓)', '黑暗妖精警衛(十字弓)'];
+  var ARCH_HP = 3, ARCH_RESPAWN = 30000, MELEE_RESPAWN = [4000, 7000];
+
+  var S = null;   // 這一場的狀態
+  var P = function () { try { return typeof player !== 'undefined' ? player : null; } catch (e) { return null; } };
+  function clanChar() {
+    try {
+      var p = P(), n = (p && (p.clanName || (p.clan && (p.clan.name || p.clan)))) || '';
+      if (typeof n === 'string' && n.trim()) return n.trim().charAt(0);
+    } catch (e) {}
+    return '盟';
+  }
+  function css() {
+    if (document.getElementById('afk-ss-crowd-css')) return;
+    var s = document.createElement('style'); s.id = 'afk-ss-crowd-css';
+    s.textContent = '.ss-crowd{position:absolute;left:0;top:0;width:96px;height:96px;pointer-events:none}'
+      + '.ss-crowd>img{display:block;width:96px;height:96px;object-fit:contain;pointer-events:none}'
+      + '.ss-badge{position:absolute;left:0;top:0;z-index:66;width:17px;height:17px;border-radius:3px;font:700 11px/15px sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 3px rgba(0,0,0,.8)}'
+      + '.ss-badge.ally{background:#1e3a8a;color:#e0f2fe;border:1px solid #93c5fd}'
+      + '.ss-badge.foe{background:#7f1d1d;color:#fee2e2;border:1px solid #fca5a5}'
+      + '.ss-arrow{position:absolute;left:0;top:0;z-index:67;width:26px;height:2px;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,rgba(254,240,138,0),#fde68a 60%,#fff)}';
+    document.head.appendChild(s);
+  }
+  function field() { return W.GiranCombat && GiranCombat.field; }
+  function view() { return document.getElementById('battle-view'); }
+
+  // 螢幕位移（相對開場時隊長腳下）→ 找最近、還沒被用掉的可走格
+  function cellsFor(targets, f, used) {
+    var L = f.point(P()); if (!L) return [];
+    var t = f.terrain, a = t.project(L.x, L.y), floor = f.board.floor || [], out = [];
+    var proj = floor.map(function (c) { var p = t.project(c[0], c[1]); return [c, p[0] - a[0], p[1] - a[1]]; });
+    targets.forEach(function (tg) {
+      var best = null, bd = 46 * 46;
+      for (var i = 0; i < proj.length; i++) {
+        var q = proj[i], k = q[0][0] + ',' + q[0][1]; if (used[k]) continue;
+        if (Math.abs(q[1]) < 70 && Math.abs(q[2]) < 70) continue;   // 隊長身邊留空
+        var dx = q[1] - tg[0], dy = q[2] - tg[1], d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = q[0]; }
+      }
+      if (best) { used[best[0] + ',' + best[1]] = 1; out.push(best); } else out.push(null);
+    });
+    return out;
+  }
+  function makeUnit(side, role, name, cell, flip) {
+    var v = view(); if (!v || !cell) return null;
+    var node = document.createElement('div'); node.className = 'dm-placed ss-crowd';
+    var img = document.createElement('img'); img.className = 'pet-body'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    if (flip) node.style.transform = 'scaleX(-1)';
+    node.appendChild(img); v.appendChild(node);
+    var badge = document.createElement('div'); badge.className = 'ss-badge ' + side; badge.textContent = side === 'ally' ? S.allyMark : S.foeMark; v.appendChild(badge);
+    var u = { side: side, role: role, name: name, cell: cell, node: node, img: img, badge: badge, st: 'idle', fr: 0, ft: 0, next: now() + rnd(0, 1500), hp: role === 'archer' ? ARCH_HP : 1, dead: false, deadAt: 0, back: 0, src: '' };
+    setPose(u, 'idle'); return u;
+  }
+  function setPose(u, st) { u.st = st; u.fr = 0; u.ft = now(); u.n = fc(u.name, st); show(u); }
+  function show(u) { var s = src(u.name, u.st, u.fr); if (u.src !== s) { u.src = s; u.img.src = s; } }
+  function kill(u, why) {
+    if (u.dead) return; u.dead = true; u.deadAt = now(); setPose(u, 'death');
+    if (u.role === 'archer' && u.side === 'foe') {
+      S.archDead++; u.back = 0;   // 弓手不自己復活，由補員計時補
+      if (why === 'player') { S.cut++; if (S.cut % 3 === 1) say('砍倒一名妖精弓手，箭陣剩 ' + aliveArch() + ' 人，箭雨減弱。'); }
+    } else u.back = now() + rnd(MELEE_RESPAWN[0], MELEE_RESPAWN[1]);
+  }
+  function revive(u) { u.dead = false; u.hp = u.role === 'archer' ? ARCH_HP : 1; u.node.style.opacity = ''; u.badge.style.display = ''; setPose(u, 'idle'); }
+  function aliveArch() { return S ? S.foeArch.filter(function (u) { return !u.dead; }).length : 0; }
+  function say(t) { try { if (typeof logCombat === 'function') logCombat('<span class="text-amber-300">' + t + '</span>', 'player-heavy'); } catch (e) {} }
+
+  function arrow(from, to) {
+    var v = view(); if (!v || !from || !to) return;
+    var el = document.createElement('div'); el.className = 'ss-arrow'; v.appendChild(el);
+    S.arrows.push({ el: el, from: from, to: to, t0: now(), dur: rnd(260, 380) });
+  }
+  function posOf(u) { return { cell: u.cell, up: 52 }; }
+  function playerPos() { var f = field(), L = f && f.point(P()); return L ? { cell: [L.x, L.y], up: 48 } : null; }
+
+  function build() {
+    var f = field(); if (!f) return false;
+    css();
+    var half = mobile(), r = SS().run, def = r && r.mode === 'def';
+    S = { built: true, mode: r && r.mode, units: [], foeArch: [], allyArch: [], melee: [], arrows: [], archDead: 0, cut: 0,
+      allyMark: clanChar(), foeMark: def ? '攻' : '守', nextArchBack: now() + ARCH_RESPAWN, nextAllyShot: now() + 1500, nextFoeShot: now() + 2200,
+      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: half ? 6 : 10 };
+    var used = {}, n, i, tg;
+    // 妖精箭陣：城門那側兩排
+    n = S.maxArch; tg = [];
+    for (i = 0; i < n; i++) { var row = i % 2, k = Math.floor(i / 2), per = Math.ceil(n / 2); tg.push([-230 + (460 / Math.max(1, per - 1)) * k + (row ? 22 : 0), row ? -255 : -215]); }
+    cellsFor(tg, f, used).forEach(function (c) { var u = makeUnit('foe', 'archer', pick(FOE_ARCH), c, false); if (u) { S.foeArch.push(u); S.units.push(u); } });
+    // 我方弓手：後排
+    n = half ? 3 : 6; tg = [];
+    for (i = 0; i < n; i++) tg.push([-180 + (360 / Math.max(1, n - 1)) * i, 215 + (i % 2) * 18]);
+    cellsFor(tg, f, used).forEach(function (c) { var u = makeUnit('ally', 'archer', pick(ALLY_ARCH), c, true); if (u) { S.allyArch.push(u); S.units.push(u); } });
+    // 兩側混戰
+    var na = half ? 3 : 6, nf = half ? 4 : 8;
+    [-245, 245].forEach(function (cx) {
+      var ta = [], tf = [];
+      for (i = 0; i < na; i++) ta.push([cx - 34 + (i % 3) * 22 - 30, 30 + Math.floor(i / 3) * 26]);
+      for (i = 0; i < nf; i++) tf.push([cx + 10 + (i % 4) * 22, -30 - Math.floor(i / 4) * 26 + (i % 2) * 8]);
+      cellsFor(ta, f, used).forEach(function (c) { var u = makeUnit('ally', 'melee', pick(ALLY_MELEE), c, true); if (u) { S.melee.push(u); S.units.push(u); } });
+      cellsFor(tf, f, used).forEach(function (c) { var u = makeUnit('foe', 'melee', pick(FOE_MELEE), c, false); if (u) { S.melee.push(u); S.units.push(u); } });
+    });
+    S.maxArch = S.foeArch.length || 1;
+    return true;
+  }
+  function clear() {
+    if (!S) return;
+    S.units.forEach(function (u) { try { u.node.remove(); u.badge.remove(); } catch (e) {} });
+    S.arrows.forEach(function (a) { try { a.el.remove(); } catch (e) {} });
+    S = null;
+  }
+
+  function frame() {
+    requestAnimationFrame(frame);
+    if (!S) return;
+    var f = field(); if (!f || !f.ready || !f.ready()) return;
+    var t = f.terrain, H = t.height || 1, tn = now();
+    // 動畫＋位置
+    for (var i = 0; i < S.units.length; i++) {
+      var u = S.units[i];
+      if (tn - u.ft >= 100) {
+        u.ft = tn;
+        if (u.st === 'death') { if (u.fr < u.n - 1) u.fr++; }
+        else if (u.fr < u.n - 1) u.fr++;
+        else if (u.st === 'attack' || u.st === 'hurt') { u.st = 'idle'; u.fr = 0; u.n = fc(u.name, 'idle'); }
+        else u.fr = 0;
+        show(u);
+      }
+      if (u.dead) {
+        var gone = tn - u.deadAt;
+        if (gone > 1600) { var op = Math.max(0, 1 - (gone - 1600) / 800); u.node.style.opacity = String(op); u.badge.style.display = op > 0 ? '' : 'none'; }
+        if (u.back && tn >= u.back) revive(u);
+      } else if (u.st === 'idle' && tn >= u.next) {
+        if (u.role === 'melee') { setPose(u, 'attack'); u.next = tn + rnd(900, 2200); }
+        else u.next = tn + rnd(800, 1600);
+      }
+      var p = t.project(u.cell[0], u.cell[1]), x = Math.round(p[0]), y = Math.round(p[1]);
+      u.node.style.translate = (x - 48) + 'px ' + (y - 88) + 'px';
+      u.node.style.setProperty('z-index', String(4 + Math.max(0, Math.min(60, Math.floor(60 * y / H)))), 'important');
+      u.badge.style.translate = (x - 8) + 'px ' + (y - 104) + 'px';
+    }
+    // 箭
+    for (var j = S.arrows.length - 1; j >= 0; j--) {
+      var a = S.arrows[j], k = (tn - a.t0) / a.dur;
+      if (k >= 1) { a.el.remove(); S.arrows.splice(j, 1); continue; }
+      var p0 = t.project(a.from.cell[0], a.from.cell[1]), p1 = t.project(a.to.cell[0], a.to.cell[1]);
+      var x0 = p0[0], y0 = p0[1] - a.from.up, x1 = p1[0], y1 = p1[1] - a.to.up, ang = Math.atan2(y1 - y0, x1 - x0);
+      var x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 26;
+      a.el.style.translate = x + 'px ' + y + 'px'; a.el.style.rotate = ang + 'rad';
+    }
+  }
+  requestAnimationFrame(frame);
+
+  // 戰況（每 0.3 秒）
+  function think() {
+    if (!S) return;
+    var r = SS() && SS().run, f = field(), tn = now();
+    if (!r || !f) return;
+    var aliveF = S.foeArch.filter(function (u) { return !u.dead; }), aliveA = S.allyArch.filter(function (u) { return !u.dead; });
+    // 箭雨＝箭陣射的：每次箭雨畫幾支箭飛向你
+    if (r.volleys !== S.lastVolleys) {
+      S.lastVolleys = r.volleys; var pp = playerPos();
+      aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(6, aliveF.length)).forEach(function (u, i) {
+        setTimeout(function () { if (S && !u.dead) { setPose(u, 'attack'); arrow(posOf(u), pp); } }, i * 70);
+      });
+    }
+    // 互射：我方弓手射箭陣、箭陣回射
+    if (tn >= S.nextAllyShot && aliveA.length && aliveF.length) {
+      S.nextAllyShot = tn + rnd(1800, 3200);
+      var sh = pick(aliveA), tg = pick(aliveF); setPose(sh, 'attack');
+      setTimeout(function () { if (!S) return; arrow(posOf(sh), posOf(tg)); setTimeout(function () { if (!S || tg.dead) return; if (Math.random() < 0.12) kill(tg, 'ally'); else setPose(tg, 'hurt'); }, 330); }, 250);
+    }
+    if (tn >= S.nextFoeShot && aliveF.length) {
+      S.nextFoeShot = tn + rnd(1500, 2800);
+      var fs = pick(aliveF), pool = aliveA.concat(S.melee.filter(function (u) { return u.side === 'ally' && !u.dead; }));
+      if (pool.length) { var ft = pick(pool); setPose(fs, 'attack'); setTimeout(function () { if (!S) return; arrow(posOf(fs), posOf(ft)); setTimeout(function () { if (!S || ft.dead) return; if (ft.role === 'melee' && Math.random() < 0.15) kill(ft); else setPose(ft, 'hurt'); }, 330); }, 250); }
+    }
+    // 兩側混戰：偶爾有人倒下（之後補人）
+    if (tn >= S.nextClash) {
+      S.nextClash = tn + rnd(600, 1300);
+      var live = S.melee.filter(function (u) { return !u.dead; });
+      if (live.length && Math.random() < 0.35) kill(pick(live)); else if (live.length) setPose(pick(live), 'hurt');
+    }
+    // 箭陣補員
+    if (tn >= S.nextArchBack) {
+      S.nextArchBack = tn + ARCH_RESPAWN;
+      var down = S.foeArch.filter(function (u) { return u.dead && tn - u.deadAt > 2500; });
+      if (down.length) revive(pick(down));
+    }
+    // 衝進箭陣：隊長貼著弓手就砍得倒（像木樁）
+    var L = f.point(P());
+    if (L && !P().dead && tn - S.lastHit >= 300) {
+      for (var i = 0; i < aliveF.length; i++) {
+        var u = aliveF[i];
+        if (Math.max(Math.abs(u.cell[0] - L.x), Math.abs(u.cell[1] - L.y)) <= 2) {
+          S.lastHit = tn; u.hp--; if (u.hp <= 0) kill(u, 'player'); else setPose(u, 'hurt'); break;
+        }
+      }
+    }
+  }
+  setInterval(think, 300);
+
+  // 點弓手＝衝過去
+  document.addEventListener('click', function (e) {
+    if (!S) return;
+    var v = view(), f = field(); if (!v || !f || !f.walkTo || !v.contains(e.target)) return;
+    var rc = v.getBoundingClientRect(), k = (v.offsetWidth || rc.width) / (rc.width || 1);
+    var mx = (e.clientX - rc.left) * k, my = (e.clientY - rc.top) * k, best = null, bd = 50 * 50;
+    S.foeArch.forEach(function (u) {
+      if (u.dead) return; var p = f.terrain.project(u.cell[0], u.cell[1]), dx = p[0] - mx, dy = p[1] - 40 - my, d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = u; }
+    });
+    if (best) { var c = best.cell; setTimeout(function () { try { f.walkTo([c[0], c[1] + 1]); } catch (er) {} }, 0); }
+  }, true);
+
+  // 開場／收場：看一夫萬敵有沒有在跑、是不是自由模式
+  setInterval(function () {
+    var s = SS(), r = s && s.run, f = field();
+    var on = !!(r && f && typeof mapState !== 'undefined' && mapState.current === s.MAP && f.map === s.MAP && f.ready && f.ready());
+    if (on && !S) { try { build(); } catch (e) { console.warn('[siege-crowd]', e); clear(); } }
+    else if (!on && S && !(r && typeof mapState !== 'undefined' && mapState.current === s.MAP)) clear();
+  }, 500);
+
+  W.__afkSiegeCrowd = {
+    // 箭雨強度：箭陣全員 1 倍，全滅剩 0.4 倍；沒有箭陣（舊版次元畫面）＝1
+    volleyMult: function () { if (!S || !S.foeArch.length) return 1; return 0.4 + 0.6 * aliveArch() / S.maxArch; },
+    get state() { return S; }, build: build, clear: clear
+  };
+})(window);
