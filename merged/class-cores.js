@@ -159,11 +159,16 @@
    if(P.elements.size>=4){P.elements.clear();const dmg=B()*(t.boss?2.5:2.5);for(const m of mobs()){try{CC.damage(player,m,dmg,SK,{kind:'magic'});}catch(e){}}P.burstUntil=now+5;log('元素爆發！');}}
  }
  function hurtAfter(c,before){
-  const v=c.actor;if(v!==player||!player.classPath)return;const k=cls(),n=sch(),now=T();
-  if(k==='knight'&&before>0&&(c.kind==='melee'||c.normalAttack)&&now-P.stackAt>=1){P.stackAt=now;const cap=n===1?5:3;P.stack=Math.min(cap,P.stack+1);
-   if(n===1&&P.stack>=5){P.stack=0;try{for(const m of mobs()){const r=freeMode()?cells(player,m):null;if((!r||r.d<=2)&&!m.boss&&typeof ironGuardTaunt==='function'){ironGuardTaunt(m,player);if(m._ironGuardTaunt)m._ironGuardTaunt.until=state.ticks+30;}}}catch(e){}const ap=API();if(ap)ap.heal(player,mhp(player)*.05,{owner:player,source:'class-core'});log('守護：嘲諷並回復');}}
-  if(k==='warrior'&&before>0)P.rage=Math.min(100,P.rage+1);
+  const v=c.actor;if(v!==player||!player.classPath)return;const n=sch();
+  // 夜幕守望：真的被打到（傷害有送進來）、被你的招式擋成 0 才算一次影子
   if(n===18&&before>0&&c.damage===0){P.shadow=Math.min(5,P.shadow+1);if(P.shadow>=5){P.shadow=0;P.guardFlag=true;}}
+ }
+ // 12-01 Ping：騎士反擊印、戰士怒氣要「真的受到傷害」（實際扣到生命）才算——被防具、遺物、護盾整擊擋掉的不算
+ function realHurt(c){
+  const v=c.actor;if(v!==player||!player.classPath||!(N(c.actualDamage)>0)||c.origin==='reflection')return;const k=cls(),n=sch(),now=T();
+  if(k==='knight'&&(c.kind==='melee'||c.normalAttack)&&now-P.stackAt>=1){P.stackAt=now;const cap=n===1?5:3;P.stack=Math.min(cap,P.stack+1);
+   if(n===1&&P.stack>=5){P.stack=0;try{for(const m of mobs()){const r=freeMode()?cells(player,m):null;if((!r||r.d<=2)&&!m.boss&&typeof ironGuardTaunt==='function'){ironGuardTaunt(m,player);if(m._ironGuardTaunt)m._ironGuardTaunt.until=state.ticks+30;}}}catch(e){}const ap=API();if(ap)ap.heal(player,mhp(player)*.05,{owner:player,source:'class-core'});log('守護：嘲諷並回復');}}
+  if(k==='warrior')P.rage=Math.min(100,P.rage+1);
  }
  function heals(name,c){
   if(!player.classPath)return;const n=sch(),now=T();
@@ -180,6 +185,7 @@
  CC.event=function(name,c){
   if(!on)return orig.apply(this,arguments);
   if(name==='beforeHurt'){const before=N(c&&c.damage);const r=orig.apply(this,arguments);try{if(c&&!c.__core){c.__core=1;incoming(c);}hurtAfter(c,before);}catch(e){}return r;}
+  if(name==='afterHurt'){const r=orig.apply(this,arguments);try{if(c&&!c.__coreAfter){c.__coreAfter=1;realHurt(c);}}catch(e){}return r;}
   const r=orig.apply(this,arguments);
   try{
    if((name==='beforeHit'||name==='beforeSkill')&&c&&!c.__core){c.__core=1;outgoing(c);}

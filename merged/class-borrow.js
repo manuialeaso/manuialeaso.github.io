@@ -53,8 +53,9 @@
   if(k==='illusion'&&S.decoy&&v===lowest()){S.decoy=false;c.damage=0;const a=API();try{if(a){const st=v.statuses||{};const bad=Object.keys(st).find(x=>st[x]>0&&/poison|burn|scald|bleed|stun|freeze|silence|slow|weaken|disease|blind|curse|magicseal/.test(x));if(bad&&a.removeStatus)a.removeStatus(v,bad);a.shield(v,mhp(v)*.05*L(),{source:'class-core',owner:player});}}catch(e){}K.log('替身：擋下一擊');return;}
   if(v===player){if(k==='elf')c.damage*=.95;if(k==='warrior'&&T()<S.rageUntil)c.damage*=.9;}
  }
- function hurtAfter(c,before){
-  if(c.actor!==player||!(before>0))return;const k=ptn(),now=T();
+ // 12-01 Ping：守護印、血怒的怒氣要真的受到傷害（實際扣到生命）才算
+ function hurtAfter(c){
+  if(c.actor!==player||!(N(c.actualDamage)>0)||c.origin==='reflection')return;const k=ptn(),now=T();
   if(k==='knight'&&now-S.guardAt>=1){S.guardAt=now;S.guard=Math.min(3,S.guard+1);if(S.guard>=3){S.guard=0;S.guardArmed=true;}}
   if(k==='warrior')S.rage=Math.min(100,S.rage+1);
  }
@@ -77,7 +78,8 @@
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on()||!c)return orig.apply(this,arguments);
-  if(name==='beforeHurt'){const before=N(c.damage);const r=orig.apply(this,arguments);try{if(!c.__brw){c.__brw=1;incoming(c);}hurtAfter(c,before);}catch(e){}return r;}
+  if(name==='beforeHurt'){const before=N(c.damage);const r=orig.apply(this,arguments);try{if(!c.__brw){c.__brw=1;incoming(c);}}catch(e){}return r;}
+  if(name==='afterHurt'){const r=orig.apply(this,arguments);try{if(!c.__brwAfter){c.__brwAfter=1;hurtAfter(c);}}catch(e){}return r;}
   if(name==='beforeCast'){try{beforeCast(c);}catch(e){}return orig.apply(this,arguments);}
   const r=orig.apply(this,arguments);
   try{if((name==='beforeHit'||name==='beforeSkill')&&!c.__brw){c.__brw=1;outgoing(c);}else if(name==='directHit')afterHit(c);}catch(e){}
