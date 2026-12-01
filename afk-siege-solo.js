@@ -36,7 +36,7 @@
     cancelEvery: 120, cancelSilence: 20, potSeal: 30,
     heavyStagger: 8, poisePer: 25, poiseImmune: 30,
     guardGoal: 30, defGoal: 40, guardSlots: 3, generalK: 1.2,
-    ttkGuard: 4, ttkGate: 45, ttkGeneral: 35, ttkElite: 20, ttkRam: 30,
+    ttkGuard: 4, ttkGate: 45, ttkGeneral: 35, ttkElite: 26, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
     healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, healCapTick: 0.02, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
