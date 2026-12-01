@@ -83,7 +83,7 @@
  // 王族血脈：站在王旗範圍內的人，被鮮血皇帝吸的量減半
  W.__afkFlagDrain=e=>{try{return on&&blood('royal')&&flagOn()&&inFlag(e)?.5:1;}catch(x){return 1;}};
  // ---------- 分身（12-01）----------
- function cloneAdd(){const now=T();P.cl.push({until:now+10,hits:freeMode()?3:1,id:Math.random()});P.clones=P.cl.length;}
+ function cloneAdd(){TRC('clone');const now=T();P.cl.push({until:now+10,hits:freeMode()?3:1,id:Math.random()});P.clones=P.cl.length;}
  function cloneGone(x,why,att){const i=P.cl.indexOf(x);if(i<0)return;P.cl.splice(i,1);P.clones=P.cl.length;
   P.cloneGoneAt=T();P.cloneGoneBy=att||null;
   if(sch()===28&&live(P.lastT)){const ap=API();try{if(ap)ap.damage(P.lastT,P.lastDmg*.3*N(hv('cloneFinal',3)),{actor:player,type:'physical',source:'class-core'});}catch(e){}}
@@ -257,7 +257,7 @@
  const ELS=['fire','water','wind','earth'];
  function burst(t,why){
   const keep=CC.__pets&&CC.__pets.keepBurst&&CC.__pets.keepBurst()||!!hv('burstKeep',false);if(!keep)P.elements.clear();
-  const n=sch(),mult=(1+.2*P.bloodBonus)*N(hv('burstMult',1));P.bloodBonus=0;const d=B()*2.5*mult;P.burstAt=T();P.burstN=(P.burstN||0)+1;
+  const n=sch(),mult=(1+.2*P.bloodBonus)*N(hv('burstMult',1));P.bloodBonus=0;const d=B()*2.5*mult;P.burstAt=T();P.burstN=(P.burstN||0)+1;TRC('burst');
   for(const m of mobs()){try{CC.damage(player,m,d,SK,{kind:'magic'});}catch(e){}if(blood('mage'))hit(m,d*.1,'true');}
   P.burstUntil=T()+5;if(n===12)P.residue=why;log('元素爆發！'+(keep?'（精靈：不消耗層數）':''));
  }
@@ -267,7 +267,7 @@
   if(P.elements.size>=4)burst(t,e);
  }
  function spiritArrow(t,dmg){
-  P.spiritAt=T();P.spiritT=t;let d=dmg;if(hv('spiritCrit',false,t))d*=critBoost({critical:true,kind:'ranged'},50);if(blood('elf'))d*=critBoost({critical:true,kind:'ranged'},50);
+  TRC('spirit');P.spiritAt=T();P.spiritT=t;let d=dmg;if(hv('spiritCrit',false,t))d*=critBoost({critical:true,kind:'ranged'},50);if(blood('elf'))d*=critBoost({critical:true,kind:'ranged'},50);
   const ts=[t].concat(freeMode()?others(t,2):rows(t));
   for(const m of ts){let x=d;try{if(blood('elf')&&W.LineageBloodline.hasWeak(m))x*=1.5;}catch(e){}hit(m,x,'physical');}
  }

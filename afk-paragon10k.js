@@ -80,7 +80,7 @@
   var shield = function (x, n) { var a = API(); if (a && live(x) && n > 0) try { a.shield(x, n, { owner: player, source: 'paragon10k' }); } catch (e) {} };
   var lowest = function () { return team().filter(live).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; };
   var S = { once: {}, bless: new Map(), blessAt: -99, giveAt: -99, cast: 0, paid: 0, paidSince: 0, dnext: 0, stopAt: -1e9, bossShieldAt: -99, bossShieldArmed: false,
-    flagAt: null, harvestAt: null, burstAt: null, rageAt: null, stepAt: null, spiritAt: null, cloneGoneAt: null, invUntil: 0, invAt: -99, poisonNext: false, stealthUntil: 0, mpAt: -99, shieldHalf: false };
+    flagAt: 'init', harvestAt: 'init', burstAt: 'init', rageAt: 'init', stepAt: 'init', spiritAt: 'init', cloneGoneAt: 'init', invUntil: 0, invAt: -99, poisonNext: false, stealthUntil: 0, mpAt: -99, shieldHalf: false };
 
   // ── 流派核心的數值（class-cores、class-borrow 讀）──
   var st = function (c) { var m = mode(); return m === 'solo' && cls() === c; }, tm = function (c) { var m = mode(); return m === 'team' && cls() === c; };
@@ -211,27 +211,28 @@
     if (!ML.length) S.once = {};
     // 自己扣血（龍騎）
     // 王族
-    if (P.orderAt !== S.flagAt) { var first = S.flagAt == null; S.flagAt = P.orderAt; if (!first && md === 'team' && cl === 'royal' && api) { team().filter(live).forEach(function (x) { var st0 = x.statuses || x.st || {}; var bad = Object.keys(st0).find(function (q) { return st0[q] > 0 && /poison|burn|scald|bleed|stun|freeze|silence|slow|weaken|disease|blind|curse|magicseal/.test(q); }); if (bad && api.removeStatus) try { api.removeStatus(x, bad); } catch (e) {} }); log('仁君之血：插旗，全隊解除 1 個減益'); } }
+    if (P.orderAt !== S.flagAt) { var first = S.flagAt === 'init'; S.flagAt = P.orderAt; if (!first && md === 'team' && cl === 'royal' && api) { team().filter(live).forEach(function (x) { var st0 = x.statuses || x.st || {}; var bad = Object.keys(st0).find(function (q) { return st0[q] > 0 && /poison|burn|scald|bleed|stun|freeze|silence|slow|weaken|disease|blind|curse|magicseal/.test(q); }); if (bad && api.removeStatus) try { api.removeStatus(x, bad); } catch (e) {} }); log('仁君之血：插旗，全隊解除 1 個減益'); } }
     if (md === 'team' && cl === 'royal' && now - S.giveAt >= 5) { S.giveAt = now; var lo = team().filter(live).filter(function (x) { return x !== player; }).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; if (lo && hp(lo) < mhp(lo) && api) { var got = N(api.payHp(player, mhp(player) * .03)); heal(lo, got * VM()); } }
     // 傭兵的命脈：王族每 5 秒分 HP、妖精每 3 秒屬性祝福
     if (now - N(S.mGiveAt) >= 5) { S.mGiveAt = now; mercsOf('team', 'royal').forEach(function (r) { var lo2 = team().filter(live).filter(function (x) { return x !== r; }).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; if (lo2 && hp(lo2) < mhp(lo2) && hp(r) > mhp(r) * .3) { var g2 = Math.floor(mhp(r) * .03); r.curHp = N(r.curHp) - g2; heal(lo2, g2 * VM()); } }); }
     if (now - N(S.mBlessAt) >= 3) { S.mBlessAt = now; mercsOf('team', 'elf').forEach(function (e, i) { var L2 = team().filter(live), y = L2[Math.floor(Math.random() * L2.length)], e2 = ELS[(Math.floor(now / 3) + i + 1) % 4]; if (y) { S.bless.set(y, { e: e2, until: now + 5 }); if (e2 === 'water') heal(y, mhp(y) * .02 * VM()); } }); }
+    S.bless.forEach(function (b, x) { if (now >= b.until || !live(x)) S.bless.delete(x); });
     // 妖精：屬性祝福
     if (md === 'team' && cl === 'elf' && now - S.blessAt >= 3) { S.blessAt = now; var L = team().filter(live), x = L[Math.floor(Math.random() * L.length)], e = ELS[Math.floor(now / 3) % 4]; if (x) { S.bless.set(x, { e: e, until: now + 5 }); if (e === 'water') heal(x, mhp(x) * .02 * VM()); } }
-    if (P.spiritAt !== S.spiritAt) { var f0 = S.spiritAt == null; S.spiritAt = P.spiritAt; if (!f0) { if (md === 'team' && cl === 'elf') S.bless.forEach(function (b) { b.until += 2; }); if (md === 'solo' && cl === 'elf' && isBoss(P.spiritT) && api) { var we = (player.eq && player.eq.wpn && W.DB && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].ele) || 'wind'; try { api.status(P.spiritT, we + 'Vulnerability', 4, .2); } catch (e) {} } } }
+    if (P.spiritAt !== S.spiritAt) { var f0 = S.spiritAt === 'init'; S.spiritAt = P.spiritAt; if (!f0) { if (md === 'team' && cl === 'elf') S.bless.forEach(function (b) { b.until += 2; }); if (md === 'solo' && cl === 'elf' && isBoss(P.spiritT) && api) { var we = (player.eq && player.eq.wpn && W.DB && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].ele) || 'wind'; try { api.status(P.spiritT, we + 'Vulnerability', 4, .2); } catch (e) {} } } }
     // 法師
     if (md === 'team' && cl === 'mage' && now - S.mpAt >= 2) { S.mpAt = now; try { player.mp = Math.min(N(player.mmp), N(player.mp) + N(player.mmp) * .01); } catch (e) {} }
-    if (P.burstAt !== S.burstAt) { var f1 = S.burstAt == null; S.burstAt = P.burstAt; if (!f1 && md === 'team' && cl === 'mage') { var amt = k.B() * 2.5 * .1; team().filter(live).forEach(function (y) { heal(y, Math.min(mhp(y) * .1, amt) * VM()); }); log('聖輝之血：元素爆發同時治療全隊'); } }
+    if (P.burstAt !== S.burstAt) { var f1 = S.burstAt === 'init'; S.burstAt = P.burstAt; if (!f1 && md === 'team' && cl === 'mage') { var amt = k.B() * 2.5 * .1; team().filter(live).forEach(function (y) { heal(y, Math.min(mhp(y) * .1, amt) * VM()); }); log('聖輝之血：元素爆發同時治療全隊'); } }
     // 黑暗妖精：影步後下一擊附 3 層毒
-    if (P.stepAt !== S.stepAt) { var f2 = S.stepAt == null; S.stepAt = P.stepAt; if (!f2 && md === 'team' && cl === 'dark') S.poisonNext = true; }
+    if (P.stepAt !== S.stepAt) { var f2 = S.stepAt === 'init'; S.stepAt = P.stepAt; if (!f2 && md === 'team' && cl === 'dark') S.poisonNext = true; }
     // 戰士：狂怒時周圍的怪 3 秒只打你
-    if (P.rageAt !== S.rageAt) { var f3 = S.rageAt == null; S.rageAt = P.rageAt; if (!f3 && md === 'team' && cl === 'warrior') { ML.forEach(function (m) { if (!near(player, m, 3) || typeof ironGuardTaunt !== 'function') return; try { ironGuardTaunt(m, player); if (m._ironGuardTaunt) m._ironGuardTaunt.until = state.ticks + 30; } catch (e) {} }); log('鋼鐵之血：狂怒，怪物只打你'); } }
+    if (P.rageAt !== S.rageAt) { var f3 = S.rageAt === 'init'; S.rageAt = P.rageAt; if (!f3 && md === 'team' && cl === 'warrior') { ML.forEach(function (m) { if (!near(player, m, 3) || typeof ironGuardTaunt !== 'function') return; try { ironGuardTaunt(m, player); if (m._ironGuardTaunt) m._ironGuardTaunt.until = state.ticks + 30; } catch (e) {} }); log('鋼鐵之血：狂怒，怪物只打你'); } }
     // 龍騎士：收割
-    if (P.harvestAt !== S.harvestAt) { var f4 = S.harvestAt == null; S.harvestAt = P.harvestAt; if (!f4) {
+    if (P.harvestAt !== S.harvestAt) { var f4 = S.harvestAt === 'init'; S.harvestAt = P.harvestAt; if (!f4) {
       if (md === 'team' && cl === 'dragon' && S.paidSince > 0) { var back = S.paidSince * .3; heal(player, back / 2); var lw = lowest(); if (lw) heal(lw, back / 2); S.paidSince = 0; }
       if (md === 'solo' && cl === 'dragon') { var tg = k.curTarget(); if (tg && isBoss(tg)) k.addVuln(tg, 'slayer', .18 * VM(), 3); if (tg) { var sm = k.ms(tg); sm.weak = Math.min(5, N(sm.weak) + 2); } } } }
     // 幻術士：分身消失
-    if (P.cloneGoneAt !== S.cloneGoneAt) { var f5 = S.cloneGoneAt == null; S.cloneGoneAt = P.cloneGoneAt; if (!f5 && md === 'team' && cl === 'illusion') {
+    if (P.cloneGoneAt !== S.cloneGoneAt) { var f5 = S.cloneGoneAt === 'init'; S.cloneGoneAt = P.cloneGoneAt; if (!f5 && md === 'team' && cl === 'illusion') {
       var by = P.cloneGoneBy; if (live(by)) { if (isBoss(by)) k.stun(by, .3); else k.ms(by).conf = now + 1; }
       if (now - S.invAt >= 20) { S.invAt = now; S.invUntil = now + 2; log('夢之血：分身消失，全隊隱形 2 秒'); } } }
     // 頂點・時停
