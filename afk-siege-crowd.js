@@ -2,7 +2,7 @@
 // 12-01 Ping：一夫萬敵（自由模式）的戰場氣氛——兩軍混戰、妖精箭陣、血盟徽章。
 //   ・盟軍（玩家職業的騎士、戰士、妖精…）和守軍（黑暗妖精）在城門前兩側互砍：有攻擊動作、會倒下、過幾秒補人。
 //   ・妖精箭陣：城門前兩排弓手，站著不動像木樁。箭雨就是他們射的，衝到旁邊就砍得倒（點一下弓手＝衝過去）；
-//     箭陣人越少，箭雨越輕（全滅時只剩 4 成）。每 30 秒補 1 名弓手。
+//     每砍倒 1 名回 2% 生命；箭陣人越少，箭雨越輕（全滅時只剩 4 成）。每 30 秒補 1 名弓手。
 //   ・我方弓手在後排跟箭陣互射，偶爾射倒一名。
 //   ・頭上有血盟徽章：我方是自己血盟的字，敵方是「守」（守城時敵方是「攻」）。
 //   ・背景軍隊不能選取、不會打你、不算擊殺。手機人數減半。只在自由模式出現。
@@ -21,7 +21,7 @@
   var ALLY_ARCH = ['玩家男妖精', '玩家女妖精'];
   var FOE_MELEE = ['黑暗妖精士兵', '黑暗妖精警衛(矛)', '黑暗妖精殘兵(劍)', '黑暗妖精殘兵(雙手劍)', '黑暗妖精巡守'];
   var FOE_ARCH = ['黑暗妖精殘兵(弓)', '黑暗妖精警衛(十字弓)'];
-  var ARCH_HP = 3, ARCH_RESPAWN = 30000, MELEE_RESPAWN = [4000, 7000];
+  var ARCH_HEAL = 0.02, ARCH_HP = 3, ARCH_RESPAWN = 30000, MELEE_RESPAWN = [4000, 7000];
 
   var S = null;   // 這一場的狀態
   var P = function () { try { return typeof player !== 'undefined' ? player : null; } catch (e) { return null; } };
@@ -80,7 +80,13 @@
     if (u.dead) return; u.dead = true; u.deadAt = now(); setPose(u, 'death');
     if (u.role === 'archer' && u.side === 'foe') {
       S.archDead++; u.back = 0;   // 弓手不自己復活，由補員計時補
-      if (why === 'player') { S.cut++; if (S.cut % 3 === 1) say('砍倒一名妖精弓手，箭陣剩 ' + aliveArch() + ' 人，箭雨減弱。'); }
+      if (why === 'player') {
+        S.cut++;
+        // 12-01 Ping：每砍倒 1 名弓手回 2% 生命（直接回，不吃攻城的治療減半）
+        var p = P(), heal = 0;
+        try { if (p && !p.dead && p.mhp > 0) { heal = Math.min(p.mhp - p.hp, Math.round(p.mhp * ARCH_HEAL)); if (heal > 0) p.hp += heal; } } catch (e) {}
+        say('砍倒一名妖精弓手' + (heal > 0 ? '，回復 ' + heal.toLocaleString() + ' 生命' : '') + '，箭陣剩 ' + aliveArch() + ' 人。');
+      }
     } else u.back = now() + rnd(MELEE_RESPAWN[0], MELEE_RESPAWN[1]);
   }
   function revive(u) { u.dead = false; u.hp = u.role === 'archer' ? ARCH_HP : 1; u.node.style.opacity = ''; u.badge.style.display = ''; setPose(u, 'idle'); }

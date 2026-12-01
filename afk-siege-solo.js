@@ -417,14 +417,24 @@
     var claimed = false; try { claimed = localStorage.getItem(WEEK) === String(weekOf()); } catch (e) {}
     return '最佳紀錄：攻城 ' + f(best('atk')) + '／守城 ' + f(best('def')) + '。本週攻城獎勵' + (claimed ? '已領取' : '可領取') + '。';
   };
+  // 12-01 Ping：測試帳號擁有全部城堡、又戴滿進化遺物（不會被攻城），守城戰永遠不會自己來——給測試裝置一顆強制開啟的按鈕。
+  //   走正式守城戰的流程（集結→宣戰→回防），只是跳過時間表和資格；測試裝置上守城戰本來就是一個人上場。
+  var forceDef = function () {
+    var A = W.__afkSiege2;
+    if (!A || typeof A.assemble !== 'function' || typeof A.answer !== 'function') { try { alert('守城戰還沒載入，請稍後再試。'); } catch (e) {} return false; }
+    var why = busy(); if (why) { try { alert(why); } catch (e) {} return false; }
+    try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
+    try { A.assemble(); return A.answer(true); } catch (e) { console.warn('[siege-solo] forceDef', e); return false; }
+  };
   var block = function () {
     var div = document.createElement('div');
     div.className = 'mt-3 w-full afk-ss-box';
     div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="atk">⚔ 單人攻城・一夫萬敵</button>'
       + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="def">🏰 單人守城・一夫當關</button></div>'
+      + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
       + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
       + '攻城成功每週一次可領守城戰一半的獎勵。' + recLine() + '</div>';
-    div.querySelectorAll('button[data-ss]').forEach(function (b) { b.onclick = function () { start(b.getAttribute('data-ss')); }; });
+    div.querySelectorAll('button[data-ss]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-ss'); if (k === 'force') forceDef(); else start(k); }; });
     return div;
   };
   if (typeof W.openSiegeSelect === 'function') {
@@ -451,5 +461,5 @@
       return r;
     };
   }
-  W.__afkSiegeSolo = { start: start, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
+  W.__afkSiegeSolo = { start: start, forceDef: forceDef, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
 })();
