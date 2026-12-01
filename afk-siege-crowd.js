@@ -43,6 +43,8 @@
   var MY_BG = ['#1e3a8a', '#7f1d1d', '#14532d', '#581c87', '#78350f', '#164e63', '#831843', '#3f3f46', '#0f766e', '#713f12'];
   function myEmblem() { var p = P(), e = p && p.afkEmblem; return { ch: (e && e.ch) || clanChar(), bg: (e && e.bg) || '#1e3a8a' }; }
   function rndClans(n, avoid) {
+    // 12-02 Ping：敵方盟徽改成圖案——用世界上真正的 NPC 血盟和它們的盾徽（afk-clancrest）
+    var CR = W.__afkCrest; if (CR && CR.pick) return CR.pick(n).map(function (c) { return { crest: CR.of(c).url, name: c.name }; });
     var ch = EM_CH.filter(function (c) { return c !== avoid; }).sort(function () { return Math.random() - .5; }), bg = EM_BG.slice().sort(function () { return Math.random() - .5; }), o = [];
     for (var i = 0; i < n; i++) o.push({ ch: ch[i % ch.length], bg: bg[i % bg.length] });
     return o;
@@ -77,6 +79,7 @@
       + '.ss-badge{position:absolute;left:0;top:0;z-index:66;width:17px;height:17px;border-radius:3px;font:700 11px/15px sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 3px rgba(0,0,0,.8)}'
       + '.ss-badge.ally{background:#1e3a8a;color:#e0f2fe;border:1px solid #93c5fd}'
       + '.ss-badge.foe{background:#7f1d1d;color:#fee2e2;border:1px solid #fca5a5}'
+      + '.ss-badge.crest{width:18px;height:22px;background:none;border:0;box-shadow:none;border-radius:0}.ss-badge.crest img{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85))}.ss-badge.crest.sm{width:15px;height:18px}'
       + '.ss-badge.em{color:#fff;border:1px solid rgba(255,255,255,.75)}.ss-badge.sm{width:14px;height:14px;font-size:9px;line-height:12px;opacity:.9}'
       + '.ss-fx{position:absolute;left:0;top:0;z-index:68;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:none;animation:ssBoom .6s ease-out forwards}'
       + '.ss-fx.fire{background:radial-gradient(circle,#fff7ae 0,#fb923c 35%,rgba(220,38,38,.5) 55%,rgba(220,38,38,0) 70%)}'
@@ -117,7 +120,8 @@
     if (flip) node.style.transform = 'scaleX(-1)';
     node.appendChild(img); v.appendChild(node);
     var badge = document.createElement('div'); badge.className = 'ss-badge ' + (side === 'ally' ? 'ally' : 'foe'); badge.textContent = side === 'ally' ? S.allyMark : S.foeMark;
-    if (em) { badge.className = 'ss-badge em' + (side === 'clan' ? ' sm' : ''); badge.textContent = em.ch; badge.style.background = em.bg; }
+    if (em && em.crest) { badge.className = 'ss-badge crest' + (side === 'clan' ? ' sm' : ''); badge.textContent = ''; var ci = document.createElement('img'); ci.src = em.crest; ci.alt = ''; badge.appendChild(ci); if (em.name) badge.title = em.name; }
+    else if (em) { badge.className = 'ss-badge em' + (side === 'clan' ? ' sm' : ''); badge.textContent = em.ch; badge.style.background = em.bg; }
     v.appendChild(badge);
     var u = { side: side, role: role, name: name, cell: cell, node: node, img: img, badge: badge, st: 'idle', fr: 0, ft: 0, next: now() + rnd(0, 1500), hp: role === 'archer' ? ARCH_HP : 1, dead: false, deadAt: 0, back: 0, src: '' };
     setPose(u, 'idle'); return u;
@@ -345,7 +349,7 @@
     // 箭雨＝箭陣射的：每次箭雨畫幾支箭飛向你
     if (r.volleys !== S.lastVolleys) {
       S.lastVolleys = r.volleys; var pp = playerPos();
-      aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(6, aliveF.length)).forEach(function (u, i) {
+      aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(mobile() ? 6 : 14, aliveF.length)).forEach(function (u, i) {
         setTimeout(function () { if (S && !u.dead) { setPose(u, 'attack'); triple(u, null, pp); } }, i * 70);
       });
     }
@@ -353,9 +357,9 @@
     var meleeOf = function (side) { return S.melee.filter(function (u) { return u.side === side && !u.dead && !u.slide; }); };
     var salvo = function (shooters, targets, key) {
       if (tn < S[key] || !shooters.length || !targets.length) return;
-      S[key] = tn + rnd(300, 600);
-      if (S.arrows.length > (mobile() ? 30 : 90)) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
-      var n = Math.min(shooters.length, 3 + Math.floor(Math.random() * 4));
+      S[key] = tn + (mobile() ? rnd(300, 600) : rnd(180, 360));
+      if (S.arrows.length > (mobile() ? 36 : 180)) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
+      var n = Math.min(shooters.length, mobile() ? 3 + Math.floor(Math.random() * 3) : 6 + Math.floor(Math.random() * 6));
       shooters.slice().sort(function () { return Math.random() - .5; }).slice(0, n).forEach(function (sh, i) {
         var tg = pick(targets);
         setTimeout(function () {

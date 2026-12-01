@@ -11,7 +11,7 @@
 (function (W) {
   'use strict';
   if (W.__afkShieldBlock) return;
-  var tester = function () { return W.__giranTester === true; };
+  var tester = function () { return true; };   // 12-02 Ping：正式推出給所有玩家
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var AW = { paladin: 'knight', berserker: 'warrior', thunder: 'mage', darkknight: 'dark', runeblade: 'dragon' };   // 覺醒職業照原職業算
   var rate = function (p) {

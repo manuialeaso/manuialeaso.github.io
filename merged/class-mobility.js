@@ -93,7 +93,7 @@
  requestAnimationFrame(tick);
  try{W.LineageClassUI?.refresh?.();}catch(e){}
  }
- (function wait(n){if(W.__giranTester===true)return apply();if(W.__giranTester===false||n>120)return;setTimeout(()=>wait(n+1),250);})(0);
+ apply();   // 12-02 Ping：正式推出給所有玩家
  // ---------- 自由走動位置工具 ----------
  const G=()=>W.GiranCombat,F=()=>G()?.field;
  function freeMode(){try{const g=G();return !!(g&&g.inWorld()&&g.field?.ready?.());}catch(e){return false;}}

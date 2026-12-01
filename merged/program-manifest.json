@@ -208,8 +208,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-bloodline.js?v=be4eed25b661",
-      "sha256": "be4eed25b661e023be0d3d9a24b09e9ae2aa8ce4932f6d6a03cc95c8569044f8",
+      "url": "afk-bloodline.js?v=f0901204fe71",
+      "sha256": "f0901204fe7107ca7f89c37401ac5edc1328d165cb9dbb4285286a98daf602e5",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -385,6 +385,11 @@
     {
       "url": "afk-clanadmin.js?v=2dc642f1f4fe",
       "sha256": "2dc642f1f4fe0e254865f4c61eb2992a223c5733ad797720cdac08229a9ff8f3",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-clancrest.js?v=159bfaa15d2e",
+      "sha256": "159bfaa15d2ec9bb876527ffb2274b963750429807db85858216a2b3c6ff7665",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1143,6 +1148,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-paragon10k.js?v=6f59d7d34e94",
+      "sha256": "6f59d7d34e9420f43f252b0129ca0203a1e189f2d31af4ad12183387634162ae",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-paragon2.js?v=a241ada40e53",
       "sha256": "a241ada40e53b37fc7abe4eedfe3d26d672bd07a312d96ea8a4ae935fee576ca",
       "type": "text/javascript; charset=utf-8"
@@ -1333,6 +1343,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-relic126.js?v=ce3c712e55b3",
+      "sha256": "ce3c712e55b333cbf5636726f9db940c9c2bbeb0a4b887b165806f8b17868de2",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-relicaffix.js?v=4a89c0a687ae",
       "sha256": "4a89c0a687ae8a64c8c5386f92ef64e713b6e2b34db3ee1b9cf6bf276e827994",
       "type": "text/javascript; charset=utf-8"
@@ -1358,8 +1373,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relicmech.js?v=663e5f64bae5",
-      "sha256": "663e5f64bae58d12866696b897e04e0105de490761542074eefaba80f37d33aa",
+      "url": "afk-relicmech.js?v=881a20343d38",
+      "sha256": "881a20343d38cf2f146fe04547e3be593a215170bc92b95566a63a24aa078f2f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1518,8 +1533,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-shieldblock.js?v=67d8af8b36fd",
-      "sha256": "67d8af8b36fd23e6276e7676456bc6683ba5f1c19b1b1f44e491119d8275483a",
+      "url": "afk-shieldblock.js?v=d2e824efa734",
+      "sha256": "d2e824efa7345239a59d2678419e7d15a9eed07f09e88b484a3f5b85d0081e03",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1528,18 +1543,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=b5afd5d384e4",
-      "sha256": "b5afd5d384e47d75b624c2e576189ac60636a7d0d3db72a6771edba4d129fc23",
+      "url": "afk-siege-crowd.js?v=9f93e5eab429",
+      "sha256": "9f93e5eab429561b2540a653ba412e37fbf4f68815a9d99c5d1fb0934b469b01",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=3eb1c3d48e97",
-      "sha256": "3eb1c3d48e972e868e1e40f4c79462cd72188fda391a6f00e5deafe9c6cb0e5e",
+      "url": "afk-siege-solo.js?v=214c3d03849e",
+      "sha256": "214c3d03849e34eeb1a99997af53e0a083289511b21a0be860149f1a6bc2d50b",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege2.js?v=000668843a9d",
-      "sha256": "000668843a9d6e4ece51838505fe4ceb14fb0cbdfbfcdc7843b64ebc3102e998",
+      "url": "afk-siege2.js?v=d7900d069c30",
+      "sha256": "d7900d069c30eb1184fc51da79924da0bfbe07d89710b7ca85fafde2f5b80094",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1668,18 +1683,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-talent2.js?v=b57bf73da735",
-      "sha256": "b57bf73da735792e4d56e0a5230f133dd28f70a5f9f46181b271306113646b90",
+      "url": "afk-talent2.js?v=8edd17f48fd1",
+      "sha256": "8edd17f48fd112a22175f97ed6189a1fafb4b51c94a4ede3f109be70384e4744",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-talent3.js?v=a219a83b37d3",
-      "sha256": "a219a83b37d3fdddf88fa6f56866f9498c5c455e5fded582b75a2e5e3df4d9ec",
+      "url": "afk-talent3.js?v=bd8f8975470c",
+      "sha256": "bd8f8975470ccef57511b9c44bac42a187f959f098ebfaa1fe2435d0e0b28086",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-talent4.js?v=2a20b883609f",
-      "sha256": "2a20b883609f6dd2f4bbcd08eab7bfe08b8db619d2050dab8fd55b6a65cc254f",
+      "url": "afk-talent4.js?v=c7a4e849a694",
+      "sha256": "c7a4e849a694ff0fb5cea15c70d2c539e5cc1b0f218cee154334305d938f94c9",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2218,8 +2233,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/cast-pace.js?v=c54070ecc88d",
-      "sha256": "c54070ecc88d3251190f178e28fe78b092aab7cc2805bd961144fad5d2a10196",
+      "url": "merged/cast-pace.js?v=e52cc957b8ef",
+      "sha256": "e52cc957b8efd28ae6fe04154679cab08daa7b4e76de422ef59ca932cbb609fe",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2228,8 +2243,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-borrow.js?v=def2da2243bc",
-      "sha256": "def2da2243bca24e1089fbb205c95a582ae26297c5db4792ea20fde9ddbd24c6",
+      "url": "merged/class-borrow.js?v=8578a58252bc",
+      "sha256": "8578a58252bc5228bd3a04a184b992d87502c0dd4c7b86200da75bb78d0380a9",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2248,13 +2263,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-cores.js?v=2da91d1ab4b8",
-      "sha256": "2da91d1ab4b8123dacef41eae25fa82a52e6a1c08474d89ea31a276f81aa2c1b",
+      "url": "merged/class-cores.js?v=c3fff5c52002",
+      "sha256": "c3fff5c520029a61667658804a542c98e9ebf76764352573b0c9c248c0ae1a79",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-mobility.js?v=44630e3f46fb",
-      "sha256": "44630e3f46fbea038eaddf1df32327580bfdce743b19ffeb1e52e10df681d7e1",
+      "url": "merged/class-mobility.js?v=d4196dedc70d",
+      "sha256": "d4196dedc70db3043ff54d1efcd2ae6871fdb9bc5b5da46601db7e69b74edfa4",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2263,8 +2278,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-pets.js?v=4b8aa8c4bd9e",
-      "sha256": "4b8aa8c4bd9e23fddb27c2be7fd33c6df9e7d65d536459d8e76380683db69cd1",
+      "url": "merged/class-pets.js?v=711e86b9ed18",
+      "sha256": "711e86b9ed1894ec206fdff8fb9ebeee8bf3dfcdc429df41e73d277bb5ef8f46",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2328,8 +2343,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/growth-core.js?v=f30f100d17ce",
-      "sha256": "f30f100d17ce5c443b7e1910726b3f9456aba24240688a40c94c65af8c46676d",
+      "url": "merged/growth-core.js?v=2a8758675b3d",
+      "sha256": "2a8758675b3d554fba8ef39f8ea1c275f058f87cae1eaed1dbadeb0d89c1d37a",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2343,13 +2358,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/growth-ui.js?v=eef209a615c1",
-      "sha256": "eef209a615c17bbb8ed4522d9415456ba254c82e75ee4a6b21235c608ef56d56",
+      "url": "merged/growth-ui.js?v=804d1b2df713",
+      "sha256": "804d1b2df713c535ae37ad9976b0c0a83990101f7725c09a4c166684ff41cb9c",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/growth-views.js?v=ed869880b6cf",
-      "sha256": "ed869880b6cf21b33736e0d272f9577bf27204507ffa64dad16ff4758569846e",
+      "url": "merged/growth-views.js?v=cd6405805d01",
+      "sha256": "cd6405805d01961429c246304c3924b67d7efa64cc2f9997ffd7e89da61890e7",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2573,8 +2588,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/talents.js?v=48b84f01c690",
-      "sha256": "48b84f01c6908733fe6eceb1b08f44c7f93d11220ee819ae6bb310b9f989e2e1",
+      "url": "merged/talents.js?v=8445c9c1ba6f",
+      "sha256": "8445c9c1ba6f63c86e530dc253c98eb7a95a957371430b31bc9af62b40357ee5",
       "type": "text/javascript; charset=utf-8"
     },
     {

@@ -50,7 +50,9 @@
   var flushPend = function () { if (!PEND.size) return; var x = X(); PEND.forEach(function (m) { var v = N(m._rmPend); m._rmPend = 0; if (x && v > 0 && alive(m)) x.hitMob(m, v); }); PEND.clear(); };
   var later = function (fn, ms) { var k = CURK; setTimeout(function () { var pk = CURK; CURK = k; try { fn(); } catch (e) { if (W.__afkRMErr) W.__afkRMErr.push((k || '?') + ' later ' + e.message); } CURK = pk; }, ms || 0); };
   var panel = function (a) { var v = 0; try { v = N(W.__afkPanelDmg(a)); } catch (e) {} if (!(v > 0)) { try { var d = a.d || {}; v = Math.max(N(d.meleeDmg), N(d.rangedDmg), N(d.magicDmg)) || 50; } catch (e2) { v = 50; } } return v; };
-  var roll = function (c) { return Math.random() * 100 < c; };
+  // 12-02 巔峰 10000（afk-paragon10k，測試裝置）：遺物特效觸發機率、昇華支配、第二第三詞綴、保命冷卻
+  var PGX = function (k, d) { try { var f = W.__afkRelicPg && W.__afkRelicPg[k]; return f ? N(f()) : d; } catch (e) { return d; } };
+  var roll = function (c) { return Math.random() * 100 < c + PGX('proc', 0); };
   var pop = function (key, txt) { tr(); try { X().pop('rm_' + key, '', txt, '#a5f3fc'); } catch (e) {} };
   var note = function (key, h) { try { X().note('rm_' + key, '<span style="color:#a5f3fc">' + h + '</span>'); } catch (e) {} };
   // 內部測試用：W.__afkRMTrace = {} 時記錄每件遺物的機制實際做了幾次事
@@ -86,7 +88,8 @@
   // ── 每人每件的狀態 ──
   var STS = new WeakMap();
   var S = function (a, key) { var m = STS.get(a); if (!m) { m = {}; STS.set(a, m); } return m[key] || (m[key] = {}); };
-  var cd = function (o, k, sec) { var t = tk(); if ((o[k] || -1e9) > t - sec * 10) return false; o[k] = t; return true; };
+  var inDeath = false;
+  var cd = function (o, k, sec) { if (inDeath) sec *= 1 - PGX('save', 0); var t = tk(); if ((o[k] || -1e9) > t - sec * 10) return false; o[k] = t; return true; };
 
   // ── 取得難度等級（倍率只乘在新機制的機率、百分比）──
   var RACEF = { '人形': ['人形', '亞人', '強盜', '黑暗妖精', '拉斯塔巴德', '黑騎士', '侏儒', '歐姆', '長老', '長者', '法師', '黑暗精靈'], '不死': ['不死', '殭屍', '巫妖', '死神', '吸血鬼'], '惡魔': ['惡魔', '思克巴'], '元素': ['元素', '不死鳥'], '野獸': ['動物', '野獸', '狼人', '蜥蜴人', '奇美拉', '邪惡蜥蜴'], '龍': ['龍', '飛龍'], '蟲蛛': ['昆蟲', '蜘蛛', '毒蠍', '螞蟻'], '魔造': ['魔法生物', '高崙', '變形怪', '眼魔', '墳墓守護者'], '巨人': ['巨人', '食人妖精', '牛人', '歐吉'], '妖怪': ['妖怪'], '異域': ['底比斯', '提卡爾', '喀瑪', '異界生物', '蛇女'], '妖魔': ['妖魔', '哥布林', '卡司特'] };
@@ -105,6 +108,7 @@
       }); });
       Object.getOwnPropertyNames(DB.items).forEach(function (id) {
         var d = DB.items[id]; if (!d || !d.relic || /~/.test(id)) return;
+        if (d.r126) { TMUL[id] = 1.15; return; }   /* 12-02 Ping：這批遺物強度不看來源怪等級 */
         var m = d.relicEcho && DB.mobs[d.relicSourceId] ? DB.mobs[d.relicSourceId] : SRCMOB[id], t = 1.15;
         if (d.bossRelicKey && !d.relicFill) t = 1.45;
         else if (m) t = m.boss ? (N(m.lv) >= 70 ? 1.7 : 1.55) : (N(m.lv) >= 65 ? 1.3 : N(m.lv) >= 40 ? 1.15 : 1.0);
@@ -830,9 +834,9 @@
     var L = [], fam = {};
     var add = function (h, o, s, d, slot) { var e = { o: o, s: s, d: d, slot: slot }; if (h && h.v) e.h = h; else if (h) Object.keys(h).forEach(function (k) { e[k] = h[k]; }); L.push(e); };
     var take = function (it, slot) {
-      var q = stageOf(it); if (!q) return; var d = q.d, b = q.base, bd = DB.items[b] || d, s = q.s, mul = (TMUL[b] || 1.15) / 1.15;
+      var q = stageOf(it); if (!q) return; var d = q.d, b = q.base, bd = DB.items[b] || d, s = q.s, mul = (TMUL[b] || 1.15) / 1.15 * (s >= 3 ? 1 + PGX('asc', 0) : 1);
       if (SRCF[b]) fam[SRCF[b]] = N(fam[SRCF[b]]) + 1;
-      if (M[b] && s >= 1) add(M[b], scale(M[b].v[s - 1], mul), s, d, slot);
+      if (M[b] && (s >= 1 || M[b].s0)) add(M[b], scale(M[b].v[M[b].s0 ? s : s - 1], mul), s, d, slot);   /* 12-02：r126 遺物本體（s0）也有機制 */
       if (HUNTER_ITEM[b] && s >= 1) add({ hunt: HUNTER_ITEM[b] }, null, s, d, slot);
       if (bd.relicEcho) {
         var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(d); dd._b = b; dd.relicEffectKey = bd.relicEffectKey; dd.relicSourceId = bd.relicSourceId; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
@@ -843,7 +847,7 @@
       }
       var hf = s >= 2 ? hunterAffix(b, q.fx) : null; if (hf) add({ hunt: hf, affix: 1 }, null, Math.min(4, s), d, slot);
       // 11-21（Ping 選 B）：第二、第三詞綴抽到原本沒特效、但有新機制的遺物 → 帶它的新機制（強化 +5 那一階）
-      (W.__afkRelicMechAllTest ? [d.relicFx, d.relicFx3] : [d.relicFxMech, d.relicFx3Mech]).forEach(function (k) {   /* AllTest＝內部評估做法 C 用，遊戲內不開 */ if (!k || !M[k] || k === b) return; var dd = Object.create(d); dd._b = k; var st = Math.max(1, Math.min(M[k].v.length, (k === d.relicFx3Mech ? d.relicFx3MechS : d.relicFxMechS) || 1)); /* 11-30：詞綴提升到 +10／昇華支配／昇華支配 +5 → 第二～四階（afk-affixup） */ add(M[k], scale(M[k].v[st - 1], (TMUL[k] || 1.15) / 1.15), st, dd, slot); });
+      (W.__afkRelicMechAllTest ? [d.relicFx, d.relicFx3] : [d.relicFxMech, d.relicFx3Mech]).forEach(function (k) {   /* AllTest＝內部評估做法 C 用，遊戲內不開 */ if (!k || !M[k] || k === b) return; var dd = Object.create(d); dd._b = k; var st = Math.max(1, Math.min(M[k].v.length, (k === d.relicFx3Mech ? d.relicFx3MechS : d.relicFxMechS) || 1)); /* 11-30：詞綴提升到 +10／昇華支配／昇華支配 +5 → 第二～四階（afk-affixup） */ add(M[k], scale(M[k].v[st - 1], (TMUL[k] || 1.15) / 1.15 * (1 + PGX('affix', 0))), st, dd, slot); });
       if (s >= 4 && CATKEY[b]) add({ cat: CAT[CATKEY[b]] }, null, s, d, slot);
       if (s === 3 && CATKEY[b] && CAT[CATKEY[b]].asc) add({ cat: CAT[CATKEY[b]] }, null, s, d, slot);   /* 11-21：昇華 +5（s4）上一行已加過，避免重複 */
     };
@@ -978,7 +982,7 @@
   };
   var death = function () {
     if (!on()) return false; var p = P(), saved = false;
-    eachK('death', p, function (x) { if (saved) return; if (x.h && x.h.death && x.h.death(p, x.o, x.d)) saved = true; else if (x.cat && x.cat.death && x.cat.death(p)) saved = true; });
+    inDeath = true; try { eachK('death', p, function (x) { if (saved) return; if (x.h && x.h.death && x.h.death(p, x.o, x.d)) saved = true; else if (x.cat && x.cat.death && x.cat.death(p)) saved = true; }); } finally { inDeath = false; }
     if (saved && p.hp <= 0) p.hp = 1;
     return saved;
   };
@@ -1023,7 +1027,7 @@
   // ════════ 說明文字（合成、昇華時寫進衍生物品）════════
   var textFor = function (base, d, s, fxId) {
     var out = [], bd = DB.items[base] || d, mul = (TMUL[base] || 1.15) / 1.15;
-    if (M[base] && s >= 1) out.push(M[base].t(scale(M[base].v[s - 1], mul)));
+    if (M[base] && (s >= 1 || M[base].s0)) out.push(M[base].t(scale(M[base].v[M[base].s0 ? s : s - 1], mul)));
     if (HUNTER_ITEM[base] && s >= 1) out.push('對' + HUNTER_ITEM[base] + '系' + HUNT[HUNTER_ITEM[base]].t(s));
     if (bd.relicEcho) {
       var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(bd); dd._b = base; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
@@ -1085,7 +1089,8 @@
   else queueMicrotask(init);
   W.addEventListener('load', function () { setTimeout(init, 0); setTimeout(function () { hookHeal(); hookEco(); rebuild(); }, 800); });
   W.__afkRelicMechHas = function (k) { return !!M[k]; };
-  W.__afkRelicMechTxtS = function (k, st) { var h = M[k]; if (!h || !(st >= 1)) return ''; try { return h.t(scale(h.v[Math.min(st, h.v.length) - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
-  W.__afkRelicMechTxt = function (k, st) { var h = M[k]; if (!h) return ''; st = Math.max(1, Math.min(h.v.length, st || 1)); try { return h.t(scale(h.v[st - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };   // 11-30：第二個參數＝詞綴提升後的階（afk-affixup）
-  W.__afkRelicMech = { M: M, ECHO: ECHO, HUNT: HUNT, CAT: CAT, CATKEY: CATKEY, TMUL: TMUL, SRCF: SRCF, collect: collect, textFor: textFor, hunterAffix: hunterAffix, tier: tier, _dealt: dealt, _taken: taken, _tick: tick, _kill: kill, _death: death, init: init, scale: scale, bump: function () { GEN++; } };
+  W.__afkRelicMechTxtS = function (k, st) { var h = M[k]; if (!h || !(st >= 1)) return ''; try { return h.t(scale(h.v[h.s0 ? Math.min(st, h.v.length - 1) : Math.min(st, h.v.length) - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
+  W.__afkRelicMechTxt = function (k, st) { var h = M[k]; if (!h) return ''; if (h.s0) { st = Math.max(1, Math.min(h.v.length - 1, st || 1)); try { return h.t(h.v[st]); } catch (e0) { return ''; } } st = Math.max(1, Math.min(h.v.length, st || 1)); try { return h.t(scale(h.v[st - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };   // 11-30：第二個參數＝詞綴提升後的階（afk-affixup）
+  W.__afkRelicMech = { M: M, ECHO: ECHO, HUNT: HUNT, CAT: CAT, CATKEY: CATKEY, TMUL: TMUL, SRCF: SRCF, collect: collect, textFor: textFor, hunterAffix: hunterAffix, tier: tier, _dealt: dealt, _taken: taken, _tick: tick, _kill: kill, _death: death, init: init, scale: scale, bump: function () { GEN++; },
+    H: { P: P, N: N, X: X, RA: RA, tk: tk, on: on, party: party, isPlayer: isPlayer, isAlly: isAlly, hpOf: hpOf, mhpOf: mhpOf, mpOf: mpOf, setMp: setMp, heal: heal, shield: shield, alive: alive, mobs: mobs, target: target, others: others, nearest: nearest, hit: hit, later: later, panel: panel, roll: roll, pop: pop, note: note, stat: stat, hasHard: hasHard, bossDelay: bossDelay, mk: mk, vuln: vuln, vulnOf: vulnOf, acShred: acShred, dot: dot, dotLayers: dotLayers, dotLeft: dotLeft, clearDots: clearDots, S: S, cd: cd, petsUp: petsUp, lowest: lowest, def: def } };
 })();

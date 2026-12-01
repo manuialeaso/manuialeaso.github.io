@@ -813,7 +813,7 @@
     run.lk = kind === 'def' ? lvK(run.lvl) : 1; run.la = kind === 'def' ? lvA(run.lvl) : 1;
     run.party = partySize(); run.pk = partyK(run.party); run.pa = partyK(run.party, CFG.partyAtkStep);   // 隊伍人數照進場（或回到戰場）當下
     // 12-01 Ping：守城戰改成單人（測試裝置先行）：傭兵這場不出戰，強度照 1 人算
-    if (kind === 'def' && W.__giranTester === true && W.__afkSiegeSolo && W.__afkSiegeSolo.bench) { run.solo = true; W.__afkSiegeSolo.bench(); run.party = 1; run.pk = partyK(1); run.pa = partyK(1, CFG.partyAtkStep); }
+    if (kind === 'def' && W.__afkSiegeSolo && W.__afkSiegeSolo.bench) { run.solo = true; W.__afkSiegeSolo.bench(); run.party = 1; run.pk = partyK(1); run.pa = partyK(1, CFG.partyAtkStep); }
     return run;
   };
   // 守城戰進度（存在 o.cur.prog）：wave＝正在打的那一波（0 起算）、used＝已用掉的 tick、at＝最後記錄的現實時間

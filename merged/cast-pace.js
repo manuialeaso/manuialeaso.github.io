@@ -7,7 +7,7 @@
 (function(W){
  if(W.__afkCastPace)return;
  const K=0.5;
- const on=()=>W.__giranTester===true;
+ const on=()=>true;   // 12-02 Ping：正式推出給所有玩家
  const magicPath=p=>{try{const t=W.LineageClassCore&&LineageClassCore.tree(p);if(t)return t.channel==='magic';}catch(e){}return p&&(p.cls==='mage'||p.cls==='illusion');};
  function speedF(p){const b=p&&p.buffs||{};let f=1;
   if((b.haste||0)>0||p._equipHaste||p._wpnHaste)f*=4/3;
