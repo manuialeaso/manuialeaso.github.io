@@ -42,8 +42,15 @@
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
     healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, healCapTick: 0.02, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
-    gateMax: 1000, gateHitPerSec: 2, ramHit: 35, ramEvery: 20, towerEvery: 30, towerPct: 0.18
+    gateMax: 1000, gateHitPerSec: 2, ramHit: 35, ramEvery: 20, towerEvery: 30, towerPct: 0.18,
+    // ── 士氣戰（12-01 Ping 定案；跟原本四關流程並存，進場自己選）──
+    mCap: 18000,                         // 最長 30 分鐘（tick）
+    mDef0: 30, mDefWin: 80, mDefEvery: 100,   // 守城：開場 30，每撐 10 秒 +1（倒下時不漲），到 80 守住
+    mAtk0: 100, mAtkEvery: 300, mKill: 2, mArch: 5,   // 攻城：對方開場 100，每 30 秒 −1、殺一人 −2、殺一名箭陣妖精 −5，打到 0 攻下
+    mOpenAtk: 5, mOpenDef: 30, mOpenT: 150,   // 攻城打倒 5 人／守城打倒 30 人 → 開門 15 秒衝進去（衝出去）砍箭陣
+    mGateHit: 0.7, mDownT: 50, mTtkAtk: 30, mTtkDef: 8   // 守城城門每個活著的攻城軍每秒削 0.7；倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
   };
+  var ttkG = function () { return run && run.mor ? (run.mode === 'def' ? CFG.mTtkDef : CFG.mTtkAtk) : CFG.ttkGuard; };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
   DB.maps[MAP] = [];
   W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]);
@@ -295,14 +302,18 @@
     try { if (W.__afkSiege2 && W.__afkSiege2.run && W.__afkSiege2.run()) return '守城戰進行中。'; } catch (e) {}
     return '';
   };
-  var start = function (mode) {
+  var start = function (mode, mor) {
     mode = mode === 'def' ? 'def' : 'atk';
     var why = busy(); if (why) { try { alert(why); } catch (e) {} return false; }
+    // 士氣戰要在自由模式（看得到戰場、能走動衝箭陣）
+    if (mor && document.documentElement.dataset.playMode !== 'fusion') { try { alert('士氣戰要在「自由走動」模式玩：回首頁把遊戲模式切成自由走動，再進來選士氣戰。'); } catch (e) {} return false; }
     var p = P();
     run = { mode: mode, t0: tk(), stage: 0, stageT0: tk(), gHp: Math.max(100, (p.mhp || 1000) * 0.5), eAdj: 1, lastKillT: tk(), kills: 0, wheel: 0,
       nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery, nextSpawn: 0, nextTower: tk() + CFG.towerEvery, nextRam: 0, gateHp: CFG.gateMax, gateWarn: 4,
       pm: 1, dm: 1, ema: 1, hot: 0, hotStep: 0, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
-      volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false };
+      volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false,
+      mor: !!mor, morale: mor ? (mode === 'def' ? CFG.mDef0 : CFG.mAtk0) : 0, morT: 0, openKills: 0, openUntil: 0, opens: 0, downUntil: 0, deaths: 0, archKills: 0, endAt: tk() + CFG.mCap };
+    if (mor) stow();
     poise.v = 0; poise.until = 0;
     bench();
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
@@ -317,6 +328,7 @@
     showBattle();
     try { applyAreaBackground(); } catch (e) {}
     try { recomputeStats(); if (!S().ff) { renderMobs(); syncMapSelectors(); updateUI(); } } catch (e) {}
+    if (mor) { log(mode === 'def' ? '🏰 士氣守城開始：撐住！士氣每 10 秒 +1，到 ' + CFG.mDefWin + ' 就守住（倒下時不漲、城門倒了就失守）。打倒 ' + CFG.mOpenDef + ' 名攻城軍可以衝出去砍城外箭陣，每砍一名士氣 +' + CFG.mArch + '。' : '⚔ 士氣攻城開始：把守方士氣從 ' + CFG.mAtk0 + ' 打到 0。殺一人 −' + CFG.mKill + '、砍一名箭陣妖精 −' + CFG.mArch + '；每打倒 ' + CFG.mOpenAtk + ' 名守軍城門開 15 秒，衝進去砍箭陣。'); hud(); return true; }
     log(mode === 'def' ? '🏰 單人守城開始：' + STAGE.def[0] + '——擋下 ' + CFG.defGoal + ' 名攻城軍，別讓城門倒下。' : '⚔ 單人攻城開始：' + STAGE.atk[0] + '——頂著妖精箭陣擊倒 ' + CFG.guardGoal + ' 名守軍。');
     return true;
   };
@@ -340,12 +352,15 @@
     var sec = Math.round((tk() - r.t0) / 10), N = STAGE[r.mode];
     var res = { at: Date.now(), mode: r.mode, win: why === 'win', stage: r.stage, stageN: N[r.stage], wheel: r.wheel, kills: r.kills, sec: sec, hpAvg: r.hpN ? Math.round(r.hpSum / r.hpN * 100) : null,
       pm: Math.round(r.pm * 100) / 100, dm: Math.round(r.dm * 10) / 10, volleys: r.volleys, heavies: r.heavies, staggers: r.staggers, immunes: r.immunes, cancels: r.cancels, blocked: r.blocked, pots: r.pots,
+      mor: !!r.mor, morale: r.morale, deaths: r.deaths, archKills: r.archKills, opens: r.opens,
       healCut: Math.round(r.healCut), taken: r.taken, gateHp: r.mode === 'def' ? Math.round(r.gateHp / CFG.gateMax * 100) : null, why: why };
     try { var all = JSON.parse(localStorage.getItem(REC) || '[]'); all.unshift(res); localStorage.setItem(REC, JSON.stringify(all.slice(0, 20))); } catch (e) {}
     (mapState.mobs || []).forEach(function (m, i) { if (m && m._ss) mapState.mobs[i] = null; });
-    unbench();
-    var title = r.mode === 'def' ? '單人守城' : '單人攻城';
-    log((r.mode === 'def' ? '🏰 ' : '⚔ ') + title + '結束：' + (why === 'win' ? (r.mode === 'def' ? '守住了！' : '攻城成功！') : why === 'gate' ? '城門被攻破了。' : '止步於「' + N[r.stage] + '」') + (r.stage >= 3 ? '（車輪戰撐過 ' + r.wheel + ' 名）' : '') + '，用時 ' + Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒。');
+    unbench(); if (r.mor) { unstow(r); hudOff(); }
+    var title = (r.mor ? '士氣' : '單人') + (r.mode === 'def' ? '守城' : '攻城');
+    if (r.mor) log((r.mode === 'def' ? '🏰 ' : '⚔ ') + title + '結束：' + (why === 'win' ? (r.mode === 'def' ? '守住了！' : '攻城成功！') : why === 'gate' ? '城門被攻破了。' : why === 'time' ? '30 分鐘到了，沒能' + (r.mode === 'def' ? '撐到士氣 ' + CFG.mDefWin : '把守方士氣打到 0') + '。' : '離開了戰場。')
+      + '士氣 ' + r.morale + '，擊倒 ' + r.kills + ' 人、箭陣妖精 ' + r.archKills + ' 名，倒下 ' + r.deaths + ' 次，用時 ' + Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒。');
+    else log((r.mode === 'def' ? '🏰 ' : '⚔ ') + title + '結束：' + (why === 'win' ? (r.mode === 'def' ? '守住了！' : '攻城成功！') : why === 'gate' ? '城門被攻破了。' : '止步於「' + N[r.stage] + '」') + (r.stage >= 3 ? '（車輪戰撐過 ' + r.wheel + ' 名）' : '') + '，用時 ' + Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒。');
     if (why === 'win' && r.mode === 'atk') reward();
     if (mapState.current === MAP) { try { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {} }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
@@ -382,10 +397,90 @@
   var onKill = function (m) {
     if (!run) return;
     var t = tk(), goal = run.mode === 'def' ? CFG.defGoal : CFG.guardGoal;
-    if (m._ssKind === 'guard') { var life = t - m._ssBornT; if (life <= (m._ssMin || 0) + 3) run.gHp *= 1.25; else if (life > CFG.ttkGuard * 15) run.gHp *= 0.8; run.lastKillT = t; run.kills++; if (run.stage === 0 && run.kills >= goal) next(1); return; }
+    if (m._ssKind === 'guard') { var life = t - m._ssBornT; if (life <= (m._ssMin || 0) + 3) run.gHp *= 1.25; else if (life > ttkG() * 15) run.gHp *= 0.8; run.lastKillT = t; run.kills++; if (run.mor) { morKill(); return; } if (run.stage === 0 && run.kills >= goal) next(1); return; }
     if (m._ssKind === 'gate' || m._ssKind === 'ram') { run.gateSec = Math.round((t - run.stageT0) / 10); next(2); return; }
     if (m._ssKind === 'general') { var ga = Math.max(1, (t - m._ssBornT) / 10); run.eAdj = adapt(run.eAdj, CFG.ttkGeneral, ga, 0.6, 1.6); run.genSec = Math.round(ga); next(3); return; }
     if (m._ssKind === 'elite') { run.eAdj = adapt(run.eAdj, CFG.ttkElite * (m._ssK || 1), Math.max(1, (t - m._ssBornT) / 10), 0.6, 1.6); run.wheel++; run.nextSpawn = tk() + CFG.wheelGap; if (run.wheel >= CFG.wheelGoal) finish('win'); }
+  };
+
+  // ── 士氣戰 ──
+  // 不能帶傭兵（bench）、寵物、召喚物、守衛：寵物先收回保管、結束後放回；召喚物解散
+  var stow = function () {
+    var r = run; r.pets = [];
+    try { if (typeof petsOutList === 'function' && typeof petDeployToggle === 'function') petsOutList().forEach(function (pt) { if (pt && pt.uid != null) { r.pets.push(pt.uid); petDeployToggle(pt.uid); } }); } catch (e) {}
+    try { if (typeof summonV2DismissAll === 'function') summonV2DismissAll(true); } catch (e) {}
+  };
+  var unstow = function (r) { try { (r.pets || []).forEach(function (u) { petDeployToggle(u); }); } catch (e) {} };
+  var morAdd = function (n, why) {   // n：對你有利的方向（守城加自己士氣、攻城扣對方士氣都傳正數）
+    var r = run; if (!r) return;
+    if (r.mode === 'def') { r.morale = Math.min(CFG.mDefWin, r.morale + n); hud(); if (r.morale >= CFG.mDefWin) finish('win'); }
+    else { r.morale = Math.max(0, r.morale - n); hud(); if (r.morale <= 0) finish('win'); }
+  };
+  var openGate = function () {
+    var r = run; r.openKills = 0; r.openUntil = tk() + CFG.mOpenT; r.opens++;
+    try { if (W.__afkSiegeCrowd && W.__afkSiegeCrowd.clearFront) W.__afkSiegeCrowd.clearFront(); } catch (e) {}
+    // 剩下的守軍（攻城軍）退開，讓你衝得過去（不算擊殺）；15 秒後下一波再補上
+    try { (mapState.mobs || []).forEach(function (m, i) { if (m && m._ss && m._ssKind === 'guard') mapState.mobs[i] = null; }); if (!S().ff) renderMobs(); } catch (e) {}
+    log(r.mode === 'def' ? '🏰 攻城軍的攻勢被你打退了！15 秒內衝出去砍城外的妖精箭陣（點弓手就會衝過去）。' : '⚔ 守軍的防線被你打開缺口！15 秒內衝進城門砍妖精箭陣（點弓手就會衝過去）。');
+    hud();
+  };
+  var pushBack = function () {
+    var r = run; r.openUntil = 0;
+    try { var SC = W.__afkSiegeCrowd, f = W.GiranCombat && GiranCombat.field; if (SC && SC.startCell && f && f.relocate) f.relocate(SC.startCell(r.mode)); } catch (e) {}
+    log(r.mode === 'def' ? '🏰 敵軍下一波壓上來了，你退回城門口。' : '⚔ 守軍下一波 30 人補上來，把你擠回城外。');
+    r.nextSpawn = tk(); hud();
+  };
+  var morKill = function () {
+    var r = run; r.openKills++;
+    if (r.mode === 'atk') morAdd(CFG.mKill);
+    if (!run) return;
+    if (!(r.openUntil > tk()) && r.openKills >= (r.mode === 'def' ? CFG.mOpenDef : CFG.mOpenAtk)) openGate();
+    else hud();
+  };
+  var onArch = function () { if (!run || !run.mor) return; run.archKills++; morAdd(CFG.mArch); };
+  var down = function () {
+    var r = run, p = P(); if (!r || !p) return;
+    p.dead = false; p.hp = 1;
+    if (r.downUntil > tk()) return;
+    r.downUntil = tk() + CFG.mDownT; r.deaths++;
+    log(r.mode === 'def' ? '你倒下了！5 秒後原地爬起來（倒下的時候士氣不會上漲）。' : '你倒下了！5 秒後原地爬起來。');
+    try { if (!S().ff) fxLabel('倒下', 'stun', CFG.mDownT * 100, 150); } catch (e) {}
+  };
+  if (typeof W.killPlayer === 'function') {
+    var oKP = W.killPlayer;
+    W.killPlayer = function () { if (run && run.mor && mapState.current === MAP && P()) { down(); return; } return oKP.apply(this, arguments); };
+    try { (0, eval)('killPlayer = window.killPlayer'); } catch (e) {}
+  }
+  var morTick = function (t, dt, p) {
+    var r = run;
+    if (r.downUntil > t) { var s = S(); s.pDmgTick = Math.min(Number(s.pDmgTick) || 0, -5); if (p.hp < 1) p.hp = 1; }
+    else if (r.downUntil) { r.downUntil = 0; p.hp = Math.max(p.hp, Math.round((p.mhp || 1) * 0.5)); log('你爬起來了，繼續打！'); }
+    if (r.mode === 'def') { if (!(r.downUntil > t)) { r.morT += dt; while (run && r.morT >= CFG.mDefEvery) { r.morT -= CFG.mDefEvery; morAdd(1); } } }
+    else { r.morT += dt; while (run && r.morT >= CFG.mAtkEvery) { r.morT -= CFG.mAtkEvery; morAdd(1); } }
+    if (!run) return;
+    if (r.openUntil && t >= r.openUntil) pushBack();
+    if (t >= r.endAt) { finish('time'); return; }
+    if (t % 5 === 0) hud();
+  };
+  // 畫面上方的士氣條
+  var hudEl = null;
+  var hudOff = function () { try { if (hudEl) hudEl.remove(); } catch (e) {} hudEl = null; };
+  var hud = function () {
+    var r = run; if (!r || !r.mor || S().ff) return;
+    var bv = document.getElementById('battle-view'); if (!bv) return;
+    if (!hudEl || !hudEl.isConnected) {
+      hudEl = document.createElement('div'); hudEl.className = 'afk-ss-hud';
+      hudEl.style.cssText = 'position:absolute;left:50%;top:48px;transform:translateX(-50%);z-index:80;pointer-events:none;min-width:260px;padding:6px 12px;border-radius:6px;background:rgba(15,23,42,.82);border:1px solid #f59e0b;color:#fde68a;font:700 13px/1.35 sans-serif;text-align:center;text-shadow:0 1px 2px #000';
+      bv.appendChild(hudEl);
+    }
+    var t = tk(), left = Math.max(0, Math.ceil((r.endAt - t) / 10)), mm = Math.floor(left / 60), ss = left % 60;
+    var goal = r.mode === 'def' ? CFG.mDefWin : 0, pct = r.mode === 'def' ? r.morale / CFG.mDefWin : r.morale / CFG.mAtk0;
+    var bar = '<div style="height:7px;margin:4px 0 2px;background:#334155;border-radius:4px;overflow:hidden"><div style="height:100%;width:' + Math.round(pct * 100) + '%;background:' + (r.mode === 'def' ? '#38bdf8' : '#ef4444') + '"></div></div>';
+    var need = r.mode === 'def' ? CFG.mOpenDef : CFG.mOpenAtk;
+    var line2 = r.openUntil > t ? '<span style="color:#86efac">⚡ ' + (r.mode === 'def' ? '衝出去' : '衝進城門') + '砍箭陣：剩 ' + Math.ceil((r.openUntil - t) / 10) + ' 秒</span>'
+      : (r.mode === 'def' ? '再擊退 ' : '再打倒 ') + Math.max(0, need - r.openKills) + ' 人可' + (r.mode === 'def' ? '衝出去' : '開城門') + '砍箭陣';
+    hudEl.innerHTML = (r.mode === 'def' ? '🏰 我方士氣 ' + r.morale + ' / ' + goal : '⚔ 守方士氣 ' + r.morale) + '　⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss
+      + (r.mode === 'def' ? '　城門 ' + Math.max(0, Math.round(r.gateHp / CFG.gateMax * 100)) + '%' : '') + (r.downUntil > t ? '　<span style="color:#fca5a5">倒下中</span>' : '') + bar + '<div style="font-size:12px;font-weight:600">' + line2 + '</div>';
   };
 
   // ── 主迴圈（跟遊戲時間走，快轉也對）──
@@ -407,6 +502,7 @@
     if (!p || p.dead || mapState.current !== MAP) { finish(p && p.dead ? 'dead' : 'leave'); return; }
     if (t === lastT) return; var dt = lastT ? Math.max(1, Math.min(20, t - lastT)) : 1; lastT = t;
     var ms = mapState.mobs, duel = run.stage >= 2;
+    if (run.mor) { morTick(t, dt, p); if (!run) return; }
     // 回血上限：吸血、自然回復、遺物回血等加起來，每 0.1 秒最多回最大 HP 2%（多的砍掉；藥水另外慢慢回）
     if (run.lastHp != null && p.hp > run.lastHp) { var cap = (p.mhp || 1) * CFG.healCapTick * dt, gain = p.hp - run.lastHp; if (gain > cap) { run.healCut += gain - cap; p.hp = run.lastHp + cap; } }
     if (run.hot > 0) { var hh = Math.min(run.hot, run.hotStep * dt); run.hot -= hh; p.hp = Math.min(p.mhp, p.hp + hh); }
@@ -417,7 +513,7 @@
     if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; var e = run.ema; if (e > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (e > 0.6 ? 1.2 : 1.1)); else if (e < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (e < 0.15 ? 0.75 : 0.9)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
     if (hp > 0.15) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
     // 每隻怪每 0.1 秒最多掉「目標擊倒時間 × 0.8」換算的血量（百分比傷害也一樣），打得再快也要打一陣子
-    ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
+    ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? ttkG() : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
       if (!m._ssMin) m._ssMin = Math.round(want * 10 * 0.8);
       if (m.curHp > m.hp) m.curHp = m.hp; var per = m.hp / m._ssMin; if (m._ssLast != null && m._ssLast <= m.hp && m._ssLast - m.curHp > per * dt) m.curHp = Math.max(1, m._ssLast - per * dt); m._ssLast = m.curHp; });
     // 守門將、精英：重擊；拖太久就變弱
@@ -436,13 +532,13 @@
     if (t >= run.nextCancel && (run.stage >= 1 || mages)) { run.nextCancel = t + CFG.cancelEvery + (duel ? 30 : 0); cancel(); }
     var empty = function () { for (var i = 0; i < 5; i++) if (!ms[i]) return i; return -1; };
     if (run.stage <= 1) {
-      if (t - run.lastKillT > CFG.ttkGuard * 30 && t >= (run.decayAt || 0)) {
-        run.decayAt = t + CFG.ttkGuard * 20; run.gHp *= 0.7;
+      if (t - run.lastKillT > ttkG() * 30 && t >= (run.decayAt || 0)) {
+        run.decayAt = t + ttkG() * 20; run.gHp *= 0.7;
         ms.forEach(function (m) { if (m && m._ssKind === 'guard') { m.hp = Math.max(50, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); m._ssLast = m.curHp; } });
       }
-      if (run.stage === 1 && !ms.some(function (m) { return m && (m._ssKind === 'gate' || m._ssKind === 'ram'); })) place(0, run.mode === 'def' ? ram() : gate());
+      if (run.stage === 1 && !run.mor && !ms.some(function (m) { return m && (m._ssKind === 'gate' || m._ssKind === 'ram'); })) place(0, run.mode === 'def' ? ram() : gate());
       var slots = run.stage === 0 ? CFG.guardSlots : 1, have = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length;
-      if (have < slots && t >= run.nextSpawn) { var i = empty(); if (i >= 0) { place(i, fodder()); run.nextSpawn = t + 8; } }
+      if (have < slots && t >= run.nextSpawn && !(run.mor && run.openUntil > t)) { var i = empty(); if (i >= 0) { place(i, fodder()); run.nextSpawn = t + 8; } }
     } else if (run.stage === 2) {
       if (!ms.some(function (m) { return m && m._ssKind === 'general'; }) && t >= run.nextSpawn) { place(0, elite(CFG.generalK, run.mode === 'def' ? '敵軍將領' : '守門將', 'general', run.mode === 'def' ? 'royal' : 'knight')); run.nextSpawn = 1e15; }
     } else if (run.stage === 3) {
@@ -453,7 +549,7 @@
     }
     // 守城：城門耐久、你的箭塔、衝車
     if (run && run.mode === 'def') {
-      if (run.stage <= 1 && t - (run.gateAt || 0) >= 10) { run.gateAt = t; var atk = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length; if (atk) gateDmg(atk * CFG.gateHitPerSec, ''); }
+      if (run.stage <= 1 && t - (run.gateAt || 0) >= 10) { run.gateAt = t; var atk = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length; if (atk) gateDmg(atk * (run.mor ? CFG.mGateHit : CFG.gateHitPerSec), ''); }
       if (run && run.stage === 1 && t >= run.nextRam) { run.nextRam = t + CFG.ramEvery; if (ms.some(function (m) { return m && m._ssKind === 'ram'; })) { gateDmg(CFG.ramHit, '衝車撞門'); if (run) { flash('rgba(251,146,60,.5)'); stagger(4); } } }
       if (run && run.stage <= 1 && t >= run.nextTower) {
         run.nextTower = t + CFG.towerEvery;
@@ -508,10 +604,13 @@
     div.className = 'mt-3 w-full afk-ss-box';
     div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="atk">⚔ 單人攻城・一夫萬敵</button>'
       + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="def">🏰 單人守城・一夫當關</button></div>'
+      + '<div class="grid grid-cols-2 gap-2 mt-2"><button class="btn py-2 text-sm font-bold bg-rose-950 hover:bg-rose-900 border border-rose-400 text-white" data-ss="matk">⚔ 士氣攻城（30 分鐘）</button>'
+      + '<button class="btn py-2 text-sm font-bold bg-cyan-950 hover:bg-cyan-900 border border-cyan-400 text-white" data-ss="mdef">🏰 士氣守城（30 分鐘）</button></div>'
+      + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100" data-ss="emblem">🎨 更改我方盟徽</button>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
       + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
       + '攻城成功每週一次可領守城戰一半的獎勵。' + recLine() + '</div>';
-    div.querySelectorAll('button[data-ss]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-ss'); if (k === 'force') forceDef(); else start(k); }; });
+    div.querySelectorAll('button[data-ss]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-ss'); if (k === 'force') forceDef(); else if (k === 'emblem') { try { W.__afkSiegeCrowd.editEmblem(div); } catch (e) {} } else if (k === 'matk' || k === 'mdef') start(k === 'mdef' ? 'def' : 'atk', true); else start(k); }; });
     return div;
   };
   if (typeof W.openSiegeSelect === 'function') {
@@ -538,5 +637,5 @@
       return r;
     };
   }
-  W.__afkSiegeSolo = { start: start, forceDef: forceDef, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
+  W.__afkSiegeSolo = { start: start, onArch: onArch, forceDef: forceDef, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
 })();

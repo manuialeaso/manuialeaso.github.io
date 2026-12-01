@@ -37,6 +37,38 @@
     } catch (e) {}
     return '盟';
   }
+  // ── 盟徽（12-01 Ping）：現場每個血盟有自己的盟徽（底色＋一個字）；我方盟徽可以在入口改，存在角色存檔 ──
+  var EM_CH = ['狼', '鷹', '龍', '夜', '血', '霸', '風', '雷', '影', '月', '炎', '獅', '虎', '鐵', '魂', '星', '櫻', '劍', '蒼', '狂'];
+  var EM_BG = ['#7f1d1d', '#14532d', '#581c87', '#78350f', '#164e63', '#831843', '#3f3f46', '#365314', '#7c2d12', '#4c1d95', '#0f766e', '#713f12'];
+  var MY_BG = ['#1e3a8a', '#7f1d1d', '#14532d', '#581c87', '#78350f', '#164e63', '#831843', '#3f3f46', '#0f766e', '#713f12'];
+  function myEmblem() { var p = P(), e = p && p.afkEmblem; return { ch: (e && e.ch) || clanChar(), bg: (e && e.bg) || '#1e3a8a' }; }
+  function rndClans(n, avoid) {
+    var ch = EM_CH.filter(function (c) { return c !== avoid; }).sort(function () { return Math.random() - .5; }), bg = EM_BG.slice().sort(function () { return Math.random() - .5; }), o = [];
+    for (var i = 0; i < n; i++) o.push({ ch: ch[i % ch.length], bg: bg[i % bg.length] });
+    return o;
+  }
+  function editEmblem(host) {
+    var p = P(); if (!p) return;
+    var old = host && host.querySelector('.afk-ss-emb'); if (old) { old.remove(); return; }
+    var cur = myEmblem(), box = document.createElement('div'); box.className = 'afk-ss-emb';
+    box.style.cssText = 'margin-top:8px;padding:8px;border:1px solid #64748b;border-radius:6px;background:rgba(15,23,42,.6);text-align:left';
+    box.innerHTML = '<div style="font-size:13px;color:#e2e8f0;margin-bottom:6px">我方盟徽：一個字＋底色（攻城、守城現場顯示在我方士兵頭上）</div>'
+      + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input maxlength="1" value="' + cur.ch + '" style="width:44px;font-size:18px;text-align:center;background:#0f172a;color:#fff;border:1px solid #64748b;border-radius:4px">'
+      + MY_BG.map(function (c) { return '<button type="button" data-bg="' + c + '" style="width:26px;height:26px;border-radius:4px;background:' + c + ';border:2px solid ' + (c === cur.bg ? '#fde68a' : '#475569') + '"></button>'; }).join('')
+      + '<span class="prev" style="display:inline-block;width:26px;height:26px;border-radius:4px;font:700 16px/24px sans-serif;text-align:center;color:#fff;border:1px solid #fde68a"></span>'
+      + '<button type="button" data-save="1" class="btn px-3 py-1 text-sm font-bold bg-emerald-900 border border-emerald-500 text-white">儲存</button></div>';
+    var inp = box.querySelector('input'), prev = box.querySelector('.prev'), bg = cur.bg;
+    var paint = function () { prev.textContent = (inp.value || '盟').slice(0, 1); prev.style.background = bg; };
+    box.querySelectorAll('button[data-bg]').forEach(function (b) { b.onclick = function () { bg = b.getAttribute('data-bg'); box.querySelectorAll('button[data-bg]').forEach(function (x) { x.style.borderColor = x === b ? '#fde68a' : '#475569'; }); paint(); }; });
+    inp.oninput = paint; paint();
+    box.querySelector('button[data-save]').onclick = function () {
+      var ch = (inp.value || '').trim().slice(0, 1); if (!ch) { try { alert('請輸入一個字。'); } catch (e) {} return; }
+      p.afkEmblem = { ch: ch, bg: bg }; try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
+      try { if (typeof logSys === 'function') logSys('我方盟徽改成「' + ch + '」。'); } catch (e) {}
+      box.remove();
+    };
+    (host || document.body).appendChild(box);
+  }
   function css() {
     if (document.getElementById('afk-ss-crowd-css')) return;
     var s = document.createElement('style'); s.id = 'afk-ss-crowd-css';
@@ -45,6 +77,7 @@
       + '.ss-badge{position:absolute;left:0;top:0;z-index:66;width:17px;height:17px;border-radius:3px;font:700 11px/15px sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 3px rgba(0,0,0,.8)}'
       + '.ss-badge.ally{background:#1e3a8a;color:#e0f2fe;border:1px solid #93c5fd}'
       + '.ss-badge.foe{background:#7f1d1d;color:#fee2e2;border:1px solid #fca5a5}'
+      + '.ss-badge.em{color:#fff;border:1px solid rgba(255,255,255,.75)}.ss-badge.sm{width:14px;height:14px;font-size:9px;line-height:12px;opacity:.9}'
       + '.ss-arrow{position:absolute;left:0;top:0;z-index:67;width:26px;height:2px;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,rgba(254,240,138,0),#fde68a 60%,#fff)}';
     document.head.appendChild(s);
   }
@@ -68,13 +101,15 @@
     });
     return out;
   }
-  function makeUnit(side, role, name, cell, flip) {
+  function makeUnit(side, role, name, cell, flip, em) {
     var v = view(); if (!v || !cell) return null;
     var node = document.createElement('div'); node.className = 'dm-placed ss-crowd';
     var img = document.createElement('img'); img.className = 'pet-body'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
     if (flip) node.style.transform = 'scaleX(-1)';
     node.appendChild(img); v.appendChild(node);
-    var badge = document.createElement('div'); badge.className = 'ss-badge ' + side; badge.textContent = side === 'ally' ? S.allyMark : S.foeMark; v.appendChild(badge);
+    var badge = document.createElement('div'); badge.className = 'ss-badge ' + (side === 'ally' ? 'ally' : 'foe'); badge.textContent = side === 'ally' ? S.allyMark : S.foeMark;
+    if (em) { badge.className = 'ss-badge em' + (side === 'clan' ? ' sm' : ''); badge.textContent = em.ch; badge.style.background = em.bg; }
+    v.appendChild(badge);
     var u = { side: side, role: role, name: name, cell: cell, node: node, img: img, badge: badge, st: 'idle', fr: 0, ft: 0, next: now() + rnd(0, 1500), hp: role === 'archer' ? ARCH_HP : 1, dead: false, deadAt: 0, back: 0, src: '' };
     setPose(u, 'idle'); return u;
   }
@@ -86,6 +121,7 @@
       S.archDead++; u.back = 0;   // 弓手不自己復活，由補員計時補
       if (why === 'player') {
         S.cut++;
+        try { if (SS() && SS().onArch) SS().onArch(); } catch (e) {}
         // 12-01 Ping：每砍倒 1 名弓手回 2% 生命（直接回，不吃攻城的治療減半）
         var p = P(), heal = 0;
         try { if (p && !p.dead && p.mhp > 0) { heal = Math.min(p.mhp - p.hp, Math.round(p.mhp * ARCH_HEAL)); if (heal > 0) p.hp += heal; } } catch (e) {}
@@ -128,19 +164,28 @@
   function grid(cx, y0, cols, rows) { var o = [], x0 = cx - Math.floor(cols / 2); for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) o.push([x0 + c, y0 + r]); return o; }
   function layout(def, half) {
     var g = half ? 4 : 6, mel = half ? 8 : 14;
-    var inner = grid(GATE.door[0], half ? 32798 : 32796, g, g);    // 門洞後面（城內）
-    var outer = grid(GATE.door[0], 32821, g, g);                     // 城外空地
-    if (!def) return {   // 攻城：守軍箭陣在門後、守軍堵門洞口；你在中間；盟軍近戰在你後面，盟軍箭陣在更後面
-      foeArch: inner, foeArchFlip: false,
+    var inner = grid(GATE.door[0], half ? 32798 : 32796, g, g);    // 門洞後面（城內）6×6
+    var outer = grid(GATE.door[0], 32821, g, g);                     // 城外空地 6×6
+    var big = half ? grid(GATE.door[0], 32797, 5, 5) : grid(GATE.door[0], 32793, 9, 9);   // 攻城：守方 9×9 箭陣（手機 5×5）
+    var gs = half ? 3 : 5, three = [33141, 33151, 33161].map(function (x) { return grid(x, 32821, gs, gs); });   // 守城：城外三團（電腦 5×5×3、手機 3×3×3）
+    // 現場其他血盟：兩兩互砍（假裝搶位置）、後面排隊
+    var pairs = [[[33126, 32815], [33129, 32818]], [[33172, 32815], [33175, 32818]], [[33122, 32827], [33125, 32830]], [[33178, 32827], [33181, 32830]]].slice(0, half ? 2 : 4);
+    var queues = [[33136, 32830], [33166, 32830], [33151, 32836]].slice(0, half ? 1 : 3);
+    var sq = half ? 4 : 7, squads = [];
+    var block2 = function (a, n, w) { var o = []; for (var i = 0; i < n; i++) o.push([a[0] + i % w, a[1] + Math.floor(i / w)]); return o; };
+    pairs.forEach(function (pr) { squads.push({ cells: block2(pr[0], sq, 4), flip: false }); squads.push({ cells: block2(pr[1], sq, 4), flip: true }); });
+    queues.forEach(function (q) { squads.push({ cells: block2(q, half ? 4 : 8, 2), flip: !def, queue: true }); });
+    if (!def) return {   // 攻城：守軍 9×9 箭陣在門後、守軍堵門洞口；你在中間；盟軍近戰在你後面，盟軍箭陣在更後面
+      foeArch: big, foeArchFlip: false, archGroups: null,
       foeMelee: rect(33145, 33157, 32810, 32812).slice(0, mel), foeFlip: false,
       allyMelee: rect(33144, 33158, 32815, 32817).slice(0, mel), allyFlip: true,
-      allyArch: outer, allyArchFlip: true,
+      allyArch: outer, allyArchFlip: true, squads: squads,
       start: [33151, 32813], front: 32813 };
-    return {   // 守城：你守門洞口；我方近戰在你兩側、我方箭陣在門後；攻城軍近戰壓上來，他們的箭陣在城外
+    return {   // 守城：你守門洞口；我方近戰在你兩側、我方箭陣在門後；攻城軍近戰壓上來，他們的箭陣在城外分三團
       allyArch: inner, allyArchFlip: false,
       allyMelee: [[33148, 32810], [33154, 32810], [33147, 32811], [33155, 32811], [33149, 32809], [33153, 32809], [33150, 32808], [33152, 32808], [33146, 32812], [33156, 32812], [33145, 32811], [33157, 32811], [33149, 32807], [33153, 32807]].slice(0, half ? 6 : 12), allyFlip: false,
       foeMelee: rect(33143, 33159, 32813, 32815).slice(0, mel + 4), foeFlip: true,
-      foeArch: outer, foeArchFlip: true,
+      foeArch: [].concat.apply([], three), foeArchFlip: true, archGroups: three.map(function (g2) { return g2.length; }), squads: squads,
       start: [33151, 32810], front: 32812 };
   }
   function world() { var f = field(); return f && f.terrain && f.terrain.world; }
@@ -180,11 +225,12 @@
     var half = mobile(), r = SS().run, def = r && r.mode === 'def', L = layout(def, half);
     S = { built: true, mode: r && r.mode, units: [], foeArch: [], allyArch: [], melee: [], arrows: [], archDead: 0, cut: 0,
       allyMark: clanChar(), foeMark: def ? '攻' : '守', nextArchBack: now() + ARCH_RESPAWN, nextAllyShot: now() + 1500, nextFoeShot: now() + 2200,
-      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false, front: L.front };
+      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false, front: L.front, mor: !!(r && r.mor), start: L.start.slice() };
+    S.myEm = myEmblem(); S.clans = rndClans(half ? 6 : (def ? 10 : 9), S.myEm.ch);
     // 隊長站位：守城＝台階；攻城＝盟軍方陣前面
     var start = L.start.slice();
     try { if (f.relocate) f.relocate(start.slice()); } catch (e) {}
-    var add = function (cells, side, role, names, flip, list) { cells.forEach(function (c) { var u = makeUnit(side, role, pick(names), c, flip); if (u) { list.push(u); S.units.push(u); } }); };
+    var add = function (cells, side, role, names, flip, list, emf, queue) { cells.forEach(function (c, i) { var u = makeUnit(side, role, pick(names), c, flip, emf ? emf(i) : null); if (u) { if (queue) u.queue = true; list.push(u); S.units.push(u); } }); };
     // 城牆上的弓手直接放（固定格）；地上的方陣要等換位後的可走格算好（下一幀）再放
     S.pending = { L: L, def: def, start: start, add: add, tries: 0 };
     S.maxArch = S.foeArch.length || 1;
@@ -199,10 +245,19 @@
     S.pending = null;
     var L = q.L, used = {}; used[q.start[0] + ',' + q.start[1]] = 1;
     used[GATE.gateMob[0] + ',' + GATE.gateMob[1]] = 1;
-    q.add(cellsAt(L.foeArch, f, used, q.start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch);
-    q.add(cellsAt(L.allyArch, f, used, q.start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch);
-    q.add(cellsAt(L.foeMelee, f, used, q.start), 'foe', 'melee', FOE_MELEE, L.foeFlip, S.melee);
-    q.add(cellsAt(L.allyMelee, f, used, q.start), 'ally', 'melee', ALLY_MELEE, L.allyFlip, S.melee);
+    var C = S.clans, mine = function () { return S.myEm; };
+    // 敵方盟徽：攻城＝守城方一個盟；守城＝攻城軍好幾個盟（箭陣三團各一個盟，近戰混著）
+    var foeArchEm = q.def && L.archGroups ? function (i) { var k = 0, n = 0; while (k < L.archGroups.length - 1 && i >= n + L.archGroups[k]) { n += L.archGroups[k]; k++; } return C[k % C.length]; } : function () { return C[0]; };
+    var foeMelEm = q.def ? function () { return C[Math.floor(Math.random() * Math.min(4, C.length))]; } : function () { return C[0]; };
+    q.add(cellsAt(L.foeArch, f, used, q.start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch, foeArchEm);
+    q.add(cellsAt(L.allyArch, f, used, q.start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch, mine);
+    q.add(cellsAt(L.foeMelee, f, used, q.start), 'foe', 'melee', FOE_MELEE, L.foeFlip, S.melee, foeMelEm);
+    q.add(cellsAt(L.allyMelee, f, used, q.start), 'ally', 'melee', ALLY_MELEE, L.allyFlip, S.melee, mine);
+    // 其他血盟：兩兩互砍、排隊（背景，不算擊殺）
+    (L.squads || []).forEach(function (sqd, k) {
+      var em = C[(k + (q.def ? 4 : 1)) % C.length], names = Math.random() < 0.5 ? ALLY_MELEE : FOE_MELEE;
+      q.add(cellsAt(sqd.cells, f, used, q.start), 'clan', 'melee', names, sqd.flip, S.melee, function () { return em; }, sqd.queue);
+    });
     S.maxArch = S.foeArch.length || 1;
   }
   function clear() {
@@ -233,7 +288,7 @@
         if (gone > BODY_MS) { var op = Math.max(0, 1 - (gone - BODY_MS) / FADE_MS); u.node.style.opacity = String(op); u.badge.style.display = op > 0 ? '' : 'none'; }
         if (u.back && tn >= u.back) revive(u);
       } else if (u.st === 'idle' && tn >= u.next) {
-        if (u.role === 'melee') { setPose(u, 'attack'); u.next = tn + rnd(600, 1500); }
+        if (u.role === 'melee' && !u.queue) { setPose(u, 'attack'); u.next = tn + rnd(600, 1500); }
         else u.next = tn + rnd(800, 1600);
       }
       var cx = u.cell[0], cy = u.cell[1];
@@ -289,7 +344,7 @@
     // 兩側混戰：偶爾有人倒下（之後補人）
     if (tn >= S.nextClash) {
       S.nextClash = tn + rnd(350, 800);
-      var live = S.melee.filter(function (u) { return !u.dead && !u.slide; });
+      var live = S.melee.filter(function (u) { return !u.dead && !u.slide && !u.queue; });
       if (live.length && Math.random() < 0.4) kill(pick(live)); else if (live.length) setPose(pick(live), 'hurt');
     }
     // 箭陣補員
@@ -300,7 +355,8 @@
     }
     // 衝進箭陣：隊長貼著弓手就砍得倒（像木樁）
     // 攻城：城門倒了（打到守門將）才衝得上城牆砍箭陣
-    if (!S.gateOpen && r.stage >= 2) { S.gateOpen = true; if (!S.told) { S.told = true; say('外城門倒了！衝進門洞，把門後的妖精箭陣砍下來。'); } }
+    if (r.mor) S.gateOpen = r.openUntil > ((typeof state !== 'undefined' && state && state.ticks) || 0);
+    else if (!S.gateOpen && r.stage >= 2) { S.gateOpen = true; if (!S.told) { S.told = true; say('外城門倒了！衝進門洞，把門後的妖精箭陣砍下來。'); } }
     var L = f.point(P()), reach = S.mode === 'def' ? 2 : 5;
     if (L && S.gateOpen && !P().dead && tn - S.lastHit >= 300) {
       for (var i = 0; i < aliveF.length; i++) {
@@ -341,6 +397,9 @@
   W.__afkSiegeCrowd = {
     // 箭雨強度：箭陣全員 1 倍，全滅剩 0.4 倍；沒有箭陣（舊版次元畫面）＝1
     volleyMult: function () { if (!S || !S.foeArch.length) return 1; return 0.4 + 0.6 * aliveArch() / S.maxArch; },
-    get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, gateCell: gateCell, layout: layout, GATE: GATE
+    get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, gateCell: gateCell, layout: layout, GATE: GATE, editEmblem: editEmblem, myEmblem: myEmblem,
+    startCell: function (mode) { return mode === 'def' ? [33151, 32810] : [33151, 32813]; },
+    // 開門瞬間：門洞口的守軍（背景）倒一片，看得出防線被打開
+    clearFront: function () { if (!S) return; S.melee.forEach(function (u) { if (u.side === (S.mode === 'def' ? 'foe' : 'foe') && !u.dead && Math.random() < 0.7) kill(u); }); }
   };
 })(window);
