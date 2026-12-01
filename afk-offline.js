@@ -661,6 +661,7 @@
   //   經驗（隊長、傭兵、寵物、成長經驗）、金幣、掉落物、消耗品用量都照比例；擊殺紀錄也照比例。
   //   10 分鐘內撞死、中途放棄、隊長命令回村 → 不放大，只算真的跑完的那段。
   //   攀登、軍王之室、遺忘之島、扭亂時空有「推進／收費」的流程，照舊整段模擬。
+  var SCALE_ON = false;   // 12-01 關閉（見 runCatchup 開頭的說明）
   var SCALE_REAL_TICKS = Math.round(10 * 60 * 1000 / TICK_MS);
   function scaleExpTot(lv, exp) { var t = exp || 0; for (var i = 1; i < (lv || 1); i++) { var r = getExpReq(i); if (!isFinite(r)) break; t += r; } return t; }
   function scaleAllies() { try { return (window.GiranPartyView && GiranPartyView.combatAllies && GiranPartyView.combatAllies()) || []; } catch (e) { return []; } }
@@ -843,7 +844,9 @@
 
     var before = snapshot();
     var _scaleFull = totalTicks, _scale = null;
-    if (!isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+    // 12-01 20:42 玩家回報「之前掛 8 小時有 5～6 個遺物，今天掛 12 小時 1 個都沒有」：比例結算只真跑 10 分鐘，
+    //   遺物這類稀有掉落 10 分鐘內幾乎掉不到，乘多少倍都是 0 → 先關掉比例結算，回到原本的整段快轉。
+    if (SCALE_ON && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
       _scale = scaleBegin(); totalTicks = SCALE_REAL_TICKS;   // ⏩ 只真跑前 10 分鐘，剩下照比例（見 scaleApply）
     }
     if (withOverlay) showOverlay(totalTicks);
@@ -1796,7 +1799,7 @@
   //   同一段時間快很多，而且有檢查點、結算摘要。欠超過 HANDOVER_MS 就把剩下的時間交給它。
   //   跟關掉遊戲再打開的離線結算同一套規則；不適合快轉的地方（攀登、遺忘之島、時空裂痕、木人場、攻城、
   //   次元裂縫、非狩獵圖、受僱傭兵）照舊由核心逐 tick 補跑。
-  var HANDOVER_MS = 10 * 60 * 1000;   // 12-01：配合離線比例結算（超過 10 分鐘＝前 10 分鐘真跑，其餘照比例）
+  var HANDOVER_MS = 15 * 60 * 1000;   // 12-01 比例結算關掉，回到原本的 15 分鐘
   function handoverMap() {
     try {
       if (!state || !state.running || !player || player.dead) return '';
