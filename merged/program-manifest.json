@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-795f0c0c8b89",
+  "build": "giran-0.8.25-5f96c8bcf38f",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -265,6 +265,11 @@
     {
       "url": "afk-bossrules.js?v=9b63d1072c61",
       "sha256": "9b63d1072c612e7ca16caf31b113ddd2db9ce0c08885f3a7b5eae78286ec4c32",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-bossstagger.js?v=3fdfb57ab386",
+      "sha256": "3fdfb57ab386d44605ebd92c78dd7fd795a8ae9447be937bddcac4a93220b0a7",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -588,8 +593,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-dualele.js?v=5ee169370b8c",
-      "sha256": "5ee169370b8c0a55b7574db33f3f3e23f86c86ef51e9cd6cf14b327440230acf",
+      "url": "afk-dualele.js?v=08d6b1c36ec5",
+      "sha256": "08d6b1c36ec553efc60e113f4a81732ac247a39096a3ff7e40a695431d0aaa60",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1964,7 +1969,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "8d44be9c98c46724b650db455a0b2366ca9aadf13e4e24b79f4bef405005c760",
+      "sha256": "e662f08a5996542efdec31333e87ad49de853b1cd04a0b0bb4a6646520bab31b",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1979,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "d8a0d50abae1d94d19a13264abf56c67b04ca6c9c5c42f9b2fbc3e3691b5f2f3",
+      "sha256": "238e6448d9be88e327f6fe5c2666ff65544b3c24399040f128d2197b1be0f0b9",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2158,8 +2163,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/anticheat.js?v=3da985de4c28",
-      "sha256": "3da985de4c2841f2ce3bcf54c3a2922cba2a841a8bcc324603a3fef58ab76343",
+      "url": "merged/anticheat.js?v=2836a4e146da",
+      "sha256": "2836a4e146da29f9c39727ee69e70a687b313d995c5103ab6c3cfa09ca4d3422",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2548,8 +2553,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "merged/window-exclusive.js?v=bcbf06c169ad",
+      "sha256": "bcbf06c169ad34492d71b149e4148ef3d310a81e166da3976b1aace23904b786",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "recovery.html",
-      "sha256": "08175e9352c4a1a0a57755c912ba081c8e5398d7375f1c21299f8939326812bf",
+      "sha256": "40acf4b459585ae6772a7053d7cea2beba3c373dcb2206137f21915e22f54da8",
       "type": "text/html; charset=utf-8"
     },
     {

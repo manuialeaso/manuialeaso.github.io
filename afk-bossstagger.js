@@ -30,8 +30,15 @@
     }
     return true;
   };
+<<<<<<< HEAD
   var hook = function () {
     var R = W.AFK_RELIC_RUNTIME; if (!R || typeof R.incoming !== 'function' || R.incoming.__bossStagger) return;
+=======
+  var hooked = false;   // 只包一次（後面的外掛會再包一層，不能靠最外層的記號判斷）
+  var hook = function () {
+    var R = W.AFK_RELIC_RUNTIME; if (hooked || !R || typeof R.incoming !== 'function') return;
+    hooked = true;
+>>>>>>> main
     var o = R.incoming;
     var f = function (actor, amount, attacker) {
       var d = o.apply(this, arguments);
