@@ -5,7 +5,7 @@
  *     騎士（含神聖劍士）：10% ＋ 盾牌每強化 1 級 +1%，最多 25%
  *     王族：8% ＋ 盾牌每強化 1 級 +1%，最多 20%
  *     其他職業：4% ＋ 盾牌每強化 1 級 +0.5%，最多 10%
- *   擋不了：魔法、持續傷害、反射、怪物重擊（含頭目重擊）、攻城箭雨。臂甲不算盾。經典模式不適用。
+ *   擋不了：魔法、持續傷害、反射、怪物重擊（含頭目重擊）、攻城箭雨。臂甲、魔法書、水晶球不算盾。經典模式不適用。
  *   跟盾牌原本的「格檔（減半）」分開算：先判斷這裡的完全格擋，沒擋下才走原本的減半格檔。
  * ========================================================================== */
 (function (W) {
@@ -16,7 +16,7 @@
   var AW = { paladin: 'knight', berserker: 'warrior', thunder: 'mage', darkknight: 'dark', runeblade: 'dragon' };   // 覺醒職業照原職業算
   var rate = function (p) {
     var sh = p && p.eq && p.eq.shield; if (!sh || typeof DB === 'undefined') return 0;
-    var it = DB.items[sh.id] || {}; if (it.armguard || /臂甲/.test(it.n || '')) return 0;
+    var it = DB.items[sh.id] || {}; if (it.armguard || /臂甲|魔法書|法書|水晶球|心眼/.test(it.n || '')) return 0;   // 臂甲、魔法書、水晶球這類副手不是盾
     var en = Math.max(0, Number(sh.en) || 0), c = AW[p.cls] || p.cls;
     if (c === 'knight') return Math.min(25, 10 + en);
     if (c === 'royal') return Math.min(20, 8 + en);
