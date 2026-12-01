@@ -374,16 +374,14 @@
     W.tick = function () { var r = oT.apply(this, arguments); try { if (S().ff) tick(); } catch (e) {} return r; };
   }
 
-  // ── 一般地圖：頭目重擊也會重硬直（測試裝置先行）──
-  //   頭目單次打你超過最大 HP 8% → 重硬直 0.5 秒；同樣累積不動值，滿了 3 秒不會再被打斷。
+  // ── 一夫萬敵裡：守門將、精英的重擊（一般地圖的頭目重擊在 afk-bossstagger）──
   if (W.AFK_RELIC_RUNTIME && typeof W.AFK_RELIC_RUNTIME.incoming === 'function') {
     var R = W.AFK_RELIC_RUNTIME, oInc = R.incoming;
     R.incoming = function (actor, amount, attacker) {
       var d = oInc.apply(this, arguments);
       try {
-        if (tester() && actor === P() && attacker && d > (actor.mhp || 1) * 0.08) {
+        if (run && actor === P() && attacker && d > (actor.mhp || 1) * 0.08) {
           if (run && attacker._ss && (attacker._ssKind === 'general' || attacker._ssKind === 'elite')) stagger(CFG.heavyStagger);
-          else if (!run && attacker.boss) stagger(5);
         }
       } catch (e) {}
       return d;
