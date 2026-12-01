@@ -110,7 +110,7 @@ await A.release(s.id)
    if(!bar){bar=document.createElement('section');bar.id='class-autobar'}const win=document.querySelector('#tab-skill .classic-skill-window');if(win&&bar.previousElementSibling!==win)win.insertAdjacentElement('afterend',bar)
    const sig=o.ids.join(',')+'|'+o.t.id;if(autoBar.sig!==sig||!bar.firstChild){autoBar.sig=sig;bar.innerHTML='<div class="cab-head">自動施放 <small>'+o.ids.length+'/8</small></div><div class="cab-row">'+[0,1,2,3,4,5,6,7].map(i=>slotHtml(o,i,false)).join('')+'</div>'}}
   autoTick()
-  if(!autoBar.timer)autoBar.timer=setInterval(()=>{try{if(!player||!C.get(player))return;autoBar()}catch(e){}},250)}
+  if(!autoBar.timer)autoBar.timer=setInterval(()=>{try{if(!player||!C.get(player))return;autoBar()}catch(e){}},500)}   // 12-02 效能：0.25 秒 → 0.5 秒
  function autoTick(){
   if(!player)return;
   for(const id of ['class-autobar','afk-hotbar']){

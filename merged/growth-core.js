@@ -45,23 +45,27 @@
     //   tester：只有測試裝置看得到、點得到；grp：巔峰頁的分組標題；hard：不吃「500 等全部解封」的門檻
     vein:{name:'命脈・團隊',step:1/65,cap:1,once:65,reqKey:'bloodline',reqPts:65,tester:1,grp:'命脈與星脈'},
     star:{name:'星脈・單人',step:1/100,cap:1,once:100,reqKey:'vein',reqPts:65,tester:1,grp:'命脈與星脈'},
-    cBase:{name:'職業底效果',step:.1,cap:20,tester:1,grp:'A. 流派核心'},cCore:{name:'流派核心效果',step:.1,cap:20,tester:1,grp:'A. 流派核心'},
-    cSkill:{name:'流派技能傷害',step:.1,cap:10,tester:1,grp:'A. 流派核心'},cChain:{name:'連打 2 下的機率',step:.05,cap:5,unit:' 百分點',tester:1,grp:'A. 流派核心'},
-    cCombo:{name:'雙核共振冷卻',step:.1,cap:10,unit:' 秒',neg:true,tester:1,grp:'A. 流派核心'},cBlood:{name:'血脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心'},
-    cVein:{name:'命脈・星脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心'},
-    bMix:{name:'混傷共鳴加成',step:.05,cap:5,tester:1,grp:'B. 混傷與屬性'},bVuln:{name:'易傷合計上限',step:.05,cap:10,unit:' 百分點',tester:1,grp:'B. 混傷與屬性'},
-    bEle:{name:'屬性傷害',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性'},bPen:{name:'屬性抗性穿透',step:.2,cap:40,unit:' 點',tester:1,grp:'B. 混傷與屬性'},
-    bWeak:{name:'屬性弱點效果',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性'},bWpnEle:{name:'武器屬性每階加成',step:.01,cap:1,unit:' 百分點',tester:1,grp:'B. 混傷與屬性'},
-    bDot:{name:'中毒＋出血每秒上限',step:.1,cap:10,tester:1,grp:'B. 混傷與屬性'},
+    cBase:{name:'職業底效果',step:.1,cap:20,tester:1,grp:'A. 流派核心',sg:'A'},cCore:{name:'流派核心效果',step:.1,cap:20,tester:1,grp:'A. 流派核心',sg:'A'},
+    cSkill:{name:'流派技能傷害',step:.1,cap:10,tester:1,grp:'A. 流派核心',sg:'A'},cChain:{name:'連打 2 下的機率',step:.05,cap:5,unit:' 百分點',tester:1,grp:'A. 流派核心',sg:'A'},
+    cCombo:{name:'雙核共振冷卻',step:.1,cap:10,unit:' 秒',neg:true,tester:1,grp:'A. 流派核心',sg:'A'},cBlood:{name:'血脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心',sg:'A'},
+    cVein:{name:'命脈・星脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心',sg:'A'},
+    bMix:{name:'混傷共鳴加成',step:.05,cap:5,tester:1,grp:'B. 混傷與屬性',sg:'B'},bVuln:{name:'易傷合計上限',step:.05,cap:10,unit:' 百分點',tester:1,grp:'B. 混傷與屬性',sg:'B'},
+    bEle:{name:'屬性傷害',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性',sg:'B'},bPen:{name:'屬性抗性穿透',step:.2,cap:40,unit:' 點',tester:1,grp:'B. 混傷與屬性',sg:'B'},
+    bWeak:{name:'屬性弱點效果',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性',sg:'B'},bWpnEle:{name:'武器屬性每階加成',step:.01,cap:1,unit:' 百分點',tester:1,grp:'B. 混傷與屬性',sg:'B'},
+    bDot:{name:'中毒＋出血每秒上限',step:.1,cap:10,tester:1,grp:'B. 混傷與屬性',sg:'B'},
     mStat:{name:'傭兵得到你的能力',step:.02,cap:5,tester:1,grp:'C. 同伴',share:1},mUlt:{name:'傭兵大絕冷卻',step:.1,cap:10,neg:true,tester:1,grp:'C. 同伴',share:1},
     mChain:{name:'寵物・召喚物・護衛 連打 2 下',step:.05,cap:5,unit:' 百分點',tester:1,grp:'C. 同伴',share:1},mHp:{name:'同伴最大 HP',step:.1,cap:20,tester:1,grp:'C. 同伴',share:1},
     mCap:{name:'召喚上限',step:.01,cap:2,unit:' 隻',tester:1,grp:'C. 同伴',share:1,floor:1},mRevive:{name:'同伴復活時間',step:.1,cap:15,neg:true,tester:1,grp:'C. 同伴',share:1},
-    rProc:{name:'遺物特效觸發機率',step:.01,cap:2,unit:' 百分點',tester:1,grp:'D. 遺物'},rAsc:{name:'昇華支配效果',step:.1,cap:15,tester:1,grp:'D. 遺物'},
-    rAffix:{name:'第二、第三詞綴效果',step:.1,cap:15,tester:1,grp:'D. 遺物'},rWpn:{name:'武器特效傷害',step:.1,cap:20,tester:1,grp:'D. 遺物'},
-    rSave:{name:'遺物保命效果冷卻',step:.1,cap:20,neg:true,tester:1,grp:'D. 遺物'},
+    rProc:{name:'遺物特效觸發機率',step:.01,cap:2,unit:' 百分點',tester:1,grp:'D. 遺物',sg:'D'},rAsc:{name:'昇華支配效果',step:.1,cap:15,tester:1,grp:'D. 遺物',sg:'D'},
+    rAffix:{name:'第二、第三詞綴效果',step:.1,cap:15,tester:1,grp:'D. 遺物',sg:'D'},rWpn:{name:'武器特效傷害',step:.1,cap:20,tester:1,grp:'D. 遺物',sg:'D'},
+    rSave:{name:'遺物保命效果冷卻',step:.1,cap:20,neg:true,tester:1,grp:'D. 遺物',sg:'D'},
     xImmortal:{name:'頂點・不朽',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xStop:{name:'頂點・時停',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
     xAll:{name:'頂點・萬象',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xAura:{name:'頂點・巔峰光環',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
-    shareAll:{name:'共享解放',step:1/100,cap:1,once:100,hard:3000,tester:1,grp:'共享解放（巔峰 3000 等）'}
+    shareAll:{name:'共享解放',step:1/100,cap:1,once:100,hard:3000,tester:1,grp:'共享解放（巔峰 3000 等）'},
+    // 12-02 Ping：共享解放基本只共享 C（同伴）、E（頂點）；之後依序解放 A 組（300 點）→ B 組（500 點）→ D 組（800 點），不能跳著點
+    shareA:{name:'共享解放・流派核心',step:1/300,cap:1,once:300,hard:3000,reqKey:'shareAll',reqPts:100,tester:1,grp:'共享解放（巔峰 3000 等）'},
+    shareB:{name:'共享解放・混傷與屬性',step:1/500,cap:1,once:500,hard:3000,reqKey:'shareA',reqPts:300,tester:1,grp:'共享解放（巔峰 3000 等）'},
+    shareD:{name:'共享解放・遺物',step:1/800,cap:1,once:800,hard:3000,reqKey:'shareB',reqPts:500,tester:1,grp:'共享解放（巔峰 3000 等）'}
   };
   // 12-02 Ping：巔峰超過 500 等，所有項目都可以點（頂點 2000、共享解放 3000 照舊）——測試裝置
   const tester=()=>true;   // 12-02 Ping：巔峰 10000、命脈・星脈正式推出給所有玩家

@@ -1046,7 +1046,15 @@ function vfxLevelUp() {
     } catch (e) {}
 }
 // 取得某怪物格的螢幕矩形（不存在/未布局回 null）
+// ⚡ 12-02 效能：同一隻怪 60 毫秒內重複取位置直接用上次的（一擊好幾個特效都要量一次，每次量都會逼瀏覽器重排版面）
+let _vfxRectCache = new Map(), _vfxRectAt = 0;
 function _vfxSlotRect(uid) {
+    let _now = performance.now();
+    if (_now - _vfxRectAt > 60) { _vfxRectCache.clear(); _vfxRectAt = _now; }
+    if (_vfxRectCache.has(uid)) { let c = _vfxRectCache.get(uid); return c ? Object.assign({}, c) : null; }
+    let _r = _vfxSlotRect0(uid); _vfxRectCache.set(uid, _r); return _r ? Object.assign({}, _r) : null;
+}
+function _vfxSlotRect0(uid) {
     let ml = document.getElementById('mob-list');
     let slot = ml && ml.querySelector('.mob-target[data-uid="' + uid + '"]');
     if (!slot) return null;

@@ -340,6 +340,25 @@ window.__afkRelic126SpecFn = function (K) {
     A.petInv = function (sec) { return function () { var p = P(); if (p) St(p, '_pet').petInv = tk() + sec * 10; }; };
     var ROWS = W.__afkRelic126Rows || [], SPEC = {};
     try { SPEC = W.__afkRelic126SpecFn({ A: A, E: E, H: H, N: N, tk: tk, P: P, pet0: pet0, pets: pets, petHeal: petHeal, petMhp: petMhp, St: function (a, k) { return St(a, k); }, fusion: fusion }); } catch (e) { console.warn('[AFK-relic126] spec', e); }
+    // 12-02 Ping：說明文字潤稿——「（提升到 …）」直接寫成那一階的數字；幾句意思不清楚的重寫
+    var FIX = {
+      relic_r126_006: { a: '昇華支配：命中 5% 讓旁邊 1 隻怪濕身 4 秒' },
+      relic_r126_067: { a: '昇華支配：命中 5% 讓目標和周圍 2 隻怪受到的傷害 +10%（4 秒）', q: '昇華支配 +5：原罪：身上有易傷的怪倒下時，全隊回 MP 2%' }
+    };
+    var NUM = /[+−\-]?\d+(?:\.\d+)?/g;
+    var merge = function (s) {
+      var m = /^(.*?)（提升到 (.+?)）$/.exec(String(s || '')); if (!m) return s;
+      var base = m[1], tg = m[2].split('、'), i = 0;
+      if (tg.length === 1 && /每 \d/.test(tg[0])) return base.replace(/每 \d+(?:\.\d+)?/, tg[0].match(/每 \d+(?:\.\d+)?/)[0]);
+      return base.replace(NUM, function (x) { if (i >= tg.length) return x; var t = tg[i++].match(/[+−\-]?\d+(?:\.\d+)?/); return t ? t[0] : x; });
+    };
+    ROWS.forEach(function (r) {
+      if (!r.txt || r._polished) return; r._polished = 1;
+      r.txt.st = (r.txt.st || []).map(merge);
+      ['b', 'a', 'q'].forEach(function (k) { if (r.txt[k]) r.txt[k] = String(r.txt[k]).replace(/導到/g, '傳到'); });
+      var fx = FIX[r.id]; if (fx) Object.keys(fx).forEach(function (k) { r.txt[k] = fx[k]; });
+      r.desc = '【遺物】' + r.mob + '身上掉落的遺物。〔本體〕' + (r.txt.b || r.desc);
+    });
     var BYID = {};
     ROWS.forEach(function (r) { BYID[r.id] = r; });
 

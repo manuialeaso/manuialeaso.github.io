@@ -723,8 +723,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-game-guide.js?v=0b79d03f86ea",
-      "sha256": "0b79d03f86eaadecc815814d25249a14a7b37a4e205826d425072fce7074610f",
+      "url": "afk-game-guide.js?v=27d68217bf30",
+      "sha256": "27d68217bf3024a61259fd2b13867c9943ff20a41e48f02d317e78db0cf09efe",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1148,8 +1148,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-paragon10k.js?v=6f59d7d34e94",
-      "sha256": "6f59d7d34e9420f43f252b0129ca0203a1e189f2d31af4ad12183387634162ae",
+      "url": "afk-paragon10k.js?v=7aaf24e827d0",
+      "sha256": "7aaf24e827d00bc013dc344b0a5c2af9793b8376c063766fc9e05e540f3c96d0",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1343,8 +1343,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic126.js?v=ce3c712e55b3",
-      "sha256": "ce3c712e55b333cbf5636726f9db940c9c2bbeb0a4b887b165806f8b17868de2",
+      "url": "afk-relic126.js?v=28cbd4b3026e",
+      "sha256": "28cbd4b3026ecd95ae512434aa47d00114eb31280b489357de0c8edd4fa148bf",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1543,13 +1543,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=9f93e5eab429",
-      "sha256": "9f93e5eab429561b2540a653ba412e37fbf4f68815a9d99c5d1fb0934b469b01",
+      "url": "afk-siege-crowd.js?v=9e93a1789931",
+      "sha256": "9e93a178993123929ed56ebf8a44f5c4b5ed82639116a03689fa07745394fe40",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=214c3d03849e",
-      "sha256": "214c3d03849e34eeb1a99997af53e0a083289511b21a0be860149f1a6bc2d50b",
+      "url": "afk-siege-solo.js?v=acab6946416f",
+      "sha256": "acab6946416f933982eca9a43434ab8b51a97aefcc6e8d138787cbf3441f8c71",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2058,8 +2058,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/09-vfx-render.js?v=752933178d0d",
-      "sha256": "752933178d0d13ceb01b50623ddc9b1c112d8368b5e02ea4f9693e11518a8449",
+      "url": "js/09-vfx-render.js?v=f13bd3720bb6",
+      "sha256": "f13bd3720bb662cfb008cc3bd987a609abe15c46ef54e3b862282ad9993feb04",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2123,8 +2123,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/22-pets.js?v=3028bd15fa7e",
-      "sha256": "3028bd15fa7e2eced2cf3335b6c3f4d64c9b6065c4b143028a781aaa16ffb2c7",
+      "url": "js/22-pets.js?v=e9bd291345df",
+      "sha256": "e9bd291345df983642847145da309edd87b1fc830798bca86a41a9a5e815291f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2278,8 +2278,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-pets.js?v=711e86b9ed18",
-      "sha256": "711e86b9ed1894ec206fdff8fb9ebeee8bf3dfcdc429df41e73d277bb5ef8f46",
+      "url": "merged/class-pets.js?v=beead7e45c13",
+      "sha256": "beead7e45c13fe768fd1e03f2f0673310d5530ff11ac19b6619f50e60c36aa89",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2293,8 +2293,8 @@
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "merged/class-ui.js?v=deb259379333",
-      "sha256": "deb259379333dc59af9bba93b6baf315273a6cd62e4b8fa1ea8e4b97fb1b7311",
+      "url": "merged/class-ui.js?v=870130a0fab4",
+      "sha256": "870130a0fab496e9459d41ca69c3d3a5589a9e6ee2b053b71a04581b00fe183a",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2343,8 +2343,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/growth-core.js?v=2a8758675b3d",
-      "sha256": "2a8758675b3d554fba8ef39f8ea1c275f058f87cae1eaed1dbadeb0d89c1d37a",
+      "url": "merged/growth-core.js?v=8ea88c2e6ecf",
+      "sha256": "8ea88c2e6ecf261883bc077284216b966f9e7d573c9b95ba7c26238ee553705c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2358,8 +2358,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/growth-ui.js?v=804d1b2df713",
-      "sha256": "804d1b2df713c535ae37ad9976b0c0a83990101f7725c09a4c166684ff41cb9c",
+      "url": "merged/growth-ui.js?v=c93b381b65bb",
+      "sha256": "c93b381b65bbdf82c4e9bcb99f14e620a590f321e2f848673502f9e4c52c4c39",
       "type": "text/javascript; charset=utf-8"
     },
     {

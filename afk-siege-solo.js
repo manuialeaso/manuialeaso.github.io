@@ -80,7 +80,7 @@
       TA.expand = function () { var r = oExpand.apply(this, arguments); try { ssAreas = r && r.areas; ssTerrain(run ? run.mode : 'atk'); } catch (e) {} return r; };
       return;
     }
-    if (n < 2400) setTimeout(function () { hookAtlas(n + 1); }, 25);
+    if (n < 300) setTimeout(function () { hookAtlas(n + 1); }, 200);   // 12-02 效能：25 毫秒輪詢改 0.2 秒
   })(0);
   try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = '一夫萬敵・攻城外門'; } catch (e) {}
   try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '一個人攻城或守城：頂著箭陣與相消術，擊敗守門將或敵軍將領，再撐過車輪戰。'; } catch (e) {}
@@ -554,6 +554,7 @@
     if (run.gateHp <= 0) finish('gate');
   };
   var tick = function () {
+    if (!run && !(typeof mapState !== 'undefined' && mapState.current === MAP) && !(P() && (P().allies || []).some(function (a) { return a && a._ssBench; }))) return;   // 12-02 效能：不在一夫萬敵時不做事
     keepBench();
     if (!run) {
       // 戰場中途關掉遊戲／重新載入：人還在戰場地圖上但這場已經沒了 → 送回村莊
