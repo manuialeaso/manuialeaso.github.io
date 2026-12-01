@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
  * afk-blooddia.js — 潘朵拉黑市「血龍鑽兌換」分頁（玩家 2026-11-03；外掛開關 blooddia，預設開；經典模式看不到）
  *
  *   龍之鑽石 50 顆 → 血龍鑽 1 顆，沒有每日上限；只能單向兌換。
@@ -351,8 +351,10 @@
   if (typeof W.gainItem === 'function') { var oG = W.gainItem; W.gainItem = function (id, n) { var r = oG.apply(this, arguments); if (id === ID) { if (loading && curP === null) { if (r) loadGain += Math.max(1, Math.floor(Number(n) || 1)); } else try { sync(); } catch (e) {} } return r; }; }
   setInterval(function () { try { sync(); } catch (e) {} }, 500);
   // 12-01 防護：龍之鑽石一次增加超過 5,000 萬、而且超過原本的 10 倍 → 視為程式錯誤，不入帳
-  (function guardDia() {
-    var o = W.pandoraAdjustSharedDiamonds; if (typeof o !== 'function' || o.__afkDiaGuard) return;
+  (function guardDia(n) {
+    var o = W.pandoraAdjustSharedDiamonds;
+    if (typeof o !== 'function') { if (n < 240) setTimeout(function () { guardDia(n + 1); }, 250); return; }   // 黑市程式比這支晚載入：等它出現再掛
+    if (o.__afkDiaGuard) return;
     var f = function (delta) {
       var d = Number(delta) || 0, cur = 0; try { cur = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {}
       if (d > Math.max(5e7, cur * 10)) {
@@ -364,7 +366,7 @@
     };
     f.__afkDiaGuard = true; Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
     W.pandoraAdjustSharedDiamonds = f; try { (0, eval)('pandoraAdjustSharedDiamonds = window.pandoraAdjustSharedDiamonds'); } catch (e) {}
-  })();
+  })(0);
   try { W.addEventListener('storage', function (e) { if (e && e.key === KEY) try { sync(); } catch (x) {} }); } catch (e) {}
   // 背包不顯示鏡像：主背包以外，倉庫、商店（賣）、各 NPC 的背包清單也一起藏（11-24 Ping：倉庫還看得到、還能存）
   var hideIn = function (name) {
