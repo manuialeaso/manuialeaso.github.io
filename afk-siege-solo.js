@@ -13,7 +13,8 @@
  *   3 敵軍將領：一對一，將領重擊＋重硬直。
  *   4 車輪戰：敵軍精英一個接一個上，撐過 10 名＝守城成功。城門耐久歸零＝失守。
  * 壓力（兩種玩法共用）：
- *   ‧受到的治療 −50%（藥水、治療魔法、技能回血都算）；治癒藥水每秒最多喝一次（一口氣喝幾罐、回復量加成照算）。
+ *   ‧受到的治療 −50%（藥水、治療魔法、技能回血都算）；治癒藥水每秒最多喝一次，藥效分 1 秒慢慢回（一口氣喝幾罐、回復量加成照算）；
+ *     吸血、自然回復、遺物回血加起來每秒最多回最大 HP 20%。
  *   ‧壓力會自動調整：你的 HP 長時間高於 40% 就越打越痛，低於 22% 就放緩，讓 HP 壓在 30% 上下，
  *     要靠符文石、卡牌特效、一口氣多喝幾罐、加強喝水回復量撐過去。
  *   ‧相消術：消掉加速、勇水、藍水、慎水、精靈餅乾等增益、封住魔法 2 秒，並且 3 秒內不能喝治癒藥水；
@@ -38,7 +39,7 @@
     ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 35, ttkElite: 16, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
-    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
+    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, healCapTick: 0.02, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
     gateMax: 1000, gateHitPerSec: 3, ramHit: 60, ramEvery: 20, towerEvery: 30, towerPct: 0.18
   };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
@@ -306,6 +307,8 @@
     if (!p || p.dead || mapState.current !== MAP) { finish(p && p.dead ? 'dead' : 'leave'); return; }
     if (t === lastT) return; var dt = lastT ? Math.max(1, Math.min(20, t - lastT)) : 1; lastT = t;
     var ms = mapState.mobs, duel = run.stage >= 2;
+    // 回血上限：吸血、自然回復、遺物回血等加起來，每 0.1 秒最多回最大 HP 2%（多的砍掉；藥水另外慢慢回）
+    if (run.lastHp != null && p.hp > run.lastHp) { var cap = (p.mhp || 1) * CFG.healCapTick * dt, gain = p.hp - run.lastHp; if (gain > cap) { run.healCut += gain - cap; p.hp = run.lastHp + cap; } }
     if (run.hot > 0) { var hh = Math.min(run.hot, run.hotStep * dt); run.hot -= hh; p.hp = Math.min(p.mhp, p.hp + hh); }
     // 壓力：HP 壓在 30% 上下
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
@@ -353,6 +356,7 @@
         ms.forEach(function (m, i) { if (m && m._ssKind === 'guard' && m.curHp <= 0) { try { W.killMob(i); } catch (e) { ms[i] = null; } } });
       }
     }
+    if (run) run.lastHp = p.hp;
     try { if (run && !S().ff && (t % 5 === 0)) renderMobs(); } catch (e) {}
   };
   setInterval(function () { try { tick(); } catch (e) { console.warn('[siege-solo]', e); } }, 50);
