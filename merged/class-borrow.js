@@ -1,0 +1,89 @@
+'use strict';
+// 12-01 Ping：融合派「借來的外職強項」8 種＋連動規則（測試版，只開給測試裝置）
+//   本職職業底觸發時（滿印、下號令、背刺、狂怒、收割、放分身、元素爆發、妖精每 10 擊），借來強項的數字 ×1.5，持續 4 秒。
+//   接在 class-cores 後面：用它匯出的狀態與工具，不改存檔、不改招式資料。
+(function(W){
+ const CC=W.LineageClassCombat;if(!CC||!CC.__cores||CC.__borrow)return;
+ const K=CC.__cores,P=K.state,N=v=>Number(v)||0;
+ const T=K.T,API=K.API,live=K.live,hp=K.hp,mhp=K.mhp,B=K.B;
+ const ptn=()=>{try{const t=K.tree();return t&&t.requiresFusionTransfer?t.partnerKey||'':'';}catch(e){return '';}};
+ const on=()=>K.on&&!!player&&!!player.classPath&&!!ptn();
+ const NAME={knight:'守護印',royal:'集火令',elf:'精靈夥伴',mage:'元素共鳴',dark:'背刺',warrior:'血怒',dragon:'弱點',illusion:'替身'};
+ // ---------- 連動 ----------
+ const S={linkUntil:0,last:{},hits:0,guard:0,guardAt:0,guardArmed:false,guardHit:false,mark:null,markUntil:0,markAt:0,
+  spiritAt:0,spiritHits:0,els:new Set(),noEle:0,dHits:0,rage:0,rageUntil:0,weak:new WeakMap(),decoyAt:0,decoy:false};
+ const L=()=>T()<S.linkUntil?1.5:1;
+ function link(why){S.linkUntil=T()+4;K.log('連動：'+why+' → '+NAME[ptn()]+' ×1.5（4 秒）');}
+ function watchBase(){
+  const b=K.cls(),now=T(),last=S.last;
+  const sig={knight:P.stack,royal:P.orderAt,mage:P.burstUntil,dark:P.lastBack&&P.lastBack.at,warrior:P.rageUntil,dragon:P.harvestAt,illusion:P.cloneAt}[b];
+  if(b==='knight'){if(last.v>=3&&sig===0)link('反擊印滿層');}
+  else if(b!=='elf'&&sig!=null&&last.v!=null&&sig!==last.v&&(b!=='warrior'||sig>now))link({royal:'下號令',mage:'元素爆發',dark:'背刺',warrior:'狂怒',dragon:'收割',illusion:'放出分身'}[b]||'職業底');
+  last.v=sig;
+ }
+ const target=()=>{try{const t=mapState.mobs[mapState.targetIdx];return live(t)?t:null;}catch(e){return null;}};
+ const lowest=()=>K.team().filter(live).filter(x=>!x.skId&&!x.form).sort((a,b)=>hp(a)/mhp(a)-hp(b)/mhp(b))[0];
+ // ---------- 每 0.5 秒 ----------
+ function tick(){
+  if(!on()||player.dead)return;const k=ptn(),now=T();
+  // 12-01：換流派（借來的外職變了）時，借用強項的層數與連動歸零
+  if(S.partner!==k){const was=S.partner;S.partner=k;if(was!==undefined){Object.assign(S,{linkUntil:0,last:{},hits:0,guard:0,guardAt:0,guardArmed:false,guardHit:false,mark:null,markUntil:0,spiritHits:0,noEle:0,dHits:0,rage:0,rageUntil:0,decoy:false});S.els.clear();S.weak=new WeakMap();}}
+  watchBase();
+  if(k==='royal'){if(now-S.markAt>=15){const t=target();if(t){S.markAt=now;S.mark=t;S.markUntil=now+6;K.log('集火令：標記 '+(t.n||'目標'));}}
+   if(S.mark&&now<S.markUntil&&live(S.mark))K.addVuln(S.mark,'borrow-royal',.15*L(),1);}
+  if(k==='elf'&&now-S.spiritAt>=1.5){const t=target();if(t){S.spiritAt=now;S.busy=1;const a=API();try{if(a)a.damage(t,B()*.25*L(),{actor:player,type:'magic',source:'class-core'});}catch(e){}S.busy=0;}}
+  if(k==='illusion'&&!S.decoy&&now-S.decoyAt>=20){S.decoyAt=now;S.decoy=true;K.log('替身：準備好了');}
+  if(k==='warrior'&&S.rage>=100&&now>=S.rageUntil){S.rage=0;S.rageUntil=now+6;K.log('血怒：狂怒 6 秒');}
+ }
+ setInterval(()=>{try{tick();}catch(e){}},500);
+ // ---------- 出手 ----------
+ function outgoing(c){
+  const t=c.target;if(S.busy||c.actor!==player||!t||!(c.damage>0))return;const k=ptn(),now=T();let m=1;
+  if(k==='knight'&&S.guardHit){S.guardHit=false;m*=1+.4*L();}
+  if(k==='dark'){let back=false;if(K.freeMode()){const r=K.cells(player,t);if(r&&r.d<=2){const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];const h=N(r.q.heading),[bx,by]=DIRS[h]||[0,1];back=(r.p.x-r.q.x)*bx+(r.p.y-r.q.y)*by<0;}}else{S.dHits++;back=S.dHits%4===0;}
+   if(back){m*=1+.25*L();if(Math.random()<.10*L())m*=1.5;}}
+  if(k==='warrior'&&now<S.rageUntil)m*=1+.2*L();
+  if(k==='dragon'&&c.skillId){const w=S.weak.get(t)||0;if(w>=3){m*=1+.4*L();S.weak.set(t,0);}}
+  c.damage*=m;
+ }
+ // ---------- 被打 ----------
+ function incoming(c){
+  const v=c.actor;if(!K.isTeam(v)||!(c.damage>0))return;const k=ptn();
+  if(k==='knight'&&S.guardArmed&&v===lowest()&&v!==player){S.guardArmed=false;S.guardHit=true;c.damage*=1-Math.min(.9,.5*L());K.log('守護印：替隊友擋下一半');}
+  if(k==='illusion'&&S.decoy&&v===lowest()){S.decoy=false;c.damage=0;const a=API();try{if(a){const st=v.statuses||{};const bad=Object.keys(st).find(x=>st[x]>0&&/poison|burn|scald|bleed|stun|freeze|silence|slow|weaken|disease|blind|curse|magicseal/.test(x));if(bad&&a.removeStatus)a.removeStatus(v,bad);a.shield(v,mhp(v)*.05*L(),{source:'class-core',owner:player});}}catch(e){}K.log('替身：擋下一擊');return;}
+  if(v===player){if(k==='elf')c.damage*=.95;if(k==='warrior'&&T()<S.rageUntil)c.damage*=.9;}
+ }
+ // 12-01 Ping：守護印、血怒的怒氣要真的受到傷害（實際扣到生命）才算
+ function hurtAfter(c){
+  if(c.actor!==player||!(N(c.actualDamage)>0)||c.origin==='reflection')return;const k=ptn(),now=T();
+  if(k==='knight'&&now-S.guardAt>=1){S.guardAt=now;S.guard=Math.min(3,S.guard+1);if(S.guard>=3){S.guard=0;S.guardArmed=true;}}
+  if(k==='warrior')S.rage=Math.min(100,S.rage+1);
+ }
+ // ---------- 命中後 ----------
+ const ELS=['fire','water','wind','earth'];
+ function afterHit(c){
+  const t=c.target;if(S.busy||c.actor!==player||!t||!(c.actualDamage>0)||c.source==='class-core')return;const k=ptn(),b=K.cls();
+  S.hits++;if(b==='elf'&&S.hits%10===0)link('連續命中');
+  if(k==='elf'&&++S.spiritHits%5===0){S.busy=1;const a=API();try{if(a)a.damage(t,B()*.25*L(),{actor:player,type:'magic',source:'class-core'});}catch(e){}S.busy=0;}
+  if(k==='warrior')S.rage=Math.min(100,S.rage+2);
+  if(k==='dragon')S.weak.set(t,Math.min(3,(S.weak.get(t)||0)+1));
+  if(k==='mage'){const e=c.element;if(ELS.indexOf(e)>=0)S.els.add(e);else if(++S.noEle>=6){S.noEle=0;const miss=ELS.find(x=>!S.els.has(x));if(miss)S.els.add(miss);}
+   if(S.els.size>=4){S.els.clear();S.busy=1;for(const m of K.mobs()){try{CC.damage(player,m,B()*1.8*L(),{id:'class-core',name:'元素爆發',plan:{channel:'magic'}},{kind:'magic'});}catch(e){}}S.busy=0;K.log('元素共鳴：爆發');}}
+ }
+ // 血怒：魔力不夠時改扣 3% HP；每次扣 HP 怒氣 +10
+ function beforeCast(c){
+  if(ptn()!=='warrior'||c.actor!==player)return;const need=N(c.mpCost);if(need>0&&N(player.mp)<need&&hp(player)>mhp(player)*.2){c.mpCost=0;const a=API();if(a)a.payHp(player,mhp(player)*.03);}
+ }
+ try{const a=API();if(a&&a.payHp&&!a.payHp.__borrow){const o=a.payHp;a.payHp=function(who){const r=o.apply(this,arguments);try{if(who===player&&on()&&ptn()==='warrior')S.rage=Math.min(100,S.rage+10);}catch(e){}return r;};a.payHp.__borrow=1;}}catch(e){}
+ const orig=CC.event;
+ CC.event=function(name,c){
+  if(!on()||!c)return orig.apply(this,arguments);
+  if(name==='beforeHurt'){const before=N(c.damage);const r=orig.apply(this,arguments);try{if(!c.__brw){c.__brw=1;incoming(c);}}catch(e){}return r;}
+  if(name==='afterHurt'){const r=orig.apply(this,arguments);try{if(!c.__brwAfter){c.__brwAfter=1;hurtAfter(c);}}catch(e){}return r;}
+  if(name==='beforeCast'){try{beforeCast(c);}catch(e){}return orig.apply(this,arguments);}
+  const r=orig.apply(this,arguments);
+  try{if((name==='beforeHit'||name==='beforeSkill')&&!c.__brw){c.__brw=1;outgoing(c);}else if(name==='directHit')afterHit(c);}catch(e){}
+  return r;
+ };
+ CC.__borrow={state:S,partner:ptn,NAME,link:()=>T()<S.linkUntil};
+})(window);

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-f6ebb4cec1c9",
+  "build": "giran-0.8.25-534c079a5020",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1523,13 +1523,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=b9f0e6c921ee",
-      "sha256": "b9f0e6c921ee40131fb1065b66745a0b0b1325eadbf7b9584de085bcf44a2ffe",
+      "url": "afk-siege-crowd.js?v=c9bafef3bcb4",
+      "sha256": "c9bafef3bcb4f0733132a02c2c46fb6042d951025040526a27afe77a0da40915",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=5b70cc95cd0e",
-      "sha256": "5b70cc95cd0eb96e7f2c2882dbab1439a87ae85beeb0dbfd64b54e1e0e19905d",
+      "url": "afk-siege-solo.js?v=89951ae7f9b1",
+      "sha256": "89951ae7f9b140d61187fb94b8e937b2f15d63e41dd5c3c9060da17dfb29c7fd",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "d4b902114cd8c7ca11a39238ca1bb8fe60f15178ea63498dba495239a42cec5e",
+      "sha256": "661f1bdd9633caced515c53d4a6ca7df4538589a17b1f1f5dc74dbcab0490819",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "1f8f6006c3696edab28bf61e6da89a041642449086377f2ef056ad149dcb1abf",
+      "sha256": "75b790c088d0182cacde1892b1d4f2612cf5fb7114614e022614e38c3ace88e2",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2213,8 +2213,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "merged/cast-pace.js?v=c54070ecc88d",
+      "sha256": "c54070ecc88d3251190f178e28fe78b092aab7cc2805bd961144fad5d2a10196",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "merged/clan-rewards.js?v=108ab332bcb5",
       "sha256": "108ab332bcb5bb2dba2b331870306c30a7b7ab07e6bd3d0aee2a89896b4ea971",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "merged/class-borrow.js?v=def2da2243bc",
+      "sha256": "def2da2243bca24e1089fbb205c95a582ae26297c5db4792ea20fde9ddbd24c6",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2233,8 +2243,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-cores.js?v=453d19d5624d",
-      "sha256": "453d19d5624d326f3e6bce214d01108b101a18575aa5ea168abed0ddc3ecdb91",
+      "url": "merged/class-cores.js?v=2da91d1ab4b8",
+      "sha256": "2da91d1ab4b8123dacef41eae25fa82a52e6a1c08474d89ea31a276f81aa2c1b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2245,6 +2255,11 @@
     {
       "url": "merged/class-native.js?v=8ec7cf4ccac5",
       "sha256": "8ec7cf4ccac5a3b7b4ff2cb89180044549edb0d08d7d01b3bd517726c8ec7d9a",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "merged/class-pets.js?v=4b8aa8c4bd9e",
+      "sha256": "4b8aa8c4bd9e23fddb27c2be7fd33c6df9e7d65d536459d8e76380683db69cd1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2563,8 +2578,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/window-exclusive.js?v=d67fa1c850a4",
-      "sha256": "d67fa1c850a41b67b8fe043e72363dd41025b6bbc96b6f263d9218b69a8a8f56",
+      "url": "merged/window-exclusive.js?v=fe4bd5c2acf1",
+      "sha256": "fe4bd5c2acf1fb158cb91e8f3cd145c590f96943a424fe07f8ed781f5f881e0b",
       "type": "text/javascript; charset=utf-8"
     },
     {
