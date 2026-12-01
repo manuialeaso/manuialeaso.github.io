@@ -19,8 +19,10 @@
  *     要靠符文石、卡牌特效、一口氣多喝幾罐、加強喝水回復量撐過去。
  *   ‧相消術：消掉加速、勇水、藍水、慎水、精靈餅乾等增益、封住魔法 2 秒，並且 3 秒內不能喝治癒藥水；
  *     身上有「魔法屏障」時改成擋掉這一次相消術（屏障消失）。
- * 重硬直與「不動」：被箭陣、重擊、衝撞打中會重硬直（攻擊、施法延後 0.6～0.8 秒）；
- *   每次重硬直累積 25 點不動值，滿 100 進入「不動」3 秒，這段時間不會再被打斷。
+ * 重硬直與「霸體」：被箭陣打中僵直 0.6 秒、被重擊打中 1.2 秒（攻擊、施法延後）；
+ *   每次重硬直累積 25 點，滿 100 進入「霸體」3 秒，這段時間不會再被打斷。
+ *   12-01 Ping「僵直看不出來」：被打僵直的瞬間角色往後退半格、身上閃白，頭上冒「僵直！」和暈眩星星；
+ *   進入霸體時身上金色外框、頭上顯示「霸體」3 秒。
  * 獎勵：攻城成功每週一次，守城戰獎勵的一半。守城版目前是練習，沒有獎勵（每週守城戰另有自己的獎勵）。
  * ========================================================================== */
 (function () {
@@ -34,7 +36,7 @@
   var CFG = {
     volleyEvery: 30, volleyEveryDuel: 45, volleyPct: 0.04, volleyStagger: 6,
     cancelEvery: 120, cancelSilence: 20, potSeal: 30,
-    heavyStagger: 8, poisePer: 25, poiseImmune: 30,
+    heavyStagger: 12, poisePer: 25, poiseImmune: 30,
     guardGoal: 30, defGoal: 40, guardSlots: 3, generalK: 1.2,
     ttkGuard: 4, ttkGate: 45, ttkGeneral: 35, ttkElite: 26, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
@@ -90,7 +92,7 @@
     try {
       var SC = W.__afkSiegeCrowd;
       if (SC && SC.spawnCell && W.GiranCombat && GiranCombat.field && run) {
-        var c = m._ssKind === 'gate' ? [33170, 32759] : SC.spawnCell(run.mode);
+        var c = m._ssKind === 'gate' ? (SC.gateCell ? SC.gateCell() : [33151, 32807]) : SC.spawnCell(run.mode);
         m._giranSpawn = { cell: c, home: c };
       }
     } catch (e) {}
@@ -133,8 +135,60 @@
     if (p.cds) p.cds.atkSk = Math.max(0, Number(p.cds.atkSk) || 0) + t;
     if (run) run.staggers++;
     poise.v += CFG.poisePer;
-    if (poise.v >= 100) { poise.v = 0; poise.until = tk() + CFG.poiseImmune; if (run) run.immunes++; log('【不動】撐住了！3 秒內不會再被打斷。'); }
+    var imm = false;
+    if (poise.v >= 100) { poise.v = 0; poise.until = tk() + CFG.poiseImmune; imm = true; if (run) run.immunes++; log('【霸體】撐住了！3 秒內不會再被打斷。'); }
+    stunFx(t, imm);
     return true;
+  };
+  // ── 僵直、霸體的畫面（自由模式的戰場上才有；快轉時不畫）──
+  var fxCss = function () {
+    if (document.getElementById('afk-ss-stun-css')) return;
+    var st = document.createElement('style'); st.id = 'afk-ss-stun-css';
+    st.textContent = '.ss-stun{position:absolute;left:0;top:0;z-index:70;pointer-events:none;text-align:center;width:80px;font:900 15px/1.1 sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #ef4444,1px 1px 0 #000}'
+      + '.ss-stun .st{display:block;font-size:13px;color:#fde047;letter-spacing:6px;animation:ssStar .5s linear infinite}'
+      + '.ss-stun.poise{color:#fde68a;font-size:16px;text-shadow:0 0 3px #000,0 0 8px #f59e0b,1px 1px 0 #000}'
+      + '@keyframes ssStar{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}'
+      + '#player-morph-sprite.ss-poise{filter:drop-shadow(0 0 2px #facc15) drop-shadow(0 0 4px #f59e0b) drop-shadow(0 0 7px #fbbf24) !important}';
+    document.head.appendChild(st);
+  };
+  var fxLabels = [], fxRaf = 0;
+  var fxTrack = function () {
+    fxRaf = 0;
+    var f = W.GiranCombat && GiranCombat.field, L = f && f.point && f.point(P()), t = performance.now();
+    for (var i = fxLabels.length - 1; i >= 0; i--) {
+      var o = fxLabels[i];
+      if (t >= o.end || !L) { o.el.remove(); fxLabels.splice(i, 1); continue; }
+      try { var q = f.terrain.project(L.fx != null ? L.fx : L.x, L.fy != null ? L.fy : L.y); o.el.style.translate = Math.round(q[0] - 40) + 'px ' + Math.round(q[1] - o.up) + 'px'; } catch (e) {}
+    }
+    if (fxLabels.length) fxRaf = requestAnimationFrame(fxTrack);
+  };
+  var fxLabel = function (html, cls, ms, up) {
+    var bv = document.getElementById('battle-view'); if (!bv) return;
+    fxLabels.forEach(function (o) { if (o.cls === cls) o.end = 0; });   // 同一種只留最新的
+    var el = document.createElement('div'); el.className = 'ss-stun ' + cls; el.innerHTML = html; bv.appendChild(el);
+    fxLabels.push({ el: el, cls: cls, end: performance.now() + ms, up: up });
+    if (!fxRaf) fxRaf = requestAnimationFrame(fxTrack);
+  };
+  var poiseTimer = 0;
+  var stunFx = function (t, imm) {
+    try {
+      if (S().ff || !run) return;
+      var f = W.GiranCombat && GiranCombat.field, el = document.getElementById('player-morph-sprite');
+      if (!f || !el || !el.animate) return;
+      fxCss();
+      var ms = t * 100, dir = run.mode === 'def' ? -1 : 1;   // 攻城：箭從城牆（北邊）來 → 往南退；守城反過來
+      // 往後退半格（等角地圖半格＝右 12、下 6 像素）再站回來
+      el.animate([{ marginLeft: '0px', marginBottom: '0px' }, { marginLeft: 12 * dir + 'px', marginBottom: -6 * dir + 'px', offset: 0.2 },
+        { marginLeft: 12 * dir + 'px', marginBottom: -6 * dir + 'px', offset: 0.75 }, { marginLeft: '0px', marginBottom: '0px' }], { duration: ms + 150, easing: 'ease-out' });
+      // 閃白
+      el.animate([{ filter: 'brightness(3) saturate(0)' }, { filter: 'brightness(1.6) saturate(.4)', offset: 0.4 }, { filter: 'none' }], { duration: 260 });
+      fxLabel('僵直！<span class="st">★★★</span>', 'stun', ms + 150, 150);
+      if (imm) {
+        el.classList.add('ss-poise'); clearTimeout(poiseTimer);
+        poiseTimer = setTimeout(function () { try { el.classList.remove('ss-poise'); } catch (e) {} }, CFG.poiseImmune * 100);
+        fxLabel('霸體', 'poise', CFG.poiseImmune * 100, 178);
+      }
+    } catch (e) {}
   };
   var flash = function (c) { try { if (S().ff) return; var bv = document.getElementById('battle-view'); if (bv && bv.animate) bv.animate([{ boxShadow: 'inset 0 0 60px ' + c }, { boxShadow: 'inset 0 0 0 transparent' }], { duration: 350 }); } catch (e) {} };
   var hurt = function (pct, tag, color, st) {

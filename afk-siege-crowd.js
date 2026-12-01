@@ -1,13 +1,14 @@
 ﻿'use strict';
 // 12-01 Ping：一夫萬敵（自由模式）的戰場氣氛——兩軍混戰、妖精箭陣、血盟徽章。
 //   ・盟軍（玩家職業的騎士、戰士、妖精…）和守軍（黑暗妖精）在城門前兩側互砍：有攻擊動作、會倒下、過幾秒補人。
-//   ・攻城：妖精箭陣站在肯特城牆上，守軍堵在城門前；城門倒了才衝得上去砍箭陣（點一下弓手＝衝過去）。
-//     守城反過來：你守在門前平台，我方弓手在城牆上，敵方箭陣在南邊空地，衝出去就砍得到。
+//   ・攻城（外城門）：妖精箭陣站在外城牆上和門洞後面，守軍堵在門洞口；城門倒了才衝得進門砍箭陣（點一下弓手＝衝過去）。
+//     守城反過來：你守在門洞口一夫當關，我方弓手在城牆上，攻城軍在城外空地壓上來，後面是他們的箭陣。
+//   ・人數：電腦約 70 人（箭陣 16、守軍 25、盟軍 30），手機減半。倒下的人身體留 2 秒，後排再補一個人上來。
 //   ・弓手站著不動像木樁。箭雨就是他們射的；
 //     每砍倒 1 名回 2% 生命；箭陣人越少，箭雨越輕（全滅時只剩 4 成）。每 30 秒補 1 名弓手。
 //   ・我方弓手在後排跟箭陣互射，偶爾射倒一名。
 //   ・頭上有血盟徽章：我方是自己血盟的字，敵方是「守」（守城時敵方是「攻」）。
-//   ・背景軍隊不能選取、不會打你、不算擊殺。手機人數減半。只在自由模式出現。
+//   ・背景軍隊不能選取、不會打你、不算擊殺。只在自由模式出現。
 (function (W) {
   if (W.__afkSiegeCrowd) return;
   var SS = function () { return W.__afkSiegeSolo; };
@@ -23,7 +24,7 @@
   var ALLY_ARCH = ['玩家男妖精', '玩家女妖精'];
   var FOE_MELEE = ['黑暗妖精士兵', '黑暗妖精警衛(矛)', '黑暗妖精殘兵(劍)', '黑暗妖精殘兵(雙手劍)', '黑暗妖精巡守'];
   var FOE_ARCH = ['黑暗妖精殘兵(弓)', '黑暗妖精警衛(十字弓)'];
-  var ARCH_HEAL = 0.02, ARCH_HP = 3, ARCH_RESPAWN = 30000, MELEE_RESPAWN = [4000, 7000];
+  var ARCH_HEAL = 0.02, ARCH_HP = 3, ARCH_RESPAWN = 30000, MELEE_RESPAWN = [2600, 4200], BODY_MS = 2000, FADE_MS = 600, REINF_MS = 1100;
 
   var S = null;   // 這一場的狀態
   var P = function () { try { return typeof player !== 'undefined' ? player : null; } catch (e) { return null; } };
@@ -91,7 +92,11 @@
       }
     } else u.back = now() + rnd(MELEE_RESPAWN[0], MELEE_RESPAWN[1]);
   }
-  function revive(u) { u.dead = false; u.hp = u.role === 'archer' ? ARCH_HP : 1; u.node.style.opacity = ''; u.badge.style.display = ''; setPose(u, 'idle'); }
+  // 倒下的人身體留 2 秒，之後從後排補一個人上來（從後方 3 格滑到原本的位置）
+  function revive(u) {
+    u.dead = false; u.hp = u.role === 'archer' ? ARCH_HP : 1; u.node.style.opacity = ''; u.badge.style.display = ''; setPose(u, 'idle');
+    if (u.role === 'melee' && S && S.front) { var dir = u.cell[1] >= S.front ? 1 : -1; u.slide = { from: [u.cell[0], u.cell[1] + dir * 3], t0: now() }; u.next = now() + REINF_MS; }
+  }
   function aliveArch() { return S ? S.foeArch.filter(function (u) { return !u.dead; }).length : 0; }
   function say(t) { try { if (typeof logCombat === 'function') logCombat('<span class="text-amber-300">' + t + '</span>', 'player-heavy'); } catch (e) {} }
 
@@ -103,68 +108,78 @@
   function posOf(u) { return { cell: u.cell, up: 52 }; }
   function playerPos() { var f = field(), L = f && f.point(P()); return L ? { cell: [L.x, L.y], up: 48 } : null; }
 
-  // ── 肯特城外門的站位（世界座標）：城牆在北邊（y 較小），城門在 (33170, 32758)，門前平台 (33168～33172, 32760～32761)
-  //   攻城：箭陣站在城牆上，守軍堵在門前平台，你從南邊打上去；城門倒了才衝得上去砍箭陣。
-  //   守城：反過來——你站在門前平台一夫當關，我方弓手在城牆上，敵方箭陣在南邊的空地，衝出去就砍得到。
-  var KENT = { door: [33170, 32758], landing: [33170, 32761],
-    wall: [33166, 33173, 33164, 33175, 33162, 33177, 33167, 33172, 33165, 33174, 33163, 33176], wallY: 32757 };
-  function line(xs, y) { return xs.map(function (x) { return [x, y]; }); }
-  // 方陣：以城門在畫面上的位置為準（cx, cy＝中心位移 px），cols×rows，間距 dx, dy
-  function block(cx, cy, cols, rows, dx, dy) { var o = []; for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) o.push([cx + (c - (cols - 1) / 2) * dx + (r % 2 ? dx / 2 : 0), cy + r * dy]); return o; }
+  // ── 12-01 Ping：戰場改到肯特「外城門」（南側城牆，門洞 x 33150～33153、牆在 y 32805～32806，兩側是門樓）。
+  //   攻城：你在城外（南邊），守軍堵在門洞口，妖精箭陣站在外城牆上和門洞後面往外射；城門倒了才衝得進門砍箭陣。
+  //   守城：反過來——你站在門洞口一夫當關，我方弓手在城牆上；攻城軍在城外空地壓上來，後面是他們的箭陣。
+  var GATE = { door: [33151, 32806], gateMob: [33151, 32807], wallY: 32805,
+    wallXs: [33148, 33155, 33146, 33157, 33144, 33159, 33142, 33161, 33140, 33163, 33138, 33165, 33136, 33167, 33134, 33169],
+    behind: [[33150, 32802], [33152, 32802], [33149, 32801], [33153, 32801], [33151, 32800], [33148, 32800]] };
+  var KENT = { door: GATE.door, landing: [33151, 32810] };   // 舊名留著（別的檔案可能還在讀）
+  // 一塊矩形站位，離城門中線近的排前面
+  function rect(x0, x1, y0, y1, step) {
+    var o = []; step = step || 1;
+    for (var y = y0; y <= y1; y++) for (var x = x0 + ((y - y0) % 2 && step > 1 ? 1 : 0); x <= x1; x += step) o.push([x, y]);
+    return o.sort(function (a, b) { return (Math.abs(a[0] - GATE.door[0]) - Math.abs(b[0] - GATE.door[0])) || (a[1] - b[1]); });
+  }
+  function wallLine(n) { return GATE.wallXs.slice(0, n).map(function (x) { return [x, GATE.wallY]; }); }
   function layout(def, half) {
     var k = half ? 0.5 : 1, n = function (x) { return Math.max(2, Math.round(x * k)); };
-    var wall = line(KENT.wall.slice(0, n(12)), KENT.wallY);
-    if (!def) return {   // 攻城：箭陣在城門兩側城牆上；守軍堵在台階前；盟軍方陣在後面壓上來
-      foeArch: wall, foeArchFlip: false,
-      foeMelee: block(0, 92, 7, 2, 30, 22).slice(0, n(14)), foeFlip: false,
-      allyMelee: block(0, 236, 7, 2, 30, 22).slice(0, n(14)), allyFlip: true,
-      allyArch: block(0, 300, 6, 1, 34, 0).slice(0, n(6)), allyArchFlip: true,
-      start: [0, 170] };
-    return {   // 守城：你守台階；我方弓手在城牆；攻城軍方陣擠在門前，後面是他們的箭陣
-      allyArch: wall, allyArchFlip: false,
-      allyMelee: block(0, 84, 8, 1, 30, 0).filter(function (q) { return Math.abs(q[0]) > 50; }).slice(0, n(6)), allyFlip: false,
-      foeMelee: block(0, 196, 7, 3, 30, 22).slice(0, n(18)), foeFlip: true,
-      foeArch: block(0, 292, 6, 2, 34, 22).slice(0, n(11)), foeArchFlip: true,
-      start: KENT.landing };
+    var arch = wallLine(n(12)).concat(GATE.behind.slice(0, n(4)));   // 城牆上 12＋門洞後 4（手機減半）
+    if (!def) return {   // 攻城：約 70 人＝箭陣 16、守軍 25、盟軍 30（近戰 24＋弓手 6）
+      foeArch: arch, foeArchFlip: false, foeArchFixed: true,
+      foeMelee: rect(33141, 33161, 32811, 32813).slice(0, n(25)), foeFlip: false,
+      allyMelee: rect(33140, 33162, 32815, 32817).slice(0, n(24)), allyFlip: true,
+      allyArch: rect(33142, 33160, 32821, 32821, 2).slice(0, n(6)), allyArchFlip: true,
+      start: [33151, 32814], front: 32814 };
+    return {   // 守城：你守門洞口；我方弓手在城牆、門洞後；攻城軍壓在門前，後面是他們的箭陣
+      allyArch: arch, allyArchFlip: false, allyArchFixed: true,
+      allyMelee: [[33148, 32810], [33154, 32810], [33147, 32811], [33155, 32811], [33149, 32811], [33153, 32811], [33146, 32812], [33156, 32812], [33145, 32811], [33157, 32811]].slice(0, n(10)), allyFlip: false,
+      foeMelee: rect(33141, 33161, 32814, 32816).slice(0, n(25)), foeFlip: true,
+      foeArch: rect(33141, 33161, 32822, 32823, 2).slice(0, n(16)), foeArchFlip: true,
+      start: [33151, 32810], front: 32812 };
   }
-  // 螢幕位移（相對城門）→ 最近、還沒被用掉的可走格
-  function cellsAt(targets, f, used, avoid) {
-    var t = f.terrain, g = t.project(KENT.door[0], KENT.door[1]), floor = f.board.floor || [], out = [];
-    var proj = floor.map(function (c) { var p = t.project(c[0], c[1]); return [c, p[0] - g[0], p[1] - g[1]]; });
-    var av = avoid ? t.project(avoid[0], avoid[1]) : null;
-    targets.forEach(function (tg) {
-      var best = null, bd = 40 * 40;
-      for (var i = 0; i < proj.length; i++) {
-        var q = proj[i], key = q[0][0] + ',' + q[0][1]; if (used[key]) continue;
-        if (av && Math.abs(q[1] + g[0] - av[0]) < 46 && Math.abs(q[2] + g[1] - av[1]) < 34) continue;   // 隊長腳下留空
-        var dx = q[1] - tg[0], dy = q[2] - tg[1], d = dx * dx + dy * dy;
-        if (d < bd) { bd = d; best = q[0]; }
-      }
-      if (best) { used[best[0] + ',' + best[1]] = 1; out.push(best); }
+  function world() { var f = field(); return f && f.terrain && f.terrain.world; }
+  function walkable(x, y) {
+    var w = world(); if (!w || !w.map || !w.map.d) return true;
+    var d = w.map.d; try { return !!w.pass(x - d.gameX0, y - d.gameY0); } catch (e) { return true; }
+  }
+  // 站位格：走得到、沒被用掉；擋到就往旁邊 2 格內找
+  function snap(c, used) {
+    for (var r = 0; r <= 2; r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      var x = c[0] + dx, y = c[1] + dy, key = x + ',' + y;
+      if (!used[key] && walkable(x, y)) { used[key] = 1; return [x, y]; }
+    }
+    return null;
+  }
+  function cellsAt(targets, f, used, avoid, fixed) {
+    var out = [];
+    targets.forEach(function (c) {
+      if (avoid && Math.max(Math.abs(c[0] - avoid[0]), Math.abs(c[1] - avoid[1])) <= 1) return;   // 隊長身邊留空
+      if (fixed) { var key = c[0] + ',' + c[1]; if (!used[key]) { used[key] = 1; out.push(c.slice()); } return; }   // 城牆上的弓手：站在牆頭
+      var q = snap(c, used); if (q) out.push(q);
     });
     return out;
   }
-  // 真正會打你的敵人從哪裡冒出來：攻城＝門前平台（堵門的守軍）；守城＝南邊空地（衝上來的攻城軍）
+  // 真正會打你的敵人從哪裡冒出來：攻城＝門洞口（堵門的守軍）；守城＝門前空地（衝上來的攻城軍）
   function spawnCell(mode) {
-    // 畫面位移 → 地圖格（等角：+x＝右上、+y＝右下）：守城從攻城軍方陣前面衝上來，攻城就堵在台階前
-    var sx = (Math.random() - 0.5) * 120, sy = mode === 'def' ? 170 + Math.random() * 30 : 80 + Math.random() * 20;
-    var a = (sx / 24 - sy / 12) / 2, b = (sx / 24 + sy / 12) / 2;
-    var c = [Math.round(KENT.door[0] + a), Math.round(KENT.door[1] + b)];
-    return c;
+    var x = GATE.door[0] - 2 + Math.floor(Math.random() * 5), y = mode === 'def' ? 32813 + Math.floor(Math.random() * 2) : 32811 + Math.floor(Math.random() * 2);
+    for (var i = 0; i < 6 && !walkable(x, y); i++) x += (x < GATE.door[0] ? 1 : -1);
+    return [x, y];
   }
+  function gateCell() { return GATE.gateMob.slice(); }
   function build() {
     var f = field(); if (!f) return false;
     css();
     var half = mobile(), r = SS().run, def = r && r.mode === 'def', L = layout(def, half);
     S = { built: true, mode: r && r.mode, units: [], foeArch: [], allyArch: [], melee: [], arrows: [], archDead: 0, cut: 0,
       allyMark: clanChar(), foeMark: def ? '攻' : '守', nextArchBack: now() + ARCH_RESPAWN, nextAllyShot: now() + 1500, nextFoeShot: now() + 2200,
-      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false };
+      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false, front: L.front };
     // 隊長站位：守城＝台階；攻城＝盟軍方陣前面
-    var start = L.start.length === 2 && L.start[0] > 30000 ? L.start : (cellsAt([L.start], f, {}, null)[0] || KENT.landing);
+    var start = L.start.slice();
     try { if (f.relocate) f.relocate(start.slice()); } catch (e) {}
     var add = function (cells, side, role, names, flip, list) { cells.forEach(function (c) { var u = makeUnit(side, role, pick(names), c, flip); if (u) { list.push(u); S.units.push(u); } }); };
     // 城牆上的弓手直接放（固定格）；地上的方陣要等換位後的可走格算好（下一幀）再放
-    if (def) add(L.allyArch, 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); else add(L.foeArch, 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch);
     S.pending = { L: L, def: def, start: start, add: add, tries: 0 };
     S.maxArch = S.foeArch.length || 1;
     return true;
@@ -172,11 +187,14 @@
   function placeGround() {
     var q = S && S.pending, f = field(); if (!q || !f) return;
     var floor = f.board && f.board.floor || [];
-    if (floor.length < 60 && ++q.tries < 40) return;   // 可走格還沒算好，等下一次
+    var w = world(), d = w && w.map && w.map.d;
+    var ok = d && w.regionAt && [[GATE.door[0], 32814], [GATE.door[0], 32822]].every(function (c) { var r = w.regionAt(c[0] - d.gameX0, c[1] - d.gameY0); return r && r.ready; });
+    if (!ok && ++q.tries < 40) return;   // 城門一帶的地形還沒載好，等下一次
     S.pending = null;
     var L = q.L, used = {}; used[q.start[0] + ',' + q.start[1]] = 1;
-    if (q.def) q.add(cellsAt(L.foeArch, f, used, q.start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch);
-    else q.add(cellsAt(L.allyArch, f, used, q.start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch);
+    used[GATE.gateMob[0] + ',' + GATE.gateMob[1]] = 1;
+    if (q.def) { q.add(cellsAt(L.allyArch, f, used, null, true), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); q.add(cellsAt(L.foeArch, f, used, q.start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch); }
+    else { q.add(cellsAt(L.foeArch, f, used, null, true), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch); q.add(cellsAt(L.allyArch, f, used, q.start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); }
     q.add(cellsAt(L.foeMelee, f, used, q.start), 'foe', 'melee', FOE_MELEE, L.foeFlip, S.melee);
     q.add(cellsAt(L.allyMelee, f, used, q.start), 'ally', 'melee', ALLY_MELEE, L.allyFlip, S.melee);
     S.maxArch = S.foeArch.length || 1;
@@ -206,13 +224,15 @@
       }
       if (u.dead) {
         var gone = tn - u.deadAt;
-        if (gone > 1600) { var op = Math.max(0, 1 - (gone - 1600) / 800); u.node.style.opacity = String(op); u.badge.style.display = op > 0 ? '' : 'none'; }
+        if (gone > BODY_MS) { var op = Math.max(0, 1 - (gone - BODY_MS) / FADE_MS); u.node.style.opacity = String(op); u.badge.style.display = op > 0 ? '' : 'none'; }
         if (u.back && tn >= u.back) revive(u);
       } else if (u.st === 'idle' && tn >= u.next) {
-        if (u.role === 'melee') { setPose(u, 'attack'); u.next = tn + rnd(900, 2200); }
+        if (u.role === 'melee') { setPose(u, 'attack'); u.next = tn + rnd(600, 1500); }
         else u.next = tn + rnd(800, 1600);
       }
-      var p = t.project(u.cell[0], u.cell[1]), x = Math.round(p[0]), y = Math.round(p[1]);
+      var cx = u.cell[0], cy = u.cell[1];
+      if (u.slide) { var sk = (tn - u.slide.t0) / REINF_MS; if (sk >= 1) u.slide = null; else { cx = u.slide.from[0] + (cx - u.slide.from[0]) * sk; cy = u.slide.from[1] + (cy - u.slide.from[1]) * sk; } }
+      var p = t.project(cx, cy), x = Math.round(p[0]), y = Math.round(p[1]);
       u.node.style.translate = (x - 48) + 'px ' + (y - 88) + 'px';
       u.node.style.setProperty('z-index', String(4 + Math.max(0, Math.min(60, Math.floor(60 * y / H)))), 'important');
       u.badge.style.translate = (x - 8) + 'px ' + (y - 104) + 'px';
@@ -256,9 +276,9 @@
     }
     // 兩側混戰：偶爾有人倒下（之後補人）
     if (tn >= S.nextClash) {
-      S.nextClash = tn + rnd(600, 1300);
-      var live = S.melee.filter(function (u) { return !u.dead; });
-      if (live.length && Math.random() < 0.35) kill(pick(live)); else if (live.length) setPose(pick(live), 'hurt');
+      S.nextClash = tn + rnd(350, 800);
+      var live = S.melee.filter(function (u) { return !u.dead && !u.slide; });
+      if (live.length && Math.random() < 0.4) kill(pick(live)); else if (live.length) setPose(pick(live), 'hurt');
     }
     // 箭陣補員
     if (tn >= S.nextArchBack) {
@@ -268,7 +288,7 @@
     }
     // 衝進箭陣：隊長貼著弓手就砍得倒（像木樁）
     // 攻城：城門倒了（打到守門將）才衝得上城牆砍箭陣
-    if (!S.gateOpen && r.stage >= 2) { S.gateOpen = true; if (!S.told) { S.told = true; say('城門倒了！衝上城牆，把妖精箭陣砍下來。'); } }
+    if (!S.gateOpen && r.stage >= 2) { S.gateOpen = true; if (!S.told) { S.told = true; say('外城門倒了！衝進門洞，把城牆上和門後的妖精箭陣砍下來。'); } }
     var L = f.point(P()), reach = S.mode === 'def' ? 2 : 5;
     if (L && S.gateOpen && !P().dead && tn - S.lastHit >= 300) {
       for (var i = 0; i < aliveF.length; i++) {
@@ -291,7 +311,11 @@
       if (u.dead) return; var p = f.terrain.project(u.cell[0], u.cell[1]), dx = p[0] - mx, dy = p[1] - 40 - my, d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = u; }
     });
-    if (best && S.gateOpen) { var c = best.cell; setTimeout(function () { try { f.walkTo(S.mode === 'def' ? [c[0], c[1] - 1] : [c[0], 32762]); } catch (er) {} }, 0); }
+    if (best && S.gateOpen) {
+      // 攻城：走到城牆內側（門洞後的空地）去砍；守城：走到箭陣前面
+      var c = best.cell, goal = S.mode === 'def' ? snap([c[0], c[1] - 1], {}) : snap([c[0], Math.min(c[1] - 1, 32802)], {});
+      if (goal) setTimeout(function () { try { f.walkTo(goal); } catch (er) {} }, 0);
+    }
   }, true);
 
   // 開場／收場：看一夫萬敵有沒有在跑、是不是自由模式
@@ -305,6 +329,6 @@
   W.__afkSiegeCrowd = {
     // 箭雨強度：箭陣全員 1 倍，全滅剩 0.4 倍；沒有箭陣（舊版次元畫面）＝1
     volleyMult: function () { if (!S || !S.foeArch.length) return 1; return 0.4 + 0.6 * aliveArch() / S.maxArch; },
-    get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, layout: layout
+    get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, gateCell: gateCell, layout: layout, GATE: GATE
   };
 })(window);
