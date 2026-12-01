@@ -69,6 +69,8 @@
  // ---------- 每 0.5 秒的節拍 ----------
  function tick(){
   if(!on||typeof player==='undefined'||!player||!player.classPath||player.dead)return;const now=T(),c=cls(),n=sch();
+  // 12-01：換流派時，上一個流派留下的層數、怒氣、季節、號令…全部歸零
+  {const r=route();if(P.lastRoute!==r){const was=P.lastRoute;P.lastRoute=r;if(was!=null){Object.assign(P,{stack:0,rage:0,rageUntil:0,burstUntil:0,halfNext:false,lastBack:null,order:null,orderUntil:0,orderAt:0,season:0,seasonAt:0,stars:0,barrierUntil:0,shadow:0,guardFlag:false,phrase:0,phraseAt:0,hits:0,gale:0,galeAt:0});P.elements.clear();P.cl.length=0;P.clones=0;}}}
   // 收割後下一招冷卻減半（自動施放也算）：看冷卻表哪一招剛被設定
   {const cds=player.classPath.cooldowns||{},snap=P.cdSnap||{},dn=Date.now();if(P.halfNext){for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>dn&&cds[k]!==snap[k]){cds[k]=dn+(cds[k]-dn)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}P.cdSnap=Object.assign({},cds);}
   // 王族 號令

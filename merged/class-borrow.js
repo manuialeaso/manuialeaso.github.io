@@ -25,7 +25,10 @@
  const lowest=()=>K.team().filter(live).filter(x=>!x.skId&&!x.form).sort((a,b)=>hp(a)/mhp(a)-hp(b)/mhp(b))[0];
  // ---------- 每 0.5 秒 ----------
  function tick(){
-  if(!on()||player.dead)return;const k=ptn(),now=T();watchBase();
+  if(!on()||player.dead)return;const k=ptn(),now=T();
+  // 12-01：換流派（借來的外職變了）時，借用強項的層數與連動歸零
+  if(S.partner!==k){const was=S.partner;S.partner=k;if(was!==undefined){Object.assign(S,{linkUntil:0,last:{},hits:0,guard:0,guardAt:0,guardArmed:false,guardHit:false,mark:null,markUntil:0,spiritHits:0,noEle:0,dHits:0,rage:0,rageUntil:0,decoy:false});S.els.clear();S.weak=new WeakMap();}}
+  watchBase();
   if(k==='royal'){if(now-S.markAt>=15){const t=target();if(t){S.markAt=now;S.mark=t;S.markUntil=now+6;K.log('集火令：標記 '+(t.n||'目標'));}}
    if(S.mark&&now<S.markUntil&&live(S.mark))K.addVuln(S.mark,'borrow-royal',.15*L(),1);}
   if(k==='elf'&&now-S.spiritAt>=1.5){const t=target();if(t){S.spiritAt=now;S.busy=1;const a=API();try{if(a)a.damage(t,B()*.25*L(),{actor:player,type:'magic',source:'class-core'});}catch(e){}S.busy=0;}}
