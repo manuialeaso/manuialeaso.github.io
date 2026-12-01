@@ -159,7 +159,9 @@
   var availH = function (a) { return Math.max((a || acct()).ms / 3600000, charSumH()); };
   // 11-30 23:36 Ping：封印一次全部解除——12/3 00:00（台北）之前封印的道具，帳號時數（上面的算法）滿 400 小時就全部解除；
   //   12/3 00:00 起才封印的，照每件 500 小時、依序解除
-  var ONCE_DUE = Date.UTC(2026, 11, 2, 16, 0), ONCE_H = 400;
+  // 12-01 12:03 Ping：改回 12/1 00:00（台北）之前封印的全部解除；之後帳號時數滿 400 小時就不再封印任何裝備（封印中的也全部解除）；
+  //   沒滿 400 小時的帳號照舊會封印，封印上寫「帳號目前 X／400 小時」
+  var ONCE_DUE = Date.UTC(2026, 10, 30, 16, 0), ONCE_H = 400;
   var acctSave = function (a) { a.k = acctSig(a); try { localStorage.setItem(ACCT_KEY, JSON.stringify(a)); } catch (e) {} };
   var acctMs = 0;
   var costNow = function (it) {
@@ -170,7 +172,7 @@
   // 帳號時數 a.ms 已經是「掛機打對折」後的時數（Ping 11-11 16:46：掛機時間 ÷ 2）
   var charge = function (x, cost) {
     var need = cost - (Number(x.c) || 0); if (need <= 0 || x.f) return x;
-    var a = acct(); if (a.sh + need > availH(a)) x.f = 1; else { a.sh += need; x.c = cost; acctSave(a); }
+    var a = acct(); if (availH(a) >= ONCE_H) { x.c = cost; x.f = 0; } else if (a.sh + need > availH(a)) x.f = 1; else { a.sh += need; x.c = cost; acctSave(a); }
     x.k = stSig(x); return x;
   };
   var mkStamp = function (cost, free) {
@@ -271,11 +273,12 @@
         mioXs.forEach(function (x) { if (sealedStamp(x)) free(x, SEAL_H.genesis); });
         if (freed) { fixed += freed; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印期滿，封印中的道具（' + freed + ' 件）全部解除了。</span>'); } catch (e) {} }
       }
-      if (availH() >= ONCE_H) {
-        var freed2 = 0, free2 = function (x, cost) { if (!(Number(x.t) < ONCE_DUE)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed2++; };
+      if (availH() >= ONCE_H || Date.now() >= ONCE_DUE) {
+        var all400 = availH() >= ONCE_H;
+        var freed2 = 0, free2 = function (x, cost) { if (!all400 && !(Number(x.t) < ONCE_DUE)) return; x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); freed2++; };
         list.forEach(function (it) { if (it && !it.afkDup && sKind(it.id) && it.acs && sealedStamp(it.acs)) free2(it.acs, costNow(it)); });
         mioXs.forEach(function (x) { if (sealedStamp(x)) free2(x, SEAL_H.genesis); });
-        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印一次解除：帳號遊玩滿 400 小時，12/3 之前封印的道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
+        if (freed2) { fixed += freed2; dueCache.v = null; try { sys('<span class="text-emerald-300 font-bold">封印解除：' + (all400 ? '帳號遊玩滿 400 小時，' : '12/1 之前封印的') + '道具（' + freed2 + ' 件）全部解除了。</span>'); } catch (e) {} }
       }
       var n = 0; list.forEach(function (it) { if (unsealOne(it)) { n++; try { sys('<span class="text-emerald-300">「' + (DB.items[it.id] ? DB.items[it.id].n : it.id) + '」的封印解除了。</span>'); } catch (e) {} } });
       if (n || fixed) { sealCache = new WeakMap(); try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }
@@ -350,7 +353,7 @@
     if (!found && target && target.afkDup) found = { never: '複本' };
     try {
       var D = W.__afkAcSealDue(), tx = target ? target.acs : (mioI >= 0 && p.afkMio && p.afkMio.acg ? p.afkMio.acg[mioI] : null);
-      if (found && !found.never && tx && Number(tx.t) < ONCE_DUE) { var h2 = Math.max(0, ONCE_H - availH()); if (h2 < found.h) return { h: h2 }; }
+      if (found && !found.never) { if (tx && Number(tx.t) < ONCE_DUE) return { h: 0 }; var ah = availH(); return { h: Math.max(0, ONCE_H - ah), acct: ah }; }
       if (found && !found.never && D) {
         if (D.at && (!tx || Number(tx.t) < D.at)) { var hh = Math.max(0, (D.at - Date.now()) / 3600000); if (hh < found.h) found = { h: found.h, t: hh, due: D.at }; }
         else if (D.h != null && D.h < found.h) found = { h: D.h };
@@ -362,7 +365,7 @@
     var mi = mioIdx(item), on = mi >= 0 ? mioSealed(item) : (W.__afkAcSealedItem && W.__afkAcSealedItem(item));
     if (!on) return '';
     var L = null; try { L = mi >= 0 ? sealLeft(null, mi) : sealLeft(item, -1); } catch (e) {}
-    var t = !L ? '' : L.never ? (L.never === '複本' ? '同一件道具出現在兩處，不會自動解除' : '不會自動解除') : L.due != null ? (L.t > 0 ? '約 ' + Math.ceil(L.t).toLocaleString() + ' 小時後（' + (new Date(L.due).getMonth() + 1) + '/' + new Date(L.due).getDate() + ' ' + ('0' + new Date(L.due).getHours()).slice(-2) + ':' + ('0' + new Date(L.due).getMinutes()).slice(-2) + '）自動解除' : '一分鐘內自動解除') : L.h > 0 ? '再遊玩約 ' + Math.ceil(L.h).toLocaleString() + ' 小時自動解除' : '一分鐘內自動解除';
+    var t = !L ? '' : (L.acct != null && L.h > 0) ? '帳號目前 ' + Math.floor(L.acct).toLocaleString() + '／400 小時，滿 400 小時自動解除' : L.never ? (L.never === '複本' ? '同一件道具出現在兩處，不會自動解除' : '不會自動解除') : L.due != null ? (L.t > 0 ? '約 ' + Math.ceil(L.t).toLocaleString() + ' 小時後（' + (new Date(L.due).getMonth() + 1) + '/' + new Date(L.due).getDate() + ' ' + ('0' + new Date(L.due).getHours()).slice(-2) + ':' + ('0' + new Date(L.due).getMinutes()).slice(-2) + '）自動解除' : '一分鐘內自動解除') : L.h > 0 ? '再遊玩約 ' + Math.ceil(L.h).toLocaleString() + ' 小時自動解除' : '一分鐘內自動解除';
     return '<span class="font-bold" style="color:#f87171;border:1px solid #f87171;border-radius:4px;padding:0 6px;margin-right:4px">封印</span>' + (t ? '<span style="color:#fca5a5;font-size:12px">' + t + '</span>' : '') + '<br>';
   };
   W.__afkAcSealTag = sealTagHTML;
