@@ -97,7 +97,7 @@
     var t = data(p); if (!t || !t.n.length) return {};
     var s = t.n.join(',') + '|' + t.j + '|' + t.o.join(','); if (s === sig) return cache;
     var e = {}; t.n.forEach(function (id) { var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; });
-    if (t.j >= 0 && allK(t)) { var c = COMBO[comboKey(t.o)]; if (c) { var m = STAR_MULT[t.j]; for (var k2 in c[2]) e[k2] = (e[k2] || 0) + c[2][k2] * m; } if (t.j >= 3) e.finalDmg = (e.finalDmg || 0) + 2; }
+    if (t.j >= 0 && allK(t)) { var c = COMBO[comboKey(t.o)]; if (c) { var m = STAR_MULT[t.j] * (typeof window.__afkFusionMult === 'function' ? (Number(window.__afkFusionMult()) || 1) : 1);   /* 12-02 巔峰頂點・萬象 */ for (var k2 in c[2]) e[k2] = (e[k2] || 0) + c[2][k2] * m; } if (t.j >= 3) e.finalDmg = (e.finalDmg || 0) + 2; }
     sig = s; cache = e; return e;
   };
   var E = function (k, p) { return N(eff(p)[k]); };

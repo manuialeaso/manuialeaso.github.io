@@ -40,13 +40,39 @@
     minHeavyDef:{name:'寵物・召喚物・守衛 受到的重擊傷害',step:.1,cap:10,need:4000,neg:true},minCritDef:{name:'寵物・召喚物・守衛 受到的爆擊傷害',step:.1,cap:10,need:4000,neg:true},minAntiCrit:{name:'寵物・召喚物・守衛 抗暴',step:.1,cap:10,need:4000,neg:true,unit:' 百分點'},
     cdr3:{name:'施法冷卻 Ⅲ',step:.1,cap:5,need:4000,neg:true},
     // 11-23 Ping：巔峰經驗（只加巔峰經驗）
-    pexp:{name:'巔峰經驗',step:.1,cap:30}
+    pexp:{name:'巔峰經驗',step:.1,cap:30},
+    // 12-02 Ping：巔峰開放到 10000 等（測試裝置；設計稿 claude/paragon10000-design-1202.md、bloodline-alt-1202.md）
+    //   tester：只有測試裝置看得到、點得到；grp：巔峰頁的分組標題；hard：不吃「500 等全部解封」的門檻
+    vein:{name:'命脈・團隊',step:1/65,cap:1,once:65,reqKey:'bloodline',reqPts:65,tester:1,grp:'命脈與星脈'},
+    star:{name:'星脈・單人',step:1/100,cap:1,once:100,reqKey:'vein',reqPts:65,tester:1,grp:'命脈與星脈'},
+    cBase:{name:'職業底效果',step:.1,cap:20,tester:1,grp:'A. 流派核心'},cCore:{name:'流派核心效果',step:.1,cap:20,tester:1,grp:'A. 流派核心'},
+    cSkill:{name:'流派技能傷害',step:.1,cap:10,tester:1,grp:'A. 流派核心'},cChain:{name:'連打 2 下的機率',step:.05,cap:5,unit:' 百分點',tester:1,grp:'A. 流派核心'},
+    cCombo:{name:'雙核共振冷卻',step:.1,cap:10,unit:' 秒',neg:true,tester:1,grp:'A. 流派核心'},cBlood:{name:'血脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心'},
+    cVein:{name:'命脈・星脈效果',step:.1,cap:15,tester:1,grp:'A. 流派核心'},
+    bMix:{name:'混傷共鳴加成',step:.05,cap:5,tester:1,grp:'B. 混傷與屬性'},bVuln:{name:'易傷合計上限',step:.05,cap:10,unit:' 百分點',tester:1,grp:'B. 混傷與屬性'},
+    bEle:{name:'屬性傷害',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性'},bPen:{name:'屬性抗性穿透',step:.2,cap:40,unit:' 點',tester:1,grp:'B. 混傷與屬性'},
+    bWeak:{name:'屬性弱點效果',step:.1,cap:15,tester:1,grp:'B. 混傷與屬性'},bWpnEle:{name:'武器屬性每階加成',step:.01,cap:1,unit:' 百分點',tester:1,grp:'B. 混傷與屬性'},
+    bDot:{name:'中毒＋出血每秒上限',step:.1,cap:10,tester:1,grp:'B. 混傷與屬性'},
+    mStat:{name:'傭兵得到你的能力',step:.02,cap:5,tester:1,grp:'C. 同伴',share:1},mUlt:{name:'傭兵大絕冷卻',step:.1,cap:10,neg:true,tester:1,grp:'C. 同伴',share:1},
+    mChain:{name:'寵物・召喚物・護衛 連打 2 下',step:.05,cap:5,unit:' 百分點',tester:1,grp:'C. 同伴',share:1},mHp:{name:'同伴最大 HP',step:.1,cap:20,tester:1,grp:'C. 同伴',share:1},
+    mCap:{name:'召喚上限',step:.01,cap:2,unit:' 隻',tester:1,grp:'C. 同伴',share:1,floor:1},mRevive:{name:'同伴復活時間',step:.1,cap:15,neg:true,tester:1,grp:'C. 同伴',share:1},
+    rProc:{name:'遺物特效觸發機率',step:.01,cap:2,unit:' 百分點',tester:1,grp:'D. 遺物'},rAsc:{name:'昇華支配效果',step:.1,cap:15,tester:1,grp:'D. 遺物'},
+    rAffix:{name:'第二、第三詞綴效果',step:.1,cap:15,tester:1,grp:'D. 遺物'},rWpn:{name:'武器特效傷害',step:.1,cap:20,tester:1,grp:'D. 遺物'},
+    rSave:{name:'遺物保命效果冷卻',step:.1,cap:20,neg:true,tester:1,grp:'D. 遺物'},
+    xImmortal:{name:'頂點・不朽',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xStop:{name:'頂點・時停',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
+    xAll:{name:'頂點・萬象',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xAura:{name:'頂點・巔峰光環',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
+    shareAll:{name:'共享解放',step:1/100,cap:1,once:100,hard:3000,tester:1,grp:'共享解放（巔峰 3000 等）'}
   };
-  const PMAX=5000;   // 巔峰等級上限（Ping 11-11 12:37：700 → 1000；11-13 03:47：1000 → 3000；11-14 14:39：3000 → 5000）
+  // 12-02 Ping：巔峰超過 500 等，所有項目都可以點（頂點 2000、共享解放 3000 照舊）——測試裝置
+  const tester=()=>typeof globalThis!=='undefined'&&globalThis.__giranTester===true;
+  function need(k){const d=paragon[k];if(!d)return 0;if(d.hard)return d.hard;if(!d.need)return 0;return tester()?Math.min(d.need,500):d.need;}
+  const PMAX_HARD=10000;   // 12-02：存檔檢查以 10000 為準；實際上限一般 5000、測試裝置 10000
+  const pmax=()=>tester()?10000:5000;   // 巔峰等級上限（Ping 11-11 12:37：700 → 1000；11-13 03:47：1000 → 3000；11-14 14:39：3000 → 5000）
   // 每一級要的經驗倍數（Ping 11-13 03:47 甲案）：1～1000 ×1、1001～2000 ×2、2001～2500 ×6、2501～3000 ×24
   // 11-14 14:39：3001～3500 ×36、3501～4000 ×48、4001～4500 ×64、4501～5000 ×96
   // 11-23 Ping：改成均勻遞增、越後面越難：1～1000 ×0.7（−30%），之後 ×0.7×等級÷1000（2000 等 ×1.4、5000 等 ×3.5）
-  function levelMult(lv){lv=lv||1;return lv<=1000?0.7:Math.round(0.7*lv)/1000;}
+  // 12-02：5001 等以後再乘（1＋（等級−5000）÷2000），10000 等 ×24.5
+  function levelMult(lv){lv=lv||1;if(lv<=1000)return 0.7;if(lv<=5000)return Math.round(0.7*lv)/1000;return Math.round(0.7*lv*(1+(lv-5000)/2000))/1000;}
   const integer=n=>Number.isSafeInteger(n)&&n>=0;
   const copy=x=>JSON.parse(JSON.stringify(x));
   function fresh(level){return {v:1,maxLevel:Math.max(1,Math.min(200,Math.floor(Number(level)||1))),unlocked:false,talent:{order:[],nodes:[],j:false},paragon:{level:0,xp:0,points:{}}};}
@@ -73,13 +99,13 @@
   const N0=x=>Number(x)||0;
   function valid(g,rebirth){
     if(!g||g.v!==1||!integer(g.maxLevel)||g.maxLevel<1||g.maxLevel>200||!validTalent(g.talent)||spent(g.talent)>earned(g,rebirth))return false;
-    const p=g.paragon;if(!p||!integer(p.level)||p.level>PMAX||!Number.isFinite(p.xp)||p.xp<0||!p.points||Array.isArray(p.points))return false;
-    return Object.keys(p.points).every(k=>paragon[k]&&integer(p.points[k])&&p.points[k]<=Math.min(PMAX,Math.ceil(paragon[k].cap/paragon[k].step))&&(!p.points[k]||!paragon[k].need||p.level>=paragon[k].need)&&(!p.points[k]||!paragon[k].reqKey||N0(p.points[paragon[k].reqKey])>=paragon[k].reqPts))&&Object.values(p.points).reduce((a,b)=>a+b,0)<=p.level;
+    const p=g.paragon;if(!p||!integer(p.level)||p.level>PMAX_HARD||!Number.isFinite(p.xp)||p.xp<0||!p.points||Array.isArray(p.points))return false;
+    return Object.keys(p.points).every(k=>paragon[k]&&integer(p.points[k])&&p.points[k]<=Math.min(PMAX_HARD,Math.ceil(paragon[k].cap/paragon[k].step-1e-9))&&(!p.points[k]||p.level>=Math.min(paragon[k].hard||paragon[k].need||0,paragon[k].hard?paragon[k].hard:500))&&(!p.points[k]||!paragon[k].reqKey||N0(p.points[paragon[k].reqKey])>=paragon[k].reqPts))&&Object.values(p.points).reduce((a,b)=>a+b,0)<=p.level;
   }
-  function value(g,k){const d=paragon[k];if(!d||d.need&&g.paragon.level<d.need)return 0;return Math.min(d.cap,Math.round((g.paragon.points[k]||0)*d.step*1000)/1000);}
+  function value(g,k){const d=paragon[k];if(!d||g.paragon.level<need(k)||d.tester&&!tester())return 0;const v=Math.min(d.cap,Math.round((g.paragon.points[k]||0)*d.step*1000)/1000);return d.floor?Math.floor(v):v;}
   function xpCost(rebirth,e100,lv){if(!Number.isSafeInteger(e100)||e100<=0)throw Error('E100 無效');return Math.round(e100*(rebirth>=2?3:2)*levelMult(lv||1));}
   function gain(g,amount,rebirth,level,e100){
-    if(rebirth<1||level<100||g.paragon.level>=PMAX||!Number.isFinite(amount)||amount<=0)return 0;
+    const PMAX=pmax();if(rebirth<1||level<100||g.paragon.level>=PMAX||!Number.isFinite(amount)||amount<=0)return 0;
     const p=g.paragon;let total=p.xp+amount,n=0;
     while(p.level<PMAX){const cost=xpCost(rebirth,e100,p.level+1);if(total<cost)break;total-=cost;p.level++;n++;}
     p.xp=p.level===PMAX?0:total;return n;
@@ -88,5 +114,5 @@
   function movement(g){const t=g.talent,e=talentEffects(t),n=['movement.N3.1','movement.N3.2'].filter(id=>t.nodes.includes(id)).length;return {speed:(e.speed||0)+n*10+value(g,'movement'),weight:(e.weight||0)+n*3,shortcut:t.nodes.includes('movement.N3.3'),killSpeed:e.killSpeed||0,core:complete(t,'movement','K')};}
   function dayKey(now){return new Date(now+8*3600000).toISOString().slice(0,10);}
   function quota(saved,now){const day=dayKey(now);if(!saved)return {day,used:0};if(saved.day>day)throw Error('系統時間早於副本紀錄，請校正時間');if(saved.day!==day)return {day,used:0};if(!Number.isFinite(saved.used)||saved.used<0||saved.used>1800000)throw Error('副本時間紀錄異常');return {...saved};}
-  return {PMAX,levelMult,directions,sections,paragon,fresh,earned,reconcile,node,spent,complete,canAdd,add,validTalent,valid,value,xpCost,gain,trueAmount,movement,dayKey,quota,copy,enhanced,nodeEffects,nodeDescription,talentEffects};
+  return {get PMAX(){return pmax();},PMAX_HARD,need,tester,levelMult,directions,sections,paragon,fresh,earned,reconcile,node,spent,complete,canAdd,add,validTalent,valid,value,xpCost,gain,trueAmount,movement,dayKey,quota,copy,enhanced,nodeEffects,nodeDescription,talentEffects};
 });
