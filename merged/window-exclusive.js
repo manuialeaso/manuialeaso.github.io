@@ -1,38 +1,46 @@
-'use strict';
-// 12-01 Ping：電腦版自由模式，視窗會疊在一起（血盟／功能視窗和 NPC 互動視窗：攻城、黑市…同時開著，互相蓋住）。
-//   規則：兩種浮動視窗同一時間只留一個——後開的留下，先開的自動關掉。
-//   只在兩者都是浮動視窗（position: fixed）時處理；舊版次元的互動區是畫面的一部分，不受影響。
+﻿'use strict';
+// 12-01 Ping：電腦版自由模式，視窗會疊在一起（血盟／功能視窗、NPC 互動視窗：攻城、黑市…、遊戲廳、撲克牌桌、共用倉庫同時開著，互相蓋住）。
+//   規則：這幾種浮動視窗同一時間只留一個——後開的留下，先開的自動收起。
+//   遊戲廳、牌桌是「縮成小球」（遊戲進度保留），其他是關閉。
+//   只在電腦版、而且視窗是浮動（position: fixed）時處理；手機版有自己的視窗管理，舊版次元的互動區是畫面的一部分，不受影響。
 (function(W){
   if(W.__afkWinExclusive)return;W.__afkWinExclusive=true;
-  const CON='giran-console',IT='town-interaction-container';
   const el=id=>document.getElementById(id);
-  const shown=e=>{if(!e||e.hidden)return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
-  const floating=e=>!!e&&getComputedStyle(e).position==='fixed';
-  const close={
-    [CON]:()=>{const b=el('giran-close');if(b)b.click();},
-    [IT]:()=>{try{if(typeof W.closeNpcInteraction==='function')W.closeNpcInteraction();else{const b=el('town-interaction-close');if(b)b.click();}}catch(e){}}
+  const fn=(name,...a)=>{try{if(typeof W[name]==='function'){W[name](...a);return true;}}catch(e){}return false;};
+  const WINS={
+    'giran-console':()=>{const b=el('giran-close');if(b)b.click();},
+    'town-interaction-container':()=>{if(!fn('closeNpcInteraction')){const b=el('town-interaction-close');if(b)b.click();}},
+    'afk-gh-win':()=>{try{const g=W.__afkGameHall;const b=el('afk-gh-win')&&el('afk-gh-win').querySelector('[data-gh="min"]');if(b)b.click();else if(g&&g.close)g.close();}catch(e){}},
+    'afk-pk-win':()=>{try{if(W.__afkPoker&&W.__afkPoker.toBall)W.__afkPoker.toBall();}catch(e){}},
+    'warehouse-window':()=>{fn('closeWarehouseWindow');}
   };
-  const was={[CON]:false,[IT]:false};
-  let busy=false;
+  const IDS=Object.keys(WINS);
+  const mobile=()=>{try{return !!(W.GiranPartyView&&W.GiranPartyView.mobile&&W.GiranPartyView.mobile());}catch(e){return false;}};
+  const shown=e=>{if(!e||e.hidden||e.classList.contains('hidden'))return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+  const floating=e=>!!e&&getComputedStyle(e).position==='fixed';
+  const openedAt={};let seq=0,busy=false;const watched=new Set();
+  let mo=null;
+  function hook(){
+    if(!mo)mo=new MutationObserver(()=>requestAnimationFrame(check));
+    for(const id of IDS){const e=el(id);if(e&&!watched.has(e)){watched.add(e);mo.observe(e,{attributes:true,attributeFilter:['class','style','hidden','data-panel']});}}
+  }
   function check(){
     if(busy)return;busy=true;
     try{
-      const a=el(CON),b=el(IT);const now={[CON]:shown(a),[IT]:shown(b)};
-      if(now[CON]&&now[IT]&&floating(a)&&floating(b)){
-        // 剛打開的那個留下；兩個同時出現時保留互動視窗（通常是從血盟、功能視窗點進去的）
-        const keep=(!was[IT]&&now[IT])?IT:(!was[CON]&&now[CON])?CON:IT;
-        const drop=keep===IT?CON:IT;
-        close[drop]();now[drop]=shown(el(drop));
+      hook();
+      const open=[];const pass=++seq;
+      for(const id of IDS){const e=el(id);const on=shown(e);
+        if(on&&!openedAt[id])openedAt[id]=pass;
+        if(!on)openedAt[id]=0;
+        if(on&&floating(e))open.push(id);}
+      if(open.length>1&&!mobile()){
+        // 最後打開的留下；同一瞬間一起出現時，互動視窗優先（通常是從血盟、功能視窗點進去的）
+        open.sort((a,b)=>(openedAt[b]-openedAt[a])||((b==='town-interaction-container')-(a==='town-interaction-container')));
+        for(const id of open.slice(1)){WINS[id]();if(!shown(el(id)))openedAt[id]=0;}
       }
-      was[CON]=now[CON];was[IT]=now[IT];
     }catch(e){}
     busy=false;
   }
-  function watch(){
-    const a=el(CON),b=el(IT);if(!a||!b)return false;
-    const mo=new MutationObserver(()=>{requestAnimationFrame(check);});
-    [a,b].forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['class','style','hidden','data-panel']}));
-    check();setInterval(check,500);return true;
-  }
-  (function wait(n){if(watch()||n>120)return;setTimeout(()=>wait(n+1),500);})(0);
+  W.__afkWinExclusiveCheck=check;
+  (function start(n){if(el('giran-console')||el('town-interaction-container')||n>120){hook();check();setInterval(check,500);return;}setTimeout(()=>start(n+1),500);})(0);
 })(window);
