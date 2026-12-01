@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-1d3f53d68479",
+  "build": "giran-0.8.25-f6ebb4cec1c9",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1523,13 +1523,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=86eef07b8b11",
-      "sha256": "86eef07b8b11398a80dc90ada9460181a147b95fafd4e7074dab687c3cbad1ee",
+      "url": "afk-siege-crowd.js?v=b9f0e6c921ee",
+      "sha256": "b9f0e6c921ee40131fb1065b66745a0b0b1325eadbf7b9584de085bcf44a2ffe",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=3f9a28752041",
-      "sha256": "3f9a28752041323880669235ecb93d90329c2dbfd348255ce5c782a807000ac5",
+      "url": "afk-siege-solo.js?v=5b70cc95cd0e",
+      "sha256": "5b70cc95cd0eb96e7f2c2882dbab1439a87ae85beeb0dbfd64b54e1e0e19905d",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "9a39ab9df7556ef7b20973dde95eddbb6684ff9423abb8f22d8378abdc37c4a2",
+      "sha256": "d4b902114cd8c7ca11a39238ca1bb8fe60f15178ea63498dba495239a42cec5e",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "a139109d1accd491199cb2b2cf1cf335cfb5b29a243ae2fe37394ac52ab0e91e",
+      "sha256": "1f8f6006c3696edab28bf61e6da89a041642449086377f2ef056ad149dcb1abf",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2563,8 +2563,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/window-exclusive.js?v=bcbf06c169ad",
-      "sha256": "bcbf06c169ad34492d71b149e4148ef3d310a81e166da3976b1aace23904b786",
+      "url": "merged/window-exclusive.js?v=d67fa1c850a4",
+      "sha256": "d67fa1c850a41b67b8fe043e72363dd41025b6bbc96b6f263d9218b69a8a8f56",
       "type": "text/javascript; charset=utf-8"
     },
     {
