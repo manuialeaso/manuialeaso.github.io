@@ -345,7 +345,7 @@
     // 箭雨＝箭陣射的：每次箭雨畫幾支箭飛向你
     if (r.volleys !== S.lastVolleys) {
       S.lastVolleys = r.volleys; var pp = playerPos();
-      aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(6, aliveF.length)).forEach(function (u, i) {
+      aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(mobile() ? 6 : 14, aliveF.length)).forEach(function (u, i) {
         setTimeout(function () { if (S && !u.dead) { setPose(u, 'attack'); triple(u, null, pp); } }, i * 70);
       });
     }
@@ -353,9 +353,9 @@
     var meleeOf = function (side) { return S.melee.filter(function (u) { return u.side === side && !u.dead && !u.slide; }); };
     var salvo = function (shooters, targets, key) {
       if (tn < S[key] || !shooters.length || !targets.length) return;
-      S[key] = tn + rnd(300, 600);
-      if (S.arrows.length > (mobile() ? 30 : 90)) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
-      var n = Math.min(shooters.length, 3 + Math.floor(Math.random() * 4));
+      S[key] = tn + (mobile() ? rnd(300, 600) : rnd(180, 360));
+      if (S.arrows.length > (mobile() ? 36 : 180)) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
+      var n = Math.min(shooters.length, mobile() ? 3 + Math.floor(Math.random() * 3) : 6 + Math.floor(Math.random() * 6));
       shooters.slice().sort(function () { return Math.random() - .5; }).slice(0, n).forEach(function (sh, i) {
         var tg = pick(targets);
         setTimeout(function () {

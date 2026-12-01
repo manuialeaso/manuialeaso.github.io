@@ -50,8 +50,18 @@
     mOpenAtk: 5, mOpenDef: 30, mOpenT: 150,   // 攻城打倒 5 人／守城打倒 30 人 → 開門 15 秒衝進去（衝出去）砍箭陣
     mGateDown: 150, mGateUp: 350, mGateHit: 0.7, mDownT: 50,   // 守城城門：你倒下時每 15 秒 −1%、站著時每 35 秒 +1%（12-01 Ping：只要沒倒下就不該打到城門）
     mCancelEvery: 80,   // 士氣戰：敵方法師每 8 秒對你施放一次相消術（12-01 Ping：要一直被相消術）
-    mTtkAtk: 30, mTtkDef: 8   // 倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
+    mTtkAtk: 30, mTtkDef: 8,   // 倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
+    // ── 士氣戰難度（12-02 Ping：跟守城戰一樣會動態調整，有上下限，可強可弱）──
+    //   等級（帳號共用，攻城、守城分開）：贏 +1、輸 −1（中途離開不算），Lv −3～+5。
+    //   每 +1 級：守軍 HP +30%、傷害 +5%；每 −1 級：守軍 HP −15%、傷害 −8%。
+    //   場內即時調整也有上下限：守軍 HP 在開場的 0.4～4 倍之間；持續壓制最多 ×20。
+    lvMin: -3, lvMax: 5, lvHpUp: 0.3, lvHpDown: 0.15, lvDmgUp: 0.05, lvDmgDown: 0.08, gHpLo: 0.4, gHpHi: 4, dmMaxMor: 20
   };
+  var LVKEY = 'afk_siege_solo_lv_v1';
+  var lvGet = function (mode) { try { var o = JSON.parse(localStorage.getItem(LVKEY) || '{}'); var v = Number(o[mode]) || 0; return Math.max(CFG.lvMin, Math.min(CFG.lvMax, Math.round(v))); } catch (e) { return 0; } };
+  var lvSet = function (mode, v) { try { var o = JSON.parse(localStorage.getItem(LVKEY) || '{}'); o[mode] = Math.max(CFG.lvMin, Math.min(CFG.lvMax, v)); localStorage.setItem(LVKEY, JSON.stringify(o)); } catch (e) {} };
+  var lvMul = function (lv) { return lv >= 0 ? { h: 1 + CFG.lvHpUp * lv, d: 1 + CFG.lvDmgUp * lv } : { h: 1 + CFG.lvHpDown * lv, d: 1 + CFG.lvDmgDown * lv }; };
+  var lvName = function (mode) { return (mode === 'def' ? '守城' : '攻城') + '難度 Lv ' + lvGet(mode) + '（' + CFG.lvMin + '～' + CFG.lvMax + '）'; };
   var ttkG = function () { return run && run.mor ? (run.mode === 'def' ? CFG.mTtkDef : CFG.mTtkAtk) : CFG.ttkGuard; };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
   DB.maps[MAP] = [];
@@ -111,7 +121,7 @@
   var fodder = function () {
     var pn = run.pn, k = 1 + 0.02 * run.kills;
     var tpl = FODDER[Math.floor(Math.random() * FODDER.length)];
-    var hit = Math.max(1, Math.round(pn.hp * CFG.guardHitPct * k * run.pm));
+    var hit = Math.max(1, Math.round(pn.hp * CFG.guardHitPct * k * run.pm * (run.lvD || 1)));
     return mk(tpl, { n: (run.mode === 'def' ? '攻城軍・' : '') + ((DB.mobs[tpl] || {}).n || '守軍'), lv: pn.lv, hp: Math.max(50, Math.round(run.gHp * k)), dmg: [1, Math.max(1, Math.round(hit * 0.4))], db: hit,
       hit: Math.round(pn.hit + pn.lv * 2), ac: 0, er: 0, mr: 0, atkSpd: 1.6, _ssKind: 'guard', _ssMage: tpl === 'de_gate_apprentice' });
   };
@@ -127,7 +137,7 @@
   var CLS_N = { knight: '騎士', royal: '王族', elf: '妖精', mage: '法師', dark: '黑暗妖精', dragon: '龍騎士', illusion: '幻術士', warrior: '戰士' };
   var elite = function (k, name, kind, cls) {
     var pn = panel(); cls = cls || CLS[Math.floor(Math.random() * CLS.length)];
-    var e = Math.max(1, Math.round(pn.hp * CFG.eliteHitPct * k * run.pm));
+    var e = Math.max(1, Math.round(pn.hp * CFG.eliteHitPct * k * run.pm * (run.lvD || 1)));
     var ttk = kind === 'general' ? CFG.ttkGeneral : CFG.ttkElite;
     return mk('troll_' + cls, { n: name || ((run.mode === 'def' ? '攻城精英・' : '守城精英・') + CLS_N[cls]), lv: pn.lv, hp: Math.max(100, Math.round(run.gHp * ttk / CFG.ttkGuard * k * run.eAdj * (run.eCal ? 1 : 20))),
       dmg: [1, Math.max(1, Math.round(e * 0.4))], db: e, hit: Math.round(pn.hit + pn.lv * 3), ac: 0,
@@ -212,7 +222,7 @@
   var hurt = function (pct, tag, color, st) {
     var p = P(); if (!p || p.dead) return 0;
     if (p.hp < (p.mhp || 1) * CFG.burstFloor) pct *= 0.4;   // 快倒的時候箭雨、重擊打輕一點（還是會痛）
-    var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct * Math.min(CFG.burstMax, run.pm)));
+    var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct * Math.min(CFG.burstMax, run.pm) * (run.lvD || 1)));
     p.hp -= dmg; run.taken += dmg;
     var s = st ? stagger(st) : false; flash(color);
     if (p.hp <= 0 && typeof killPlayer === 'function') killPlayer();
@@ -329,6 +339,7 @@
       pm: 1, dm: 1, ema: 1, hot: 0, hotStep: 0, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
       volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false,
       mor: !!mor, morale: mor ? (mode === 'def' ? CFG.mDef0 : CFG.mAtk0) : 0, morT: 0, openKills: 0, openUntil: 0, opens: 0, downUntil: 0, deaths: 0, archKills: 0, endAt: tk() + CFG.mCap };
+    if (mor) { var LV = lvGet(mode), LM = lvMul(LV); run.lv = LV; run.lvD = LM.d; run.gHp *= LM.h; run.gHp0 = run.gHp; }
     if (mor) stow();
     poise.v = 0; poise.until = 0;
     bench();
@@ -377,6 +388,8 @@
     if (r.mor) log((r.mode === 'def' ? '🏰 ' : '⚔ ') + title + '結束：' + (why === 'win' ? (r.mode === 'def' ? '守住了！' : '攻城成功！') : why === 'gate' ? '城門被攻破了。' : why === 'time' ? '30 分鐘到了，沒能' + (r.mode === 'def' ? '撐到士氣 ' + CFG.mDefWin : '把守方士氣打到 0') + '。' : '離開了戰場。')
       + '士氣 ' + r.morale + '，擊倒 ' + r.kills + ' 人、箭陣妖精 ' + r.archKills + ' 名，倒下 ' + r.deaths + ' 次，用時 ' + Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒。');
     else log((r.mode === 'def' ? '🏰 ' : '⚔ ') + title + '結束：' + (why === 'win' ? (r.mode === 'def' ? '守住了！' : '攻城成功！') : why === 'gate' ? '城門被攻破了。' : '止步於「' + N[r.stage] + '」') + (r.stage >= 3 ? '（車輪戰撐過 ' + r.wheel + ' 名）' : '') + '，用時 ' + Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒。');
+    if (r.mor && why !== 'leave') { var lv0 = lvGet(r.mode), lv1 = Math.max(CFG.lvMin, Math.min(CFG.lvMax, lv0 + (why === 'win' ? 1 : -1))); lvSet(r.mode, lv1); res.lv = lv0; res.lvNext = lv1;
+      log((r.mode === 'def' ? '🏰 守城' : '⚔ 攻城') + '難度 Lv ' + lv0 + (lv1 === lv0 ? '（已是' + (lv0 >= CFG.lvMax ? '最高' : '最低') + '）' : ' → 下次 Lv ' + lv1) + '。'); }
     if (why === 'win' && r.mode === 'atk') reward();
     if (mapState.current === MAP) { try { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {} }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
@@ -520,7 +533,7 @@
     var need = r.mode === 'def' ? CFG.mOpenDef : CFG.mOpenAtk;
     var line2 = r.openUntil > t ? '<span style="color:#86efac">⚡ ' + (r.mode === 'def' ? '衝出去' : '衝進城門') + '砍箭陣：剩 ' + Math.ceil((r.openUntil - t) / 10) + ' 秒</span>'
       : (r.mode === 'def' ? '再擊退 ' : '再打倒 ') + Math.max(0, need - r.openKills) + ' 人可' + (r.mode === 'def' ? '衝出去' : '開城門') + '砍箭陣';
-    hudEl.innerHTML = (r.mode === 'def' ? '🏰 我方士氣 ' + r.morale + ' / ' + goal : '⚔ 守方士氣 ' + r.morale) + '　⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss
+    hudEl.innerHTML = (r.mode === 'def' ? '🏰 我方士氣 ' + r.morale + ' / ' + goal : '⚔ 守方士氣 ' + r.morale) + '　⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss + '　<span style="color:#cbd5e1;font-size:11px">Lv ' + (r.lv || 0) + '</span>'
       + (r.mode === 'def' ? '　城門 ' + Math.max(0, Math.round(r.gateHp / CFG.gateMax * 100)) + '%' : '') + (r.downUntil > t ? '　<span style="color:#fca5a5">倒下中</span>' : '') + bar + '<div style="font-size:12px;font-weight:600">' + line2 + '</div>';
   };
 
@@ -560,8 +573,9 @@
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
     run.ema = run.ema * Math.pow(0.98, dt) + hp * (1 - Math.pow(0.98, dt)); run.hpSum += hp * dt; run.hpN += dt;
     // 持續的箭雨壓制（真實傷害）：每 0.1 秒扣最大 HP 0.2%×壓力；壓力每秒依「現在的 HP」調整，讓回血和扣血在三成左右打平
-    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; var e = run.ema; if (e > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (e > 0.6 ? 1.2 : 1.1)); else if (e < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (e < 0.15 ? 0.75 : 0.9)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
+    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; var e = run.ema; if (e > CFG.hpHigh) run.dm = Math.min(run.mor ? CFG.dmMaxMor : CFG.dmMax, run.dm * (e > 0.6 ? 1.2 : 1.1)); else if (e < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (e < 0.15 ? 0.75 : 0.9)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
     if (hp > 0.15) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
+    if (run.gHp0) run.gHp = Math.min(run.gHp0 * CFG.gHpHi, Math.max(run.gHp0 * CFG.gHpLo, run.gHp));   // 守軍 HP 即時調整的上下限
     // 每隻怪每 0.1 秒最多掉「目標擊倒時間 × 0.8」換算的血量（百分比傷害也一樣），打得再快也要打一陣子
     ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? ttkG() : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
       if (!m._ssMin) m._ssMin = Math.round(want * 10 * 0.8);
@@ -655,7 +669,7 @@
     div.className = 'mt-3 w-full afk-ss-box';
     div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="matk">⚔ 單人攻城・一夫萬敵</button>'
       + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="mdef">🏰 單人守城・一夫當關</button></div>'
-      + '<div class="text-xs text-slate-400 mt-1 text-left">士氣戰：限時 30 分鐘，要在自由走動模式。攻城把守方士氣打到 0；守城撐到我方士氣 80。</div>'
+      + '<div class="text-xs text-slate-400 mt-1 text-left">士氣戰：限時 30 分鐘，要在自由走動模式。攻城把守方士氣打到 0；守城撐到我方士氣 80。<br>' + lvName('atk') + '、' + lvName('def') + '：贏了下次 +1 級、輸了 −1 級，每級守軍 HP 與傷害跟著變；場內也會依你的狀況即時調整。</div>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100" data-ss="emblem">🎨 更改我方盟徽</button>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
       + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
@@ -671,8 +685,10 @@
         var el = targetEl || document.getElementById('interaction-content');
         if (tester() && el && !el.querySelector('.afk-ss-box')) {
           var host = el.querySelector('.flex.flex-col') || el;
-          var note = document.createElement('div'); note.className = 'text-slate-300 text-sm w-full'; note.textContent = '或者一個人上場：';
-          host.appendChild(note); host.appendChild(block());
+          // 12-02 Ping：之後正式版一律一個人上場 → 原本帶隊的攻城選項收起來，只留單人攻城／守城
+          Array.prototype.slice.call(host.children).forEach(function (c) { if (c && c.style && !c.classList.contains('afk-ss-box')) c.style.display = 'none'; });
+          var ttl = document.createElement('div'); ttl.className = 'text-amber-200 font-bold text-lg'; ttl.textContent = '⚔ 攻城戰・一個人上場'; host.appendChild(ttl);
+          host.appendChild(block());
         }
       } catch (e) {}
       return r;
