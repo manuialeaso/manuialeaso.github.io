@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-5f96c8bcf38f",
+  "build": "giran-0.8.25-1d3f53d68479",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1133,8 +1133,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-offline.js?v=42212c6e9ece",
-      "sha256": "42212c6e9ece401e658a6bec40a3afd33c6587c45ba794ac756a9fd0771fb013",
+      "url": "afk-offline.js?v=a62f35e8697f",
+      "sha256": "a62f35e8697f6691dcf7145bf924207c49951ad5a8a8e49ae1c0b0677c76cec9",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1523,8 +1523,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege2.js?v=6ed8b79f45e4",
-      "sha256": "6ed8b79f45e470806b9a7233bf9016472e462167e0ecbbe9069a24b66441b057",
+      "url": "afk-siege-crowd.js?v=86eef07b8b11",
+      "sha256": "86eef07b8b11398a80dc90ada9460181a147b95fafd4e7074dab687c3cbad1ee",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-siege-solo.js?v=3f9a28752041",
+      "sha256": "3f9a28752041323880669235ecb93d90329c2dbfd348255ce5c782a807000ac5",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-siege2.js?v=000668843a9d",
+      "sha256": "000668843a9d6e4ece51838505fe4ceb14fb0cbdfbfcdc7843b64ebc3102e998",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1969,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "e662f08a5996542efdec31333e87ad49de853b1cd04a0b0bb4a6646520bab31b",
+      "sha256": "9a39ab9df7556ef7b20973dde95eddbb6684ff9423abb8f22d8378abdc37c4a2",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1979,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "238e6448d9be88e327f6fe5c2666ff65544b3c24399040f128d2197b1be0f0b9",
+      "sha256": "a139109d1accd491199cb2b2cf1cf335cfb5b29a243ae2fe37394ac52ab0e91e",
       "type": "text/html; charset=utf-8"
     },
     {

@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
  * js/offline.js — 離線掛機(核心模組;關閉瀏覽器也能結算掛機收益)
  *
  * 2026-07-10 由外掛 afk-offline.js 移入核心(git mv,歷史保留)。對外相容不變:
@@ -380,6 +380,7 @@
   // 📝 快轉狀態代碼 → 給玩家看的中文。紀錄裡只存代碼,顯示端(離線掛機紀錄／診斷檔)才轉字——
   //   舊紀錄沒有這欄、或代碼是新版才有的,一律回空字串不顯示,不會露出生代碼。
   var FAST_WHY_TEXT = {
+    scaled:         '比例結算：前 10 分鐘實際模擬，其餘時間照這 10 分鐘的收益比例入帳',
     cache:          '快轉：沿用上次量到的統計，連取樣都免了',
     sampled:        '快轉：取樣通過後啟用',
     sampling:       '完整模擬：取樣還沒通過就結算完了',
@@ -639,6 +640,68 @@
     seg.done = function () { undo.forEach(function (f) { try { f(); } catch (e) {} }); undo = []; };
     return seg;
   }
+  // ═══ ⏩ 離線比例結算（玩家 2026-12-01 選 A）═══════════════════════════════
+  //   離線超過 10 分鐘：前 10 分鐘照常逐拍真實模擬，剩下的時間依這 10 分鐘的實際收益「照比例」入帳——
+  //   經驗（隊長、傭兵、寵物、成長經驗）、金幣、掉落物、消耗品用量都照比例；擊殺紀錄也照比例。
+  //   10 分鐘內撞死、中途放棄、隊長命令回村 → 不放大，只算真的跑完的那段。
+  //   攀登、軍王之室、遺忘之島、扭亂時空有「推進／收費」的流程，照舊整段模擬。
+  var SCALE_REAL_TICKS = Math.round(10 * 60 * 1000 / TICK_MS);
+  function scaleExpTot(lv, exp) { var t = exp || 0; for (var i = 1; i < (lv || 1); i++) { var r = getExpReq(i); if (!isFinite(r)) break; t += r; } return t; }
+  function scaleAllies() { try { return (window.GiranPartyView && GiranPartyView.combatAllies && GiranPartyView.combatAllies()) || []; } catch (e) { return []; } }
+  function scaleBegin() {
+    var sc = { pet: 0, growth: 0, allies: [], undo: [] };
+    scaleAllies().forEach(function (a) { if (a) sc.allies.push({ a: a, t: scaleExpTot(a.lv, a.exp) }); });
+    if (typeof window.petsGainExp === 'function') {
+      var pg = window.petsGainExp; window.petsGainExp = function (n) { if (n > 0) sc.pet += n; return pg.apply(this, arguments); };
+      sc.undo.push(function () { window.petsGainExp = pg; });
+    }
+    if (window.LineageGrowth && typeof LineageGrowth.gainXP === 'function') {
+      var LG = window.LineageGrowth, gx = LG.gainXP; LG.gainXP = function (n) { if (n > 0) sc.growth += n; return gx.apply(this, arguments); };
+      sc.undo.push(function () { LG.gainXP = gx; });
+    }
+    return sc;
+  }
+  function scaleStop(sc) { if (!sc) return; sc.undo.forEach(function (f) { try { f(); } catch (e) {} }); sc.undo = []; }
+  function scaleRound(x) { var f = Math.floor(x); return f + (Math.random() < x - f ? 1 : 0); }
+  function scaleApply(sc, before, r) {
+    if (!(r > 0)) return;
+    var now = snapshot();
+    // 金幣
+    var dg = (now.gold || 0) - (before.gold || 0); if (dg > 0) player.gold = (player.gold || 0) + Math.floor(dg * r);
+    // 隊長經驗
+    var dx = scaleExpTot(now.lv, now.exp) - scaleExpTot(before.lv, before.exp);
+    if (dx > 0) { player.exp = (player.exp || 0) + Math.floor(dx * r); try { checkLvUp(); } catch (e) {} }
+    // 傭兵經驗（各自升級）
+    sc.allies.forEach(function (x) {
+      var a = x.a; if (!a) return;
+      var d = scaleExpTot(a.lv, a.exp) - x.t; if (!(d > 0)) return;
+      a.exp = (a.exp || 0) + Math.floor(d * r);
+      var cap = typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100, up = 0;
+      while ((a.lv || 1) < cap && a.exp >= getExpReq(a.lv)) { a.exp -= getExpReq(a.lv); a.lv++; if (a.lv >= 50) a.bonus = (a.bonus || 0) + 1; up++; }
+      if ((a.lv || 1) >= cap) a.exp = 0;
+      if (up > 0) { try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); } catch (e) {} }
+    });
+    // 寵物、成長經驗
+    try { if (sc.pet > 0 && typeof petsGainExp === 'function') petsGainExp(Math.floor(sc.pet * r)); } catch (e) {}
+    try { if (sc.growth > 0 && window.LineageGrowth) LineageGrowth.gainXP(Math.floor(sc.growth * r)); } catch (e) {}
+    // 物品：多出來的照比例再拿；用掉的消耗品照比例再扣（不夠就扣到 0）
+    var ids = {}, k;
+    for (k in before.inv) ids[k] = 1; for (k in now.inv) ids[k] = 1;
+    for (var id in ids) {
+      var d = (now.inv[id] || 0) - (before.inv[id] || 0); if (!d) continue;
+      var n = scaleRound(Math.abs(d) * r); if (n <= 0) continue;
+      if (d > 0) { try { gainItem(id, n, true); } catch (e) {} }
+      else {
+        for (var i = player.inv.length - 1; i >= 0 && n > 0; i--) {
+          var it = player.inv[i]; if (!it || it.id !== id || !(it.cnt > 0)) continue;
+          var t = Math.min(n, it.cnt); it.cnt -= t; n -= t; if (it.cnt <= 0) player.inv.splice(i, 1);
+        }
+      }
+    }
+    // 擊殺紀錄（離線掛機紀錄用）
+    if (killTally) for (var kn in killTally) killTally[kn] = Math.round(killTally[kn] * (1 + r));
+  }
+
   async function runCatchup(totalTicks, withOverlay, huntMap, prePride, preObl, timing) {
     if (catchingUp) return;
     catchingUp = true;
@@ -763,6 +826,10 @@
     }
 
     var before = snapshot();
+    var _scaleFull = totalTicks, _scale = null;
+    if (!isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+      _scale = scaleBegin(); totalTicks = SCALE_REAL_TICKS;   // ⏩ 只真跑前 10 分鐘，剩下照比例（見 scaleApply）
+    }
     if (withOverlay) showOverlay(totalTicks);
 
     // 攀登:逐層記錄收益。segStart=本層起始快照、segFloor=本層樓層;偵測 state.prideFloor 變動(往上爬或結束)就封一段。
@@ -1448,6 +1515,10 @@
       settleDeadMobs();
     }
 
+    scaleStop(_scale);
+    if (_scale && !died && !player.dead && !_runErr && !_abortCatchup && !orderTown && done >= SCALE_REAL_TICKS && _scaleFull > done) {
+      try { scaleApply(_scale, before, (_scaleFull - done) / done); done = _scaleFull; totalTicks = _scaleFull; fastWhy = 'scaled'; } catch (e) { console.warn('[AFK] scale', e); }
+    }
     var after = snapshot();
     var oblEndMap = isObl ? (mapState && mapState.current) : null;   // 落點前先記下旅程實際結束地圖(死亡會被改成村莊,先存起來給摘要用)
     // 攀登:封最後一段(還停在某層 → 用該層;已結束則 segFloor 已是 0,改記在最後到過的真實樓層)
@@ -1709,7 +1780,7 @@
   //   同一段時間快很多，而且有檢查點、結算摘要。欠超過 HANDOVER_MS 就把剩下的時間交給它。
   //   跟關掉遊戲再打開的離線結算同一套規則；不適合快轉的地方（攀登、遺忘之島、時空裂痕、木人場、攻城、
   //   次元裂縫、非狩獵圖、受僱傭兵）照舊由核心逐 tick 補跑。
-  var HANDOVER_MS = 15 * 60 * 1000;
+  var HANDOVER_MS = 10 * 60 * 1000;   // 12-01：配合離線比例結算（超過 10 分鐘＝前 10 分鐘真跑，其餘照比例）
   function handoverMap() {
     try {
       if (!state || !state.running || !player || player.dead) return '';
