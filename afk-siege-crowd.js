@@ -162,14 +162,24 @@
     // 隊長站位：守城＝台階；攻城＝盟軍方陣前面
     var start = L.start.length === 2 && L.start[0] > 30000 ? L.start : (cellsAt([L.start], f, {}, null)[0] || KENT.landing);
     try { if (f.relocate) f.relocate(start.slice()); } catch (e) {}
-    var used = {}; used[start[0] + ',' + start[1]] = 1;
     var add = function (cells, side, role, names, flip, list) { cells.forEach(function (c) { var u = makeUnit(side, role, pick(names), c, flip); if (u) { list.push(u); S.units.push(u); } }); };
-    if (def) { add(L.allyArch, 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); add(cellsAt(L.foeArch, f, used, start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch); }
-    else { add(L.foeArch, 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch); add(cellsAt(L.allyArch, f, used, start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); }
-    add(cellsAt(L.foeMelee, f, used, start), 'foe', 'melee', FOE_MELEE, L.foeFlip, S.melee);
-    add(cellsAt(L.allyMelee, f, used, start), 'ally', 'melee', ALLY_MELEE, L.allyFlip, S.melee);
+    // 城牆上的弓手直接放（固定格）；地上的方陣要等換位後的可走格算好（下一幀）再放
+    if (def) add(L.allyArch, 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch); else add(L.foeArch, 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch);
+    S.pending = { L: L, def: def, start: start, add: add, tries: 0 };
     S.maxArch = S.foeArch.length || 1;
     return true;
+  }
+  function placeGround() {
+    var q = S && S.pending, f = field(); if (!q || !f) return;
+    var floor = f.board && f.board.floor || [];
+    if (floor.length < 60 && ++q.tries < 40) return;   // 可走格還沒算好，等下一次
+    S.pending = null;
+    var L = q.L, used = {}; used[q.start[0] + ',' + q.start[1]] = 1;
+    if (q.def) q.add(cellsAt(L.foeArch, f, used, q.start), 'foe', 'archer', FOE_ARCH, L.foeArchFlip, S.foeArch);
+    else q.add(cellsAt(L.allyArch, f, used, q.start), 'ally', 'archer', ALLY_ARCH, L.allyArchFlip, S.allyArch);
+    q.add(cellsAt(L.foeMelee, f, used, q.start), 'foe', 'melee', FOE_MELEE, L.foeFlip, S.melee);
+    q.add(cellsAt(L.allyMelee, f, used, q.start), 'ally', 'melee', ALLY_MELEE, L.allyFlip, S.melee);
+    S.maxArch = S.foeArch.length || 1;
   }
   function clear() {
     if (!S) return;
@@ -222,6 +232,7 @@
   // 戰況（每 0.3 秒）
   function think() {
     if (!S) return;
+    if (S.pending) { try { placeGround(); } catch (e) {} }
     var r = SS() && SS().run, f = field(), tn = now();
     if (!r || !f) return;
     var aliveF = S.foeArch.filter(function (u) { return !u.dead; }), aliveA = S.allyArch.filter(function (u) { return !u.dead; });

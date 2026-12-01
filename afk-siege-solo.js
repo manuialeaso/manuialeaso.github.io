@@ -79,6 +79,8 @@
     STRIP.forEach(function (k) { delete m[k]; });
     m.exp = 0; m.goldMin = 0; m.goldMax = 0; m.noGold = true; m.regenHp = 0; m.noCharm = true; m.beh = '主動'; m.boss = false;
     Object.assign(m, o || {}); m.curHp = m.hp; m._ss = true; m._ssBornT = tk(); m._ssHp0 = m.hp;
+    // 自由模式的人物圖照原本的怪物名找（名字前面加了「攻城軍・」會找不到圖，變成問號）
+    try { if (!m._giranArt && b.n && typeof ANIM_MANIFEST !== 'undefined' && ANIM_MANIFEST['assets/anim/' + b.n]) m._giranArt = b.n; } catch (e) {}
     return m;
   };
   var place = function (idx, m) {
