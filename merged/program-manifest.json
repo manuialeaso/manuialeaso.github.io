@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-a40a453486c4",
+  "build": "giran-0.8.25-d956b0107e85",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -1528,8 +1528,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=1ebadd28e9c8",
-      "sha256": "1ebadd28e9c80c1da0861d33349ce0ecf086ee007a558ba492093d5ee90afea9",
+      "url": "afk-siege-solo.js?v=53fe9430c17d",
+      "sha256": "53fe9430c17d507370d88a3d6e7a7fd82ce3120fd5f440b8f1284bce74a67795",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "c661c6d50ec1f91142cee76bfd1a21969f0d92a2e3c015596ae367636c23da66",
+      "sha256": "c8a1391bdd2d0f3dcb4f68a849815b9522574abee68d33d1e953612607e390ea",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "237229c5f00d3e01fbf80a3f1f21d65b10ac5f12706226650a5a0c33a6b31a3e",
+      "sha256": "555f74817116acc83304d4f2d83b7eb24fbea7c456f49ceea8d5b2b6c9d5ca03",
       "type": "text/html; charset=utf-8"
     },
     {

@@ -48,7 +48,8 @@
     mDef0: 30, mDefWin: 80, mDefEvery: 100,   // 守城：開場 30，每撐 10 秒 +1（倒下時不漲），到 80 守住
     mAtk0: 100, mAtkEvery: 300, mKill: 2, mArch: 5,   // 攻城：對方開場 100，每 30 秒 −1、殺一人 −2、殺一名箭陣妖精 −5，打到 0 攻下
     mOpenAtk: 5, mOpenDef: 30, mOpenT: 150,   // 攻城打倒 5 人／守城打倒 30 人 → 開門 15 秒衝進去（衝出去）砍箭陣
-    mGateHit: 0.7, mDownT: 50, mTtkAtk: 30, mTtkDef: 8   // 守城城門每個活著的攻城軍每秒削 0.7；倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
+    mGateDown: 150, mGateUp: 350, mGateHit: 0.7, mDownT: 50,   // 守城城門：你倒下時每 15 秒 −1%、站著時每 35 秒 +1%（12-01 Ping：只要沒倒下就不該打到城門）
+    mTtkAtk: 30, mTtkDef: 8   // 倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
   };
   var ttkG = function () { return run && run.mor ? (run.mode === 'def' ? CFG.mTtkDef : CFG.mTtkAtk) : CFG.ttkGuard; };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
@@ -455,7 +456,13 @@
     var r = run;
     if (r.downUntil > t) { var s = S(); s.pDmgTick = Math.min(Number(s.pDmgTick) || 0, -5); if (p.hp < 1) p.hp = 1; }
     else if (r.downUntil) { r.downUntil = 0; p.hp = Math.max(p.hp, Math.round((p.mhp || 1) * 0.5)); log('你爬起來了，繼續打！'); }
-    if (r.mode === 'def') { if (!(r.downUntil > t)) { r.morT += dt; while (run && r.morT >= CFG.mDefEvery) { r.morT -= CFG.mDefEvery; morAdd(1); } } }
+    if (r.mode === 'def') {
+      if (!(r.downUntil > t)) { r.morT += dt; while (run && r.morT >= CFG.mDefEvery) { r.morT -= CFG.mDefEvery; morAdd(1); } }
+      if (!run) return;
+      // 城門：倒下時才會被打（每 15 秒 −1%），站著的時候慢慢修回來（每 35 秒 +1%）
+      if (r.downUntil > t) { r.gDown = (r.gDown || 0) + dt; while (run && r.gDown >= CFG.mGateDown) { r.gDown -= CFG.mGateDown; gateDmg(CFG.gateMax * 0.01, '你倒下時攻城軍衝門'); } }
+      else { r.gUp = (r.gUp || 0) + dt; while (r.gUp >= CFG.mGateUp) { r.gUp -= CFG.mGateUp; r.gateHp = Math.min(CFG.gateMax, r.gateHp + CFG.gateMax * 0.01); } }
+    }
     else { r.morT += dt; while (run && r.morT >= CFG.mAtkEvery) { r.morT -= CFG.mAtkEvery; morAdd(1); } }
     if (!run) return;
     if (r.openUntil && t >= r.openUntil) pushBack();
@@ -483,6 +490,15 @@
       + (r.mode === 'def' ? '　城門 ' + Math.max(0, Math.round(r.gateHp / CFG.gateMax * 100)) + '%' : '') + (r.downUntil > t ? '　<span style="color:#fca5a5">倒下中</span>' : '') + bar + '<div style="font-size:12px;font-weight:600">' + line2 + '</div>';
   };
 
+  // 12-01 Ping「模組有問題」：攻守城的守軍有時被量錯身高（量到很矮），放大 2.5 倍變成巨大馬賽克 → 太大的拉回正常大小
+  var fixScale = function () {
+    (mapState.mobs || []).forEach(function (m) {
+      if (!m || !m._ss || m.uid == null) return;
+      var el = document.querySelector('#battle-view .mob-target[data-uid="' + m.uid + '"]'); if (!el) return;
+      var sc = parseFloat(el.style.getPropertyValue('--dm-figure-scale')) || 0, want = (m._ssKind === 'general' || m._ssKind === 'elite') ? 1.25 : 0.9;
+      if (sc > want + 0.5) el.style.setProperty('--dm-figure-scale', String(want));
+    });
+  };
   // ── 主迴圈（跟遊戲時間走，快轉也對）──
   var lastT = 0;
   var gateDmg = function (n, why) {
@@ -549,7 +565,7 @@
     }
     // 守城：城門耐久、你的箭塔、衝車
     if (run && run.mode === 'def') {
-      if (run.stage <= 1 && t - (run.gateAt || 0) >= 10) { run.gateAt = t; var atk = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length; if (atk) gateDmg(atk * (run.mor ? CFG.mGateHit : CFG.gateHitPerSec), ''); }
+      if (run.stage <= 1 && !run.mor && t - (run.gateAt || 0) >= 10) { run.gateAt = t; var atk = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length; if (atk) gateDmg(atk * (run.mor ? CFG.mGateHit : CFG.gateHitPerSec), ''); }
       if (run && run.stage === 1 && t >= run.nextRam) { run.nextRam = t + CFG.ramEvery; if (ms.some(function (m) { return m && m._ssKind === 'ram'; })) { gateDmg(CFG.ramHit, '衝車撞門'); if (run) { flash('rgba(251,146,60,.5)'); stagger(4); } } }
       if (run && run.stage <= 1 && t >= run.nextTower) {
         run.nextTower = t + CFG.towerEvery;
@@ -558,7 +574,7 @@
       }
     }
     if (run) run.lastHp = p.hp;
-    try { if (run && !S().ff && (t % 5 === 0)) renderMobs(); } catch (e) {}
+    try { if (run && !S().ff && (t % 5 === 0)) { renderMobs(); fixScale(); } } catch (e) {}
   };
   setInterval(function () { try { tick(); } catch (e) { console.warn('[siege-solo]', e); } }, 50);
   if (typeof W.tick === 'function') {
@@ -599,13 +615,33 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { A.assemble(); return A.answer(true); } catch (e) { console.warn('[siege-solo] forceDef', e); return false; }
   };
+  // ── 血盟頁：「新版守城攻城戰」開關（12-01 Ping：打開＝單人攻守城用新版士氣戰，關閉＝舊版四關；原本的守城戰開關不動）──
+  var newVer = function () { var p = P(); return !!(p && p.afkSsMor); };
+  if (typeof W.renderClanTab === 'function') {
+    var oClanTab2 = W.renderClanTab;
+    W.renderClanTab = function () {
+      var r = oClanTab2.apply(this, arguments);
+      try {
+        var div = document.getElementById('tab-clan'), p = P(); if (!div || !p || !tester() || p.classicMode) return r;
+        var old = div.querySelector('#afk-ss-switch'); if (old) old.remove();
+        var on = newVer(), row = document.createElement('div'); row.id = 'afk-ss-switch';
+        row.className = 'mt-2 p-2 rounded border border-sky-700/60 bg-slate-900/70 text-sm text-slate-200 flex flex-wrap items-center gap-2';
+        row.innerHTML = '<span class="text-sky-200 font-bold">⚔ 新版守城攻城戰</span><button type="button" class="px-2 py-1 rounded border ' + (on ? 'border-sky-400 bg-sky-900/60 text-sky-100' : 'border-slate-500 bg-slate-800 text-slate-300') + '">' + (on ? '已開啟（點一下關閉）' : '已關閉（點一下打開）') + '</button>'
+          + '<span class="text-xs text-slate-400">' + (on ? '單人攻城、單人守城改玩新版士氣戰（限時 30 分鐘、要在自由走動模式）。' : '單人攻城、單人守城是舊版四關流程。') + '（測試版）</span>';
+        row.querySelector('button').onclick = function () { p.afkSsMor = !on; try { saveGame(); } catch (e) {} try { W.renderClanTab(); } catch (e) {} };
+        var anchor = div.firstElementChild; if (anchor) anchor.appendChild(row); else div.appendChild(row);
+      } catch (e) {}
+      return r;
+    };
+    try { (0, eval)('renderClanTab = window.renderClanTab'); } catch (e) {}
+  }
   var block = function () {
     var div = document.createElement('div');
     div.className = 'mt-3 w-full afk-ss-box';
-    div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="atk">⚔ 單人攻城・一夫萬敵</button>'
-      + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="def">🏰 單人守城・一夫當關</button></div>'
-      + '<div class="grid grid-cols-2 gap-2 mt-2"><button class="btn py-2 text-sm font-bold bg-rose-950 hover:bg-rose-900 border border-rose-400 text-white" data-ss="matk">⚔ 士氣攻城（30 分鐘）</button>'
-      + '<button class="btn py-2 text-sm font-bold bg-cyan-950 hover:bg-cyan-900 border border-cyan-400 text-white" data-ss="mdef">🏰 士氣守城（30 分鐘）</button></div>'
+    var nv = newVer();
+    div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="' + (nv ? 'matk' : 'atk') + '">⚔ 單人攻城・一夫萬敵' + (nv ? '（新版士氣戰）' : '') + '</button>'
+      + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="' + (nv ? 'mdef' : 'def') + '">🏰 單人守城・一夫當關' + (nv ? '（新版士氣戰）' : '') + '</button></div>'
+      + '<div class="text-xs text-slate-400 mt-1 text-left">' + (nv ? '目前是新版士氣戰（血盟頁「新版守城攻城戰」開關可切回舊版四關）。' : '目前是舊版四關流程（血盟頁打開「新版守城攻城戰」可改玩士氣戰）。') + '</div>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100" data-ss="emblem">🎨 更改我方盟徽</button>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
       + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
