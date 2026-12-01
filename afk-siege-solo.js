@@ -45,18 +45,22 @@
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
   DB.maps[MAP] = [];
   W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]);
-  // 自由模式地形：沿用守城戰（肯特內城城門）與奪回戰（肯特外門）的真實地圖；地形表是第一次進戰場時才建的，這裡先掛上。
+  // 自由模式地形：用肯特城外的真實地圖（城牆、城門、柵欄、旗幟，跟原版攻城戰同一塊地）。
+  //   地形表是第一次進戰場時才建的；這支檔案比地形表先載入，所以等它出現再掛上。
   var ssAreas = null;
   var ssTerrain = function (mode) {
-    try { if (ssAreas) { var a = ssAreas[mode === 'def' ? 'afk_siege2_def' : 'afk_siege2_retake'] || ssAreas.afk_siege2_def; if (a) ssAreas[MAP] = a; } } catch (e) {}
+    try { if (ssAreas) { var a = ssAreas.siege_v2_kent_outer || ssAreas.kent_outer || ssAreas.afk_siege2_def; if (a) ssAreas[MAP] = a; } } catch (e) {}
   };
-  try {
+  (function hookAtlas(n) {
     var TA = W.GiranTerrainAtlas;
-    if (TA && typeof TA.expand === 'function' && !TA.__ssHook) {
+    if (TA && typeof TA.expand === 'function') {
+      if (TA.__ssHook) return;
       var oExpand = TA.expand; TA.__ssHook = true;
       TA.expand = function () { var r = oExpand.apply(this, arguments); try { ssAreas = r && r.areas; ssTerrain(run ? run.mode : 'atk'); } catch (e) {} return r; };
+      return;
     }
-  } catch (e) {}
+    if (n < 2400) setTimeout(function () { hookAtlas(n + 1); }, 25);
+  })(0);
   try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = '一夫萬敵・攻城外門'; } catch (e) {}
   try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '一個人攻城或守城：頂著箭陣與相消術，擊敗守門將或敵軍將領，再撐過車輪戰。'; } catch (e) {}
   var BG = { atk: 'assets/area/siege-v2/肯特城門HD.png', def: 'assets/area/siege-v2/肯特城內HD.png' };
