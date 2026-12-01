@@ -46,7 +46,7 @@
   }
   // 12-01 Ping：左右手的屬性都算——一般攻擊的屬性＝主手（含雙屬性）＋副手。副手是武器用它的屬性；四之牙臂甲用臂甲對應的屬性。
   //   屬性剋制取最有利的那個；「這一下是 X 屬性」的效果（臂甲倍率、追加火傷、餘燼復燃…）主手或副手任一邊有 X 就算。
-  function eleSet(owner, inst) {
+  function eleSet(owner, inst, noGuard) {
     if (!on()) return null;
     var p = P(); if (p && p.classicMode) return null;
     var o = owner || p; if (!o || !o.eq || typeof DB === 'undefined') return null;
@@ -57,8 +57,8 @@
       var off = o.eq.offwpn, od = off && typeof off === 'object' && DB.items[off.id];
       if (od && od.type === 'wpn') { add(od.ele); try { var af = typeof getAttrAffix === 'function' && getAttrAffix(off.attr); if (af) add(af.ele); } catch (e) {} }
       var sh = o.eq.shield, sd = sh && typeof sh === 'object' && DB.items[sh.id];
-      if (sd && sd.eleWpnMult) add(sd.eleWpnMult.ele);
-      if (o.d && o.d.eleWpnMult) add(o.d.eleWpnMult.ele);
+      if (!noGuard && sd && sd.eleWpnMult) add(sd.eleWpnMult.ele);
+      if (!noGuard && o.d && o.d.eleWpnMult) add(o.d.eleWpnMult.ele);
     } catch (e) {}
     return out.length ? out : null;
   }
@@ -76,7 +76,9 @@
   // 這一擊的屬性 ele 是否也算 want（雙屬性武器的 A、B 互相算）
   W.__afkDualEleHas = function (ele, want, owner, inst) {
     if (ele === want) return true;
-    var set = eleSet(owner, inst); if (set && set.indexOf(want) >= 0) return true;
+    // 12-01 Ping：四之牙臂甲自己的「對應屬性武器 ×倍率」只看武器（主手、副手武器），臂甲本身的屬性不算
+    var o2 = owner || P(), guardAsk = !!(o2 && o2.d && o2.d.eleWpnMult && o2.d.eleWpnMult.ele === want);
+    var set = eleSet(owner, inst, guardAsk); if (set && set.indexOf(want) >= 0) return true;
     var pr = pairOf(owner, inst); if (!pr) return false;
     return (ele === pr.a || ele === pr.b) && (want === pr.a || want === pr.b);
   };
