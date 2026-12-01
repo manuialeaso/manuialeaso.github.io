@@ -68,6 +68,8 @@
   var place = function (idx, m) {
     var seq = 0; try { seq = (0, eval)('++_mobBornSeq'); } catch (e) {}
     Object.assign(m, { uid: uid(), _born: seq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
+    var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
+    m._ssMin = Math.round(want * 10 * 0.8); m._ssLast = m.curHp;
     mapState.mobs[idx] = m; return m;
   };
   var FODDER = ['de_gate_soldier', 'de_gate_spear', 'de_gate_patrol', 'de_gate_xbow', 'de_gate_apprentice'];
