@@ -289,11 +289,11 @@
   // ── 12-01 修正：離線「比例結算」（12-01 15:24～20:49）把整個血龍鑽帳戶當成新撿到的，再乘上倍率加回去，帳戶暴增 ──
   //   還原依據：第一次出錯的那筆離線紀錄。那一次「多出來的血龍鑽」＝出錯前帳戶 × 倍率（倍率＝結算時間 ÷ 10 分鐘），
   //   所以 出錯前帳戶＝那筆紀錄的血龍鑽 ÷ 倍率（例：多出 10,631,808、倍率 144 → 原本 73,832）。
-  //   只處理帳戶超過 10 億顆的（正常玩不會有）；找不到依據就不動（擋異常增加的防護照樣在）。這台裝置只做一次。
+  //   有比例結算紀錄、而且紀錄裡多了血龍鑽（打怪不會掉血龍鑽，多出來的一定是這個錯）就還原；找不到依據就不動。這台裝置只做一次。
   var FIX = 'afk_blood_fix1201b', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12, FIX_MIN = 1e9;
   var repair = function (a) {
     try {
-      if (localStorage.getItem(FIX) || !(a.b > FIX_MIN)) return;
+      if (localStorage.getItem(FIX)) return;
       var best = null;
       for (var s = 1; s <= 40; s++) {
         var hs = []; try { hs = JSON.parse(localStorage.getItem('afk_hist_' + s) || '[]'); } catch (e) {}
@@ -306,7 +306,7 @@
       }
       if (!best) return;
       var to = Math.round(best.c / best.ratio), from = a.b;
-      if (!(to >= 0) || to > FIX_MIN || !(from > to)) return;
+      if (!(to >= 0) || to > FIX_MIN || !(from > to * 2)) return;   // 帳戶比算出來的原本數量多一倍以上才動（一次出錯至少多幾十倍）
       localStorage.setItem(FIX, JSON.stringify({ at: Date.now(), from: String(from), to: to, ref: best }));
       a.b = to; write(a);
       setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">血龍鑽數量修正：今天下午離線結算的錯誤讓血龍鑽暴增，已依 ' + new Date(best.at).toLocaleTimeString() + ' 那筆離線紀錄算回出錯前的 ' + to.toLocaleString() + ' 顆。</span>'); } catch (e) {} }, 1500);

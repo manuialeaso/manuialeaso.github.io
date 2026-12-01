@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-c514aa344290",
+  "build": "giran-0.8.25-57b6d29b81fe",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -203,8 +203,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-blooddia.js?v=243890258631",
-      "sha256": "24389025863153eab8255c7c3e04add7d425bd87a54a662aeceea11a1d23e2c0",
+      "url": "afk-blooddia.js?v=b419cba69e2f",
+      "sha256": "b419cba69e2f09ef66a0d398e2c655579b292c4c9247f0238eb78c92dd4655d4",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "3af1c0c2f5ccca9a6b22b2723397f557286562513b9583e894d42bbf2cf33793",
+      "sha256": "d45810a4d76c35ae55bf38a2d18187440a11d7ce21c8203d3862e62d4b0591a4",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "9e8a8536679d99435a8d5379aa59b19e104bb2e3301ad0dd84aeba2f2cd05326",
+      "sha256": "b74d043b43db9b257cf043ca82893e22d8be07748237661696fd1f7d4f05ce0d",
       "type": "text/html; charset=utf-8"
     },
     {
