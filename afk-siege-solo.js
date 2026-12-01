@@ -35,10 +35,10 @@
     cancelEvery: 120, cancelSilence: 20, potSeal: 30,
     heavyStagger: 8, poisePer: 25, poiseImmune: 30,
     guardGoal: 30, defGoal: 40, guardSlots: 4, generalK: 1.2,
-    ttkGuard: 3, ttkGate: 55, ttkGeneral: 40, ttkElite: 22, ttkRam: 35,
+    ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 35, ttkElite: 16, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
-    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.40, hpLow: 0.22, pmUp: 1.12, pmDown: 0.88, pmMin: 0.3, pmMax: 40,
+    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, drain0: 0.002, dmUp: 1.15, dmDown: 0.85, dmMin: 0.05, dmMax: 400, burstMax: 2.5,
     gateMax: 1000, gateHitPerSec: 3, ramHit: 60, ramEvery: 20, towerEvery: 30, towerPct: 0.18
   };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
@@ -112,7 +112,7 @@
   var flash = function (c) { try { if (S().ff) return; var bv = document.getElementById('battle-view'); if (bv && bv.animate) bv.animate([{ boxShadow: 'inset 0 0 60px ' + c }, { boxShadow: 'inset 0 0 0 transparent' }], { duration: 350 }); } catch (e) {} };
   var hurt = function (pct, tag, color, st) {
     var p = P(); if (!p || p.dead) return 0;
-    var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct * run.pm));
+    var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct * Math.min(CFG.burstMax, run.pm)));
     p.hp -= dmg; run.taken += dmg;
     var s = st ? stagger(st) : false; flash(color);
     if (p.hp <= 0 && typeof killPlayer === 'function') killPlayer();
@@ -208,7 +208,7 @@
     var p = P();
     run = { mode: mode, t0: tk(), stage: 0, stageT0: tk(), gHp: Math.max(100, (p.mhp || 1000) * 0.5), eAdj: 1, lastKillT: tk(), kills: 0, wheel: 0,
       nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery, nextSpawn: 0, nextTower: tk() + CFG.towerEvery, nextRam: 0, gateHp: CFG.gateMax, gateWarn: 4,
-      pm: 1, ema: 1, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
+      pm: 1, dm: 1, ema: 1, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
       volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false };
     poise.v = 0; poise.until = 0;
     bench();
@@ -242,7 +242,7 @@
     if (!run) return; var r = run; run = null;
     var sec = Math.round((tk() - r.t0) / 10), N = STAGE[r.mode];
     var res = { at: Date.now(), mode: r.mode, win: why === 'win', stage: r.stage, stageN: N[r.stage], wheel: r.wheel, kills: r.kills, sec: sec, hpAvg: r.hpN ? Math.round(r.hpSum / r.hpN * 100) : null,
-      pm: Math.round(r.pm * 100) / 100, volleys: r.volleys, heavies: r.heavies, staggers: r.staggers, immunes: r.immunes, cancels: r.cancels, blocked: r.blocked, pots: r.pots,
+      pm: Math.round(r.pm * 100) / 100, dm: Math.round(r.dm * 10) / 10, volleys: r.volleys, heavies: r.heavies, staggers: r.staggers, immunes: r.immunes, cancels: r.cancels, blocked: r.blocked, pots: r.pots,
       healCut: Math.round(r.healCut), taken: r.taken, gateHp: r.mode === 'def' ? Math.round(r.gateHp / CFG.gateMax * 100) : null, why: why };
     try { var all = JSON.parse(localStorage.getItem(REC) || '[]'); all.unshift(res); localStorage.setItem(REC, JSON.stringify(all.slice(0, 20))); } catch (e) {}
     (mapState.mobs || []).forEach(function (m, i) { if (m && m._ss) mapState.mobs[i] = null; });
@@ -307,12 +307,18 @@
     // 壓力：HP 壓在 30% 上下
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
     run.ema = run.ema * Math.pow(0.98, dt) + hp * (1 - Math.pow(0.98, dt)); run.hpSum += hp * dt; run.hpN += dt;
-    if (t - (run.pmAt || 0) >= 20) { run.pmAt = t; if (run.ema > CFG.hpHigh) run.pm = Math.min(CFG.pmMax, run.pm * CFG.pmUp); else if (run.ema < CFG.hpLow) run.pm = Math.max(CFG.pmMin, run.pm * CFG.pmDown); }
+    // 持續的箭雨壓制（真實傷害）：每 0.1 秒扣最大 HP 0.2%×壓力；壓力每秒依「現在的 HP」調整，讓回血和扣血在三成左右打平
+    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; if (hp > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (hp > 0.6 ? 1.35 : CFG.dmUp)); else if (hp < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (hp < 0.12 ? 0.6 : CFG.dmDown)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
+    if (hp > 0.10) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
     // 守門將、精英：重擊；拖太久就變弱
     if (duel) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
       var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
       if (t - m._ssBornT > lim && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.8)); m.curHp = Math.min(m.curHp, m.hp); run.eAdj *= 0.85; }
       if (!m._ssHeavyAt) m._ssHeavyAt = t + CFG.heavyEvery; else if (t >= m._ssHeavyAt) { m._ssHeavyAt = t + CFG.heavyEvery; heavy(m); } } });
+    // 城門、衝車、守門將、精英：出場 4 秒、8 秒時照你實際打掉的量校正血量，讓擊倒時間接近目標
+    ms.forEach(function (m) { if (!m || !m._ss || !(m._ssKind === 'gate' || m._ssKind === 'ram' || m._ssKind === 'general' || m._ssKind === 'elite')) return;
+      var age = t - m._ssBornT, want = (m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1));
+      [40, 80].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { m._ssCal = (m._ssCal || 0) | (1 << i); var lost = m.hp - m.curHp; if (lost > 0) { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
     // 箭陣（決鬥時間隔較長）
     if (t >= run.nextVolley) { run.nextVolley = t + (duel ? CFG.volleyEveryDuel : CFG.volleyEvery); volley(); }
     var mages = ms.some(function (m) { return m && m._ssMage; });
