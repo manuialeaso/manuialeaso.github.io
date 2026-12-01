@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-79f89cd883c9",
+  "build": "giran-0.8.25-132e9492506e",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -265,6 +265,11 @@
     {
       "url": "afk-bossrules.js?v=9b63d1072c61",
       "sha256": "9b63d1072c612e7ca16caf31b113ddd2db9ce0c08885f3a7b5eae78286ec4c32",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-bossstagger.js?v=1e0b6fd88501",
+      "sha256": "1e0b6fd88501d5642c867bf65ec2b8d92937eebf0e062fd5ddc90dc3fbaef257",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1964,7 +1969,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "f836eb6e7824d6ba0ee1760a64bc8214d3ae1c163cd93a9b3e29797d0b0a8469",
+      "sha256": "fc99403e4d0f84258fa5e0b4180da7ffd45407d794df164c2432ddaa240cd4c8",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1974,7 +1979,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "82f28fff1e40b934d9c589cdc10ace20740bfb5ca7b91b1764413f613338330f",
+      "sha256": "1be851badfd2f96ebca0392d985758ea1683a5ad5f433c7575dbeeb54af381b0",
       "type": "text/html; charset=utf-8"
     },
     {
