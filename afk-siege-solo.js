@@ -278,6 +278,18 @@
 
   // ── 傭兵這場不出戰（每週守城戰的單人版也用這個）──
   var bench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (!a || a._ssBench) return; a._ssBench = 1; a._downed = true; a.curHp = 0; a._reviveCd = 99999; }); };
+  // 12-02 Ping：場上不要出現被收起來的傭兵（躺著的屍體、點到會跳隊伍介面）——士氣戰進行中，收起來的傭兵不算在隊伍畫面與戰場裡
+  (function hidePV() {
+    var PV = W.GiranPartyView; if (!PV) { setTimeout(hidePV, 500); return; }
+    if (PV.__ssHide) return; PV.__ssHide = 1;
+    var on = function () { return !!(run && run.mor); };
+    var keep = function (a) { return !(a && a._ssBench); };
+    ['combatAllies', 'visibleAllies'].forEach(function (k) {
+      var o = PV[k]; if (typeof o !== 'function') return;
+      PV[k] = function () { var r = o.apply(this, arguments); return on() && Array.isArray(r) ? r.filter(keep) : r; };
+    });
+    var os = PV.shows; if (typeof os === 'function') PV.shows = function (who) { if (on() && who && who._ssBench) return false; return os.apply(this, arguments); };
+  })();
   var unbench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (!a || !a._ssBench) return; a._downed = false; a.curHp = a.mhp; a._reviveCd = 0; a.statuses = {}; delete a._ssBench; }); };
   var keepBench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (a && a._ssBench && !a._downed) { a._downed = true; a.curHp = 0; a._reviveCd = 99999; } }); };
   if (typeof W.tryAutoReviveMercScroll === 'function') {
