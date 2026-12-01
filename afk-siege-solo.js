@@ -45,7 +45,19 @@
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
   DB.maps[MAP] = [];
   W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]);
-  try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = '一夫萬敵（測試）'; } catch (e) {}
+  // 自由模式地形：沿用守城戰（肯特內城城門）與奪回戰（肯特外門）的真實地圖；地形表是第一次進戰場時才建的，這裡先掛上。
+  var ssAreas = null;
+  var ssTerrain = function (mode) {
+    try { if (ssAreas) { var a = ssAreas[mode === 'def' ? 'afk_siege2_def' : 'afk_siege2_retake'] || ssAreas.afk_siege2_def; if (a) ssAreas[MAP] = a; } } catch (e) {}
+  };
+  try {
+    var TA = W.GiranTerrainAtlas;
+    if (TA && typeof TA.expand === 'function' && !TA.__ssHook) {
+      var oExpand = TA.expand; TA.__ssHook = true;
+      TA.expand = function () { var r = oExpand.apply(this, arguments); try { ssAreas = r && r.areas; ssTerrain(run ? run.mode : 'atk'); } catch (e) {} return r; };
+    }
+  } catch (e) {}
+  try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = '一夫萬敵・攻城外門'; } catch (e) {}
   try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '一個人攻城或守城：頂著箭陣與相消術，擊敗守門將或敵軍將領，再撐過車輪戰。'; } catch (e) {}
   var BG = { atk: 'assets/area/siege-v2/肯特城門HD.png', def: 'assets/area/siege-v2/肯特城內HD.png' };
 
@@ -68,8 +80,6 @@
   var place = function (idx, m) {
     var seq = 0; try { seq = (0, eval)('++_mobBornSeq'); } catch (e) {}
     Object.assign(m, { uid: uid(), _born: seq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
-    var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
-    m._ssMin = Math.round(want * 10 * 0.8); m._ssLast = m.curHp;
     mapState.mobs[idx] = m; return m;
   };
   var FODDER = ['de_gate_soldier', 'de_gate_spear', 'de_gate_patrol', 'de_gate_xbow', 'de_gate_apprentice'];
@@ -219,6 +229,10 @@
     bench();
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof SPECIAL_AREA_BG !== 'undefined') SPECIAL_AREA_BG[MAP] = BG[mode]; } catch (e) {}
+    // 自由模式的戰場地形照地圖名稱挑主題：名稱帶「攻城／外門／內城」就是城堡地形
+    try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = mode === 'def' ? '一夫萬敵・守城內城' : '一夫萬敵・攻城外門'; } catch (e) {}
+    ssTerrain(mode);
+    try { var HF = W.AFK_HUNTING_FIELDS; if (HF) HF[MAP] = { theme: 'keep', art: mode === 'def' ? '肯特內城' : '肯特外門區' }; } catch (e) {}
     mapState.current = MAP;
     mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null];
     mapState.targetIdx = -1; mapState.forceBoss = false;
@@ -374,14 +388,16 @@
     W.tick = function () { var r = oT.apply(this, arguments); try { if (S().ff) tick(); } catch (e) {} return r; };
   }
 
-  // ── 一夫萬敵裡：守門將、精英的重擊（一般地圖的頭目重擊在 afk-bossstagger）──
+  // ── 一般地圖：頭目重擊也會重硬直（測試裝置先行）──
+  //   頭目單次打你超過最大 HP 8% → 重硬直 0.5 秒；同樣累積不動值，滿了 3 秒不會再被打斷。
   if (W.AFK_RELIC_RUNTIME && typeof W.AFK_RELIC_RUNTIME.incoming === 'function') {
     var R = W.AFK_RELIC_RUNTIME, oInc = R.incoming;
     R.incoming = function (actor, amount, attacker) {
       var d = oInc.apply(this, arguments);
       try {
-        if (run && actor === P() && attacker && d > (actor.mhp || 1) * 0.08) {
+        if (tester() && actor === P() && attacker && d > (actor.mhp || 1) * 0.08) {
           if (run && attacker._ss && (attacker._ssKind === 'general' || attacker._ssKind === 'elite')) stagger(CFG.heavyStagger);
+          else if (!run && attacker.boss) stagger(5);
         }
       } catch (e) {}
       return d;
