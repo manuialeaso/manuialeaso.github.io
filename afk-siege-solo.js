@@ -61,7 +61,7 @@
     var b = DB.mobs[tpl] || DB.mobs.troll_knight, m = JSON.parse(JSON.stringify(b));
     STRIP.forEach(function (k) { delete m[k]; });
     m.exp = 0; m.goldMin = 0; m.goldMax = 0; m.noGold = true; m.regenHp = 0; m.noCharm = true; m.beh = '主動'; m.boss = false;
-    Object.assign(m, o || {}); m.curHp = m.hp; m._ss = true; m._ssBornT = tk();
+    Object.assign(m, o || {}); m.curHp = m.hp; m._ss = true; m._ssBornT = tk(); m._ssHp0 = m.hp;
     return m;
   };
   var place = function (idx, m) {
@@ -78,11 +78,11 @@
       hit: Math.round(pn.hit + pn.lv * 2), ac: 0, er: 0, mr: 0, atkSpd: 1.6, _ssKind: 'guard', _ssMage: tpl === 'de_gate_apprentice' });
   };
   var gate = function () {
-    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '城門', lv: run.pn.lv, hp: Math.max(100, Math.round(run.gHp * CFG.ttkGate / CFG.ttkGuard)), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
+    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '城門', lv: run.pn.lv, hp: Math.max(100, Math.round(run.gHp * CFG.ttkGate / CFG.ttkGuard * 20)), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
       atkSpd: 99, beh: '被動', _ssKind: 'gate', noMove: true });
   };
   var ram = function () {
-    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '攻城衝車', lv: run.pn.lv, hp: Math.max(100, Math.round(run.gHp * CFG.ttkRam / CFG.ttkGuard)), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
+    return mk(DB.mobs.siege_gate ? 'siege_gate' : 'troll_knight', { n: '攻城衝車', lv: run.pn.lv, hp: Math.max(100, Math.round(run.gHp * CFG.ttkRam / CFG.ttkGuard * 20)), dmg: [0, 0], db: 0, hit: 0, ac: 0, er: 0, mr: 0,
       atkSpd: 99, beh: '被動', _ssKind: 'ram', noMove: true });
   };
   var CLS = ['knight', 'royal', 'elf', 'mage', 'dark', 'dragon', 'illusion', 'warrior'];
@@ -91,9 +91,9 @@
     var pn = panel(); cls = cls || CLS[Math.floor(Math.random() * CLS.length)];
     var e = Math.max(1, Math.round(pn.hp * CFG.eliteHitPct * k * run.pm));
     var ttk = kind === 'general' ? CFG.ttkGeneral : CFG.ttkElite;
-    return mk('troll_' + cls, { n: name || ((run.mode === 'def' ? '攻城精英・' : '守城精英・') + CLS_N[cls]), lv: pn.lv, hp: Math.max(100, Math.round(run.gHp * ttk / CFG.ttkGuard * k * run.eAdj)),
+    return mk('troll_' + cls, { n: name || ((run.mode === 'def' ? '攻城精英・' : '守城精英・') + CLS_N[cls]), lv: pn.lv, hp: Math.max(100, Math.round(run.gHp * ttk / CFG.ttkGuard * k * run.eAdj * (run.eCal ? 1 : 20))),
       dmg: [1, Math.max(1, Math.round(e * 0.4))], db: e, hit: Math.round(pn.hit + pn.lv * 3), ac: 0,
-      er: 0, mr: 0, dr: 0, atkSpd: 1.2, _ssKind: kind || 'elite', _ssK: k, boss: kind === 'general' });
+      er: 0, mr: 0, dr: 0, atkSpd: 1.2, _ssKind: kind || 'elite', _ssK: k, _ssBig: !run.eCal, boss: kind === 'general' });
   };
 
   // ── 重硬直與不動（攻城、守城用；一般地圖的頭目重擊在檔案最下面）──
@@ -157,7 +157,7 @@
       if (run.potSealUntil > tk() || tk() - (run.lastPot || -99) < CFG.potGap) return false;
       run.lastPot = tk();
       var h0 = p.hp, r = oUse.apply(this, arguments);
-      try { var g = p.hp - h0; if (g > 0) { var cut = Math.floor(g * CFG.healCut); p.hp -= cut; run.healCut += cut; } run.pots++; } catch (e) {}
+      try { var g = p.hp - h0; if (g > 0) { var cut = Math.floor(g * CFG.healCut); p.hp = h0; run.healCut += cut; run.hot += g - cut; run.hotStep = run.hot / 10; } run.pots++; } catch (e) {}   // 箭雨中藥效分 1 秒慢慢回
       return r;
     };
     try { (0, eval)('useItem = window.useItem'); } catch (e) {}
@@ -210,7 +210,7 @@
     var p = P();
     run = { mode: mode, t0: tk(), stage: 0, stageT0: tk(), gHp: Math.max(100, (p.mhp || 1000) * 0.5), eAdj: 1, lastKillT: tk(), kills: 0, wheel: 0,
       nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery, nextSpawn: 0, nextTower: tk() + CFG.towerEvery, nextRam: 0, gateHp: CFG.gateMax, gateWarn: 4,
-      pm: 1, dm: 1, ema: 1, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
+      pm: 1, dm: 1, ema: 1, hot: 0, hotStep: 0, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
       volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false };
     poise.v = 0; poise.until = 0;
     bench();
@@ -306,6 +306,7 @@
     if (!p || p.dead || mapState.current !== MAP) { finish(p && p.dead ? 'dead' : 'leave'); return; }
     if (t === lastT) return; var dt = lastT ? Math.max(1, Math.min(20, t - lastT)) : 1; lastT = t;
     var ms = mapState.mobs, duel = run.stage >= 2;
+    if (run.hot > 0) { var hh = Math.min(run.hot, run.hotStep * dt); run.hot -= hh; p.hp = Math.min(p.mhp, p.hp + hh); }
     // 壓力：HP 壓在 30% 上下
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
     run.ema = run.ema * Math.pow(0.98, dt) + hp * (1 - Math.pow(0.98, dt)); run.hpSum += hp * dt; run.hpN += dt;
@@ -320,7 +321,7 @@
     // 城門、衝車、守門將、精英：出場 4 秒、8 秒時照你實際打掉的量校正血量，讓擊倒時間接近目標
     ms.forEach(function (m) { if (!m || !m._ss || !(m._ssKind === 'gate' || m._ssKind === 'ram' || m._ssKind === 'general' || m._ssKind === 'elite')) return;
       var age = t - m._ssBornT, want = (m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1));
-      [40, 80].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { m._ssCal = (m._ssCal || 0) | (1 << i); var lost = m.hp - m.curHp; if (lost > 0) { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
+      [20, 50].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { m._ssCal = (m._ssCal || 0) | (1 << i); var lost = m.hp - m.curHp; if (lost > 0) { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); if (i === 1 && (m._ssKind === 'general' || m._ssKind === 'elite')) { run.eAdj *= nh / (m._ssHp0 || m.hp) * (m._ssBig ? 20 : 1); run.eCal = true; } m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
     // 箭陣（決鬥時間隔較長）
     if (t >= run.nextVolley) { run.nextVolley = t + (duel ? CFG.volleyEveryDuel : CFG.volleyEvery); volley(); }
     var mages = ms.some(function (m) { return m && m._ssMage; });
