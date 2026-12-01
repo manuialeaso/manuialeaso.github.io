@@ -228,7 +228,7 @@
   A.tabs.push({
     id: 'evo', label: '覺醒進化', show: function (p) { return awk(p); },
     render: function (p) {
-      var e = p.awkEvo || {}, h = '<div class="ax-h">覺醒進化（兩條流派選一條，共三段）</div><div class="ax-note">每段交' + esc(X.BASE_N[CLS[p.cls].base]) + ' 0 轉、1 轉、2 轉 Lv100 魂魄各一顆（每段三顆）。跟覺醒轉職只能二選一。條件：第一段 Lv50、第二段 1 轉、第三段 2 轉。每段給一個被動，並學會一招大絕（戰鬥中自動施放，冷卻 60 秒）。</div>';
+      var e = p.awkEvo || {}, h = '<div class="ax-h">覺醒進化（兩條流派選一條，共三段）</div><div class="ax-note">每段要 3 顆 Lv100 魂魄：覺醒前的原職業「' + esc(X.BASE_N[CLS[p.cls].base]) + '」0 轉、1 轉、2 轉各 1 顆（不用' + esc(CLS[p.cls].n) + '魂魄）。三段共 9 顆。跟覺醒轉職只能二選一。條件：第一段 Lv50、第二段 1 轉、第三段 2 轉。每段給一個被動，並學會一招大絕（戰鬥中自動施放，冷卻 60 秒）。</div>';
       var v = null; try { v = W.LineageClasses.vault(); } catch (er) {}
       Object.keys(ROUTES[p.cls]).forEach(function (rk) {
         var r = ROUTES[p.cls][rk], mine = e.route === rk, lock = e.stage > 0 && !mine;

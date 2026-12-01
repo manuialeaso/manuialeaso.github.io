@@ -162,11 +162,24 @@
   function coreLagMs() {
     try { var d = (typeof _tickDebt !== 'undefined') ? Number(_tickDebt) : 0; return d > 0 && isFinite(d) ? d : 0; } catch (e) { return 0; }
   }
-  function stamp() {
+  // 12-01 修（玩家回報「掛一早上，之後一直輪迴結算、換地圖回來又回到原地圖」）：
+  //   手機前景長時間跟不上（欠 ≥3 秒）時，舊版連「存檔成功」那一刻也不推進錨點、連所在地圖都不記
+  //   → 錨點與地圖一路停在早上 → 每次換角／重開都從早上重算一次、而且被放回早上的地圖。
+  //   改成：① 存檔成功＝遊戲已算到「現在 − 欠的時間」而且已寫進存檔 → 一定推進錨點；
+  //         ② 欠著的時候（心跳、換圖）錨點照舊不動，但所在地圖照樣記下來。
+  function stamp(force) {
     if (catchingUp) return;
     var lag = coreLagMs();
-    if (lag >= LAG_HOLD_MS) return;
+    if (lag >= LAG_HOLD_MS && force !== true) { stampMapOnly(); return; }
     stampCore(Date.now() - lag);
+  }
+  function stampMapOnly() {
+    try {
+      if (!validSlot()) return;
+      var gs = document.getElementById('game-screen');
+      if (!gs || gs.classList.contains('hidden')) return;
+      if (typeof mapState !== 'undefined' && mapState && mapState.current) localStorage.setItem(mapKey(), mapState.current);
+    } catch (e) {}
   }
   window.__afkOfflineLagMs = coreLagMs;
   function stampCore(ts) {
@@ -332,11 +345,14 @@
 
     document.body.appendChild(overlayEl);
   }
-  function updateOverlay(frac, done, total) {
+  function updateOverlay(frac, done, total, realTotal) {
     if (!overlayBar) return;
     var pct = Math.min(100, Math.round(frac * 100));
     overlayBar.style.width = pct + '%';
-    overlayTxt.textContent = pct + '%　已結算 ' + fmtCatchupTime(done) + ' / 共 ' + fmtCatchupTime(total);
+    // 12-01：比例結算時寫清楚「離線多久、模擬 10 分鐘、其餘照比例」，不再只寫「共 10 分」讓人以為只算 10 分鐘
+    overlayTxt.textContent = (realTotal > total)
+      ? pct + '%　離線 ' + fmtCatchupTime(realTotal) + '：先模擬 ' + fmtCatchupTime(total) + '，其餘照比例入帳（已模擬 ' + fmtCatchupTime(done) + '）'
+      : pct + '%　已結算 ' + fmtCatchupTime(done) + ' / 共 ' + fmtCatchupTime(total);
   }
   function removeOverlay() {
     if (overlayEl && overlayEl.parentNode) overlayEl.parentNode.removeChild(overlayEl);
@@ -1487,7 +1503,7 @@
           }
         }
         _sliceDone(performance.now() - t0, _fastEvents > _evBefore);   // ⏱ 切片耗時分佈(卡頓的指紋)＋背包峰值
-        if (withOverlay) updateOverlay(done / totalTicks, done, totalTicks);
+        if (withOverlay) updateOverlay(done / totalTicks, done, totalTicks, _scale ? _scaleFull : 0);
         // 💾 分段檢查點(見上方宣告):間隔依結算長短動態;壓縮 Worker 還沒消化完就先跳過(背壓,
         //    避免多份數 MB 存檔字串同時堆在記憶體),但拖過 CKPT_MAX_MS 一定補存一次。
         if (timing && timing.closeTs && done > 0 && !player.dead && state.running) {
@@ -1839,7 +1855,7 @@
       var _save = saveGame;
       window.saveGame = function () {
         if (_saveSquelch) return;   // ⚡ 結算迴圈期間擋核心逐殺存檔(頭目擊殺後 saveGame 無 ff 守衛);檢查點/結算尾經 doCheckpoint 放行
-        var r = _save.apply(this, arguments); try { stamp(); } catch (e) {} return r;
+        var r = _save.apply(this, arguments); try { stamp(r !== false); } catch (e) {} return r;   // 12-01：存檔成功一定推進錨點（見 stamp）
       };
     }
     if (typeof changeMap === 'function') {
