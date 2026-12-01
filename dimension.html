@@ -14,8 +14,8 @@
     <title>次元融合</title>
     <script src="merged/recovery-boot.js?v=b87a059e557e"></script>
 <script src="site-config.js"></script>
-<script src="merged/media-paths.js?v=d4a9412c0016"></script>
-<script src="merged/media-router.js?v=c2c23a16f35a"></script>
+<script src="merged/media-paths.js?v=eae416ef0dff"></script>
+<script src="merged/media-router.js?v=fbf6603fefc3"></script>
 <script src="merged/media-dom.js?v=e591ed95353d"></script>
 <script src="merged/save-summary.js?v=a8254966822e"></script>
 <script src="merged/transfer-client.js?v=966f71f59c41"></script>
@@ -602,7 +602,10 @@
     <script src="js/06-status-allies.js?v=caba48cd9dd8"></script>
     <script src="js/07-skills-cast.js?v=9fe9cce1602f"></script>
 <script src="js/08-items-equip.js?v=dd8c7879d71e"></script>
-<script src="js/09-vfx-render.js?v=752933178d0d"></script>
+<link rel="stylesheet" href="world/battle-vfx.css?v=1859d78e1e36">
+<script src="world/battle-vfx-data.js?v=51136e1c1cbf"></script>
+<script src="world/battle-vfx.js?v=2b8f128eecc7"></script>
+<script src="js/09-vfx-render.js?v=687416e892c4"></script>
     <script src="js/10-ui-tabs.js?v=88c2411deae0"></script>
 <script src="js/11-world-map.js?v=5f0072bc9fc7"></script>
 <script src="js/12-npc-quests.js?v=f5d76213b0d0"></script>
@@ -1093,7 +1096,7 @@
     <!-- afk-bracelet：手環系統（靈魂石訓練所的王掉深淵靈魂、意志抵抗精華；席琳神殿手環工匠換六種手環、升到 3 階）；要在 afk-expedition、afk-soulstone 之前也可以（只看 _afkSoul 旗標） -->
     <script src="afk-bracelet.js?v=7fbed2237cfc"></script>
     <!-- afk-procfx：觸發型特效的共用底層（密奧之卡、聖紋共用；沒有開關，本身不做事） -->
-    <script src="afk-procfx.js?v=ae33003f885c"></script>
+    <script src="afk-procfx.js?v=d3d396b83ea6"></script>
     <!-- afk-mio：密奧之卡（22 張塔羅牌，夢域鏡掉密奧碎片；偉特→托特→馬賽；裝備視窗第二頁刻印下面那格）；要在 afk-rebirth（__afkMaxAdd）之後 -->
     <!-- afk-craftlock：暫停用到次元裂縫材料的製作（Ping 11-12 22:30） -->
     <script src="afk-craftlock.js?v=c9f67d1480ca"></script>
@@ -1291,6 +1294,7 @@
 <script src="merged/class-borrow.js?v=def2da2243bc"></script>
 <script src="merged/class-pets.js?v=4b8aa8c4bd9e"></script>
 <script src="merged/cast-pace.js?v=c54070ecc88d"></script>
+<script src="afk-shieldblock.js?v=1d57ddd82d53"></script>
 <script src="merged/sherine-catalog.js?v=0c410293e90b"></script>
 <script src="merged/sherine-core.js?v=9e19403e14a4"></script>
 <script src="merged/sherine-runtime.js?v=ccca8279450b"></script>
@@ -1385,8 +1389,6 @@
     <script src="world/giran-atlas.js?v=90a32bd36511"></script>
     <script src="world/set-data.js?v=5ed07671c5b2"></script>
     <script src="world/training.js?v=f2195d4a97c6"></script>
-    <script src="world/spell-data.js?v=492e2db26aa5"></script>
-    <script src="world/spells.js?v=8892ffc25689"></script>
     <script src="world/commerce.js?v=63ffb398946f"></script>
     <script src="world/collections.js?v=d07419be3ac0"></script>
     <link rel="stylesheet" href="world/commerce.css?v=a8c495e1b53e">
