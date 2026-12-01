@@ -50,11 +50,13 @@
      clRaf=requestAnimationFrame(step);};clRaf=requestAnimationFrame(step);}
   }catch(e){}}
  // ---------- 冷卻重置（12-01）----------
- function cdReset(names){try{const s=CC.state(player),M=CC.__mobility&&CC.__mobility.MOB,now=API()?API().now():0;if(!s||!M)return 0;let n=0;
-  for(const [id,m] of M){if(!id.startsWith(route()+'_'))continue;const nm=m.def&&m.def.name||'';if(names&&names.indexOf(nm)<0)continue;if(s.cd[id]>now){s.cd[id]=now;n++;}}return n;}catch(e){return 0;}}
+ function cdReset(names){try{const cds=player.classPath&&player.classPath.cooldowns,M=CC.__mobility&&CC.__mobility.MOB,now=Date.now();if(!cds||!M)return 0;let n=0;
+  for(const [id,m] of M){if(!id.startsWith(route()+'_'))continue;const nm=m.def&&m.def.name||'';if(names&&names.indexOf(nm)<0)continue;if(N(cds[id])>now){cds[id]=now;n++;}}return n;}catch(e){return 0;}}
  // ---------- 每 0.5 秒的節拍 ----------
  function tick(){
   if(!on||typeof player==='undefined'||!player||!player.classPath||player.dead)return;const now=T(),c=cls(),n=sch();
+  // 收割後下一招冷卻減半（自動施放也算）：看冷卻表哪一招剛被設定
+  {const cds=player.classPath.cooldowns||{},snap=P.cdSnap||{},dn=Date.now();if(P.halfNext){for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>dn&&cds[k]!==snap[k]){cds[k]=dn+(cds[k]-dn)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}P.cdSnap=Object.assign({},cds);}
   // 王族 號令
   if(c==='royal'&&now-P.orderAt>=15){P.orderAt=now;const type=ORDER[n]||'focus';let mult=1,dur=6;
    if(n===7){const API_=API();if(API_)API_.payHp(player,mhp(player)*.05);mult=1.5;dur=9;}
@@ -156,8 +158,8 @@
  function poison(c){if(sch()!==17||c.actor!==player||!c.target)return;const s=ms(c.target),now=T();if(now>s.poisonUntil)s.poison=0;s.poison=Math.min(10,s.poison+1);s.poisonUntil=now+6;addVuln(c.target,'poison',.02*s.poison,6);}
  // ---------- 包住事件 ----------
  const oCast=CC.cast;
- CC.cast=function(id,target,selected,p){const s0=on&&P.halfNext&&(!p||p===player)?CC.state(player):null;const before=s0?Object.assign({},s0.cd):null;const r=oCast.apply(this,arguments);
-  try{if(s0){const now=API()?API().now():0;for(const k in s0.cd){if(k.startsWith('upkeep:'))continue;if(s0.cd[k]>now&&s0.cd[k]!==before[k]){s0.cd[k]=now+(s0.cd[k]-now)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}}catch(e){}return r;};
+ CC.cast=function(id,target,selected,p){const cds=on&&P.halfNext&&(!p||p===player)&&player.classPath?(player.classPath.cooldowns||(player.classPath.cooldowns={})):null;const before=cds?Object.assign({},cds):null;const r=oCast.apply(this,arguments);
+  try{if(cds){const now=Date.now();for(const k in cds){if(k==='ult'||k.startsWith('dragon'))continue;if(N(cds[k])>now&&cds[k]!==before[k]){cds[k]=now+(cds[k]-now)/2;P.halfNext=false;log('收割：這招冷卻減半');break;}}}}catch(e){}return r;};
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on)return orig.apply(this,arguments);

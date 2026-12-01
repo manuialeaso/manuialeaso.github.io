@@ -316,13 +316,14 @@
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
     run.ema = run.ema * Math.pow(0.98, dt) + hp * (1 - Math.pow(0.98, dt)); run.hpSum += hp * dt; run.hpN += dt;
     // 持續的箭雨壓制（真實傷害）：每 0.1 秒扣最大 HP 0.2%×壓力；壓力每秒依「現在的 HP」調整，讓回血和扣血在三成左右打平
-    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; if (hp > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (hp > 0.7 ? 1.25 : CFG.dmUp)); else if (hp < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (hp < 0.15 ? 0.5 : CFG.dmDown)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
+    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; var e = run.ema; if (e > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (e > 0.6 ? 1.2 : 1.1)); else if (e < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (e < 0.15 ? 0.75 : 0.9)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
     if (hp > 0.15) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
     // 每隻怪每 0.1 秒最多掉「目標擊倒時間 × 0.8」換算的血量（百分比傷害也一樣），打得再快也要打一陣子
     ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
       if (!m._ssMin) m._ssMin = Math.round(want * 10 * 0.8);
       var per = m.hp / m._ssMin; if (m._ssLast != null && m._ssLast - m.curHp > per * dt) m.curHp = Math.max(1, m._ssLast - per * dt); m._ssLast = m.curHp; });
     // 守門將、精英：重擊；拖太久就變弱
+    ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'gate' || m._ssKind === 'ram')) { if (t - m._ssBornT > (m._ssKind === 'gate' ? CFG.ttkGate : CFG.ttkRam) * 20 && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); } } });
     if (duel) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
       var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
       if (t - m._ssBornT > lim && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.8)); m.curHp = Math.min(m.curHp, m.hp); run.eAdj *= 0.85; }
@@ -330,7 +331,7 @@
     // 城門、衝車、守門將、精英：出場 4 秒、8 秒時照你實際打掉的量校正血量，讓擊倒時間接近目標
     ms.forEach(function (m) { if (!m || !m._ss || !(m._ssKind === 'gate' || m._ssKind === 'ram' || m._ssKind === 'general' || m._ssKind === 'elite')) return;
       var age = t - m._ssBornT, want = (m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1));
-      [20, 50].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { m._ssCal = (m._ssCal || 0) | (1 << i); var lost = m.hp - m.curHp; if (lost > 0) { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); if (i === 1 && (m._ssKind === 'general' || m._ssKind === 'elite')) { run.eAdj *= nh / (m._ssHp0 || m.hp) * (m._ssBig ? 20 : 1); run.eCal = true; } m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
+      [20, 50].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { var lost = m.hp - m.curHp; if (lost < m.hp * 0.005 && age < 150) return; m._ssCal = (m._ssCal || 0) | (1 << i); if (!(lost > 0)) { m.hp = m.curHp = Math.max(100, Math.round(m.hp / 20)); return; } { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); if (i === 1 && (m._ssKind === 'general' || m._ssKind === 'elite')) { run.eAdj *= nh / (m._ssHp0 || m.hp) * (m._ssBig ? 20 : 1); run.eCal = true; } m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
     // 箭陣（決鬥時間隔較長）
     if (t >= run.nextVolley) { run.nextVolley = t + (duel ? CFG.volleyEveryDuel : CFG.volleyEvery); volley(); }
     var mages = ms.some(function (m) { return m && m._ssMage; });
