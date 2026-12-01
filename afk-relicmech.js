@@ -105,6 +105,7 @@
       }); });
       Object.getOwnPropertyNames(DB.items).forEach(function (id) {
         var d = DB.items[id]; if (!d || !d.relic || /~/.test(id)) return;
+        if (d.r126) { TMUL[id] = 1.15; return; }   /* 12-02 Ping：這批遺物強度不看來源怪等級 */
         var m = d.relicEcho && DB.mobs[d.relicSourceId] ? DB.mobs[d.relicSourceId] : SRCMOB[id], t = 1.15;
         if (d.bossRelicKey && !d.relicFill) t = 1.45;
         else if (m) t = m.boss ? (N(m.lv) >= 70 ? 1.7 : 1.55) : (N(m.lv) >= 65 ? 1.3 : N(m.lv) >= 40 ? 1.15 : 1.0);
@@ -832,7 +833,7 @@
     var take = function (it, slot) {
       var q = stageOf(it); if (!q) return; var d = q.d, b = q.base, bd = DB.items[b] || d, s = q.s, mul = (TMUL[b] || 1.15) / 1.15;
       if (SRCF[b]) fam[SRCF[b]] = N(fam[SRCF[b]]) + 1;
-      if (M[b] && s >= 1) add(M[b], scale(M[b].v[s - 1], mul), s, d, slot);
+      if (M[b] && (s >= 1 || M[b].s0)) add(M[b], scale(M[b].v[M[b].s0 ? s : s - 1], mul), s, d, slot);   /* 12-02：r126 遺物本體（s0）也有機制 */
       if (HUNTER_ITEM[b] && s >= 1) add({ hunt: HUNTER_ITEM[b] }, null, s, d, slot);
       if (bd.relicEcho) {
         var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(d); dd._b = b; dd.relicEffectKey = bd.relicEffectKey; dd.relicSourceId = bd.relicSourceId; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
@@ -1023,7 +1024,7 @@
   // ════════ 說明文字（合成、昇華時寫進衍生物品）════════
   var textFor = function (base, d, s, fxId) {
     var out = [], bd = DB.items[base] || d, mul = (TMUL[base] || 1.15) / 1.15;
-    if (M[base] && s >= 1) out.push(M[base].t(scale(M[base].v[s - 1], mul)));
+    if (M[base] && (s >= 1 || M[base].s0)) out.push(M[base].t(scale(M[base].v[M[base].s0 ? s : s - 1], mul)));
     if (HUNTER_ITEM[base] && s >= 1) out.push('對' + HUNTER_ITEM[base] + '系' + HUNT[HUNTER_ITEM[base]].t(s));
     if (bd.relicEcho) {
       var fk = EFAM[bd.relicEffectKey], E = ECHO[fk]; var dd = Object.create(bd); dd._b = base; dd._ge = fk === 'guard' ? (eleOfMob(DB.mobs[bd.relicSourceId]) === 'wind' ? (/神官|書/.test(bd.n) ? 'none' : 'wind') : 'fire') : null;
@@ -1085,7 +1086,8 @@
   else queueMicrotask(init);
   W.addEventListener('load', function () { setTimeout(init, 0); setTimeout(function () { hookHeal(); hookEco(); rebuild(); }, 800); });
   W.__afkRelicMechHas = function (k) { return !!M[k]; };
-  W.__afkRelicMechTxtS = function (k, st) { var h = M[k]; if (!h || !(st >= 1)) return ''; try { return h.t(scale(h.v[Math.min(st, h.v.length) - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
-  W.__afkRelicMechTxt = function (k, st) { var h = M[k]; if (!h) return ''; st = Math.max(1, Math.min(h.v.length, st || 1)); try { return h.t(scale(h.v[st - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };   // 11-30：第二個參數＝詞綴提升後的階（afk-affixup）
-  W.__afkRelicMech = { M: M, ECHO: ECHO, HUNT: HUNT, CAT: CAT, CATKEY: CATKEY, TMUL: TMUL, SRCF: SRCF, collect: collect, textFor: textFor, hunterAffix: hunterAffix, tier: tier, _dealt: dealt, _taken: taken, _tick: tick, _kill: kill, _death: death, init: init, scale: scale, bump: function () { GEN++; } };
+  W.__afkRelicMechTxtS = function (k, st) { var h = M[k]; if (!h || !(st >= 1)) return ''; try { return h.t(scale(h.v[h.s0 ? Math.min(st, h.v.length - 1) : Math.min(st, h.v.length) - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };
+  W.__afkRelicMechTxt = function (k, st) { var h = M[k]; if (!h) return ''; if (h.s0) { st = Math.max(1, Math.min(h.v.length - 1, st || 1)); try { return h.t(h.v[st]); } catch (e0) { return ''; } } st = Math.max(1, Math.min(h.v.length, st || 1)); try { return h.t(scale(h.v[st - 1], (TMUL[k] || 1.15) / 1.15)); } catch (e) { return ''; } };   // 11-30：第二個參數＝詞綴提升後的階（afk-affixup）
+  W.__afkRelicMech = { M: M, ECHO: ECHO, HUNT: HUNT, CAT: CAT, CATKEY: CATKEY, TMUL: TMUL, SRCF: SRCF, collect: collect, textFor: textFor, hunterAffix: hunterAffix, tier: tier, _dealt: dealt, _taken: taken, _tick: tick, _kill: kill, _death: death, init: init, scale: scale, bump: function () { GEN++; },
+    H: { P: P, N: N, X: X, RA: RA, tk: tk, on: on, party: party, isPlayer: isPlayer, isAlly: isAlly, hpOf: hpOf, mhpOf: mhpOf, mpOf: mpOf, setMp: setMp, heal: heal, shield: shield, alive: alive, mobs: mobs, target: target, others: others, nearest: nearest, hit: hit, later: later, panel: panel, roll: roll, pop: pop, note: note, stat: stat, hasHard: hasHard, bossDelay: bossDelay, mk: mk, vuln: vuln, vulnOf: vulnOf, acShred: acShred, dot: dot, dotLayers: dotLayers, dotLeft: dotLeft, clearDots: clearDots, S: S, cd: cd, petsUp: petsUp, lowest: lowest, def: def } };
 })();
