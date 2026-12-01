@@ -33,8 +33,9 @@
         if (t.slice(0, 5) === 'SIG1:') t = t.slice(t.indexOf(':', 5) + 1);
         var p = JSON.parse(t).p, g = p && p.growth, pg = g && g.paragon;
         if (!pg || N(pg.level) < 3000 || N(pg.points && pg.points.shareAll) < 100) continue;
+        var tier = { A: N(pg.points.shareA) >= 300, B: N(pg.points.shareB) >= 500, D: N(pg.points.shareD) >= 800 };
         Object.keys(Cg.paragon).forEach(function (k) {
-          var d = Cg.paragon[k]; if (!d.share) return;
+          var d = Cg.paragon[k]; if (!d.share && !(d.sg && tier[d.sg])) return;
           var v = Math.min(d.cap, Math.round(N(pg.points[k]) * d.step * 1000) / 1000); if (d.floor) v = Math.floor(v);
           if (v > N(out[k])) out[k] = v;
         });
@@ -46,7 +47,7 @@
   function val(k) {
     if (!on()) return 0;
     var d = C() && C().paragon[k], v = own(k);
-    if (d && d.share) { var now = Date.now(); if (now - shAt > 180000 || shSlot !== currentSlot) { shAt = now; shSlot = currentSlot; SH = scanShare(); } v = Math.max(v, N(SH[k])); }
+    if (d && (d.share || d.sg)) { var now = Date.now(); if (now - shAt > 180000 || shSlot !== currentSlot) { shAt = now; shSlot = currentSlot; SH = scanShare(); } v = Math.max(v, N(SH[k])); }
     return v;
   }
   var opened = function (k) { return val(k) >= 1; };
@@ -318,7 +319,10 @@
     rWpn: '遺物觸發、共鳴、魔擊、攻擊施法打出的傷害提高這個百分比。', rSave: '遺物的無敵、保住 1 HP、站起來這類保命效果的冷卻縮短這個百分比。',
     xImmortal: '每場第一次倒下時原地站起來，HP 30%。排在所有免死效果最後，前面的擋下來就不會用掉。', xStop: '每 120 秒全場的怪停 2 秒（頭目 0.5 秒硬直）。',
     xAll: '天賦、極意、神聖衣、匣之的融會效果全部 +10%。', xAura: '全隊（含同伴）造成的傷害 +5%、受到的傷害 −5%。',
-    shareAll: '這個角色在同伴、頂點兩組點的效果，套用到帳號裡全部角色（好幾個角色都開時，同一項取點最多的那個）。'
+    shareAll: '這個角色在同伴、頂點兩組點的效果，套用到帳號裡全部角色（好幾個角色都開時，同一項取點最多的那個）。',
+    shareA: '要先開共享解放。這個角色在流派核心（A 組）點的效果，也套用到帳號裡全部角色。',
+    shareB: '要先開共享解放。這個角色在混傷與屬性（B 組）點的效果，也套用到帳號裡全部角色。',
+    shareD: '要先開共享解放。這個角色在遺物（D 組）點的效果，也套用到帳號裡全部角色。'
   };
   function decorate() {
     if (!on()) return; var Cg = C(); if (Cg && Cg.paragon.bloodline) Cg.paragon.bloodline.name = '血脈';
