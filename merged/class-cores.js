@@ -4,6 +4,7 @@
 //   元素輪盤連武器特效的屬性也算；剝落跟鎖鏈劍弱點曝光疊加；分身帶著你的幻覺效果；32 個本職流派的招牌效果；血脈連動。
 //   做法：包住 LineageClassCombat.event，在「打出去／被打／治療」時套用加成；不改存檔、不改招式資料。
 (function(W){
+ const ERR=e=>{try{const l=W.__afkCoreErr||(W.__afkCoreErr=[]);if(l.length<50)l.push('class-cores.js: '+String(e&&e.stack||e).slice(0,300));}catch(x){}};
  const CC=W.LineageClassCombat,C=W.LineageClassCore;if(!CC||!C||CC.__cores)return;
  const N=v=>Number(v)||0,T=()=>N(typeof state!=='undefined'&&state.ticks)/10;
  const hp=x=>N(x===player?x.hp:x.curHp==null?x.hp:x.curHp),mhp=x=>N(x.mhp||x.maxHp)||1;
@@ -167,7 +168,7 @@
   P.clones=P.cl.length;cloneDraw();
   if(n===29&&P.clones>0)for(const m of ML)if(near(player,m,1)||!freeMode())addVuln(m,'mirror',.10,1);
  }
- setInterval(()=>{try{tick();}catch(e){}},500);
+ setInterval(()=>{try{tick();}catch(e){ERR(e);}},500);
  // ---------- 出手加成 ----------
  function outgoing(c){
   const a=c.actor,t=c.target;if(!isTeam(a)||!t||!(c.damage>0))return;
@@ -311,8 +312,8 @@
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on)return orig.apply(this,arguments);
-  if(name==='beforeHurt'){const before=N(c&&c.damage);const r=orig.apply(this,arguments);try{if(c&&!c.__core){c.__core=1;incoming(c);}hurtAfter(c,before);}catch(e){}return r;}
-  if(name==='afterHurt'){const r=orig.apply(this,arguments);try{if(c&&!c.__coreAfter){c.__coreAfter=1;realHurt(c);}}catch(e){}return r;}
+  if(name==='beforeHurt'){const before=N(c&&c.damage);const r=orig.apply(this,arguments);try{if(c&&!c.__core){c.__core=1;incoming(c);}hurtAfter(c,before);}catch(e){ERR(e);}return r;}
+  if(name==='afterHurt'){const r=orig.apply(this,arguments);try{if(c&&!c.__coreAfter){c.__coreAfter=1;realHurt(c);}}catch(e){ERR(e);}return r;}
   const r=orig.apply(this,arguments);
   try{
    if((name==='beforeHit'||name==='beforeSkill')&&c&&!c.__core){c.__core=1;outgoing(c);}
@@ -322,7 +323,7 @@
    else if(name==='beforeDot'&&c&&c.target&&isTeam(c.actor)){c.damage*=1+vulnOf(c.target);if(c.dotKind==='poison')poison(c);}
    else if(name==='directHit')afterHit(c);
    else if(name==='beforeHeal'||name==='onHeal')heals(name,c);
-  }catch(e){}
+  }catch(e){ERR(e);}
   return r;
  };
  CC.__cores={state:P,vulnOf,isMixed,teamMixed,mix,addVuln,ms,cls,sch,tree,route,freeMode,cells,B,API,team,mobs,live,hp,mhp,T,log,isTeam,typeOf,cdReset,cloneAdd,

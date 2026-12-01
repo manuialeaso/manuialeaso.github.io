@@ -3,6 +3,7 @@
 // 12-02 第四版：四靈契約、亡者軍團、寵物入夢、精靈疊元素、共怒、龍翼合擊、森林精靈。
 //   寵物＝寵物、召喚物、城堡守衛（同伴）。接在 class-cores 後面：只在打出去、被打、同伴出手時加成；不改存檔、不改招式資料。
 (function(W){
+ const ERR=e=>{try{const l=W.__afkCoreErr||(W.__afkCoreErr=[]);if(l.length<50)l.push('class-pets.js: '+String(e&&e.stack||e).slice(0,300));}catch(x){}};
  const CC=W.LineageClassCombat;if(!CC||!CC.__cores||CC.__pets)return;
  const K=CC.__cores,P=K.state,N=v=>Number(v)||0;
  const T=K.T,API=K.API,live=K.live,hp=K.hp,mhp=K.mhp,B=K.B;
@@ -46,7 +47,7 @@
   if(r==='v3_illusion_fusion_elf'){const sp=P.cl.length;if(sp&&now-S.healAt>=3){S.healAt=now;const low=K.team().filter(live).filter(x=>!isComp(x)).sort((a,b)=>hp(a)/mhp(a)-hp(b)/mhp(b))[0];if(low)for(let i=0;i<sp;i++)K.heal(low,B()*.5);}
    if(sp&&cs.length&&Math.floor(now*2)%2===0)for(const x of K.team())if(live(x))K.heal(x,mhp(x)*.01);}
  }
- setInterval(()=>{try{tick();}catch(e){}},500);
+ setInterval(()=>{try{tick();}catch(e){ERR(e);}},500);
  // 亡者軍團多召的骷髏：換掉流派後也照樣收回
  setInterval(()=>{try{if(typeof player==='undefined'||!player||!player.summonsV2)return;const a=API();const t=a?a.now():0;const keep=rt()==='v3_mage_14'&&K.on;const list=player.summonsV2;for(let i=list.length-1;i>=0;i--){const x=list[i];if(x&&x._armyExtra&&(!keep||x._classExpires<=t))list.splice(i,1);}}catch(e){}},1000);
  function raise(cap){try{const list=player.summonsV2||(player.summonsV2=[]);if(!cap&&list.filter(x=>x._armyExtra&&!x._capExtra&&live(x)).length>=5)return;if(cap&&list.filter(x=>x._capExtra&&live(x)).length>=2)return;
@@ -91,13 +92,13 @@
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on()||!c)return orig.apply(this,arguments);
-  if(name==='beforeHurt'){const r=orig.apply(this,arguments);try{if(!c.__pets){c.__pets=1;incoming(c);}}catch(e){}return r;}
+  if(name==='beforeHurt'){const r=orig.apply(this,arguments);try{if(!c.__pets){c.__pets=1;incoming(c);}}catch(e){ERR(e);}return r;}
   const r=orig.apply(this,arguments);
   try{
    if((name==='beforeHit'||name==='beforeSkill')&&!c.__pets){c.__pets=1;outgoing(c);}
    else if(name==='directHit'&&!c.__petsD){c.__petsD=1;afterHit(c);}
    else if(name==='petHit'){const key=c.actualDamage==null?'__petsB':'__petsA';if(!c[key]){c[key]=1;petHit(c);}}
-  }catch(e){}
+  }catch(e){ERR(e);}
   return r;
  };
  CC.__pets={DEF,comps,state:S,keepBurst};
