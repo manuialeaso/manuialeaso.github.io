@@ -13,7 +13,7 @@
  *   3 敵軍將領：一對一，將領重擊＋重硬直。
  *   4 車輪戰：敵軍精英一個接一個上，撐過 10 名＝守城成功。城門耐久歸零＝失守。
  * 壓力（兩種玩法共用）：
- *   ‧受到的治療 −50%（藥水、治療魔法、技能回血都算）。
+ *   ‧受到的治療 −50%（藥水、治療魔法、技能回血都算）；治癒藥水每秒最多喝一次（一口氣喝幾罐、回復量加成照算）。
  *   ‧壓力會自動調整：你的 HP 長時間高於 40% 就越打越痛，低於 22% 就放緩，讓 HP 壓在 30% 上下，
  *     要靠符文石、卡牌特效、一口氣多喝幾罐、加強喝水回復量撐過去。
  *   ‧相消術：消掉加速、勇水、藍水、慎水、精靈餅乾等增益、封住魔法 2 秒，並且 3 秒內不能喝治癒藥水；
@@ -38,7 +38,7 @@
     ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 35, ttkElite: 16, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
-    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, drain0: 0.002, dmUp: 1.15, dmDown: 0.85, dmMin: 0.05, dmMax: 400, burstMax: 2.5,
+    healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
     gateMax: 1000, gateHitPerSec: 3, ramHit: 60, ramEvery: 20, towerEvery: 30, towerPct: 0.18
   };
   var STAGE = { atk: ['箭陣突進', '破門', '守門將', '車輪戰'], def: ['城門防衛', '衝車', '敵軍將領', '車輪戰'] };
@@ -112,6 +112,7 @@
   var flash = function (c) { try { if (S().ff) return; var bv = document.getElementById('battle-view'); if (bv && bv.animate) bv.animate([{ boxShadow: 'inset 0 0 60px ' + c }, { boxShadow: 'inset 0 0 0 transparent' }], { duration: 350 }); } catch (e) {} };
   var hurt = function (pct, tag, color, st) {
     var p = P(); if (!p || p.dead) return 0;
+    if (p.hp < (p.mhp || 1) * CFG.burstFloor) pct *= 0.4;   // 快倒的時候箭雨、重擊打輕一點（還是會痛）
     var dmg = Math.max(1, Math.floor((p.mhp || 1) * pct * Math.min(CFG.burstMax, run.pm)));
     p.hp -= dmg; run.taken += dmg;
     var s = st ? stagger(st) : false; flash(color);
@@ -153,7 +154,8 @@
       if (!run || !p || mapState.current !== MAP) return oUse.apply(this, arguments);
       var it = (p.inv || []).find(function (x) { return x && x.uid === u; });
       if (!it || !HEAL_POT(it.id)) return oUse.apply(this, arguments);
-      if (run.potSealUntil > tk()) return false;
+      if (run.potSealUntil > tk() || tk() - (run.lastPot || -99) < CFG.potGap) return false;
+      run.lastPot = tk();
       var h0 = p.hp, r = oUse.apply(this, arguments);
       try { var g = p.hp - h0; if (g > 0) { var cut = Math.floor(g * CFG.healCut); p.hp -= cut; run.healCut += cut; } run.pots++; } catch (e) {}
       return r;
@@ -308,8 +310,8 @@
     var hp = Math.max(0, Math.min(1, p.hp / (p.mhp || 1)));
     run.ema = run.ema * Math.pow(0.98, dt) + hp * (1 - Math.pow(0.98, dt)); run.hpSum += hp * dt; run.hpN += dt;
     // 持續的箭雨壓制（真實傷害）：每 0.1 秒扣最大 HP 0.2%×壓力；壓力每秒依「現在的 HP」調整，讓回血和扣血在三成左右打平
-    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; if (hp > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (hp > 0.6 ? 1.35 : CFG.dmUp)); else if (hp < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (hp < 0.12 ? 0.6 : CFG.dmDown)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
-    if (hp > 0.10) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
+    if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; if (hp > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (hp > 0.7 ? 1.25 : CFG.dmUp)); else if (hp < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (hp < 0.15 ? 0.5 : CFG.dmDown)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
+    if (hp > 0.15) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
     // 守門將、精英：重擊；拖太久就變弱
     if (duel) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
       var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
