@@ -84,6 +84,14 @@
   var place = function (idx, m) {
     var seq = 0; try { seq = (0, eval)('++_mobBornSeq'); } catch (e) {}
     Object.assign(m, { uid: uid(), _born: seq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
+    // 自由模式：照肯特城門的站位冒出來（攻城＝堵在門前、城門就在門口；守城＝從南邊空地衝上來）
+    try {
+      var SC = W.__afkSiegeCrowd;
+      if (SC && SC.spawnCell && W.GiranCombat && GiranCombat.field && run) {
+        var c = m._ssKind === 'gate' ? [33170, 32759] : SC.spawnCell(run.mode);
+        m._giranSpawn = { cell: c, home: c };
+      }
+    } catch (e) {}
     mapState.mobs[idx] = m; return m;
   };
   var FODDER = ['de_gate_soldier', 'de_gate_spear', 'de_gate_patrol', 'de_gate_xbow', 'de_gate_apprentice'];

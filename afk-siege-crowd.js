@@ -1,7 +1,9 @@
 ﻿'use strict';
 // 12-01 Ping：一夫萬敵（自由模式）的戰場氣氛——兩軍混戰、妖精箭陣、血盟徽章。
 //   ・盟軍（玩家職業的騎士、戰士、妖精…）和守軍（黑暗妖精）在城門前兩側互砍：有攻擊動作、會倒下、過幾秒補人。
-//   ・妖精箭陣：城門前兩排弓手，站著不動像木樁。箭雨就是他們射的，衝到旁邊就砍得倒（點一下弓手＝衝過去）；
+//   ・攻城：妖精箭陣站在肯特城牆上，守軍堵在城門前；城門倒了才衝得上去砍箭陣（點一下弓手＝衝過去）。
+//     守城反過來：你守在門前平台，我方弓手在城牆上，敵方箭陣在南邊空地，衝出去就砍得到。
+//   ・弓手站著不動像木樁。箭雨就是他們射的；
 //     每砍倒 1 名回 2% 生命；箭陣人越少，箭雨越輕（全滅時只剩 4 成）。每 30 秒補 1 名弓手。
 //   ・我方弓手在後排跟箭陣互射，偶爾射倒一名。
 //   ・頭上有血盟徽章：我方是自己血盟的字，敵方是「守」（守城時敵方是「攻」）。
@@ -101,32 +103,52 @@
   function posOf(u) { return { cell: u.cell, up: 52 }; }
   function playerPos() { var f = field(), L = f && f.point(P()); return L ? { cell: [L.x, L.y], up: 48 } : null; }
 
+  // ── 肯特城外門的站位（世界座標）：城牆在北邊（y 較小），城門在 (33170, 32758)，門前平台 (33168～33172, 32760～32761)
+  //   攻城：箭陣站在城牆上，守軍堵在門前平台，你從南邊打上去；城門倒了才衝得上去砍箭陣。
+  //   守城：反過來——你站在門前平台一夫當關，我方弓手在城牆上，敵方箭陣在南邊的空地，衝出去就砍得到。
+  var KENT = {
+    wallW: [33157, 33159, 33161, 33163, 33165, 33167], wallE: [33174, 33176, 33178, 33180, 33182],
+    wallY: 32757, landing: [33170, 32761], south: [33169, 32768]
+  };
+  function line(xs, y) { return xs.map(function (x) { return [x, y]; }); }
+  function grid(x0, x1, y0, y1, step) { var o = []; for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x += step || 1) o.push([x, y]); return o; }
+  function trim(a, n) { if (a.length <= n) return a; var o = [], st = a.length / n; for (var i = 0; i < n; i++) o.push(a[Math.floor(i * st)]); return o; }
+  function layout(def, half) {
+    var wall = line(KENT.wallW, KENT.wallY).concat(line(KENT.wallE, KENT.wallY)), k = half ? 0.5 : 1;
+    var nearW = grid(33159, 33163, 32762, 32763), nearE = grid(33175, 33179, 32762, 32763);
+    var farW = grid(33158, 33164, 32765, 32766), farE = grid(33173, 33179, 32765, 32766);
+    if (!def) return {
+      foeArch: trim(wall, Math.round(11 * k)), foeArchFlip: false,
+      allyArch: trim(line([33160, 33163, 33166, 33172, 33175, 33178], 32771), Math.round(6 * k)), allyArchFlip: true,
+      foeMelee: trim(nearW.concat(nearE), Math.round(16 * k)), foeFlip: false,
+      allyMelee: trim(farW.concat(farE), Math.round(12 * k)), allyFlip: true,
+      start: KENT.south };
+    return {
+      allyArch: trim(wall, Math.round(9 * k)), allyArchFlip: false,
+      foeArch: trim(line([33158, 33161, 33164, 33167, 33173, 33176, 33179, 33182], 32773).concat(line([33160, 33163, 33177, 33180], 32775)), Math.round(11 * k)), foeArchFlip: true,
+      allyMelee: trim(nearW.concat(nearE), Math.round(12 * k)), allyFlip: false,
+      foeMelee: trim(farW.concat(farE), Math.round(16 * k)), foeFlip: true,
+      start: KENT.landing };
+  }
+  // 真正會打你的敵人從哪裡冒出來：攻城＝門前平台（堵門的守軍）；守城＝南邊空地（衝上來的攻城軍）
+  function spawnCell(mode) {
+    var c = mode === 'def' ? [33166 + Math.floor(Math.random() * 9), 32767 + Math.floor(Math.random() * 3)]
+                           : [33168 + Math.floor(Math.random() * 5), 32760 + Math.floor(Math.random() * 3)];
+    return c;
+  }
   function build() {
     var f = field(); if (!f) return false;
     css();
-    var half = mobile(), r = SS().run, def = r && r.mode === 'def';
+    var half = mobile(), r = SS().run, def = r && r.mode === 'def', L = layout(def, half);
     S = { built: true, mode: r && r.mode, units: [], foeArch: [], allyArch: [], melee: [], arrows: [], archDead: 0, cut: 0,
       allyMark: clanChar(), foeMark: def ? '攻' : '守', nextArchBack: now() + ARCH_RESPAWN, nextAllyShot: now() + 1500, nextFoeShot: now() + 2200,
-      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: half ? 6 : 10 };
-    var used = {}, n, i, tg;
-    // 妖精箭陣：城門那側兩排
-    n = S.maxArch; tg = [];
-    for (i = 0; i < n; i++) { var row = i % 2, k = Math.floor(i / 2), per = Math.ceil(n / 2); tg.push([-230 + (460 / Math.max(1, per - 1)) * k + (row ? 22 : 0), row ? -255 : -215]); }
-    cellsFor(tg, f, used).forEach(function (c) { var u = makeUnit('foe', 'archer', pick(FOE_ARCH), c, false); if (u) { S.foeArch.push(u); S.units.push(u); } });
-    // 我方弓手：後排
-    n = half ? 3 : 6; tg = [];
-    for (i = 0; i < n; i++) tg.push([-180 + (360 / Math.max(1, n - 1)) * i, 215 + (i % 2) * 18]);
-    cellsFor(tg, f, used).forEach(function (c) { var u = makeUnit('ally', 'archer', pick(ALLY_ARCH), c, true); if (u) { S.allyArch.push(u); S.units.push(u); } });
-    // 兩側混戰
-    var na = half ? 3 : 6, nf = half ? 4 : 8;
-    [-245, 245].forEach(function (cx) {
-      var ta = [], tf = [];
-      for (i = 0; i < na; i++) ta.push([cx - 34 + (i % 3) * 22 - 30, 30 + Math.floor(i / 3) * 26]);
-      for (i = 0; i < nf; i++) tf.push([cx + 10 + (i % 4) * 22, -30 - Math.floor(i / 4) * 26 + (i % 2) * 8]);
-      cellsFor(ta, f, used).forEach(function (c) { var u = makeUnit('ally', 'melee', pick(ALLY_MELEE), c, true); if (u) { S.melee.push(u); S.units.push(u); } });
-      cellsFor(tf, f, used).forEach(function (c) { var u = makeUnit('foe', 'melee', pick(FOE_MELEE), c, false); if (u) { S.melee.push(u); S.units.push(u); } });
-    });
+      nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false };
+    L.foeArch.forEach(function (c) { var u = makeUnit('foe', 'archer', pick(FOE_ARCH), c, L.foeArchFlip); if (u) { S.foeArch.push(u); S.units.push(u); } });
+    L.allyArch.forEach(function (c) { var u = makeUnit('ally', 'archer', pick(ALLY_ARCH), c, L.allyArchFlip); if (u) { S.allyArch.push(u); S.units.push(u); } });
+    L.foeMelee.forEach(function (c) { var u = makeUnit('foe', 'melee', pick(FOE_MELEE), c, L.foeFlip); if (u) { S.melee.push(u); S.units.push(u); } });
+    L.allyMelee.forEach(function (c) { var u = makeUnit('ally', 'melee', pick(ALLY_MELEE), c, L.allyFlip); if (u) { S.melee.push(u); S.units.push(u); } });
     S.maxArch = S.foeArch.length || 1;
+    try { if (f.relocate) f.relocate(L.start.slice()); } catch (e) {}
     return true;
   }
   function clear() {
@@ -214,11 +236,13 @@
       if (down.length) revive(pick(down));
     }
     // 衝進箭陣：隊長貼著弓手就砍得倒（像木樁）
-    var L = f.point(P());
-    if (L && !P().dead && tn - S.lastHit >= 300) {
+    // 攻城：城門倒了（打到守門將）才衝得上城牆砍箭陣
+    if (!S.gateOpen && r.stage >= 2) { S.gateOpen = true; if (!S.told) { S.told = true; say('城門倒了！衝上城牆，把妖精箭陣砍下來。'); } }
+    var L = f.point(P()), reach = S.mode === 'def' ? 2 : 5;
+    if (L && S.gateOpen && !P().dead && tn - S.lastHit >= 300) {
       for (var i = 0; i < aliveF.length; i++) {
         var u = aliveF[i];
-        if (Math.max(Math.abs(u.cell[0] - L.x), Math.abs(u.cell[1] - L.y)) <= 2) {
+        if (Math.max(Math.abs(u.cell[0] - L.x), Math.abs(u.cell[1] - L.y)) <= reach) {
           S.lastHit = tn; u.hp--; if (u.hp <= 0) kill(u, 'player'); else setPose(u, 'hurt'); break;
         }
       }
@@ -236,7 +260,7 @@
       if (u.dead) return; var p = f.terrain.project(u.cell[0], u.cell[1]), dx = p[0] - mx, dy = p[1] - 40 - my, d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = u; }
     });
-    if (best) { var c = best.cell; setTimeout(function () { try { f.walkTo([c[0], c[1] + 1]); } catch (er) {} }, 0); }
+    if (best && S.gateOpen) { var c = best.cell; setTimeout(function () { try { f.walkTo(S.mode === 'def' ? [c[0], c[1] - 1] : [c[0], 32762]); } catch (er) {} }, 0); }
   }, true);
 
   // 開場／收場：看一夫萬敵有沒有在跑、是不是自由模式
@@ -250,6 +274,6 @@
   W.__afkSiegeCrowd = {
     // 箭雨強度：箭陣全員 1 倍，全滅剩 0.4 倍；沒有箭陣（舊版次元畫面）＝1
     volleyMult: function () { if (!S || !S.foeArch.length) return 1; return 0.4 + 0.6 * aliveArch() / S.maxArch; },
-    get state() { return S; }, build: build, clear: clear
+    get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, layout: layout
   };
 })(window);

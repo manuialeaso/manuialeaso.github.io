@@ -17,7 +17,7 @@
   const IDS=Object.keys(WINS);
   const mobile=()=>{try{return !!(W.GiranPartyView&&W.GiranPartyView.mobile&&W.GiranPartyView.mobile());}catch(e){return false;}};
   const shown=e=>{if(!e||e.hidden||e.classList.contains('hidden'))return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
-  const floating=e=>!!e&&getComputedStyle(e).position==='fixed';
+  const floating=e=>{if(!e)return false;const p=getComputedStyle(e).position;return p==='fixed'||(p==='absolute'&&!e.closest('#town-view,#battle-view'));};
   const openedAt={};let seq=0,busy=false;const watched=new Set();
   let mo=null;
   function hook(){
