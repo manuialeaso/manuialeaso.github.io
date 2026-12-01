@@ -288,7 +288,7 @@
   var onKill = function (m) {
     if (!run) return;
     var t = tk(), goal = run.mode === 'def' ? CFG.defGoal : CFG.guardGoal;
-    if (m._ssKind === 'guard') { run.gHp = adapt(run.gHp, CFG.ttkGuard, Math.max(0.2, (t - run.lastKillT) / 10), 0.6, 1.6); run.lastKillT = t; run.kills++; if (run.stage === 0 && run.kills >= goal) next(1); return; }
+    if (m._ssKind === 'guard') { var life = t - m._ssBornT; if (life <= (m._ssMin || 0) + 3) run.gHp *= 1.25; else if (life > CFG.ttkGuard * 15) run.gHp *= 0.8; run.lastKillT = t; run.kills++; if (run.stage === 0 && run.kills >= goal) next(1); return; }
     if (m._ssKind === 'gate' || m._ssKind === 'ram') { run.gateSec = Math.round((t - run.stageT0) / 10); next(2); return; }
     if (m._ssKind === 'general') { var ga = Math.max(1, (t - m._ssBornT) / 10); run.eAdj = adapt(run.eAdj, CFG.ttkGeneral, ga, 0.6, 1.6); run.genSec = Math.round(ga); next(3); return; }
     if (m._ssKind === 'elite') { run.eAdj = adapt(run.eAdj, CFG.ttkElite * (m._ssK || 1), Math.max(1, (t - m._ssBornT) / 10), 0.6, 1.6); run.wheel++; run.nextSpawn = tk() + CFG.wheelGap; if (run.wheel >= CFG.wheelGoal) finish('win'); }
@@ -321,17 +321,17 @@
     // 每隻怪每 0.1 秒最多掉「目標擊倒時間 × 0.8」換算的血量（百分比傷害也一樣），打得再快也要打一陣子
     ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
       if (!m._ssMin) m._ssMin = Math.round(want * 10 * 0.8);
-      var per = m.hp / m._ssMin; if (m._ssLast != null && m._ssLast - m.curHp > per * dt) m.curHp = Math.max(1, m._ssLast - per * dt); m._ssLast = m.curHp; });
+      if (m.curHp > m.hp) m.curHp = m.hp; var per = m.hp / m._ssMin; if (m._ssLast != null && m._ssLast <= m.hp && m._ssLast - m.curHp > per * dt) m.curHp = Math.max(1, m._ssLast - per * dt); m._ssLast = m.curHp; });
     // 守門將、精英：重擊；拖太久就變弱
-    ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'gate' || m._ssKind === 'ram')) { if (t - m._ssBornT > (m._ssKind === 'gate' ? CFG.ttkGate : CFG.ttkRam) * 20 && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); } } });
+    ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'gate' || m._ssKind === 'ram')) { if (t - m._ssBornT > (m._ssKind === 'gate' ? CFG.ttkGate : CFG.ttkRam) * 20 && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); m._ssLast = m.curHp; } } });
     if (duel) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
       var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
-      if (t - m._ssBornT > lim && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.8)); m.curHp = Math.min(m.curHp, m.hp); run.eAdj *= 0.85; }
+      if (t - m._ssBornT > lim && t >= (m._ssDecay || 0)) { m._ssDecay = t + 100; m.hp = Math.max(100, Math.round(m.hp * 0.8)); m.curHp = Math.min(m.curHp, m.hp); m._ssLast = m.curHp; run.eAdj *= 0.85; }
       if (!m._ssHeavyAt) m._ssHeavyAt = t + CFG.heavyEvery; else if (t >= m._ssHeavyAt) { m._ssHeavyAt = t + CFG.heavyEvery; heavy(m); } } });
     // 城門、衝車、守門將、精英：出場 4 秒、8 秒時照你實際打掉的量校正血量，讓擊倒時間接近目標
     ms.forEach(function (m) { if (!m || !m._ss || !(m._ssKind === 'gate' || m._ssKind === 'ram' || m._ssKind === 'general' || m._ssKind === 'elite')) return;
       var age = t - m._ssBornT, want = (m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1));
-      [20, 50].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { var lost = m.hp - m.curHp; if (lost < m.hp * 0.005 && age < 150) return; m._ssCal = (m._ssCal || 0) | (1 << i); if (!(lost > 0)) { m.hp = m.curHp = Math.max(100, Math.round(m.hp / 20)); return; } { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); if (i === 1 && (m._ssKind === 'general' || m._ssKind === 'elite')) { run.eAdj *= nh / (m._ssHp0 || m.hp) * (m._ssBig ? 20 : 1); run.eCal = true; } m.curHp = Math.max(1, nh - lost); m.hp = nh; } } }); });
+      [20, 50].forEach(function (at, i) { if (age >= at && !(m._ssCal & (1 << i))) { var lost = m.hp - m.curHp; if (lost < m.hp * 0.005 && age < 150) return; m._ssCal = (m._ssCal || 0) | (1 << i); if (!(lost > 0)) { m.hp = m.curHp = Math.max(100, Math.round(m.hp / 20)); m._ssLast = m.curHp; return; } { var nh = Math.max(100, Math.round(lost / (age / 10) * want)); if (i === 1 && (m._ssKind === 'general' || m._ssKind === 'elite')) { run.eAdj *= nh / (m._ssHp0 || m.hp) * (m._ssBig ? 20 : 1); run.eCal = true; } m.curHp = Math.max(1, nh - lost); m.hp = nh; m._ssLast = m.curHp; } } }); });
     // 箭陣（決鬥時間隔較長）
     if (t >= run.nextVolley) { run.nextVolley = t + (duel ? CFG.volleyEveryDuel : CFG.volleyEvery); volley(); }
     var mages = ms.some(function (m) { return m && m._ssMage; });
@@ -340,10 +340,10 @@
     if (run.stage <= 1) {
       if (t - run.lastKillT > CFG.ttkGuard * 30 && t >= (run.decayAt || 0)) {
         run.decayAt = t + CFG.ttkGuard * 20; run.gHp *= 0.7;
-        ms.forEach(function (m) { if (m && m._ssKind === 'guard') { m.hp = Math.max(50, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); } });
+        ms.forEach(function (m) { if (m && m._ssKind === 'guard') { m.hp = Math.max(50, Math.round(m.hp * 0.7)); m.curHp = Math.min(m.curHp, m.hp); m._ssLast = m.curHp; } });
       }
       if (run.stage === 1 && !ms.some(function (m) { return m && (m._ssKind === 'gate' || m._ssKind === 'ram'); })) place(0, run.mode === 'def' ? ram() : gate());
-      var slots = run.stage === 0 ? CFG.guardSlots : 2, have = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length;
+      var slots = run.stage === 0 ? CFG.guardSlots : 1, have = ms.filter(function (m) { return m && m._ssKind === 'guard'; }).length;
       if (have < slots && t >= run.nextSpawn) { var i = empty(); if (i >= 0) { place(i, fodder()); run.nextSpawn = t + 8; } }
     } else if (run.stage === 2) {
       if (!ms.some(function (m) { return m && m._ssKind === 'general'; }) && t >= run.nextSpawn) { place(0, elite(CFG.generalK, run.mode === 'def' ? '敵軍將領' : '守門將', 'general', run.mode === 'def' ? 'royal' : 'knight')); run.nextSpawn = 1e15; }
