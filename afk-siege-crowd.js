@@ -296,9 +296,12 @@
     S = null;
   }
 
+  // 12-02 效能：沒有一夫萬敵戰場時不跑每幀迴圈（開場 build 時才啟動）
+  var rafOn = false;
+  function startFrames() { if (!rafOn) { rafOn = true; requestAnimationFrame(frame); } }
   function frame() {
+    if (!S) { rafOn = false; return; }
     requestAnimationFrame(frame);
-    if (!S) return;
     var f = field(); if (!f || !f.ready || !f.ready()) return;
     var t = f.terrain, H = t.height || 1, tn = now();
     // 動畫＋位置
@@ -337,8 +340,6 @@
       a.el.style.translate = x + 'px ' + y + 'px'; a.el.style.rotate = ang + 'rad';
     }
   }
-  requestAnimationFrame(frame);
-
   // 戰況（每 0.3 秒）
   function think() {
     if (!S) return;
@@ -431,7 +432,7 @@
   setInterval(function () {
     var s = SS(), r = s && s.run, f = field();
     var on = !!(r && f && typeof mapState !== 'undefined' && mapState.current === s.MAP && f.map === s.MAP && f.ready && f.ready());
-    if (on && !S) { try { build(); } catch (e) { console.warn('[siege-crowd]', e); clear(); } }
+    if (on && !S) { try { build(); startFrames(); } catch (e) { console.warn('[siege-crowd]', e); clear(); } }
     else if (!on && S && !(r && typeof mapState !== 'undefined' && mapState.current === s.MAP)) clear();
   }, 500);
 

@@ -44,8 +44,15 @@
     return out;
   }
   function own(k) { try { return N(G().pct(player, k)); } catch (e) { return 0; } }
+  // 12-02 效能：同一個 0.25 秒內重複查同一項直接用上次的結果（每一擊都會查好幾項）
+  var VC = {}, vcAt = 0, vcSlot = null;
   function val(k) {
     if (!on()) return 0;
+    var tn = Date.now(); if (tn - vcAt > 250 || vcSlot !== currentSlot) { VC = {}; vcAt = tn; vcSlot = currentSlot; }
+    if (k in VC) return VC[k];
+    return (VC[k] = val0(k));
+  }
+  function val0(k) {
     var d = C() && C().paragon[k], v = own(k);
     if (d && (d.share || d.sg)) { var now = Date.now(); if (now - shAt > 180000 || shSlot !== currentSlot) { shAt = now; shSlot = currentSlot; SH = scanShare(); } v = Math.max(v, N(SH[k])); }
     return v;
@@ -325,7 +332,8 @@
     shareD: '要先解放混傷與屬性。這個角色在遺物（D 組）點的效果，也套用到帳號裡全部角色。'
   };
   function decorate() {
-    if (!on()) return; var Cg = C(); if (Cg && Cg.paragon.bloodline) Cg.paragon.bloodline.name = '血脈';
+    if (!on()) return;
+    var ov = document.getElementById('growth-overlay'); if (!ov || ov.hidden || ov.classList.contains('hidden')) return;   // 12-02 效能：巔峰頁沒開就不做 var Cg = C(); if (Cg && Cg.paragon.bloodline) Cg.paragon.bloodline.name = '血脈';
     var art = document.querySelector('article[data-paragon="star"]'); if (!art || art.querySelector('.p10k-vein')) return;
     if (!opened('star')) return;
     var cur = mode(), box = document.createElement('div'); box.className = 'p10k-vein'; box.style.cssText = 'margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap';
@@ -337,6 +345,7 @@
     });
     art.appendChild(box);
   }
+  (function nm(n) { var Cg = C(); if (Cg && Cg.paragon.bloodline) { Cg.paragon.bloodline.name = '血脈'; return; } if (n < 60) setTimeout(function () { nm(n + 1); }, 500); })(0);
   setInterval(function () { try { decorate(); } catch (e) {} }, 1000);
   W.__afkParagon10k = { val: val, mode: mode, solo: solo, scanShare: scanShare, S: S };
 })();

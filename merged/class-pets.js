@@ -30,7 +30,7 @@
  function keepBurst(){if(!on()||rt()!=='v3_mage_fusion_elf'||!comps().length)return false;const now=T();if(now-S.keepAt<20)return false;S.keepAt=now;return true;}
  // ---------- 每 0.5 秒 ----------
  function tick(){
-  if(!on()||player.dead)return;const r=rt(),now=T(),cs=comps();
+  if(!on()||player.dead)return;harvestWatch();const r=rt(),now=T(),cs=comps();
   // 靈契使：依序簽火、水、風、地契約；四種都在場時「四靈陣」
   if(r==='v3_elf_10'){cs.forEach((x,i)=>{if(!S.pact.has(x))S.pact.set(x,ELS[[...new Set(cs.map(y=>S.pact.get(y)).filter(Boolean))].length%4]);});
    const have=new Set(cs.map(x=>S.pact.get(x)));if(have.size>=4&&now>=S.arrayUntil&&now-S.arrayAt>=20){S.arrayAt=now;S.arrayUntil=now+8;K.log('四靈陣：全隊屬性傷害 +15%（8 秒）');}}
@@ -87,8 +87,8 @@
   if(r==='v3_illusion_30'&&now<S.dreamUntil&&!S.dreamBlock.has(v)){S.dreamBlock.add(v);c.damage=0;return;}
   if(S.wake==='cut'&&now<S.wakeUntil)c.damage*=.9;
  }
- // 翡翠龍使：你收割時寵物一起收割
- let lastHarvest=0;setInterval(()=>{try{if(!on()||rt()!=='v3_dragon_fusion_elf')return;const h=N(P.harvestAt);if(h&&h!==lastHarvest){lastHarvest=h;S.petHarvest=true;}}catch(e){}},250);
+ // 翡翠龍使：你收割時寵物一起收割（12-02 效能：併進每 0.5 秒的節拍）
+ let lastHarvest=0;function harvestWatch(){if(rt()!=='v3_dragon_fusion_elf')return;const h=N(P.harvestAt);if(h&&h!==lastHarvest){lastHarvest=h;S.petHarvest=true;}}
  const orig=CC.event;
  CC.event=function(name,c){
   if(!on()||!c)return orig.apply(this,arguments);
