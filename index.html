@@ -729,7 +729,7 @@
     <script src="afk-ui.js?v=7702f0d7ad30"></script>
     <script src="afk-extradata.js?v=0929c517dcf2"></script>
     <!-- 離線快速結算（自己 monkey-patch 包核心 saveGame/loadGame/changeMap/killMob/gainItem；搭配 maybeSpawnMobs 補丁） -->
-    <script src="afk-offline.js?v=42212c6e9ece"></script>
+    <script src="afk-offline.js?v=a62f35e8697f"></script>
     <!-- 手機版面 / 返回鍵 -->
     <script src="afk-mobile.js?v=f9d88805f34b"></script>
     <!-- afk-uiscale：畫面調整（只縮放遊戲畫面 60～100%、每個框都能拖曳調整；外掛開關，預設關；手機版禁用）；排在 afk-mobile 之後 -->
@@ -1188,7 +1188,7 @@
     <!-- afk-guardring：守護者之戒（五騎士的劇情、副本、上半部／完整 ★1～★3、主誓約、騎士之印、庇護者之戒、滿月；裝備視窗第二頁密奧上面那格；轉生後、經典模式沒有）；要在 afk-procfx、afk-lore-kit、afk-npc-kit、afk-npctabs、afk-carve 之後，afk-bosslines、afk-bosswatch 之前 -->
     <script src="afk-guardring.js?v=cced9175ddb7"></script>
     <!-- afk-siege2：每週守城戰（每週五 20:00 集結、血盟頁可關、攻城頁放棄城堡、回防副本 25 波（倒下轉攻城）、失城 7 天鎖與城陷之恥、奪回戰鏡像敵人）；預設開；要在 afk-castlewar、afk-castle-guards、afk-guardup、afk-soulstone 之後 -->
-    <script src="afk-siege2.js?v=6ed8b79f45e4"></script>
+    <script src="afk-siege2.js?v=000668843a9d"></script>
     <!-- afk-guardmats：守護者之戒的材料先開始掉（四龍眼淚改在夢域鏡四龍副本的小怪掉、原本的掉落拿掉、古物學者常駐委託不抽）；包 killMob，要在各副本外掛之後 -->
     <script src="afk-guardmats.js?v=17a433d0e35f"></script>
     <!-- afk-pettank：寵物被動「頑強抵抗」（出戰寵物替隊伍其他人承受怪物傷害 10%／20%）；在 load 時包遺物受傷處理的最外層，排在 afk-fate、afk-hunter、afk-siege2 之後 -->
@@ -1303,11 +1303,9 @@
 <script src="afk-bossstagger.js?v=3fdfb57ab386"></script>
 <!-- window-exclusive：電腦版自由模式浮動視窗同時只留一個 -->
 <script src="merged/window-exclusive.js?v=bcbf06c169ad"></script>
-<script src="merged/class-borrow.js"></script>
-<script src="merged/class-pets.js"></script>
-<script src="merged/cast-pace.js"></script>
-<script src="afk-siege-solo.js"></script>
-<script src="afk-siege-crowd.js"></script>
+<!-- afk-siege-solo：一夫萬敵（單人攻城／守城，測試裝置） -->
+<script src="afk-siege-solo.js?v=3f9a28752041"></script>
+<script src="afk-siege-crowd.js?v=86eef07b8b11"></script>
 <script src="merged/sherine-catalog.js?v=0c410293e90b"></script>
 <script src="merged/sherine-core.js?v=9e19403e14a4"></script>
 <script src="merged/sherine-runtime.js?v=ccca8279450b"></script>
