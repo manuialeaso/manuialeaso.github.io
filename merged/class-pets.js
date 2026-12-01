@@ -36,6 +36,8 @@
   if(r==='v3_elf_10'&&now-S.bondAt>=10&&S.bond>0){S.bond=Math.max(0,S.bond-1);S.bondAt=now-8;}
  }
  setInterval(()=>{try{tick();}catch(e){}},1000);
+ // 12-01：亡靈大軍多召的骷髏到時間就收回——換掉流派後也照樣收（原本只有亡靈召喚師流派時才收，換流派會一直留著）
+ setInterval(()=>{try{if(typeof player==='undefined'||!player||!player.summonsV2)return;const a=API();const t=a?a.now():0;const keep=rt()==='v3_mage_14'&&K.on;const list=player.summonsV2;for(let i=list.length-1;i>=0;i--){const x=list[i];if(x&&x._armyExtra&&(!keep||x._classExpires<=t))list.splice(i,1);}}catch(e){}},1000);
  // ---------- 主人出手 ----------
  function outgoing(c){
   const t=c.target;if(c.actor!==player||!t||!(c.damage>0))return;const r=rt(),n=comps().length,now=T();let m=1;
