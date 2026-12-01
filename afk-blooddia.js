@@ -290,6 +290,9 @@
   //   還原依據：第一次出錯的那筆離線紀錄。那一次「多出來的血龍鑽」＝出錯前帳戶 × 倍率（倍率＝結算時間 ÷ 10 分鐘），
   //   所以 出錯前帳戶＝那筆紀錄的血龍鑽 ÷ 倍率（例：多出 10,631,808、倍率 144 → 原本 73,832）。
   //   有比例結算紀錄、而且紀錄裡多了血龍鑽（打怪不會掉血龍鑽，多出來的一定是這個錯）就還原；找不到依據就不動。這台裝置只做一次。
+  // 12-01 23:30 Ping：賭場（撲克、遊戲廳）出貨的龍鑽、血龍鑽是正常大額，不擋（看呼叫來源）
+  var casino = function () { try { return /afk-poker|afk-gamehall|arcade-(runtime|core|ui|entry)/.test(String(new Error().stack || '')); } catch (e) { return false; } };
+  W.__afkFromCasino = casino;
   var FIX = 'afk_blood_fix1201b', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12, FIX_MIN = 1e9;
   var repair = function (a) {
     try {
@@ -330,7 +333,7 @@
       }
       var c = invCount(p);
       // 12-01 防護：一次增加超過 500 萬顆、而且超過原本的 10 倍 → 視為程式錯誤，不入帳（記一筆、提示玩家）；帳戶也永遠不超過 1 兆
-      if (c - last > Math.max(5e6, a.b * 10) || a.b + (c - last) > CRAZY) {
+      if ((c - last > Math.max(5e6, a.b * 10) && !casino()) || a.b + (c - last) > CRAZY) {
         try { console.warn('[AFK-blooddia] 擋下異常增加', c - last); logSys('<span class="text-red-400">血龍鑽一次增加 ' + (c - last).toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
         try { var lg2 = JSON.parse(localStorage.getItem('afk_blood_block') || '[]'); lg2.push([Date.now(), String(c - last), a.b]); localStorage.setItem('afk_blood_block', JSON.stringify(lg2.slice(-20))); } catch (e) {}
         setInv(p, a.b); last = a.b; return;
@@ -353,7 +356,7 @@
     if (o.__afkDiaGuard) return;
     var f = function (delta) {
       var d = Number(delta) || 0, cur = 0; try { cur = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {}
-      if (d > Math.max(5e7, cur * 10)) {
+      if (d > Math.max(5e7, cur * 10) && !(W.__afkFromCasino && W.__afkFromCasino())) {
         try { console.warn('[AFK-blooddia] 擋下異常的龍之鑽石增加', d); logSys('<span class="text-red-400">龍之鑽石一次增加 ' + d.toLocaleString() + ' 顆，數量不合理，已擋下沒有入帳（請回報）。</span>'); } catch (e) {}
         try { var lg = JSON.parse(localStorage.getItem('afk_dia_block') || '[]'); lg.push([Date.now(), String(d), cur]); localStorage.setItem('afk_dia_block', JSON.stringify(lg.slice(-20))); } catch (e) {}
         return { ok: false, error: '數量不合理，已擋下。' };

@@ -305,7 +305,8 @@
     try { if (W.__afkSiege2 && W.__afkSiege2.run && W.__afkSiege2.run()) return '守城戰進行中。'; } catch (e) {}
     return '';
   };
-  var start = function (mode, mor) {
+  var start = function (mode) {
+    var mor = true;   // 12-01 Ping：一律士氣戰（舊版四關已移除）
     mode = mode === 'def' ? 'def' : 'atk';
     var why = busy(); if (why) { try { alert(why); } catch (e) {} return false; }
     // 士氣戰要在自由模式（看得到戰場、能走動衝箭陣）
@@ -617,33 +618,13 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { A.assemble(); return A.answer(true); } catch (e) { console.warn('[siege-solo] forceDef', e); return false; }
   };
-  // ── 血盟頁：「新版守城攻城戰」開關（12-01 Ping：打開＝單人攻守城用新版士氣戰，關閉＝舊版四關；原本的守城戰開關不動）──
-  var newVer = function () { var p = P(); return !!(p && p.afkSsMor); };
-  if (typeof W.renderClanTab === 'function') {
-    var oClanTab2 = W.renderClanTab;
-    W.renderClanTab = function () {
-      var r = oClanTab2.apply(this, arguments);
-      try {
-        var div = document.getElementById('tab-clan'), p = P(); if (!div || !p || !tester() || p.classicMode) return r;
-        var old = div.querySelector('#afk-ss-switch'); if (old) old.remove();
-        var on = newVer(), row = document.createElement('div'); row.id = 'afk-ss-switch';
-        row.className = 'mt-2 p-2 rounded border border-sky-700/60 bg-slate-900/70 text-sm text-slate-200 flex flex-wrap items-center gap-2';
-        row.innerHTML = '<span class="text-sky-200 font-bold">⚔ 新版守城攻城戰</span><button type="button" class="px-2 py-1 rounded border ' + (on ? 'border-sky-400 bg-sky-900/60 text-sky-100' : 'border-slate-500 bg-slate-800 text-slate-300') + '">' + (on ? '已開啟（點一下關閉）' : '已關閉（點一下打開）') + '</button>'
-          + '<span class="text-xs text-slate-400">' + (on ? '單人攻城、單人守城改玩新版士氣戰（限時 30 分鐘、要在自由走動模式）。' : '單人攻城、單人守城是舊版四關流程。') + '（測試版）</span>';
-        row.querySelector('button').onclick = function () { p.afkSsMor = !on; try { saveGame(); } catch (e) {} try { W.renderClanTab(); } catch (e) {} };
-        var anchor = div.firstElementChild; if (anchor) anchor.appendChild(row); else div.appendChild(row);
-      } catch (e) {}
-      return r;
-    };
-    try { (0, eval)('renderClanTab = window.renderClanTab'); } catch (e) {}
-  }
+  // 12-01 23:28 Ping：舊版四關移除，一律用士氣戰；「新版守城攻城戰」開關也拿掉（血盟頁只留原本的守城戰開關）
   var block = function () {
     var div = document.createElement('div');
     div.className = 'mt-3 w-full afk-ss-box';
-    var nv = newVer();
-    div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="' + (nv ? 'matk' : 'atk') + '">⚔ 單人攻城・一夫萬敵' + (nv ? '（新版士氣戰）' : '') + '</button>'
-      + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="' + (nv ? 'mdef' : 'def') + '">🏰 單人守城・一夫當關' + (nv ? '（新版士氣戰）' : '') + '</button></div>'
-      + '<div class="text-xs text-slate-400 mt-1 text-left">' + (nv ? '目前是新版士氣戰（血盟頁「新版守城攻城戰」開關可切回舊版四關）。' : '目前是舊版四關流程（血盟頁打開「新版守城攻城戰」可改玩士氣戰）。') + '</div>'
+    div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="matk">⚔ 單人攻城・一夫萬敵</button>'
+      + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="mdef">🏰 單人守城・一夫當關</button></div>'
+      + '<div class="text-xs text-slate-400 mt-1 text-left">士氣戰：限時 30 分鐘，要在自由走動模式。攻城把守方士氣打到 0；守城撐到我方士氣 80。</div>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100" data-ss="emblem">🎨 更改我方盟徽</button>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
       + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
