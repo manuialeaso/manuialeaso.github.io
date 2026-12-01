@@ -170,14 +170,14 @@
       if (t >= o.end || !L) { o.el.remove(); fxLabels.splice(i, 1); continue; }
       try { var q = f.terrain.project(L.fx != null ? L.fx : L.x, L.fy != null ? L.fy : L.y); o.el.style.translate = Math.round(q[0] - 40) + 'px ' + Math.round(q[1] - o.up) + 'px'; } catch (e) {}
     }
-    if (fxLabels.length || knock) fxRaf = requestAnimationFrame(fxTrack);
+    if (fxLabels.length || knock) fxRaf = setTimeout(fxTrack, 33);   // 只在特效期間跑；不用 rAF（省電模式下 rAF 會被壓到每秒一兩次）
   };
   var fxLabel = function (html, cls, ms, up) {
     var bv = document.getElementById('battle-view'); if (!bv) return;
     fxLabels.forEach(function (o) { if (o.cls === cls) o.end = 0; });   // 同一種只留最新的
     var el = document.createElement('div'); el.className = 'ss-stun ' + cls; el.innerHTML = html; bv.appendChild(el);
     fxLabels.push({ el: el, cls: cls, end: performance.now() + ms, up: up });
-    if (!fxRaf) fxRaf = requestAnimationFrame(fxTrack);
+    if (!fxRaf) fxRaf = setTimeout(fxTrack, 0);
   };
   var poiseTimer = 0;
   var stunFx = function (t, imm) {
