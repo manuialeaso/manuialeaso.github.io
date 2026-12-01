@@ -291,7 +291,7 @@
   //   所以 出錯前帳戶＝那筆紀錄的血龍鑽 ÷ 倍率（例：多出 10,631,808、倍率 144 → 原本 73,832）。
   //   有比例結算紀錄、而且紀錄裡多了血龍鑽（打怪不會掉血龍鑽，多出來的一定是這個錯）就還原；找不到依據就不動。這台裝置只做一次。
   // 12-01 23:30 Ping：賭場（撲克、遊戲廳）出貨的龍鑽、血龍鑽是正常大額，不擋（看呼叫來源）
-  var casino = function () { try { return /afk-poker|afk-gamehall|arcade-(runtime|core|ui|entry)/.test(String(new Error().stack || '')); } catch (e) { return false; } };
+  var casino = function () { var lim = Error.stackTraceLimit; try { Error.stackTraceLimit = 80; return /afk-poker|afk-gamehall|arcade-(runtime|core|ui|entry)/.test(String(new Error().stack || '')); } catch (e) { return false; } finally { Error.stackTraceLimit = lim; } };   // 中間包了很多層 gainItem，堆疊要看深一點
   W.__afkFromCasino = casino;
   var FIX = 'afk_blood_fix1201b', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12, FIX_MIN = 1e9;
   var repair = function (a) {
