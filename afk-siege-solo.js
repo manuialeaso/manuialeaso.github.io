@@ -425,7 +425,26 @@
     var r = run; r.pets = [];
     try { if (typeof petsOutList === 'function' && typeof petDeployToggle === 'function') petsOutList().forEach(function (pt) { if (pt && pt.uid != null) { r.pets.push(pt.uid); petDeployToggle(pt.uid); } }); } catch (e) {}
     try { if (typeof summonV2DismissAll === 'function') summonV2DismissAll(true); } catch (e) {}
+    try { if (P()) P().guardsV2 = []; } catch (e) {}   // 12-02 Ping：城堡護衛也不能帶（結束後由 castleGuardSync 依名冊自動補回）
   };
+  // 城堡護衛每秒會依名冊自動補齊：士氣戰進行中擋掉，保持場上沒有護衛
+  (function holdGuards() {
+    if (typeof W.castleGuardSync !== 'function') { setTimeout(holdGuards, 1000); return; }
+    if (W.castleGuardSync.__ss) return;
+    var o = W.castleGuardSync;
+    var f = function () { if (run && run.mor) { try { if (P()) P().guardsV2 = []; } catch (e) {} return; } return o.apply(this, arguments); };
+    f.__ss = 1; W.castleGuardSync = f;
+    try { (0, eval)('castleGuardSync = window.castleGuardSync'); } catch (e) {}
+  })();
+  // 召喚物：士氣戰中施放召喚術不會叫出召喚物（自動施法也一樣）
+  (function holdSummons() {
+    if (typeof W.summonV2CastFor !== 'function') { setTimeout(holdSummons, 1000); return; }
+    if (W.summonV2CastFor.__ss) return;
+    var o = W.summonV2CastFor, said = 0;
+    var f = function (sk, silent) { if (run && run.mor) { if (!silent && Date.now() - said > 5000) { said = Date.now(); log('士氣戰不能帶召喚物。'); } return false; } return o.apply(this, arguments); };
+    f.__ss = 1; W.summonV2CastFor = f;
+    try { (0, eval)('summonV2CastFor = window.summonV2CastFor'); } catch (e) {}
+  })();
   var unstow = function (r) { try { (r.pets || []).forEach(function (u) { petDeployToggle(u); }); } catch (e) {} };
   var morAdd = function (n, why) {   // n：對你有利的方向（守城加自己士氣、攻城扣對方士氣都傳正數）
     var r = run; if (!r) return;
