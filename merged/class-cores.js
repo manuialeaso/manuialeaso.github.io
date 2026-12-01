@@ -41,6 +41,7 @@
   if(sch()===31){const ap=API();const tg=live(att)?[att]:mobs().slice(0,3);for(const m of tg){try{if(ap)ap.damage(m,B()*1.2,{actor:player,type:'magic',source:'class-core'});}catch(e){}}}}
  const CLN=[];let clRaf=0;
  function cloneDraw(){
+  try{const bar=document.getElementById('status-icon-bar');if(bar){let b=bar.querySelector('.afk-clone-badge');if(P.cl.length&&!state.ff){if(!b){b=document.createElement('span');b.className='afk-clone-badge';b.style.cssText='display:inline-flex;align-items:center;gap:2px;padding:0 5px;margin:1px;border:1px solid #a78bfa;border-radius:4px;color:#ddd6fe;background:rgba(76,29,149,.55);font-size:12px;font-weight:700';bar.appendChild(b);}const hits=P.cl.reduce((n,x)=>n+Math.max(0,x.hits),0);b.textContent='幻象分身 ×'+P.cl.length+'（可再擋 '+hits+' 下）';}else if(b)b.remove();}}catch(e){}
   try{for(let i=CLN.length-1;i>=0;i--)if(!CLN[i].isConnected)CLN.splice(i,1);const src=document.getElementById('player-morph-sprite');const want=src&&!state.ff?P.cl.length:0;
    while(CLN.length>want){const n=CLN.pop();n.remove();}
    while(CLN.length<want){const n=src.cloneNode(true);n.removeAttribute('id');n.classList.add('afk-core-clone');n.setAttribute('aria-hidden','true');n.style.pointerEvents='none';n.style.opacity='.55';n.style.filter='hue-rotate(200deg) saturate(1.6) drop-shadow(0 0 6px #a78bfa)';src.parentNode.insertBefore(n,src);CLN.push(n);}
