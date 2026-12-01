@@ -40,13 +40,26 @@
  function cloneGone(x,why,att){const i=P.cl.indexOf(x);if(i<0)return;P.cl.splice(i,1);P.clones=P.cl.length;
   if(sch()===31){const ap=API();const tg=live(att)?[att]:mobs().slice(0,3);for(const m of tg){try{if(ap)ap.damage(m,B()*1.2,{actor:player,type:'magic',source:'class-core'});}catch(e){}}}}
  const CLN=[];let clRaf=0;
+ // 融合版角色是 GPU 畫布畫的（dimension-map/gpu-sprites.js 讀 .dm-placed 節點）：
+ // 走路幀放在 .dm-stride 子元素的 dmImage 屬性（cloneNode 不會複製），每幀從本尊同步過去，分身才畫得出來。
+ function cloneSync(n,s2){
+  const keep=' afk-core-clone';if(n.className!==s2.className+keep)n.className=s2.className+keep;
+  n.querySelectorAll('.afk-cfx').forEach(e=>e.remove());
+  const a=s2.querySelector(':scope > .dm-stride');let b=n.querySelector(':scope > .dm-stride');
+  if(a){if(!b||b.childElementCount!==a.childElementCount){const c=a.cloneNode(true);if(b)b.replaceWith(c);else n.appendChild(c);b=c;}
+   for(let i=0;i<a.children.length;i++){const x=a.children[i],y=b.children[i];y.dmImage=x.dmImage;y.hidden=x.hidden;if(y.getAttribute('style')!==x.getAttribute('style'))y.setAttribute('style',x.getAttribute('style')||'');if(y.className!==x.className)y.className=x.className;}}
+  else if(b)b.remove();
+  const SEL=':scope > img';const ia=s2.querySelectorAll(SEL),ib=n.querySelectorAll(SEL);
+  if(ia.length!==ib.length){ib.forEach(e=>e.remove());ia.forEach(e=>n.appendChild(e.cloneNode(false)));}
+  else ia.forEach((x,i)=>{const y=ib[i];if(y.src!==x.src)y.src=x.src;if(y.className!==x.className)y.className=x.className;if(y.getAttribute('style')!==x.getAttribute('style'))y.setAttribute('style',x.getAttribute('style')||'');});
+ }
  function cloneDraw(){
   try{let b=document.getElementById('afk-clone-badge');if(P.cl.length&&!state.ff){if(!b){b=document.createElement('div');b.id='afk-clone-badge';b.style.cssText='position:fixed;left:8px;top:46px;z-index:60;padding:2px 8px;border:1px solid #a78bfa;border-radius:6px;color:#ede9fe;background:rgba(46,16,101,.82);font-size:13px;font-weight:700;pointer-events:none;box-shadow:0 0 8px rgba(167,139,250,.6)';document.body.appendChild(b);}const hits=P.cl.reduce((n,x)=>n+Math.max(0,x.hits),0);b.textContent='👥 幻象分身 ×'+P.cl.length+'（可再擋 '+hits+' 下）';b.style.display='';}else if(b)b.style.display='none';}catch(e){}
   try{for(let i=CLN.length-1;i>=0;i--)if(!CLN[i].isConnected)CLN.splice(i,1);const src=document.getElementById('player-morph-sprite');const want=src&&!state.ff?P.cl.length:0;
    while(CLN.length>want){const n=CLN.pop();n.remove();}
    while(CLN.length<want){const n=src.cloneNode(true);n.removeAttribute('id');n.classList.add('afk-core-clone');n.setAttribute('aria-hidden','true');n.style.pointerEvents='none';n.style.opacity='.55';n.style.filter='hue-rotate(200deg) saturate(1.6) drop-shadow(0 0 6px #a78bfa)';src.parentNode.insertBefore(n,src);CLN.push(n);}
    if(CLN.length&&!clRaf){const step=()=>{clRaf=0;if(!CLN.length)return;const s2=document.getElementById('player-morph-sprite');if(!s2){return;}const tr=s2.style.translate||'';const z=s2.style.zIndex;
-     const cs=getComputedStyle(s2);CLN.forEach((n,i)=>{const dx=(i===0?-38:38),t=T(),bob=Math.sin(t*3+i)*3;n.style.position=cs.position;n.style.left=cs.left;n.style.top=cs.top;n.style.bottom=cs.bottom;n.style.width=cs.width;n.style.height=cs.height;const sp=tr.lastIndexOf(' ');n.style.translate=tr&&sp>0?('calc('+tr.slice(0,sp)+' + '+dx+'px) calc('+tr.slice(sp+1)+' + '+bob+'px)'):(dx+'px '+bob+'px');n.style.zIndex=z;
+     const cs=getComputedStyle(s2);CLN.forEach((n,i)=>{const dx=(i===0?-38:38),t=T(),bob=Math.sin(t*3+i)*3;n.style.position=cs.position;n.style.left=cs.left;n.style.top=cs.top;n.style.bottom=cs.bottom;n.style.width=cs.width;n.style.height=cs.height;const sp=tr.lastIndexOf(' ');n.style.translate=tr&&sp>0?('calc('+tr.slice(0,sp)+' + '+dx+'px) calc('+tr.slice(sp+1)+' + '+bob+'px)'):(dx+'px '+bob+'px');n.style.zIndex=z;cloneSync(n,s2);
       if(n.parentNode!==s2.parentNode)s2.parentNode.insertBefore(n,s2);});
      clRaf=requestAnimationFrame(step);};clRaf=requestAnimationFrame(step);}
   }catch(e){}}
