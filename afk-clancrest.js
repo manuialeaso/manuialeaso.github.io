@@ -111,7 +111,7 @@
         world().forEach(function (c) {
           var a = '<div class="font-bold text-slate-100 truncate">' + esc(c.name) + '</div>';
           var i = html.indexOf(a); if (i < 0) return;
-          html = html.slice(0, i) + '<div class="font-bold text-slate-100 truncate" style="display:flex;align-items:center;gap:8px">' + img(c, 26) + '<span class="truncate">' + esc(c.name) + '</span></div>' + html.slice(i + a.length);
+          html = html.slice(0, i) + '<div class="font-bold text-slate-100 truncate" style="display:flex;align-items:center;gap:8px">' + img(c, 34) + '<span class="truncate">' + esc(c.name) + '</span></div>' + html.slice(i + a.length);
         });
       } catch (e) {}
       return html;
