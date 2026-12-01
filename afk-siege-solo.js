@@ -49,6 +49,7 @@
     mAtk0: 100, mAtkEvery: 300, mKill: 2, mArch: 5,   // 攻城：對方開場 100，每 30 秒 −1、殺一人 −2、殺一名箭陣妖精 −5，打到 0 攻下
     mOpenAtk: 5, mOpenDef: 30, mOpenT: 150,   // 攻城打倒 5 人／守城打倒 30 人 → 開門 15 秒衝進去（衝出去）砍箭陣
     mGateDown: 150, mGateUp: 350, mGateHit: 0.7, mDownT: 50,   // 守城城門：你倒下時每 15 秒 −1%、站著時每 35 秒 +1%（12-01 Ping：只要沒倒下就不該打到城門）
+    mCancelEvery: 80,   // 士氣戰：敵方法師每 8 秒對你施放一次相消術（12-01 Ping：要一直被相消術）
     mTtkAtk: 30, mTtkDef: 8   // 倒下 5 秒原地爬起；守軍目標擊倒時間（秒）
   };
   var ttkG = function () { return run && run.mor ? (run.mode === 'def' ? CFG.mTtkDef : CFG.mTtkAtk) : CFG.ttkGuard; };
@@ -234,6 +235,7 @@
   var cancel = function () {
     var p = P(); if (!p || p.dead || !p.buffs) return;
     run.cancels++;
+    try { if (!S().ff && W.__afkSiegeCrowd && W.__afkSiegeCrowd.spellAtPlayer) W.__afkSiegeCrowd.spellAtPlayer('cancel'); } catch (e) {}
     var bk = BARRIER.find(function (k) { return (p.buffs[k] || 0) > 0; });
     if (bk) { p.buffs[bk] = 0; run.blocked++; try { recomputeStats(); } catch (e) {} clog('<span class="font-bold" style="color:#c4b5fd">【相消術】</span>被你的魔法屏障擋下了（屏障消失）。'); return; }
     var gone = BUFFS.filter(function (k) { return (p.buffs[k] || 0) > 0; });
@@ -545,7 +547,7 @@
     // 箭陣（決鬥時間隔較長）
     if (t >= run.nextVolley) { run.nextVolley = t + (duel ? CFG.volleyEveryDuel : CFG.volleyEvery); volley(); }
     var mages = ms.some(function (m) { return m && m._ssMage; });
-    if (t >= run.nextCancel && (run.stage >= 1 || mages)) { run.nextCancel = t + CFG.cancelEvery + (duel ? 30 : 0); cancel(); }
+    if (t >= run.nextCancel && (run.stage >= 1 || mages || run.mor)) { run.nextCancel = t + (run.mor ? CFG.mCancelEvery : CFG.cancelEvery + (duel ? 30 : 0)); cancel(); }
     var empty = function () { for (var i = 0; i < 5; i++) if (!ms[i]) return i; return -1; };
     if (run.stage <= 1) {
       if (t - run.lastKillT > ttkG() * 30 && t >= (run.decayAt || 0)) {

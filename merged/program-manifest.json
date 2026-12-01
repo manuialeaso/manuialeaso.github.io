@@ -1518,18 +1518,23 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-shieldblock.js?v=67d8af8b36fd",
+      "sha256": "67d8af8b36fd23e6276e7676456bc6683ba5f1c19b1b1f44e491119d8275483a",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-shroomboost.js?v=86ad3d357b99",
       "sha256": "86ad3d357b99172a608b60aa1f6e0c95c077e20a7e842f4c5f16144730fc87da",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=00730d89f015",
-      "sha256": "00730d89f015530a74e59e25b51c018b728e8eebd7c68365fc565766b5d42f5b",
+      "url": "afk-siege-crowd.js?v=eb5a1ee94e9a",
+      "sha256": "eb5a1ee94e9a1f8d7f239b33179b1fc104d9ff872d2ea529e8c897c384d9dcb7",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=53fe9430c17d",
-      "sha256": "53fe9430c17d507370d88a3d6e7a7fd82ce3120fd5f440b8f1284bce74a67795",
+      "url": "afk-siege-solo.js?v=ce4c11bdade1",
+      "sha256": "ce4c11bdade1b96e2285c7e30340323b970350773bbd3c31ff2a3b95e06c2ef1",
       "type": "text/javascript; charset=utf-8"
     },
     {

@@ -78,6 +78,15 @@
       + '.ss-badge.ally{background:#1e3a8a;color:#e0f2fe;border:1px solid #93c5fd}'
       + '.ss-badge.foe{background:#7f1d1d;color:#fee2e2;border:1px solid #fca5a5}'
       + '.ss-badge.em{color:#fff;border:1px solid rgba(255,255,255,.75)}.ss-badge.sm{width:14px;height:14px;font-size:9px;line-height:12px;opacity:.9}'
+      + '.ss-fx{position:absolute;left:0;top:0;z-index:68;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:none;animation:ssBoom .6s ease-out forwards}'
+      + '.ss-fx.fire{background:radial-gradient(circle,#fff7ae 0,#fb923c 35%,rgba(220,38,38,.5) 55%,rgba(220,38,38,0) 70%)}'
+      + '.ss-fx.ice{background:radial-gradient(circle,#f0f9ff 0,#7dd3fc 35%,rgba(14,165,233,.45) 55%,rgba(14,165,233,0) 70%);box-shadow:0 0 0 2px rgba(186,230,253,.7) inset}'
+      + '.ss-fx.heal{background:radial-gradient(circle,rgba(220,252,231,.9) 0,rgba(74,222,128,.6) 40%,rgba(22,163,74,0) 70%);animation-name:ssRise}'
+      + '.ss-fx.cancel{width:90px;height:90px;margin:-45px 0 0 -45px;background:radial-gradient(circle,rgba(0,0,0,0) 40%,rgba(196,181,253,.9) 52%,rgba(124,58,237,.6) 60%,rgba(124,58,237,0) 70%)}'
+      + '.ss-fx.bolt{width:16px;height:150px;margin:-150px 0 0 -8px;border-radius:8px;background:linear-gradient(180deg,rgba(254,249,195,0),#fef08a 30%,#fff 60%,#facc15);box-shadow:0 0 12px #fde047;animation-name:ssBolt;animation-duration:.45s}'
+      + '@keyframes ssBoom{0%{transform:scale(.2);opacity:1}70%{opacity:.85}100%{transform:scale(1.6);opacity:0}}'
+      + '@keyframes ssRise{0%{transform:translateY(10px) scale(.5);opacity:.2}40%{opacity:1}100%{transform:translateY(-30px) scale(1.2);opacity:0}}'
+      + '@keyframes ssBolt{0%{opacity:0;transform:scaleY(.2);transform-origin:50% 100%}20%{opacity:1;transform:scaleY(1)}100%{opacity:0}}'
       + '.ss-arrow{position:absolute;left:0;top:0;z-index:67;width:26px;height:2px;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,rgba(254,240,138,0),#fde68a 60%,#fff)}';
     document.head.appendChild(s);
   }
@@ -137,10 +146,24 @@
   function aliveArch() { return S ? S.foeArch.filter(function (u) { return !u.dead; }).length : 0; }
   function say(t) { try { if (typeof logCombat === 'function') logCombat('<span class="text-amber-300">' + t + '</span>', 'player-heavy'); } catch (e) {} }
 
+  // 三重矢：一次三支，稍微錯開（12-01 Ping：兩邊都瘋狂放三重矢，純畫面）
+  function triple(sh, tg, toPos) {
+    var to = toPos || posOf(tg), from = posOf(sh);
+    [0, 1, 2].forEach(function (k) { setTimeout(function () { if (S) arrow(from, { cell: to.cell, up: to.up + (k - 1) * 10 }); }, k * 60); });
+  }
   function arrow(from, to) {
     var v = view(); if (!v || !from || !to) return;
     var el = document.createElement('div'); el.className = 'ss-arrow'; v.appendChild(el);
     S.arrows.push({ el: el, from: from, to: to, t0: now(), dur: rnd(260, 380) });
+  }
+  // 法術特效（12-01 Ping：場上要有各種技能施放特效；純畫面，沒有傷害）
+  var FX_MAX = function () { return mobile() ? 6 : 24; };
+  function spell(kind, cell, up) {
+    var v = view(), f = field(); if (!v || !f || !cell || (S && S.fx.length >= FX_MAX())) return;
+    var p = f.terrain.project(cell[0], cell[1]), el = document.createElement('div');
+    el.className = 'ss-fx ' + kind; el.style.translate = Math.round(p[0]) + 'px ' + Math.round(p[1] - (up == null ? 40 : up)) + 'px';
+    v.appendChild(el); if (S) S.fx.push(el);
+    setTimeout(function () { try { el.remove(); } catch (e) {} if (S) { var i = S.fx.indexOf(el); if (i >= 0) S.fx.splice(i, 1); } }, 700);
   }
   function posOf(u) { return { cell: u.cell, up: 52 }; }
   function playerPos() { var f = field(), L = f && f.point(P()); return L ? { cell: [L.x, L.y], up: 48 } : null; }
@@ -226,6 +249,7 @@
     S = { built: true, mode: r && r.mode, units: [], foeArch: [], allyArch: [], melee: [], arrows: [], archDead: 0, cut: 0,
       allyMark: clanChar(), foeMark: def ? '攻' : '守', nextArchBack: now() + ARCH_RESPAWN, nextAllyShot: now() + 1500, nextFoeShot: now() + 2200,
       nextClash: now() + 800, lastVolleys: r ? r.volleys : 0, lastHit: 0, maxArch: 1, gateOpen: !!def, told: false, front: L.front, mor: !!(r && r.mor), start: L.start.slice() };
+    S.fx = [];
     S.myEm = myEmblem(); S.clans = rndClans(half ? 6 : (def ? 10 : 9), S.myEm.ch);
     // 隊長站位：守城＝台階；攻城＝盟軍方陣前面
     var start = L.start.slice();
@@ -264,6 +288,7 @@
     if (!S) return;
     S.units.forEach(function (u) { try { u.node.remove(); u.badge.remove(); } catch (e) {} });
     S.arrows.forEach(function (a) { try { a.el.remove(); } catch (e) {} });
+    (S.fx || []).forEach(function (el) { try { el.remove(); } catch (e) {} });
     S = null;
   }
 
@@ -321,24 +346,35 @@
     if (r.volleys !== S.lastVolleys) {
       S.lastVolleys = r.volleys; var pp = playerPos();
       aliveF.slice().sort(function () { return Math.random() - .5; }).slice(0, Math.min(6, aliveF.length)).forEach(function (u, i) {
-        setTimeout(function () { if (S && !u.dead) { setPose(u, 'attack'); arrow(posOf(u), pp); } }, i * 70);
+        setTimeout(function () { if (S && !u.dead) { setPose(u, 'attack'); triple(u, null, pp); } }, i * 70);
       });
     }
     // 兩邊箭陣射向中間要 PK 的人：我方箭陣射敵方近戰，敵方箭陣射我方近戰（射你的是上面的箭雨）
     var meleeOf = function (side) { return S.melee.filter(function (u) { return u.side === side && !u.dead && !u.slide; }); };
     var salvo = function (shooters, targets, key) {
       if (tn < S[key] || !shooters.length || !targets.length) return;
-      S[key] = tn + rnd(450, 900);
-      if (S.arrows.length > 36) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
-      var n = Math.min(shooters.length, 2 + Math.floor(Math.random() * 3));
+      S[key] = tn + rnd(300, 600);
+      if (S.arrows.length > (mobile() ? 30 : 90)) return;   // 同時在飛的箭太多就這一輪先不射（省效能）
+      var n = Math.min(shooters.length, 3 + Math.floor(Math.random() * 4));
       shooters.slice().sort(function () { return Math.random() - .5; }).slice(0, n).forEach(function (sh, i) {
         var tg = pick(targets);
         setTimeout(function () {
           if (!S || sh.dead) return; setPose(sh, 'attack');
-          setTimeout(function () { if (!S) return; arrow(posOf(sh), posOf(tg)); setTimeout(function () { if (!S || tg.dead) return; if (Math.random() < 0.12) kill(tg); else setPose(tg, 'hurt'); }, 330); }, 200);
+          setTimeout(function () { if (!S) return; triple(sh, tg); setTimeout(function () { if (!S || tg.dead) return; if (Math.random() < 0.12) kill(tg); else setPose(tg, 'hurt'); }, 330); }, 200);
         }, i * 90);
       });
     };
+    // 法術：兩邊（和旁邊互砍的血盟）一直有人施法，火球、冰矛、雷擊、治癒輪流放（純畫面）
+    if (tn >= (S.nextSpell || 0)) {
+      S.nextSpell = tn + (mobile() ? rnd(700, 1200) : rnd(220, 420));
+      var casters = S.units.filter(function (u) { return !u.dead && !u.queue; });
+      for (var cn = mobile() ? 1 : 3; cn > 0 && casters.length; cn--) (function () {
+        var c = pick(casters), kinds = ['fire', 'ice', 'bolt', 'fire', 'ice', 'heal'], k = pick(kinds);
+        var foes = S.units.filter(function (u) { return !u.dead && u.side !== c.side; }), friends = S.units.filter(function (u) { return !u.dead && u.side === c.side; });
+        var tg = k === 'heal' ? pick(friends) : pick(foes.length ? foes : casters);
+        if (tg) { setPose(c, fc(c.name, 'skill') > 1 ? 'skill' : 'attack'); setTimeout(function () { if (S) spell(k, tg.cell, k === 'heal' ? 30 : 44); }, 120 + Math.random() * 200); }
+      })();
+    }
     salvo(aliveA, meleeOf('foe'), 'nextAllyShot');
     salvo(aliveF, meleeOf('ally'), 'nextFoeShot');
     // 兩側混戰：偶爾有人倒下（之後補人）
@@ -398,6 +434,7 @@
     // 箭雨強度：箭陣全員 1 倍，全滅剩 0.4 倍；沒有箭陣（舊版次元畫面）＝1
     volleyMult: function () { if (!S || !S.foeArch.length) return 1; return 0.4 + 0.6 * aliveArch() / S.maxArch; },
     get state() { return S; }, build: build, clear: clear, spawnCell: spawnCell, gateCell: gateCell, layout: layout, GATE: GATE, editEmblem: editEmblem, myEmblem: myEmblem,
+    spellAtPlayer: function (kind) { if (!S) return; var pp = playerPos(); if (pp) spell(kind || 'cancel', pp.cell, 44); },
     startCell: function (mode) { return mode === 'def' ? [33151, 32810] : [33151, 32813]; },
     // 開門瞬間：門洞口的守軍（背景）倒一片，看得出防線被打開
     clearFront: function () { if (!S) return; S.melee.forEach(function (u) { if (u.side === (S.mode === 'def' ? 'foe' : 'foe') && !u.dead && Math.random() < 0.7) kill(u); }); }
