@@ -28,7 +28,8 @@
   function clanChar() {
     try {
       var p = P(), n = (p && (p.clanName || (p.clan && (p.clan.name || p.clan)))) || '';
-      if (typeof n === 'string' && n.trim()) return n.trim().charAt(0);
+      var m = typeof n === 'string' && n.match(/[^\s\d\p{P}]/u);   // 血盟名的第一個字（純數字的名字用「盟」）
+      if (m) return m[0];
     } catch (e) {}
     return '盟';
   }
@@ -187,7 +188,7 @@
     if (tn >= S.nextAllyShot && aliveA.length && aliveF.length) {
       S.nextAllyShot = tn + rnd(1800, 3200);
       var sh = pick(aliveA), tg = pick(aliveF); setPose(sh, 'attack');
-      setTimeout(function () { if (!S) return; arrow(posOf(sh), posOf(tg)); setTimeout(function () { if (!S || tg.dead) return; if (Math.random() < 0.12) kill(tg, 'ally'); else setPose(tg, 'hurt'); }, 330); }, 250);
+      setTimeout(function () { if (!S) return; arrow(posOf(sh), posOf(tg)); setTimeout(function () { if (!S || tg.dead) return; if (Math.random() < 0.06) kill(tg, 'ally'); else setPose(tg, 'hurt'); }, 330); }, 250);
     }
     if (tn >= S.nextFoeShot && aliveF.length) {
       S.nextFoeShot = tn + rnd(1500, 2800);
