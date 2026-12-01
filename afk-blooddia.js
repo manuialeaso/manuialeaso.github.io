@@ -364,7 +364,7 @@
       }
       return o.apply(this, arguments);
     };
-    f.__afkDiaGuard = true; Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
+    f.__afkDiaGuard = true; W.__afkDiaGuardOn = Date.now(); Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
     W.pandoraAdjustSharedDiamonds = f; try { (0, eval)('pandoraAdjustSharedDiamonds = window.pandoraAdjustSharedDiamonds'); } catch (e) {}
   })(0);
   try { W.addEventListener('storage', function (e) { if (e && e.key === KEY) try { sync(); } catch (x) {} }); } catch (e) {}
