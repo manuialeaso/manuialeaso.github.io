@@ -146,7 +146,8 @@
   function world() { var f = field(); return f && f.terrain && f.terrain.world; }
   function walkable(x, y) {
     var w = world(); if (!w || !w.map || !w.map.d) return true;
-    var d = w.map.d; try { return !!w.pass(x - d.gameX0, y - d.gameY0); } catch (e) { return true; }
+    var d = w.map.d, lx = x - d.gameX0, ly = y - d.gameY0;
+    try { var rg = w.regionAt(lx, ly); if (!rg || !rg.ready) return true; return !!w.pass(lx, ly); } catch (e) { return true; }   // 鏡頭外還沒載入的地形當成空地（城外大多是空地）
   }
   // 站位格：走得到、沒被用掉；擋到就往旁邊 2 格內找
   function snap(c, used) {
@@ -193,7 +194,7 @@
     var q = S && S.pending, f = field(); if (!q || !f) return;
     var floor = f.board && f.board.floor || [];
     var w = world(), d = w && w.map && w.map.d;
-    var ok = d && w.regionAt && [[GATE.door[0], 32797], [GATE.door[0], 32814], [GATE.door[0], 32826]].every(function (c) { var r = w.regionAt(c[0] - d.gameX0, c[1] - d.gameY0); return r && r.ready; });
+    var ok = d && w.regionAt && [[GATE.door[0], 32797], [GATE.door[0], 32814]].every(function (c) { var r = w.regionAt(c[0] - d.gameX0, c[1] - d.gameY0); return r && r.ready; });
     if (!ok && ++q.tries < 40) return;   // 城門一帶的地形還沒載好，等下一次
     S.pending = null;
     var L = q.L, used = {}; used[q.start[0] + ',' + q.start[1]] = 1;

@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
  * afk-siege-solo.js — 單人攻城／單人守城「一夫萬敵」（只開給測試裝置；Ping 12-01 提出，未上線）
  *
  * 一個人（傭兵這場不出戰）上場。兩種玩法：
@@ -398,7 +398,11 @@
   };
   var tick = function () {
     keepBench();
-    if (!run) return;
+    if (!run) {
+      // 戰場中途關掉遊戲／重新載入：人還在戰場地圖上但這場已經沒了 → 送回村莊
+      if (mapState.current === MAP && !S().ff && P() && !(W.__afk && W.__afk.busy && W.__afk.busy())) { try { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {} }
+      return;
+    }
     var p = P(), t = tk();
     if (!p || p.dead || mapState.current !== MAP) { finish(p && p.dead ? 'dead' : 'leave'); return; }
     if (t === lastT) return; var dt = lastT ? Math.max(1, Math.min(20, t - lastT)) : 1; lastT = t;
