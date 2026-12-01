@@ -201,8 +201,8 @@
     if (!def) return {   // 攻城：守軍 9×9 箭陣在門後、守軍堵門洞口；你在中間；盟軍近戰在你後面，盟軍箭陣在更後面
       foeArch: big, foeArchFlip: false, archGroups: null,
       foeMelee: rect(33145, 33157, 32810, 32812).slice(0, mel), foeFlip: false,
-      allyMelee: rect(33144, 33158, 32815, 32817).slice(0, mel), allyFlip: true,
-      allyArch: outer, allyArchFlip: true, squads: squads,
+      allyMelee: rect(33144, 33158, 32815, 32817).slice(0, mel), allyFlip: false,   // 12-02：玩家圖原本面向左下（朝城牆），不要翻
+      allyArch: outer, allyArchFlip: false, squads: squads,
       start: [33151, 32813], front: 32813 };
     return {   // 守城：你守門洞口；我方近戰在你兩側、我方箭陣在門後；攻城軍近戰壓上來，他們的箭陣在城外分三團
       allyArch: inner, allyArchFlip: false,
@@ -311,7 +311,7 @@
       if (u.dead) {
         var gone = tn - u.deadAt;
         if (gone > BODY_MS) { var op = Math.max(0, 1 - (gone - BODY_MS) / FADE_MS); u.node.style.opacity = String(op); u.badge.style.display = op > 0 ? '' : 'none'; }
-        if (u.back && tn >= u.back) revive(u);
+        if (u.back && tn >= u.back) { if (S.mor && S.gateOpen && u.side === 'foe' && u.role === 'melee') u.back = tn + 1000; else revive(u); }   // 12-02：衝陣期間堵門的敵兵不補人
       } else if (u.st === 'idle' && tn >= u.next) {
         if (u.role === 'melee' && !u.queue) { setPose(u, 'attack'); u.next = tn + rnd(600, 1500); }
         else u.next = tn + rnd(800, 1600);
@@ -418,7 +418,8 @@
     if (best && S.gateOpen) {
       // 攻城：走到城牆內側（門洞後的空地）去砍；守城：走到箭陣前面
       var c = best.cell, goal = S.mode === 'def' ? snap([c[0], c[1] - 1], {}) : snap([c[0], c[1] + 1], {});
-      if (goal) setTimeout(function () { try { f.walkTo(goal); } catch (er) {} }, 0);
+      // 12-02 Ping：衝陣只有 15 秒，用走的到不了箭陣——點弓手直接衝到他面前（衝鋒），身上一道光
+      if (goal) setTimeout(function () { try { var pp = playerPos(); if (f.relocate) f.relocate(goal.slice()); else f.walkTo(goal); if (pp) spell('heal', pp.cell, 30); spell('bolt', goal, 44); } catch (er) {} }, 0);
     }
   }, true);
 
@@ -437,6 +438,6 @@
     spellAtPlayer: function (kind) { if (!S) return; var pp = playerPos(); if (pp) spell(kind || 'cancel', pp.cell, 44); },
     startCell: function (mode) { return mode === 'def' ? [33151, 32810] : [33151, 32813]; },
     // 開門瞬間：門洞口的守軍（背景）倒一片，看得出防線被打開
-    clearFront: function () { if (!S) return; S.melee.forEach(function (u) { if (u.side === (S.mode === 'def' ? 'foe' : 'foe') && !u.dead && Math.random() < 0.7) kill(u); }); }
+    clearFront: function () { if (!S) return; S.melee.forEach(function (u) { if (u.side === 'foe' && !u.dead) kill(u); }); }   // 12-02 Ping：衝陣時門口的敵兵全部倒下
   };
 })(window);

@@ -278,6 +278,18 @@
 
   // ── 傭兵這場不出戰（每週守城戰的單人版也用這個）──
   var bench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (!a || a._ssBench) return; a._ssBench = 1; a._downed = true; a.curHp = 0; a._reviveCd = 99999; }); };
+  // 12-02 Ping：場上不要出現被收起來的傭兵（躺著的屍體、點到會跳隊伍介面）——士氣戰進行中，收起來的傭兵不算在隊伍畫面與戰場裡
+  (function hidePV() {
+    var PV = W.GiranPartyView; if (!PV) { setTimeout(hidePV, 500); return; }
+    if (PV.__ssHide) return; PV.__ssHide = 1;
+    var on = function () { return !!(run && run.mor); };
+    var keep = function (a) { return !(a && a._ssBench); };
+    ['combatAllies', 'visibleAllies'].forEach(function (k) {
+      var o = PV[k]; if (typeof o !== 'function') return;
+      PV[k] = function () { var r = o.apply(this, arguments); return on() && Array.isArray(r) ? r.filter(keep) : r; };
+    });
+    var os = PV.shows; if (typeof os === 'function') PV.shows = function (who) { if (on() && who && who._ssBench) return false; return os.apply(this, arguments); };
+  })();
   var unbench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (!a || !a._ssBench) return; a._downed = false; a.curHp = a.mhp; a._reviveCd = 0; a.statuses = {}; delete a._ssBench; }); };
   var keepBench = function () { var p = P(); if (!p) return; (p.allies || []).forEach(function (a) { if (a && a._ssBench && !a._downed) { a._downed = true; a.curHp = 0; a._reviveCd = 99999; } }); };
   if (typeof W.tryAutoReviveMercScroll === 'function') {
@@ -413,7 +425,26 @@
     var r = run; r.pets = [];
     try { if (typeof petsOutList === 'function' && typeof petDeployToggle === 'function') petsOutList().forEach(function (pt) { if (pt && pt.uid != null) { r.pets.push(pt.uid); petDeployToggle(pt.uid); } }); } catch (e) {}
     try { if (typeof summonV2DismissAll === 'function') summonV2DismissAll(true); } catch (e) {}
+    try { if (P()) P().guardsV2 = []; } catch (e) {}   // 12-02 Ping：城堡護衛也不能帶（結束後由 castleGuardSync 依名冊自動補回）
   };
+  // 城堡護衛每秒會依名冊自動補齊：士氣戰進行中擋掉，保持場上沒有護衛
+  (function holdGuards() {
+    if (typeof W.castleGuardSync !== 'function') { setTimeout(holdGuards, 1000); return; }
+    if (W.castleGuardSync.__ss) return;
+    var o = W.castleGuardSync;
+    var f = function () { if (run && run.mor) { try { if (P()) P().guardsV2 = []; } catch (e) {} return; } return o.apply(this, arguments); };
+    f.__ss = 1; W.castleGuardSync = f;
+    try { (0, eval)('castleGuardSync = window.castleGuardSync'); } catch (e) {}
+  })();
+  // 召喚物：士氣戰中施放召喚術不會叫出召喚物（自動施法也一樣）
+  (function holdSummons() {
+    if (typeof W.summonV2CastFor !== 'function') { setTimeout(holdSummons, 1000); return; }
+    if (W.summonV2CastFor.__ss) return;
+    var o = W.summonV2CastFor, said = 0;
+    var f = function (sk, silent) { if (run && run.mor) { if (!silent && Date.now() - said > 5000) { said = Date.now(); log('士氣戰不能帶召喚物。'); } return false; } return o.apply(this, arguments); };
+    f.__ss = 1; W.summonV2CastFor = f;
+    try { (0, eval)('summonV2CastFor = window.summonV2CastFor'); } catch (e) {}
+  })();
   var unstow = function (r) { try { (r.pets || []).forEach(function (u) { petDeployToggle(u); }); } catch (e) {} };
   var morAdd = function (n, why) {   // n：對你有利的方向（守城加自己士氣、攻城扣對方士氣都傳正數）
     var r = run; if (!r) return;

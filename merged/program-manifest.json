@@ -1528,13 +1528,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-crowd.js?v=eb5a1ee94e9a",
-      "sha256": "eb5a1ee94e9a1f8d7f239b33179b1fc104d9ff872d2ea529e8c897c384d9dcb7",
+      "url": "afk-siege-crowd.js?v=b5afd5d384e4",
+      "sha256": "b5afd5d384e47d75b624c2e576189ac60636a7d0d3db72a6771edba4d129fc23",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege-solo.js?v=ec5eff8ea572",
-      "sha256": "ec5eff8ea572f070205e6db60756c822b8b1c73f8eb0978ea303f29e73a05fb7",
+      "url": "afk-siege-solo.js?v=3eb1c3d48e97",
+      "sha256": "3eb1c3d48e972e868e1e40f4c79462cd72188fda391a6f00e5deafe9c6cb0e5e",
       "type": "text/javascript; charset=utf-8"
     },
     {
