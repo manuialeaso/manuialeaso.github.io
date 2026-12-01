@@ -275,7 +275,7 @@
     var i = N((p.awkTransfer || {}).stage);
     return LC.commit('覺醒轉職：' + r.n + ' 第' + '一二三'.charAt(i) + '段', function (q, v) {
       var g = gate(q, id); if (g) throw Error(g);
-      var ss = souls(q, v, i); if (!ss.every(Boolean)) throw Error('魂魄不夠：要' + X.BASE_N[CLS[q.cls].base] + ' 0 轉、1 轉、2 轉 Lv100 各一顆，加上' + CLS[q.cls].n + ' ' + i + ' 轉 Lv100 一顆。');
+      var ss = souls(q, v, i); if (!ss.every(Boolean)) throw Error('魂魄不夠：這一段要' + X.BASE_N[CLS[q.cls].base] + ' 0 轉、1 轉、2 轉 Lv100 各一顆，加上' + CLS[q.cls].n + ' ' + i + ' 轉 Lv100 一顆（共 4 顆）。');
       var ids = ss.map(function (s) { return s.id; });
       v.souls = v.souls.filter(function (s) { return ids.indexOf(s.id) < 0; }); ids.forEach(function (sid) { v.spent[sid] = Date.now(); }); v.revision = N(v.revision) + 1;
       q.awkTransfer = { route: id, stage: i + 1 };
@@ -285,7 +285,7 @@
   A.tabs.push({ id: 'transfer', label: '覺醒轉職', show: function (p) { return !!(p && ROUTES[p.cls]); },
     render: function (p) {
       var e = p.awkTransfer || {}, i = N(e.stage), base = X.BASE_N[CLS[p.cls].base];
-      var h = '<div class="ax-h">覺醒轉職（三條融合流派選一條，共三段）</div><div class="ax-note">每段交' + esc(base) + ' 0 轉、1 轉、2 轉 Lv100 魂魄各一顆，加上' + esc(CLS[p.cls].n) + ' Lv100 魂魄一顆（第一段 0 轉、第二段 1 轉、第三段 2 轉）。條件：第一段 Lv50、第二段 1 轉、第三段 2 轉。每段給一個被動，並學會一招大絕（戰鬥中自動施放，冷卻 60 秒）。跟覺醒進化只能二選一，選定後不能換。</div>';
+      var h = '<div class="ax-h">覺醒轉職（三條融合流派選一條，共三段）</div><div class="ax-note">每段要 4 顆 Lv100 魂魄：覺醒前的原職業「' + esc(base) + '」0 轉、1 轉、2 轉各 1 顆，再加覺醒職業「' + esc(CLS[p.cls].n) + '」1 顆（第一段交' + esc(CLS[p.cls].n) + ' 0 轉、第二段交 1 轉、第三段交 2 轉）。三段共 12 顆。條件：第一段 Lv50、第二段 1 轉、第三段 2 轉。每段給一個被動，並學會一招大絕（戰鬥中自動施放，冷卻 60 秒）。跟覺醒進化只能二選一，選定後不能換。</div>';
       var v = null, ss = null; try { v = W.LineageClasses.vault(); if (i < 3) ss = souls(p, v, i); } catch (er) {}
       if (ss) h += '<div class="ax-desc">這一段要的魂魄：' + ['0 轉', '1 轉', '2 轉'].map(function (t, k) { return esc(base) + ' ' + t + (ss[k] ? ' <span class="ok">✔</span>' : ' <span class="no">✘</span>'); }).join('、') + '、' + esc(CLS[p.cls].n) + ' ' + i + ' 轉' + (ss[3] ? ' <span class="ok">✔</span>' : ' <span class="no">✘</span>') + '</div>';
       var ready = ss && ss.every(Boolean);

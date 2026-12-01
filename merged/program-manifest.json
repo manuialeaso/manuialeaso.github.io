@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-534c079a5020",
+  "build": "giran-0.8.25-9e29b9491258",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -128,8 +128,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-awaken-ext.js?v=28668fb71ec0",
-      "sha256": "28668fb71ec03e742c1571287bbd74425c079387444ac7661e29f0e5e4c0d9d5",
+      "url": "afk-awaken-ext.js?v=ec38069a84c5",
+      "sha256": "ec38069a84c517755aa267c5e88e511a27fa1c9dacdd0bab0f6efb35ef53d4a1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -138,13 +138,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-awaken-transfer.js?v=3648aebd5137",
-      "sha256": "3648aebd51379db81d458ebe866a2693d5aa751a02e5dfa97a1e11a4d34e0425",
+      "url": "afk-awaken-transfer.js?v=71d90868dbf3",
+      "sha256": "71d90868dbf35901da1522adbff16e84c41ae1e97aae19d2b7ca7fb4037c6307",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-awaken-wiki.js?v=898eaff26408",
-      "sha256": "898eaff26408e84c3ca7c18da6da9e0178c78afd3d1085728b8fd6a3f480a538",
+      "url": "afk-awaken-wiki.js?v=16ab151349fe",
+      "sha256": "16ab151349fe1d4c551a65a393dcaec0d46e1c2384012c946d9d68a9bbfaafa5",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1133,8 +1133,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-offline.js?v=a62f35e8697f",
-      "sha256": "a62f35e8697f6691dcf7145bf924207c49951ad5a8a8e49ae1c0b0677c76cec9",
+      "url": "afk-offline.js?v=85f02aa65575",
+      "sha256": "85f02aa65575d59d8e4daa0f00ed1ff7ad39f5717e492294a60825474c98ac91",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "661f1bdd9633caced515c53d4a6ca7df4538589a17b1f1f5dc74dbcab0490819",
+      "sha256": "ce89b7f0e32974fc156a7e32d5b52c11b269f671c9cc0351a74e74cccde91b66",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "75b790c088d0182cacde1892b1d4f2612cf5fb7114614e022614e38c3ace88e2",
+      "sha256": "3d8c8e2bf98615acb1576b27ff5c11049e712b225c22d0257c571e5778c7ef86",
       "type": "text/html; charset=utf-8"
     },
     {
