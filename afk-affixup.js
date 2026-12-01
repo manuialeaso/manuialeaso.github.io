@@ -42,7 +42,7 @@
     d: '1,000 個破碎詞綴的精華壓成的碎片。提升次元遺物第三詞綴的材料。' });
   add(HOPE, { n: '詞綴期望', c: 'text-cyan-200', img: imgOf('afk_time_mirror', imgOf('afk_rune_dim')),
     d: '1,000 個詞綴期望精華凝成的結晶。提升次元遺物第三詞綴的材料。' });
-  try { if (DB.items[PROOF]) DB.items[PROOF].d = '時光屋每次擊殺有 1% 機會掉落 1 張。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'; } catch (e) {}
+  try { if (DB.items[PROOF]) DB.items[PROOF].d = '次元模式的時光屋每次擊殺有 1% 機會掉落 1 張（自由模式不掉）。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'; } catch (e) {}
 
   // ── 數值 ──
   var C = {
@@ -68,7 +68,7 @@
             gainItem(HOPE_ESS, 1, true, true);
             if (!S().ff) sys('<span class="font-bold" style="color:#7dd3fc">✦ ' + esc(m.n) + ' 留下了詞綴期望精華。</span>');
           }
-          if (mapState.current === 'time_room' && DB.items[PROOF] && Math.random() < C.dropProof) gainItem(PROOF, 1, true, true);
+          if (mapState.current === 'time_room' && document.documentElement.dataset.playMode === 'dimension' && DB.items[PROOF] && Math.random() < C.dropProof) gainItem(PROOF, 1, true, true);
         }
       } catch (e) {}
       return r;
