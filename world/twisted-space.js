@@ -12,7 +12,7 @@ window.TwistedSpace = (() => {
   const canPlace = idx => open() && (live(mapState.mobs[idx]) || mapState.mobs.filter(live).length < limit);
   DB.items[proof] = {n:'次元獵殺證明', type:'etc', p:0, weight:0, gachaWeight:0,
     noUse:true, noSell:true, c:'text-cyan-300', img:'assets/icons/items/法令軍王徽印.png',
-    d:'時光屋每次擊殺有 1% 機會掉落 1 張。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'};
+    d:'次元模式的時光屋每次擊殺有 1% 機會掉落 1 張（自由模式不掉）。在席琳神殿的裂縫之門，用證明和血龍鑽可兌換每日次元副本的額外入場。'};
   MAP_CATEGORIES.wild.push({v:map,t:'扭亂時空',c:'#c4b5fd',classicHide:true,requiresDimRift:true});
   MAP_REGIONS.find(r => r.key === 'sherine').maps.push({v:map,t:'扭亂時空'});
   SPECIAL_AREA_BG[map] = 'assets/area/1920x1080/rift_altar.jpg';
