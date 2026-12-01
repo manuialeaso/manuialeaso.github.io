@@ -62,10 +62,10 @@
     xImmortal:{name:'頂點・不朽',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xStop:{name:'頂點・時停',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
     xAll:{name:'頂點・萬象',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},xAura:{name:'頂點・巔峰光環',step:1/250,cap:1,once:250,hard:2000,tester:1,grp:'E. 頂點（巔峰 2000 等）',share:1},
     shareAll:{name:'共享解放',step:1/100,cap:1,once:100,hard:3000,tester:1,grp:'共享解放（巔峰 3000 等）'},
-    // 12-02 Ping：共享解放基本只共享 C（同伴）、E（頂點）；A 組再花 300 點、B 組 500 點、D 組 800 點
+    // 12-02 Ping：共享解放基本只共享 C（同伴）、E（頂點）；之後依序解放 A 組（300 點）→ B 組（500 點）→ D 組（800 點），不能跳著點
     shareA:{name:'共享解放・流派核心',step:1/300,cap:1,once:300,hard:3000,reqKey:'shareAll',reqPts:100,tester:1,grp:'共享解放（巔峰 3000 等）'},
-    shareB:{name:'共享解放・混傷與屬性',step:1/500,cap:1,once:500,hard:3000,reqKey:'shareAll',reqPts:100,tester:1,grp:'共享解放（巔峰 3000 等）'},
-    shareD:{name:'共享解放・遺物',step:1/800,cap:1,once:800,hard:3000,reqKey:'shareAll',reqPts:100,tester:1,grp:'共享解放（巔峰 3000 等）'}
+    shareB:{name:'共享解放・混傷與屬性',step:1/500,cap:1,once:500,hard:3000,reqKey:'shareA',reqPts:300,tester:1,grp:'共享解放（巔峰 3000 等）'},
+    shareD:{name:'共享解放・遺物',step:1/800,cap:1,once:800,hard:3000,reqKey:'shareB',reqPts:500,tester:1,grp:'共享解放（巔峰 3000 等）'}
   };
   // 12-02 Ping：巔峰超過 500 等，所有項目都可以點（頂點 2000、共享解放 3000 照舊）——測試裝置
   const tester=()=>true;   // 12-02 Ping：巔峰 10000、命脈・星脈正式推出給所有玩家

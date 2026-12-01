@@ -33,7 +33,7 @@
         if (t.slice(0, 5) === 'SIG1:') t = t.slice(t.indexOf(':', 5) + 1);
         var p = JSON.parse(t).p, g = p && p.growth, pg = g && g.paragon;
         if (!pg || N(pg.level) < 3000 || N(pg.points && pg.points.shareAll) < 100) continue;
-        var tier = { A: N(pg.points.shareA) >= 300, B: N(pg.points.shareB) >= 500, D: N(pg.points.shareD) >= 800 };
+        var tA = N(pg.points.shareA) >= 300, tB = tA && N(pg.points.shareB) >= 500, tier = { A: tA, B: tB, D: tB && N(pg.points.shareD) >= 800 };
         Object.keys(Cg.paragon).forEach(function (k) {
           var d = Cg.paragon[k]; if (!d.share && !(d.sg && tier[d.sg])) return;
           var v = Math.min(d.cap, Math.round(N(pg.points[k]) * d.step * 1000) / 1000); if (d.floor) v = Math.floor(v);
@@ -321,8 +321,8 @@
     xAll: '天賦、極意、神聖衣、匣之的融會效果全部 +10%。', xAura: '全隊（含同伴）造成的傷害 +5%、受到的傷害 −5%。',
     shareAll: '這個角色在同伴、頂點兩組點的效果，套用到帳號裡全部角色（好幾個角色都開時，同一項取點最多的那個）。',
     shareA: '要先開共享解放。這個角色在流派核心（A 組）點的效果，也套用到帳號裡全部角色。',
-    shareB: '要先開共享解放。這個角色在混傷與屬性（B 組）點的效果，也套用到帳號裡全部角色。',
-    shareD: '要先開共享解放。這個角色在遺物（D 組）點的效果，也套用到帳號裡全部角色。'
+    shareB: '要先解放流派核心。這個角色在混傷與屬性（B 組）點的效果，也套用到帳號裡全部角色。',
+    shareD: '要先解放混傷與屬性。這個角色在遺物（D 組）點的效果，也套用到帳號裡全部角色。'
   };
   function decorate() {
     if (!on()) return; var Cg = C(); if (Cg && Cg.paragon.bloodline) Cg.paragon.bloodline.name = '血脈';
