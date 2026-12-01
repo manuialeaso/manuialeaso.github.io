@@ -35,8 +35,8 @@
     volleyEvery: 30, volleyEveryDuel: 45, volleyPct: 0.04, volleyStagger: 6,
     cancelEvery: 120, cancelSilence: 20, potSeal: 30,
     heavyStagger: 8, poisePer: 25, poiseImmune: 30,
-    guardGoal: 30, defGoal: 40, guardSlots: 4, generalK: 1.2,
-    ttkGuard: 2.5, ttkGate: 45, ttkGeneral: 35, ttkElite: 16, ttkRam: 30,
+    guardGoal: 30, defGoal: 40, guardSlots: 3, generalK: 1.2,
+    ttkGuard: 4, ttkGate: 45, ttkGeneral: 35, ttkElite: 20, ttkRam: 30,
     guardHitPct: 0.025, eliteHitPct: 0.05, heavyEvery: 40, heavyPct: 0.08,
     wheelFrom: 0.8, wheelStep: 0.12, wheelGoal: 10, wheelGap: 20,
     healCut: 0.5, hpTarget: 0.30, hpHigh: 0.36, hpLow: 0.24, healCapTick: 0.02, drain0: 0.002, dmUp: 1.12, dmDown: 0.85, dmMin: 0.05, dmMax: 60, burstMax: 2.5, potGap: 10, burstFloor: 0.2,
@@ -263,7 +263,9 @@
     var oKill = W.killMob;
     W.killMob = function (i) {
       var m = mapState.mobs && mapState.mobs[i];
-      if (run && m && m._ss && mapState.current === MAP) { mapState.mobs[i] = null; onKill(m); try { if (!S().ff) renderMobs(); } catch (e) {} return; }
+      if (run && m && m._ss && mapState.current === MAP) {
+        if (m._ssMin && tk() - m._ssBornT < m._ssMin) { m.curHp = Math.max(1, Math.round(m.hp * 0.02)); m._dead = false; return; }   // 太快打倒：撐到最短時間
+        mapState.mobs[i] = null; onKill(m); try { if (!S().ff) renderMobs(); } catch (e) {} return; }
       return oKill.apply(this, arguments);
     };
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
@@ -316,6 +318,10 @@
     // 持續的箭雨壓制（真實傷害）：每 0.1 秒扣最大 HP 0.2%×壓力；壓力每秒依「現在的 HP」調整，讓回血和扣血在三成左右打平
     if (t - (run.pmAt || 0) >= 10) { run.pmAt = t; if (hp > CFG.hpHigh) run.dm = Math.min(CFG.dmMax, run.dm * (hp > 0.7 ? 1.25 : CFG.dmUp)); else if (hp < CFG.hpLow) run.dm = Math.max(CFG.dmMin, run.dm * (hp < 0.15 ? 0.5 : CFG.dmDown)); run.pm = Math.min(CFG.burstMax, Math.max(0.5, Math.sqrt(run.dm))); }
     if (hp > 0.15) { var dd = Math.floor((p.mhp || 1) * CFG.drain0 * run.dm * dt); if (dd > 0) { p.hp = Math.max(1, p.hp - dd); run.taken += dd; } }
+    // 每隻怪每 0.1 秒最多掉「目標擊倒時間 × 0.8」換算的血量（百分比傷害也一樣），打得再快也要打一陣子
+    ms.forEach(function (m) { if (!m || !m._ss) return; var want = m._ssKind === 'guard' ? CFG.ttkGuard : m._ssKind === 'gate' ? CFG.ttkGate : m._ssKind === 'ram' ? CFG.ttkRam : m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1);
+      if (!m._ssMin) m._ssMin = Math.round(want * 10 * 0.8);
+      var per = m.hp / m._ssMin; if (m._ssLast != null && m._ssLast - m.curHp > per * dt) m.curHp = Math.max(1, m._ssLast - per * dt); m._ssLast = m.curHp; });
     // 守門將、精英：重擊；拖太久就變弱
     if (duel) ms.forEach(function (m) { if (m && m._ss && (m._ssKind === 'general' || m._ssKind === 'elite')) {
       var lim = (m._ssKind === 'general' ? CFG.ttkGeneral : CFG.ttkElite * (m._ssK || 1)) * 20;
