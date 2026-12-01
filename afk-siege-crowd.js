@@ -418,7 +418,8 @@
     if (best && S.gateOpen) {
       // 攻城：走到城牆內側（門洞後的空地）去砍；守城：走到箭陣前面
       var c = best.cell, goal = S.mode === 'def' ? snap([c[0], c[1] - 1], {}) : snap([c[0], c[1] + 1], {});
-      if (goal) setTimeout(function () { try { f.walkTo(goal); } catch (er) {} }, 0);
+      // 12-02 Ping：衝陣只有 15 秒，用走的到不了箭陣——點弓手直接衝到他面前（衝鋒），身上一道光
+      if (goal) setTimeout(function () { try { var pp = playerPos(); if (f.relocate) f.relocate(goal.slice()); else f.walkTo(goal); if (pp) spell('heal', pp.cell, 30); spell('bolt', goal, 44); } catch (er) {} }, 0);
     }
   }, true);
 
