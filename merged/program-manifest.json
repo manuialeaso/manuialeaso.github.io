@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "giran-0.8.25-d8b5715e0c0d",
+  "build": "giran-0.8.25-840624e5cf48",
   "files": [
     {
       "url": "afk-abnforce.js?v=89425fe81415",
@@ -203,8 +203,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-blooddia.js?v=8640728bd602",
-      "sha256": "8640728bd60292f9975de17a1fcc809a6d3a1d0677240bf4596cea86fdc824b8",
+      "url": "afk-blooddia.js?v=66bce95a96a6",
+      "sha256": "66bce95a96a6004607b6a5812a74e22cb1d9730a36dea20b355545f68b4d2c2e",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1133,8 +1133,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-offline.js?v=5b2fcc82d089",
-      "sha256": "5b2fcc82d089db45ccb4beabd976a3d5e2b9774af4b129439b4d509363e866b1",
+      "url": "afk-offline.js?v=8ce9668afc26",
+      "sha256": "8ce9668afc2610365f8e964d30400f8d71f870b00e2b0f9a74e1f37824e95491",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "d9aaae3993dcadd69489f240a471f6de06c6b02a4e2d8fc3a3dacc1dadcffc0e",
+      "sha256": "ce33623af790a34fb57e77f3406840cb520a5bd1d6b437c07502b2ef463a2d53",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "a4d9fc05d832c5d2fa57a9813d93dcde4fac7fc174e2820066aaf886120c8ce2",
+      "sha256": "a568e18845e90beb78d7c7768cbd7279d0d0196f1985cef9f55d28d5f74456c8",
       "type": "text/html; charset=utf-8"
     },
     {

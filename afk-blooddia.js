@@ -286,34 +286,30 @@
       if (n > 0) try { logSys('<span class="text-rose-300">倉庫裡的血龍鑽 ' + n.toLocaleString() + ' 顆已搬進帳號共用（所有角色共用）。</span>'); } catch (e) {}
     } catch (e) { console.warn('[AFK-blooddia] 倉庫搬家', e); }
   };
-  // ── 12-01 修正：離線「比例結算」（12-01 15:24～20:49 上線）把整個血龍鑽帳戶當成新撿到的再放大，帳戶暴增 ──
-  //   這台裝置只修一次：有比例結算紀錄（或帳戶超過 1 兆）→ 帳戶退回「15:24 之前最後一次存檔」時的數量
-  //   （每個角色存檔裡的鏡像＝存檔當下的帳戶數字）。沒有 15:24 之前的存檔就用最早的那份存檔。
-  //   代價：15:24 之後正常拿到的血龍鑽也會一起退掉（玩家可回報補回）。
-  var FIX = 'afk_blood_fix1201', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12;
+  // ── 12-01 修正：離線「比例結算」（12-01 15:24～20:49）把整個血龍鑽帳戶當成新撿到的，再乘上倍率加回去，帳戶暴增 ──
+  //   還原依據：第一次出錯的那筆離線紀錄。那一次「多出來的血龍鑽」＝出錯前帳戶 × 倍率（倍率＝結算時間 ÷ 10 分鐘），
+  //   所以 出錯前帳戶＝那筆紀錄的血龍鑽 ÷ 倍率（例：多出 10,631,808、倍率 144 → 原本 73,832）。
+  //   只處理帳戶超過 10 億顆的（正常玩不會有）；找不到依據就不動（擋異常增加的防護照樣在）。這台裝置只做一次。
+  var FIX = 'afk_blood_fix1201b', BUG0 = Date.UTC(2026, 11, 1, 7, 24), CRAZY = 1e12, FIX_MIN = 1e9;
   var repair = function (a) {
     try {
-      if (localStorage.getItem(FIX)) return;
-      var hit = a.b > CRAZY, before = null, beforeAt = 0, first = null, firstAt = Infinity;
+      if (localStorage.getItem(FIX) || !(a.b > FIX_MIN)) return;
+      var best = null;
       for (var s = 1; s <= 40; s++) {
-        try {
-          var hs = JSON.parse(localStorage.getItem('afk_hist_' + s) || '[]');
-          if (Array.isArray(hs) && hs.some(function (r) { return r && r.fastWhy === 'scaled' && Number(r.loginTs) >= BUG0; })) hit = true;
-        } catch (e) {}
-        try {
-          var raw = typeof _lzGet === 'function' ? _lzGet('lineage_idle_save_' + s) : null; if (!raw) continue;
-          var sp = JSON.parse(_saveUnwrap(raw).payload).p; if (!sp || sp.classicMode) continue;
-          var at = Number(sp._savedAt) || 0, c = (sp.inv || []).reduce(function (n, i) { return n + (i && i.id === ID ? (Number(i.cnt) || 1) : 0); }, 0);
-          if (!(c >= 0) || c > CRAZY) continue;
-          if (at && at < BUG0 && at > beforeAt) { beforeAt = at; before = c; }
-          if (at && at < firstAt) { firstAt = at; first = c; }
-        } catch (e) {}
+        var hs = []; try { hs = JSON.parse(localStorage.getItem('afk_hist_' + s) || '[]'); } catch (e) {}
+        if (!Array.isArray(hs)) continue;
+        hs.forEach(function (r) {
+          if (!r || r.fastWhy !== 'scaled' || !(Number(r.loginTs) >= BUG0) || !(Number(r.settledMs) > 600000)) return;
+          var it = (r.items || []).find(function (x) { return x && x.id === ID; }), c = it ? Number(it.cnt) || 0 : 0;
+          if (c > 0 && (!best || Number(r.loginTs) < best.at)) best = { at: Number(r.loginTs), c: c, ratio: Number(r.settledMs) / 600000, slot: s };
+        });
       }
-      var to = before != null ? before : first != null ? first : 0, from = a.b;
-      localStorage.setItem(FIX, JSON.stringify({ at: Date.now(), hit: hit, from: String(from), to: to, ref: before != null ? beforeAt : firstAt }));
-      if (!hit || !(from > to)) return;
+      if (!best) return;
+      var to = Math.round(best.c / best.ratio), from = a.b;
+      if (!(to >= 0) || to > FIX_MIN || !(from > to)) return;
+      localStorage.setItem(FIX, JSON.stringify({ at: Date.now(), from: String(from), to: to, ref: best }));
       a.b = to; write(a);
-      setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">血龍鑽數量修正：今天下午離線結算的錯誤讓血龍鑽暴增，已退回 ' + new Date(before != null ? beforeAt : firstAt).toLocaleString() + ' 存檔時的 ' + to.toLocaleString() + ' 顆。之後正常拿到的如果少了，請回報。</span>'); } catch (e) {} }, 1500);
+      setTimeout(function () { try { logSys('<span class="text-rose-300 font-bold">血龍鑽數量修正：今天下午離線結算的錯誤讓血龍鑽暴增，已依 ' + new Date(best.at).toLocaleTimeString() + ' 那筆離線紀錄算回出錯前的 ' + to.toLocaleString() + ' 顆。</span>'); } catch (e) {} }, 1500);
     } catch (e) { console.warn('[AFK-blooddia] 修正', e); }
   };
   var sync = W.__afkBloodSync = function () {
