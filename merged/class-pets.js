@@ -29,7 +29,7 @@
   if(r==='v3_mage_14'&&now-S.raiseAt>=8&&cs.length<8){S.raiseAt=now;try{
    const form=typeof _sumDefaultForm==='function'?_sumDefaultForm(player):null,e=form&&typeof _sumTierOf==='function'?_sumTierOf(form):null,a=API();
    if(e&&a){const list=player.summonsV2||(player.summonsV2=[]);const extra=list.filter(x=>x._armyExtra&&live(x)).length;
-    if(extra<6){list.push({uid:typeof uid==='function'?uid():'army'+Math.random(),skId:'sk_summon',form,lv:e.mob.lv,hp:e.mob.hp,mhp:e.mob.hp,_atkCd:5,_armyExtra:true,_classExpires:a.now()+30});K.log('亡靈大軍：多召一隻（同伴 '+(cs.length+1)+'）');}}
+    if(extra<6){list.push({uid:typeof uid==='function'?uid():'army'+Math.random(),skId:'sk_summon',form,lv:e.mob.lv,hp:e.mob.hp,mhp:e.mob.hp,_atkCd:5,_armyExtra:true,_classSpirit:true,_classExpires:a.now()+30});K.log('亡靈大軍：多召一隻（同伴 '+(cs.length+1)+'）');}}
   }catch(e){}}
   if(r==='v3_mage_14'){try{const a=API(),list=player.summonsV2||[];const t=a?a.now():0;for(let i=list.length-1;i>=0;i--){const x=list[i];if(x&&x._armyExtra&&x._classExpires<=t)list.splice(i,1);}}catch(e){}}
   // 靈契使：共鳴層數 10 秒沒疊就慢慢掉

@@ -45,7 +45,7 @@
    while(CLN.length>want){const n=CLN.pop();n.remove();}
    while(CLN.length<want){const n=src.cloneNode(true);n.removeAttribute('id');n.classList.add('afk-core-clone');n.setAttribute('aria-hidden','true');n.style.pointerEvents='none';n.style.opacity='.55';n.style.filter='hue-rotate(200deg) saturate(1.6) drop-shadow(0 0 6px #a78bfa)';src.parentNode.insertBefore(n,src);CLN.push(n);}
    if(CLN.length&&!clRaf){const step=()=>{clRaf=0;if(!CLN.length)return;const s2=document.getElementById('player-morph-sprite');if(!s2){return;}const tr=s2.style.translate||'';const z=s2.style.zIndex;
-     CLN.forEach((n,i)=>{const dx=(i===0?-38:38),t=T(),bob=Math.sin(t*3+i)*3;const sp=tr.lastIndexOf(' ');n.style.translate=tr&&sp>0?('calc('+tr.slice(0,sp)+' + '+dx+'px) calc('+tr.slice(sp+1)+' + '+bob+'px)'):'';if(!tr){n.style.transform='translateX('+dx+'px)';}n.style.zIndex=z;
+     const cs=getComputedStyle(s2);CLN.forEach((n,i)=>{const dx=(i===0?-38:38),t=T(),bob=Math.sin(t*3+i)*3;n.style.position=cs.position;n.style.left=cs.left;n.style.top=cs.top;n.style.bottom=cs.bottom;n.style.width=cs.width;n.style.height=cs.height;const sp=tr.lastIndexOf(' ');n.style.translate=tr&&sp>0?('calc('+tr.slice(0,sp)+' + '+dx+'px) calc('+tr.slice(sp+1)+' + '+bob+'px)'):(dx+'px '+bob+'px');n.style.zIndex=z;
       if(n.parentNode!==s2.parentNode)s2.parentNode.insertBefore(n,s2);});
      clRaf=requestAnimationFrame(step);};clRaf=requestAnimationFrame(step);}
   }catch(e){}}
