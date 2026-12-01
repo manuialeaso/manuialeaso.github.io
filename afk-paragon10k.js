@@ -128,7 +128,7 @@
     var k = K(); if (!k || c.actor !== player || !c.target || !(c.actualDamage > 0)) return;
     var t = c.target, md = mode(), cl = cls();
     if (S.poisonNext) { S.poisonNext = false; try { API().dot(t, 'poison', { owner: player, layers: 3, source: 'paragon10k' }); } catch (e) {} }
-    if (md === 'solo' && cl === 'royal' && !(hp(t) > 0)) k.state.orderAt -= 1.2;
+    if (md === 'solo' && cl === 'royal' && !(hp(t) > 0)) k.state.flagCut = Math.min(12, N(k.state.flagCut) + 1.2);
     if (md === 'team' && cl === 'dragon') heal(player, c.actualDamage * .05 * VM());
     if (md === 'solo' && cl === 'warrior' && T() < N(k.state.rageUntil)) heal(player, c.actualDamage * .06 * VM());
   }

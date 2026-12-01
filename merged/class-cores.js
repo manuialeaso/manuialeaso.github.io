@@ -129,7 +129,7 @@
     if(s.holy)for(const x of team()){const q=pt(x);if(live(x)&&q&&Math.max(Math.abs(q.x-s.x),Math.abs(q.y-s.y))<=2)heal(x,mhp(x)*.01);}}}
   if(n===3&&P.stack<3&&now-P.bloodAt>=3&&hp(player)>mhp(player)*.5){P.bloodAt=now;pay(.02);P.stack++;}
   // ── 王族 王旗 ──
-  if(c==='royal'&&now-P.orderAt>=15){P.orderAt=now;const type=n<0?'haste':(ORDER[n]||'focus');let mult=1,dur=6;
+  if(c==='royal'&&now-P.orderAt>=15-N(P.flagCut)){P.orderAt=now;P.flagCut=0;const type=n<0?'haste':(ORDER[n]||'focus');let mult=1,dur=6;
    if(n===7){pay(.05);mult=1.5;dur=9;}
    P.order={type,mult:mult*N(hv('orderMult',1)),all:!!hv('orderAll',false)};P.orderUntil=now+dur;P.flag=pt(player);P.mark=null;P.markExt=false;
    if(n===6)for(const x of team())if(live(x)&&inFlag(x))heal(x,mhp(x)*.03);
