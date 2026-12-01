@@ -16,8 +16,9 @@
   var hp = function (x) { return N(x === player ? x.hp : x.curHp == null ? x.hp : x.curHp); }, mhp = function (x) { return N(x.mhp || x.maxHp) || 1; };
   var live = function (x) { return !!(x && !x.dead && !x._dead && !x._downed && hp(x) > 0); };
   var isBoss = function (m) { return !!(m && (m.boss || m.isBoss || m.rank === 'boss')); };
-  var log = function (m) { try { if (!(typeof state !== 'undefined' && state.ff) && typeof logSys === 'function') logSys('<span class="text-amber-300">' + m + '</span>'); } catch (e) {} };
+  var log = function (m) { TRC('p10k-log:' + String(m).split(/[：:]/)[0]); try { if (!(typeof state !== 'undefined' && state.ff) && typeof logSys === 'function') logSys('<span class="text-amber-300">' + m + '</span>'); } catch (e) {} };
   var ELS = ['fire', 'water', 'wind', 'earth'];
+  var TRC = function (k, v) { var t = W.__afkCoreTrace; if (!t) return; var e = t[k] || (t[k] = { n: 0, max: -Infinity, min: Infinity }); e.n++; if (v != null) { if (v > e.max) e.max = v; if (v < e.min) e.min = v; } };
 
   // ── 點數 ──
   var SH = {}, shAt = -1e9, shSlot = null;
@@ -55,6 +56,18 @@
     var g = G() && G().read(player); return g && g.veinMode === 'team' ? 'team' : 'solo';
   }
   var VM = function () { return 1 + val('cVein') / 100; };
+  // 傭兵照自己的定位：坦、補、輔助走命脈，輸出型走星脈（你只開命脈時全部走命脈）；傭兵的星脈只在打頭目時生效
+  var TEAM_SCH = { 1: 1, 2: 1, 4: 1, 5: 1, 6: 1, 9: 1, 13: 1, 17: 1, 18: 1, 21: 1, 22: 1, 25: 1, 26: 1, 29: 1, 30: 1 };
+  var TEAM_PARTNER = { knight: 1, royal: 1, illusion: 1, elf: 1 };
+  function mercRole(x) {
+    var r = x && x.classPath && x.classPath.route || '', m = /^v3_[a-z]+_(\d+)$/.exec(r);
+    if (m) return TEAM_SCH[+m[1]] ? 'team' : 'solo';
+    var f = /^v3_[a-z]+_fusion_([a-z]+)$/.exec(r); if (f) return TEAM_PARTNER[f[1]] ? 'team' : 'solo';
+    return x && (x.cls === 'knight' || x.cls === 'royal') ? 'team' : 'solo';
+  }
+  var isMerc = function (x) { return !!x && x !== player && (player.allies || []).indexOf(x) >= 0; };
+  function mercMode(x) { if (!isMerc(x) || !on() || !opened('vein')) return null; if (!opened('star')) return 'team'; return mercRole(x); }
+  var mercsOf = function (md, c) { return mercs().filter(function (x) { return mercMode(x) === md && (!c || x.cls === c); }); };
   var cls = function () { var k = K(); return k ? k.cls() : ''; };
   var team = function () { var k = K(); try { return k ? k.team() : [player]; } catch (e) { return [player]; } };
   var mobs = function () { var k = K(); return k ? k.mobs() : []; };
@@ -63,7 +76,7 @@
   var mercs = function () { return (player.allies || []).filter(live); };
   // 「單人」：自由走動＝身邊 5 格內沒有傭兵；次元模式＝沒有帶傭兵出戰（寵物、召喚物、護衛不算）
   var solo = function () { var a = mercs(); return free() ? !a.some(function (x) { return near(player, x, 5); }) : !a.length; };
-  var heal = function (x, n) { var a = API(); if (a && live(x) && n > 0) try { a.heal(x, n, { owner: player, source: 'paragon10k' }); } catch (e) {} };
+  var heal = function (x, n) { TRC('p10k-heal'); var a = API(); if (a && live(x) && n > 0) try { a.heal(x, n, { owner: player, source: 'paragon10k' }); } catch (e) {} };
   var shield = function (x, n) { var a = API(); if (a && live(x) && n > 0) try { a.shield(x, n, { owner: player, source: 'paragon10k' }); } catch (e) {} };
   var lowest = function () { return team().filter(live).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; };
   var S = { once: {}, bless: new Map(), blessAt: -99, giveAt: -99, cast: 0, paid: 0, paidSince: 0, dnext: 0, stopAt: -1e9, bossShieldAt: -99, bossShieldArmed: false,
@@ -108,7 +121,14 @@
     if (md === 'team' && cl === 'royal') m *= 1 + .05 * VM();
     if (md === 'team' && cl === 'dragon' && S.dnext > 0) { m *= 1 + S.dnext; S.dnext = 0; }
     var bl = S.bless.get(a); if (bl && now < bl.until) { if (bl.e === 'fire') m *= 1 + .05 * VM(); if (bl.e === 'wind' && !k.chaining && Math.random() < .05 * VM()) k.chain(a, t, c.damage * m); }
-    if (a !== player) { c.damage *= m; return; }
+    if (a !== player) {
+      var mm = mercMode(a);
+      if (mm === 'team' && a.cls !== 'royal' && mercsOf('team', 'royal').length && !(md === 'team' && cl === 'royal')) m *= 1 + .05 * VM();
+      if (mm === 'solo' && isBoss(t)) { var bm = { knight: .12, royal: .12, elf: .12, mage: .12, dark: .2, dragon: .15, illusion: .12 }[a.cls] || 0; if (a.cls === 'warrior') bm = Math.min(.45, Math.floor((1 - hp(a) / mhp(a)) * 10) * .05); m *= 1 + bm * VM(); }
+      if (mm === 'team' && a.cls === 'dragon') { var aa = a; setTimeout(function () { heal(aa, c.damage * .05 * VM()); }, 0); }
+      TRC('p10k-mercOut', m); c.damage *= m; return;
+    }
+    if (mercsOf('team', 'royal').length && !(md === 'team' && cl === 'royal')) m *= 1 + .05 * VM();
     var ele = c.element && ELS.indexOf(c.element) >= 0 ? c.element : '';
     if (c.skillId && String(c.skillId).indexOf(k.route() + '_') === 0) m *= 1 + val('cSkill') / 100;
     if (ele) { m *= 1 + val('bEle') / 100 + val('bPen') / 400; try { var api = API(); if (api && api.weakTo && api.weakTo(t, ele)) m *= 1 + val('bWeak') / 200; } catch (e) {} if (!c.skillId) m *= 1 + val('bWpnEle') * 5 / 100; }
@@ -122,7 +142,7 @@
       if (cl === 'mage' && isBoss(t) && (c.kind === 'magic' || c.skillId)) m *= 1 + .12 * VM();
       if (cl === 'illusion' && P.cl.length && P.lastT === t) m *= 1 + .12 * VM();
     }
-    c.damage *= m;
+    TRC('p10k-out', m); c.damage *= m;
   }
   function afterHit(c) {
     var k = K(); if (!k || c.actor !== player || !c.target || !(c.actualDamage > 0)) return;
@@ -145,6 +165,15 @@
     var v = c.actor, k = K(); if (!k || !v || !(c.damage > 0)) return;
     var comp = k.comps().indexOf(v) >= 0; if (!k.isTeam(v) && !comp) return;
     var now = T(), md = mode(), cl = cls(), m = 1;
+    var mm = mercMode(v);
+    if (mm === 'team') {
+      if (v.cls === 'warrior') { m *= 1 - .1 * VM(); if (hp(v) < mhp(v) * .3) m *= 1 - .15 * VM(); }
+      if (v.cls === 'dark' && Math.random() < .1) { c.damage = 0; return; }
+      if (v.cls === 'illusion' && live(c.attacker) && Math.random() < .1) { if (isBoss(c.attacker)) k.stun(c.attacker, .3); else k.ms(c.attacker).conf = now + 1; }
+    }
+    if (mm === 'solo' && v.cls === 'knight' && isBoss(c.attacker)) m *= 1 - .18 * VM();
+    if (!(md === 'team' && cl === 'royal') && mercsOf('team', 'royal').length) m *= 1 - .05 * VM();
+    if (!(md === 'team' && cl === 'knight')) { var kn = mercsOf('team', 'knight').filter(function (x) { return hp(x) > mhp(x) * .7; }); if (kn.length) m *= 1 - .08 * VM(); }
     if (now < S.invUntil) { c.damage = 0; return; }
     if (v === player && now < S.stealthUntil) { c.damage = 0; return; }
     if (val('xAura')) m *= .95;
@@ -159,13 +188,15 @@
       if (cl === 'knight' && solo()) m *= 1 - .18 * VM();
       if (cl === 'knight' && isBoss(c.attacker)) { if (!S.bossShieldArmed && now - S.bossShieldAt >= 12) { S.bossShieldArmed = true; } if (S.bossShieldArmed && c.damage > mhp(player) * .05) { S.bossShieldArmed = false; S.bossShieldAt = now; m *= .4; log('孤劍：舉盾擋下頭目大招 60%'); } }
     }
-    c.damage *= m;
+    TRC(v === player ? 'p10k-in' : 'p10k-inOther', m); c.damage *= m;
+    if (mm === 'team' && v.cls === 'knight' && c.damage >= hp(v) && !S.once['share' + (v.n || '')]) { S.once['share' + (v.n || '')] = 1; team().filter(live).filter(function (x) { return x !== v; }).forEach(function (x, i, L) { shield(x, mhp(v) * .5 / Math.max(1, L.length)); }); log('守誓之血（' + (v.n || '傭兵') + '）：倒下前把生命分給全隊'); }
     if (v === player && c.damage >= hp(player) && md === 'team' && cl === 'knight' && !S.once.share) { S.once.share = 1; var L = team().filter(live).filter(function (x) { return x !== player; }); L.forEach(function (x) { shield(x, mhp(player) * .5 / Math.max(1, L.length)); }); log('守誓之血：倒下前把生命分給全隊'); }
   }
   function heals(name, c) {
     if (name !== 'beforeHeal') return; var md = mode(), cl = cls(), mine = c.healer === player || c.owner === player || c.actor === player, k = K();
     if (md === 'team' && cl === 'royal' && k && T() < N(k.state.orderUntil) && k.inFlag(c.recipient || c.actor)) c.amount *= 1 + .2 * VM();
     if (md === 'team' && cl === 'mage' && mine) c.amount *= 1 + .2 * VM();
+    var hr = c.healer || c.owner || c.actor; if (hr !== player && mercMode(hr) === 'team' && hr.cls === 'mage') c.amount *= 1 + .2 * VM();
   }
   function beforeCast(c) {
     if (c.actor !== player || mode() !== 'team' || cls() !== 'mage') return;
@@ -182,6 +213,9 @@
     // 王族
     if (P.orderAt !== S.flagAt) { var first = S.flagAt == null; S.flagAt = P.orderAt; if (!first && md === 'team' && cl === 'royal' && api) { team().filter(live).forEach(function (x) { var st0 = x.statuses || x.st || {}; var bad = Object.keys(st0).find(function (q) { return st0[q] > 0 && /poison|burn|scald|bleed|stun|freeze|silence|slow|weaken|disease|blind|curse|magicseal/.test(q); }); if (bad && api.removeStatus) try { api.removeStatus(x, bad); } catch (e) {} }); log('仁君之血：插旗，全隊解除 1 個減益'); } }
     if (md === 'team' && cl === 'royal' && now - S.giveAt >= 5) { S.giveAt = now; var lo = team().filter(live).filter(function (x) { return x !== player; }).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; if (lo && hp(lo) < mhp(lo) && api) { var got = N(api.payHp(player, mhp(player) * .03)); heal(lo, got * VM()); } }
+    // 傭兵的命脈：王族每 5 秒分 HP、妖精每 3 秒屬性祝福
+    if (now - N(S.mGiveAt) >= 5) { S.mGiveAt = now; mercsOf('team', 'royal').forEach(function (r) { var lo2 = team().filter(live).filter(function (x) { return x !== r; }).sort(function (a, b) { return hp(a) / mhp(a) - hp(b) / mhp(b); })[0]; if (lo2 && hp(lo2) < mhp(lo2) && hp(r) > mhp(r) * .3) { var g2 = Math.floor(mhp(r) * .03); r.curHp = N(r.curHp) - g2; heal(lo2, g2 * VM()); } }); }
+    if (now - N(S.mBlessAt) >= 3) { S.mBlessAt = now; mercsOf('team', 'elf').forEach(function (e, i) { var L2 = team().filter(live), y = L2[Math.floor(Math.random() * L2.length)], e2 = ELS[(Math.floor(now / 3) + i + 1) % 4]; if (y) { S.bless.set(y, { e: e2, until: now + 5 }); if (e2 === 'water') heal(y, mhp(y) * .02 * VM()); } }); }
     // 妖精：屬性祝福
     if (md === 'team' && cl === 'elf' && now - S.blessAt >= 3) { S.blessAt = now; var L = team().filter(live), x = L[Math.floor(Math.random() * L.length)], e = ELS[Math.floor(now / 3) % 4]; if (x) { S.bless.set(x, { e: e, until: now + 5 }); if (e === 'water') heal(x, mhp(x) * .02 * VM()); } }
     if (P.spiritAt !== S.spiritAt) { var f0 = S.spiritAt == null; S.spiritAt = P.spiritAt; if (!f0) { if (md === 'team' && cl === 'elf') S.bless.forEach(function (b) { b.until += 2; }); if (md === 'solo' && cl === 'elf' && isBoss(P.spiritT) && api) { var we = (player.eq && player.eq.wpn && W.DB && DB.items[player.eq.wpn.id] && DB.items[player.eq.wpn.id].ele) || 'wind'; try { api.status(P.spiritT, we + 'Vulnerability', 4, .2); } catch (e) {} } } }
@@ -270,7 +304,7 @@
   var vein = function (i) { var v = VEIN[cls()] || VEIN[player && player.cls]; return v ? '【' + v[i][0] + '】' + v[i][1] : '覺醒職業的命脈、星脈之後另外設計。'; };
   W.__afkPgDesc = {
     vein: function () { return '團隊路線，再花 65 點開（要先開血脈）。' + vein(0); },
-    star: function () { return '單人路線，再花 100 點開（要先開血脈、命脈）。「單人」＝自由走動時身邊 5 格內沒有傭兵；次元模式＝沒有帶傭兵出戰。' + vein(1) + ' 命脈、星脈同時只生效一條，切換一次 50,000 血龍鑽。'; },
+    star: function () { return '單人路線，再花 100 點開（要先開血脈、命脈）。「單人」＝自由走動時身邊 5 格內沒有傭兵；次元模式＝沒有帶傭兵出戰。' + vein(1) + ' 命脈、星脈同時只生效一條，切換一次 50,000 血龍鑽。傭兵照自己的定位：坦、補、輔助型走命脈，輸出型走星脈（你只開命脈時全部走命脈）；傭兵的星脈只在打頭目時生效。'; },
     cBase: '劍誓、王旗、精靈箭、元素輪盤、背刺、怒氣、剝落、分身這些職業底帶來的加成再提高這個百分比。', cCore: '流派核心打出的額外傷害、治療提高這個百分比。',
     cSkill: '流派技能的傷害提高這個百分比。', cChain: '狂怒、疾行、戰吼等所有「連打 2 下」的機率再加這個百分點。', cCombo: '雙核共振合擊的冷卻（20 秒）縮短這個秒數。',
     cBlood: '血脈造成的傷害提高這個百分比。', cVein: '命脈、星脈的效果提高這個百分比。',

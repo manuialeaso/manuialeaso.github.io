@@ -13,12 +13,14 @@
   function team(){return [player].concat(GiranPartyView.combatAllies()).filter(live);}
   function companions(p){return R.api.pets(p).concat(R.api.summons(p)).filter(live);}
   function lowest(xs){return xs.slice().sort((a,b)=>hp(a)/maxhp(a)-hp(b)/maxhp(b))[0];}
-  function buff(p,key,values,sec){if(!p)return;st(p).buffs[key]={...values,until:now()+sec};if(values.move||values.hit||values.mr)R.recalc(p);}
+  // 12-02 巔峰頂點・萬象：融會效果 +10%（測試裝置；afk-paragon10k 提供倍率）
+  const fm=()=>{try{return typeof W.__afkFusionMult==='function'?Number(W.__afkFusionMult())||1:1;}catch(e){return 1;}};
+  function buff(p,key,values,sec){if(!p)return;if(key==='J'){const m=fm();if(m!==1){values={...values};for(const k in values)if(typeof values[k]==='number')values[k]*=m;}}st(p).buffs[key]={...values,until:now()+sec};if(values.move||values.hit||values.mr)R.recalc(p);}
   function buffs(p){return Object.values(st(p).buffs).filter(b=>b.until>now());}
   function sum(p,k){return buffs(p).reduce((n,b)=>n+N(b[k]),0);}
   function consume(p,k,kind){let v=0;for(const b of buffs(p)){if(b[k+'Kinds']&&!b[k+'Kinds'].includes(kind))continue;v=Math.max(v,N(b[k]));if(b[k])delete b[k];}return v;}
   function cooldown(p,key,sec){const s=st(p);if(N(s.cd[key])>now())return false;s.cd[key]=now()+sec;return true;}
-  function shield(p,owner,ratio){if(!live(p))return;const n=maxhp(p)*ratio;R.api.shield(p,n,{source:'talent-'+(ratio===.1?'K':'J'),owner,cap:maxhp(p)*(ratio===.1?1:ratio),duration:6});}
+  function shield(p,owner,ratio){if(!live(p))return;const n=maxhp(p)*ratio*(ratio===.1?1:fm());R.api.shield(p,n,{source:'talent-'+(ratio===.1?'K':'J'),owner,cap:maxhp(p)*(ratio===.1?1:ratio*fm()),duration:6});}
   function healPet(p,n,owner){if(!live(p))return;const key=p===player?'hp':p.curHp==null?'hp':'curHp';p[key]=Math.min(maxhp(p),N(p[key])+Math.floor(n));}
   function shielded(p){return Object.values(R.state(p,'_shields')).some(s=>s.until>now()&&s.amount>0);}
   function support(p,target){

@@ -15,9 +15,11 @@
  const isTeam=x=>!!x&&(x===player||(player.allies||[]).includes(x));
  const typeOf=k=>k==='magic'?'magic':k==='melee'||k==='ranged'||k==='physical'?'phys':'';
  let on=false;
+ // 測試用計數（W.__afkCoreTrace 存在時才記）
+ const TRC=(k,v)=>{const t=W.__afkCoreTrace;if(!t)return;const e=t[k]||(t[k]={n:0,max:-Infinity,min:Infinity});e.n++;if(v!=null){if(v>e.max)e.max=v;if(v<e.min)e.min=v;}};
  // ---------- 每個目標的狀態 ----------
  const MS=new WeakMap();const ms=t=>{let s=MS.get(t);if(!s){s={phys:-99,magic:-99,vuln:{},weak:0,weakAt:0,poison:0,poisonUntil:0,exSeen:0,conf:0};MS.set(t,s);}return s;};
- function addVuln(t,key,value,sec){if(!t)return;ms(t).vuln[key]={value,until:T()+sec};}
+ function addVuln(t,key,value,sec){if(!t)return;TRC('vuln:'+key,value);ms(t).vuln[key]={value,until:T()+sec};}
  function vulnOf(t){const v=ms(t).vuln,now=T();let n=0;for(const k in v){if(v[k].until>now)n+=v[k].value;else delete v[k];}return Math.min(.5+N(hv('vulnCap',0)),n);}
  // ---------- 混傷共鳴 ----------
  const mix={phys:0,magic:0,at:0};
@@ -39,7 +41,7 @@
  function cells(a,b){const g=G();const p=g&&g.point(a),q=g&&g.point(b);if(!p||!q)return null;return {d:Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y)),p,q};}
  const B=()=>{try{return CC.baseline(player);}catch(e){return 100;}};
  const SK={id:'class-core',name:'核心',plan:{channel:'magic'}};
- function log(msg){try{if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
+ function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
  const ORDER={4:'focus',5:'guard',6:'focus',7:'focus'};
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
  // ---------- 12-02 第四版工具 ----------
@@ -57,16 +59,16 @@
   try{return [...new Set([].concat(a.pets(player)||[],a.summons(player)||[],g||[]))].filter(live);}catch(e){return [];}}
  // 暈眩：對頭目改成 0.3 秒硬直，同一頭目 10 秒最多一次
  const stunAt=new WeakMap();
- function stun(m,sec){const a=API();if(!a||!live(m))return;if(isBoss(m)){const l=stunAt.get(m);if(l!=null&&T()-l<10)return;stunAt.set(m,T());sec=.3;}try{a.status(m,'stun',sec);}catch(e){}}
+ function stun(m,sec){TRC('stun');const a=API();if(!a||!live(m))return;if(isBoss(m)){const l=stunAt.get(m);if(l!=null&&T()-l<10)return;stunAt.set(m,T());sec=.3;}try{a.status(m,'stun',sec);}catch(e){}}
  // 爆擊傷害 +X：只在這一下真的爆擊時算
  function critBoost(c,pts){if(!c||!c.critical)return 1;const k=c.kind==='magic'?'magicCritDmg':c.kind==='ranged'?'rangedCritDmg':'meleeCritDmg';const cd=N(player.d&&player.d[k]);return (1+(cd+pts)/100)/(1+cd/100);}
- function hit(t,amount,type,who){const a=API();if(!a||!live(t)||!(amount>0))return 0;amount*=1+N(hv('core',0));try{return N(a.damage(t,amount,{actor:who||player,type:type||'physical',source:'class-core'}));}catch(e){return 0;}}
- function heal(x,amount){amount*=1+N(hv('core',0));const a=API();if(a&&live(x)&&amount>0)try{a.heal(x,amount,{owner:player,source:'class-core'});}catch(e){}}
- function pay(f){const a=API();return a?N(a.payHp(player,mhp(player)*f)):0;}
+ function hit(t,amount,type,who){const a=API();if(!a||!live(t)||!(amount>0))return 0;amount*=1+N(hv('core',0));TRC('hit');try{return N(a.damage(t,amount,{actor:who||player,type:type||'physical',source:'class-core'}));}catch(e){return 0;}}
+ function heal(x,amount){amount*=1+N(hv('core',0));TRC('heal');const a=API();if(a&&live(x)&&amount>0)try{a.heal(x,amount,{owner:player,source:'class-core'});}catch(e){}}
+ function pay(f){TRC('pay');const a=API();return a?N(a.payHp(player,mhp(player)*f)):0;}
  const lowestN=n=>team().filter(live).sort((a,b)=>hp(a)/mhp(a)-hp(b)/mhp(b)).slice(0,n);
  // 連打 2 下：照一般攻擊再打一下（可觸發武器特效），連打出來的那一下不會再連打
  let chainDepth=0;
- function chain(a,t,dmg){if(chainDepth>0||!live(t))return;setTimeout(()=>{if(!on||!live(t)||!a||(a!==player&&!live(a))||(a===player&&player.dead))return;chainDepth++;try{const ap=API();let d=0;
+ function chain(a,t,dmg){if(chainDepth>0||!live(t))return;TRC(a===player?'chain:me':'chain:ally');setTimeout(()=>{if(!on||!live(t)||!a||(a!==player&&!live(a))||(a===player&&player.dead))return;chainDepth++;try{const ap=API();let d=0;
    try{if(ap&&ap.attack&&a.eq&&a.eq.wpn)d=N(ap.attack(a,t,{origin:'class-chain'}));}catch(e){}
    if(!(d>0)&&dmg>0)hit(t,dmg,'physical',a);}catch(e){}finally{chainDepth--;}},140);}
  const seasonW=s=>P.season===s?1:(P.prevSeason===s&&T()<P.prevUntil?.5:0);
@@ -216,6 +218,7 @@
     if(blood('dragon'))for(const mm of mobs())if(mm!==t){const so=ms(mm);so.weak=Math.min(5,so.weak+1);}}}
   if(k==='illusion'&&!free&&P.clones>0){const ib=ill();if(ib.ogre&&c.kind!=='magic')m*=1.04;if(ib.lich&&c.kind==='magic')m*=1.04;}
   {const mp=m/m0;if(mp>1)m=m0*(1+(mp-1)*(1+N(hv('base',0))));}
+  TRC('out:'+k,m/m0);TRC('outAll',m);
   c.damage=c.damage*m+flat;
   if(dimHolyHeal){const L=lowestN(3);for(const x of L)heal(x,c.damage*.2/L.length);}
   if(ch>0&&!chainDepth&&Math.random()<ch+N(hv('chainAdd',0)))chain(player,t,c.damage);
@@ -242,6 +245,7 @@
     c.damage=0;if(x.hits<=0)cloneGone(x,'hit',att);P.clones=P.cl.length;return;}
    if(k==='illusion'&&!freeMode()&&P.clones>0&&ill().golem)m*=.96;
   }
+  TRC('in',m);
   c.damage*=m;
   // 保命：星座結界裡倒下會站起來、不屈狂怒中不會倒（每場一次，全隊同時只算一個）
   if(c.damage>=hp(v)){
