@@ -579,6 +579,7 @@
       if((x.group==='samsara'||x.group==='holy')&&!x.off){try{var cr=rowFor(x.form),CP=window.LineageClothProgression,tag=cr&&sealed(cr.id,player)?'封印':(cr&&CP&&CP.label?CP.label(player,cr.id):'');
         if(/^(神聖衣|血魔聖衣|鐵聖衣)$/.test(tag)&&window.__afkT3Opened&&window.__afkT3Opened(player))tag='匣之聖衣';
         var stN=cr&&!sealed(cr.id,player)?clothStarsOf(cr.id,player):-1;if(stN>=0)tag+=' '+starTxt(stN);
+        try{var SC=window.__afkSaintCloth;if(cr&&SC&&SC.usesOf&&!sealed(cr.id,player)&&!holyCloth(cr.id,player))tag+=(SC.dim&&SC.dim(cr.id,player)?'・失去光輝':'・光輝 '+Math.max(0,SC.USES-SC.usesOf(cr.id,player))+'／'+SC.USES);}catch(e2){}   // 12-03：光輝剩幾次
         if(tag)clTag='<small class="afk-ca-lv" style="color:'+(/神聖衣|血魔|鐵聖衣|匣之/.test(tag)?'#fde68a':/碎裂|待/.test(tag)?'#fca5a5':'#cbd5e1')+'">'+escape(tag)+'</small>';
         if(cr&&holyCloth(cr.id,player))clThumb=window.__afkClothThumb(x.form.n,true,player);
       }catch(e){}}
@@ -596,6 +597,13 @@
       // 玩家 2026-10-30 11:30：同一分區裡「有可用變身」的小節排前面、全灰的小節排後面並收起，免得一打開看到的全是灰色
       var okSub={},gRank={};PICK_GROUPS.forEach(function(g,i){gRank[g[0]]=i;});rows.forEach(function(x){if(!x.off)okSub[x.group+'|'+x.sub]=(okSub[x.group+'|'+x.sub]||0)+1;});
       rows=rows.map(function(x,i){return [x,i];}).sort(function(a,b){var A=a[0],B=b[0];return ((gRank[A.group]||0)-(gRank[B.group]||0))||((okSub[A.group+'|'+A.sub]?0:1)-(okSub[B.group+'|'+B.sub]?0:1))||(a[1]-b[1]);}).map(function(x){return x[0];});
+      // 12-03 玩家回報「聖衣不能變、看不到冷卻」：聖衣分頁最上面寫出冷卻倒數與連續戰鬥時間（每秒更新）
+      if(!q&&(pickTab==='samsara'||pickTab==='holy')){var info=document.createElement('div');info.className='afk-ca-tip';info.id='afk-ca-clothinfo';list.appendChild(info);
+        var paintInfo=function(){if(!info.isConnected)return false;var cd=samsaraCd(player),ft=Math.floor((Number(data(player).samsaraFight)||0)/600),t;
+          if(cd>0){var s2=Math.ceil(cd/1000),mm=Math.floor(s2/60),ss=s2%60;t='聖衣冷卻中：還要 '+mm+' 分 '+(ss<10?'0':'')+ss+' 秒。冷卻中只能穿修復過的聖衣（星鑄師升階過的、神聖衣），其他聖衣要等冷卻結束。';}
+          else t='聖衣可以穿。沒回村莊連續戰鬥滿 30 分鐘會自動解除，並冷卻 30 分鐘（目前 '+ft+'／30 分鐘；回村莊就歸零）。修復過的聖衣沒有這個限制。';
+          if(info.textContent!==t)info.textContent=t;info.style.color=cd>0?'#fca5a5':'';return true;};
+        paintInfo();var infoTimer=setInterval(function(){if(!paintInfo())clearInterval(infoTimer);},1000);}
       if(rows.some(function(x){return x.off==='未點亮';})){var tip=document.createElement('div');tip.className='afk-ca-tip';tip.textContent='灰色「未點亮」＝還沒在變身收集冊登錄：打倒同等級的怪物會掉這種變身的變身卡，登錄後就能變（收藏 → 🦋 變身）。';list.appendChild(tip);}
       var lastG=null,secs=[],sec=null;
       rows.forEach(function(x){

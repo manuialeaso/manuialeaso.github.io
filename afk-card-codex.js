@@ -94,10 +94,11 @@
     if (zs.length) {
       var st = a.status(p).tiers.filter(function (x) { return x.tier === 'samsara'; })[0];
       h += '<h3 style="color:#fcd34d">聖衣（十二星座）</h3><p class="afk-lore">當十四段時空都被收進卡冊，天上十二宮的星光便會降臨，化為披在身上的聖衣。</p>';
-      if (!st || !st.unlocked) h += '<p>收集全部時空變身後開放（封印的也算）。</p>';
-      if (st && st.unlocked) { var cd = a.samsaraCd ? a.samsaraCd(p) : 0, ft = Math.floor(((p.cardAscension && p.cardAscension.samsaraFight) || 0) / 600);
-        h += '<p>缺點：沒回安全區（村莊）連續戰鬥 30 分鐘會解除變身，冷卻 30 分鐘，冷卻中不能變身聖衣。' + (cd > 0 ? '<b style="color:#f87171">冷卻中，剩 ' + Math.ceil(cd / 60000) + ' 分鐘</b>' : '目前連續戰鬥 ' + ft + '/30 分鐘') + '</p>'; }
-      if (st && st.unlocked) {
+      var anyCloth = zs.some(function (r0) { return a.owned(r0.id, p); });   // 12-03：轉生時席琳送的聖衣也要看得到（時空還沒收滿也一樣）
+      if (!st || !st.unlocked) h += '<p>收集全部時空變身後開放合成（封印的也算）。' + (anyCloth ? '你已經有席琳留下的聖衣：用變形卷軸或變形控制戒指，在「選擇變身」的「聖衣」分頁就能穿上。' : '') + '</p>';
+      if ((st && st.unlocked) || anyCloth) { var cd = a.samsaraCd ? a.samsaraCd(p) : 0, ft = Math.floor(((p.cardAscension && p.cardAscension.samsaraFight) || 0) / 600);
+        h += '<p>缺點：沒回安全區（村莊）連續戰鬥 30 分鐘會解除變身，冷卻 30 分鐘，冷卻中不能變身聖衣。' + (cd > 0 ? '<b style="color:#f87171">冷卻中，剩 ' + Math.floor(cd / 60000) + ' 分 ' + Math.ceil(cd % 60000 / 1000) + ' 秒</b>' : '目前連續戰鬥 ' + ft + '/30 分鐘') + '</p>'; }
+      if ((st && st.unlocked) || anyCloth) {
         h += '<div class="afk-cb-grid">';
         zs.forEach(function (row) {
           var on = a.owned(row.id, p), se = on && a.sealed(row.id, p), nm = row.n.replace(/^[^・]+・/, '');
