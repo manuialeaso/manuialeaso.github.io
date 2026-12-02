@@ -105,6 +105,7 @@
   };
   var canBoard = function () {
     var p = P(); if (!p) return '請先進入遊戲。';
+    if (p.classicMode) return '經典模式沒有幽靈船。';   // 12-02 Ping
     if ((Number(p.lv) || 1) < LV_MIN) return '需要 Lv' + LV_MIN + '。';
     if (p.dead) return '先復活再登船。';
     if (!docked()) return '幽靈船還沒靠岸。下一班 ' + hhmm(nextDock()) + '（' + mmss(nextDock() - now()) + ' 後）。';
@@ -238,7 +239,7 @@
       if (!run || run.slot !== sl) newRun(sl);
       captainTick();
     } else if (run) run = null;
-    if (docked(t) && lastNote !== sl && !catching() && (Number(p.lv) || 0) >= LV_MIN) {
+    if (docked(t) && lastNote !== sl && !catching() && !p.classicMode && (Number(p.lv) || 0) >= LV_MIN) {
       lastNote = sl;
       if (!onShip) sys('<span class="font-bold" style="color:#5eead4">⛵ 霧裡傳來船鐘聲——幽靈船靠上了說話之島的港口！' + hhmm(sl + BOARD) + ' 前可以找港口的「' + NPC_N + '」登船。</span>');
     }
@@ -253,7 +254,7 @@
   setInterval(function () { try { if (!S().running || (typeof mapState !== 'undefined' && mapState.current !== MAP)) { var p = P(); if (p) { var t = now(), sl = slot(t); if (docked(t) && lastNote !== sl && (Number(p.lv) || 0) >= LV_MIN && !catching()) { lastNote = sl; sys('<span class="font-bold" style="color:#5eead4">⛵ 霧裡傳來船鐘聲——幽靈船靠上了說話之島的港口！' + hhmm(sl + BOARD) + ' 前可以找港口的「' + NPC_N + '」登船。</span>'); } } } badge(); } catch (e) {} }, 1000);
 
   // ── NPC ──
-  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '港口', type: 'travel',
+  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '港口', type: 'travel', classicHide: true,
     d: '站在說話之島港口霧裡的老水手。每個整點，幽靈船會靠岸 3 分鐘，他會帶你登船。' }, '1045');
   var ui = { err: '' };
   var cdHtml = function (t) {

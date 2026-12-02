@@ -1,5 +1,5 @@
 /* ============================================================================
- * afk-proofcomp.js — 次元獵殺證明補發（12-02 Ping；草案，還沒掛進正式頁面）
+ * afk-proofcomp.js — 次元獵殺證明補發（12-02 Ping）
  *
  *   原因：11-30 02:53 把次元獵殺證明改到時光屋掉落，但時光屋的掉落放行清單漏了它，
  *         到 12-02 13:13 修好為止，時光屋一張都沒掉。
@@ -7,7 +7,7 @@
  *   算法：補發張數 ＝ 期間內掛機小時數 × 這個角色在時光屋每小時的擊殺數 × 1% × 回調比例
  *     ‧掛機小時數：角色紀錄裡這段期間有上線的小時數（每個小時算一格，最多 58 格），再加離線結算紀錄裡時光屋的時數。
  *     ‧每小時擊殺數：補發前先在時光屋實際打滿 MEASURE_MS（10 分鐘）量出來，量的是這個角色自己的速度。
- *     ‧回調比例 RATIO：預設 0.7（跟離線稀有掉落的 7 折一致）。
+ *     ‧回調比例 RATIO：0.4（12-02 Ping 定：4 折）。
  *     ‧上限 CAP：單一角色最多補這麼多張。
  *   發放：量完當下直接放進背包，系統訊息說明一次。不走信箱（信箱是整台裝置共用，沒辦法分角色）。
  *   判斷「人在時光屋」：補發時角色要在次元模式的時光屋裡打怪（量擊殺速度的那 10 分鐘）；
@@ -19,7 +19,7 @@
   if (typeof DB === 'undefined' || typeof W.killMob !== 'function') return;
   var PROOF = 'dimensional_hunt_proof';
   var W0 = Date.UTC(2026, 10, 29, 18, 53), W1 = Date.UTC(2026, 11, 2, 5, 13);   // 11-30 02:53 ～ 12-02 13:13（台灣時間）
-  var RATIO = 0.7, CAP = 12000, MEASURE_MS = 10 * 60 * 1000, RATE = 0.01;
+  var RATIO = 0.4, CAP = 12000, MEASURE_MS = 10 * 60 * 1000, RATE = 0.01;
   var KEY = 'afk_proofcomp_';
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var here = function () { try { return mapState.current === 'time_room' && document.documentElement.dataset.playMode === 'dimension'; } catch (e) { return false; } };

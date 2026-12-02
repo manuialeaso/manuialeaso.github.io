@@ -10,7 +10,7 @@
  *      把正在跑的暫停，改由這裡手動把時間往前推；跑完的照常結束（finish → animationend／onfinish 照常觸發）。
  *      暫停的動畫不會讓瀏覽器每幀重畫，畫面就只在這 N 次更新。
  *   ③ 捲動、點擊、輸入不受影響（瀏覽器本身處理）。
- * 設定存本機（每台裝置自己的效能偏好，不進存檔）：localStorage afk_ps_fps = 0（不限制）／60／30／15。
+ * 設定存本機（每台裝置自己的效能偏好，不進存檔）：localStorage afk_ps_fps = 0（不限制）／60／30／15；手機沒設定過＝30。
  * 外掛開關 fpscap（預設開；沒選上限＝完全照原版）。入口：首頁「⚙ 其他功能 → 🔋 省電模式」。
  * ========================================================================== */
 (function () {
@@ -22,7 +22,9 @@
 
   var CAPS = [0, 60, 30, 15], KEY = 'afk_ps_fps';
   var cap = 0, hz = 60, active = false;   // active＝真的要限（上限低於螢幕更新率；60 FPS 上限在 60Hz 螢幕上什麼都不做，免得白白多花 CPU）
-  try { var v = Number(localStorage.getItem(KEY)); if (CAPS.indexOf(v) > 0) cap = v; } catch (e) {}
+  // 12-02 Ping：手機、平板從沒選過上限的，預設 30 FPS（省電、少發熱）；選過的（包含選「不限制」）照他選的。電腦預設仍是不限制。
+  var phone = function () { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || ((navigator.maxTouchPoints || 0) > 1 && W.matchMedia && W.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } };
+  try { var raw = localStorage.getItem(KEY); if (raw == null || raw === '') { if (phone()) cap = 30; } else { var v = Number(raw); if (CAPS.indexOf(v) > 0) cap = v; } } catch (e) {}
   var now = function () { return (W.performance && performance.now) ? performance.now() : Date.now(); };
 
   // ── ① requestAnimationFrame ──
