@@ -22,7 +22,7 @@ window.GiranGates=(()=>{
       player.giranWorld={key:terrain.key,map,sourceMap:terrain.sourceMap,x:leader.x,y:leader.y,sheltered};
   }
   function allowed(key){
-    if(String(key).startsWith('giran_floor_')&&!window.__giranTester&&mapState.current!==key)return false;   // 11-30 Ping：地界只留給測試裝置
+    if(String(key).startsWith('giran_floor_')&&!window.__giranTester&&!window.GiranAtlas?.open?.(key)&&mapState.current!==key)return false;   // 11-30 Ping：地界只留給測試裝置
     if(/^pride_f\d+$/.test(key))return !!DB.maps[key]&&(mapState.current===key||key==='pride_f2'&&mapState.current==='town_pride');
     const city=Object.values(SIEGE_CITY).find(c=>c.castle===key||c.outer===key||c.inner===key);
     if(city){
@@ -349,7 +349,7 @@ window.GiranGates=(()=>{
       return buttons.filter(([,b])=>!b.hidden).map(([g])=>g);
     };
   }
-  function accessible(key){return checking===key||key===mapState.current||!!player?.giranVisits?.[key];}
+  function accessible(key){return checking===key||key===mapState.current||!!player?.giranVisits?.[key]||!!window.GiranAtlas?.open?.(key);}   // 12-02：開成一般地圖的地界樓層不用先走到
   function known(key){return !!(mapEntryOf(key)||SIEGE_CASTLES.includes(key)||/^pride_f\d+$/.test(key)&&DB.maps[key]);}
   return {destination,takeCrossing,remember,layer,accessible,known,allowed,travel,landingArea,safeWilderness,outsideVillage,huntingGround,walkOut,outside,kentField,nearestVillage,homeDestination,unownedCastleVillage};
 })();
