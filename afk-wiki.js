@@ -1138,6 +1138,7 @@
     { k: 'classevolution', n: '職業進化' },
     { k: 'classtransfer', n: '職業轉職' },
     { k: 'awaken', n: '職業覺醒' },
+    { k: 'worldboss', n: '世界王與遠征' },
     { k: 'charactersouls', n: '角色魂魄' },
     { k: 'versionrules', n: '冒險規則' },
     { k: 'lore', n: '世界觀' },
@@ -1224,7 +1225,9 @@
     var tabs = document.getElementById('m-wiki-tabs');
     TABS.forEach(function (t) {
       if (t.k === 'newzones' && !(window.__afkNewZones && window.__afkNewZones.wiki)) return;
-      if (t.k === 'awaken' && !(window.__afkAwakenWiki && window.__afkAwaken)) return;   // 覺醒職業沒開就不顯示   // 新地區沒開就不顯示
+      if (t.k === 'awaken' && !(window.__afkAwakenWiki && window.__afkAwaken)) return;
+      if (t.k === 'worldboss' && !(window.__afkWbWiki && window.__afkWorldBoss && window.__giranTester)) return;   // 世界王目前只開給測試裝置
+   // 覺醒職業沒開就不顯示   // 新地區沒開就不顯示
       var b = document.createElement('button');
       b.className = 'm-wiki-tab'; b.setAttribute('data-tab', t.k); b.textContent = t.n;
       b.addEventListener('click', function () { state.tab = t.k; render(); });
@@ -1410,6 +1413,7 @@
     if (key === 'sunrise') return renderSunrise();
     if (key === 'kingroom') return renderKingroom();
     if (key === 'antharas') return renderAntharas();
+    if (key === 'worldboss') return window.__afkWbWiki ? window.__afkWbWiki({ tbl: wTbl }) : '<div class="m-wiki-note">還沒開放。</div>';
     if (key === 'awaken') return (window.__afkAwakenWiki && window.__afkAwaken) ? window.__afkAwakenWiki({ tbl: wTbl }) : '<div class="m-wiki-note">還沒開放。</div>';   // 職業覺醒（afk-awaken-wiki 產生）
     if (key === 'newzones') return (window.__afkNewZones && window.__afkNewZones.wiki) ? window.__afkNewZones.wiki({ tbl: wTbl }) : '<div class="m-wiki-note">還沒開放。</div>';   // 新地區副本（afk-newzones 產生）
     if (key === 'load') return renderLoad();

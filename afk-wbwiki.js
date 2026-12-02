@@ -1,0 +1,54 @@
+/* afk-wbwiki.js — 小百科「世界王與遠征」分頁（內容讀 afk-worldboss／afk-wbrelic／afk-wbraid／afk-bracedim／afk-soulstage 的資料，數字改了這裡自動跟上）
+ *   只在測試裝置顯示（這些系統目前只開給測試裝置）。 */
+(function (W) {
+  'use strict';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var card = function (t, body) { return '<div class="m-wiki-card"><div class="m-wiki-name">' + esc(t) + '</div>' + body + '</div>'; };
+  var li = function (x) { return '<div class="m-wiki-desc" style="margin-top:4px;">・' + x + '</div>'; };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (n / 1e16) + ' 京' : n >= 1e12 ? (n / 1e12) + ' 兆' : n >= 1e8 ? (n / 1e8) + ' 億' : n.toLocaleString(); };
+  var WD = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  var NOTE = ['六王計時戰：依序打倒星期一到星期六的王，六隻都倒下才見得到牠；獎勵 ×1.5', '會呼喚眷屬；牠和眷屬出手快 3 倍', '每條命 10 億，倒下 5 秒後重生並吸乾全隊的 MP；每 15 秒全隊失去 10% 生命', '我方出手的間隔變成 3 倍；會呼喚眷屬', '四隻一起上，物理防禦很高；隊長武器的屬性跟哪一隻相同，那一隻就免疫', '兩隻一起上，魔法防禦很高；會呼喚眷屬', '四隻一起上；隊長武器的屬性剋牠傷害 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）'];
+  W.__afkWbWiki = function (H) {
+    var A = W.__afkWorldBoss; if (!A) return '<div class="m-wiki-note">還沒開放。</div>';
+    var tbl = (H && H.tbl) || function (head, rows) { return '<table class="m-wiki-tbl"><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
+    var h = '<div class="m-wiki-note">每天從時空裂口探出身來的世界王、每週兩天的接力遠征，以及用牠們的戰利品打造的東西。</div>';
+    h += card('世界王',
+      li('奇岩村找「<b>時空觀測者 諾恩</b>」。瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰；受僱當傭兵的時候不能去。') +
+      li('<b>一般挑戰</b>：每天一次、5 分鐘。王打不倒，看你在時間內削下多少。') +
+      li('難度：二轉以上一律是次元難度（目標 ' + big(A.TIER_HP.rift) + '）；還沒二轉的角色照所在的世界，夢域鏡 ' + big(A.TIER_HP.dream) + ' 起、瘋狂席琳 ' + big(A.TIER_HP.mad) + ' 起，開場 10 秒後會照你的輸出往上調整。') +
+      li('徽章：進場 1 個、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。每週最多 60 個，身上最多放 240 個。三種難度的徽章分開。') +
+      li('<b>單人挑戰</b>：每天另外一次、5 分鐘、目標 ' + big(A.SOLO_HP) + '。只有你自己上場，寵物和召喚物可以帶。') +
+      li('單人獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（每週最多 15 瓶）；打滿之後累計 250%、300% 各再 1 瓶，不算在每週上限內。') +
+      li('每一隻王都會：暈眩、相消（抹掉增益）、反彈一次傷害、全體傷害、追擊最虛弱的人、中毒、流血；最後一分鐘暴走。王不吃即死。'));
+    h += card('七隻世界王', tbl(['日子', '世界王', '特色'], A.BOSSES.map(function (b, i) { return [WD[i], esc(b.n), NOTE[i]]; }).slice(1).concat([[WD[0], esc(A.BOSSES[0].n), NOTE[0]]])));
+    h += card('徽章兌換', tbl(['徽章', '可以換'], ['rift', 'dream', 'mad'].map(function (t) { return [esc(DB.items[A.BADGE[t]].n), (A.SHOP[t] || []).filter(function (e) { return DB.items[e.id]; }).map(function (e) { return esc(DB.items[e.id].n) + ' ×' + e.n + '（' + e.cost + ' 個' + (e.wk ? '，每週 ' + e.wk + ' 次' : '') + '）'; }).join('、') || '—']; })) + li('巔峰點數藥水：喝了巔峰等級 +1（要先開放巔峰；滿級不能喝）。'));
+    var R = W.__afkWbRelic;
+    if (R) h += card('世界王遺物',
+      li('共 ' + R.rows.length + ' 件，全部是武器，所有職業都能拿。來源是「世界王遺物袋子」（全服排行前三名）。') +
+      li('不能強化、合成、昇華，只能找諾恩用<b>魄魂</b>升 +1～+5：魄魂 ' + R.COST_SOUL.join('／') + '，每級另外要 ' + R.COST_BLOOD.toLocaleString() + ' 血龍鑽；升 +5 還要一把 +0 的同名武器。') +
+      li('每升一級：所有傷害 +6%，說明裡帶 ★ 的數字 +8%；+5 另外解開「+5」那一項。') +
+      li('每把另有 3 個隨機附加效果，第一次裝備時決定：' + R.RAND.map(esc).join('、') + '。') +
+      tbl(['名稱', '效果'], R.rows.map(function (r) { return ['<b>' + esc(r.name) + '</b>', esc(r.txt.b)]; })));
+    var RD = W.__afkWbRaid;
+    if (RD) h += card('多人副本（接力遠征）',
+      li('奇岩村找「<b>遠征隊長 蕾娜</b>」。每週三、週六開放，三個副本各自每週 2 場。') +
+      li('你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。一次只有一隊上場；那一隊的夥伴都倒下、時間到，或你按「換下一隊」就換隊。守衛不能上場。') +
+      tbl(['副本', '條件', '時間', '目標', '機制'], Object.keys(RD.RAIDS).map(function (k) { var c = RD.RAIDS[k]; return [esc(c.n), '隊長' + c.need + '以上', Math.round(c.ms / 60000) + ' 分鐘', big(c.cap), k === 'giant' ? '每 2 分鐘換弱點，對到的那一隊傷害 ×2、其他 ×0.5' : k === 'twin' ? '兩隻王被削下的量差太多會狂暴' : '每一隊最多 3 分鐘']; })) +
+      li('討伐點數：達到目標 25 點、150% 給 38 點、200% 給 50 點，每週最多 300 點；另外給各副本的材料。') +
+      li('遺物自選卷：10／50／150 張可以指定換一件小怪掉的遺物（來源怪 40 級以下／40～64 級／65 級以上）。'));
+    var BD = W.__afkBraceDim;
+    if (BD) h += card('手環・次元階',
+      li('3 階的手環可以在席琳神殿「手環工匠 赫菲」再升三個次元階，數值是 3 階的 1.2／1.4／1.6 倍。') +
+      li('每階材料：侵蝕龍鱗 20／40／80、天空的縫線 5／10／20、胤魂石 5／10／15。') +
+      li('次元參另有次元效果：抵抗——次元裂縫裡異常狀態持續時間 −15%；元素——地圖侵蝕時屬性抗性最低保留多 50；負重——負重上限再 +1,000；力量——次元裂縫裡最大 HP 至少保留 60%；共鳴——以上四項各一半。') +
+      li('<b>織羽手環・次元</b>：六種次元參各一個＋天空的縫線 30。數值是織羽手環的 1.6 倍，四項次元效果全部生效，取回力量 10%，對世界王傷害 +5%。跟織羽手環不能一起裝。'));
+    var SS = W.__afkSoulStage;
+    if (SS) h += card('之魂・溯源',
+      li('二轉以上、裝著粹煉過的之魂，在席琳神殿「伊奧」那裡溯源，共 3 階。') +
+      li('每階材料：之魂碎片 30／60／100、席琳的水之記憶 20／40／60、凝結的時之沙 10／20／30。之魂碎片來自多人副本「雙王之間」。') +
+      li('1 階：次元裂縫裡裁決之光的門檻從 10% 降到 5%；地圖侵蝕扣血每秒少 0.1%。') +
+      li('2 階：席琳套裝的件數需求再 −1（跟之魂、魂之符文合計最多 −2）。') +
+      li('3 階：對世界王傷害 +5%。'));
+    return h;
+  };
+})(window);

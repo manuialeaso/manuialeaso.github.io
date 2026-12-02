@@ -260,7 +260,7 @@
   }
 
   // ── 兌換 ──
-  var SHOP = [{ id: TICKET, n: 1, cost: 30 }, { id: SOUL, n: 5, cost: 10 }, { id: SHARD, n: 10, cost: 30 }, { id: 'afk_rd_thread', n: 1, cost: 20 }];
+  var SHOP = [{ id: TICKET, n: 1, cost: 30 }, { id: SOUL, n: 5, cost: 10 }, { id: SHARD, n: 10, cost: 30 }, { id: 'afk_rd_thread', n: 1, cost: 20 }, { id: 'afk_card_celestial_choice', n: 1, cost: 150 }];
   var buy = function (i) {
     var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d) return '沒有這個兌換項目';
     if (!on() || !W.__giranTester) return '多人副本還在準備中';
