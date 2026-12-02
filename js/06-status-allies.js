@@ -2795,12 +2795,12 @@ function allyCastConvert(ally, sk) {
             }
             let st = (typeof _allySpriteStates !== 'undefined') ? _allySpriteStates[String(ally._slot)] : null;
             let bd = st && st.imgs && st.imgs.bd;
-            let bodyRect = (bd && bd.isConnected) ? bd.getBoundingClientRect() : null;
+            let bodyRect = (bd && bd.isConnected) ? (typeof _elRectCached === 'function' ? _elRectCached(bd) : bd.getBoundingClientRect()) : null;
             // 尺寸基準與 playSelfFx 一致：#mob-list 高（怪物站立帶·恆定）→ 取不到才退 #battle-view 高
             let ml = document.getElementById('mob-list');
-            let mobRect = ml && ml.getBoundingClientRect();
+            let mobRect = ml && (typeof _elRectCached === 'function' ? _elRectCached(ml) : ml.getBoundingClientRect());
             let bv = document.getElementById('battle-view');
-            let battleRect = bv && bv.getBoundingClientRect();
+            let battleRect = bv && (typeof _elRectCached === 'function' ? _elRectCached(bv) : bv.getBoundingClientRect());
             let refH = (mobRect && mobRect.height > 0) ? mobRect.height : ((battleRect && battleRect.height) || 0);
             let cfg = (typeof SELF_FX !== 'undefined') ? SELF_FX[sk.n] : null;
             let fxH = refH * ((cfg && cfg.h) || 0.5);

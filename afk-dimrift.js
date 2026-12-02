@@ -67,7 +67,16 @@
     ['占星者', function (p) { var o = mio(p); return o && o.ma >= 22 ? 5 : 0; }],
     ['織羽手環', function (p) { return weaveOn(p) ? 5 : 0; }]
   ];
-  var mio = function (p) { try { return W.__afkMio && W.__afkMio.compute ? W.__afkMio.compute(p) : null; } catch (e) { return null; } };
+  // 12-02 效能：侵蝕、取回力量每秒逐項查密奧之卡，同一刻對同一個人會重算十幾次 → 同一刻只算一次
+  var mioMemo = new WeakMap();
+  var mio = function (p) {
+    try {
+      if (!W.__afkMio || !W.__afkMio.compute) return null;
+      if (!p || typeof p !== 'object') return W.__afkMio.compute(p);
+      var t = tk(), m = mioMemo.get(p); if (m && m.t === t) return m.v;
+      var v = W.__afkMio.compute(p); mioMemo.set(p, { t: t, v: v }); return v;
+    } catch (e) { return null; }
+  };
   var guardAll = function (p, lv) { var g = p && p.afkGuard && p.afkGuard.k; if (!g) return false; var ks = Object.keys(g); return ks.length >= 5 && ks.every(function (k) { return (Number(g[k]) || 0) >= lv; }); };
   var weaveOn = function (p) { var id = W.__afkBracelet && W.__afkBracelet.WEAVE_ID, e = p && p.eq; if (!e || !id) return false; return Object.keys(e).some(function (k) { return e[k] && e[k].id === id; }); };
 

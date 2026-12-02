@@ -988,7 +988,7 @@ function _petPickTarget(p, mode = 'basic') {
         if (pr && r && r.width) {
             let host = _petLayerHost();
             if (host) {
-                let hr = _hrOnce && _hrOnce.el === host ? _hrOnce.r : (_hrOnce = { el: host, r: host.getBoundingClientRect() }).r;   /* 🔌 加掛版補丁:第二輪效能 */
+                let hr = _hrOnce && _hrOnce.el === host ? _hrOnce.r : (_hrOnce = { el: host, r: (typeof _elRectCached === 'function' ? _elRectCached(host) : host.getBoundingClientRect()) }).r;   /* 🔌 加掛版補丁:第二輪效能 */
                 let mx = (r.left + r.width / 2 - hr.left) / Math.max(1, hr.width), my = (r.top + r.height / 2 - hr.top) / Math.max(1, hr.height);
                 let dd = (mx - pr.x) * (mx - pr.x) + (my - pr.y) * (my - pr.y);
                 if (dd < bd) { bd = dd; best = m; }

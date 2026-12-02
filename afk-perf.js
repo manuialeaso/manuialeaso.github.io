@@ -585,7 +585,7 @@
         try {   // 戰場圖層自己的位置也沿用同一份（只在挑目標這一小段蓋掉，挑完就還原）
           host = (typeof _petLayerHost === 'function') ? _petLayerHost() : null;
           if (host) {
-            if (pickRect.hEl !== host) { var h0 = host.getBoundingClientRect(); pickRect.hEl = host; pickRect.hr = { left: h0.left, top: h0.top, width: h0.width, height: h0.height }; }
+            if (pickRect.hEl !== host) { var h0 = (window.__afkRect ? window.__afkRect(host) : host.getBoundingClientRect()); pickRect.hEl = host; pickRect.hr = { left: h0.left, top: h0.top, width: h0.width, height: h0.height }; }
             host.getBoundingClientRect = function () { return pickRect.hr; };
           }
         } catch (e) { host = null; }
@@ -602,7 +602,7 @@
       var bv = document.getElementById('battle-view'); if (!bv) return null;
       var now = performance.now();
       if (bvMem.el !== bv) { bvMem.el = bv; bvMem.r = null; if (bvRo) { try { bvRo.disconnect(); bvRo.observe(bv); } catch (e) {} } }
-      if (!bvMem.r || now - bvMem.at > 1000) { var r0 = bv.getBoundingClientRect(); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
+      if (!bvMem.r || now - bvMem.at > 1000) { var r0 = (window.__afkRect ? window.__afkRect(bv) : bv.getBoundingClientRect()); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
       return rcopy(bvMem.r);
     };
     var hostSize = new WeakMap();
