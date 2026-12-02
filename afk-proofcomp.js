@@ -59,14 +59,12 @@
   var lastAt = 0, mem = null, memSlot = null;
   function count() {
     var p = P(); if (!p || p.classicMode || p.afkProofComp || !here()) return;
-    var ff = false; try { ff = !!(typeof state !== 'undefined' && state && state.ff); } catch (e) {}
-    if (ff) { lastAt = 0; return; }   // 離線補跑期間不量（補跑的結算會把這段時間拿到的東西照比例放大）
     var h = hoursOf(p); if (h.on + h.off <= 0) { p.afkProofComp = { n: 0, at: Date.now() }; return; }
     if (!mem || memSlot !== currentSlot) { mem = read() || { k: 0, ms: 0 }; memSlot = currentSlot; lastAt = 0; }   // 量測進度放記憶體，每 50 隻寫一次（重新整理後接著量）
     var s = mem, now = (typeof state !== 'undefined' && state && Number(state.ticks) || 0) * 100;   // 用遊戲時間量（分頁在背景時遊戲是一段一段補跑的，看時鐘會量錯）
     if (lastAt && now > lastAt && now - lastAt < 5000) s.ms += now - lastAt;   // 只算連續在打的時間（中間停超過 5 秒不算）
     lastAt = now; s.k++;
-    if (s.ms < MEASURE_MS || offline()) { if (s.k % 50 === 0) write(s); return; }   // 量滿了但還在背景補跑 → 等回到前景再發
+    if (s.ms < MEASURE_MS || offline()) { if (s.k % 50 === 0) write(s); return; }   // 補跑期間照樣量（用的是遊戲時間），但不在補跑中發：補跑的結算會把這段時間拿到的東西照比例放大
     var perHour = s.k / (s.ms / 3600000);
     var n = Math.min(CAP, Math.floor((h.on + h.off) * perHour * RATE * RATIO));
     p.afkProofComp = { n: n, at: Date.now(), on: h.on, off: h.off, kph: Math.round(perHour) };
