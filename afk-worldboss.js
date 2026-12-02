@@ -376,6 +376,17 @@
         }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">兌換項目準備中。</div>') + '</div>';
     }).join('');
   };
+  var relicHtml = function () {
+    var R = W.__afkWbRelic; if (!R) return '';
+    var list = R.owned();
+    return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">世界王遺物升級</b>　魄魂 ' + K.have(SOUL).toLocaleString()
+      + '<div style="color:#94a3b8;font-size:12.5px">每升一級：所有傷害 +6%，帶 ★ 的數字 +8%。每級另外要 ' + R.COST_BLOOD.toLocaleString() + ' 血龍鑽；升 +5 還要一把 +0 的同名武器。</div>'
+      + (list.length ? list.map(function (o) {
+        var it = o.it, lv = Math.floor(Number(it.wbLv) || 0), w = R.upWhy(it), rnd = (it.wbRand || []).map(function (i) { return R.RAND[i]; }).join('、');
+        return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(it.id, true) + '<span style="flex:1">' + esc(DB.items[it.id].n) + ' +' + lv + '<span style="color:#94a3b8;font-size:12.5px">（' + o.where + '）' + (rnd ? '<br>附加：' + esc(rnd) : '') + (w && lv < 5 ? '<br><span style="color:#fca5a5">' + esc(w) + '</span>' : '') + '</span></span>'
+          + (lv >= 5 ? '<span style="color:#fde68a">已滿</span>' : '<button type="button" class="btn" data-wbup="' + esc(it.uid) + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>升 +' + (lv + 1) + '（魄魂 ' + R.COST_SOUL[lv] + '）</button>') + '</div>';
+      }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">你還沒有世界王遺物。</div>') + '</div>';
+  };
   var paint = function (div) {
     if (!div) return; K.css();
     var p = P(), s = store();
@@ -390,10 +401,13 @@
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
       + shopHtml(s)
+      + relicHtml()
       + '</div>';
     div.onclick = function (e) {
       var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
       if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div); return; }
+      var b3 = e.target.closest && e.target.closest('[data-wbup]');
+      if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '。</span>'); paint(div); return; }
       var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb'));
     };
   };
