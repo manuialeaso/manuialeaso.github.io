@@ -59,6 +59,30 @@
   L.addItem(BADGE.rift, { n: '次元裂縫徽章', type: 'misc', c: 'text-violet-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在次元裂縫擊退世界王的證明。可以向時空觀測者 諾恩換取獎勵。' });
   L.addItem(POTION, { n: '巔峰點數藥水', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '凝著世界王殘響的藥水，能讓巔峰等級提升 1 級。' });
 
+  var SOUL = 'afk_wb_soul';
+  L.addItem(SOUL, { n: '魄魂', type: 'misc', c: 'text-fuchsia-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '世界王被削下的一縷魂。世界王遺物只能用它來升級。' });
+  // 徽章兌換（價格照 12-02 草案；還沒有對應道具的項目先不列）
+  var SHOP = {
+    rift: [
+      { id: POTION, n: 1, cost: 60, wk: 1 },
+      { id: 'afk_fate_unlock', n: 1, cost: 12 },
+      { id: 'afk_void_stone', n: 1, cost: 8 },
+      { id: SOUL, n: 2, cost: 1 }
+    ],
+    dream: [], mad: []
+  };
+  var buy = function (tier, idx) {
+    var p = P(), s = store(), e = (SHOP[tier] || [])[idx], d = e && DB.items[e.id]; if (!p || !s || !e || !d) return '沒有這個兌換項目';
+    if (!on() || !W.__giranTester) return '世界王還在準備中';
+    if (e.wk && (Number(s.wkBuy[e.id]) || 0) >= e.wk) return '這週已經換過了';
+    if (!K.take(BADGE[tier], e.cost)) return DB.items[BADGE[tier]].n + '不夠（需要 ' + e.cost + ' 個）';
+    if (e.wk) s.wkBuy[e.id] = (Number(s.wkBuy[e.id]) || 0) + 1;
+    try { gainItem(e.id, e.n, true, true); } catch (er) { console.warn('[AFK-worldboss] 兌換', er); }
+    sys('<span class="text-amber-200">用 ' + e.cost + ' 個' + esc(DB.items[BADGE[tier]].n) + '換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>');
+    try { saveGame(); } catch (er2) {}
+    return '';
+  };
+
   // ── 怪物與戰場 ──
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWorldBoss) return k; return null; };
   var MINION = 'afk_worldboss_minion';
@@ -96,7 +120,8 @@
     var s = p.afkWb; if (!s || typeof s !== 'object') s = p.afkWb = {};
     var d = dayKey(), w = weekKey();
     if (s.day !== d) { s.day = d; s.normal = 0; s.solo = 0; }
-    if (s.week !== w) { s.week = w; s.wkBadge = 0; s.wkPotion = 0; }
+    if (s.week !== w) { s.week = w; s.wkBadge = 0; s.wkPotion = 0; s.wkBuy = {}; }
+    if (!s.wkBuy || typeof s.wkBuy !== 'object') s.wkBuy = {};
     s.wkBadge = Math.max(0, Math.floor(Number(s.wkBadge) || 0)); s.wkPotion = Math.max(0, Math.floor(Number(s.wkPotion) || 0));
     return s;
   };
@@ -177,7 +202,7 @@
       if (n) out.push('巔峰點數藥水 ×' + n + (extra ? '（含挑戰獎勵 ' + extra + ' 瓶）' : ''));
       if (base > got) out.push('這週的藥水已達上限 ' + WK_POTION + ' 瓶');
     } else {
-      var want = pct >= 200 ? 10 : pct >= 150 ? 8 : pct >= 100 ? 5 : 1;
+      var want = pct >= 200 ? 10 : pct >= 150 ? 8 : pct >= 100 ? 5 : pct >= 60 ? 3 : pct >= 30 ? 2 : 1;
       want = Math.round(want * (r.mult || 1));
       var id = BADGE[r.tier], room = Math.max(0, Math.min(WK_BADGE - s.wkBadge, HOLD_BADGE - holding(id))), g = Math.min(want, room);
       s.wkBadge += g;
@@ -297,7 +322,7 @@
     var day = BOSSES[r.wd] || {}, pct = (r.dmg - (day.gauntlet ? (r.phaseBase || 0) : 0)) / r.cap * 100, next = '';
     if (day.gauntlet && (r.phase || 0) < 6) next = '第 ' + ((r.phase || 0) + 1) + '／6 隻';
     else if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
-    else next = pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : '全部達成';
+    else next = pct < 30 ? '30% → 徽章 2' : pct < 60 ? '60% → 徽章 3' : pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : '全部達成';
     box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - Date.now()) + '</span></div>'
       + '<div>已削下 <b style="color:#fde68a">' + big(r.dmg) + '</b>／' + big(r.cap) + '</div>'
       + '<div style="height:6px;background:#1e293b;border-radius:3px;overflow:hidden;margin:3px 0"><i style="display:block;height:100%;width:' + Math.min(100, pct).toFixed(1) + '%;background:#f59e0b"></i></div>'
@@ -340,6 +365,17 @@
   }
 
   // ── 諾恩的面板 ──
+  var shopHtml = function (s) {
+    return ['rift', 'dream', 'mad'].map(function (tier) {
+      var have = K.have(BADGE[tier]), rows = (SHOP[tier] || []).filter(function (e) { return DB.items[e.id]; });
+      if (!have && !rows.length) return '';
+      return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(DB.items[BADGE[tier]].n) + '兌換</b>　身上 ' + have + ' 個'
+        + (rows.length ? rows.map(function (e, i) {
+          var used = Number(s.wkBuy[e.id]) || 0, lim = e.wk ? '（每週 ' + e.wk + ' 次，已換 ' + used + '）' : '', no = have < e.cost || (e.wk && used >= e.wk);
+          return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '<span style="color:#94a3b8;font-size:12.5px"> ' + lim + '</span></span><button type="button" class="btn" data-wbbuy="' + tier + ':' + SHOP[tier].indexOf(e) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>';
+        }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">兌換項目準備中。</div>') + '</div>';
+    }).join('');
+  };
   var paint = function (div) {
     if (!div) return; K.css();
     var p = P(), s = store();
@@ -350,14 +386,19 @@
       + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
       + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘' + (tier ? '、目標 ' + big(TIER_HP[tier]) : '') + '<br>'
-      + '<span style="color:#94a3b8;font-size:12.5px">達成 100% 給徽章 5、150% 給 8、200% 給 10；未達 100% 給 1。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
+      + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
+      + shopHtml(s)
       + '</div>';
-    div.onclick = function (e) { var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb')); };
+    div.onclick = function (e) {
+      var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
+      if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div); return; }
+      var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb'));
+    };
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
-  W.__afkWorldBoss = { drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();
