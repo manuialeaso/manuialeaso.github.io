@@ -1138,8 +1138,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-offline.js?v=edfae6e0f32b",
-      "sha256": "edfae6e0f32b5178b329bb230a4b16747abaea05788e6e953e35327a0b4c4059",
+      "url": "afk-offline.js?v=d02b31f0f4a7",
+      "sha256": "d02b31f0f4a7c28f13a213780c228e2257f850e3d5384889b95d63954f805a77",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1703,8 +1703,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-timeroom.js?v=dce4511234fb",
-      "sha256": "dce4511234fb6f464fc4b8d8bd66a215abc563251923e151bd145bf671287652",
+      "url": "afk-timeroom.js?v=7d59ae88ebab",
+      "sha256": "7d59ae88ebab88176afcbc37472136677eeef4940b54ba7794d22609d9e33344",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2193,8 +2193,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/anticheat.js?v=2836a4e146da",
-      "sha256": "2836a4e146da29f9c39727ee69e70a687b313d995c5103ab6c3cfa09ca4d3422",
+      "url": "merged/anticheat.js?v=dde892b48407",
+      "sha256": "dde892b4840783de02477deb83b4c94b1a42f3a477a1178099ebbb3f73578a86",
       "type": "text/javascript; charset=utf-8"
     },
     {
