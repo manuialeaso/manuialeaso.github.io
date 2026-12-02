@@ -18,24 +18,29 @@
   // 11-29：11 套神聖衣待機翅膀改成會擺動（第 1 格以後改讀新的單張圖）。
   const saint1129=/^assets\/morphanim\/(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|摩羯|水瓶|雙魚)座聖衣・神[2F]?\/idle(?:_s)?_(?:[1-9]|1[0-3])\.png$/;
   function stamp(key){if(saint1129.test(key))return '?v=s1129';const m=/^assets\/anim\/([^/]+)\/d[0-7]\/walk_\d+\.(?:png|webp)$/.exec(key);if(!m)return '';if(refreshed1130.has(m[1]))return '?v=w1130';if(refreshed1129.has(m[1]))return '?v=w1129';return refreshed.has(m[1])&&key.endsWith('.png')?'?v=w1128b':'';}
-  function has(key) {
-    const pos=key.lastIndexOf('/'), dir=key.slice(0,pos);
-    if (!Object.hasOwn(data.dirs,dir)) return false;
-    const id=data.dirs[dir];
+  function has(key, dirs=data.dirs) {
+    const pos=key.lastIndexOf('/'), dir=pos<0?'':key.slice(0,pos);
+    if (!dirs||!Object.hasOwn(dirs,dir)) return false;
+    const id=dirs[dir];
     let files=sets.get(id);
     if (!files) {files=new Set(data.sets[id].split('\n'));sets.set(id,files);}
     return files.has(key.slice(pos+1));
   }
+  function localAlias(key){return data.convertedLocal&&has(key,data.convertedLocal);}
+  function webpAlias(key){
+    if(!data.allRasterIsWebp)return data.webp&&has(key,data.webp);
+    return /\.(?:png|jpe?g|gif)$/i.test(key) && !/^dimension-map\/terrain\/m\d+\/p\d+\.png$/.test(key);
+  }
   function keyFor(key) {
-    if (locals.has(key)) return null;
+    if (locals.has(key)||localAlias(key)) return null;
     let found=key;
     if (!has(key)) {
       if (!native.test(key)||!/\.(?:png|webp)$/i.test(key)) return null;
       const stem=key.replace(/\.[^.]+$/,'');
-      found=[stem+'.png',stem+'.webp',...(/^assets\/area\/1920x1080\//.test(key)?[stem+'.jpg']:[])].find(has);
+      found=[stem+'.png',stem+'.webp',...(/^assets\/area\/1920x1080\//.test(key)?[stem+'.jpg']:[])].find(candidate=>has(candidate));
       if (!found) return null;
     }
-    return data.actual[found]||found;
+    return webpAlias(found)?found+'.webp':data.actual[found]||found;
   }
   function underneath(url,dir) {
     if (url.origin!==dir.origin||!url.pathname.startsWith(dir.pathname)) return null;
@@ -58,9 +63,10 @@
     try {u=new URL(value,relativeTo);} catch {return null;}
     const input=underneath(u,site) ?? (u.origin===site.origin?underneath(u,new URL('/',site)):null);
     if (!input) return null;
-    const key=keyFor(input);
+    const inSite=localAlias(input);
+    const key=inSite?input+'.webp':keyFor(input);
     if (!key) return null;
-    const target=new URL(key.split('/').map(encodeURIComponent).join('/'),remote);
+    const target=new URL(key.split('/').map(encodeURIComponent).join('/'),inSite?site:remote);
     target.search=u.search||stamp(key);target.hash=u.hash;
     return {url:target.href,key,crossOrigin:target.origin!==site.origin};
   }
@@ -71,7 +77,8 @@
     let url;try{url=new URL(value,site);}catch{return null;}
     const key=underneath(url,remote);
     if (!key) return null;
-    return has(key)||Object.values(data.actual).includes(key)?key:null;
+    const original=key.endsWith('.webp')?key.slice(0,-5):null;
+    return has(key)||original&&has(original)&&webpAlias(original)||Object.values(data.actual).includes(key)?key:null;
   }
   root.LineageMedia=Object.freeze({route,resolve,keyFor,remoteKey,site:site.href,mediaBase,active:!!mediaBase||!localServer});
   const traveler=base(root.LINEAGE_TRAVELER_BASE)||(localServer?site.origin+'/api/traveler':'https://lineage-heartbeat.manuialeaso.workers.dev');

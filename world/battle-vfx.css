@@ -1,0 +1,76 @@
+.g-battle-vfx {
+  position:absolute;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  image-rendering:pixelated;
+  box-sizing:border-box;
+}
+.g-battle-spell,.g-vfx-burst,.g-vfx-entrance {
+  transform:translate(-50%,-50%);
+}
+.g-battle-spell { z-index:3; }
+.g-battle-spell[data-phase="cast"]::before,.g-vfx-entrance::before {
+  content:"";
+  position:absolute;
+  inset:56% 16% 15%;
+  border:2px solid var(--g-fx-tone);
+  border-radius:50%;
+  mask-image:var(--g-fx-rune);
+  opacity:.77;
+}
+.g-vfx-entrance::before { inset:68% 15% 8%; opacity:.65; }
+.g-vfx-detail { z-index:2; }
+.g-vfx-burst { z-index:2; }
+#vfx-layer > .vfx-dmg { z-index:6; }
+.g-vfx-area {
+  border-radius:50%;
+  border:1.5px solid var(--g-fx-tone);
+  box-shadow:inset 0 0 10px color-mix(in srgb,var(--g-fx-tone) 62%,transparent);
+  background:repeating-linear-gradient(127deg,transparent 0 8px,color-mix(in srgb,var(--g-fx-tone) 25%,transparent) 8px 9px);
+}
+.g-vfx-grid {
+  border:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse closest-side,transparent 55%,color-mix(in srgb,var(--g-fx-tone) 32%,transparent) 100%),
+    repeating-linear-gradient(153deg,transparent 0 6px,color-mix(in srgb,var(--g-fx-tone) 38%,transparent) 6px 7px),
+    color-mix(in srgb,var(--g-fx-tone) 20%,transparent);
+}
+.g-vfx-pulse {
+  z-index:4;
+  background:radial-gradient(ellipse at 50% 65%,transparent 36%,color-mix(in srgb,var(--g-fx-tone) 65%,transparent));
+}
+.g-vfx-entrance { z-index:4; }
+.g-vfx-boss-name {
+  z-index:5;
+  min-width:min(224px,68vw);
+  transform:translate(-50%,-50%);
+  text-align:center;
+  padding:8px 20px 9px;
+  border-top:1px solid var(--g-fx-tone);
+  border-bottom:1px solid var(--g-fx-tone);
+  background:linear-gradient(90deg,rgba(19,13,20,.82),rgba(20,16,26,.96) 25% 75%,rgba(19,13,20,.82));
+  color:#fff3de;
+  box-shadow:0 3px 14px #020109bd,inset 0 -2px #b5956b45;
+  text-shadow:0 2px 3px #080611;
+}
+.g-vfx-boss-name span {
+  display:block;
+  font:700 clamp(10px,2.6vw,13px)/1.35 system-ui,sans-serif;
+  letter-spacing:.22em;
+  color:var(--g-fx-tone);
+}
+.g-vfx-boss-name strong {
+  display:block;
+  font:900 clamp(16px,4vw,26px)/1.25 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+.g-vfx-boss-name[data-entrance="world"],.g-vfx-boss-name[data-entrance="dungeon"] {
+  min-width:min(292px,78vw);
+  padding:10px 20px 12px;
+  border-width:2px;
+  box-shadow:0 4px 22px #03010f,inset 0 -3px #cba97163;
+}
+.g-vfx-boss-name[data-entrance="world"] strong,.g-vfx-boss-name[data-entrance="dungeon"] strong {
+  font-size:clamp(20px,5vw,32px);
+}
