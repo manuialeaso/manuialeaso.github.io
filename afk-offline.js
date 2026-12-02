@@ -1809,7 +1809,8 @@
       if (!m || m.indexOf('town_') === 0 || m === 'rift_battle' || m === 'afk_dummy') return '';
       if (typeof DB === 'undefined' || !DB.maps || !DB.maps[m]) return '';
       if (typeof isSiegeArea === 'function' && isSiegeArea(m)) return '';
-      if (window.__afkDimRiftOn && window.__afkDimRiftOn()) return '';
+      // 12-02（Ping：手機發燙、回來只補一小段）：次元裂縫原本不交接 → 回到畫面時由核心逐拍重跑整段（手機要跑幾十分鐘、全程滿載），
+      //   而且前景重跑會吃侵蝕、撞死就停。改成跟一般圖一樣交給離線結算快轉；時間照背景欠的全額補（不套關閉遊戲的 ×0.5），與原本背景照跑的收益一致。
       if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) return '';
       return m;
     } catch (e) { return ''; }
