@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-battlehud.js — 手機戰鬥畫面的加強版狀態列（取代上游只有 HP/MP 兩條的 #mobile-vitals）
  *
  * 上游手機版在戰鬥畫面頂端釘一條 #mobile-vitals，只有 HP / MP 兩條血條。本外掛換成資訊完整的一條：
@@ -22,7 +22,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-battlehud.js">；DOM 掛點 #m-status 列入 smoke。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3914);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('battlehud')) return;   // 🎚️ 外掛開關:關掉就退回上游原版的 #mobile-vitals
 
   // ⚠ 必須與 css/style.css 裡「顯示 #mobile-vitals」那條 media query 一字不差,否則會出現
@@ -46,12 +46,12 @@
   // 找到過就記著:整支的成本都在這裡(走一遍 body 子節點 + 每個 getComputedStyle),
   //   而橫幅是外部注入後就固定的節點。節點被移掉才重找。
   var _banner = null;
-  function findBanner() {
+  function findBanner() {var __pi=__P.e(3886);try{
     if (_banner && _banner.isConnected) return _banner;
     _banner = findBannerScan();
     return _banner;
-  }
-  function findBannerScan() {
+  }finally{__P.x(__pi)}}
+  function findBannerScan() {var __pi=__P.e(3887);try{
     var els = document.body ? document.body.children : [];
     for (var i = 0; i < els.length; i++) {
       var e = els[i], s;
@@ -62,8 +62,8 @@
       }
     }
     return null;
-  }
-  function fitTop() {
+  }finally{__P.x(__pi)}}
+  function fitTop() {var __pi=__P.e(3888);try{
     var gs = document.getElementById('game-screen'), strip = document.getElementById('m-status');
     if (!gs || !strip) return;
     if (document.body.classList.contains('afk-hud-tab')) { strip.style.top = ''; }   // 平板缺口是靜態區塊,不需要 sticky 讓位
@@ -74,35 +74,35 @@
     if (strip.style.top !== v) strip.style.top = v;
     // 角色資訊彈窗是 fixed 貼視窗 → 要的是橫幅在視窗內的絕對底緣
     document.documentElement.style.setProperty('--afk-hud-bar-h', barBottom + 'px');
-  }
+  }finally{__P.x(__pi)}}
 
   // 節流版:最多每 FIT_MIN_MS 量一次,期間內的重複請求併成一次(尾端補跑,不會漏掉最後那次變動)
   var FIT_MIN_MS = 300;
   var _fitLast = 0, _fitPending = null;
-  function fitTopThrottled() {
+  function fitTopThrottled() {var __pi=__P.e(3890);try{
     var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     var wait = FIT_MIN_MS - (now - _fitLast);
     if (wait <= 0) { _fitLast = now; fitTop(); return; }
     if (_fitPending) return;
-    _fitPending = setTimeout(function () {
+    _fitPending = setTimeout(function () {var __pi=__P.e(3889);try{
       _fitPending = null;
       _fitLast = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
       fitTop();
-    }, wait);
-  }
+    }finally{__P.x(__pi)}}, wait);
+  }finally{__P.x(__pi)}}
 
   // 剛切到遊戲畫面時版面還在安頓(橫幅圖載入、afk-mobile 讓位、字型換行)→ 隔幾個時間點各量一次
-  function refitSoon() {
+  function refitSoon() {var __pi=__P.e(3891);try{
     try { requestAnimationFrame(function () { requestAnimationFrame(fitTop); }); } catch (e) { fitTop(); }
     [120, 400, 1200, 2500].forEach(function (ms) { setTimeout(fitTop, ms); });
-  }
+  }finally{__P.x(__pi)}}
 
-  function txt(id) { var e = document.getElementById(id); return e ? e.textContent.trim() : ''; }
-  function barW(id) { var e = document.getElementById(id); return (e && e.style.width) ? e.style.width : '0%'; }
-  function setTxt(el, v) { if (el && el.textContent !== v) el.textContent = v; }
-  function setW(el, v) { if (el && el.style.width !== v) el.style.width = v; }
+  function txt(id) {var __pi=__P.e(3892);try{ var e = document.getElementById(id); return e ? e.textContent.trim() : ''; }finally{__P.x(__pi)}}
+  function barW(id) {var __pi=__P.e(3893);try{ var e = document.getElementById(id); return (e && e.style.width) ? e.style.width : '0%'; }finally{__P.x(__pi)}}
+  function setTxt(el, v) {var __pi=__P.e(3894);try{ if (el && el.textContent !== v) el.textContent = v; }finally{__P.x(__pi)}}
+  function setW(el, v) {var __pi=__P.e(3895);try{ if (el && el.style.width !== v) el.style.width = v; }finally{__P.x(__pi)}}
 
-  function buildStrip() {
+  function buildStrip() {var __pi=__P.e(3896);try{
     var d = document.createElement('div');
     d.id = 'm-status';
     d.innerHTML =
@@ -122,7 +122,7 @@
       '</div>' +
       '<div id="ms-exp"></div>';
     return d;
-  }
+  }finally{__P.x(__pi)}}
 
   // --- 角色資訊彈窗 -----------------------------------------------------------
   // 點狀態列 → 把桌機的 #status-panel「移進」彈窗(移動而非複製,值才會即時更新;名字也還能點 st-class
@@ -131,16 +131,16 @@
   //   完整能力值就沒地方看了。上游單欄堆疊時它本來就在下面 → 這個彈窗只是多一條捷徑,不衝突。
   var _statLayer = null;
   var _spHome = null;   // #status-panel 的原位:{parent, next};不假設它在哪一欄,原地記原地放
-  function buildStatModal() {
+  function buildStatModal() {var __pi=__P.e(3899);try{
     var m = document.createElement('div');
     m.id = 'm-stat-modal';
     m.innerHTML = '<div id="m-stat-card"><div id="m-stat-bar"><button type="button" id="m-stat-close" title="關閉">✕</button></div><div id="m-stat-body"></div></div>';
-    m.addEventListener('click', function (e) { if (e.target === m) closeStatModal(); });   // 點背景關閉
-    m.querySelector('#m-stat-close').addEventListener('click', function (e) { e.stopPropagation(); closeStatModal(); });
+    m.addEventListener('click', function (e) {var __pi=__P.e(3897);try{ if (e.target === m) closeStatModal(); }finally{__P.x(__pi)}});   // 點背景關閉
+    m.querySelector('#m-stat-close').addEventListener('click', function (e) {var __pi=__P.e(3898);try{ e.stopPropagation(); closeStatModal(); }finally{__P.x(__pi)}});
     document.body.appendChild(m);
     return m;
-  }
-  function openStatModal() {
+  }finally{__P.x(__pi)}}
+  function openStatModal() {var __pi=__P.e(3900);try{
     if (document.body.classList.contains('m-stat-open')) return;
     var sp = document.getElementById('status-panel');
     var m = document.getElementById('m-stat-modal') || buildStatModal();
@@ -151,13 +151,13 @@
     document.body.classList.add('m-stat-open');
     // 壓一層 → 手機實體返回鍵 / ESC 關得掉(與其他自製彈窗同一套管理器)
     _statLayer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(dismissStatModal) : null;
-  }
-  function closeStatModal() {
+  }finally{__P.x(__pi)}}
+  function closeStatModal() {var __pi=__P.e(3901);try{
     if (_statLayer && window.AFK_UI && AFK_UI.closeLayer) AFK_UI.closeLayer(_statLayer);
     else dismissStatModal();
-  }
+  }finally{__P.x(__pi)}}
   // 實際收起(也會被 AFK_UI 在返回鍵 / ESC 時呼叫;自己不動歷史)
-  function dismissStatModal() {
+  function dismissStatModal() {var __pi=__P.e(3902);try{
     _statLayer = null;
     document.body.classList.remove('m-stat-open');
     var sp = document.getElementById('status-panel');
@@ -165,9 +165,9 @@
     // next 可能已被別處移走 → 只有它「還是同一個父層的小孩」才拿來當插入點,否則接回尾端
     var next = (_spHome.next && _spHome.next.parentNode === _spHome.parent) ? _spHome.next : null;
     _spHome.parent.insertBefore(sp, next);
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(3903);try{
     if (document.getElementById('afk-battlehud-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-battlehud-style';
@@ -223,10 +223,10 @@
       '#m-status #ms-exp{position:absolute;left:0;bottom:0;height:3px;width:0%;background:#eab308;transition:width .25s;}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
   var el = {};
-  function cache(strip) {
+  function cache(strip) {var __pi=__P.e(3904);try{
     el.name = strip.querySelector('#ms-name');
     el.lv = strip.querySelector('#ms-lv');
     el.ac = strip.querySelector('#ms-ac');
@@ -238,19 +238,19 @@
     el.mpBar = strip.querySelector('#ms-mp-bar');
     el.exp = strip.querySelector('#ms-exp');
     el.sherine = strip.querySelector('#ms-sherine');
-  }
+  }finally{__P.x(__pi)}}
 
   // 🔮 '' / 'on'(席琳的世界) / 'mad'(瘋狂的席琳世界)
-  function sherineState() {
+  function sherineState() {var __pi=__P.e(3905);try{
     try {
       if (typeof sherineMadActive === 'function' && sherineMadActive()) return 'mad';
       if (typeof sherineWorldActive === 'function' && sherineWorldActive()) return 'on';
     } catch (e) {}
     return '';
-  }
+  }finally{__P.x(__pi)}}
 
   var _lastSherine = null;
-  function mirror() {
+  function mirror() {var __pi=__P.e(3906);try{
     var gs = document.getElementById('game-screen');
     if (!gs || gs.classList.contains('hidden')) return;   // 不在遊戲畫面(首頁/選角):整段跳過
     // ⏩ 離線補跑期間畫面是凍結的,鏡射純屬白工(且每 300ms 都在讀寫 DOM)→ 直接跳過。
@@ -278,30 +278,30 @@
         el.sherine.style.display = sh ? '' : 'none';
       }
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // 🩹 平板缺口:手機殼在(單欄切換+底部導覽),但上游那條手機版面 media query 不成立(寬 890 的直向平板)
   //   → 版面骨架其實還是桌機三欄。此時狀態列**不可以**待在 #game-screen 裡(會被當成第四欄,
   //   把戰鬥區壓成看不見、喝水鈕也擠掉:2026-07-26 玩家回報),改掛到 #game-screen 前面當獨立區塊。
   //   判斷只讀「手機殼有沒有套」+ 自己的 media query,不需要 afk-mobile 提供任何 API。
-  function inTabletGap() {
+  function inTabletGap() {var __pi=__P.e(3907);try{
     try {
       if (!document.body.classList.contains('m-mobile')) return false;
       return !matchMedia(MOBILE_MQ).matches;
     } catch (e) { return false; }
-  }
+  }finally{__P.x(__pi)}}
   //   ⚠ #game-screen 是 position:absolute(釘在 #app-stage 裡)→ 把狀態列放它「外面」會被整張畫面蓋住(踩過)。
   //   平板缺口時改插進「目前顯示的那一欄」(手機殼一次只顯示一欄:col-left/col-center/col-right),
   //   在欄內就只是普通區塊 + sticky 釘欄頂,不會變成第四欄。切換分頁時本函式會把它搬到新的可見欄。
-  function visibleCol(gs) {
+  function visibleCol(gs) {var __pi=__P.e(3908);try{
     var kids = gs.children;
     for (var i = 0; i < kids.length; i++) {
       var c = kids[i];
       if (c.id && c.id.indexOf('col-') === 0 && c.getBoundingClientRect().width > 0) return c;
     }
     return null;
-  }
-  function placeStrip() {
+  }finally{__P.x(__pi)}}
+  function placeStrip() {var __pi=__P.e(3909);try{
     var strip = document.getElementById('m-status'), gs = document.getElementById('game-screen');
     if (!strip || !gs) return;
     var tab = inTabletGap();
@@ -315,9 +315,9 @@
     if (strip.parentNode === col && col.firstChild === strip) return;
     col.insertBefore(strip, col.firstChild);
     strip.style.top = '';                                      // 欄內 sticky:讓位量由欄自己決定,不用 fitTop 算的值
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(3913);try{
     var gs = document.getElementById('game-screen');
     if (!gs) { console.warn('[AFK-battlehud] 找不到 #game-screen，手機狀態列停用。'); return; }
     if (document.getElementById('m-status')) return;
@@ -334,30 +334,30 @@
     setInterval(function () { if (!document.hidden) mirror(); }, MIRROR_MS);   // 背景分頁鏡射純浪費;回前景下一輪(≤300ms)就補上
     // 橫幅是外部注入的、可能晚出現/換行改變高度 → 跟 afk-mobile 同樣的節奏補量幾次 + resize 時重量
     fitTop();
-    var n = 0, iv = setInterval(function () { fitTop(); if (++n >= 12) clearInterval(iv); }, 1000);
+    var n = 0, iv = setInterval(function () {var __pi=__P.e(3910);try{ fitTop(); if (++n >= 12) clearInterval(iv); }finally{__P.x(__pi)}}, 1000);
     window.addEventListener('resize', fitTop);
     // ⚠ 開機後那 12 次量測全都發生在「還在首頁」——#game-screen 這時是 hidden,
     //   getBoundingClientRect().top 量到 0,算出來的讓位量是錯的。玩家在首頁待超過 12 秒
     //   才選角(很常見)就再也沒有重量的機會 → 進遊戲後等級/血/魔/經驗整條位置跑掉(玩家回報「有時」,
     //   差別就在選角快不快)。故改為「畫面真的出現/尺寸變化時」再量一次。
-    ['loadGame', 'startGame'].forEach(function (fn) {
+    ['loadGame', 'startGame'].forEach(function (fn) {var __pi=__P.e(3912);try{
       var orig = window[fn];
       if (typeof orig !== 'function' || orig.__afkHud) return;
-      var w = function () {
+      var w = function () {var __pi=__P.e(3911);try{
         var r = orig.apply(this, arguments);
         try { refitSoon(); } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       w.__afkHud = true; window[fn] = w;
-    });
+    }finally{__P.x(__pi)}});
     try {
       // ⚠ 要節流:#game-screen 的高度會隨戰鬥內容(日誌、清單)一直變,不節流等於每次變動都跑一次
       //   findBanner()——那支要走一遍 body 子節點並對每個做 getComputedStyle(強制重算樣式),很貴。
       if (window.ResizeObserver) new ResizeObserver(fitTopThrottled).observe(gs);
     } catch (e) {}
     console.log('[AFK-battlehud] hooks OK — 手機戰鬥狀態列已取代上游 #mobile-vitals。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

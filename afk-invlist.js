@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-invlist.js — 背包「條列式」顯示（像我方舊 main：一行一物品，取代上游 1.8 皮膚格狀）
  *
  * 上游 v3.0.40 起背包改成「1.8 皮膚」：.classic-inventory-shell(背景藝術圖·固定比例) 內
@@ -9,7 +9,7 @@
  *   (關掉 → body 不帶 .afk-invlist → 完全回上游格狀皮膚)。item 內容本來就含圖示+全名，改排版即成條列。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6452);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('invlist')) return;   // 🎚️ 外掛開關
 
     // 一列的幾何(與下面 .list-item 那條規則對應)。ROW_BOX 是實測的整列高度——min-height 只是地板(34)，
@@ -90,11 +90,11 @@
     var st = document.createElement('style'); st.id = 'afk-invlist-style'; st.textContent = CSS;
     (document.head || document.documentElement).appendChild(st);
 
-    function on() { if (document.body) document.body.classList.add('afk-invlist'); }
+    function on() {var __pi=__P.e(6451);try{ if (document.body) document.body.classList.add('afk-invlist'); }finally{__P.x(__pi)}}
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', on);
     else on();
     // 保險：有些流程可能重設 body class → 定期確保還在（背景分頁跳過）
     setInterval(function () { if (!document.hidden) on(); }, 3000);
 
     try { console.log('[AFK-invlist] hooks OK — 背包條列式已套用（可於外掛開關關閉回原版格狀）。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

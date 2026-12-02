@@ -1,7 +1,7 @@
-// 潘朵拉遺物布告欄＋安全區玩家收購系統
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// 潘朵拉遺物布告欄＋安全區玩家收購系統
 // 共用資料獨立於角色存檔：同一套遊戲的所有角色共用龍之鑽石、玩家 NPC 與三個遺物欄位。
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(2528);try{
 
     const TEST_BUILD = !!(typeof window !== 'undefined' && window.__FB5_TEST_BUILD);
     const STORE_KEY = 'fb5_pandora_relic_market_v1';
@@ -235,14 +235,14 @@
     let _activeTauntChoices = null;
     const _wandererChatMemory = new Map();
 
-    function _esc(s) {
+    function _esc(s) {var __pi=__P.e(2383);try{
         if (typeof _pandoraEsc === 'function') return _pandoraEsc(s);
         return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         })[c]);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _defaultState() {
+    function _defaultState() {var __pi=__P.e(2384);try{
         return {
             v: STORE_VERSION,
             seed: 'pb-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10),
@@ -258,9 +258,9 @@
             nameHistory: [],
             updatedAt: Date.now()
         };
-    }
+    }finally{__P.x(__pi)}}
 
-    function _normalizeState(value) {
+    function _normalizeState(value) {var __pi=__P.e(2387);try{
         let st = value && typeof value === 'object' ? value : _defaultState();
         st.v = STORE_VERSION;
         if (!st.seed) st.seed = _defaultState().seed;
@@ -274,7 +274,7 @@
         if (oldWanderer) wanderers.push(oldWanderer);
         let seenTownCurrency = new Set();
         let seenId = new Set();
-        st.wanderers = wanderers.filter(w => {
+        st.wanderers = wanderers.filter(w => {var __pi=__P.e(2385);try{
             if (!w || typeof w !== 'object' || !w.id || !w.townId) return false;
             let currency = w.currency === 'gold' ? 'gold' : 'diamond';
             let townCurrencyKey = currency + '|' + w.townId;
@@ -295,23 +295,23 @@
             w.playerBlocked = !!w.playerBlocked;
             w.playerBlockedAt = w.playerBlocked ? Math.max(0, Math.floor(Number(w.playerBlockedAt) || 0)) : 0;
             return true;
-        });
+        }finally{__P.x(__pi)}});
         delete st.wanderer;
         if (!Array.isArray(st.boards)) st.boards = [];
-        st.boards = [0, 1, 2].map(i => {
+        st.boards = [0, 1, 2].map(i => {var __pi=__P.e(2386);try{
             let b = st.boards[i] && typeof st.boards[i] === 'object' ? st.boards[i] : {};
             return {
                 contract: b.contract && typeof b.contract === 'object' ? b.contract : null,
                 cooldownUntil: Math.max(0, Math.floor(Number(b.cooldownUntil) || 0))
             };
-        });
+        }finally{__P.x(__pi)}});
         delete st.equipmentProofUntil;   // 舊版「裝備僅查驗」資料不再使用；現在交易會直接消耗裝備。
         st.nameHistory = Array.isArray(st.nameHistory) ? st.nameHistory.filter(x => typeof x === 'string').slice(-20) : [];
         st.updatedAt = Math.max(0, Math.floor(Number(st.updatedAt) || 0));
         return st;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _readState() {
+    function _readState() {var __pi=__P.e(2388);try{
         try {
             let raw = _lzGet(STORE_KEY);
             if (!raw) return _defaultState();
@@ -321,18 +321,18 @@
         } catch (e) {
             return _defaultState();
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _writeState(st) {
+    function _writeState(st) {var __pi=__P.e(2389);try{
         try {
             st.updatedAt = Date.now();
             return _lzSet(STORE_KEY, _saveWrap(JSON.stringify(_normalizeState(st)))) !== false;
         } catch (e) {
             return false;
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _withStateLock(mutator) {
+    function _withStateLock(mutator) {var __pi=__P.e(2390);try{
         let now = Date.now();
         let token = Math.random().toString(36).slice(2) + now.toString(36);
         let stamp = token + '|' + now;
@@ -360,25 +360,25 @@
         } finally {
             try { if (_lsGet(LOCK_KEY) === stamp) _lsRemove(LOCK_KEY); } catch (e) {}
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _rand(st, tag) {
+    function _rand(st, tag) {var __pi=__P.e(2391);try{
         let n = st.seq++;
         return _seededFloat(st.seed + '|' + n + '|' + String(tag || ''));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _pick(st, list, tag) {
+    function _pick(st, list, tag) {var __pi=__P.e(2392);try{
         if (!list || !list.length) return null;
         return list[Math.floor(_rand(st, tag) * list.length) % list.length];
-    }
+    }finally{__P.x(__pi)}}
 
-    function _pickSilenceReply(forceSpicy) {
+    function _pickSilenceReply(forceSpicy) {var __pi=__P.e(2393);try{
         let spicy = !!forceSpicy || Math.random() < 0.8;
         let list = spicy ? SILENCE_SPICY_REPLIES : SILENCE_APOLOGIES;
         return { text: list[Math.floor(Math.random() * list.length)], spicy: spicy };
-    }
+    }finally{__P.x(__pi)}}
 
-    function _pickSilenceComplaint(w) {
+    function _pickSilenceComplaint(w) {var __pi=__P.e(2394);try{
         let isGoldBuyer = _wandererCurrency(w) === 'gold';
         let d = isGoldBuyer && typeof DB !== 'undefined' && DB.items ? DB.items[w.itemId] : null;
         let basePrice = Math.max(0, Math.floor(Number(d && d.p) || 0));
@@ -387,35 +387,35 @@
         let useLowPriceComplaint = belowBase || (isGoldBuyer && offeredPrice > basePrice && Math.random() < 0.30);
         let list = useLowPriceComplaint ? LOW_PRICE_COMPLAINTS : SILENCE_COMPLAINTS;
         return list[Math.floor(Math.random() * list.length)];
-    }
+    }finally{__P.x(__pi)}}
 
-    function _normalizeAlignmentValue(v) {
+    function _normalizeAlignmentValue(v) {var __pi=__P.e(2395);try{
         if (typeof pvpClampAlignment === 'function') return pvpClampAlignment(v);
         v = Math.round(Number(v) || 0);
         return Math.max(-32767, Math.min(32767, v));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _isEvilAlignmentValue(v) {
+    function _isEvilAlignmentValue(v) {var __pi=__P.e(2396);try{
         let a = _normalizeAlignmentValue(v);
         let evilLine = (typeof PVP_ALIGN_EVIL !== 'undefined') ? PVP_ALIGN_EVIL : -1000;
         return a <= evilLine;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _tauntChaseRate(alignmentValue) {
+    function _tauntChaseRate(alignmentValue) {var __pi=__P.e(2397);try{
         let alignment = _normalizeAlignmentValue(alignmentValue);
         let evilLine = (typeof PVP_ALIGN_EVIL !== 'undefined') ? PVP_ALIGN_EVIL : -1000;
         let justiceLine = (typeof PVP_ALIGN_JUSTICE !== 'undefined') ? PVP_ALIGN_JUSTICE : 1000;
         if (alignment <= evilLine) return 1;
         if (alignment >= justiceLine) return 0.2;
         return 0.5;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _logWandererBlocked(w) {
+    function _logWandererBlocked(w) {var __pi=__P.e(2398);try{
         if (typeof logSys !== 'function') return;
         logSys('<span class="text-slate-400">你已被對方封鎖</span>');
-    }
+    }finally{__P.x(__pi)}}
 
-    function _startWandererChase(w) {
+    function _startWandererChase(w) {var __pi=__P.e(2399);try{
         if (!w || typeof player === 'undefined' || !player || !player.cls) return false;
         if (!Array.isArray(player.trollPlayers)) player.trollPlayers = [];
         let old = player.trollPlayers.find(t => t && t.n === w.name);
@@ -435,38 +435,38 @@
         if (quietResult && !quietResult.gone) _lastBroadcastCycles[w.id] = 'quiet';
         try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraUpdateWandererAlignment(name, alignmentValue) {
+    function pandoraUpdateWandererAlignment(name, alignmentValue) {var __pi=__P.e(2402);try{
         name = String(name || '').slice(0, 24);
         if (!name) return false;
         let value = _normalizeAlignmentValue(alignmentValue);
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2401);try{
             let changed = false;
-            (st.wanderers || []).forEach(w => {
+            (st.wanderers || []).forEach(w => {var __pi=__P.e(2400);try{
                 if (!w || String(w.name || '').slice(0, 24) !== name || w.alignmentValue === value) return;
                 w.alignmentValue = value;
                 changed = true;
-            });
+            }finally{__P.x(__pi)}});
             return changed ? { alignmentValue:value } : { commit:false, unchanged:true };
-        });
+        }finally{__P.x(__pi)}});
         return !!(result && result.ok);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _blockPlayerForWanderer(wandererId) {
-        return _withStateLock(st => {
+    function _blockPlayerForWanderer(wandererId) {var __pi=__P.e(2404);try{
+        return _withStateLock(st => {var __pi=__P.e(2403);try{
             let w = _findWanderer(st, wandererId);
             if (!_wandererPresent(w)) return { commit: false, gone: true };
             if (w.playerBlocked) return { commit: false, already: true, name: w.name };
             w.playerBlocked = true;
             w.playerBlockedAt = Date.now();
             return { name: w.name };
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function _makeAlignmentValue(st) {
+    function _makeAlignmentValue(st) {var __pi=__P.e(2405);try{
         return _normalizeAlignmentValue(Math.floor(-32767 + _rand(st, 'wander-alignment') * 65535));
-    }
+    }finally{__P.x(__pi)}}
 
     // 🛡️ v3.6.80 叫賣收購 NPC 也接血盟世界（比照 js/26 世界頻道）：50% 隨機入 20 個 NPC 血盟之一，無盟者不顯示。
     //   ⚠️ 採「懶指派」而非建立時寫入：血盟成員資格是**以名字為 key** 存在血盟共用桶（world.memberships），
@@ -475,7 +475,7 @@
     //      而叫賣 NPC 的名字已寫進交易紀錄與已發出的廣播，改名會前後對不上。
     //   ⚠️ _readState() 每次都回傳新物件 → 不能把結果快取在 w 上，改用名字為鍵的模組層快取（省下每次重繪的共用桶鎖）。
     let _wandererClanCache = Object.create(null);
-    function _wandererClanName(w) {
+    function _wandererClanName(w) {var __pi=__P.e(2406);try{
         let n = w && w.name ? String(w.name) : '';
         if (!n) return '';
         if (Object.prototype.hasOwnProperty.call(_wandererClanCache, n)) return _wandererClanCache[n];
@@ -496,19 +496,19 @@
         }
         _wandererClanCache[n] = clan;
         return clan;
-    }
-    function _wandererClanRowHtml(w) {
+    }finally{__P.x(__pi)}}
+    function _wandererClanRowHtml(w) {var __pi=__P.e(2407);try{
         let clan = _wandererClanName(w);
         return clan ? `<div class="wc-menu-clan">［${_esc(clan)}］</div>` : '';   // 無盟＝整條不輸出
-    }
+    }finally{__P.x(__pi)}}
 
-    function _wandererNameHtml(w) {
+    function _wandererNameHtml(w) {var __pi=__P.e(2408);try{
         let a = _normalizeAlignmentValue(w && w.alignmentValue);
         let n = w && w.name ? w.name : '';
         return (typeof pvpNameHtml === 'function') ? pvpNameHtml(n, a, 'font-bold') : `<span class="font-bold">${_esc(n)}</span>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatHash(text) {
+    function _chatHash(text) {var __pi=__P.e(2409);try{
         let h = 2166136261;
         text = String(text || '');
         for (let i = 0; i < text.length; i++) {
@@ -516,9 +516,9 @@
             h = Math.imul(h, 16777619);
         }
         return h >>> 0;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatMemoryFor(w) {
+    function _chatMemoryFor(w) {var __pi=__P.e(2411);try{
         let id = String(w && w.id || '');
         let memory = _wandererChatMemory.get(id);
         if (!memory) {
@@ -528,18 +528,18 @@
         memory.touchedAt = Date.now();
         if (_wandererChatMemory.size > 20) {
             let oldestId = '', oldestAt = Infinity;
-            _wandererChatMemory.forEach((entry, entryId) => {
+            _wandererChatMemory.forEach((entry, entryId) => {var __pi=__P.e(2410);try{
                 if (entryId !== id && entry.touchedAt < oldestAt) {
                     oldestAt = entry.touchedAt;
                     oldestId = entryId;
                 }
-            });
+            }finally{__P.x(__pi)}});
             if (oldestId) _wandererChatMemory.delete(oldestId);
         }
         return memory;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatPick(memory, key, list) {
+    function _chatPick(memory, key, list) {var __pi=__P.e(2412);try{
         if (!Array.isArray(list) || !list.length) return '';
         let recent = memory.used[key] || [];
         let available = list.filter(text => !recent.includes(text));
@@ -548,9 +548,9 @@
         recent.push(picked);
         memory.used[key] = recent.slice(-Math.min(4, Math.max(1, list.length - 1)));
         return picked;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatContext(w) {
+    function _chatContext(w) {var __pi=__P.e(2413);try{
         let d = (typeof DB !== 'undefined' && DB.items) ? DB.items[w.itemId] : null;
         let isGold = _wandererCurrency(w) === 'gold';
         return {
@@ -562,20 +562,20 @@
             basePrice: Math.max(0, Math.floor(Number(d && d.p) || 0)),
             isGold: isGold
         };
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatFill(template, ctx) {
+    function _chatFill(template, ctx) {var __pi=__P.e(2414);try{
         return String(template || '').replace(/\{(item|price|town|player|level)\}/g, (_, key) => String(ctx[key] == null ? '' : ctx[key]));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _chatPersona(w) {
+    function _chatPersona(w) {var __pi=__P.e(2415);try{
         if (_isEvilAlignmentValue(w && w.alignmentValue)) return 'fierce';
         let alignment = _normalizeAlignmentValue(w && w.alignmentValue);
         let pool = alignment >= 1000 ? ['cool', 'trader'] : ['proud', 'trader', 'cool'];
         return pool[_chatHash((w && w.id) + '|persona') % pool.length];
-    }
+    }finally{__P.x(__pi)}}
 
-    function _buildOfflineTauntChoices(w) {
+    function _buildOfflineTauntChoices(w) {var __pi=__P.e(2416);try{
         let memory = _chatMemoryFor(w);
         let ctx = _chatContext(w);
         let pools = [];
@@ -590,9 +590,9 @@
             intent: entry.intent,
             text: _chatFill(_chatPick(memory, 'choice-' + entry.key, OFFLINE_TAUNT_CHOICES[entry.key]), ctx)
         }));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _buildOfflineNpcReply(w, choice) {
+    function _buildOfflineNpcReply(w, choice) {var __pi=__P.e(2417);try{
         let memory = _chatMemoryFor(w);
         let ctx = _chatContext(w);
         let personaKey = _chatPersona(w);
@@ -606,30 +606,30 @@
         memory.turns += 1;
         memory.lastIntent = choice.intent;
         return _chatFill(opener + core + ending, ctx);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _isEquipmentDef(d) {
+    function _isEquipmentDef(d) {var __pi=__P.e(2418);try{
         if (!d) return false;
         return d.type === 'wpn' || d.type === 'arm' || d.type === 'acc' || d.slot === 'petwpn' || d.slot === 'petarm';
-    }
+    }finally{__P.x(__pi)}}
 
-    function _isEnhanceableDef(d) {
+    function _isEnhanceableDef(d) {var __pi=__P.e(2419);try{
         return _isEquipmentDef(d) && !d.noEnhance && !d.isArrow && Number.isFinite(Number(d.safe));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _safeValue(d) {
+    function _safeValue(d) {var __pi=__P.e(2420);try{
         return Math.max(0, Math.min(20, Math.floor(Number(d && d.safe) || 0)));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _wandererCurrency(w) {
+    function _wandererCurrency(w) {var __pi=__P.e(2421);try{
         return w && w.currency === 'gold' ? 'gold' : 'diamond';
-    }
+    }finally{__P.x(__pi)}}
 
-    function _goldBuyerPrice(w) {
+    function _goldBuyerPrice(w) {var __pi=__P.e(2422);try{
         return Math.max(1, Math.floor(Number(w && w.price) || 1));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _makeGoldBuyerPrice(st, d, mult, alignmentValue) {
+    function _makeGoldBuyerPrice(st, d, mult, alignmentValue) {var __pi=__P.e(2423);try{
         let basePrice = Math.max(1, Math.floor(Math.max(0, Number(d && d.p) || 0)));
         mult = Math.max(1, Number(mult) || 1);
         let lowball = basePrice > 1
@@ -641,43 +641,43 @@
         let rolledPrice = 1 + Math.floor(_rand(st, 'wander-gold-price') * rollMax);
         let price = Math.max(1, Math.floor(rolledPrice * mult));
         return lowball ? Math.min(basePrice - 1, price) : price;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _buyerTitle(w) {
+    function _buyerTitle(w) {var __pi=__P.e(2424);try{
         return _wandererCurrency(w) === 'gold' ? '金幣收購' : '龍鑽收購';
-    }
+    }finally{__P.x(__pi)}}
 
-    function _requirementText(id, en) {
+    function _requirementText(id, en) {var __pi=__P.e(2425);try{
         let d = DB.items[id];
         if (!d) return id;
         return (en == null ? '' : ('+' + en + ' ')) + d.n;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _townName(id) {
+    function _townName(id) {var __pi=__P.e(2426);try{
         return DB.towns && DB.towns[id] ? DB.towns[id].n : id;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _eligibleTowns() {
+    function _eligibleTowns() {var __pi=__P.e(2428);try{
         if (typeof DB === 'undefined' || !DB.towns) return [];
-        return Object.keys(DB.towns).filter(id => {
+        return Object.keys(DB.towns).filter(id => {var __pi=__P.e(2427);try{
             let t = DB.towns[id];
             if (!t || EXCLUDED_TOWNS.has(id) || /_castle$/.test(id)) return false; /* 🔌 加掛版補丁:城堡無收購 */
             let name = String(t.n || '');
             return !EXCLUDED_TOWN_NAMES.some(x => name.includes(x));
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function _wandererItemPool(currency) {
+    function _wandererItemPool(currency) {var __pi=__P.e(2430);try{
         if (typeof DB === 'undefined' || !DB.items) return [];
         let maxWeight = currency === 'gold' ? 80 : 10;
-        return Object.keys(DB.items).filter(id => {
+        return Object.keys(DB.items).filter(id => {var __pi=__P.e(2429);try{
             let d = DB.items[id];
             let w = Math.floor(Number(d && d.gachaWeight) || 0);
             return !!(d && d.n && !d.relic && w >= 1 && w <= maxWeight);
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function _pickWeightedWandererItem(st, items, tag) {
+    function _pickWeightedWandererItem(st, items, tag) {var __pi=__P.e(2431);try{
         let pool = (items || []).map(id => ({
             id: id,
             weight: Math.max(0, Number(DB.items[id] && DB.items[id].gachaWeight) || 0)
@@ -689,18 +689,18 @@
             if (roll < 0) return entry.id;
         }
         return pool[pool.length - 1].id;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _pickWandererItem(st, currency) {
+    function _pickWandererItem(st, currency) {var __pi=__P.e(2432);try{
         let items = _wandererItemPool(currency);
         if (!items.length) return null;
         let wantCard = _rand(st, 'wander-item-kind|' + currency) < WANDERER_CARD_CHANCE;
         let categoryPool = items.filter(id => (DB.items[id] && DB.items[id].eff === 'card') === wantCard);
         if (!categoryPool.length) categoryPool = items;
         return _pickWeightedWandererItem(st, categoryPool, 'wander-item|' + currency + '|' + (wantCard ? 'card' : 'normal'));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _makeName(st) {
+    function _makeName(st) {var __pi=__P.e(2433);try{
         let history = new Set(st.nameHistory || []);
         let made = '';
         for (let tries = 0; tries < 12; tries++) {
@@ -712,9 +712,9 @@
         st.nameHistory.push(made);
         st.nameHistory = st.nameHistory.slice(-20);
         return made;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _makeWanderer(st, now, townId, currency) {
+    function _makeWanderer(st, now, townId, currency) {var __pi=__P.e(2434);try{
         let towns = _eligibleTowns();
         currency = currency === 'gold' ? 'gold' : 'diamond';
         if (!towns.length) return null;
@@ -760,54 +760,54 @@
             } catch (e) { try { console.warn('[afk] __afkWandererMake 失敗，改用原版內容', e); } catch (e2) {} }
         }
         return buyer;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _activeSignature(wanderers) {
+    function _activeSignature(wanderers) {var __pi=__P.e(2435);try{
         if (!Array.isArray(wanderers)) return '';
         return wanderers
             .filter(w => w && w.id && w.townId)
             .map(w => [w.id, _wandererCurrency(w), w.townId, w.expiresAt, w.dismissed ? 1 : 0].join('|'))
             .sort()
             .join('||');
-    }
+    }finally{__P.x(__pi)}}
 
-    function _findWanderer(st, wandererId) {
+    function _findWanderer(st, wandererId) {var __pi=__P.e(2436);try{
         if (!st || !Array.isArray(st.wanderers)) return null;
         return st.wanderers.find(w => w && w.id === wandererId) || null;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _wandererPresent(w, now) {
+    function _wandererPresent(w, now) {var __pi=__P.e(2437);try{
         return !!(w && !w.dismissed && Number(w.expiresAt) > (now == null ? Date.now() : now));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _findWanderersForTown(st, townId) {
+    function _findWanderersForTown(st, townId) {var __pi=__P.e(2438);try{
         if (!st || !Array.isArray(st.wanderers)) return [];
         return st.wanderers
             .filter(w => w && w.townId === townId && !/_castle$/.test(String(townId)) && _wandererPresent(w))
             .sort((a, b) => _wandererCurrency(a).localeCompare(_wandererCurrency(b)) || String(a.id).localeCompare(String(b.id)));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _findWandererForTown(st, townId) {
+    function _findWandererForTown(st, townId) {var __pi=__P.e(2439);try{
         return _findWanderersForTown(st, townId)[0] || null;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _currentTownWanderer(st) {
+    function _currentTownWanderer(st) {var __pi=__P.e(2440);try{
         let townId = typeof mapState !== 'undefined' && mapState ? mapState.current : '';
         return _findWandererForTown(st, townId);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _wanderBroadcastGapMs() {
+    function _wanderBroadcastGapMs() {var __pi=__P.e(2441);try{
         return 10000 + Math.floor(Math.random() * 10001);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _queuedLiveWanderer(wandererId) {
+    function _queuedLiveWanderer(wandererId) {var __pi=__P.e(2442);try{
         if (typeof player === 'undefined' || !player || typeof logWorld !== 'function') return null;
         if (typeof state !== 'undefined' && state && state.ff) return null;
         let live = _findWanderer(_readState(), wandererId);
         return _wandererPresent(live) && !live.broadcastStopped ? live : null;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _runWanderBroadcastQueue() {
+    function _runWanderBroadcastQueue() {var __pi=__P.e(2443);try{
         _wanderBroadcastTimer = null;
         // 🐛 v3.7.70 補跑期間不要把佇列吃掉：_queuedLiveWanderer 在 state.ff 時對「所有人」都回 null，
         //    下面的 while 會把整條佇列 shift 光卻一句都沒印 → 那批喊話直接消失（且 _announceWanderer
@@ -829,9 +829,9 @@
         }
         if (!_wanderBroadcastQueue.length) return;
         _wanderBroadcastTimer = setTimeout(_runWanderBroadcastQueue, _wanderBroadcastGapMs());
-    }
+    }finally{__P.x(__pi)}}
 
-    function _queueWanderBroadcast(w) {
+    function _queueWanderBroadcast(w) {var __pi=__P.e(2444);try{
         let wandererId = String(w && w.id || '');
         if (!wandererId || _wanderBroadcastQueuedIds.has(wandererId)) return;
         _wanderBroadcastQueuedIds.add(wandererId);
@@ -844,9 +844,9 @@
             return;
         }
         _wanderBroadcastTimer = setTimeout(_runWanderBroadcastQueue, _wanderBroadcastGapMs());
-    }
+    }finally{__P.x(__pi)}}
 
-    function _announceWanderer(w) {
+    function _announceWanderer(w) {var __pi=__P.e(2445);try{
         // ⚠️ 到期守衛放在這裡＝單一真相：tick 路徑（_normalizeState 已濾）與 storage 多開同步路徑共用。
         //    WANDERER_LIFE_MS(2h) 剛好是 BROADCAST_MS(5min) 的整數倍，cycle 邊界正好落在到期瞬間，
         //    去重必然放行 → 另一分頁寫入時會替「已到期但本頁還沒 tick 清掉」的叫賣者重播喊話。
@@ -865,21 +865,21 @@
         _lastBroadcastCycles[w.id] = cycle;
         // 名稱可點擊；可傳送、嘲諷，選擇「吵死了」後只會停止這名玩家後續的廣播。
         _queueWanderBroadcast(w);
-    }
+    }finally{__P.x(__pi)}}
 
     // ===== 📌 v3.5.77 叫賣訊息釘選列（用戶指定）=====
     // 目前正在叫賣（未被喊停、未離場）的 NPC；依到場先後排序＝釘選位固定，前面的人離開才輪到後面的人。
-    function _activeBroadcasters(st) {
+    function _activeBroadcasters(st) {var __pi=__P.e(2446);try{
         let now = Date.now();
         let list = (st && Array.isArray(st.wanderers)) ? st.wanderers : [];
         return list
             .filter(w => w && w.id && !w.broadcastStopped && _wandererPresent(w, now))
             .sort((a, b) => ((Number(a.spawnedAt) || 0) - (Number(b.spawnedAt) || 0)) || String(a.id).localeCompare(String(b.id)));
-    }
+    }finally{__P.x(__pi)}}
 
-    function _pinnedWanderers(st) {
+    function _pinnedWanderers(st) {var __pi=__P.e(2447);try{
         return _activeBroadcasters(st || _readState()).slice(0, BROADCAST_PIN_MAX);
-    }
+    }finally{__P.x(__pi)}}
 
     // 目前釘選中的 id 快取：由 renderWanderBroadcastPins 更新（廣播前一定先重畫），供 _announceWanderer 判斷免重播。
     let _pinnedIdSet = new Set();
@@ -888,13 +888,13 @@
     // 釘選中最早的離場時間：讓 1 秒定時器只在「真的有人到期」的那一刻重畫（免每秒解壓讀共用狀態），
     // 否則離場遞補要等最多 30 秒的 wanderingBuyerSystemTick，中間會顯示已經不在的人。
     let _pinExpiryDue = 0;
-    function _pinExpiryWatch() {
+    function _pinExpiryWatch() {var __pi=__P.e(2448);try{
         if (!_pinExpiryDue || Date.now() < _pinExpiryDue) return;
         _pinExpiryDue = 0;
         renderWanderBroadcastPins();
-    }
+    }finally{__P.x(__pi)}}
 
-    function _broadcastLineHTML(w) {
+    function _broadcastLineHTML(w) {var __pi=__P.e(2449);try{
         let offer = _wandererCurrency(w) === 'gold'
             ? `收 ${_esc(_requirementText(w.itemId, w.en))} ${_goldBuyerPrice(w).toLocaleString()} 金幣`
             : `鑽收 ${_esc(_requirementText(w.itemId, w.en))}`;
@@ -902,11 +902,11 @@
             `onclick="openWanderingShoutMenu('${_esc(w.id)}',event)">${_wandererNameHtml(w)}</button>` +
             `<span class="wander-broadcast-text">：${offer}，人在 ` +
             `<span class="text-amber-200">${_esc(_townName(w.townId))}</span>，意者密</span>`;
-    }
+    }finally{__P.x(__pi)}}
 
     // 重畫釘選列：最多 BROADCAST_PIN_MAX 條常駐在日誌頂端；空的時候 CSS :empty 會自動收起整條。
     // 簽章 early-return＝每 30 秒的 tick 不會無謂重建 DOM（重建會弄掉滑鼠停留/選單狀態）。
-    function renderWanderBroadcastPins(st) {
+    function renderWanderBroadcastPins(st) {var __pi=__P.e(2450);try{
         let list = _pinnedWanderers(st);
         let el = (typeof document !== 'undefined') ? document.getElementById('sys-log-pins') : null;
         // ⚠️ 沒有釘選列的頁面（例如舊版 HTML）：快取要清空，否則「被當成已釘選→免廣播」而釘選列又不存在＝這兩位徹底消失
@@ -920,9 +920,9 @@
             `<div class="wander-pin"><span class="wander-pin-tag">${_esc(_buyerTitle(w))}</span>` +
             `<span class="wander-pin-body">${_broadcastLineHTML(w)}</span></div>`
         ).join('');
-    }
+    }finally{__P.x(__pi)}}
 
-    function _refreshTownMapIfNeeded(signature) {
+    function _refreshTownMapIfNeeded(signature) {var __pi=__P.e(2451);try{
         if (signature === _lastMapSignature) return;
         _lastMapSignature = signature;
         try {
@@ -931,15 +931,15 @@
                 renderTownNPCMap(mapState.current);
             }
         } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function wanderingBuyerSystemTick() {
+    function wanderingBuyerSystemTick() {var __pi=__P.e(2454);try{
         if (typeof DB === 'undefined' || !DB.items || !DB.towns) return;
         let now = Date.now();
         let bucket = Math.floor(now / CHECK_MS);
         let before = _readState();
         let beforeSig = _activeSignature(before.wanderers);
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2453);try{
             let changed = false;
             let active = st.wanderers.filter(w => w && Number(w.expiresAt) > now);
             if (active.length !== st.wanderers.length) {
@@ -952,7 +952,7 @@
                 [
                     { currency: 'diamond', chance: WANDERER_CHANCE },
                     { currency: 'gold', chance: GOLD_WANDERER_CHANCE }
-                ].forEach(kind => {
+                ].forEach(kind => {var __pi=__P.e(2452);try{
                     let occupiedTowns = new Set(st.wanderers
                         .filter(w => _wandererCurrency(w) === kind.currency)
                         .map(w => w.townId));
@@ -962,10 +962,10 @@
                         let made = _makeWanderer(st, now, townId, kind.currency);
                         if (made) st.wanderers.push(made);
                     }
-                });
+                }finally{__P.x(__pi)}});
             }
             return changed ? {} : { commit: false, unchanged: true };
-        });
+        }finally{__P.x(__pi)}});
         let latest = result.state || _readState();
         let sig = _activeSignature(latest.wanderers);
         if (sig !== beforeSig || sig !== _lastMapSignature) _refreshTownMapIfNeeded(sig);
@@ -973,9 +973,9 @@
         latest.wanderers
             .filter(w => _wandererPresent(w, now))
             .forEach(_announceWanderer);
-    }
+    }finally{__P.x(__pi)}}
 
-    function getWanderingBuyersForTown(townId) {
+    function getWanderingBuyersForTown(townId) {var __pi=__P.e(2455);try{
         let st = _readState();
         let list = _findWanderersForTown(st, townId);
         return list.map((w, index) => Object.assign({
@@ -985,13 +985,13 @@
             n: w.name,
             title: _buyerTitle(w)
         }, w));
-    }
+    }finally{__P.x(__pi)}}
 
-    function getWanderingBuyerForTown(townId) {
+    function getWanderingBuyerForTown(townId) {var __pi=__P.e(2456);try{
         return getWanderingBuyersForTown(townId)[0] || null;
-    }
+    }finally{__P.x(__pi)}}
 
-    function wanderingBuyerSpriteData(w) {
+    function wanderingBuyerSpriteData(w) {var __pi=__P.e(2457);try{
         // 🎲 v3.5.52 三方向隨機 idle：依 wanderer id 雜湊決定論選 右('')/正面('F')/左('2') classanim 資料夾——同一位 NPC 重繪/跨分頁方向固定，不同 NPC 隨機
         let _dirs = ['', 'F', '2'];
         let _sid = String((w && w.id) || ''), _h = 0;
@@ -1014,9 +1014,9 @@
             _classFrameCache[key] = { folder: folder, frames: frames, shadows: shadows };
         }
         return _classFrameCache[key];
-    }
+    }finally{__P.x(__pi)}}
 
-    function _findMatches(requirements, st) {
+    function _findMatches(requirements, st) {var __pi=__P.e(2458);try{
         let inv = (typeof player !== 'undefined' && player && Array.isArray(player.inv)) ? player.inv : [];
         let warehouse = [];
         try {
@@ -1059,14 +1059,14 @@
             matches.push({ source: found.source, index: found.index, item: found.item, req: req });
         }
         return { ok: true, matches: matches };
-    }
+    }finally{__P.x(__pi)}}
 
     // 🛡️ 交付前快照倉庫與背包，回傳一個還原函式（供 _withStateLock 在共用狀態寫入失敗時呼叫）。
-    function _snapshotItemState() {
+    function _snapshotItemState() {var __pi=__P.e(2460);try{
         let wh = null, inv = null;
         try { wh = JSON.parse(JSON.stringify(loadWarehouse())); } catch (e) {}
         try { inv = JSON.parse(JSON.stringify(player.inv || [])); } catch (e) {}
-        return function () {
+        return function () {var __pi=__P.e(2459);try{
             // 🪦 v3.5.94 還原倉庫前必須先 loadWarehouse() 重新整理 js/12 的 _whLoadUids 快照。
             //    否則：_consumeMatchedItems 落盤刪除時 saveWarehouse 已替該 uid 寫下墓碑（js/12:138-141），
             //    而 _whLoadUids 仍停在「消耗前」的集合、仍含該 uid → 回滾寫回時被 js/12:118-122 的墓碑過濾
@@ -1076,9 +1076,9 @@
             try { if (wh) saveWarehouse(wh); } catch (e) {}
             try { if (inv) player.inv = inv; } catch (e) {}
             try { if (typeof renderTabs === 'function') renderTabs(true); } catch (e) {}
-        };
-    }
-    function _consumeMatchedItems(matches) {
+        }finally{__P.x(__pi)}};
+    }finally{__P.x(__pi)}}
+    function _consumeMatchedItems(matches) {var __pi=__P.e(2461);try{
         let warehouseMatches = matches.filter(m => m.source === 'warehouse');
         if (warehouseMatches.length) {
             if (typeof loadWarehouse !== 'function' || typeof saveWarehouse !== 'function') return false;
@@ -1117,9 +1117,9 @@
         }
         if (remove.length) player.inv = player.inv.filter(it => !remove.includes(it));
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _remainingText(ms) {
+    function _remainingText(ms) {var __pi=__P.e(2462);try{
         ms = Math.max(0, Number(ms) || 0);
         let totalMin = Math.ceil(ms / 60000);
         let d = Math.floor(totalMin / 1440);
@@ -1128,19 +1128,19 @@
         if (d) return `${d}天 ${h}小時`;
         if (h) return `${h}小時 ${m}分`;
         return `${Math.max(1, m)}分`;
-    }
+    }finally{__P.x(__pi)}}
 
     let _shoutMenuDocHandler = null;
-    function _closeWanderingShoutMenu() {
+    function _closeWanderingShoutMenu() {var __pi=__P.e(2463);try{
         if (_wanderingShoutMenu && _wanderingShoutMenu.parentNode) {
             _wanderingShoutMenu.parentNode.removeChild(_wanderingShoutMenu);
         }
         _wanderingShoutMenu = null;
         _activeTauntChoices = null;
         if (_shoutMenuDocHandler) { try { document.removeEventListener('click', _shoutMenuDocHandler); } catch (e) {} _shoutMenuDocHandler = null; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _mountWanderingShoutMenu(menu, ev) {
+    function _mountWanderingShoutMenu(menu, ev) {var __pi=__P.e(2466);try{
         document.body.appendChild(menu);
         let x = ev && Number.isFinite(ev.clientX) ? ev.clientX : Math.round(window.innerWidth / 2);
         let y = ev && Number.isFinite(ev.clientY) ? ev.clientY : Math.round(window.innerHeight / 2);
@@ -1150,16 +1150,16 @@
         _wanderingShoutMenu = menu;
 
         // 點在選單 padding 不消耗監聽器；只有點到選單外才關閉。
-        setTimeout(() => {
+        setTimeout(() => {var __pi=__P.e(2465);try{
             if (_wanderingShoutMenu !== menu) return;
-            _shoutMenuDocHandler = function (e) {
+            _shoutMenuDocHandler = function (e) {var __pi=__P.e(2464);try{
                 if (!_wanderingShoutMenu || !_wanderingShoutMenu.contains(e.target)) _closeWanderingShoutMenu();
-            };
+            }finally{__P.x(__pi)}};
             document.addEventListener('click', _shoutMenuDocHandler);
-        }, 0);
-    }
+        }finally{__P.x(__pi)}}, 0);
+    }finally{__P.x(__pi)}}
 
-    function openWanderingShoutMenu(wandererId, ev) {
+    function openWanderingShoutMenu(wandererId, ev) {var __pi=__P.e(2467);try{
         if (ev) {
             ev.preventDefault();
             ev.stopPropagation();
@@ -1186,9 +1186,9 @@
             (w.broadcastStopped ? '' : `<button type="button" onclick="silenceWanderingBuyer('${_esc(w.id)}')">吵死了</button>`) +   // 已靜音者不再顯示「吵死了」
             `<button type="button" onclick="hurryToWanderingBuyer('${_esc(w.id)}')">馬上到</button>`;
         _mountWanderingShoutMenu(menu, ev);
-    }
+    }finally{__P.x(__pi)}}
 
-    function openWanderingTauntMenu(wandererId, ev) {
+    function openWanderingTauntMenu(wandererId, ev) {var __pi=__P.e(2468);try{
         if (ev) {
             ev.preventDefault();
             ev.stopPropagation();
@@ -1216,9 +1216,9 @@
                 `<button type="button" onclick="tauntWanderingBuyer('${_esc(w.id)}',${index})">${_esc(choice.text)}</button>`
             ).join('');
         _mountWanderingShoutMenu(menu, ev);
-    }
+    }finally{__P.x(__pi)}}
 
-    function tauntWanderingBuyer(wandererId, choiceIndex) {
+    function tauntWanderingBuyer(wandererId, choiceIndex) {var __pi=__P.e(2469);try{
         let active = _activeTauntChoices;
         let choice = active && active.wandererId === wandererId && Date.now() - active.createdAt < 60000
             ? active.choices[Math.max(0, Math.floor(Number(choiceIndex) || 0))]
@@ -1265,10 +1265,10 @@
                 logSys(`<span class="text-slate-400">${_esc(blockResult.error || '共用資料暫時忙碌，封鎖狀態未能儲存。')}</span>`);
             }
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _stopWanderingBroadcast(wandererId) {
-        let result = _withStateLock(st => {
+    function _stopWanderingBroadcast(wandererId) {var __pi=__P.e(2471);try{
+        let result = _withStateLock(st => {var __pi=__P.e(2470);try{
             let w = _findWanderer(st, wandererId);
             if (!_wandererPresent(w)) {
                 // 🏷️ v3.5.94 標記 gone＝「真的離場」，讓呼叫端能跟 already／busy／寫入失敗這些「只是沒停下叫賣」區分開。
@@ -1278,12 +1278,12 @@
             w.broadcastStopped = true;
             w.quietAt = Date.now();
             return { name: w.name };
-        });
+        }finally{__P.x(__pi)}});
         renderWanderBroadcastPins(result && result.state);   // 📌 v3.5.77 玩家與這位互動後空出釘選位 → 立刻補上下一位排隊中的叫賣（沿用鎖內已讀好的狀態，免再解壓一次）
         return result;
-    }
+    }finally{__P.x(__pi)}}
 
-    function silenceWanderingBuyer(wandererId) {
+    function silenceWanderingBuyer(wandererId) {var __pi=__P.e(2472);try{
         let st = _readState();
         let w = _findWanderer(st, wandererId);
         if (!_wandererPresent(w)) {
@@ -1325,9 +1325,9 @@
         if (_reply.spicy && (forceSpicy || TEST_BUILD || Math.random() < 0.2) && _startWandererChase(w)) {   // 🧪 TEST版：回嗆必定記仇（正式版 20%；紅名 100%）
             if (typeof logWorld === "function") logWorld(`<span class="text-rose-400 font-bold">[${_wandererNameHtml(w)}] 惡狠狠地記住了你……</span>`);
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function hurryToWanderingBuyer(wandererId) {
+    function hurryToWanderingBuyer(wandererId) {var __pi=__P.e(2473);try{
         let st = _readState();
         let w = _findWanderer(st, wandererId);
         if (!_wandererPresent(w)) {
@@ -1387,9 +1387,9 @@
             logSys(`<span class="text-emerald-300">你傳送到了 ${_esc(_townName(w.townId))}。</span>`);
         }
         try { saveGame(); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function openWanderingBuyerDialog(wandererId) {
+    function openWanderingBuyerDialog(wandererId) {var __pi=__P.e(2474);try{
         let st = _readState();
         let w = wandererId ? _findWanderer(st, wandererId) : _currentTownWanderer(st);
         if (!_wandererPresent(w)) {
@@ -1408,9 +1408,9 @@
         if (typeof openTownFloatWindow === 'function') {
             openTownFloatWindow(w.name, _buyerTitle(w), div => renderWanderingBuyerDialog(div, w.id));
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function renderWanderingBuyerDialog(div, wandererId) {
+    function renderWanderingBuyerDialog(div, wandererId) {var __pi=__P.e(2475);try{
         if (!div) return;
         let st = _readState();
         let w = wandererId ? _findWanderer(st, wandererId) : _currentTownWanderer(st);
@@ -1454,21 +1454,21 @@
                 </div>
                 <div id="wandering-buyer-msg"></div>
             </div>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _wanderingMessage(text, error) {
+    function _wanderingMessage(text, error) {var __pi=__P.e(2476);try{
         let el = document.getElementById('wandering-buyer-msg');
         if (el) el.innerHTML = `<span class="${error ? 'text-red-400' : 'text-green-400'}">${_esc(text)}</span>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function dismissWanderingBuyer(wandererId) {
+    function dismissWanderingBuyer(wandererId) {var __pi=__P.e(2478);try{
         let before = _readState();
         let w = _findWanderer(before, wandererId);
         if (!_wandererPresent(w)) {
             _wanderingMessage('這名玩家已經離開。', true);
             return;
         }
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2477);try{
             let liveWanderer = _findWanderer(st, wandererId);
             if (!_wandererPresent(liveWanderer)) {
                 return { commit: false, gone: true, error: '這名玩家已經離開。' };
@@ -1478,7 +1478,7 @@
             liveWanderer.broadcastStopped = true;
             liveWanderer.quietAt = liveWanderer.dismissedAt;
             return { name: liveWanderer.name, expiresAt: liveWanderer.expiresAt };
-        });
+        }finally{__P.x(__pi)}});
         if (!result.ok) {
             _wanderingMessage(result.error || '共用資料暫時忙碌，請稍後重試。', true);
             return;
@@ -1492,9 +1492,9 @@
             logSys(`<span class="text-slate-300">你將 ${_wandererNameHtml(w)} 驅離了這座城鎮。</span>`);
         }
         try { closeNpcInteraction(); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function performWanderingBuyerTrade(wandererId) {
+    function performWanderingBuyerTrade(wandererId) {var __pi=__P.e(2481);try{
         let before = _readState();
         let w = wandererId ? _findWanderer(before, wandererId) : _currentTownWanderer(before);
         if (!_wandererPresent(w)) {
@@ -1506,7 +1506,7 @@
             _wanderingMessage('道具欄與倉庫內都沒有符合強化值的指定物品。', true);
             return;
         }
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2480);try{
             let liveWanderer = _findWanderer(st, w.id);
             if (!_wandererPresent(liveWanderer)) {
                 return { commit: false, error: '這筆收購已經結束。' };
@@ -1533,12 +1533,12 @@
             return {
                 isGoldBuyer: isGoldBuyer,
                 amount: amount,
-                rollback: function () {
+                rollback: function () {var __pi=__P.e(2479);try{
                     _rb();
                     if (isGoldBuyer && typeof player !== 'undefined' && player) player.gold = goldBefore;
-                }
+                }finally{__P.x(__pi)}}
             };
-        });
+        }finally{__P.x(__pi)}});
         if (!result.ok) {
             _wanderingMessage(result.error || '交易資料正忙碌，請稍後重試。', true);
             return;
@@ -1556,52 +1556,52 @@
         _refreshTownMapIfNeeded(_activeSignature(_after.wanderers));
         renderWanderBroadcastPins(_after);   // 📌 v3.5.77 成交後這位離場 → 釘選位讓給下一位叫賣者
         try { closeNpcInteraction(); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function _craftableIds() {
+    function _craftableIds() {var __pi=__P.e(2484);try{
         let out = new Set();
         if (typeof CRAFT_RECIPES === 'undefined' || !CRAFT_RECIPES) return out;
-        Object.keys(CRAFT_RECIPES).forEach(k => {
-            (CRAFT_RECIPES[k] || []).forEach(r => {
+        Object.keys(CRAFT_RECIPES).forEach(k => {var __pi=__P.e(2483);try{
+            (CRAFT_RECIPES[k] || []).forEach(r => {var __pi=__P.e(2482);try{
                 if (r && r.result && DB.items[r.result]) out.add(r.result);
-            });
-        });
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
         return out;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _relicCategoryOf(d) {
+    function _relicCategoryOf(d) {var __pi=__P.e(2485);try{
         if (!d || !d.relic) return null;
         if (d.type === 'wpn' || d.slot === 'petwpn') return 'weapon';
         if (d.type === 'arm' || d.slot === 'petarm') return 'armor';
         if (d.type === 'acc') return 'accessory';
         return null;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _ownedRelicIds() {
+    function _ownedRelicIds() {var __pi=__P.e(2488);try{
         let ids = new Set();
         if (typeof player === 'undefined' || !player) return ids;
-        (player.inv || []).forEach(it => { if (it && DB.items[it.id] && DB.items[it.id].relic) ids.add(it.id); });
+        (player.inv || []).forEach(it => {var __pi=__P.e(2486);try{ if (it && DB.items[it.id] && DB.items[it.id].relic) ids.add(it.id); }finally{__P.x(__pi)}});
         if (player.eq && typeof player.eq === 'object') {
-            Object.keys(player.eq).forEach(k => {
+            Object.keys(player.eq).forEach(k => {var __pi=__P.e(2487);try{
                 let it = player.eq[k];
                 if (it && DB.items[it.id] && DB.items[it.id].relic) ids.add(it.id);
-            });
+            }finally{__P.x(__pi)}});
         }
         return ids;
-    }
+    }finally{__P.x(__pi)}}
 
     // 🥚 v3.6.48 未知遺物用：該遺物是否已收錄圖鑑（武防飾→遺物收集冊 relicDex；type:'etc' 蛋等道具型→道具收集冊 miscDex）
-    function _relicDexKnown(id) {
+    function _relicDexKnown(id) {var __pi=__P.e(2489);try{
         let d = DB.items[id] || {};
         if (d.type === 'etc') return typeof miscDexHas === 'function' && miscDexHas(id);
         return typeof relicDexHas === 'function' && relicDexHas(id);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _makeRelicContract(st, category) {
+    function _makeRelicContract(st, category) {var __pi=__P.e(2496);try{
         let active = new Set();
-        st.boards.forEach(b => { if (b.contract && b.contract.relicId) active.add(b.contract.relicId); });
+        st.boards.forEach(b => {var __pi=__P.e(2490);try{ if (b.contract && b.contract.relicId) active.add(b.contract.relicId); }finally{__P.x(__pi)}});
         let owned = _ownedRelicIds();
-        let relicPool = Object.keys(DB.items).filter(id => {
+        let relicPool = Object.keys(DB.items).filter(id => {var __pi=__P.e(2491);try{
             let d = DB.items[id];
             if (!d || !d.relic || active.has(id)) return false;
             // 🥚 未知遺物：不限類型（含武防飾＋type:'etc' 蛋——蛋在黑市只有這個管道能搜到）·必定挑「圖鑑未收錄」者
@@ -1610,32 +1610,32 @@
                 return TEST_BUILD || !_relicDexKnown(id);
             }
             return _relicCategoryOf(d) === category && (TEST_BUILD || !owned.has(id));
-        });
+        }finally{__P.x(__pi)}});
         if (!relicPool.length) return { error: category === 'unknown' ? '所有遺物都已收錄圖鑑，目前沒有可搜尋的未知遺物。' : '此類別目前沒有可搜尋的新遺物。' };
         let relicId = _pick(st, relicPool, 'relic-target|' + category);
         let craftable = _craftableIds();
-        let base = Object.keys(DB.items).filter(id => {
+        let base = Object.keys(DB.items).filter(id => {var __pi=__P.e(2492);try{
             let d = DB.items[id];
             let w = Math.floor(Number(d && d.gachaWeight) || 0);
             return !!(d && d.n && !d.relic && d.eff !== 'card' && id !== relicId && ((w >= 1 && w <= 50) || craftable.has(id)));
-        });
+        }finally{__P.x(__pi)}});
         let p1 = base.filter(id => Math.floor(Number(DB.items[id].gachaWeight) || 0) === 1);
-        let p2 = base.filter(id => {
+        let p2 = base.filter(id => {var __pi=__P.e(2493);try{
             let w = Math.floor(Number(DB.items[id].gachaWeight) || 0);
             return w >= 1 && w <= 20;
-        });
-        let p3 = base.filter(id => {
+        }finally{__P.x(__pi)}});
+        let p3 = base.filter(id => {var __pi=__P.e(2494);try{
             let w = Math.floor(Number(DB.items[id].gachaWeight) || 0);
             return (w >= 1 && w <= 50) || craftable.has(id);
-        });
+        }finally{__P.x(__pi)}});
         if (!p1.length || !p2.length || !p3.length) return { error: '遺物委託材料池不足，請先檢查潘朵拉權重與製作資料。' };
         let chosen = [];
-        function choose(pool, tag) {
+        function choose(pool, tag) {var __pi=__P.e(2495);try{
             let avail = pool.filter(id => !chosen.includes(id));
             let id = _pick(st, avail, tag);
             if (id) chosen.push(id);
             return id;
-        }
+        }finally{__P.x(__pi)}}
         let a = choose(p1, 'relic-req-weight1');
         let b = choose(p2, 'relic-req-weight1-20');
         let c = choose(p3, 'relic-req-weight1-50-craft');
@@ -1654,18 +1654,18 @@
                 createdAt: Date.now()
             }
         };
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicSuggestionHTML(query) {
+    function pandoraRelicSuggestionHTML(query) {var __pi=__P.e(2498);try{
         query = String(query || '').trim();
         if (!query.includes('遺物')) return '';
-        return Object.keys(RELIC_CATEGORIES).map(key => {
+        return Object.keys(RELIC_CATEGORIES).map(key => {var __pi=__P.e(2497);try{
             let c = RELIC_CATEGORIES[key];
             return `<button type="button" class="pandora-buy-suggestion pandora-relic-suggestion" onclick="pandoraChooseRelicSearch('${key}')">${c.label}<span>消耗 ${RELIC_SEARCH_COST} 龍之鑽石</span></button>`;
-        }).join('');
-    }
+        }finally{__P.x(__pi)}}).join('');
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicOnSearchInput(value) {
+    function pandoraRelicOnSearchInput(value) {var __pi=__P.e(2499);try{
         let nameEl = document.getElementById('pandora-buy-name');
         let priceEl = document.getElementById('pandora-buy-price');
         if (!nameEl || !nameEl.dataset.relicCat) return;
@@ -1678,16 +1678,16 @@
                 priceEl.placeholder = '收購價錢';
             }
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraClearRelicSearchChoice() {
+    function pandoraClearRelicSearchChoice() {var __pi=__P.e(2500);try{
         let nameEl = document.getElementById('pandora-buy-name');
         let priceEl = document.getElementById('pandora-buy-price');
         if (nameEl) delete nameEl.dataset.relicCat;
         if (priceEl) priceEl.disabled = false;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraChooseRelicSearch(category) {
+    function pandoraChooseRelicSearch(category) {var __pi=__P.e(2501);try{
         let cfg = RELIC_CATEGORIES[category];
         if (!cfg) return;
         let nameEl = document.getElementById('pandora-buy-name');
@@ -1705,31 +1705,31 @@
             box.innerHTML = '';
             box.classList.add('hidden');
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _setPandoraNotice(type, text) {
+    function _setPandoraNotice(type, text) {var __pi=__P.e(2502);try{
         let m = typeof player !== 'undefined' && player ? player.pandoraMarket2 : null;
         if (typeof _pandoraSetNotice === 'function') _pandoraSetNotice(m, type, text);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _rerenderPandora() {
+    function _rerenderPandora() {var __pi=__P.e(2503);try{
         try {
             if (typeof _pandoraDiv !== 'undefined' && _pandoraDiv && typeof pandoraRenderMarket === 'function') { /* 🔌 加掛版補丁:黑市重繪只在顯示黑市時 */
                 if (document.body.contains(_pandoraDiv) && _pandoraDiv.querySelector('#pandora-msg')) pandoraRenderMarket(_pandoraDiv);
                 else _pandoraDiv = null;
             }
         } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraTryRelicSearchFromInputs() {
+    function pandoraTryRelicSearchFromInputs() {var __pi=__P.e(2505);try{
         let nameEl = document.getElementById('pandora-buy-name');
         let name = nameEl ? nameEl.value.trim() : '';
         let category = nameEl && nameEl.dataset ? nameEl.dataset.relicCat : '';
         if (!category) {
-            Object.keys(RELIC_CATEGORIES).some(k => {
+            Object.keys(RELIC_CATEGORIES).some(k => {var __pi=__P.e(2504);try{
                 if (RELIC_CATEGORIES[k].label === name) { category = k; return true; }
                 return false;
-            });
+            }finally{__P.x(__pi)}});
         }
         if (!category && name === '遺物') {
             _setPandoraNotice('error', '請先從候補選擇武器遺物、防具遺物、飾品遺物或未知遺物。');
@@ -1739,12 +1739,12 @@
         if (!category) return false;
         pandoraStartRelicSearch(category);
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraStartRelicSearch(category) {
+    function pandoraStartRelicSearch(category) {var __pi=__P.e(2507);try{
         if (!RELIC_CATEGORIES[category]) return;
         let now = Date.now();
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2506);try{
             let slot = st.boards.findIndex(b => !b.contract && Number(b.cooldownUntil || 0) <= now);
             if (slot < 0) return { commit: false, error: '三個遺物欄位都在使用中或冷卻中。' };
             if (st.diamonds < RELIC_SEARCH_COST) return { commit: false, error: `龍之鑽石不足，需要 ${RELIC_SEARCH_COST} 顆。` };
@@ -1754,7 +1754,7 @@
             st.boards[slot].contract = made.contract;
             st.boards[slot].cooldownUntil = 0;
             return { slot: slot, contract: made.contract };
-        });
+        }finally{__P.x(__pi)}});
         if (!result.ok) {
             _setPandoraNotice('error', result.error || '遺物搜尋資料正忙碌，請稍後重試。');
         } else {
@@ -1763,22 +1763,22 @@
             try { saveGame(); } catch (e) {}
         }
         _rerenderPandora();
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicBalanceHTML() {
+    function pandoraRelicBalanceHTML() {var __pi=__P.e(2508);try{
         let st = _readState();
         return `｜龍之鑽石 <span class="pandora-diamond-count">${st.diamonds.toLocaleString()}</span>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicBoardHTML() {
+    function pandoraRelicBoardHTML() {var __pi=__P.e(2511);try{
         let st = _readState();
         let now = Date.now();
-        let cards = st.boards.map((b, i) => {
+        let cards = st.boards.map((b, i) => {var __pi=__P.e(2510);try{
             if (b.contract) {
                 let c = b.contract;
                 let d = DB.items[c.relicId];
                 let match = _findMatches(c.requirements || [], st);
-                let reqHtml = (c.requirements || []).map(req => {
+                let reqHtml = (c.requirements || []).map(req => {var __pi=__P.e(2509);try{
                     let one = _findMatches([req], st).ok;
                     let rd = DB.items[req.id];
                     return `<div class="pandora-relic-req ${one ? 'has' : 'missing'}"
@@ -1786,7 +1786,7 @@
                         <img src="${rd ? _esc(getIconUrl(rd)) : ''}" alt="">
                         <span>${_esc(_requirementText(req.id, req.en))}</span>
                     </div>`;
-                }).join('');
+                }finally{__P.x(__pi)}}).join('');
                 let category = RELIC_CATEGORIES[c.category] || { short: '遺物' };
                 return `<div class="pandora-relic-slot active">
                     <div class="pandora-relic-slot-no">布告 ${i + 1}・${category.short}</div>
@@ -1818,7 +1818,7 @@
                 <div>尚未搜尋遺物</div>
                 <small>在上方輸入「遺物」選擇類別</small>
             </div>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         return `<section class="pandora-relic-board">
             <div class="pandora-relic-board-head">
                 <b>遺物布告欄</b>
@@ -1826,16 +1826,16 @@
             </div>
             <div class="pandora-relic-grid">${cards}</div>
         </section>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicBindBoardCountdowns() {
-        document.querySelectorAll('.pandora-relic-cd[data-until]').forEach(el => {
+    function pandoraRelicBindBoardCountdowns() {var __pi=__P.e(2513);try{
+        document.querySelectorAll('.pandora-relic-cd[data-until]').forEach(el => {var __pi=__P.e(2512);try{
             let until = Number(el.dataset.until) || 0;
             el.textContent = until > Date.now() ? _remainingText(until - Date.now()) : '冷卻完成，重新開啟黑市即可使用';
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function pandoraRelicTipShow(ev, id) {
+    function pandoraRelicTipShow(ev, id) {var __pi=__P.e(2514);try{
         let d = DB.items[id];
         if (!d || typeof _pandoraTipEl !== 'function') return;
         let inst = { id: id, en: 0, bless: false, anc: false, attr: false };
@@ -1845,9 +1845,9 @@
         el.innerHTML = `<div class="font-bold ${getItemColor(inst)}">${_esc(d.n || id)}</div><div class="text-slate-300">${desc}</div>`;
         el.style.display = 'block';
         if (typeof pandoraTipMove === 'function') pandoraTipMove(ev);
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraExchangeRelic(slotIndex) {
+    function pandoraExchangeRelic(slotIndex) {var __pi=__P.e(2516);try{
         let before = _readState();
         let board = before.boards[slotIndex];
         let contract = board && board.contract;
@@ -1863,7 +1863,7 @@
             _rerenderPandora();
             return;
         }
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2515);try{
             let live = st.boards[slotIndex] && st.boards[slotIndex].contract;
             if (!live || live.id !== contract.id) return { commit: false, error: '此遺物布告已被完成或取消。' };
             let liveMatch = _findMatches(live.requirements || [], st);
@@ -1877,7 +1877,7 @@
             st.boards[slotIndex].contract = null;
             st.boards[slotIndex].cooldownUntil = Date.now() + BOARD_COOLDOWN_MS;
             return { relicId: live.relicId, rollback: _rb };
-        });
+        }finally{__P.x(__pi)}});
         if (!result.ok) {
             _setPandoraNotice('error', result.error || '兌換資料正忙碌，請稍後重試。');
             _rerenderPandora();
@@ -1897,44 +1897,44 @@
         if (typeof logSys === 'function') logSys(`<span class="text-purple-300 font-bold">完成潘朵拉遺物布告，獲得 ${_esc(d ? d.n : result.relicId)}。</span>`);
         try { updateUI(); renderTabs(); saveGame(); } catch (e) {}
         _rerenderPandora();
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraCancelRelicBoard(slotIndex) {
-        let result = _withStateLock(st => {
+    function pandoraCancelRelicBoard(slotIndex) {var __pi=__P.e(2518);try{
+        let result = _withStateLock(st => {var __pi=__P.e(2517);try{
             let b = st.boards[slotIndex];
             if (!b || !b.contract) return { commit: false, error: '此欄目前沒有遺物布告。' };
             let relicId = b.contract.relicId;
             b.contract = null;
             b.cooldownUntil = Date.now() + BOARD_COOLDOWN_MS;
             return { relicId: relicId };
-        });
+        }finally{__P.x(__pi)}});
         if (!result.ok) _setPandoraNotice('error', result.error || '取消資料正忙碌，請稍後重試。');
         else _setPandoraNotice('info', `已取消第 ${slotIndex + 1} 欄的遺物布告，該欄進入 24 小時冷卻。`);
         _rerenderPandora();
-    }
+    }finally{__P.x(__pi)}}
 
     // test.html 專用：測試版創角時重設帳號共用龍之鑽石；正式版即使誤呼叫也不會生效。
-    function pandoraTestSetDiamonds(amount) {
+    function pandoraTestSetDiamonds(amount) {var __pi=__P.e(2520);try{
         if (!TEST_BUILD) return false;
         let value = Math.max(0, Math.floor(Number(amount) || 0));
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2519);try{
             st.diamonds = value;
             return { diamonds: value };
-        });
+        }finally{__P.x(__pi)}});
         if (result.ok) _rerenderPandora();
         return !!result.ok;
-    }
+    }finally{__P.x(__pi)}}
 
     // 匯出／匯入只處理龍之鑽石，不覆蓋叫賣 NPC、遺物布告欄與冷卻中的共用市場資料。
-    function pandoraGetSharedDiamonds() {
+    function pandoraGetSharedDiamonds() {var __pi=__P.e(2521);try{
         return _readState().diamonds;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraAdjustSharedDiamonds(delta, mailReceipt) {
+    function pandoraAdjustSharedDiamonds(delta, mailReceipt) {var __pi=__P.e(2523);try{
         if (delta > 0 && window.TwistedSpace?.blockingSideRewards()) return {ok:false};
         delta = Math.trunc(Number(delta) || 0);
         if (!delta) return { ok: true, diamonds: _readState().diamonds };
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2522);try{
             if (mailReceipt && st.lastMailReceipt === mailReceipt) return { diamonds: st.diamonds };
             let next = Math.floor(Number(st.diamonds) || 0) + delta;
             if (next < 0) return { commit: false, error: '龍之鑽石不足。' };
@@ -1942,22 +1942,22 @@
             st.diamonds = next;
             if (mailReceipt) st.lastMailReceipt = mailReceipt;
             return { diamonds: next };
-        });
+        }finally{__P.x(__pi)}});
         // The mail tab renders its own receipt. Rebuilding its parent market
         // here would replace the open sign-in tab before it reports success.
         if (result.ok && !mailReceipt) _rerenderPandora();
         return result;
-    }
+    }finally{__P.x(__pi)}}
 
-    function pandoraRestoreSharedDiamonds(amount) {
+    function pandoraRestoreSharedDiamonds(amount) {var __pi=__P.e(2525);try{
         let value = Math.max(0, Math.floor(Number(amount) || 0));
-        let result = _withStateLock(st => {
+        let result = _withStateLock(st => {var __pi=__P.e(2524);try{
             st.diamonds = value;
             return { diamonds: value };
-        });
+        }finally{__P.x(__pi)}});
         if (result.ok) _rerenderPandora();
         return result;
-    }
+    }finally{__P.x(__pi)}}
 
     window.wanderingBuyerSystemTick = wanderingBuyerSystemTick;
     window.pandoraUpdateWandererAlignment = pandoraUpdateWandererAlignment;
@@ -1990,20 +1990,20 @@
     window.pandoraGetSharedDiamonds = pandoraGetSharedDiamonds;
     window.pandoraAdjustSharedDiamonds = pandoraAdjustSharedDiamonds;
     window.pandoraRestoreSharedDiamonds = pandoraRestoreSharedDiamonds;
-    window.pandoraListWanderers = function () { return _readState().wanderers.filter(w => _wandererPresent(w)); };   // 🔌 加掛版補丁:唯讀清單（世界頻道外掛用）
+    window.pandoraListWanderers = function () {var __pi=__P.e(2526);try{ return _readState().wanderers.filter(w => _wandererPresent(w)); }finally{__P.x(__pi)}};   // 🔌 加掛版補丁:唯讀清單（世界頻道外掛用）
 
     setTimeout(wanderingBuyerSystemTick, 1500);
     setInterval(wanderingBuyerSystemTick, 30000);
     setInterval(pandoraRelicBindBoardCountdowns, 1000);
     setInterval(_pinExpiryWatch, 1000);   // 📌 v3.5.77 釘選中的叫賣者一到期就換下一位（只比對兩個數字·到期那一刻才真的重畫）
     try {
-        window.addEventListener('storage', e => {
+        window.addEventListener('storage', e => {var __pi=__P.e(2527);try{
             if (e && e.key === STORE_KEY) {
                 let st = _readState();
                 _refreshTownMapIfNeeded(_activeSignature(st.wanderers));
                 renderWanderBroadcastPins(st);   // 📌 v3.5.77 多開同步：另一個分頁互動/成交後，本頁釘選列一起遞補
                 st.wanderers.forEach(_announceWanderer);
             }
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

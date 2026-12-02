@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-reissueid.js — 換發身分證(重新發放所有角色的身分碼 enSeed)
  *
  * 解決什麼:
@@ -34,11 +34,11 @@
  * 優雅降級:核心函式/常數缺任何一個就安靜停用,不影響遊戲。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4388);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('reissueid')) return;
 
   // 核心常數優先取用(別自己寫死,上游改了才不會默默對不上);取不到才用已知預設值兜底
-  function core(name, fallback) { try { return eval(name); } catch (e) { return fallback; } }   // eslint-disable-line no-eval
+  function core(name, fallback) {var __pi=__P.e(4341);try{ try { return eval(name); } catch (e) { return fallback; } }finally{__P.x(__pi)}}   // eslint-disable-line no-eval
   var SAVE_PREFIX = 'lineage_idle_save_';
   var PET_ROSTER = core('PET_ROSTER_KEY', 'fb5_pet_roster');
   var CLAN_KEY = core('CLAN_STATE_KEY', 'fb5_clan_state_v1');
@@ -52,44 +52,44 @@
   //   (那兩者是 IIFE 內的區域宣告,外部取不到,只能照抄;上游改了這裡就搬不到,但只是留孤兒不會弄壞收益)。
   var OFFLINE_PREFIX = 'lineage_idle_offline_v1_';
   var OFFLINE_KINDS = ['checkpoint', 'claim', 'catchup'];
-  function offlineKey(kind, seed) { return OFFLINE_PREFIX + kind + '_' + encodeURIComponent(String(seed)); }
+  function offlineKey(kind, seed) {var __pi=__P.e(4342);try{ return OFFLINE_PREFIX + kind + '_' + encodeURIComponent(String(seed)); }finally{__P.x(__pi)}}
   // 🐉 安塔瑞斯「每日通關」自 v3.8.34 起改成逐參與者記錄,key 以身分(enSeed)組成——換發後對不上就等於當天可再通關一次。
   //   前綴取核心常數(取不到才用已知值);identity 組法必須與 js/05 antharasRoleRef 一致。
   var ANT_DAY_BASE = core('ANTHARAS_ROLE_DAY_KEY', 'fb5_antharas_role_clear_day_v2_');
-  function antDayKey(classic, identity) { return ANT_DAY_BASE + (classic ? 'classic_' : 'normal_') + encodeURIComponent(identity); }
+  function antDayKey(classic, identity) {var __pi=__P.e(4343);try{ return ANT_DAY_BASE + (classic ? 'classic_' : 'normal_') + encodeURIComponent(identity); }finally{__P.x(__pi)}}
   var CONFIRM_PHRASE = '換發身分證';          // 執行前要玩家手動打進去(擋手滑;同上游刪角要打角色名)
 
-  function slotMax() { return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : 16; }
+  function slotMax() {var __pi=__P.e(4344);try{ return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : 16; }finally{__P.x(__pi)}}
 
   // 舊檔沒有 enSeed 時核心的衍生式。⚠️ 必須與 js/13:1436 / js/13:342 / js/13:518 逐字相同,
   //   不同就會算出兩個指紋 → _roleSaveAllowed 永遠 false(上游在 js/13:339-341 有重話警告)。
-  function deriveSeed(p) {
+  function deriveSeed(p) {var __pi=__P.e(4345);try{
     return 'es' + _seedHash((p.name || '') + '|' + (p.cls || '') + '|lz').toString(36);
-  }
-  function newSeed() {
+  }finally{__P.x(__pi)}}
+  function newSeed() {var __pi=__P.e(4346);try{
     return 'es' + (typeof uid === 'function' ? uid() + uid()
       : Math.random().toString(36).slice(2, 11) + Math.random().toString(36).slice(2, 11));
-  }
-  function newEpoch() { return 're_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2); }
-  function petStamp() { return (typeof _petNowStamp === 'function') ? _petNowStamp() : Date.now(); }
+  }finally{__P.x(__pi)}}
+  function newEpoch() {var __pi=__P.e(4347);try{ return 're_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2); }finally{__P.x(__pi)}}
+  function petStamp() {var __pi=__P.e(4348);try{ return (typeof _petNowStamp === 'function') ? _petNowStamp() : Date.now(); }finally{__P.x(__pi)}}
 
   // 簽章包裝的三種資料(存檔/寵物名冊/血盟)讀寫格式一致:_lzSet(key, _saveWrap(JSON))
   //   簽章不符一律回 null → 呼叫端跳過不動它(絕不覆蓋讀不懂的資料)
-  function readWrapped(key) {
+  function readWrapped(key) {var __pi=__P.e(4349);try{
     var raw = _lzGet(key);
     if (raw == null) return null;
     var un = _saveUnwrap(raw);
     if (!un.ok) return null;
     try { return JSON.parse(un.payload); } catch (e) { return null; }
-  }
-  function writeWrapped(key, obj) { return !!_lzSet(key, _saveWrap(JSON.stringify(obj))); }
+  }finally{__P.x(__pi)}}
+  function writeWrapped(key, obj) {var __pi=__P.e(4350);try{ return !!_lzSet(key, _saveWrap(JSON.stringify(obj))); }finally{__P.x(__pi)}}
 
-  function esc(s) {
+  function esc(s) {var __pi=__P.e(4351);try{
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 掃描:每格現況與新碼(純唯讀,產生「打算怎麼換」的計畫) ────────────────────
-  function buildPlan() {
+  function buildPlan() {var __pi=__P.e(4352);try{
     var plan = [], seen = {};
     for (var s = 1; s <= slotMax(); s++) {
       var obj = readWrapped(SAVE_PREFIX + s);
@@ -104,11 +104,11 @@
     }
     plan.forEach(function (e) { e.dup = seen[e.oldSeed] > 1; });
     return plan;
-  }
+  }finally{__P.x(__pi)}}
 
   // 解除傭兵前把該傭兵未結算的累積經驗記入待領帳本(比照 js/06 _settleAllyExp 的紀錄格式)。
   //   useSeed = 來源角色「換發後的新碼」→ 來源角色下次載入即以新碼領到(換發已把它的存檔改成新碼)。
-  function settleAllyExp(ally, employerP, slotN, useSeed) {
+  function settleAllyExp(ally, employerP, slotN, useSeed) {var __pi=__P.e(4354);try{
     try {
       var banked = Math.floor((ally && ally._expGained) || 0);
       if (banked <= 0) return false;
@@ -118,28 +118,28 @@
         slot: String(ally._slot), cls: ally.cls, name: ally.name || '', enSeed: useSeed || ally.enSeed || '',
         exp: banked, ts: Date.now(), reason: 'dismiss', claimed: false
       };
-      var writeLedger = function () {
+      var writeLedger = function () {var __pi=__P.e(4353);try{
         var raw = _lzGet(MERC_KEY), list;
         try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
         if (!Array.isArray(list)) list = [];
         list.push(rec); _lzSet(MERC_KEY, JSON.stringify(list));
-      };
+      }finally{__P.x(__pi)}};
       if (typeof _mercLedgerLocked === 'function') { if (!_mercLedgerLocked(writeLedger)) writeLedger(); }
       else writeLedger();
       return true;
     } catch (e) { return false; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 換發本體 ──────────────────────────────────────────────────────────────
   //   回傳 {ok, steps:[...], error}。任何一步寫入失敗就 ok:false,呼叫端據此提示玩家。
-  function reissue(plan) {
+  function reissue(plan) {var __pi=__P.e(4375);try{
     var bySlot = {}, byOldSeed = {}, claim = {};
-    plan.forEach(function (e) {
+    plan.forEach(function (e) {var __pi=__P.e(4355);try{
       bySlot[String(e.slot)] = e;
       (byOldSeed[e.oldSeed] = byOldSeed[e.oldSeed] || []).push(e);
       // 一組舊碼被多格共用時,「單一份」的連帶資料(血盟成員記錄)只能給一格 → 給格號最小的
       if (!claim[e.oldSeed] || e.slot < claim[e.oldSeed].slot) claim[e.oldSeed] = e;
-    });
+    }finally{__P.x(__pi)}});
 
     var steps = [], fail = null, freedMercs = 0, settledExp = 0;
     function note(t) { steps.push(t); }
@@ -157,11 +157,11 @@
       //   撞號時同一組舊碼的設定複製給所有共用它的新碼(偏好值無害,寧可多留)。
       if (p.mercPrefs && typeof p.mercPrefs === 'object') {
         var np = {};
-        Object.keys(p.mercPrefs).forEach(function (k) {
+        Object.keys(p.mercPrefs).forEach(function (k) {var __pi=__P.e(4356);try{
           var group = byOldSeed[k];
           if (group) group.forEach(function (g) { np[g.newSeed] = p.mercPrefs[k]; });
           else np[k] = p.mercPrefs[k];
-        });
+        }finally{__P.x(__pi)}});
         p.mercPrefs = np;
       }
       // 🔓 解除所有招募中的傭兵:換發後各角色身分全部獨立,舊傭兵快照本就綁在舊身分關係上 → 清掉最乾淨,
@@ -169,28 +169,28 @@
       //   清前保住不吃虧:①各傭兵喝水/技能設定存進「來源新碼」下的 mercPrefs(重新招募即還原)
       //   ②累積經驗結算進待領帳本(用來源新碼→來源角色下次載入即領到)。
       if (Array.isArray(p.allies) && p.allies.length) {
-        p.allies.forEach(function (a) {
+        p.allies.forEach(function (a) {var __pi=__P.e(4358);try{
           if (!a) return;
           var asrc = bySlot[String(a._slot)];
           var srcNewSeed = asrc ? asrc.newSeed : (a.enSeed || '');   // 來源角色換發後的身分碼(不在計畫內=來源格空,退回舊碼·無害)
           if (srcNewSeed) {
             if (!p.mercPrefs || typeof p.mercPrefs !== 'object') p.mercPrefs = {};
             var pref = {};
-            MERC_PREF_KEYS.forEach(function (f) { if (a[f] !== undefined && a[f] !== null) pref[f] = a[f]; });
+            MERC_PREF_KEYS.forEach(function (f) {var __pi=__P.e(4357);try{ if (a[f] !== undefined && a[f] !== null) pref[f] = a[f]; }finally{__P.x(__pi)}});
             pref._autoBuff = (a._autoBuff && typeof a._autoBuff === 'object') ? JSON.parse(JSON.stringify(a._autoBuff)) : {};
             p.mercPrefs[srcNewSeed] = pref;   // 現行設定覆蓋上面 re-key 的舊值
           }
           if (settleAllyExp(a, p, e.slot, srcNewSeed)) settledExp++;
           freedMercs++;
-        });
+        }finally{__P.x(__pi)}});
         p.allies = [];
       }
       if (Array.isArray(p.mercLedgerOutbox)) {
-        p.mercLedgerOutbox.forEach(function (r) {
+        p.mercLedgerOutbox.forEach(function (r) {var __pi=__P.e(4359);try{
           if (!r) return;
           var src = bySlot[String(r.slot)];
           if (src && r.enSeed === src.oldSeed) r.enSeed = src.newSeed;
-        });
+        }finally{__P.x(__pi)}});
       }
       if (!writeWrapped(key, obj)) { fail = '第 ' + e.slot + ' 格寫入失敗(空間不足?),已中止'; break; }
       note('第 ' + e.slot + ' 格 ' + e.name + ' → ' + e.newSeed);
@@ -200,14 +200,14 @@
     // 1b) 傭兵已全部解除 → 清掉所有僱傭登記(受僱鎖的唯一資料源;殘留會讓「擔任傭兵」殘影/鎖定不散)。
     //     走 _lsGet/_lsRemove(與 js/06 同層·未壓縮);EMP_BASE 對不上只是清不到,不會弄壞任何東西。
     try {
-      ['normal', 'classic'].forEach(function (mode) {
+      ['normal', 'classic'].forEach(function (mode) {var __pi=__P.e(4360);try{
         var idxKey = EMP_BASE + mode;
         if (_lsGet(idxKey) != null) _lsRemove(idxKey);
         for (var bn = 1; bn <= slotMax(); bn++) {
           var bk = EMP_BASE + mode + '_leader_' + bn;
           if (_lsGet(bk) != null) _lsRemove(bk);
         }
-      });
+      }finally{__P.x(__pi)}});
     } catch (eb) {}
     if (freedMercs) note('解除全部招募中傭兵 ' + freedMercs + ' 名(斷開受僱糾纏·各角色可重新招募;設定已保留' + (settledExp ? '、' + settledExp + ' 筆待領經驗已結算' : '') + ')');
 
@@ -215,12 +215,12 @@
     //    outOwner 判不出歸屬時一律收回(outOwner=null)——留著指向舊碼會被每一格都判成
     //    「其他角色出戰中」,連放生鈕與收回鈕都不顯示(js/22:1212),那是救不回來的死結。
     var petMoved = 0, petFreed = 0;
-    [PET_ROSTER, PET_ROSTER + '_classic'].forEach(function (base) {
-      [base, base + '_bak'].forEach(function (k) {
+    [PET_ROSTER, PET_ROSTER + '_classic'].forEach(function (base) {var __pi=__P.e(4363);try{
+      [base, base + '_bak'].forEach(function (k) {var __pi=__P.e(4362);try{
         var arr = readWrapped(k);
         if (!Array.isArray(arr)) return;
         var touched = false;
-        arr.forEach(function (pet) {
+        arr.forEach(function (pet) {var __pi=__P.e(4361);try{
           if (!pet || !pet.outOwner) return;
           var src = bySlot[String(pet.outSlot)];
           if (src && pet.outOwner === 'char:' + src.oldSeed) {
@@ -228,10 +228,10 @@
           } else {
             pet.outOwner = null; pet.outSlot = null; pet.outV = petStamp(); touched = true; petFreed++;
           }
-        });
+        }finally{__P.x(__pi)}});
         if (touched && !writeWrapped(k, arr)) fail = fail || ('寵物名冊 ' + k + ' 寫入失敗');
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     if (fail) return { ok: false, error: fail, steps: steps };
     if (petMoved || petFreed) {
       note('寵物歸屬:' + petMoved + ' 隻改掛新身分' + (petFreed ? '、' + petFreed + ' 隻判不出歸屬已收回' : ''));
@@ -241,15 +241,15 @@
     var st = readWrapped(CLAN_KEY);
     if (st && st.members && typeof st.members === 'object') {
       var nm = {}, moved = 0;
-      Object.keys(st.members).forEach(function (id) {
+      Object.keys(st.members).forEach(function (id) {var __pi=__P.e(4364);try{
         var e2 = claim[id];
         if (e2) { nm[e2.newSeed] = st.members[id]; moved++; } else { nm[id] = st.members[id]; }
-      });
+      }finally{__P.x(__pi)}});
       st.members = nm;
-      ['normal', 'classic'].forEach(function (m) {
+      ['normal', 'classic'].forEach(function (m) {var __pi=__P.e(4365);try{
         var info = st.modes && st.modes[m];
         if (info && info.leaderId && claim[info.leaderId]) info.leaderId = claim[info.leaderId].newSeed;
-      });
+      }finally{__P.x(__pi)}});
       if (!writeWrapped(CLAN_KEY, st)) return { ok: false, error: '血盟資料寫入失敗', steps: steps };
       if (moved) note('血盟成員記錄:' + moved + ' 筆改掛新身分(貢獻度保留)');
     }
@@ -260,12 +260,12 @@
       if (raw) {
         var list = JSON.parse(raw), n = 0;
         if (Array.isArray(list)) {
-          list.forEach(function (r) {
+          list.forEach(function (r) {var __pi=__P.e(4366);try{
             if (!r) return;
             var src = bySlot[String(r.slot)];
             if (src && r.enSeed === src.oldSeed) { r.enSeed = src.newSeed; n++; }
-          });
-          var writeLedger = function () { _lzSet(MERC_KEY, JSON.stringify(list)); };
+          }finally{__P.x(__pi)}});
+          var writeLedger = function () {var __pi=__P.e(4367);try{ _lzSet(MERC_KEY, JSON.stringify(list)); }finally{__P.x(__pi)}};
           if (typeof _mercLedgerLocked === 'function') { if (!_mercLedgerLocked(writeLedger)) writeLedger(); }
           else writeLedger();
           if (n) note('傭兵待領經驗:' + n + ' 筆改掛新身分');
@@ -280,18 +280,18 @@
     //    checkpoint 帶著 awaySince/狩獵圖/每分鐘產出,給錯格會結算出別人的離線收益。
     try {
       var offMoved = 0, offDropped = 0;
-      Object.keys(byOldSeed).forEach(function (old) {
+      Object.keys(byOldSeed).forEach(function (old) {var __pi=__P.e(4369);try{
         var group = byOldSeed[old];
         var to = group.length === 1 ? group[0].newSeed : '';   // 唯一歸屬才搬,共用的一律丟棄
-        OFFLINE_KINDS.forEach(function (kind) {
+        OFFLINE_KINDS.forEach(function (kind) {var __pi=__P.e(4368);try{
           var from = offlineKey(kind, old);
           var raw = _lsGet(from);
           if (raw == null) return;
           if (!to) { _lsRemove(from); offDropped++; return; }
           // 先寫新的、確認成功才刪舊的:寫不進去就原封留著,寧可留孤兒也不要把資料弄丟
           if (_lsSet(offlineKey(kind, to), raw)) { _lsRemove(from); offMoved++; }
-        });
-      });
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
       if (offMoved || offDropped) {
         note('離線收益暫存:' + offMoved + ' 筆改掛新身分' + (offDropped ? '、' + offDropped + ' 筆判不出歸屬已清除' : ''));
       }
@@ -302,39 +302,39 @@
     //      舊檔沒 enSeed 時核心用 legacy 身分(legacy|格號|名字|職業),兩種都試著搬。
     try {
       var antMoved = 0, antGroups = {};
-      plan.forEach(function (e) {
+      plan.forEach(function (e) {var __pi=__P.e(4371);try{
         var olds = ['seed|' + e.oldSeed];
         if (!e.hadSeed) olds.push(['legacy', String(e.slot), e.name === '(未命名)' ? '' : e.name, e.cls].join('|'));
-        olds.forEach(function (idOld) {
+        olds.forEach(function (idOld) {var __pi=__P.e(4370);try{
           var from = antDayKey(e.classic, idOld);
           (antGroups[from] = antGroups[from] || []).push(antDayKey(e.classic, 'seed|' + e.newSeed));
-        });
-      });
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
       // 舊碼被多格共用時：那筆「今天已通關」原本就同時擋住這幾格 → 拆開後每一格都各留一份，
       //   不然沒拿到的那幾格今天就能再打一次（等於換發送一次通關）。
-      Object.keys(antGroups).forEach(function (from) {
+      Object.keys(antGroups).forEach(function (from) {var __pi=__P.e(4373);try{
         var raw = _lsGet(from);
         if (raw == null) return;
         var okAll = true;
-        antGroups[from].forEach(function (to) { if (_lsSet(to, raw)) antMoved++; else okAll = false; });
+        antGroups[from].forEach(function (to) {var __pi=__P.e(4372);try{ if (_lsSet(to, raw)) antMoved++; else okAll = false; }finally{__P.x(__pi)}});
         if (okAll) _lsRemove(from);   // 全部寫得進去才刪舊的,寧可留孤兒也不弄丟紀錄
-      });
+      }finally{__P.x(__pi)}});
       if (antMoved) note('安塔瑞斯每日通關紀錄:' + antMoved + ' 筆改掛新身分');
     } catch (e) { note('⚠️ 安塔瑞斯每日通關處理略過(' + (e.message || e) + '),不影響其他項'); }
 
     // 6) 對照表留檔(很小,事後查帳用)
     try {
-      var log = { at: Date.now(), map: plan.map(function (e) { return { slot: e.slot, from: e.oldSeed, to: e.newSeed }; }) };
+      var log = { at: Date.now(), map: plan.map(function (e) {var __pi=__P.e(4374);try{ return { slot: e.slot, from: e.oldSeed, to: e.newSeed }; }finally{__P.x(__pi)}}) };
       localStorage.setItem(REISSUE_LOG_KEY, JSON.stringify(log));
     } catch (e) {}
 
     return { ok: true, steps: steps };
-  }
+  }finally{__P.x(__pi)}}
 
   // ── UI ────────────────────────────────────────────────────────────────────
   var modal = null, layer = null;
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(4376);try{
     if (document.getElementById('m-rid-css')) return;
     var s = document.createElement('style');
     s.id = 'm-rid-css';
@@ -369,9 +369,9 @@
       '#m-rid-ul li{margin:4px 0;}'
     ].join('');
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function build() {
+  function build() {var __pi=__P.e(4377);try{
     injectCss();
     modal = document.createElement('div');
     modal.id = 'm-rid-modal';
@@ -385,12 +385,12 @@
     document.body.appendChild(modal);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.getElementById('m-rid-close').addEventListener('click', close);
-  }
+  }finally{__P.x(__pi)}}
 
-  function hide() { if (modal) modal.classList.remove('open'); layer = null; }
-  function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else hide(); }
+  function hide() {var __pi=__P.e(4378);try{ if (modal) modal.classList.remove('open'); layer = null; }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(4379);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else hide(); }finally{__P.x(__pi)}}
 
-  function open() {
+  function open() {var __pi=__P.e(4382);try{
     if (!modal) build();
     var body = document.getElementById('m-rid-body');
     var foot = document.getElementById('m-rid-foot');
@@ -416,11 +416,11 @@
     }
 
     var dupCount = plan.filter(function (e) { return e.dup; }).length;
-    var rows = plan.map(function (e) {
+    var rows = plan.map(function (e) {var __pi=__P.e(4380);try{
       return '<div class="m-rid-row"><span>第 ' + e.slot + ' 格　' + esc(e.name) + '</span>' +
         '<span class="m-rid-seed' + (e.dup ? ' m-rid-dup' : '') + '">' + esc(e.oldSeed) +
         (e.dup ? ' ⚠ 撞號' : '') + '</span></div>';
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
 
     body.innerHTML =
       '<div class="m-rid-stop"><b>🛑 大部分玩家用不到這個功能,也不需要用。</b><br>' +
@@ -480,28 +480,28 @@
     var agree = document.getElementById('m-rid-agree');
     var phrase = document.getElementById('m-rid-phrase');
     var go = document.getElementById('m-rid-go');
-    function sync() { go.disabled = !(agree.checked && phrase.value.trim() === CONFIRM_PHRASE); }
+    function sync() {var __pi=__P.e(4381);try{ go.disabled = !(agree.checked && phrase.value.trim() === CONFIRM_PHRASE); }finally{__P.x(__pi)}}
     agree.addEventListener('change', sync);
     phrase.addEventListener('input', sync);
     go.addEventListener('click', function () { confirmRun(plan); });
     show();
-  }
+  }finally{__P.x(__pi)}}
 
-  function show() {
+  function show() {var __pi=__P.e(4383);try{
     modal.classList.add('open');
     layer = window.AFK_UI ? AFK_UI.openLayer(hide) : null;   // 手機返回鍵 / ESC 可關
-  }
+  }finally{__P.x(__pi)}}
 
-  function confirmRun(plan) {
+  function confirmRun(plan) {var __pi=__P.e(4384);try{
     var msg = '即將把 ' + plan.length + ' 個角色全部換發新的身分碼,' +
       '每一格存檔都會被改寫。\n\n這個動作沒有復原鈕,做完只能靠你剛剛匯出的備份檔還原。\n\n確定要繼續嗎?';
     var run = function () { doRun(plan); };
     if (window.AFK_UI && AFK_UI.confirm) {
       AFK_UI.confirm({ title: '最後確認', message: msg, okText: '確定換發', cancelText: '再想想', danger: true, onOk: run });
     } else if (window.confirm(msg)) { run(); }
-  }
+  }finally{__P.x(__pi)}}
 
-  function doRun(plan) {
+  function doRun(plan) {var __pi=__P.e(4385);try{
     var body = document.getElementById('m-rid-body');
     var foot = document.getElementById('m-rid-foot');
     var r;
@@ -525,15 +525,15 @@
       foot.innerHTML = '<button id="m-rid-go">重新整理頁面</button>';
       document.getElementById('m-rid-go').addEventListener('click', function () { location.reload(); });
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 掛載 ──────────────────────────────────────────────────────────────────
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(4386);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
+  }finally{__P.x(__pi)}}
 
-  ready(function () {
+  ready(function () {var __pi=__P.e(4387);try{
     if (typeof _lzGet !== 'function' || typeof _lzSet !== 'function' ||
         typeof _saveWrap !== 'function' || typeof _saveUnwrap !== 'function' ||
         typeof _seedHash !== 'function') {
@@ -551,5 +551,5 @@
     //   不同,會實際改寫每一格存檔,不能長得像「點點看也沒差」。
     AFK_SETTINGS.add({ label: '🆔 換發身分證（進階·會改存檔）', onClick: open });
     console.log('[AFK-reissueid] hooks OK — 設定選單已加入「換發身分證」。');
-  });
-})();
+  }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}})();

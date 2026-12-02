@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-itemsearch.js — 背包(武器/防具/道具分頁)的「名稱搜尋」
  *
  * 作法:搜尋框放在 #tab-content-panel 層(分頁 div 的「外面」)——核心 renderTabs 只重建各分頁
@@ -11,13 +11,13 @@
  * 優雅降級:renderTabs 不存在就安靜停用。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6450);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('itemsearch')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   var q = '';   // 三分頁共用的查詢字串(單一事實來源;框是常駐節點,值也一直在)
   var TAB_IDS = ['tab-weapons', 'tab-armors', 'tab-items'];
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(6443);try{
     if (document.getElementById('afk-isearch-css')) return;
     var st = document.createElement('style');
     st.id = 'afk-isearch-css';
@@ -29,12 +29,12 @@
       '#afk-isearch input::placeholder{color:#64748b;}'
     ].join('\n');
     document.head.appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
   function norm(s) { return (s || '').toLowerCase(); }
 
   // 過濾「實際裝物品列的容器」的直接子元素:textContent 含關鍵字才顯示。
-  function filterTab(tabId) {
+  function filterTab(tabId) {var __pi=__P.e(6444);try{
     var tabDiv = document.getElementById(tabId);
     if (!tabDiv) return;
     var container = tabDiv.querySelector('.classic-inventory-viewport') || tabDiv;
@@ -46,21 +46,21 @@
       if (!kw || norm(el.textContent).indexOf(kw) >= 0) el.style.removeProperty('display');
       else el.style.setProperty('display', 'none', 'important');     // !important:蓋過條列式的 display:flex !important
     }
-  }
+  }finally{__P.x(__pi)}}
   function filterAll() { TAB_IDS.forEach(filterTab); }
 
   // 只在 武器/防具/道具 分頁顯示搜尋框
-  function syncVisible() {
+  function syncVisible() {var __pi=__P.e(6446);try{
     var box = document.getElementById('afk-isearch');
     if (!box) return;
-    var on = TAB_IDS.some(function (id) {
+    var on = TAB_IDS.some(function (id) {var __pi=__P.e(6445);try{
       var d = document.getElementById(id);
       return d && !d.classList.contains('hidden');
-    });
+    }finally{__P.x(__pi)}});
     box.classList.toggle('is-on', on);
-  }
+  }finally{__P.x(__pi)}}
 
-  function ensureBox() {
+  function ensureBox() {var __pi=__P.e(6447);try{
     if (document.getElementById('afk-isearch')) return true;
     var panel = document.getElementById('tab-content-panel');
     var anchor = document.getElementById(TAB_IDS[0]);
@@ -75,28 +75,28 @@
     panel.insertBefore(box, panel.firstElementChild);   // 分頁 div 外面:核心重繪不會碰到
     syncVisible();
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   if (typeof window.renderTabs === 'function' && !window.renderTabs.__afkISearch) {
     var _origTabs = window.renderTabs;
-    var wrapped = function () {
+    var wrapped = function () {var __pi=__P.e(6448);try{
       var r = _origTabs.apply(this, arguments);
       // 重建後的新列要重套目前的關鍵字。沒在搜尋(關鍵字空)時新列本來就全可見，
       // 整輪掃描純浪費——renderTabs 每次射箭/擊殺都會被呼叫，大背包一輪就是幾千次 style 操作。
       try { ensureBox(); if (norm(q.trim())) filterAll(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     wrapped.__afkISearch = true;
     window.renderTabs = wrapped;
   }
 
   if (typeof window.switchTab === 'function' && !window.switchTab.__afkISearch) {
     var _origSwitch = window.switchTab;
-    var wrappedSwitch = function () {
+    var wrappedSwitch = function () {var __pi=__P.e(6449);try{
       var r = _origSwitch.apply(this, arguments);
       try { ensureBox(); syncVisible(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     wrappedSwitch.__afkISearch = true;
     window.switchTab = wrappedSwitch;
   }
@@ -108,4 +108,4 @@
   } else {
     console.warn('[AFK-itemsearch] 找不到 renderTabs,名稱搜尋停用。');
   }
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-talent3.js — 第三套天賦「匣之」＋匣之聖衣、血魔聖衣、鐵聖衣的數值（Ping 2026-11-13 04:26～12:41 定案；設計稿 docs/talent3-design.md）
  *
  *   開放：極意的融會 ★3＋巔峰 1500 等（11-14 改）。點數：巔峰 1500 等以後每 4 等 1 點，最多 500 點（3500 等拿滿）；不到 1500 的人原本的配點全部退回。
@@ -13,33 +13,33 @@
  *   近似做法見 docs/formulas.md「匣之」。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19274);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'talent3', name: '第三套天賦「匣之」與匣之聖衣', group: '遊戲玩法', desc: '極意融會 ★3 後開放的第三套天賦（全部強化聖衣），以及匣之聖衣、血魔聖衣、鐵聖衣的數值' });
   if (T && !T.enabled('talent3')) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(19201);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var N = function (x) { return Number(x) || 0; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = function (s) {var __pi=__P.e(19203);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19202);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var G = function () { return W.LineageGrowth; };
   var now = function () { return Date.now(); };
   var T2 = function () { return W.LineageTalent2; };
 
   // ── 聖衣 ──
   var CA = function () { return W.AFK_CARD_ASCENSION; };
-  var clothOn = function (p) { var s = p && p.cardAscension; return s && s.clothOn ? s.clothOn : null; };
-  var clothRec = function (p, id) { var s = p && p.cardAscension; return s && s.cloth && s.cloth[id] || null; };
-  var wearing = function (p) {   // 聖衣變身中（不是碎裂、沒有封印）
+  var clothOn = function (p) {var __pi=__P.e(19204);try{ var s = p && p.cardAscension; return s && s.clothOn ? s.clothOn : null; }finally{__P.x(__pi)}};
+  var clothRec = function (p, id) {var __pi=__P.e(19205);try{ var s = p && p.cardAscension; return s && s.cloth && s.cloth[id] || null; }finally{__P.x(__pi)}};
+  var wearing = function (p) {var __pi=__P.e(19206);try{   // 聖衣變身中（不是碎裂、沒有封印）
     try { var A = CA(); if (!A || !p || p.classicMode) return false; var r = A.active(p); if (!r || r.tier !== 'samsara') return false; if (A.sealed && A.sealed(r.id, p)) return false; var c = clothRec(p, r.id); return !(c && (c.broken || c.recoveryPending)); } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   // 11-14：匣之改成「極意融會 ★3」而且「巔峰 1500 等」才開放
-  var pLv = function (p) { try { var g = G() && G().read(p); return g && g.paragon ? N(g.paragon.level) : -1; } catch (e) { return -1; } };   // 讀不到回 -1（不能當成 0 去退點）
-  var opened = function (p) { try { var t = T2() && T2().data(p); return !!(t && t.j >= 3) && pLv(p) >= OPEN_LV; } catch (e) { return false; } };
+  var pLv = function (p) {var __pi=__P.e(19207);try{ try { var g = G() && G().read(p); return g && g.paragon ? N(g.paragon.level) : -1; } catch (e) { return -1; } }finally{__P.x(__pi)}};   // 讀不到回 -1（不能當成 0 去退點）
+  var opened = function (p) {var __pi=__P.e(19208);try{ try { var t = T2() && T2().data(p); return !!(t && t.j >= 3) && pLv(p) >= OPEN_LV; } catch (e) { return false; } }finally{__P.x(__pi)}};
   W.__afkT3Opened = opened;   // 11-16：選擇變身的聖衣標籤用（匣之開啟後神聖衣／血魔／鐵聖衣都算匣之聖衣）
   // 穿著那件聖衣的等級：casket（匣之）／blood／iron／divine／null
-  var clothTier = function (p) {
+  var clothTier = function (p) {var __pi=__P.e(19209);try{
     var id = clothOn(p); if (!id) return null; var c = clothRec(p, id); if (!c || !c.ex) return null;
     if (opened(p)) return 'casket'; return c.special === 'blood' ? 'blood' : c.special === 'iron' ? 'iron' : 'divine';
-  };
+  }finally{__P.x(__pi)}};
   var TIER = { divine: { st: 100, res: 300, cd: 120, td: 0, tf: 0 }, blood: { st: 110, res: 300, cd: 130, td: 5, tf: 0 }, iron: { st: 110, res: 350, cd: 120, td: 0, tf: 5 }, casket: { st: 150, res: 400, cd: 200, td: 10, tf: 10 } };
 
   // ── 樹的資料 ──
@@ -92,21 +92,21 @@
     'soul+sanct+end': ['長城', '頭目戰中，每 15 秒回 5% HP', { cWall: 5 }],
     'burst+sanct+end': ['天譴', '每 20 秒，對頭目打出一次 500% 傷害', { cWrath: 500 }]
   };
-  var comboKey = function (o) { return o.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }).join('+'); };
+  var comboKey = function (o) {var __pi=__P.e(19211);try{ return o.slice().sort(function (a, b) {var __pi=__P.e(19210);try{ return ORDER.indexOf(a) - ORDER.indexOf(b); }finally{__P.x(__pi)}}).join('+'); }finally{__P.x(__pi)}};
 
   // ── 規則（同極意）──
-  var parse = function (id) { var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; };
+  var parse = function (id) {var __pi=__P.e(19212);try{ var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; }finally{__P.x(__pi)}};
   var fresh = function () { return { o: [], n: [], j: -1 }; };
-  var data = function (p) {
+  var data = function (p) {var __pi=__P.e(19213);try{
     p = p || P(); if (!p) return null; var t = p.afkTal3; if (!t || typeof t !== 'object' || !Array.isArray(t.o) || !Array.isArray(t.n)) t = p.afkTal3 = fresh(); if (t.j == null) t.j = -1;
     // 11-14 Ping 選 B：已經開了匣之、但巔峰不到 1500 的角色，匣之點數全部退回（清掉配點），到 1500 等再點
     var lv0 = pLv(p); if ((t.n.length || t.j >= 0) && lv0 >= 0 && lv0 < OPEN_LV) { t = p.afkTal3 = fresh(); try { if (typeof logSys === 'function') logSys('<span style="color:#f5e6b8">匣之改成巔峰 1500 等開放，你的匣之點數已經全部退回，到 1500 等再重新配點。</span>'); } catch (e) {} }
     return t;
-  };
-  var complete = function (t, d, s) { var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; };
-  var spent = function (t) { var s = 0; t.n.forEach(function (id) { var x = parse(id); s += x ? x.cost : 0; }); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; };
-  var earned = function (p) { try { return opened(p) ? Math.max(0, Math.min(MAXPTS, Math.floor((pLv(p) - OPEN_LV) / PER))) : 0; } catch (e) { return 0; } };
-  var canAdd = function (t, id) {
+  }finally{__P.x(__pi)}};
+  var complete = function (t, d, s) {var __pi=__P.e(19214);try{ var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; }finally{__P.x(__pi)}};
+  var spent = function (t) {var __pi=__P.e(19216);try{ var s = 0; t.n.forEach(function (id) {var __pi=__P.e(19215);try{ var x = parse(id); s += x ? x.cost : 0; }finally{__P.x(__pi)}}); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; }finally{__P.x(__pi)}};
+  var earned = function (p) {var __pi=__P.e(19217);try{ try { return opened(p) ? Math.max(0, Math.min(MAXPTS, Math.floor((pLv(p) - OPEN_LV) / PER))) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var canAdd = function (t, id) {var __pi=__P.e(19218);try{
     var x = parse(id); if (!x || t.n.indexOf(id) >= 0) return false;
     var pos = t.o.indexOf(x.d);
     if (pos < 0) { if (t.o.length >= 3 || (t.o.length && !complete(t, t.o[t.o.length - 1], 'K'))) return false; }
@@ -114,51 +114,51 @@
     if (x.i > 1 && t.n.indexOf(x.d + '.' + x.s + '.' + (x.i - 1)) < 0) return false;
     var pre = { N1: ['A'], N2: ['B'], N3: ['A', 'B', 'N1', 'N2'], K: ['N3'] }[x.s] || [];
     return pre.every(function (s) { return complete(t, x.d, s); });
-  };
-  var allK = function (t) { return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); };
-  var nodeEff = function (id) { var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; };
+  }finally{__P.x(__pi)}};
+  var allK = function (t) {var __pi=__P.e(19219);try{ return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); }finally{__P.x(__pi)}};
+  var nodeEff = function (id) {var __pi=__P.e(19220);try{ var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; }finally{__P.x(__pi)}};
   var sig = '', cache = {};
-  var effAll = function (p) {
+  var effAll = function (p) {var __pi=__P.e(19222);try{
     var t = data(p); if (!t || !t.n.length) return {};
     var s = t.n.join(',') + '|' + t.j + '|' + t.o.join(','); if (s === sig) return cache;
-    var e = {}; t.n.forEach(function (id) { var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; });
+    var e = {}; t.n.forEach(function (id) {var __pi=__P.e(19221);try{ var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; }finally{__P.x(__pi)}});
     if (e.starMat) { e.starPct = (e.starPct || 0) + e.starMat; delete e.starMat; }
     if (t.j >= 0 && allK(t)) { var c = COMBO[comboKey(t.o)]; if (c) { var m = STAR_MULT[t.j] * (typeof window.__afkFusionMult === 'function' ? (Number(window.__afkFusionMult()) || 1) : 1);   /* 12-02 巔峰頂點・萬象 */ for (var k2 in c[2]) e[k2] = (e[k2] || 0) + c[2][k2] * m; } if (t.j >= 3) e.finalDmg = (e.finalDmg || 0) + 2; }
     sig = s; cache = e; return e;
-  };
+  }finally{__P.x(__pi)}};
   // 實際生效：要開放、你自己、穿著聖衣
-  var eff = function (p) { p = p || P(); if (!p || p !== P() || p.classicMode || !opened(p) || !wearing(p)) return {}; return effAll(p); };
+  var eff = function (p) {var __pi=__P.e(19223);try{ p = p || P(); if (!p || p !== P() || p.classicMode || !opened(p) || !wearing(p)) return {}; return effAll(p); }finally{__P.x(__pi)}};
   var E = function (k, p) { return N(eff(p)[k]); };
 
   // ── 操作 ──
-  var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} };
-  var addNode = function (id) {
+  var save = function () {var __pi=__P.e(19224);try{ try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} }finally{__P.x(__pi)}};
+  var addNode = function (id) {var __pi=__P.e(19225);try{
     var p = P(), t = data(p); if (!p || !t) throw Error('沒有角色'); if (!opened(p)) throw Error('極意的融會 ★3、巔峰 1500 等開放');
     var x = parse(id); if (!x || !canAdd(t, id)) throw Error('還沒滿足前置節點'); if (spent(t) + x.cost > earned(p)) throw Error('匣之點數不夠');
     if (t.o.indexOf(x.d) < 0) t.o.push(x.d); t.n.push(id); sig = ''; save();
-  };
-  var starUp = function () { var p = P(), t = data(p); if (!allK(t)) throw Error('三系的核心都點了才能點融會'); if (t.j >= 3) throw Error('融會已經 ★3'); var c = STAR_COST[t.j + 1]; if (spent(t) + c > earned(p)) throw Error('匣之點數不夠（需要 ' + c + ' 點）'); t.j++; sig = ''; save(); };
-  var wash = function () { var p = P(), t = data(p); if (!t.n.length && t.j < 0) throw Error('匣之還沒有配點'); var g = G(); if (!g) throw Error('目前不能洗點'); return g.transaction('匣之洗點', function () { g.spendBlood(g.WASH || 50000); p.afkTal3 = fresh(); sig = ''; }); };
+  }finally{__P.x(__pi)}};
+  var starUp = function () {var __pi=__P.e(19226);try{ var p = P(), t = data(p); if (!allK(t)) throw Error('三系的核心都點了才能點融會'); if (t.j >= 3) throw Error('融會已經 ★3'); var c = STAR_COST[t.j + 1]; if (spent(t) + c > earned(p)) throw Error('匣之點數不夠（需要 ' + c + ' 點）'); t.j++; sig = ''; save(); }finally{__P.x(__pi)}};
+  var wash = function () {var __pi=__P.e(19228);try{ var p = P(), t = data(p); if (!t.n.length && t.j < 0) throw Error('匣之還沒有配點'); var g = G(); if (!g) throw Error('目前不能洗點'); return g.transaction('匣之洗點', function () {var __pi=__P.e(19227);try{ g.spendBlood(g.WASH || 50000); p.afkTal3 = fresh(); sig = ''; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // ── 畫面 ──
-  var fmtEff = function (e) { return Object.keys(e).map(function (k) { var L = LABEL[k]; if (!L) return ''; if (k === 'zodAlly') return L[0]; if (k === 'starMat') return '每星的效果 +1%'; return L[0] + ' ' + (L[2] ? '−' : '+') + e[k] + L[1]; }).filter(Boolean).join('、'); };
-  var nodeText = function (id) { var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); };
+  var fmtEff = function (e) {var __pi=__P.e(19230);try{ return Object.keys(e).map(function (k) {var __pi=__P.e(19229);try{ var L = LABEL[k]; if (!L) return ''; if (k === 'zodAlly') return L[0]; if (k === 'starMat') return '每星的效果 +1%'; return L[0] + ' ' + (L[2] ? '−' : '+') + e[k] + L[1]; }finally{__P.x(__pi)}}).filter(Boolean).join('、'); }finally{__P.x(__pi)}};
+  var nodeText = function (id) {var __pi=__P.e(19231);try{ var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); }finally{__P.x(__pi)}};
   var view = { dir: 'glory' };
   var TIERNAME = { divine: '神聖衣', blood: '血魔聖衣', iron: '鐵聖衣', casket: '匣之聖衣' };
   // 星圖（跟天賦一樣一圈；共用 LineageGrowthViews.constellation）
-  var xState = function (t, pts, used, op, id) { var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; };
-  var xReason = function (st) { return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; };
-  var xInspect = function (id) {
+  var xState = function (t, pts, used, op, id) {var __pi=__P.e(19232);try{ var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; }finally{__P.x(__pi)}};
+  var xReason = function (st) {var __pi=__P.e(19233);try{ return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; }finally{__P.x(__pi)}};
+  var xInspect = function (id) {var __pi=__P.e(19234);try{
     var p = P(), t = data(p); if (!p || !t) return ''; var x = parse(id); if (!x) return ''; var D = DIRS[x.d], st = xState(t, earned(p), spent(t), opened(P()), id);
     return '<span class="growth-eyebrow">' + D.name + ' · ' + (x.s === 'K' ? '核心' : x.s + ' · ' + x.i) + '</span><div class="growth-insignia" style="--branch:' + D.color + '"><span class="growth-emblem" style="background-image:url(assets/ui/growth-v5/tal3/tal3_icon_' + x.d + '.webp)"></span></div><h3>' + D.name + ' · ' + (x.s === 'K' ? '核心 K' : x.s + ' 節點 ' + x.i) + '</h3><p class="growth-effect">' + esc(nodeText(id)) + '</p><div class="growth-detail-cost"><span>點亮消耗</span><b>' + x.cost + ' 點</b></div><p class="growth-state ' + st + '">' + xReason(st) + '</p><div class="growth-inspect-rule">A／B 每顆 3 點、N1／N2 每顆 7 點<br>N3 每顆 10 點、核心 24 點<br>A → N1 · B → N2<br>四組全滿 → N3 → 核心<br>每系 154 點 · 三系核心後點融會<br>效果只在聖衣變身中有效</div>';
-  };
-  var xTree = function (t, pts, used, op) {
+  }finally{__P.x(__pi)}};
+  var xTree = function (t, pts, used, op) {var __pi=__P.e(19238);try{
     var V = W.LineageGrowthViews; if (!V || !V.constellation) return '';
-    return V.constellation({ cmd: 'ext:t3|', dirs: ORDER.map(function (d) { return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: 'assets/ui/growth-v5/tal3/tal3_icon_' + d + '.webp', bg: 'assets/ui/growth-v5/tal3/tal3_bg_' + d + '.webp' }; }), dir: view.dir, order: t.o,
-      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) { return xState(t, pts, used, op, id); }, desc: nodeText, inspect: xInspect, selected: view.sel,
-      coreLabel: function (d) { return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; } });
-  };
-  var render = function () {
+    return V.constellation({ cmd: 'ext:t3|', dirs: ORDER.map(function (d) {var __pi=__P.e(19235);try{ return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: 'assets/ui/growth-v5/tal3/tal3_icon_' + d + '.webp', bg: 'assets/ui/growth-v5/tal3/tal3_bg_' + d + '.webp' }; }finally{__P.x(__pi)}}), dir: view.dir, order: t.o,
+      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) {var __pi=__P.e(19236);try{ return xState(t, pts, used, op, id); }finally{__P.x(__pi)}}, desc: nodeText, inspect: xInspect, selected: view.sel,
+      coreLabel: function (d) {var __pi=__P.e(19237);try{ return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; }finally{__P.x(__pi)}} });
+  }finally{__P.x(__pi)}};
+  var render = function () {var __pi=__P.e(19239);try{
     var p = P(), t = data(p); if (!p || !t) return '';
     var op = opened(p), pts = earned(p), used = spent(t), tier = clothTier(p), w = wearing(p);
     var h = '<div class="growth-heading"><div><span class="growth-eyebrow">CASKET</span><h3>匣之</h3></div><div class="growth-balance"><b>' + Math.max(0, pts - used) + '</b><span>可用匣之點<small>已配置 ' + used + ' / ' + pts + '（最多 ' + MAXPTS + '）</small></span></div></div>';
@@ -172,21 +172,21 @@
     else { h += '<small>' + esc(ck[1]) + '</small><small>倍率：☆ ×1、★1 ×1.2、★2 ×1.8、★3 ×2（★3 另外最終傷害 +2%）；目前 ' + (t.j >= 0 ? '×' + STAR_MULT[t.j] : '未點') + '</small>'; var nx = t.j + 1, c2 = allK(t) && nx <= 3 && used + STAR_COST[nx] <= pts; if (nx <= 3) h += '<button type="button" class="growth-primary" data-growth="ext:t3|star|1" ' + (c2 ? '' : 'disabled') + '>' + (nx === 0 ? '點亮融會（3 點）' : '升到 ★' + nx + '（' + STAR_COST[nx] + ' 點）') + '</button>'; }
     h += '</div><div class="growth-bottom"><p class="growth-note">匣之的點數來自巔峰 1500 等以後的等級，跟極意分開配點、分開洗點。</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="ext:t3|wash|1">洗點（50,000 血龍鑽）</button></div></div>';
     return h;
-  };
-  var click = function (cmd, arg) { if (cmd === 'dir') { view.dir = arg; view.sel = arg + '.A.1'; return; } if (cmd === 'node') { view.sel = arg; var p0 = P(), t0 = data(p0); if (xState(t0, earned(p0), spent(t0), opened(P()), arg) === 'available') addNode(arg); return; } if (cmd === 'star') { starUp(); return; } if (cmd === 'wash') { if (!confirm('花 50,000 血龍鑽洗掉匣之目前的全部點數？\n點數會全部退還，讓你重新配一次。')) return; return wash(); } };
-  (W.LineageGrowthExtraTabs = W.LineageGrowthExtraTabs || {}).t3 = { name: '匣之', order: 4, visible: function () { var p = P(); return !!(p && !p.classicMode && opened(p)); }, view: render, click: click, inspect: xInspect };
+  }finally{__P.x(__pi)}};
+  var click = function (cmd, arg) {var __pi=__P.e(19240);try{ if (cmd === 'dir') { view.dir = arg; view.sel = arg + '.A.1'; return; } if (cmd === 'node') { view.sel = arg; var p0 = P(), t0 = data(p0); if (xState(t0, earned(p0), spent(t0), opened(P()), arg) === 'available') addNode(arg); return; } if (cmd === 'star') { starUp(); return; } if (cmd === 'wash') { if (!confirm('花 50,000 血龍鑽洗掉匣之目前的全部點數？\n點數會全部退還，讓你重新配一次。')) return; return wash(); } }finally{__P.x(__pi)}};
+  (W.LineageGrowthExtraTabs = W.LineageGrowthExtraTabs || {}).t3 = { name: '匣之', order: 4, visible: function () {var __pi=__P.e(19241);try{ var p = P(); return !!(p && !p.classicMode && opened(p)); }finally{__P.x(__pi)}}, view: render, click: click, inspect: xInspect };
 
   // ════════ 聖衣數值 ════════
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(19244);try{
       var r = oRe.apply(this, arguments);
       try {
         var p = P(), tier = p && !p.classicMode && clothTier(p); if (!tier || !p.d) return r;
         var base = TIER.divine, tg = TIER[tier], e = eff(p), pct = 1 + N(e.clothPct) / 100;
         var dSt = tg.st * pct - base.st + N(e.st), dRes = tg.res * pct - base.res + N(e.res), dCd = tg.cd * pct - base.cd + N(e.ccd);
-        if (dSt) ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) { if (typeof p.d[k] === 'number') p.d[k] += Math.round(dSt); });
-        if (dRes) ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + Math.round(dRes); });
+        if (dSt) ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) {var __pi=__P.e(19242);try{ if (typeof p.d[k] === 'number') p.d[k] += Math.round(dSt); }finally{__P.x(__pi)}});
+        if (dRes) ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) {var __pi=__P.e(19243);try{ p.d[k] = (p.d[k] || 0) + Math.round(dRes); }finally{__P.x(__pi)}});
         if (dCd) ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + dCd; });
         if (e.crit) { p.d.meleeCrit = N(p.d.meleeCrit) + e.crit; p.d.rangedCrit = N(p.d.rangedCrit) + e.crit; p.d.magicCrit = N(p.d.magicCrit) + e.crit; }
         var hp = N(e.hp); if (hp) p.mhp = Math.floor(N(p.mhp) * (1 + hp / 100));
@@ -194,29 +194,29 @@
         if (e.mpR) p.d.mpR = N(p.d.mpR) * (1 + e.mpR / 100);
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 真實傷害、真實減傷（跟巔峰相加，各自最多 25%）
-  var hookPct = function () {
+  var hookPct = function () {var __pi=__P.e(19246);try{
     var g = G(); if (!g || g.__afkT3Pct) return; var o = g.pct;
-    g.pct = function (p, k) { var v = o.apply(this, arguments); try { if ((k === 'trueDamage' || k === 'trueDefense') && p && p === P() && wearing(p)) { var tier = clothTier(p); if (tier) { var add = k === 'trueDamage' ? TIER[tier].td : TIER[tier].tf; if (add) v = Math.min(30, N(v) + add); } } } catch (e) {} return v; };
+    g.pct = function (p, k) {var __pi=__P.e(19245);try{ var v = o.apply(this, arguments); try { if ((k === 'trueDamage' || k === 'trueDefense') && p && p === P() && wearing(p)) { var tier = clothTier(p); if (tier) { var add = k === 'trueDamage' ? TIER[tier].td : TIER[tier].tf; if (add) v = Math.min(30, N(v) + add); } } } catch (e) {} return v; }finally{__P.x(__pi)}};
     g.__afkT3Pct = true;
-  };
+  }finally{__P.x(__pi)}};
   hookPct(); W.addEventListener('load', hookPct);
 
   // ════════ 天賦效果 ════════
-  var st = function (p) { return p._afkT3s || (p._afkT3s = { lowHealAt: 0, soulAt: 0, invulnUntil: 0, undyingUntil: 0, nextZ: 0, starBloodUntil: 0, burstAt: 0, burstArm: false, morphAt: 0, lastCloth: null, shieldAt: 0, war: [], fight: null, wallAt: 0, wrathAt: 0, kills: 0 }); };
+  var st = function (p) {var __pi=__P.e(19247);try{ return p._afkT3s || (p._afkT3s = { lowHealAt: 0, soulAt: 0, invulnUntil: 0, undyingUntil: 0, nextZ: 0, starBloodUntil: 0, burstAt: 0, burstArm: false, morphAt: 0, lastCloth: null, shieldAt: 0, war: [], fight: null, wallAt: 0, wrathAt: 0, kills: 0 }); }finally{__P.x(__pi)}};
   var mhp = function (p) { return Math.max(1, N(p.mhp)); };
-  var shieldOf = function (p, ratio, src) { try { var R = W.AFK_RELIC_RUNTIME; if (R && R.api && R.api.shield) R.api.shield(p, mhp(p) * ratio, { source: src, owner: p, duration: 8 }); } catch (e) {} };
-  var heal = function (a, ratio) { try { if (a === P()) a.hp = Math.min(mhp(a), N(a.hp) + Math.floor(mhp(a) * ratio)); else if (a && !a._downed && a.mhp) a.curHp = Math.min(N(a.mhp), N(a.curHp) + Math.floor(N(a.mhp) * ratio)); } catch (e) {} };
-  var allies = function (p) { return GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed; }); };
-  var bossNow = function () { try { return (mapState.mobs || []).filter(function (x) { return x && x.boss && x.curHp > 0 && !x._dead; })[0] || null; } catch (e) { return null; } };
-  var stars = function (p) { var id = clothOn(p), s = p.cardAscension; return id && s && s.clothStars ? N(s.clothStars[id]) : 0; };
-  var finalMob = function (m) { return !!(m && (m._afkFinal || m._afkApostle)); };
+  var shieldOf = function (p, ratio, src) {var __pi=__P.e(19248);try{ try { var R = W.AFK_RELIC_RUNTIME; if (R && R.api && R.api.shield) R.api.shield(p, mhp(p) * ratio, { source: src, owner: p, duration: 8 }); } catch (e) {} }finally{__P.x(__pi)}};
+  var heal = function (a, ratio) {var __pi=__P.e(19249);try{ try { if (a === P()) a.hp = Math.min(mhp(a), N(a.hp) + Math.floor(mhp(a) * ratio)); else if (a && !a._downed && a.mhp) a.curHp = Math.min(N(a.mhp), N(a.curHp) + Math.floor(N(a.mhp) * ratio)); } catch (e) {} }finally{__P.x(__pi)}};
+  var allies = function (p) {var __pi=__P.e(19250);try{ return GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed; }); }finally{__P.x(__pi)}};
+  var bossNow = function () {var __pi=__P.e(19252);try{ try { return (mapState.mobs || []).filter(function (x) {var __pi=__P.e(19251);try{ return x && x.boss && x.curHp > 0 && !x._dead; }finally{__P.x(__pi)}})[0] || null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var stars = function (p) {var __pi=__P.e(19253);try{ var id = clothOn(p), s = p.cardAscension; return id && s && s.clothStars ? N(s.clothStars[id]) : 0; }finally{__P.x(__pi)}};
+  var finalMob = function (m) {var __pi=__P.e(19254);try{ return !!(m && (m._afkFinal || m._afkApostle)); }finally{__P.x(__pi)}};
   var casting = 0, attacking = 0;
 
   // 星座能力觸發（造成的傷害比原本多出來的部分）
-  var zodiacTrig = function (p, target, extra, e) {
+  var zodiacTrig = function (p, target, extra, e) {var __pi=__P.e(19256);try{
     var S = st(p);
     if (e.zodMp) p.mp = Math.min(N(p.mmp), N(p.mp) + Math.floor(N(p.mmp) * e.zodMp / 100));
     if (e.zodAlly) allies(p).forEach(function (a) { heal(a, .01); });
@@ -225,20 +225,20 @@
     if (e.cShieldZ) shieldOf(p, e.cShieldZ / 100, 'talent3-starshield');
     if (e.cStarBlood) S.starBloodUntil = now() + 10000;
     if (e.cShelter) { heal(p, e.cShelter / 100); allies(p).forEach(function (a) { heal(a, e.cShelter / 100); }); }
-    if (e.cRing && G()) { var amt = Math.floor(extra * e.cRing / 100); if (amt > 0) (mapState.mobs || []).slice().forEach(function (m) { if (m && m !== target && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, amt, 'magic'); }); }
-  };
+    if (e.cRing && G()) { var amt = Math.floor(extra * e.cRing / 100); if (amt > 0) (mapState.mobs || []).slice().forEach(function (m) {var __pi=__P.e(19255);try{ if (m && m !== target && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, amt, 'magic'); }finally{__P.x(__pi)}}); }
+  }finally{__P.x(__pi)}};
 
   // 星座能力（afk-card-combat 的獅子、天蠍、水瓶、雙子這類改變這一下傷害的）觸發時呼叫：多出來的部分 ×(1＋zodV%)
-  W.__afkZodiacProc = function (actor, target, base, v, z) {
+  W.__afkZodiacProc = function (actor, target, base, v, z) {var __pi=__P.e(19257);try{
     try { var p = P(); if (!p || actor !== p) return v; var e = eff(p); if (!Object.keys(e).length) return v;
       var zv = N(e.zodV) + (target && target.boss ? N(e.cZodBoss) : 0); if (zv && v > base) v = base + (v - base) * (1 + zv / 100);
       zodiacTrig(p, target, Math.max(0, v - base), e); } catch (er) {}
     return v;
-  };
-  var hookDamage = function () {
+  }finally{__P.x(__pi)}};
+  var hookDamage = function () {var __pi=__P.e(19259);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.__afkT3) return;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(19258);try{
       var p = P(), e = (p && actor === p) ? eff(p) : null, active = e && Object.keys(e).length;
       var r = o.apply(this, arguments);
       try {
@@ -265,17 +265,17 @@
         if (lee && !p.dead) p.hp = Math.min(mhp(p), N(p.hp) + Math.floor(r * lee / 100));
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     C.__afkT3 = true;
-  };
+  }finally{__P.x(__pi)}};
   hookDamage(); W.addEventListener('load', hookDamage);
 
   // 一般攻擊、施法旗標；星爆 K；施法回 MP
-  if (typeof W.playerAttack === 'function') { var oAtk = W.playerAttack; W.playerAttack = function () { attacking++; try { var p = P(), e = p && eff(p); if (e && e.burstK && now() >= st(p).burstAt) { st(p).burstAt = now() + 20000; st(p).burstArm = true; } return oAtk.apply(this, arguments); } finally { attacking--; } }; }
-  if (typeof W.castSkill === 'function') { var oCast = W.castSkill; W.castSkill = function () { casting++; try { return oCast.apply(this, arguments); } finally { casting--; } }; }
-  var hookEvent = function () {
+  if (typeof W.playerAttack === 'function') { var oAtk = W.playerAttack; W.playerAttack = function () {var __pi=__P.e(19260);try{ attacking++; try { var p = P(), e = p && eff(p); if (e && e.burstK && now() >= st(p).burstAt) { st(p).burstAt = now() + 20000; st(p).burstArm = true; } return oAtk.apply(this, arguments); } finally { attacking--; } }finally{__P.x(__pi)}}; }
+  if (typeof W.castSkill === 'function') { var oCast = W.castSkill; W.castSkill = function () {var __pi=__P.e(19261);try{ casting++; try { return oCast.apply(this, arguments); } finally { casting--; } }finally{__P.x(__pi)}}; }
+  var hookEvent = function () {var __pi=__P.e(19265);try{
     var g = G(); if (!g || g.__afkT3Ev) return; var o = g.event;
-    g.event = function (name, c) {
+    g.event = function (name, c) {var __pi=__P.e(19264);try{
       var r = o.apply(this, arguments);
       try {
         var p = P(); if (!p || !c) return r;
@@ -285,19 +285,19 @@
         if (name === 'beforeHit' && t && c.critical && t.boss && e.cKingCrit) c.damage *= 1 + e.cKingCrit / 100;
         if (name === 'afterHit' && t) {
           var dmg = N(c.actualDamage || c.damage);
-          if (c.critical && e.starburst && Math.random() * 100 < e.starburst && G()) (mapState.mobs || []).slice().forEach(function (m) { if (m && m !== t && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, dmg, 'magic'); });
+          if (c.critical && e.starburst && Math.random() * 100 < e.starburst && G()) (mapState.mobs || []).slice().forEach(function (m) {var __pi=__P.e(19262);try{ if (m && m !== t && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, dmg, 'magic'); }finally{__P.x(__pi)}});
           if (c.critical && e.cLightArmor && Math.random() < .05) shieldOf(p, e.cLightArmor / 100, 'talent3-lightarmor');
-          if (S.burstArm && G()) { S.burstArm = false; (mapState.mobs || []).slice().forEach(function (m) { if (m && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, dmg * 3, 'magic'); }); }
+          if (S.burstArm && G()) { S.burstArm = false; (mapState.mobs || []).slice().forEach(function (m) {var __pi=__P.e(19263);try{ if (m && m.curHp > 0 && !m._dead) G().secondaryHit(p, m, dmg * 3, 'magic'); }finally{__P.x(__pi)}}); }
         }
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     g.__afkT3Ev = true;
-  };
+  }finally{__P.x(__pi)}};
   hookEvent(); W.addEventListener('load', hookEvent);
 
   // 受到的傷害
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {var __pi=__P.e(19266);try{
     var p = P(); if (!p || !ent) return 1; var e = eff(p); if (!Object.keys(e).length) return 1;
     var cut = 0; if (e.sanctK) cut += e.sanctK;   // 聖域 K：全隊
     if (ent === p) {
@@ -306,12 +306,12 @@
       if (mob && mob.boss) { cut += N(e.bossDef) + N(e.cGold); if (finalMob(mob)) cut += N(e.finalDr); }
     }
     return Math.max(0, 1 - cut / 100);
-  });
+  }finally{__P.x(__pi)}});
   var oCrit = W.__afkEnemyCritDef;
-  W.__afkEnemyCritDef = function (ent) { var v = typeof oCrit === 'function' ? N(oCrit(ent)) : 0; try { if (ent === P()) v += E('critDef', ent); } catch (e) {} return v; };
-  var hookTaken = function () {
+  W.__afkEnemyCritDef = function (ent) {var __pi=__P.e(19267);try{ var v = typeof oCrit === 'function' ? N(oCrit(ent)) : 0; try { if (ent === P()) v += E('critDef', ent); } catch (e) {} return v; }finally{__P.x(__pi)}};
+  var hookTaken = function () {var __pi=__P.e(19269);try{
     var o = W.__afkTaken; if (typeof o !== 'function' || W.__afkT3Taken) return; W.__afkT3Taken = true;
-    W.__afkTaken = function (ent) {
+    W.__afkTaken = function (ent) {var __pi=__P.e(19268);try{
       var v = o.apply(this, arguments);
       try {
         var p = P(); if (!(v > 0) || ent !== p) return v; var e = eff(p); if (!Object.keys(e).length) return v; var S = st(p);
@@ -321,19 +321,19 @@
         if (e.lowHeal && (hp - v) / mhp(p) < .3 && now() >= S.lowHealAt) { S.lowHealAt = now() + 60000; setTimeout(function () { heal(p, e.lowHeal / 100); }, 0); }
       } catch (er) {}
       return v;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookTaken(); W.addEventListener('load', hookTaken);
 
   // 護盾量
-  var hookShield = function () { var R = W.AFK_RELIC_RUNTIME; if (!R || !R.api || typeof R.api.shield !== 'function' || R.api.__afkT3) return; var o = R.api.shield; R.api.shield = function (actor, amount, opt) { try { var x; if (actor === P() && (x = E('shield'))) amount = amount * (1 + x / 100); } catch (e) {} return o.call(this, actor, amount, opt); }; R.api.__afkT3 = true; };
+  var hookShield = function () {var __pi=__P.e(19271);try{ var R = W.AFK_RELIC_RUNTIME; if (!R || !R.api || typeof R.api.shield !== 'function' || R.api.__afkT3) return; var o = R.api.shield; R.api.shield = function (actor, amount, opt) {var __pi=__P.e(19270);try{ try { var x; if (actor === P() && (x = E('shield'))) amount = amount * (1 + x / 100); } catch (e) {} return o.call(this, actor, amount, opt); }finally{__P.x(__pi)}}; R.api.__afkT3 = true; }finally{__P.x(__pi)}};
   hookShield(); W.addEventListener('load', hookShield);
 
   // 擊殺：回 HP、戰魂
-  if (typeof W.killMob === 'function') { var oKill = W.killMob; W.killMob = function (i) { try { var p = P(), e = p && eff(p); if (e && Object.keys(e).length) { if (e.killHeal) heal(p, e.killHeal / 100); if (e.cWarSoul) { var S = st(p); S.war = S.war.filter(function (t) { return t > now(); }); S.war.push(now() + 5000); } } } catch (er) {} return oKill.apply(this, arguments); }; }
+  if (typeof W.killMob === 'function') { var oKill = W.killMob; W.killMob = function (i) {var __pi=__P.e(19272);try{ try { var p = P(), e = p && eff(p); if (e && Object.keys(e).length) { if (e.killHeal) heal(p, e.killHeal / 100); if (e.cWarSoul) { var S = st(p); S.war = S.war.filter(function (t) { return t > now(); }); S.war.push(now() + 5000); } } } catch (er) {} return oKill.apply(this, arguments); }finally{__P.x(__pi)}}; }
 
   // 每秒：變身偵測（變身瞬間全隊回 HP、變身後 10 秒）、每 30 秒護盾、不朽、長城、天譴
-  setInterval(function () {
+  setInterval(function () {var __pi=__P.e(19273);try{
     try {
       var p = P(); if (!p || p.dead || typeof state === 'undefined' || !state.running) return; var S = st(p), w = wearing(p), cur = w ? clothOn(p) : null;
       if (cur && cur !== S.lastCloth) { S.morphAt = now(); var e0 = eff(p); if (e0.morphHeal) { heal(p, e0.morphHeal / 100); allies(p).forEach(function (a) { heal(a, e0.morphHeal / 100); }); } }
@@ -344,7 +344,7 @@
       if (b && e.cWall && now() - S.wallAt >= 15000) { S.wallAt = now(); heal(p, e.cWall / 100); }
       if (b && e.cWrath && now() - S.wrathAt >= 20000 && G()) { S.wrathAt = now(); var atk = Math.max(1, N(p.d && (p.d.meleeDmg || p.d.magicDmg || p.d.rangedDmg))) * 10; G().secondaryHit(p, b, Math.floor(atk * e.cWrath / 100), 'magic'); }
     } catch (er) {}
-  }, 1000);
+  }finally{__P.x(__pi)}}, 1000);
 
   W.LineageTalent3 = { DIRS: DIRS, COMBO: COMBO, data: data, eff: eff, effAll: effAll, spent: spent, earned: earned, opened: opened, wearing: wearing, clothTier: clothTier, TIER: TIER, canAdd: canAdd, addNode: addNode, starUp: starUp, wash: wash, comboKey: comboKey, nodeText: nodeText, MAXPTS: MAXPTS };
-})();
+}finally{__P.x(__pi)}})();

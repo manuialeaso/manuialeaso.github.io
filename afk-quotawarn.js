@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-quotawarn.js — 存檔空間快滿時在首頁顯示警告(防玩家角色/倉庫默默消失)
  *
  * 背景:瀏覽器給每個網站的 localStorage 只有約 5MB。上游改版持續新增儲存項目
@@ -16,7 +16,7 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-quotawarn.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4297);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -29,7 +29,7 @@
   var WARN_PCT = 80;                 // 超過這個百分比才警告
   var CAP_CHARS = 5 * 1024 * 1024;   // 配額參考上限(與 afk-storage 檢查存檔大小同一套;實測此引擎約 520 萬字元)
 
-  function usagePct() {
+  function usagePct() {var __pi=__P.e(4294);try{
     var total = 0;
     try {
       for (var k in localStorage) {
@@ -40,9 +40,9 @@
       }
     } catch (e) { return 0; }
     return total / CAP_CHARS * 100;
-  }
+  }finally{__P.x(__pi)}}
 
-  function ensureBanner(pct) {
+  function ensureBanner(pct) {var __pi=__P.e(4295);try{
     var menu = document.getElementById('main-menu');
     if (!menu) return;
     var el = document.getElementById('afk-quotawarn');
@@ -60,18 +60,18 @@
       + '<br><b>先試這個</b>：到「⚙ 設定 → 檢查存檔大小」看看，若有很多<b>未壓縮</b>的存檔，'
       + '就到左上角<b>🎚️ 外掛</b>打開<b>「存檔即時壓縮」</b>，佔用能縮到約 1/10（代價是每次存檔會多花一點時間壓縮）。'
       + '<br><span style="color:#fca5a5;">還是不夠的話，再<b>刪掉幾個不玩的角色</b>釋放空間（想留下的角色可先在選角畫面點「匯出進度」存成備份檔）。</span>';
-  }
+  }finally{__P.x(__pi)}}
 
   // 只在首頁可見時計算(全掃 localStorage 有成本);每次「回到首頁」重算一次
   var _wasVisible = false;
-  function tick() {
+  function tick() {var __pi=__P.e(4296);try{
     var menu = document.getElementById('main-menu');
     var visible = !!menu && !menu.classList.contains('hidden');
     if (visible && !_wasVisible) ensureBanner(usagePct());
     _wasVisible = visible;
-  }
+  }finally{__P.x(__pi)}}
   tick();
   setInterval(function () { if (!document.hidden) tick(); }, 1000);   // 背景分頁看不到首頁,跳過
 
   console.log('[AFK-quotawarn] hooks OK — 存檔空間超過 ' + WARN_PCT + '% 時首頁會顯示警告。');
-})();
+}finally{__P.x(__pi)}})();

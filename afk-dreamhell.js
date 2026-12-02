@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dreamhell.js — 席琳夢域鏡模式（玩家 2026-10-21 指定）
  *
  * 開啟方式：跟席琳世界一樣，到席琳神殿向席琳祈禱（第三個選項）；開啟後套用到所有地圖。
@@ -35,7 +35,7 @@
  * 核心掛點：補丁 18（掉落 ×8、結晶 ×5、出怪 −3 秒、phys 免疫）；其餘包 applySherineBuff／killMob／tick／席琳祈禱介面。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3424);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('dreamhell')) return;
   if (typeof DB === 'undefined' || typeof window.applySherineBuff !== 'function' || typeof window.killMob !== 'function') {
@@ -67,76 +67,76 @@
     afk_asc_stone_acc: { n: '昇華支配強化石(飾品)', c: 'text-fuchsia-300', d: '浸透支配意志的強化石，能讓飾品心甘情願地臣服。在哈瑪大師對遺物飾品做昇華支配 +1～+5 時使用：不需要其他材料、必定成功。' },
     afk_asc_shard: { n: '昇華支配碎片', c: 'text-fuchsia-200', d: '強化石碎裂後殘留的意志，仍在尋找可以支配的東西。白金卡收集全滿後，席琳夢域鏡每殺一隻 0.1% 掉落。100 個可在哈瑪大師換一顆自選的昇華支配強化石。' }
   };
-  Object.keys(ITEMS).forEach(function (id) {
+  Object.keys(ITEMS).forEach(function (id) {var __pi=__P.e(3357);try{
     if (DB.items[id]) return;
     var x = ITEMS[id];
     DB.items[id] = { n: x.n, type: 'etc', p: 0, c: x.c, noUse: true, gachaWeight: 0, d: x.d, img: 'assets/icons/items/' + x.n + '.png' };   // 圖示：scratchpad mkicons.py 產生（缺圖時遊戲本身會退回預設圖）
-  });
+  }finally{__P.x(__pi)}});
   var CONTEMPT = ['afk_contempt_earth', 'afk_contempt_water', 'afk_contempt_wind', 'afk_contempt_fire'];
   // 刻著四大龍紋章的鑰匙，據說能打開「境界盡頭」的門。四大龍副本（侵蝕安塔瑞斯、破滅法利昂、災厄林德拜爾、深淵巴拉卡斯）地圖（目前只有安塔瑞斯；法利昂／巴拉卡斯／林德拜爾做好後加進來）
   var CORRUPT_MAPS = ['antharas_nest_1', 'antharas_nest_2', 'antharas_nest_3', 'antharas_lair'];
   window.__afkCorruptDragonMaps = CORRUPT_MAPS;
 
-  var dreamOn = function () { return !!(typeof player !== 'undefined' && player && player.sherineDream && player.sherineMad); };
+  var dreamOn = function () {var __pi=__P.e(3358);try{ return !!(typeof player !== 'undefined' && player && player.sherineDream && player.sherineMad); }finally{__P.x(__pi)}};
 
   // ── 出怪時套用 ──
-  var scaleAtk = function (o, k) {
+  var scaleAtk = function (o, k) {var __pi=__P.e(3359);try{
     if (!o) return o;
     if (Array.isArray(o.dmg) && o.dmg.length >= 2) o.dmg = [Math.max(1, Math.round(o.dmg[0] * k)), o.dmg[1]];
     if (typeof o.db === 'number') o.db = Math.round(o.db * k);
     return o;
-  };
-  var scaleDot = function (sk, k) {
+  }finally{__P.x(__pi)}};
+  var scaleDot = function (sk, k) {var __pi=__P.e(3360);try{
     if (!sk) return;
     if (typeof sk.d === 'number' && sk.type && /poison|burn|scald|bleed/.test(sk.type)) sk.d = Math.round(sk.d * k);
     if (sk.sec && typeof sk.sec.d === 'number') sk.sec.d = Math.round(sk.sec.d * k);
-  };
+  }finally{__P.x(__pi)}};
   var ANT_STAGE = { ant_antharas_eroded: 1, ant_antharas_fury: 2, ant_antharas_mad: 3, ant_antharas_s4: 4, ant_antharas_s5: 5, ant_antharas_s6: 6, ant_antharas_s7: 7 };
   var stageByName = null;
-  var dragonStage = function (m) {
+  var dragonStage = function (m) {var __pi=__P.e(3363);try{
     if (!m) return 0;
     if (!stageByName) {
       stageByName = {};
-      Object.keys(DB.mobs).forEach(function (id) { var k = ANT_STAGE[id] || (function () { var mm = /^cr_[a-z]+_d([1-7])$/.exec(id); return mm ? Number(mm[1]) : 0; })(); if (k && DB.mobs[id] && DB.mobs[id].n) stageByName[DB.mobs[id].n] = k; });
+      Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(3362);try{ var k = ANT_STAGE[id] || (function () {var __pi=__P.e(3361);try{ var mm = /^cr_[a-z]+_d([1-7])$/.exec(id); return mm ? Number(mm[1]) : 0; }finally{__P.x(__pi)}})(); if (k && DB.mobs[id] && DB.mobs[id].n) stageByName[DB.mobs[id].n] = k; }finally{__P.x(__pi)}});
     }
     return stageByName[m.n] || 0;
-  };
+  }finally{__P.x(__pi)}};
   // ── 夢域怪物的迴避（玩家 2026-11-03）：+20%；打的角色面板命中 ≥ 800 → +18%。__afkDreamEvaReduce 可再往下扣（之後的裝備用） ──
   var DREAM_EVA = 20, EVA_HIT = 800, EVA_HIT_CUT = 2;
   if (typeof window.__afkDreamEvaReduce !== 'function') window.__afkDreamEvaReduce = function () { return 0; };
-  var panelHitOf = function (a) {
+  var panelHitOf = function (a) {var __pi=__P.e(3364);try{
     var d = a && a.d; if (!d) return 0;
     var e = a.eq && a.eq.wpn, w = e && DB.items[e.id], r = !!(w && (w.isBow || w.ranged));
     return (Number(r ? d.rangedHit : d.meleeHit) || 0) + (Number(d.extraHit) || 0);
-  };
-  var dreamEvaFor = function (a, m) {
+  }finally{__P.x(__pi)}};
+  var dreamEvaFor = function (a, m) {var __pi=__P.e(3365);try{
     if (!m || !m._dreamEva) return 0;
     var v = m._dreamEva - (panelHitOf(a) >= EVA_HIT ? EVA_HIT_CUT : 0);
     try { v -= Number(window.__afkDreamEvaReduce(a, m)) || 0; } catch (e) {}
     return Math.max(0, Math.min(m._dreamEva, v));
-  };
+  }finally{__P.x(__pi)}};
   // 攻擊當下把目標的迴避換成「對這個角色」的值，打完還原（只有 playerAttack／allyAttackOnce 會讀怪物迴避）
-  var withEva = function (a, fn, self, args) {
+  var withEva = function (a, fn, self, args) {var __pi=__P.e(3366);try{
     var t = null; try { t = typeof getTarget === 'function' ? getTarget() : mapState.mobs[mapState.targetIdx]; } catch (e) {}
     if (!t || !t._dreamEva || t._dead) return fn.apply(self, args);
     var cut = t._dreamEva - dreamEvaFor(a, t);
     if (!(cut > 0)) return fn.apply(self, args);
     t.er = (t.er || 0) - cut;
     try { return fn.apply(self, args); } finally { t.er = (t.er || 0) + cut; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.playerAttack === 'function') {
     var oPA = window.playerAttack;
-    window.playerAttack = function () { return withEva(typeof player !== 'undefined' ? player : null, oPA, this, arguments); };
+    window.playerAttack = function () {var __pi=__P.e(3367);try{ return withEva(typeof player !== 'undefined' ? player : null, oPA, this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('playerAttack = window.playerAttack'); } catch (e) {}
   }
   if (typeof window.allyAttackOnce === 'function') {
     var oAA = window.allyAttackOnce;
-    window.allyAttackOnce = function (ally) { return withEva(ally, oAA, this, arguments); };
+    window.allyAttackOnce = function (ally) {var __pi=__P.e(3368);try{ return withEva(ally, oAA, this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('allyAttackOnce = window.allyAttackOnce'); } catch (e) {}
   }
   window.__afkDreamEva = { BASE: DREAM_EVA, HIT: EVA_HIT, CUT: EVA_HIT_CUT, evaFor: dreamEvaFor, panelHit: panelHitOf };
 
-  function applyDream(m) {
+  function applyDream(m) {var __pi=__P.e(3370);try{
     if (!m || m._dream || !m._sherine) return;
     var boss = !!m.boss;
     m._dream = true;
@@ -156,13 +156,13 @@
     var dotMult = window.TwistedSpace?.here() ? 5 * TwistedSpace.X.dmg : 5;
     if (Array.isArray(m.dmg)) m.dmg = m.dmg.slice();
     scaleAtk(m, k);
-    Object.keys(m).forEach(function (f) {
+    Object.keys(m).forEach(function (f) {var __pi=__P.e(3369);try{
       if (/^mag\d*$/.test(f) && m[f] && typeof m[f] === 'object') {
         m[f] = JSON.parse(JSON.stringify(m[f]));
         scaleAtk(m[f], k);
         scaleDot(m[f], dotMult);
       }
-    });
+    }finally{__P.x(__pi)}});
     if (m.onHitPoison && typeof m.onHitPoison === 'object') { m.onHitPoison = JSON.parse(JSON.stringify(m.onHitPoison)); if (typeof m.onHitPoison.d === 'number') m.onHitPoison.d = Math.round(m.onHitPoison.d * dotMult); }
     // 隨時狂暴（吉爾塔斯：命中與傷害 ×1.2）
     m.rageHpPct = 1.01; m.rageHitMult = Math.max(Number(m.rageHitMult) || 1, 1.2); m.rageDmgMult = Math.max(Number(m.rageDmgMult) || 1, 1.2);
@@ -177,62 +177,62 @@
       // （60 級以上小怪的夢域反射已於 2026-10-24 依玩家要求關閉）
     }
     m._dreamRegen = boss ? 0 : (m.regenHp ? 100 : 500);
-  }
+  }finally{__P.x(__pi)}}
   var oBuff = window.applySherineBuff;
-  window.applySherineBuff = function (idx) {
+  window.applySherineBuff = function (idx) {var __pi=__P.e(3371);try{
     var r = oBuff.apply(this, arguments);
     try { if (dreamOn()) { applyDream(mapState.mobs[idx]); if (window.TwistedSpace?.here()) TwistedSpace.scale(mapState.mobs[idx]); } } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   // 恩賜每次刷新的 1%：席琳夢域鏡全部已是恩賜，不再重複 ×10
   if (typeof window.applySherineGrace === 'function') {
     var oGrace = window.applySherineGrace;
-    window.applySherineGrace = function () { if (dreamOn()) return; return oGrace.apply(this, arguments); };
+    window.applySherineGrace = function () {var __pi=__P.e(3372);try{ if (dreamOn()) return; return oGrace.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 場上怪物上限：最多 3 隻；有王的時候場上只有王（玩家 2026-10-21 指定）──
-  var reborn = function () { try { return !!(player && player.rebirth > 0); } catch (e) { return false; } };
+  var reborn = function () {var __pi=__P.e(3373);try{ try { return !!(player && player.rebirth > 0); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 王登場先給全隊一波真實傷害：最大 HP 10%；傳送控制戒指找來的王 15%
   //   玩家 2026-10-24：不分是否轉生，席琳夢域鏡的王每次登場都算（原本只有轉生者）
   // 扭亂時空的登場傷害使用同一個最大 HP 下限。
-  var bossEntryBlast = function (nm, pct, floor) {
+  var bossEntryBlast = function (nm, pct, floor) {var __pi=__P.e(3378);try{
     pct = pct || 0.1;
-    var cut = function (cur, mx) { var d = Math.max(1, Math.floor(mx * pct)); if (floor) d = Math.min(d, Math.max(0, Math.floor(cur - mx * floor))); return d; };
+    var cut = function (cur, mx) {var __pi=__P.e(3374);try{ var d = Math.max(1, Math.floor(mx * pct)); if (floor) d = Math.min(d, Math.max(0, Math.floor(cur - mx * floor))); return d; }finally{__P.x(__pi)}};
     try {
       var hit = [];
       if (!player.dead) {
         var d0 = cut(player.hp, player.mhp || 1); player.hp -= d0; hit.push('你 ' + d0);
         if (player.hp <= 0 && typeof killPlayer === 'function') killPlayer();
       }
-      GiranPartyView.combatAllies().forEach(function (x) {
+      GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(3375);try{
         if (!x || x._downed || !(x.curHp > 0)) return;
         var d = cut(x.curHp, x.mhp || x.curHp || 1); x.curHp -= d; hit.push((x._allyName || '傭兵') + ' ' + d);
         if (x.curHp <= 0) { x.curHp = 0; x._downed = true; x._reviveCd = 150; }
-      });
+      }finally{__P.x(__pi)}});
       // 寵物
       try {
-        (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) {
+        (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) {var __pi=__P.e(3376);try{
           if (!pt || pt._downed || !(pt.hp > 0)) return;
           var mh = typeof petMhpEff === 'function' ? petMhpEff(pt) : (pt.mhp || pt.hp);
           var d = cut(pt.hp, mh); pt.hp -= d; hit.push('寵物' + pt.form + ' ' + d);
           if (pt.hp <= 0 && typeof _petDown === 'function') _petDown(pt, nm.n + '降臨的衝擊');
-        });
+        }finally{__P.x(__pi)}});
         if (typeof petMarkDirty === 'function') petMarkDirty();
       } catch (e) {}
       // 召喚物（召喚術／造屍術／屬性精靈）
       try {
-        (player.summonsV2 || []).forEach(function (sm) {
+        (player.summonsV2 || []).forEach(function (sm) {var __pi=__P.e(3377);try{
           if (!sm || sm._downed || !(sm.hp > 0)) return;
           var d = cut(sm.hp, sm.mhp || sm.hp); sm.hp -= d; hit.push('召喚' + sm.form + ' ' + d);
           if (sm.hp <= 0) { sm.hp = 0; sm._downed = true; sm._diedAt = Date.now(); }
-        });
+        }finally{__P.x(__pi)}});
         if (!state.ff && typeof renderSummonPanel === 'function') renderSummonPanel();
       } catch (e) {}
       if (!state.ff) logCombat('<span class="text-fuchsia-300 font-bold">' + nm.n + ' 降臨的衝擊席捲全隊' + (pct > 0.1 ? '（被傳送控制戒指引來，怒意更盛）' : '') + '。</span>最大 HP ' + Math.round(pct * 100) + '% 真實傷害（' + hit.join('、') + '）', 'enemy');
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 不管用什麼方式出場（自然出怪、傳送控制戒指、王房、變身成下一階…），只要場上出現沒放過衝擊的王就放一次
-  var scanBossEntry = function () {
+  var scanBossEntry = function () {var __pi=__P.e(3379);try{
     try {
       // 11-30 Ping：GD之子的期待——每隻王出場扣全隊最大 HP 10%、暈 3 秒，連續出場最多扣到剩 50%（取代這裡原本的裂痕出場衝擊）
       if (window.TwistedSpace && TwistedSpace.gdHere && TwistedSpace.gdHere()) {
@@ -267,57 +267,57 @@
       }
       if (any && ring) mapState._afkRingBoss = false;   // 戒指引來的那一波（可能 3 隻同時）都算 15%
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.doMobTransform === 'function') {   // 變身當下就算登場（同一 tick 連續變身也每階各打一次）
     var oTf = window.doMobTransform;
-    window.doMobTransform = function () { var r = oTf.apply(this, arguments); if (dreamOn()) scanBossEntry(); return r; };
+    window.doMobTransform = function () {var __pi=__P.e(3380);try{ var r = oTf.apply(this, arguments); if (dreamOn()) scanBossEntry(); return r; }finally{__P.x(__pi)}};
   }
   if (typeof window.tick === 'function') {
     var oTickE = window.tick;
-    window.tick = function () { var r = oTickE.apply(this, arguments); if (dreamOn() || (window.TwistedSpace && TwistedSpace.gdHere && TwistedSpace.gdHere())) scanBossEntry(); return r; };
+    window.tick = function () {var __pi=__P.e(3381);try{ var r = oTickE.apply(this, arguments); if (dreamOn() || (window.TwistedSpace && TwistedSpace.gdHere && TwistedSpace.gdHere())) scanBossEntry(); return r; }finally{__P.x(__pi)}};
   }
   if (typeof window.doTeleport === 'function') {   // 傳送控制戒指：記下「下一波王是戒指引來的」（換地圖或傳送沒戒指就清掉）
     var oTp = window.doTeleport;
-    window.doTeleport = function (forceBoss) { var r = oTp.apply(this, arguments); try { mapState._afkRingBoss = !!forceBoss; } catch (e) {} return r; };
+    window.doTeleport = function (forceBoss) {var __pi=__P.e(3382);try{ var r = oTp.apply(this, arguments); try { mapState._afkRingBoss = !!forceBoss; } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   if (typeof window.changeMap === 'function') {
     var oCmR = window.changeMap;
-    window.changeMap = function () { try { mapState._afkRingBoss = false; } catch (e) {} return oCmR.apply(this, arguments); };
+    window.changeMap = function () {var __pi=__P.e(3383);try{ try { mapState._afkRingBoss = false; } catch (e) {} return oCmR.apply(this, arguments); }finally{__P.x(__pi)}};
   }
-  var siege = function () { try { return typeof isSiegeArea === 'function' && isSiegeArea(mapState.current); } catch (e) { return false; } };
+  var siege = function () {var __pi=__P.e(3384);try{ try { return typeof isSiegeArea === 'function' && isSiegeArea(mapState.current); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // ── 場上規則（2026-10-22 改）──
   //   ‧傲慢之塔（舊 100 樓、支配者傲慢之塔）與時空裂痕（含暗夢星迴）：不限制，照一般出怪
   //   ‧副本（四軍王之室等王房、四大龍副本）：維持舊規則（未轉生：最多 3 隻、有王只剩王；轉生：5 格）
   //   ‧其他地區：場上的王保持 1 隻；用傳送控制戒指找來的王一次出 3 隻同名王
   //     未轉生：最多 3 隻、有王只剩王、王在場不再出怪；轉生：5 格、王在場照樣出小怪
-  var curMap = function () { try { return String(mapState.current || ''); } catch (e) { return ''; } };
-  var exemptArea = function () {
+  var curMap = function () {var __pi=__P.e(3385);try{ try { return String(mapState.current || ''); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  var exemptArea = function () {var __pi=__P.e(3386);try{
     var c = curMap();
     try { if (state.riftRun || state.dreamStar || state.prideClimb) return true; } catch (e) {}
     return c.indexOf('pride_') === 0 || c === 'town_pride' || c.indexOf('dom_tower_') === 0;
-  };
-  var instanceArea = function () {
+  }finally{__P.x(__pi)}};
+  var instanceArea = function () {var __pi=__P.e(3387);try{
     var c = curMap();
     try { if (typeof KING_ROOMS !== 'undefined' && KING_ROOMS[c]) return true; } catch (e) {}
     try { if (typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[c]) return true; } catch (e) {}
     try { if (state.antharas) return true; } catch (e) {}
     return false;
-  };
+  }finally{__P.x(__pi)}};
   var noMultiBoss = false;   // 內部用：讓核心這一次出怪不能再抽到第二隻王
   if (typeof window.backSlotsActive === 'function') {
     var oBack = window.backSlotsActive;
-    window.backSlotsActive = function () {
+    window.backSlotsActive = function () {var __pi=__P.e(3388);try{
       if (noMultiBoss) return false;
       if (dreamOn() && !siege() && !reborn() && !exemptArea() && !(typeof window.__afkHostileCall === 'function' && window.__afkHostileCall())) return false;   // 敵對血盟呼朋引伴時開滿 5 格（afk-castlewar）
       return oBack.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.spawnMob === 'function') {
     var oSpawn = window.spawnMob;
-    var live = function (m) { return m && !m._dead && m.curHp > 0; };
-    var bossIdOf = function (m) { var ks = Object.keys(DB.mobs); for (var i = 0; i < ks.length; i++) { var b = DB.mobs[ks[i]]; if (b && b.boss && b.n === m.n) return ks[i]; } return null; };
+    var live = function (m) {var __pi=__P.e(3389);try{ return m && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}};
+    var bossIdOf = function (m) {var __pi=__P.e(3390);try{ var ks = Object.keys(DB.mobs); for (var i = 0; i < ks.length; i++) { var b = DB.mobs[ks[i]]; if (b && b.boss && b.n === m.n) return ks[i]; } return null; }finally{__P.x(__pi)}};
     // 傳送控制戒指：同名王再補 2 隻（總共 3 隻）
-    var cloneBoss = function (nm, idx) {
+    var cloneBoss = function (nm, idx) {var __pi=__P.e(3391);try{
       var bid = bossIdOf(nm), base = bid && DB.mobs[bid]; if (!base) return 0;
       var ms = mapState.mobs, slots = backSlotsActive() ? 5 : 3, want = 2, made = 0, order = [];
       for (var j = 0; j < slots; j++) if (j !== idx && !live(ms[j])) order.push(j);
@@ -332,20 +332,20 @@
       }
       if (made) { try { logSys('<span class="text-fuchsia-300">戒指的符文一閃，' + (made + 1) + ' 隻' + nm.n + '自夢魘中同時現身。</span>'); } catch (e) {} if (!state.ff) { try { renderMobs(); } catch (e) {} } }
       return made;
-    };
-    var dualRoom = function () {   // 雙頭目祭壇（底比斯、提卡爾）：兩位神本來就要同時在場（玩家 2026-10-30：剛進場兩隻，之後只剩一隻）
+    }finally{__P.x(__pi)}};
+    var dualRoom = function () {var __pi=__P.e(3392);try{   // 雙頭目祭壇（底比斯、提卡爾）：兩位神本來就要同時在場（玩家 2026-10-30：剛進場兩隻，之後只剩一隻）
       try { var kr = typeof KING_ROOMS !== 'undefined' && KING_ROOMS[curMap()]; return !!(kr && kr.dual); } catch (e) { return false; }
-    };
-    var oldRule = function (idx, args) {   // 副本：舊規則
+    }finally{__P.x(__pi)}};
+    var oldRule = function (idx, args) {var __pi=__P.e(3394);try{   // 副本：舊規則
       if (reborn()) { var r0 = oSpawn.apply(null, args); scanBossEntry(); return r0; }
       if (dualRoom() && (idx === 0 || idx === 1)) return oSpawn.apply(null, args);   // 祭壇的兩個頭目格不受「王在場不再出怪」限制
       if (typeof window.__afkWantHostile === 'function' && window.__afkWantHostile(idx)) return oSpawn.apply(null, args);
       var ms = mapState.mobs;
-      if (ms.some(function (m, j) { return j !== idx && live(m) && m.boss; })) return;
+      if (ms.some(function (m, j) {var __pi=__P.e(3393);try{ return j !== idx && live(m) && m.boss; }finally{__P.x(__pi)}})) return;
       if (ms.filter(function (m, j) { return j !== idx && live(m); }).length >= 3) return;
       var r = oSpawn.apply(null, args); clearForBoss(idx); return r;
-    };
-    var clearForBoss = function (idx) {   // 未轉生：王出現時其他小怪離場
+    }finally{__P.x(__pi)}};
+    var clearForBoss = function (idx) {var __pi=__P.e(3395);try{   // 未轉生：王出現時其他小怪離場
       var ms = mapState.mobs, nm = ms[idx];
       if (!nm || !nm.boss) return;
       var gone = 0;
@@ -355,14 +355,14 @@
         try { logSys('<span class="text-fuchsia-300">' + nm.n + ' 降臨，周遭的魔物畏懼地四散奔逃。（席琳夢域鏡：王在場時只有王）</span>'); } catch (e) {}
         if (!state.ff) { try { renderMobs(); } catch (e) {} }
       }
-    };
-    window.spawnMob = function (idx) {
+    }finally{__P.x(__pi)}};
+    window.spawnMob = function (idx) {var __pi=__P.e(3397);try{
       var args = arguments;
       if (!dreamOn() || siege() || window.TwistedSpace?.here()) return oSpawn.apply(this, args);
       if (exemptArea()) { var re = oSpawn.apply(this, args); if (reborn()) scanBossEntry(); return re; }
       if (instanceArea()) return oldRule(idx, args);
       var ms = mapState.mobs, ring = !!mapState.forceBoss;
-      var bossLive = ms.some(function (m, j) { return j !== idx && live(m) && m.boss; });
+      var bossLive = ms.some(function (m, j) {var __pi=__P.e(3396);try{ return j !== idx && live(m) && m.boss; }finally{__P.x(__pi)}});
       if (!reborn()) {
         if (typeof window.__afkWantHostile === 'function' && window.__afkWantHostile(idx)) return oSpawn.apply(this, args);   // 宣戰：王在場也會出敵對血盟 NPC（afk-castlewar）
         if (bossLive) return;                                                                   // 王在場：不再出怪
@@ -378,7 +378,7 @@
       }
       if (reborn()) scanBossEntry();
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 席琳夢域鏡的小怪不反彈（玩家 2026-10-24：就算 1 秒也會秒殺人 → 全部關閉）──
@@ -387,32 +387,32 @@
   //   例外：傳送控制戒指的王出場時給其他怪物的 1 秒物理魔法反彈（afk-dreamboss，玩家 2026-10-30 19:09）照常反彈。
   if (typeof window.reflectWallOnDamage === 'function') {
     var oRW = window.reflectWallOnDamage;
-    window.reflectWallOnDamage = function (mob) {
+    window.reflectWallOnDamage = function (mob) {var __pi=__P.e(3398);try{
       var w = mob && mob._reflectWall;
       if (w && !w.block && !w.afkDb && !mob.boss && dreamOn()) {   // afkDb＝夢域鏡頭目強化：傳送控制戒指的王出場給的 1 秒反彈（玩家 2026-10-30 19:09 指定，照常反彈）
         mob._reflectWall = null;
         try { return oRW.apply(this, arguments); } finally { if (!mob._reflectWall) mob._reflectWall = w; }
       }
       return oRW.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 出怪等待 −3 秒 ──
-  window.__afkSpawnDelayAdj = function (delay) {
+  window.__afkSpawnDelayAdj = function (delay) {var __pi=__P.e(3399);try{
     if (!dreamOn()) return delay;
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(mapState.current)) return delay; } catch (e) {}
     return Math.max(5, delay - 30);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 回血：每秒一次 ──
   if (typeof window.tick === 'function') {
     var oTick = window.tick;
-    window.tick = function () {
+    window.tick = function () {var __pi=__P.e(3400);try{
       try { return oTick.apply(this, arguments); }
       finally { regen(); }
-    };
+    }finally{__P.x(__pi)}};
     var lastRegen = -1;
-    var regen = function () {
+    var regen = function () {var __pi=__P.e(3401);try{
       try {
         if (state.ticks === lastRegen) return;   // tick 提早返回（例如玩家倒地）時 ticks 不會前進 → 同一個 tick 只回一次血
         lastRegen = state.ticks;
@@ -425,41 +425,41 @@
           }
         }
       } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 席琳夢域鏡：所有王 5% 機率發動看破——這一下對玩家的傷害 ×2（任何傷害都算，只有一下；玩家 2026-10-24）──
   var insightDepth = 0;
-  var snapTeam = function () { var a = [[player, player.hp]]; GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed) a.push([x, x.curHp]); }); return a; };
-  ['enemyPhysicalAttack', 'enemyAttackAlly', 'applyMobMagic', 'applyMobMagicToAlly'].forEach(function (fn) {
+  var snapTeam = function () {var __pi=__P.e(3403);try{ var a = [[player, player.hp]]; GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(3402);try{ if (x && !x._downed) a.push([x, x.curHp]); }finally{__P.x(__pi)}}); return a; }finally{__P.x(__pi)}};
+  ['enemyPhysicalAttack', 'enemyAttackAlly', 'applyMobMagic', 'applyMobMagicToAlly'].forEach(function (fn) {var __pi=__P.e(3406);try{
     var o = window[fn]; if (typeof o !== 'function') return;
-    window[fn] = function (mob) {
+    window[fn] = function (mob) {var __pi=__P.e(3405);try{
       if (insightDepth > 0 || !mob || !mob.boss || !mob._dream || !dreamOn() || Math.random() >= 0.05) return o.apply(this, arguments);
       var snap = snapTeam(), r; insightDepth++;
       try { r = o.apply(this, arguments); } finally { insightDepth--; }
       try {
         var hitAny = false;
-        snap.forEach(function (row) {
+        snap.forEach(function (row) {var __pi=__P.e(3404);try{
           var e = row[0], lost = row[1] - (e === player ? player.hp : e.curHp); if (!(lost > 0)) return;
           hitAny = true;
           if (e === player) { player.hp -= lost; if (player.hp <= 0 && typeof killPlayer === 'function') killPlayer(); }
           else { e.curHp -= lost; if (e.curHp <= 0) { e.curHp = 0; e._downed = true; e._reviveCd = 150; } }
-        });
+        }finally{__P.x(__pi)}});
         if (hitAny && !state.ff) logCombat('<span class="font-bold" style="color:#f472b6;">【看破】</span>' + mob.n + ' 看穿了你們的破綻，這一擊的傷害加倍。', 'enemy');
       } catch (e) {}
       return r;
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
   // ── 擊殺：50% 祝福（2026-10-28：原本 100%）、龍鑽、新掉落 ──
   var dreamKill = 0;
   if (typeof window.rollAffixesNew === 'function') {
     var oRollD = window.rollAffixesNew;
-    window.rollAffixesNew = function () { var r = oRollD.apply(this, arguments); try { if (dreamKill > 0 && r && r.bless !== true && r.bless !== 'cursed' && Math.random() < 0.5) r.bless = true; } catch (e) {} return r; };
+    window.rollAffixesNew = function () {var __pi=__P.e(3407);try{ var r = oRollD.apply(this, arguments); try { if (dreamKill > 0 && r && r.bless !== true && r.bless !== 'cursed' && Math.random() < 0.5) r.bless = true; } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
-  var addDia = function (n) { try { if (typeof window.pandoraAdjustSharedDiamonds === 'function') return !!(window.pandoraAdjustSharedDiamonds(n) || {}).ok; } catch (e) {} return false; };
+  var addDia = function (n) {var __pi=__P.e(3408);try{ try { if (typeof window.pandoraAdjustSharedDiamonds === 'function') return !!(window.pandoraAdjustSharedDiamonds(n) || {}).ok; } catch (e) {} return false; }finally{__P.x(__pi)}};
   var oKill = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(3409);try{
     var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
     var dream = !!(m && m._dream && !m._dead);
     if (dream) dreamKill++;   // 每件裝備各自 50% 祝福
@@ -501,10 +501,10 @@
       }
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 席琳祈禱：第三個選項 ──
-  var toggleDream = function () {
+  var toggleDream = function () {var __pi=__P.e(3410);try{
     if ((player.lv || 1) < 80) { logSys('<span class="text-red-400">你的力量尚淺（需 Lv80），席琳對你的祈禱置若罔聞。</span>'); return; }
     player.sherineDream = !player.sherineDream;
     if (player.sherineDream) { player.sherineMad = true; player.sherineWorld = false; }
@@ -515,15 +515,15 @@
     try { saveGame(); } catch (e) {}
     try { renderMobs(); } catch (e) {}
     var el = document.getElementById('interaction-content'); if (el) { try { renderSherinePray(el); } catch (e) {} }
-  };
+  }finally{__P.x(__pi)}};
   window.toggleSherineDream = toggleDream;
-  ['toggleSherineWorld', 'toggleSherineMad'].forEach(function (fn) {
+  ['toggleSherineWorld', 'toggleSherineMad'].forEach(function (fn) {var __pi=__P.e(3412);try{
     var o = window[fn]; if (typeof o !== 'function') return;
-    window[fn] = function () { var r = o.apply(this, arguments); try { if (!player.sherineMad) player.sherineDream = false; } catch (e) {} try { var el = document.getElementById('interaction-content'); if (el && document.getElementById('afk-dream-card')) renderSherinePray(el); } catch (e) {} return r; };
-  });
+    window[fn] = function () {var __pi=__P.e(3411);try{ var r = o.apply(this, arguments); try { if (!player.sherineMad) player.sherineDream = false; } catch (e) {} try { var el = document.getElementById('interaction-content'); if (el && document.getElementById('afk-dream-card')) renderSherinePray(el); } catch (e) {} return r; }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   if (typeof window.renderSherinePray === 'function') {
     var oPray = window.renderSherinePray;
-    window.renderSherinePray = function (div) {
+    window.renderSherinePray = function (div) {var __pi=__P.e(3413);try{
       var r = oPray.apply(this, arguments);
       try {
         var on = dreamOn(), lvOk = (player.lv || 1) >= 80;
@@ -538,11 +538,11 @@
           + '" ' + (!lvOk ? 'disabled' : '') + ' onclick="toggleSherineDream()">' + (!lvOk ? '等級不足（需 Lv80）' : (on ? '🙏 祈禱：關閉席琳夢域鏡' : '🌙 祈禱：開啟席琳夢域鏡')) + '</button>');
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 畫面主題：席琳夢域鏡改黑金色（玩家 2026-10-26；原本沿用瘋狂席琳的猩紅色）──
-  (function () {
+  (function () {var __pi=__P.e(3418);try{
     var css = document.createElement('style'); css.id = 'afk-dream-theme';
     css.textContent =
       'body.sherine-dream,body.game-bg-dim.sherine-dream{background-image:linear-gradient(rgba(10,8,3,.9),rgba(2,2,1,.96)),url("assets/background/background.webp")}' +
@@ -553,21 +553,21 @@
       'body.sherine-dream #battle-view.has-bg .mob-target,body.sherine-dream #battle-view.has-bg .mob-target.active{background:transparent!important;border-color:transparent!important;box-shadow:none}' +
       'body.sherine-dream #m-status .ms-sherine.ms-sherine-mad{color:#fde68a;text-shadow:0 0 7px rgba(234,179,8,.9)}';
     (document.head || document.documentElement).appendChild(css);
-    var sync = function () { try { document.body.classList.toggle('sherine-dream', dreamOn() && document.body.classList.contains('sherine-mad')); } catch (e) {} };
-    if (typeof window.applySherineTheme === 'function') { var oTheme = window.applySherineTheme; window.applySherineTheme = function () { var r = oTheme.apply(this, arguments); sync(); return r; }; }
-    if (typeof window.returnToCharacterSelect === 'function') { var oRet = window.returnToCharacterSelect; window.returnToCharacterSelect = function () { var r = oRet.apply(this, arguments); try { document.body.classList.remove('sherine-dream'); } catch (e) {} return r; }; }
-    if (typeof window.tick === 'function') { var oTT = window.tick; window.tick = function () { var r = oTT.apply(this, arguments); try { if ((state.ticks || 0) % 10 === 0) sync(); } catch (e) {} return r; }; }
-  })();
+    var sync = function () {var __pi=__P.e(3414);try{ try { document.body.classList.toggle('sherine-dream', dreamOn() && document.body.classList.contains('sherine-mad')); } catch (e) {} }finally{__P.x(__pi)}};
+    if (typeof window.applySherineTheme === 'function') { var oTheme = window.applySherineTheme; window.applySherineTheme = function () {var __pi=__P.e(3415);try{ var r = oTheme.apply(this, arguments); sync(); return r; }finally{__P.x(__pi)}}; }
+    if (typeof window.returnToCharacterSelect === 'function') { var oRet = window.returnToCharacterSelect; window.returnToCharacterSelect = function () {var __pi=__P.e(3416);try{ var r = oRet.apply(this, arguments); try { document.body.classList.remove('sherine-dream'); } catch (e) {} return r; }finally{__P.x(__pi)}}; }
+    if (typeof window.tick === 'function') { var oTT = window.tick; window.tick = function () {var __pi=__P.e(3417);try{ var r = oTT.apply(this, arguments); try { if ((state.ticks || 0) % 10 === 0) sync(); } catch (e) {} return r; }finally{__P.x(__pi)}}; }
+  }finally{__P.x(__pi)}})();
 
   // ── 幻術士：席琳夢域鏡中幻覺（歐吉／巫妖／鑽石高崙）每打中一下，全隊（自己＋傭兵）各回復 30 MP（玩家 2026-10-28）──
   var ILLU_MP = 30, illuStat = { hits: 0 };
   if (typeof window.illuSummonTick === 'function') {
     var oIllu = window.illuSummonTick;
-    window.illuSummonTick = function (owner) {
+    window.illuSummonTick = function (owner) {var __pi=__P.e(3422);try{
       if (!dreamOn()) return oIllu.apply(this, arguments);
       var hits = 0, cc = window.AFK_CARD_COMBAT, oDmg = cc && cc.damage, oLog = window.logCombat;
-      if (cc && typeof oDmg === 'function') cc.damage = function () { hits++; return oDmg.apply(this, arguments); };
-      else if (typeof oLog === 'function') window.logCombat = function (msg) { if (/【幻覺：[^】]*】<\/span>對 /.test(String(msg))) hits++; return oLog.apply(this, arguments); };
+      if (cc && typeof oDmg === 'function') cc.damage = function () {var __pi=__P.e(3419);try{ hits++; return oDmg.apply(this, arguments); }finally{__P.x(__pi)}};
+      else if (typeof oLog === 'function') window.logCombat = function (msg) {var __pi=__P.e(3420);try{ if (/【幻覺：[^】]*】<\/span>對 /.test(String(msg))) hits++; return oLog.apply(this, arguments); }finally{__P.x(__pi)}};
       var r;
       try { r = oIllu.apply(this, arguments); }
       finally {
@@ -577,17 +577,17 @@
           var add = ILLU_MP * hits;
           try {
             if (player && !player.dead) player.mp = Math.min(player.mmp || 0, (player.mp || 0) + add);
-            GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed) a.mp = Math.min(a.mmp || 0, (a.mp || 0) + add); });
+            GiranPartyView.combatAllies().forEach(function (a) {var __pi=__P.e(3421);try{ if (a && !a._downed) a.mp = Math.min(a.mmp || 0, (a.mp || 0) + add); }finally{__P.x(__pi)}});
           } catch (e) {}
         }
       }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 席琳結晶掉率（Ping 2026-11-19）：瘋狂席琳＝一般 ×3；夢域鏡＝瘋狂 ×2；夢域鏡裡的時空裂縫再 ×3（＝瘋狂 ×6）。
   //   隊伍加成上限 16 人：partyDropRate 在夢域鏡裡不算人數（afk-fix1102），結晶例外，這裡補成「你＋傭兵」最多 16。核心掛點：補丁 patchCrystalRate1119。
   var CRYSTAL = { mad: 3, dream: 2, rift: 3, partyCap: 16 };
-  window.__afkCrystalRate = function (mob, rate) {
+  window.__afkCrystalRate = function (mob, rate) {var __pi=__P.e(3423);try{
     try {
       if (!mob || !mob._sherine) return rate;
       var base = (mob.boss ? 0.0001 : 0.00001) * (mob.lv || 1), mult = mob._sherineMad ? CRYSTAL.mad : 1;
@@ -602,8 +602,8 @@
       if (typeof player !== 'undefined' && player && !player.classicMode && n > core) r *= n / core;   // 結晶一律吃隊伍加成到 16 人（夢域鏡裡隊伍人數本來不加掉寶，結晶例外）
       return r;
     } catch (e) { return rate; }
-  };
+  }finally{__P.x(__pi)}};
   window.__afkCrystalRate.TUNE = CRYSTAL;
   window.__afkDreamHell = { on: dreamOn, applyDream: applyDream, items: Object.keys(ITEMS), illuStat: illuStat, illuMp: ILLU_MP };
   console.log('[AFK-dreamhell] 已啟用：席琳夢域鏡模式（在席琳神殿開啟）');
-})();
+}finally{__P.x(__pi)}})();

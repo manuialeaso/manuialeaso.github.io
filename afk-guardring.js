@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-guardring.js — 守護者之戒（設計稿 docs/guardian-ring-design.md 第三版，以第十三節「第三版定案」為準；
  *   外掛開關 guardring，預設開；經典模式完全沒有；轉生後才顯示、才生效）
  *
@@ -19,26 +19,26 @@
  *   七、材料掉落：四龍眼淚只在四龍副本（夢域鏡）的小怪掉、原本會掉的怪改成不掉；次元結晶與裂縫材料掛在 __afkDimRiftOn()。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13870);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'guardring', name: '守護者之戒', group: '遊戲內容', seal: true,
     desc: '轉生後在海音找伊席蘿蒂：五名騎士各自的劇情與副本，收集材料升級守護者之戒，配戴一枚當主誓約' });
   if (T && !T.enabled('guardring')) return;
   if (typeof DB === 'undefined' || !DB.items || !DB.mobs) return;
   var L = W.__afkLore, K = W.__afkNpcKit, X = W.__afkProc;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var clog = function (h, c) { try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, c || 'enemy'); } catch (e) {} };
+  var P = function () {var __pi=__P.e(13673);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(13674);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(13675);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(13677);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(13676);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(13678);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var clog = function (h, c) {var __pi=__P.e(13679);try{ try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, c || 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var rnd = function () { return api.roll(); };
-  var fmt = function (n) { return Number(n || 0).toLocaleString(); };
-  var dayKey = function () { return Math.floor((api.now() + 8 * 3600000) / 86400000); };
-  var inTown = function () { try { return /^town_/.test(mapState.current || ''); } catch (e) { return false; } };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
-  var hiddenOn = function () { return !T || T.enabled('hiddenbonus'); };
+  var fmt = function (n) {var __pi=__P.e(13680);try{ return Number(n || 0).toLocaleString(); }finally{__P.x(__pi)}};
+  var dayKey = function () {var __pi=__P.e(13681);try{ return Math.floor((api.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var inTown = function () {var __pi=__P.e(13682);try{ try { return /^town_/.test(mapState.current || ''); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(13683);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
+  var hiddenOn = function () {var __pi=__P.e(13684);try{ return !T || T.enabled('hiddenbonus'); }finally{__P.x(__pi)}};
 
   // ═══════════════════════════ 一、騎士與數值 ═══════════════════════════
   var KEYS = ['moon', 'steel', 'swan', 'shadow', 'magic'];
@@ -63,15 +63,15 @@
   var OWEN = { every: 5, cost: 10 };   // 歐文：每 5 秒回血；代價：你造成的傷害 −10%（不打折、不乘守護傳承）
   var ZEUS = { light: { regen: [50, 100], magTaken: [5, 5] }, dark: { magDmg: [5, 10], mpCost: [10, 15], healCut: 10 } };
   // 玩家 2026-11-05 12:38：上半部 ★1／★2＝上半部 ★3 的 50%／80%；完整 ★1／★2＝上半部 ★3 ＋（完整 ★3 − 上半部 ★3）× 33%／67%
-  var r1 = function (v) { return v >= 10 ? Math.round(v) : Math.round(v * 10) / 10; };
+  var r1 = function (v) {var __pi=__P.e(13685);try{ return v >= 10 ? Math.round(v) : Math.round(v * 10) / 10; }finally{__P.x(__pi)}};
   var STAR_SCALE = [0.5, 0.8, 1], FULL_STEP = [0.33, 0.67, 1];
-  var stepVal = function (pair, s) { return s <= 3 ? pair[0] * STAR_SCALE[s - 1] : pair[0] + (pair[1] - pair[0]) * FULL_STEP[s - 4]; };
+  var stepVal = function (pair, s) {var __pi=__P.e(13686);try{ return s <= 3 ? pair[0] * STAR_SCALE[s - 1] : pair[0] + (pair[1] - pair[0]) * FULL_STEP[s - 4]; }finally{__P.x(__pi)}};
   // 冷卻／間隔：上半部不打折（上半部 ★3 的值）；完整 ★1／★2 照同樣比例往完整 ★3 內插，取整到秒時往短的取
-  var stepCd = function (pair, s) { return s <= 3 ? pair[0] : Math.floor(pair[0] + (pair[1] - pair[0]) * FULL_STEP[s - 4] + 1e-9); };
+  var stepCd = function (pair, s) {var __pi=__P.e(13687);try{ return s <= 3 ? pair[0] : Math.floor(pair[0] + (pair[1] - pair[0]) * FULL_STEP[s - 4] + 1e-9); }finally{__P.x(__pi)}};
   // 共通部分（3.6）：第 1～6 階段
   //   照 3.6 表的上半部 ★3、完整 ★3；其他四星跟專屬效果同一套（上半部 50%／80%、完整 33%／67% 內插；玩家 2026-11-05 13:51）
   var COMMON = { abn: [0, 0, 20, 0, 0, 30], dur: [0, 0, 12, 0, 0, 20], pet: [0, 0, 35, 0, 0, 60], weight: [0, 0, 1200, 0, 0, 2000], mhp: [0, 0, 1000, 0, 0, 1800] };
-  Object.keys(COMMON).forEach(function (f) { var c = COMMON[f]; [1, 2, 4, 5].forEach(function (s) { c[s - 1] = r1(stepVal([c[2], c[5]], s)); }); });
+  Object.keys(COMMON).forEach(function (f) {var __pi=__P.e(13689);try{ var c = COMMON[f]; [1, 2, 4, 5].forEach(function (s) {var __pi=__P.e(13688);try{ c[s - 1] = r1(stepVal([c[2], c[5]], s)); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   // 騎士之印（第四節）：[印數, 銀, 金]
   var RESO = {
     2: { silver: { abn: 5 }, gold: { abn: 10 } },
@@ -86,10 +86,10 @@
     'blind', 'weaken', 'disease', 'potionFrost', 'foulWater', 'slow', 'broken', 'confuse', 'panic', 'terror', 'fragile', 'curse', 'decay', 'mrhalf'];
   var half = function (s) { return s >= 4 ? 1 : 0; };
   var star = function (s) { return s >= 4 ? s - 3 : s; };
-  var stageN = function (s) { return !s ? '未取得' : (s <= 3 ? '上半部 ★' + s : '完整 ★' + (s - 3)); };
-  var markOf = function (s) { return s >= 6 ? 'gold' : s >= 3 ? 'silver' : null; };
+  var stageN = function (s) {var __pi=__P.e(13690);try{ return !s ? '未取得' : (s <= 3 ? '上半部 ★' + s : '完整 ★' + (s - 3)); }finally{__P.x(__pi)}};
+  var markOf = function (s) {var __pi=__P.e(13691);try{ return s >= 6 ? 'gold' : s >= 3 ? 'silver' : null; }finally{__P.x(__pi)}};
   // 某騎士某階段的專屬效果（未乘守護傳承）
-  var valOf = function (k, s, opt) {
+  var valOf = function (k, s, opt) {var __pi=__P.e(13692);try{
     opt = opt || {}; if (!(s > 0) || !VAL[k]) return null;
     var o = {};
     Object.keys(VAL[k]).forEach(function (f) { o[f] = r1(stepVal(VAL[k][f], s)); });
@@ -103,8 +103,8 @@
       else { o.magDmg = r1(stepVal(ZEUS.dark.magDmg, s)); o.mpCost = r1(stepVal(ZEUS.dark.mpCost, s)); o.healCut = ZEUS.dark.healCut; }
     }
     return o;
-  };
-  var txtOf = function (k, o) {
+  }finally{__P.x(__pi)}};
+  var txtOf = function (k, o) {var __pi=__P.e(13693);try{
     if (!o) return [];
     var t = [];
     if (k === 'moon') {
@@ -122,11 +122,11 @@
       if (o.magDmg != null) t.push('黑暗之星：魔法傷害 +' + o.magDmg + '%、攻擊魔法 MP 消耗 −' + o.mpCost + '%、受到的治療 −' + o.healCut + '%');
     }
     return t;
-  };
+  }finally{__P.x(__pi)}};
 
   // ═══════════════════════════ 二、道具 ═══════════════════════════
-  var addItem = function (id, def) { if (!DB.items[id]) DB.items[id] = Object.assign({ type: 'etc', p: 0, gachaWeight: 0, noJunk: true, noSell: true, noUse: true, weight: 0 }, def); try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[id].n] == null) ITEM_WEIGHTS[DB.items[id].n] = 0; } catch (e) {} return DB.items[id]; };
-  var IMG = function (f) { return 'assets/icons/items/' + f + '.png'; };
+  var addItem = function (id, def) {var __pi=__P.e(13694);try{ if (!DB.items[id]) DB.items[id] = Object.assign({ type: 'etc', p: 0, gachaWeight: 0, noJunk: true, noSell: true, noUse: true, weight: 0 }, def); try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[id].n] == null) ITEM_WEIGHTS[DB.items[id].n] = 0; } catch (e) {} return DB.items[id]; }finally{__P.x(__pi)}};
+  var IMG = function (f) {var __pi=__P.e(13695);try{ return 'assets/icons/items/' + f + '.png'; }finally{__P.x(__pi)}};
   var M = {
     emblem: 'afk_guard_emblem', shard: 'afk_guard_shard', dim: 'afk_guard_dimcrystal',
     oath: { fire: 'afk_guard_oath_fire', water: 'afk_guard_oath_water', wind: 'afk_guard_oath_wind', earth: 'afk_guard_oath_earth' },
@@ -139,7 +139,7 @@
   addItem(M.emblem, { n: '褪色的誓約紋章', c: 'text-amber-200', img: IMG('冥法軍團印記'), d: '五名騎士按在守護者之石上的誓約，褪了色仍看得出紅獅的紋樣。騎士副本的王掉落；升級守護者之戒的上半部要用。' });
   addItem(M.shard, { n: '斷誓的環片', c: 'text-slate-200', img: IMG('原石碎片'), d: '從裂縫裡撿回來的戒環碎片。升級守護者之戒的完整版要用。' });
   addItem(M.dim, { n: '次元結晶（戒）', c: 'text-sky-300', img: IMG('召喚球碎片'), d: '次元裂縫裡凝成的結晶。升級守護者之戒（上半部 ★3）要用。' });
-  ELES.forEach(function (e) { addItem(M.oath[e], { n: '龍誓結晶(' + ELE_N[e] + ')', c: 'text-orange-200', img: IMG('哀石結晶'), d: '四龍副本・次元裂縫的最終龍留下的結晶。升級守護者之戒的完整版要用。' }); });
+  ELES.forEach(function (e) {var __pi=__P.e(13696);try{ addItem(M.oath[e], { n: '龍誓結晶(' + ELE_N[e] + ')', c: 'text-orange-200', img: IMG('哀石結晶'), d: '四龍副本・次元裂縫的最終龍留下的結晶。升級守護者之戒的完整版要用。' }); }finally{__P.x(__pi)}});
   addItem(RIFT.glim, { n: '裂縫碎光（戒）', c: 'text-sky-200', img: IMG('光明的鱗片'), d: '次元裂縫裡的碎光。守護者之戒專用：跟一般的裂縫碎光一起掉落（同樣數量）。' });
   addItem(RIFT.memory, { n: '席琳的水之記憶（戒）', c: 'text-cyan-200', img: IMG('人魚之鱗'), d: '次元裂縫裡席琳留下的記憶。守護者之戒專用：跟一般的席琳的水之記憶一起掉落（同樣數量）。' });
   addItem(RIFT.thread, { n: '天空的縫線（戒）', c: 'text-indigo-200', img: IMG('封印的妖怪之魂'), d: '縫補天空用的線。守護者之戒專用：跟一般的天空的縫線一起掉落（同樣數量）。' });
@@ -155,22 +155,22 @@
     magic:  { base: 'ttmi_7090',  n: '占星術師的符咒（戒）' }
   };
   var tokenId = function (k) { return 'afk_guard_token_' + k; };
-  var syncTokens = function () {
-    KEYS.forEach(function (k) {
+  var syncTokens = function () {var __pi=__P.e(13698);try{
+    KEYS.forEach(function (k) {var __pi=__P.e(13697);try{
       var t = TOKENS[k], b = t.base && DB.items[t.base], id = tokenId(k), d = DB.items[id] || addItem(id, {});
       d.n = t.n || (b ? b.n + '（戒）' : '信物（戒）');   // 11-20 Ping：改成「○○（戒）」跟其他戒指材料一致
       d.c = 'text-fuchsia-300'; d.img = (b && b.img) || IMG('光明的鱗片');
       d.d = KN[k].s + '的試煉（夢域鏡）裡，王必掉的信物；次元裂縫難度不掉。升級' + KN[k].short + '守護者之戒的上半部要用。';
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   syncTokens();
   // 戒指（只顯示在裝備格，不會出現在背包）
   var ringId = function (k) { return 'afk_guard_ring_' + k; };
-  KEYS.forEach(function (k) {
+  KEYS.forEach(function (k) {var __pi=__P.e(13699);try{
     DB.items[ringId(k)] = DB.items[ringId(k)] || { n: KN[k].short + '守護者之戒', type: 'acc', slot: 'guard', req: 'all', safe: 0, p: 0, gachaWeight: 0, noEnhance: true, noTrade: true, noSell: true, noJunk: true,
       weight: 0, c: 'c-legend', img: KN[k].ring, afkGuard: k, d: KN[k].n + '的守護者之戒。' };
     try { if (typeof ITEM_WEIGHTS !== 'undefined') ITEM_WEIGHTS[DB.items[ringId(k)].n] = 0; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   try { if (typeof WEIGHT_COUNT_SLOTS !== 'undefined' && WEIGHT_COUNT_SLOTS.indexOf('guard') < 0) WEIGHT_COUNT_SLOTS.push('guard'); } catch (e) {}
 
   // 材料：上半部（第八節＋第十三節）、完整
@@ -190,24 +190,24 @@
   };
   var DREAM_SET = { '月光': '血月', '白鳥': '冥鴉', '鐵衛': '冥鐵', '暗影': '深淵' };
   // 淬鍊材料（席琳遺骸夢域淬鍊過的「血月之心」這類）：背包裡、沒上鎖、夢域淬鍊過、指定套裝的指定部位
-  var refineName = function (set, part) { return (DREAM_SET[set] || set) + (DB.items[REFINE_PART[part]] || {}).n; };
-  var refineList = function (set, part) {
+  var refineName = function (set, part) {var __pi=__P.e(13700);try{ return (DREAM_SET[set] || set) + (DB.items[REFINE_PART[part]] || {}).n; }finally{__P.x(__pi)}};
+  var refineList = function (set, part) {var __pi=__P.e(13702);try{
     var p = P(); if (!p) return [];
     var want = set + '夢', id = REFINE_PART[part];
-    return (p.inv || []).filter(function (it) { return it && it.id === id && !it.lock && it.seteff === want; });
-  };
-  var refineCount = function (set, part) { return refineList(set, part).reduce(function (s, it) { return s + Math.max(1, Number(it.cnt) || 1); }, 0); };
-  var refineTake = function (set, part, n) {
+    return (p.inv || []).filter(function (it) {var __pi=__P.e(13701);try{ return it && it.id === id && !it.lock && it.seteff === want; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var refineCount = function (set, part) {var __pi=__P.e(13704);try{ return refineList(set, part).reduce(function (s, it) {var __pi=__P.e(13703);try{ return s + Math.max(1, Number(it.cnt) || 1); }finally{__P.x(__pi)}}, 0); }finally{__P.x(__pi)}};
+  var refineTake = function (set, part, n) {var __pi=__P.e(13705);try{
     var p = P(), list = refineList(set, part);
     for (var i = 0; i < list.length && n > 0; i++) { var it = list[i], c = Math.max(1, Number(it.cnt) || 1), u = Math.min(c, n); n -= u; if (c - u <= 0) p.inv.splice(p.inv.indexOf(it), 1); else it.cnt = c - u; }
     return n <= 0;
-  };
-  var have = function (id) { try { return typeof questCountId === 'function' ? questCountId(id) : 0; } catch (e) { return 0; } };
-  var haveWh = function (id) { try { return typeof whCountId === 'function' ? whCountId(id) : 0; } catch (e) { return 0; } };
-  var take = function (id, n) { if (!(n > 0)) return; if (typeof questConsumeId === 'function') questConsumeId(id, n); };
+  }finally{__P.x(__pi)}};
+  var have = function (id) {var __pi=__P.e(13706);try{ try { return typeof questCountId === 'function' ? questCountId(id) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var haveWh = function (id) {var __pi=__P.e(13707);try{ try { return typeof whCountId === 'function' ? whCountId(id) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var take = function (id, n) {var __pi=__P.e(13708);try{ if (!(n > 0)) return; if (typeof questConsumeId === 'function') questConsumeId(id, n); }finally{__P.x(__pi)}};
   var c4 = function (n) { return Math.ceil(n / 4); };
   // 下一星需要的材料：[{ kind:'item'|'refine'|'dia', id, set, part, n, label }]
-  var needOf = function (k, s) {
+  var needOf = function (k, s) {var __pi=__P.e(13715);try{
     var out = [], add = function (o) { if (o.n > 0) out.push(o); };
     if (s >= 6) return out;
     var ele = KN[k].ele, magic = k === 'magic';
@@ -215,11 +215,11 @@
       var c = COST.up[s];
       add({ id: M.emblem, n: c.emblem }); add({ id: tokenId(k), n: c.token });
       if (magic) {
-        ['moon', 'steel', 'swan', 'shadow'].forEach(function (o) { Object.keys(c.refine).forEach(function (part) { add({ kind: 'refine', set: KN[o].set, part: part, n: c4(c.refine[part]) }); }); });
-        ELES.forEach(function (e) { add({ id: M.contempt[e], n: Math.ceil(c.contempt / 2) }); });
+        ['moon', 'steel', 'swan', 'shadow'].forEach(function (o) {var __pi=__P.e(13710);try{ Object.keys(c.refine).forEach(function (part) {var __pi=__P.e(13709);try{ add({ kind: 'refine', set: KN[o].set, part: part, n: c4(c.refine[part]) }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+        ELES.forEach(function (e) {var __pi=__P.e(13711);try{ add({ id: M.contempt[e], n: Math.ceil(c.contempt / 2) }); }finally{__P.x(__pi)}});
         add({ id: M.key, n: c.key });
       } else {
-        Object.keys(c.refine).forEach(function (part) { add({ kind: 'refine', set: KN[k].set, part: part, n: c.refine[part] }); });
+        Object.keys(c.refine).forEach(function (part) {var __pi=__P.e(13712);try{ add({ kind: 'refine', set: KN[k].set, part: part, n: c.refine[part] }); }finally{__P.x(__pi)}});
         add({ id: M.contempt[ele], n: c.contempt });
       }
       add({ id: M.dream, n: c.dream }); add({ id: M.dim, n: c.dim });
@@ -227,27 +227,27 @@
     } else {
       var f = COST.full[s - 3];
       add({ id: M.shard, n: f.shard });
-      if (magic) { ELES.forEach(function (e) { add({ id: M.oath[e], n: c4(f.oath) }); add({ id: M.tear[e], n: c4(f.tear) }); }); add({ id: RIFT.sand, n: f.sand }); }
+      if (magic) { ELES.forEach(function (e) {var __pi=__P.e(13713);try{ add({ id: M.oath[e], n: c4(f.oath) }); add({ id: M.tear[e], n: c4(f.tear) }); }finally{__P.x(__pi)}}); add({ id: RIFT.sand, n: f.sand }); }
       else { add({ id: M.oath[ele], n: f.oath }); add({ id: M.tear[ele], n: f.tear }); }
       add({ id: RIFT.scale, n: f.scale });
-      Object.keys(f.rift).forEach(function (rk) { add({ id: RIFT[rk], n: f.rift[rk] * (k === 'swan' && rk === 'memory' ? 2 : 1) }); });
+      Object.keys(f.rift).forEach(function (rk) {var __pi=__P.e(13714);try{ add({ id: RIFT[rk], n: f.rift[rk] * (k === 'swan' && rk === 'memory' ? 2 : 1) }); }finally{__P.x(__pi)}});
       add({ kind: 'dia', n: f.dia });
     }
     return out;
-  };
-  var needHave = function (x) {
+  }finally{__P.x(__pi)}};
+  var needHave = function (x) {var __pi=__P.e(13716);try{
     if (x.kind === 'refine') return refineCount(x.set, x.part);
     if (x.kind === 'dia') { var DC = W.__afkDiaCost; return DC && !DC.check(x.n) ? x.n : 0; }
     return have(x.id);
-  };
-  var needLabel = function (x) {
+  }finally{__P.x(__pi)}};
+  var needLabel = function (x) {var __pi=__P.e(13717);try{
     if (x.kind === 'refine') return refineName(x.set, x.part) + '（夢域淬鍊）';
     if (x.kind === 'dia') { var DC = W.__afkDiaCost; return DC ? DC.txt(x.n) : '龍之鑽石 ' + fmt(x.n); }
     return (DB.items[x.id] || {}).n || x.id;
-  };
+  }finally{__P.x(__pi)}};
 
   // ═══════════════════════════ 三、狀態 ═══════════════════════════
-  var store = function (p) {
+  var store = function (p) {var __pi=__P.e(13718);try{
     p = p || P(); if (!p) return null;
     var g = p.afkGuard;
     if (!g || typeof g !== 'object') g = p.afkGuard = {};
@@ -257,26 +257,26 @@
     if (g.day !== dayKey()) { g.day = dayKey(); g.used = {}; }
     if (!g.used || typeof g.used !== 'object') g.used = {};
     return g;
-  };
-  var stageOf = function (p, k) { var g = p && p.afkGuard; var v = g && g.k ? Math.max(0, Math.min(6, Math.floor(Number(g.k[k]) || 0))) : 0; if (W.__afkTpGet) v = Math.max(0, Math.min(6, Math.floor(W.__afkTpGet(p, 'guard', k, v)))); return v; };
-  var sysOn = function (p) { return !!(p && !p.classicMode && (Number(p.rebirth) || 0) > 0); };
-  var mainOf = function (p) { var g = p && p.afkGuard; var k = g && g.main; return (k && KN[k] && stageOf(p, k) > 0) ? k : null; };
-  var legacy = function (p) { return !!(p && hiddenOn() && sysOn(p) && p.cls === 'knight' && mainOf(p)); };
-  var shelter = function (p) { return !!(p && mainOf(p) && KEYS.every(function (k) { return stageOf(p, k) >= 6; })); };
-  var marks = function (p) { var n = 0, g = 0; KEYS.forEach(function (k) { var m = markOf(stageOf(p, k)); if (m) n++; if (m === 'gold') g++; }); return { n: n, gold: g }; };
-  var riftOn = function () { try { return typeof W.__afkDimRiftOn === 'function' && !!W.__afkDimRiftOn(); } catch (e) { return false; } };
-  var dreamOn = function (p) { p = p || P(); return !!(p && !p.classicMode && p.sherineDream && p.sherineMad); };
+  }finally{__P.x(__pi)}};
+  var stageOf = function (p, k) {var __pi=__P.e(13719);try{ var g = p && p.afkGuard; var v = g && g.k ? Math.max(0, Math.min(6, Math.floor(Number(g.k[k]) || 0))) : 0; if (W.__afkTpGet) v = Math.max(0, Math.min(6, Math.floor(W.__afkTpGet(p, 'guard', k, v)))); return v; }finally{__P.x(__pi)}};
+  var sysOn = function (p) {var __pi=__P.e(13720);try{ return !!(p && !p.classicMode && (Number(p.rebirth) || 0) > 0); }finally{__P.x(__pi)}};
+  var mainOf = function (p) {var __pi=__P.e(13721);try{ var g = p && p.afkGuard; var k = g && g.main; return (k && KN[k] && stageOf(p, k) > 0) ? k : null; }finally{__P.x(__pi)}};
+  var legacy = function (p) {var __pi=__P.e(13722);try{ return !!(p && hiddenOn() && sysOn(p) && p.cls === 'knight' && mainOf(p)); }finally{__P.x(__pi)}};
+  var shelter = function (p) {var __pi=__P.e(13723);try{ return !!(p && mainOf(p) && KEYS.every(function (k) { return stageOf(p, k) >= 6; })); }finally{__P.x(__pi)}};
+  var marks = function (p) {var __pi=__P.e(13725);try{ var n = 0, g = 0; KEYS.forEach(function (k) {var __pi=__P.e(13724);try{ var m = markOf(stageOf(p, k)); if (m) n++; if (m === 'gold') g++; }finally{__P.x(__pi)}}); return { n: n, gold: g }; }finally{__P.x(__pi)}};
+  var riftOn = function () {var __pi=__P.e(13726);try{ try { return typeof W.__afkDimRiftOn === 'function' && !!W.__afkDimRiftOn(); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var dreamOn = function (p) {var __pi=__P.e(13727);try{ p = p || P(); return !!(p && !p.classicMode && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
 
   // 全部效果（已乘守護傳承）
-  var ZERO = function () { return { abn: 0, dur: 0, durX: 0, durR: 0, pet: 0, weight: 0, mhp: 0, mmp: 0, dr: 0, er: 0, resNone: 0, res5: 0, regen: 0, rcd: 0, healIn: 0, healCut: 0,
-    waterTrue: 0, petTaken: 0, magTaken: 0, iron: 0, vsAbn: 0, magDmg: 0, mpCost: 0, cleanse: null, song: null, shadow: null, owen: null, guard: null }; };
-  var compute = function (p) {
+  var ZERO = function () {var __pi=__P.e(13728);try{ return { abn: 0, dur: 0, durX: 0, durR: 0, pet: 0, weight: 0, mhp: 0, mmp: 0, dr: 0, er: 0, resNone: 0, res5: 0, regen: 0, rcd: 0, healIn: 0, healCut: 0,
+    waterTrue: 0, petTaken: 0, magTaken: 0, iron: 0, vsAbn: 0, magDmg: 0, mpCost: 0, cleanse: null, song: null, shadow: null, owen: null, guard: null }; }finally{__P.x(__pi)}};
+  var compute = function (p) {var __pi=__P.e(13733);try{
     var E = ZERO(); E.on = false;
     if (!p || !sysOn(p)) return E;
     var main = mainOf(p); if (!main) return E;
     var s = stageOf(p, main), g = store(p), face = g.zeus;
     E.on = true; E.main = main; E.stage = s; E.legacy = legacy(p); E.mult = E.legacy ? 1.5 : 1; E.shelter = shelter(p);
-    var addV = function (k, o) {
+    var addV = function (k, o) {var __pi=__P.e(13729);try{
       if (!o) return;
       ['abn', 'pet', 'weight', 'mhp', 'mmp', 'dr', 'er', 'resNone', 'res5', 'regen', 'rcd', 'healIn', 'waterTrue', 'petTaken', 'magTaken', 'iron', 'vsAbn', 'magDmg', 'mpCost'].forEach(function (f) { if (o[f]) E[f] += o[f]; });
       if (o.durX) E.durX = Math.round((1 - (1 - E.durX / 100) * (1 - o.durX / 100)) * 10000) / 100;
@@ -285,19 +285,19 @@
       if (o.song) E.song = { pct: o.song, cd: o.songCd };
       if (o.shadowStep) E.shadow = { cd: o.shadowCd };
       if (o.owen) E.owen = { pct: o.owen };
-    };
+    }finally{__P.x(__pi)}};
     addV(main, valOf(main, s, { face: face }));
-    if (E.shelter) KEYS.forEach(function (k) { if (k !== main) addV(k, valOf(k, 3, { face: face, noOwen: true })); });
+    if (E.shelter) KEYS.forEach(function (k) {var __pi=__P.e(13730);try{ if (k !== main) addV(k, valOf(k, 3, { face: face, noOwen: true })); }finally{__P.x(__pi)}});
     var i = s - 1;
     E.abn += COMMON.abn[i]; E.dur = COMMON.dur[i]; E.pet += COMMON.pet[i]; E.weight += COMMON.weight[i]; E.mhp += COMMON.mhp[i];
     var mk = marks(p); E.marks = mk;
-    [2, 3, 4, 5].forEach(function (n) {
+    [2, 3, 4, 5].forEach(function (n) {var __pi=__P.e(13731);try{
       if (mk.n < n) return;
       var R = mk.gold >= n ? RESO[n].gold : RESO[n].silver;
       if (R.abn) E.abn += R.abn; if (R.dur) E.durR = R.dur; if (R.pet) E.pet += R.pet; if (R.weight) E.weight += R.weight;
       if (R.guard) E.guard = { red: R.guard, cd: R.cd, mercs: R.mercs, gold: mk.gold >= n };
-    });
-    var x15 = function (v) { return Math.round(v * 1.5 * 10) / 10; };
+    }finally{__P.x(__pi)}});
+    var x15 = function (v) {var __pi=__P.e(13732);try{ return Math.round(v * 1.5 * 10) / 10; }finally{__P.x(__pi)}};
     if (E.legacy) {
       ['abn', 'dur', 'durX', 'durR', 'pet', 'weight', 'mhp', 'mmp', 'dr', 'er', 'resNone', 'res5', 'regen', 'rcd', 'healIn', 'waterTrue', 'petTaken', 'magTaken', 'iron', 'vsAbn', 'magDmg', 'mpCost'].forEach(function (f) { E[f] = x15(E[f]); });
       if (E.cleanse) E.cleanse.ch = x15(E.cleanse.ch); if (E.song) E.song.pct = x15(E.song.pct); if (E.owen) E.owen.pct = x15(E.owen.pct); if (E.guard) E.guard.red = x15(E.guard.red);
@@ -307,48 +307,48 @@
     if (E.cleanse) E.cleanse.ch = Math.min(100, E.cleanse.ch);
     E.aura = E.shelter && riftOn();
     return E;
-  };
+  }finally{__P.x(__pi)}};
   var cache = { p: null, v: null, at: -1 };
-  var cur = function () { var p = P(); if (!cache.v || cache.p !== p || cache.at !== tk()) cache = { p: p, v: compute(p), at: tk() }; return cache.v; };
-  var refresh = function () { cache.v = null; try { if (typeof recomputeStats === 'function' && P()) recomputeStats(); } catch (e) {} };
+  var cur = function () {var __pi=__P.e(13734);try{ var p = P(); if (!cache.v || cache.p !== p || cache.at !== tk()) cache = { p: p, v: compute(p), at: tk() }; return cache.v; }finally{__P.x(__pi)}};
+  var refresh = function () {var __pi=__P.e(13735);try{ cache.v = null; try { if (typeof recomputeStats === 'function' && P()) recomputeStats(); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 裝備格（唯讀屬性：不存檔、for…in 掃不到）──
-  var VIRT = {}; KEYS.forEach(function (k) { VIRT[k] = { id: ringId(k), uid: 'afk-guard-' + k, en: 0, cnt: 1 }; });
-  var slotOn = function (p) { return !!(p && sysOn(p) && (!T || T.enabled('guardring'))); };
+  var VIRT = {}; KEYS.forEach(function (k) {var __pi=__P.e(13736);try{ VIRT[k] = { id: ringId(k), uid: 'afk-guard-' + k, en: 0, cnt: 1 }; }finally{__P.x(__pi)}});
+  var slotOn = function (p) {var __pi=__P.e(13737);try{ return !!(p && sysOn(p) && (!T || T.enabled('guardring'))); }finally{__P.x(__pi)}};
   W.__afkGuardSlotOn = slotOn;
   // 11-18 19:18 Ping：守護者之戒自己那套裂縫材料開始掉——裂縫掉同名材料時（次元裂縫怪物、裂縫副本），同時給一份戒指用的
   var TWIN = { afk_rift_shard: RIFT.glim, afk_rd_water: RIFT.memory, afk_rd_thread: RIFT.thread, afk_rd_sand: RIFT.sand, afk_rd_scale: RIFT.scale };
-  W.__afkGuardTwin = function (id, n) { var t = TWIN[id], p = P(); if (!t || !(n > 0) || !slotOn(p)) return; try { gainItem(t, n, true, true); } catch (e) {} };
-  var ensureSlot = function (p) {
+  W.__afkGuardTwin = function (id, n) {var __pi=__P.e(13738);try{ var t = TWIN[id], p = P(); if (!t || !(n > 0) || !slotOn(p)) return; try { gainItem(t, n, true, true); } catch (e) {} }finally{__P.x(__pi)}};
+  var ensureSlot = function (p) {var __pi=__P.e(13740);try{
     if (!p || !p.eq || typeof p.eq !== 'object') return;
     var d = Object.getOwnPropertyDescriptor(p.eq, 'guard');
     if (d && d.get && d.get.__afkGuard) return;
     if (d && !d.configurable) return;
     try {
       delete p.eq.guard;
-      var getter = function () { var q = P(); if (q && q.eq !== this) q = null; var who = q || p; if (!slotOn(who)) return null; var k = mainOf(who); return k ? VIRT[k] : null; };
+      var getter = function () {var __pi=__P.e(13739);try{ var q = P(); if (q && q.eq !== this) q = null; var who = q || p; if (!slotOn(who)) return null; var k = mainOf(who); return k ? VIRT[k] : null; }finally{__P.x(__pi)}};
       getter.__afkGuard = true;
       Object.defineProperty(p.eq, 'guard', { get: getter, set: function () {}, enumerable: false, configurable: true });
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 異常狀態抵抗、負重放在戒指上（核心掃 WEIGHT_COUNT_SLOTS）
-  var syncRing = function (p) {
+  var syncRing = function (p) {var __pi=__P.e(13742);try{
     var E = compute(p), mk = E.marks || { n: 0, gold: 0 };
-    KEYS.forEach(function (k) {
+    KEYS.forEach(function (k) {var __pi=__P.e(13741);try{
       var d = DB.items[ringId(k)]; if (!d) return;
       var on = E.on && E.main === k;
       d.abnormalResist = on ? E.abn : 0; d.weightCap = on ? E.weight : 0;
       d.img = on && E.shelter ? ART.final : KN[k].ring;   // 庇護者之戒：換成第六張圖
       d.d = KN[k].n + '的守護者之戒。' + (on ? '【主誓約：' + KN[k].short + ' ' + stageN(E.stage) + '】【騎士之印：金 ' + mk.gold + '、銀 ' + (mk.n - mk.gold) + '】' : '');
-    });
+    }finally{__P.x(__pi)}});
     return E;
-  };
+  }finally{__P.x(__pi)}};
 
   // ═══════════════════════════ 四、數值掛點 ═══════════════════════════
   var RES4 = ['resFire', 'resWater', 'resWind', 'resEarth'];
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(13744);try{
       var p = P();
       try { if (p) { ensureSlot(p); syncRing(p); } cache.v = null; } catch (e) {}
       var r = oRe.apply(this, arguments);
@@ -356,7 +356,7 @@
         if (p && p.d && slotOn(p)) {
           var E = cur(), d = p.d; if (E.on) {
             d.dr = (Number(d.dr) || 0) + E.dr; d.er = (Number(d.er) || 0) + E.er;
-            RES4.forEach(function (k) { d[k] = (Number(d[k]) || 0) + E.res5; });
+            RES4.forEach(function (k) {var __pi=__P.e(13743);try{ d[k] = (Number(d[k]) || 0) + E.res5; }finally{__P.x(__pi)}});
             d.resNone = (Number(d.resNone) || 0) + E.res5 + E.resNone;
             d.hpR = (Number(d.hpR) || 0) + E.regen; d.mpR = (Number(d.mpR) || 0) + E.regen;
             d.rangedCritDmg = (Number(d.rangedCritDmg) || 0) + E.rcd;
@@ -364,67 +364,67 @@
         }
       } catch (e) { console.warn('[AFK-guardring] stats', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
   }
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { if (!p || p !== P() || !slotOn(p)) return; var E = cur(); if (!E.on) return; if (E.mhp) p.mhp = (Number(p.mhp) || 0) + E.mhp; if (E.mmp) p.mmp = (Number(p.mmp) || 0) + E.mmp; });
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(13745);try{ if (!p || p !== P() || !slotOn(p)) return; var E = cur(); if (!E.on) return; if (E.mhp) p.mhp = (Number(p.mhp) || 0) + E.mhp; if (E.mmp) p.mmp = (Number(p.mmp) || 0) + E.mmp; }finally{__P.x(__pi)}});
   // 寵物、召喚物
-  var petAdd = function (r) { var p = P(); if (!p || !slotOn(p) || !r) return r; var E = cur(); if (E.on && E.pet) { r.dmg = (r.dmg || 0) + E.pet; r.hit = (r.hit || 0) + E.pet; } return r; };
+  var petAdd = function (r) {var __pi=__P.e(13746);try{ var p = P(); if (!p || !slotOn(p) || !r) return r; var E = cur(); if (E.on && E.pet) { r.dmg = (r.dmg || 0) + E.pet; r.hit = (r.hit || 0) + E.pet; } return r; }finally{__P.x(__pi)}};
   if (typeof W.petGearBonus === 'function') {
     var oPG = W.petGearBonus;
-    W.petGearBonus = function () { var r = oPG.apply(this, arguments); try { r = petAdd(r); } catch (e) {} return r; };
+    W.petGearBonus = function () {var __pi=__P.e(13747);try{ var r = oPG.apply(this, arguments); try { r = petAdd(r); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('petGearBonus = window.petGearBonus'); } catch (e) {}
   }
   if (typeof W.summonGearBonus === 'function') {
     var oSG = W.summonGearBonus;
-    W.summonGearBonus = function (owner) { var r = oSG.apply(this, arguments); try { if (!owner || owner === P()) r = petAdd(r); } catch (e) {} return r; };
+    W.summonGearBonus = function (owner) {var __pi=__P.e(13748);try{ var r = oSG.apply(this, arguments); try { if (!owner || owner === P()) r = petAdd(r); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('summonGearBonus = window.summonGearBonus'); } catch (e) {}
   }
   // 受到的治療（治療魔法、治癒藥水）
-  var healPct = function () { var E = cur(); return E.on ? E.healIn - E.healCut : 0; };
+  var healPct = function () {var __pi=__P.e(13749);try{ var E = cur(); return E.on ? E.healIn - E.healCut : 0; }finally{__P.x(__pi)}};
   if (typeof W.rollHealingSpell === 'function') {
     var oHeal = W.rollHealingSpell;
-    W.rollHealingSpell = function (sk, dS, caster, target) {
+    W.rollHealingSpell = function (sk, dS, caster, target) {var __pi=__P.e(13750);try{
       var v = oHeal.apply(this, arguments);
       try { if (v > 0 && target && target === P() && slotOn(target)) { var h = healPct(); if (h) v = Math.max(1, Math.floor(v * (1 + h / 100))); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('rollHealingSpell = window.rollHealingSpell'); } catch (e) {}
   }
   if (typeof W.playerEquipPotionBonusPct === 'function') {
     var oPot = W.playerEquipPotionBonusPct;
-    W.playerEquipPotionBonusPct = function () { var v = oPot.apply(this, arguments); try { var p = P(); if (p && slotOn(p)) v += healPct(); } catch (e) {} return v; };
+    W.playerEquipPotionBonusPct = function () {var __pi=__P.e(13751);try{ var v = oPot.apply(this, arguments); try { var p = P(); if (p && slotOn(p)) v += healPct(); } catch (e) {} return v; }finally{__P.x(__pi)}};
     try { (0, eval)('playerEquipPotionBonusPct = window.playerEquipPotionBonusPct'); } catch (e) {}
   }
   // 攻擊魔法的 MP 消耗（黑暗之星）
-  var hookCost = function () {
+  var hookCost = function () {var __pi=__P.e(13753);try{
     var R = W.AFK_RELIC_RUNTIME; if (!R || typeof R.castCost !== 'function' || R.castCost._afkGuard || R._afkGuardCost) return; R._afkGuardCost = true;
     var o = R.castCost;
-    R.castCost = function (actor, skill) {
+    R.castCost = function (actor, skill) {var __pi=__P.e(13752);try{
       var v = o.apply(this, arguments);
       try { if (actor && actor === P() && slotOn(actor) && skill && skill.type === 'atk' && v > 0 && v < Number.MAX_SAFE_INTEGER) { var m = cur().mpCost; if (m > 0) v = Math.max(0, Math.ceil(v * (1 - m / 100))); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     Object.keys(o).forEach(function (f) { R.castCost[f] = o[f]; });   // 其他外掛（afk-carve）認自己的旗標，load 時才不會再包一層
     R.castCost._afkGuard = true;
-  };
+  }finally{__P.x(__pi)}};
   hookCost(); W.addEventListener('load', hookCost);
   // 寵物、召喚物受到的傷害
-  var hookComp = function () {
+  var hookComp = function () {var __pi=__P.e(13755);try{
     var R = W.AFK_RELIC_COMPANIONS; if (!R || typeof R.incoming !== 'function' || R.incoming._afkGuard || R._afkGuardIn) return; R._afkGuardIn = true;
     var o = R.incoming;
-    R.incoming = function (ent, dmg) {
+    R.incoming = function (ent, dmg) {var __pi=__P.e(13754);try{
       var v = o.apply(this, arguments);
       try { var p = P(); if (p && ent && ent !== p && (p.allies || []).indexOf(ent) < 0 && slotOn(p) && v > 0) { var c = cur().petTaken; if (c > 0) v = Math.max(1, Math.floor(v * (1 - c / 100))); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     Object.keys(o).forEach(function (f) { R.incoming[f] = o[f]; });
     R.incoming._afkGuard = true;
-  };
+  }finally{__P.x(__pi)}};
   hookComp(); W.addEventListener('load', hookComp);
   // 受到的傷害（核心合併）：魔法、鋼鐵之軀、五騎士的守護
-  var ccOn = function (st) { if (!st) return false; for (var i = 0; i < CC.length; i++) if ((Number(st[CC[i]]) || 0) > 0) return true; return false; };
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
+  var ccOn = function (st) {var __pi=__P.e(13756);try{ if (!st) return false; for (var i = 0; i < CC.length; i++) if ((Number(st[CC[i]]) || 0) > 0) return true; return false; }finally{__P.x(__pi)}};
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {var __pi=__P.e(13757);try{
     var p = P(); if (!p || !slotOn(p)) return 1;
     var E = cur(); if (!E.on) return 1;
     var m = 1;
@@ -436,49 +436,49 @@
       if (E.guard && E.guard.mercs && tk() < (Number(ent._gdGuardUntil) || 0)) m *= 1 - E.guard.red / 100;
     }
     return m;
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 滿月（共用計時）──
   var MOON = { cycle: 24 * 60000, full: 4 * 60000 };
-  var fullMoon = function () { var t = api.now() % MOON.cycle; return t >= 0 && t < MOON.full; };
-  var moonLeft = function () { var t = api.now() % MOON.cycle; return fullMoon() ? MOON.full - t : MOON.cycle - t; };
+  var fullMoon = function () {var __pi=__P.e(13758);try{ var t = api.now() % MOON.cycle; return t >= 0 && t < MOON.full; }finally{__P.x(__pi)}};
+  var moonLeft = function () {var __pi=__P.e(13759);try{ var t = api.now() % MOON.cycle; return fullMoon() ? MOON.full - t : MOON.cycle - t; }finally{__P.x(__pi)}};
   if (!W.__afkFullMoon) W.__afkFullMoon = { on: fullMoon, left: moonLeft, MOON: MOON };
-  var owenOn = function (p) { var E = cur(); return !!(E.on && E.owen && fullMoon() && p && !p.dead); };
+  var owenOn = function (p) {var __pi=__P.e(13760);try{ var E = cur(); return !!(E.on && E.owen && fullMoon() && p && !p.dead); }finally{__P.x(__pi)}};
 
-  var fire = function (key, label, color) {
+  var fire = function (key, label, color) {var __pi=__P.e(13761);try{
     if (!X) return; var E = cur();
     X.pop('gd' + key, KN[E.main] ? KN[E.main].ring : '', label, color || '#fde68a');
     X.note('gd' + key, '<span style="color:' + (color || '#fde68a') + '">💍【' + esc(label) + '】</span>');
-  };
-  var isPartyMember = function (a) { var p = P(); return !!(p && a && (a === p || (p.allies || []).indexOf(a) >= 0)); };
-  var stOf = function (e) { var p = P(); return e === p ? p.statuses : (e.statuses || e._statuses); };
-  var clearOne = function (e) { var st = stOf(e); if (!st) return false; for (var i = 0; i < DEBUFFS.length; i++) { if ((Number(st[DEBUFFS[i]]) || 0) > 0) { st[DEBUFFS[i]] = 0; return true; } } return false; };
-  var clearAll = function (e) { var st = stOf(e); if (!st) return; DEBUFFS.forEach(function (k) { if ((Number(st[k]) || 0) > 0) st[k] = 0; }); };
-  var healE = function (e, pct) {
+  }finally{__P.x(__pi)}};
+  var isPartyMember = function (a) {var __pi=__P.e(13762);try{ var p = P(); return !!(p && a && (a === p || (p.allies || []).indexOf(a) >= 0)); }finally{__P.x(__pi)}};
+  var stOf = function (e) {var __pi=__P.e(13763);try{ var p = P(); return e === p ? p.statuses : (e.statuses || e._statuses); }finally{__P.x(__pi)}};
+  var clearOne = function (e) {var __pi=__P.e(13764);try{ var st = stOf(e); if (!st) return false; for (var i = 0; i < DEBUFFS.length; i++) { if ((Number(st[DEBUFFS[i]]) || 0) > 0) { st[DEBUFFS[i]] = 0; return true; } } return false; }finally{__P.x(__pi)}};
+  var clearAll = function (e) {var __pi=__P.e(13766);try{ var st = stOf(e); if (!st) return; DEBUFFS.forEach(function (k) {var __pi=__P.e(13765);try{ if ((Number(st[k]) || 0) > 0) st[k] = 0; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var healE = function (e, pct) {var __pi=__P.e(13767);try{
     var p = P(); if (!e || !(pct > 0)) return;
     if (e === p) { if (!p.dead) p.hp = Math.min(p.mhp, (p.hp || 0) + Math.floor((p.mhp || 0) * pct / 100)); return; }
     if (e._downed || !(e.curHp > 0)) return;
     e.curHp = Math.min(e.mhp, e.curHp + Math.floor((e.mhp || 0) * pct / 100));
-  };
-  var petsOut = function () { try { return typeof petsOutList === 'function' ? petsOutList() : []; } catch (e) { return []; } };
-  var sumsOut = function () { try { return typeof summonV2List === 'function' ? summonV2List() : []; } catch (e) { return []; } };
+  }finally{__P.x(__pi)}};
+  var petsOut = function () {var __pi=__P.e(13768);try{ try { return typeof petsOutList === 'function' ? petsOutList() : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var sumsOut = function () {var __pi=__P.e(13769);try{ try { return typeof summonV2List === 'function' ? summonV2List() : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
   // 持續時間：我們這一份（共通、影子騎士、共鳴、抵抗溢出），跟其他來源一起最多 −70%
-  var rawAbn = function (p) { var s = 0; try { (typeof WEIGHT_COUNT_SLOTS !== 'undefined' ? WEIGHT_COUNT_SLOTS : []).forEach(function (k) { var e = p.eq && p.eq[k], dd = e && DB.items[e.id]; if (dd && dd.abnormalResist) s += Number(dd.abnormalResist) || 0; }); } catch (e) {} return s; };
-  var overDur = function (p) { var o = Math.max(0, rawAbn(p) - CAPS.abn); return Math.min(CAPS.overMax, Math.floor(o / CAPS.overStep) * CAPS.overGain); };
+  var rawAbn = function (p) {var __pi=__P.e(13771);try{ var s = 0; try { (typeof WEIGHT_COUNT_SLOTS !== 'undefined' ? WEIGHT_COUNT_SLOTS : []).forEach(function (k) {var __pi=__P.e(13770);try{ var e = p.eq && p.eq[k], dd = e && DB.items[e.id]; if (dd && dd.abnormalResist) s += Number(dd.abnormalResist) || 0; }finally{__P.x(__pi)}}); } catch (e) {} return s; }finally{__P.x(__pi)}};
+  var overDur = function (p) {var __pi=__P.e(13772);try{ var o = Math.max(0, rawAbn(p) - CAPS.abn); return Math.min(CAPS.overMax, Math.floor(o / CAPS.overStep) * CAPS.overGain); }finally{__P.x(__pi)}};
   var _inOther = false;
-  var otherDurMult = function (p) { var m = 1; if (_inOther) return m; _inOther = true; try { var C = W.__afkCarve; if (C && C.durParts) C.durParts(p).forEach(function (x) { if (x[0] !== '守護者之戒') m *= 1 - x[1]; }); } catch (e) {} _inOther = false; return m; };
-  var durCut = function (p) {
+  var otherDurMult = function (p) {var __pi=__P.e(13774);try{ var m = 1; if (_inOther) return m; _inOther = true; try { var C = W.__afkCarve; if (C && C.durParts) C.durParts(p).forEach(function (x) {var __pi=__P.e(13773);try{ if (x[0] !== '守護者之戒') m *= 1 - x[1]; }finally{__P.x(__pi)}}); } catch (e) {} _inOther = false; return m; }finally{__P.x(__pi)}};
+  var durCut = function (p) {var __pi=__P.e(13775);try{
     if (_inOther) return 0;   // 刻印那邊算「其他來源」時回頭問我們：不算自己，免得互相呼叫到堆疊爆掉
     p = p || P(); var E = cur(); if (!p || !E.on) return 0;
     var mine = (1 - E.dur / 100) * (1 - E.durX / 100) * (1 - E.durR / 100) * (1 - overDur(p) / 100);
     var floor = (1 - CAPS.durMax / 100) / Math.max(0.0001, otherDurMult(p));
     return Math.max(0, 1 - Math.max(mine, Math.min(1, floor)));
-  };
+  }finally{__P.x(__pi)}};
   var lastSt = { p: null, v: null };
-  var durTick = function (p, E) {
+  var durTick = function (p, E) {var __pi=__P.e(13777);try{
     var st = p.statuses; if (!st || typeof st !== 'object') { lastSt.p = null; return; }
     var prev = lastSt.p === p ? lastSt.v : {}, now = {}, cut = E.on ? durCut(p) : 0;
-    DEBUFFS.forEach(function (k) {
+    DEBUFFS.forEach(function (k) {var __pi=__P.e(13776);try{
       var v = Number(st[k]) || 0;
       if (v > 0 && v > (Number(prev[k]) || 0)) {
         // 月光庇護：暈眩、冰凍、石化、麻痺、睡眠剛上身時
@@ -486,26 +486,26 @@
         else if (cut > 0) { v = Math.max(Number(prev[k]) || 0, Math.max(1, Math.round(v * (1 - cut)))); st[k] = v; }
       }
       now[k] = v;
-    });
+    }finally{__P.x(__pi)}});
     lastSt.p = p; lastSt.v = now;
-  };
-  var guardTick = function (e, E, t) {
+  }finally{__P.x(__pi)}};
+  var guardTick = function (e, E, t) {var __pi=__P.e(13778);try{
     var hp = e === P() ? e.hp : e.curHp, ratio = (Number(hp) || 0) / Math.max(1, Number(e.mhp) || 1), below = ratio < GUARD.hpPct / 100;
     if (below && !e._gdBelow && t >= (Number(e._gdGuardAt) || 0) && hp > 0) {
       e._gdGuardAt = t + E.guard.cd * 10; e._gdGuardUntil = t + GUARD.dur * 10; clearAll(e);
       fire('guard', E.guard.gold ? '王的五騎士' : '五騎士的守護', '#fcd34d');
     }
     e._gdBelow = below;
-  };
+  }finally{__P.x(__pi)}};
   var swan = { next: 0 }, owen = { next: 0 };
   if (X) {
-    X.on('tick', function () {
+    X.on('tick', function () {var __pi=__P.e(13782);try{
       var p = P(); if (!p || !slotOn(p)) return;
       ensureSlot(p);
       var E = cur(), t = tk();
       durTick(p, E);
       if (!E.on || p.dead) return;
-      if (E.guard) { guardTick(p, E, t); if (E.guard.mercs) GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed) guardTick(a, E, t); }); }
+      if (E.guard) { guardTick(p, E, t); if (E.guard.mercs) GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(13779);try{ if (a && !a._downed) guardTick(a, E, t); }finally{__P.x(__pi)}}); }
       if (E.song && X.inCombat()) {
         if (t >= swan.next || swan.next - t > E.song.cd * 10) {
           swan.next = t + E.song.cd * 10;
@@ -517,14 +517,14 @@
         if (t >= owen.next || owen.next - t > OWEN.every * 10) {
           owen.next = t + OWEN.every * 10;
           [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed; })).forEach(function (e) { healE(e, E.owen.pct); });
-          petsOut().forEach(function (pt) { try { if (pt.hp > 0) pt.hp = Math.min(typeof petMhpEff === 'function' ? petMhpEff(pt) : (pt.mhp || pt.hp), pt.hp + Math.floor((typeof petMhpEff === 'function' ? petMhpEff(pt) : (pt.mhp || 0)) * E.owen.pct / 100)); } catch (e) {} });
-          sumsOut().forEach(function (s) { if (s && s.hp > 0 && s.mhp) s.hp = Math.min(s.mhp, s.hp + Math.floor(s.mhp * E.owen.pct / 100)); });
+          petsOut().forEach(function (pt) {var __pi=__P.e(13780);try{ try { if (pt.hp > 0) pt.hp = Math.min(typeof petMhpEff === 'function' ? petMhpEff(pt) : (pt.mhp || pt.hp), pt.hp + Math.floor((typeof petMhpEff === 'function' ? petMhpEff(pt) : (pt.mhp || 0)) * E.owen.pct / 100)); } catch (e) {} }finally{__P.x(__pi)}});
+          sumsOut().forEach(function (s) {var __pi=__P.e(13781);try{ if (s && s.hp > 0 && s.mhp) s.hp = Math.min(s.mhp, s.hp + Math.floor(s.mhp * E.owen.pct / 100)); }finally{__P.x(__pi)}});
           if (X.inCombat()) fire('owen', '歐文', '#e0e7ff');
         }
       }
-    });
+    }finally{__P.x(__pi)}});
     // 造成的傷害：歐文的代價、黑暗之星、對異常狀態的目標、水屬性弱點的真實傷害
-    X.on('dealt', function (actor, target, v, opt) {
+    X.on('dealt', function (actor, target, v, opt) {var __pi=__P.e(13783);try{
       var p = P(); if (!p || actor !== p || !slotOn(p) || !target || target === p) return v;
       var E = cur(); if (!E.on) return v;
       var m = 1;
@@ -534,57 +534,57 @@
       v = v * m;
       if (E.waterTrue && !opt.inherited && typeof isElementCounter === 'function') { try { if (target.e && isElementCounter('water', target.e)) v += E.waterTrue; } catch (e) {} }
       return v;
-    });
+    }finally{__P.x(__pi)}});
     // 影遁
-    X.on('evade', function () { var p = P(); if (!p || !slotOn(p)) return; var E = cur(); if (E.shadow && tk() >= (Number(p._gdShadowAt) || 0)) { p._gdShadowAt = tk() + E.shadow.cd * 10; p._gdShadowReady = true; fire('shadow', '影遁', '#c4b5fd'); } });
-    X.on('resist', function () { var p = P(); if (p && p._gdShadowReady && slotOn(p) && cur().shadow) { p._gdShadowReady = false; return true; } return false; });
+    X.on('evade', function () {var __pi=__P.e(13784);try{ var p = P(); if (!p || !slotOn(p)) return; var E = cur(); if (E.shadow && tk() >= (Number(p._gdShadowAt) || 0)) { p._gdShadowAt = tk() + E.shadow.cd * 10; p._gdShadowReady = true; fire('shadow', '影遁', '#c4b5fd'); } }finally{__P.x(__pi)}});
+    X.on('resist', function () {var __pi=__P.e(13785);try{ var p = P(); if (p && p._gdShadowReady && slotOn(p) && cur().shadow) { p._gdShadowReady = false; return true; } return false; }finally{__P.x(__pi)}});
     // 宙斯：每罐治癒藥水 +N
-    X.on('potion', function () { var p = P(); if (!p || !slotOn(p)) return; var E = cur(); if (E.on && E.regen > 0 && p.hp > 0) p.hp = Math.min(p.mhp, p.hp + Math.floor(E.regen)); });
+    X.on('potion', function () {var __pi=__P.e(13786);try{ var p = P(); if (!p || !slotOn(p)) return; var E = cur(); if (E.on && E.regen > 0 && p.hp > 0) p.hp = Math.min(p.mhp, p.hp + Math.floor(E.regen)); }finally{__P.x(__pi)}});
   }
 
   // 守護者光環：次元裂縫的侵蝕最多把五屬性抗性扣到 500（面板本來就不到 500 的照面板）。給次元裂縫的侵蝕呼叫。
-  var resFloor = function (p, eroded, panel) {
+  var resFloor = function (p, eroded, panel) {var __pi=__P.e(13787);try{
     p = p || P(); eroded = Number(eroded) || 0; panel = Number(panel) || 0;
     if (!p || !slotOn(p) || !cur().aura) return eroded;
     return Math.max(eroded, Math.min(panel, CAPS.auraFloor));
-  };
+  }finally{__P.x(__pi)}};
   W.__afkGuardResFloor = resFloor;
 
   // ═══════════════════════════ 五、配戴、升級 ═══════════════════════════
-  var save = function () { try { if (typeof saveGame === 'function' && P()) saveGame(); } catch (e) {} };
-  var after = function () { refresh(); try { if (typeof updateUI === 'function') updateUI(); if (typeof refreshEquipmentWindow === 'function') refreshEquipmentWindow(); } catch (e) {} save(); };
-  var canUp = function (p, k) {
+  var save = function () {var __pi=__P.e(13788);try{ try { if (typeof saveGame === 'function' && P()) saveGame(); } catch (e) {} }finally{__P.x(__pi)}};
+  var after = function () {var __pi=__P.e(13789);try{ refresh(); try { if (typeof updateUI === 'function') updateUI(); if (typeof refreshEquipmentWindow === 'function') refreshEquipmentWindow(); } catch (e) {} save(); }finally{__P.x(__pi)}};
+  var canUp = function (p, k) {var __pi=__P.e(13791);try{
     if (!sysOn(p)) return '轉生後才能使用。';
     var s = stageOf(p, k); if (s >= 6) return '已經升到最高。';
     if (s < 3 && !questDone(p, k)) return '先完成' + KN[k].s + '的劇情。';
     if (s >= 3 && !riftOn() && !api.testRift) return '完整版要等次元裂縫開放。';
     var miss = needOf(k, s).filter(function (x) { return needHave(x) < x.n; });
-    if (miss.length) return '材料不夠：' + miss.map(function (x) { return needLabel(x) + ' 還差 ' + fmt(x.n - needHave(x)); }).join('、');
+    if (miss.length) return '材料不夠：' + miss.map(function (x) {var __pi=__P.e(13790);try{ return needLabel(x) + ' 還差 ' + fmt(x.n - needHave(x)); }finally{__P.x(__pi)}}).join('、');
     return null;
-  };
-  var upgrade = function (k) {
+  }finally{__P.x(__pi)}};
+  var upgrade = function (k) {var __pi=__P.e(13793);try{
     var p = P(); if (!p || !KN[k]) return false;
     var why = canUp(p, k); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var s = stageOf(p, k), need = needOf(k, s), DC = W.__afkDiaCost;
     if (W.__afkCraftLock && W.__afkCraftLock.stop(need)) return false;   // 暫停次元裂縫材料的製作
     var dia = need.filter(function (x) { return x.kind === 'dia'; })[0];
     if (dia && DC && !DC.pay(dia.n)) { sys('<span class="text-amber-300">龍之鑽石暫時無法扣除，沒有升級。</span>'); return false; }
-    need.forEach(function (x) { if (x.kind === 'refine') refineTake(x.set, x.part, x.n); else if (x.kind !== 'dia') take(x.id, x.n); });
+    need.forEach(function (x) {var __pi=__P.e(13792);try{ if (x.kind === 'refine') refineTake(x.set, x.part, x.n); else if (x.kind !== 'dia') take(x.id, x.n); }finally{__P.x(__pi)}});
     var g = store(p); g.k[k] = s + 1;
     if (!g.main) g.main = k;
     sys('<span class="c-legend font-bold">💍 ' + esc(KN[k].short) + '守護者之戒升到' + stageN(s + 1) + '。</span>' + (markOf(s + 1) && markOf(s + 1) !== markOf(s) ? '（得到' + (markOf(s + 1) === 'gold' ? '金' : '銀') + '印）' : ''));
     if (shelter(p) && !g.shelterAt) { g.shelterAt = api.now(); sys('<span class="c-legend font-bold">💍 五枚守護者之戒都是金印——守護者之戒成為「庇護者之戒」。</span>'); }
     after(); return true;
-  };
-  var canWear = function (p, k) {
+  }finally{__P.x(__pi)}};
+  var canWear = function (p, k) {var __pi=__P.e(13794);try{
     if (!sysOn(p)) return '轉生後才能使用。';
     if (!(stageOf(p, k) > 0)) return '還沒有這一枚。';
     var g = store(p); if (g.main === k) return '已經配戴中。';
     if (!inTown()) return '只能在村莊更換。';
     if (g.main && mainOf(p) && (Number(p.gold) || 0) < COST.change) return '更換主誓約要金幣 ' + fmt(COST.change) + '。';
     return null;
-  };
-  var wear = function (k) {
+  }finally{__P.x(__pi)}};
+  var wear = function (k) {var __pi=__P.e(13795);try{
     var p = P(); if (!p || !KN[k]) return false;
     var why = canWear(p, k); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var g = store(p);
@@ -592,14 +592,14 @@
     g.main = k;
     sys('<span class="c-legend font-bold">💍 主誓約換成' + esc(KN[k].n) + '。</span>');
     after(); return true;
-  };
-  var setFace = function (face) {
+  }finally{__P.x(__pi)}};
+  var setFace = function (face) {var __pi=__P.e(13796);try{
     var p = P(); if (!p || !sysOn(p)) return false;
     if (!inTown()) { sys('<span class="text-amber-300">只能在村莊切換。</span>'); return false; }
     var g = store(p); g.zeus = face === 'dark' ? 'dark' : 'light';
     sys('<span class="font-bold" style="color:#fde68a">宙斯的戒指轉向了' + (g.zeus === 'dark' ? '「黑暗之星」' : '「幸運之子」') + '。</span>');
     after(); return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ═══════════════════════════ 六、劇情任務（骨架；對話是佔位，小說寫好再換）═══════════════════════════
   // s：0 還沒接、1 進行中（打怪）、2 回報 → 完成（副本開啟）
@@ -616,28 +616,28 @@
     magic:  { npc: 'npc_taras', own: false, n: '塔拉斯', t: '試煉', mob: ['象牙塔黑魔法師', '象牙塔黑長者'], need: 30,
       talk: ['「宙斯在七樓的鏡室待過整整一年。出來的時候，他把鏡子蓋上了。」', '「塔裡的黑魔法師又多了。先替我清一清。」', '「鏡子裡的那一個，還在等他——去見見黑暗之星吧。」'] }
   };
-  var qOf = function (p, k) { var g = store(p); var q = g && g.q[k]; if (!q || typeof q !== 'object') q = g.q[k] = { s: 0, n: 0 }; return q; };
-  var questDone = function (p, k) { return !!(p && p.afkGuard && p.afkGuard.q && p.afkGuard.q[k] && p.afkGuard.q[k].s >= 3); };
-  var redLionDone = function (p) {
+  var qOf = function (p, k) {var __pi=__P.e(13797);try{ var g = store(p); var q = g && g.q[k]; if (!q || typeof q !== 'object') q = g.q[k] = { s: 0, n: 0 }; return q; }finally{__P.x(__pi)}};
+  var questDone = function (p, k) {var __pi=__P.e(13798);try{ return !!(p && p.afkGuard && p.afkGuard.q && p.afkGuard.q[k] && p.afkGuard.q[k].s >= 3); }finally{__P.x(__pi)}};
+  var redLionDone = function (p) {var __pi=__P.e(13799);try{
     try { var line = L && L.lines && L.lines.redlion; if (!line || typeof trialQStateFor !== 'function') return true; return trialQStateFor(p, L.keyOf(line, line.chapters.length - 1, QC(p))) === 2; } catch (e) { return true; }
-  };
-  var questWhy = function (p, k) {
+  }finally{__P.x(__pi)}};
+  var questWhy = function (p, k) {var __pi=__P.e(13800);try{
     if (!sysOn(p)) return '轉生後才能接。';
     if (!redLionDone(p)) return '先完成劇情「紅獅之誓」。';
     return null;
-  };
-  var questStep = function (k) {
+  }finally{__P.x(__pi)}};
+  var questStep = function (k) {var __pi=__P.e(13801);try{
     var p = P(); if (!p || !QUESTS[k]) return false;
     var q = qOf(p, k), Q = QUESTS[k];
     if (q.s === 0) { var why = questWhy(p, k); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; } q.s = 1; q.n = 0; }
     else if (q.s === 1) { if (q.n < Q.need) return false; q.s = 3; sys('<span class="c-legend font-bold">💍 ' + esc(KN[k].s) + '的副本開啟了。到海音的' + esc(estiName()) + '那裡進入。</span>'); }
     else return false;
     save(); return true;
-  };
-  if (X) X.on('kill', function (m) {
+  }finally{__P.x(__pi)}};
+  if (X) X.on('kill', function (m) {var __pi=__P.e(13803);try{
     var p = P(); if (!p || !slotOn(p) || !m || m._gdQ) return; m._gdQ = true;
-    KEYS.forEach(function (k) { var q = p.afkGuard && p.afkGuard.q && p.afkGuard.q[k]; if (q && q.s === 1 && QUESTS[k].mob.indexOf(m.n) >= 0 && q.n < QUESTS[k].need) { q.n++; if (q.n === QUESTS[k].need) sys('<span class="text-amber-200">' + esc(KN[k].s) + '交代的事辦完了，回去找' + esc(QUESTS[k].n) + '。</span>'); } });
-  });
+    KEYS.forEach(function (k) {var __pi=__P.e(13802);try{ var q = p.afkGuard && p.afkGuard.q && p.afkGuard.q[k]; if (q && q.s === 1 && QUESTS[k].mob.indexOf(m.n) >= 0 && q.n < QUESTS[k].need) { q.n++; if (q.n === QUESTS[k].need) sys('<span class="text-amber-200">' + esc(KN[k].s) + '交代的事辦完了，回去找' + esc(QUESTS[k].n) + '。</span>'); } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
 
   // ═══════════════════════════ 七、騎士副本 ═══════════════════════════
   var DG = { daily: { dream: 3, rift: 1 }, waves: 3, perWave: 8, step: 0.10, timeMs: 15 * 60 * 1000, bossHp: 2, home: 'town_heine' };
@@ -660,39 +660,39 @@
     magic:  { open: '幸運之子，你把運氣都花在別人身上了。', half: '光的那一半，教不會你這一招。', quarter: '看清楚——這就是你不敢走完的路。', death: '去吧……光跟闇，本來就是同一顆星。' }
   };
   var linesReg = {};
-  var regLines = function () {
+  var regLines = function () {var __pi=__P.e(13805);try{
     var BL = W.__afkBossLines; if (!BL || typeof BL.add !== 'function') return false;
-    KEYS.forEach(function (k) { var n = DGK[k].boss; if (linesReg[n] === BOSS_LINES[k]) return; try { BL.add(n, BOSS_LINES[k]); linesReg[n] = BOSS_LINES[k]; } catch (e) {} });
+    KEYS.forEach(function (k) {var __pi=__P.e(13804);try{ var n = DGK[k].boss; if (linesReg[n] === BOSS_LINES[k]) return; try { BL.add(n, BOSS_LINES[k]); linesReg[n] = BOSS_LINES[k]; } catch (e) {} }finally{__P.x(__pi)}});
     return true;
-  };
-  var sayLine = function (m, kind) {
+  }finally{__P.x(__pi)}};
+  var sayLine = function (m, kind) {var __pi=__P.e(13806);try{
     if (regLines()) return;   // 全遊戲的頭目台詞系統接手
     var k = m && m._gdKey, ln = k && BOSS_LINES[k] && BOSS_LINES[k][kind]; if (!ln) return;
     clog('<span class="font-bold" style="color:' + KN[k].c + '">' + esc(m.n) + '：</span><span style="color:' + KN[k].c + '">「' + esc(ln) + '」</span>', 'enemy');
-  };
-  KEYS.forEach(function (k) {
+  }finally{__P.x(__pi)}};
+  KEYS.forEach(function (k) {var __pi=__P.e(13808);try{
     var mp = mapOf(k);
     try { if (L && L.aliasAnim && !L.aliasAnim(DGK[k].boss, DGK[k].anim)) { var am = DB.mobs[DGK[k].animId]; if (am && am.n) L.aliasAnim(DGK[k].boss, am.n); } } catch (e) {}   // afk-knightnames 把歐薇改名成歐文：舊名的動畫條目還在，先用舊名
-    var first = Object.keys(DB.mobs).filter(function (id) { return DB.mobs[id] && DB.mobs[id].n === DGK[k].mobs[0]; })[0];
+    var first = Object.keys(DB.mobs).filter(function (id) {var __pi=__P.e(13807);try{ return DB.mobs[id] && DB.mobs[id].n === DGK[k].mobs[0]; }finally{__P.x(__pi)}})[0];
     DB.maps[mp] = first ? [first] : [];
     try { if (typeof SPECIAL_AREA_BG !== 'undefined') SPECIAL_AREA_BG[mp] = 'assets/area/地監深層.jpg'; } catch (e) {}
     try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[mp]) MAP_DESC[mp] = KN[k].n + '的試煉。'; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[mp] = '守護者的試煉：' + DGK[k].map; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat(KEYS.map(mapOf)); } catch (e) {}
   // 數值：照你的等級找最接近的地監頭目／一般怪當底，換上這個騎士的名字和屬性
-  var dungeonMaps = function () { try { return ((MAP_CATEGORIES || {}).dungeon || []).map(function (m) { return m.v; }); } catch (e) { return []; } };
+  var dungeonMaps = function () {var __pi=__P.e(13809);try{ try { return ((MAP_CATEGORIES || {}).dungeon || []).map(function (m) { return m.v; }); } catch (e) { return []; } }finally{__P.x(__pi)}};
   var POOL = null;
-  var pools = function () {
+  var pools = function () {var __pi=__P.e(13812);try{
     if (POOL) return POOL;
     POOL = { boss: [], mob: [] }; var seen = {};
-    dungeonMaps().forEach(function (v) { (DB.maps[v] || []).forEach(function (id) { var m = DB.mobs[id]; if (!m || seen[id] || m.afkTtmi || m.questOnly || m.race === '建築') return; seen[id] = 1; (m.boss ? POOL.boss : POOL.mob).push(id); }); });
+    dungeonMaps().forEach(function (v) {var __pi=__P.e(13811);try{ (DB.maps[v] || []).forEach(function (id) {var __pi=__P.e(13810);try{ var m = DB.mobs[id]; if (!m || seen[id] || m.afkTtmi || m.questOnly || m.race === '建築') return; seen[id] = 1; (m.boss ? POOL.boss : POOL.mob).push(id); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
     return POOL;
-  };
-  var nearest = function (list, lv) { var best = null, bd = 1e9; list.forEach(function (id) { var d = Math.abs((Number(DB.mobs[id].lv) || 1) - lv); if (d < bd) { bd = d; best = id; } }); return best; };
-  var idByName = function (n) { for (var id in DB.mobs) if (DB.mobs[id] && DB.mobs[id].n === n) return id; return null; };
+  }finally{__P.x(__pi)}};
+  var nearest = function (list, lv) {var __pi=__P.e(13814);try{ var best = null, bd = 1e9; list.forEach(function (id) {var __pi=__P.e(13813);try{ var d = Math.abs((Number(DB.mobs[id].lv) || 1) - lv); if (d < bd) { bd = d; best = id; } }finally{__P.x(__pi)}}); return best; }finally{__P.x(__pi)}};
+  var idByName = function (n) {var __pi=__P.e(13815);try{ for (var id in DB.mobs) if (DB.mobs[id] && DB.mobs[id].n === n) return id; return null; }finally{__P.x(__pi)}};
   var ELE_MOB = { wind: 'wind', fire: 'fire', water: 'water', earth: 'earth', all: null };
-  var tpl = function (k, boss, fieldLevel) {
+  var tpl = function (k, boss, fieldLevel) {var __pi=__P.e(13816);try{
     var p = P(), lv = Math.min(120, Math.max(30, fieldLevel || Number(p && p.lv) || 1)), pl = pools();
     var ref = nearest(boss ? pl.boss : pl.mob, lv); if (!ref) return null;
     var o = JSON.parse(JSON.stringify(DB.mobs[ref]));
@@ -702,11 +702,11 @@
     var src = boss ? (DB.mobs[DGK[k].animId] ? DGK[k].animId : idByName(DGK[k].anim)) : idByName(name);
     if (src && DB.mobs[src].img) o.img = DB.mobs[src].img;
     return { base: o, id: boss ? ref : (src || ref) };
-  };
+  }finally{__P.x(__pi)}};
   var run = null, lastMap = null, leaving = false;
-  var runOf = function (p) { var g = p && p.afkGuard; return g && g.run && typeof g.run === 'object' ? g.run : null; };
-  var usedOf = function (p, k, mode) { var g = store(p); var u = g.used[k] = g.used[k] || {}; return Number(u[mode]) || 0; };
-  var canEnter = function (k, mode) {
+  var runOf = function (p) {var __pi=__P.e(13817);try{ var g = p && p.afkGuard; return g && g.run && typeof g.run === 'object' ? g.run : null; }finally{__P.x(__pi)}};
+  var usedOf = function (p, k, mode) {var __pi=__P.e(13818);try{ var g = store(p); var u = g.used[k] = g.used[k] || {}; return Number(u[mode]) || 0; }finally{__P.x(__pi)}};
+  var canEnter = function (k, mode) {var __pi=__P.e(13819);try{
     var p = P(); mode = mode || 'dream';
     if (!p) return '請先進入遊戲。';
     if (!sysOn(p)) return '轉生後才能進入。';
@@ -716,8 +716,8 @@
     if (usedOf(p, k, mode) >= DG.daily[mode]) return '今天的 ' + DG.daily[mode] + ' 次已經用完，明天再來。';
     if (run && !run.done) return '已經在試煉裡了。';
     return null;
-  };
-  var showBattle = function () {
+  }finally{__P.x(__pi)}};
+  var showBattle = function () {var __pi=__P.e(13820);try{
     try {
       var mapPanel = document.getElementById('town-view').parentElement;
       document.getElementById('battle-view').classList.remove('hidden');
@@ -726,8 +726,8 @@
       document.getElementById('town-view').classList.remove('flex');
       mapPanel.classList.remove('flex-1', 'overflow-hidden');
     } catch (e) {}
-  };
-  var enter = function (k, mode) {
+  }finally{__P.x(__pi)}};
+  var enter = function (k, mode) {var __pi=__P.e(13821);try{
     mode = mode || 'dream';
     var p = P(), why = canEnter(k, mode); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(mapOf(k))) return false;
@@ -747,15 +747,15 @@
     try { renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); } catch (e) {}
     save();
     return true;
-  };
-  var leave = function (msg) {
+  }finally{__P.x(__pi)}};
+  var leave = function (msg) {var __pi=__P.e(13823);try{
     var t0 = run; run = null;
     try { var ps = P(); if (ps && ps.afkGuard) delete ps.afkGuard.run; } catch (e) {}
     if (msg) sys(msg);
-    setTimeout(function () { try { if (keyOfMap[mapState.current] && run === null) { setMapSelectors(DG.home); changeMap(true); save(); } } catch (e) {} }, 1500);
+    setTimeout(function () {var __pi=__P.e(13822);try{ try { if (keyOfMap[mapState.current] && run === null) { setMapSelectors(DG.home); changeMap(true); save(); } } catch (e) {} }finally{__P.x(__pi)}}, 1500);
     return t0;
-  };
-  var victory = function (m) {
+  }finally{__P.x(__pi)}};
+  var victory = function (m) {var __pi=__P.e(13824);try{
     var p = P(), k = run.k, mode = run.mode, got = [];
     var mult = 1; try { mult = typeof partyRewardMult === 'function' ? Math.max(1, Number(partyRewardMult()) || 1) : 1; } catch (e) {}
     var em = 3 + Math.floor(rnd() * 3) % 3 + (mode === 'rift' ? 1 : 0); em = Math.max(1, Math.floor(em * mult));
@@ -765,13 +765,13 @@
     var g = store(p); g.clears = g.clears || {}; g.clears[k] = (Number(g.clears[k]) || 0) + 1;
     run.done = true;
     leave('<span class="text-yellow-300 font-bold">🏆 ' + esc(KN[k].s) + '的試煉通過了。你得到：' + got.join('、') + '。</span>');
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(13826);try{
       var cur0 = mapState.current, k = keyOfMap[cur0];
       if (!k) return oSpawn.apply(this, arguments);
-      var keep = function () { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; };
+      var keep = function () {var __pi=__P.e(13825);try{ if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; }finally{__P.x(__pi)}};
       if (!run || run.done || run.k !== k || !L || !L.boss) return keep();
       if (mapState.mobs[idx] && !mapState.mobs[idx]._dead) return;
       var mult = 1 + DG.step * (run.wave - 1);
@@ -793,10 +793,10 @@
         try { if (typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(b); } catch (e) {}
       }
       try { if (!S().ff) renderMobs(); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
-  if (X) X.on('kill', function (m) {
+  if (X) X.on('kill', function (m) {var __pi=__P.e(13827);try{
     try {
       if (!m || !m._gdRun || m._gdDone || !run || run.done || keyOfMap[mapState.current] !== run.k) return;
       m._gdDone = true;
@@ -808,8 +808,8 @@
         else sys('<span style="color:' + KN[run.k].c + '">第 ' + run.wave + '／' + DG.waves + ' 波。</span>');
       }
     } catch (e) { console.warn('[AFK-guardring] kill', e); }
-  });
-  if (X) X.on('tick', function () {
+  }finally{__P.x(__pi)}});
+  if (X) X.on('tick', function () {var __pi=__P.e(13828);try{
     try {
       var cur0 = mapState.current, pc = P();
       if (cur0 !== lastMap) { if (keyOfMap[lastMap] && run) run = null; lastMap = cur0; }
@@ -837,27 +837,27 @@
       if (pc && pc.dead) leave('<span class="text-red-400">你在試煉裡倒下了，這次失敗。</span>');
       else if (api.now() > run.until) leave('<span class="text-red-400">時間到，試煉失敗。</span>');
     } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
 
   // ═══════════════════════════ 八、掉落 ═══════════════════════════
   // 四龍副本的地圖 → 屬性
-  var DRAGON_ELE = function (mp) { if (!mp) return null; if (/^antharas_/.test(mp)) return 'earth'; if (/^cr_fafurion_/.test(mp)) return 'water'; if (/^cr_valakas_/.test(mp)) return 'fire'; if (/^cr_lindvior_/.test(mp)) return 'wind'; return null; };
+  var DRAGON_ELE = function (mp) {var __pi=__P.e(13829);try{ if (!mp) return null; if (/^antharas_/.test(mp)) return 'earth'; if (/^cr_fafurion_/.test(mp)) return 'water'; if (/^cr_valakas_/.test(mp)) return 'fire'; if (/^cr_lindvior_/.test(mp)) return 'wind'; return null; }finally{__P.x(__pi)}};
   var DROP = { tear: 0.55, dimMob: 0.01, shardBoss: 0.05, shardFinal: [1, 2], oathFinal: [2, 4], oathMob: 0.005 };
   var mats = function () { return W.__afkGuardMats || null; };   // afk-guardmats 已經負責四龍眼淚（11-05 先上線）→ 這裡不再重複處理
   // 11-20 02:21 Ping：信物的原型（火神之槌、圓月寶珠、古老水珍珠、闇之氣息、占星術師的符咒）恢復原本的怪物掉落與古物學者委託
-  var removed = function () { var o = {}; if (!mats()) ELES.forEach(function (e) { o[M.tear[e]] = 1; }); return o; };
+  var removed = function () {var __pi=__P.e(13830);try{ var o = {}; if (!mats()) ELES.forEach(function (e) { o[M.tear[e]] = 1; }); return o; }finally{__P.x(__pi)}};
   var prevDF = W.__afkDropListFilter;
-  W.__afkDropListFilter = function (mob, list) {
+  W.__afkDropListFilter = function (mob, list) {var __pi=__P.e(13831);try{
     if (typeof prevDF === 'function') list = prevDF(mob, list) || list;
     try { if (!list || !list.length) return list; var R = removed(); if (!list.some(function (x) { return x && R[x[0]]; })) return list; return list.filter(function (x) { return !(x && R[x[0]]); }); } catch (e) { return list; }
-  };
+  }finally{__P.x(__pi)}};
   // 古物學者的常駐委託不抽這些（劇情委託的排序清單不動）
   var prevSkip = W.__afkBountySkip;
-  W.__afkBountySkip = function (id) { try { if (typeof prevSkip === 'function' && prevSkip(id)) return true; } catch (e) {} return !!removed()[id]; };
+  W.__afkBountySkip = function (id) {var __pi=__P.e(13832);try{ try { if (typeof prevSkip === 'function' && prevSkip(id)) return true; } catch (e) {} return !!removed()[id]; }finally{__P.x(__pi)}};
   W.addEventListener('load', function () { try { regLines(); } catch (e) {} });
-  var randIn = function (a) { return a[0] + Math.floor(rnd() * (a[1] - a[0] + 1)) % (a[1] - a[0] + 1); };
-  var give = function (id, n, m) { if (!(n > 0)) return; gainItem(id, n, true, true); sys('<span class="text-amber-200">' + esc(m.n) + ' 留下了 ' + esc((DB.items[id] || {}).n || id) + ' ×' + n + '。</span>'); };
-  if (X) X.on('kill', function (m) {
+  var randIn = function (a) {var __pi=__P.e(13833);try{ return a[0] + Math.floor(rnd() * (a[1] - a[0] + 1)) % (a[1] - a[0] + 1); }finally{__P.x(__pi)}};
+  var give = function (id, n, m) {var __pi=__P.e(13834);try{ if (!(n > 0)) return; gainItem(id, n, true, true); sys('<span class="text-amber-200">' + esc(m.n) + ' 留下了 ' + esc((DB.items[id] || {}).n || id) + ' ×' + n + '。</span>'); }finally{__P.x(__pi)}};
+  if (X) X.on('kill', function (m) {var __pi=__P.e(13835);try{
     var p = P(); if (!p || !slotOn(p) || !m || m._gdDrop || m._train || m.siegeEnemy) return; m._gdDrop = true;
     var ele = DRAGON_ELE(mapState.current);
     try {
@@ -872,10 +872,10 @@
         }
       }
     } catch (e) { console.warn('[AFK-guardring] drop', e); }
-  });
+  }finally{__P.x(__pi)}});
 
   // ═══════════════════════════ 九、介面 ═══════════════════════════
-  var estiName = function () { try { var n = (DB.towns.town_heine.npcs || []).filter(function (x) { return x.id === 'npc_esti'; })[0]; return (n && n.n) || '伊席蘿蒂'; } catch (e) { return '伊席蘿蒂'; } };
+  var estiName = function () {var __pi=__P.e(13836);try{ try { var n = (DB.towns.town_heine.npcs || []).filter(function (x) { return x.id === 'npc_esti'; })[0]; return (n && n.n) || '伊席蘿蒂'; } catch (e) { return '伊席蘿蒂'; } }finally{__P.x(__pi)}};
   var CSS = '.afk-gd{color:#e7e5e4;font-size:13px;line-height:1.55}'
     + '.afk-gd .gd-hd{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #6b5a3a;border-radius:10px;background:linear-gradient(135deg,rgba(120,90,30,.35),rgba(24,22,30,.9) 60%)}'
     + '.afk-gd .gd-hd b{font-size:16px;color:#f5d28a;letter-spacing:1px}.afk-gd .gd-hd small{display:block;color:#a8a29e;font-size:12px}'
@@ -895,21 +895,21 @@
     + '#afk-gd-ov .afk-gd{width:min(720px,100%);max-height:min(92vh,100%);overflow-y:auto;background:#17151d;border:1px solid #8b6d3a;border-radius:14px;padding:12px}'
     + '#afk-gd-moon{position:absolute;left:8px;bottom:8px;z-index:6;font-size:22px;line-height:1;filter:drop-shadow(0 0 6px #fef3c7);pointer-events:auto;cursor:default}'
     + '@media (max-width:480px){.afk-gd .gd-k img{width:44px;height:44px}}';
-  var css = function () { if (document.getElementById('afk-gd-css')) return; var st = document.createElement('style'); st.id = 'afk-gd-css'; st.textContent = CSS; document.head.appendChild(st); };
+  var css = function () {var __pi=__P.e(13837);try{ if (document.getElementById('afk-gd-css')) return; var st = document.createElement('style'); st.id = 'afk-gd-css'; st.textContent = CSS; document.head.appendChild(st); }finally{__P.x(__pi)}};
   var ui = { sel: null };
-  var stars = function (s) { var h = s >= 4 ? 3 : s, f = s >= 4 ? s - 3 : 0, o = ''; for (var i = 1; i <= 3; i++) o += i <= f ? '★' : (i <= h ? '☆' : '·'); return o; };
-  var html = function (p, mode) {
+  var stars = function (s) {var __pi=__P.e(13838);try{ var h = s >= 4 ? 3 : s, f = s >= 4 ? s - 3 : 0, o = ''; for (var i = 1; i <= 3; i++) o += i <= f ? '★' : (i <= h ? '☆' : '·'); return o; }finally{__P.x(__pi)}};
+  var html = function (p, mode) {var __pi=__P.e(13843);try{
     var g = store(p), E = compute(p), mk = marks(p), main = mainOf(p);
     var sel = ui.sel && KN[ui.sel] ? ui.sel : (main || 'moon'); ui.sel = sel;
     var npc = mode === 'npc';
     var hdImg = E.shelter ? ART.finalBig : main ? KN[main].big : ART.stone;
     var h = '<div class="gd-hd"><img src="' + esc(hdImg) + '" style="width:64px;height:64px;object-fit:contain"><div><b>守護者之誓</b><small>'
       + (main ? '主誓約：' + esc(KN[main].n) + '（' + stageN(stageOf(p, main)) + '）' : '還沒有配戴守護者之戒') + (E.shelter ? '　<span class="c-legend">庇護者之戒</span>' : '') + (E.legacy ? '　<span style="color:#fcd34d">守護傳承</span>' : '') + '</small></div></div>';
-    h += '<div class="gd-row">' + KEYS.map(function (k) {
+    h += '<div class="gd-row">' + KEYS.map(function (k) {var __pi=__P.e(13839);try{
       var s = stageOf(p, k), m = markOf(s);
       return '<button type="button" class="gd-k' + (k === sel ? ' sel' : '') + (k === main ? ' main' : '') + '" data-gd="sel:' + k + '"><img src="' + esc(KN[k].ring) + '"' + (s ? '' : ' style="filter:grayscale(1);opacity:.45"') + '>'
         + '<span style="color:' + KN[k].c + '">' + KN[k].short + '</span><i>' + stars(s) + '</i>' + (m ? '<u style="color:' + (m === 'gold' ? '#fcd34d' : '#e5e7eb') + '">' + (m === 'gold' ? '金' : '銀') + '</u>' : '') + '</button>';
-    }).join('') + '</div>';
+    }finally{__P.x(__pi)}}).join('') + '</div>';
     var s = stageOf(p, sel), q = qOf(p, sel), Q = QUESTS[sel];
     h += '<div class="gd-card"><div style="font-size:15px;font-weight:bold;color:' + KN[sel].c + '">' + esc(KN[sel].n) + '　<span class="muted">' + stageN(s) + '</span></div>';
     var cv = valOf(sel, s || 1, { face: g.zeus }), nv = s < 6 ? valOf(sel, s + 1, { face: g.zeus }) : null;
@@ -924,38 +924,38 @@
     // 下一星材料
     if (s < 6) {
       var need = needOf(sel, s);
-      h += '<div class="gd-sec">升到' + stageN(s + 1) + '要的材料</div><div class="need">' + need.map(function (x) {
+      h += '<div class="gd-sec">升到' + stageN(s + 1) + '要的材料</div><div class="need">' + need.map(function (x) {var __pi=__P.e(13840);try{
         var hv = needHave(x), wh = x.kind ? 0 : haveWh(x.id);
         return '<span class="' + (hv >= x.n ? 'ok' : '') + '">' + esc(needLabel(x)) + (x.kind === 'dia' ? '' : ' ' + fmt(hv) + '／' + fmt(x.n) + (wh ? '（倉庫 ' + fmt(wh) + '）' : '')) + '</span>';
-      }).join('') + '</div>';
+      }finally{__P.x(__pi)}}).join('') + '</div>';
     }
     if (npc) {
       var why = canUp(p, sel), we = canWear(p, sel);
       h += '<div class="acts"><button class="gb" data-gd="up:' + sel + '"' + (why ? ' disabled' : '') + '>升級</button>'
         + (stageOf(p, sel) > 0 && main !== sel ? '<button class="gb" data-gd="wear:' + sel + '"' + (we ? ' disabled' : '') + '>配戴' + (main ? '（金幣 ' + fmt(COST.change) + '）' : '') + '</button>' : '')
-        + ['dream', 'rift'].map(function (md) { var w = canEnter(sel, md); return '<button class="gb" data-gd="enter:' + sel + ':' + md + '"' + (w ? ' disabled title="' + esc(w) + '"' : '') + '>進入試煉' + (md === 'rift' ? '（次元裂縫）' : '') + '（' + Math.max(0, DG.daily[md] - usedOf(p, sel, md)) + '／' + DG.daily[md] + '）</button>'; }).join('')
+        + ['dream', 'rift'].map(function (md) {var __pi=__P.e(13841);try{ var w = canEnter(sel, md); return '<button class="gb" data-gd="enter:' + sel + ':' + md + '"' + (w ? ' disabled title="' + esc(w) + '"' : '') + '>進入試煉' + (md === 'rift' ? '（次元裂縫）' : '') + '（' + Math.max(0, DG.daily[md] - usedOf(p, sel, md)) + '／' + DG.daily[md] + '）</button>'; }finally{__P.x(__pi)}}).join('')
         + '</div>' + (why && stageOf(p, sel) < 6 ? '<div class="why">' + esc(why) + '</div>' : '') + (we && stageOf(p, sel) > 0 && main !== sel ? '<div class="why">' + esc(we) + '</div>' : '');
     }
     h += '</div>';
     // 下方：宙斯、共鳴、庇護者
     h += '<div class="gd-card">';
     if (stageOf(p, 'magic') > 0) h += '<div>宙斯的戒指：<b style="color:#fde68a">' + (g.zeus === 'dark' ? '黑暗之星' : '幸運之子') + '</b>' + (npc ? '　<button class="gb" data-gd="face:' + (g.zeus === 'dark' ? 'light' : 'dark') + '"' + (inTown() ? '' : ' disabled') + '>切換成' + (g.zeus === 'dark' ? '幸運之子' : '黑暗之星') + '</button>' : '') + '</div>';
-    h += '<div style="margin-top:6px">騎士之印：金 ' + mk.gold + '、銀 ' + (mk.n - mk.gold) + '</div><ul>' + [2, 3, 4, 5].map(function (n) {
+    h += '<div style="margin-top:6px">騎士之印：金 ' + mk.gold + '、銀 ' + (mk.n - mk.gold) + '</div><ul>' + [2, 3, 4, 5].map(function (n) {var __pi=__P.e(13842);try{
       var on = mk.n >= n, gold = mk.gold >= n, R = RESO[n][gold ? 'gold' : 'silver'];
       var t = R.abn ? '異常狀態抵抗 +' + R.abn + '%' : R.dur ? '異常狀態持續時間 −' + R.dur + '%' : R.pet ? '寵物與召喚物傷害／命中 +' + R.pet + '、負重 +' + fmt(R.weight)
         : (gold ? '王的五騎士' : '五騎士的守護') + '：HP 第一次低於 ' + GUARD.hpPct + '% 時解除身上所有異常狀態，' + GUARD.dur + ' 秒內受到的傷害 −' + R.guard + '%（冷卻 ' + R.cd + ' 秒）' + (R.mercs ? '；傭兵也各有一次' : '');
       return '<li style="' + (on ? '' : 'color:#78716c') + '">' + n + ' 印：' + esc(t) + '</li>';
-    }).join('') + '</ul>';
+    }finally{__P.x(__pi)}}).join('') + '</ul>';
     var gn = KEYS.filter(function (k) { return stageOf(p, k) >= 6; }).length;
     h += '<div style="margin-top:6px">庇護者之戒：金印 ' + gn + '／5' + (E.shelter ? '（已達成）' : '') + '</div><div class="muted">五枚都是金印時，主誓約的完整 ★3 之外，再得到其他四名騎士上半部 ★3 的專屬效果（月光的歐文形態除外）；在次元裂縫裡，五種屬性抗性被侵蝕時最多扣到 500。</div>';
     h += '<div class="muted" style="margin-top:4px">' + (W.__afkFullMoon && W.__afkFullMoon.on() ? '🌕 現在是滿月（還有 ' + Math.ceil(moonLeft() / 60000) + ' 分鐘）' : '🌙 離下一次滿月還有 ' + Math.ceil(moonLeft() / 60000) + ' 分鐘') + '</div>';
     if (!npc) h += '<div class="muted" style="margin-top:4px">升級、配戴要到海音找' + esc(estiName()) + '。</div>';
     h += '</div>';
     return h;
-  };
-  var bind = function (box, mode, rerender) {
-    box.querySelectorAll('[data-gd]').forEach(function (b) {
-      b.onclick = function (ev) {
+  }finally{__P.x(__pi)}};
+  var bind = function (box, mode, rerender) {var __pi=__P.e(13846);try{
+    box.querySelectorAll('[data-gd]').forEach(function (b) {var __pi=__P.e(13845);try{
+      b.onclick = function (ev) {var __pi=__P.e(13844);try{
         ev.stopPropagation();
         var a = b.getAttribute('data-gd').split(':');
         if (a[0] === 'sel') ui.sel = a[1];
@@ -966,40 +966,40 @@
         else if (a[0] === 'q') { questStep(a[1]); }
         else if (a[0] === 'close') { closeView(); return; }
         rerender();
-      };
-    });
-  };
-  var renderInto = function (box, mode) {
+      }finally{__P.x(__pi)}};
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var renderInto = function (box, mode) {var __pi=__P.e(13847);try{
     var p = P(); if (!p || !box) return;
     css();
     if (!sysOn(p)) { box.innerHTML = '<div class="afk-gd"><div class="muted">轉生後才能使用守護者之戒。</div></div>'; return; }
     box.innerHTML = '<div class="afk-gd">' + html(p, mode) + (mode === 'view' ? '<div class="acts"><button class="gb" data-gd="close">關閉</button></div>' : '') + '</div>';
     bind(box, mode, function () { renderInto(box, mode); });
-  };
+  }finally{__P.x(__pi)}};
   // 唯讀檢視（角色資訊、裝備格）
-  var closeView = function () { var o = document.getElementById('afk-gd-ov'); if (o) o.remove(); };
-  var openView = function () {
+  var closeView = function () {var __pi=__P.e(13848);try{ var o = document.getElementById('afk-gd-ov'); if (o) o.remove(); }finally{__P.x(__pi)}};
+  var openView = function () {var __pi=__P.e(13849);try{
     var p = P(); if (!slotOn(p)) return;
     closeView();
     var ov = document.createElement('div'); ov.id = 'afk-gd-ov';
     ov.addEventListener('click', function (e) { if (e.target === ov) closeView(); });
     document.body.appendChild(ov); renderInto(ov, 'view');
-  };
+  }finally{__P.x(__pi)}};
   W.__afkGuardSlotClick = function () { openView(); };
   // 條列式裝備分頁點戒指：開面板（不開物品視窗）；戒指不能卸下
-  var isRing = function (it) { return !!(it && typeof it.id === 'string' && it.id.indexOf('afk_guard_ring_') === 0); };
+  var isRing = function (it) {var __pi=__P.e(13850);try{ return !!(it && typeof it.id === 'string' && it.id.indexOf('afk_guard_ring_') === 0); }finally{__P.x(__pi)}};
   if (typeof W.openModal === 'function') {
     var oModal = W.openModal;
-    W.openModal = function (item) { if (isRing(item) && slotOn(P())) { openView(); return; } return oModal.apply(this, arguments); };
+    W.openModal = function (item) {var __pi=__P.e(13851);try{ if (isRing(item) && slotOn(P())) { openView(); return; } return oModal.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('openModal = window.openModal'); } catch (e) {}
   }
   if (typeof W.unequipItem === 'function') {
     var oUneq = W.unequipItem;
-    W.unequipItem = function (slot) { if (slot === 'guard') return; return oUneq.apply(this, arguments); };
+    W.unequipItem = function (slot) {var __pi=__P.e(13852);try{ if (slot === 'guard') return; return oUneq.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('unequipItem = window.unequipItem'); } catch (e) {}
   }
   // 劇情對話（佔位）
-  var questHtml = function (k) {
+  var questHtml = function (k) {var __pi=__P.e(13853);try{
     var p = P(), q = qOf(p, k), Q = QUESTS[k], why = q.s === 0 ? questWhy(p, k) : null;
     var line = q.s === 0 ? Q.talk[0] + Q.talk[1] : q.s === 1 ? (q.n >= Q.need ? Q.talk[2] : Q.talk[1]) : Q.talk[2];
     var h = '<div class="gd-card" id="afk-gd-q-' + k + '"><div class="gd-sec" style="margin-top:0">' + esc(Q.t) + ' ' + esc(Q.n) + '</div><div style="color:#e7d2a7">' + esc(line) + '</div>';
@@ -1007,41 +1007,41 @@
     else if (q.s === 1) h += '<div>打倒' + esc(Q.mob.join('、')) + '：' + q.n + '／' + Q.need + '</div><div class="acts"><button class="gb" data-gd="q:' + k + '"' + (q.n >= Q.need ? '' : ' disabled') + '>回報</button></div>';
     else h += '<div class="muted">副本已經開啟：到海音找' + esc(estiName()) + '進入試煉。</div>';
     return h + '</div>';
-  };
+  }finally{__P.x(__pi)}};
   // 騎士 NPC（伊席蘿蒂用 npc_esti）
-  if (K) KEYS.forEach(function (k) {
+  if (K) KEYS.forEach(function (k) {var __pi=__P.e(13856);try{
     var Q = QUESTS[k]; if (!Q.own) return;
     K.addNpc(KN[k].town, { id: Q.npc, n: Q.n, title: Q.t, type: 'quest', classicHide: true, d: Q.t + ' ' + Q.n + '。' }, null);
-    K.hookNpc(Q.npc, Q.n, Q.t, function (div) {
+    K.hookNpc(Q.npc, Q.n, Q.t, function (div) {var __pi=__P.e(13855);try{
       if (!div) return; css();
       var p = P();
       if (!sysOn(p)) { div.innerHTML = '<div class="afk-gd"><div class="muted">「……你還不是我要等的人。」</div></div>'; return; }
-      var paint = function () { div.innerHTML = '<div class="afk-gd">' + questHtml(k) + '</div>'; bind(div, 'quest', paint); };
+      var paint = function () {var __pi=__P.e(13854);try{ div.innerHTML = '<div class="afk-gd">' + questHtml(k) + '</div>'; bind(div, 'quest', paint); }finally{__P.x(__pi)}};
       paint();
-    });
-  });
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
   // 伊席蘿蒂（npc_esti）：海音的那一位多一個「守護者之誓」分頁；沒有血盟資格的轉生角色也看得到她（只有這個分頁）
   var origVis = typeof W.clanNpcVisible === 'function' ? W.clanNpcVisible : null;
-  var extraEsti = function (npcId, townId) {
+  var extraEsti = function (npcId, townId) {var __pi=__P.e(13857);try{
     var p = P(); if (npcId !== 'npc_esti' || townId !== 'town_heine' || !slotOn(p)) return false;
     try { return !(origVis && origVis.call(W, npcId, townId)); } catch (e) { return true; }
-  };
+  }finally{__P.x(__pi)}};
   if (origVis) {
-    W.clanNpcVisible = function (npcId, townId) { var r = origVis.apply(this, arguments); if (r) return r; try { if (extraEsti(npcId, townId)) return true; } catch (e) {} return r; };
+    W.clanNpcVisible = function (npcId, townId) {var __pi=__P.e(13858);try{ var r = origVis.apply(this, arguments); if (r) return r; try { if (extraEsti(npcId, townId)) return true; } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('clanNpcVisible = window.clanNpcVisible'); } catch (e) {}
   }
   if (typeof W.clanNpcDisplayName === 'function') {
     var oDN = W.clanNpcDisplayName;
-    W.clanNpcDisplayName = function () { try { if (mapState.current === 'town_heine' && extraEsti('npc_esti', 'town_heine')) return estiName(); } catch (e) {} return oDN.apply(this, arguments); };
+    W.clanNpcDisplayName = function () {var __pi=__P.e(13859);try{ try { if (mapState.current === 'town_heine' && extraEsti('npc_esti', 'town_heine')) return estiName(); } catch (e) {} return oDN.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('clanNpcDisplayName = window.clanNpcDisplayName'); } catch (e) {}
   }
   try { var NR = W.__afkNpcTabs && W.__afkNpcTabs.RULES; if (NR && !NR.some(function (r) { return r[1] === 'guardoath'; })) NR.push(['#afk-guard-oath', 'guardoath', '守護者之誓'], ['.afk-gd-qtab', 'gdquest', '守護者']); } catch (e) {}
-  var QNPC = {}; KEYS.forEach(function (k) { if (!QUESTS[k].own) QNPC[QUESTS[k].npc] = k; });
+  var QNPC = {}; KEYS.forEach(function (k) {var __pi=__P.e(13860);try{ if (!QUESTS[k].own) QNPC[QUESTS[k].npc] = k; }finally{__P.x(__pi)}});
   // 布魯迪卡發布影子騎士的守護者任務 → 所有職業都看得到他（玩家 2026-11-06）；黑暗妖精試煉仍只有黑妖能接（核心會對其他職業回「外人不得參與」）
-  try { var ts = DB.towns && DB.towns.town_silent; (ts && ts.npcs || []).forEach(function (n) { if (n && n.id === 'npc_brudica') delete n.darkOnly; }); } catch (e) {}
+  try { var ts = DB.towns && DB.towns.town_silent; (ts && ts.npcs || []).forEach(function (n) {var __pi=__P.e(13861);try{ if (n && n.id === 'npc_brudica') delete n.darkOnly; }finally{__P.x(__pi)}}); } catch (e) {}
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId, townId) {
+    W.interactNPC = function (npcId, townId) {var __pi=__P.e(13863);try{
       var extra = false; try { extra = extraEsti(npcId, townId || (mapState && mapState.current)); } catch (e) {}
       var r = oNpc.apply(this, arguments);
       try {
@@ -1056,16 +1056,16 @@
           var div2 = document.getElementById('interaction-content');
           if (div2) {
             var host = div2.querySelector('#afk-gd-qhost-' + qk); if (!host) { host = document.createElement('div'); host.id = 'afk-gd-qhost-' + qk; host.className = 'afk-gd afk-gd-qtab'; div2.appendChild(host); }
-            css(); var paintQ = function () { host.innerHTML = questHtml(qk); bind(host, 'quest', paintQ); }; paintQ();
+            css(); var paintQ = function () {var __pi=__P.e(13862);try{ host.innerHTML = questHtml(qk); bind(host, 'quest', paintQ); }finally{__P.x(__pi)}}; paintQ();
           }
         }
       } catch (e) { console.warn('[AFK-guardring] npc', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('interactNPC = window.interactNPC'); } catch (e) {}
   }
   // 能力分頁：「守護者之誓」查看鈕＋滿月月亮
-  var paintInfo = function () {
+  var paintInfo = function () {var __pi=__P.e(13864);try{
     var p = P(), er = document.getElementById('dt-er'); if (!er) return;
     var row = document.getElementById('afk-gd-info-row');
     if (!row) {
@@ -1077,28 +1077,28 @@
     }
     var show = slotOn(p);
     if (row.style.display !== (show ? '' : 'none')) row.style.display = show ? '' : 'none';
-  };
-  var paintMoon = function () {
+  }finally{__P.x(__pi)}};
+  var paintMoon = function () {var __pi=__P.e(13865);try{
     var p = P(), bv = document.getElementById('battle-view'); if (!bv) return;
     var el = document.getElementById('afk-gd-moon'), show = !!(slotOn(p) && fullMoon());
     if (!show) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('div'); el.id = 'afk-gd-moon'; el.textContent = '🌕'; if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(el); css(); }
     var t = '滿月：還有 ' + Math.ceil(moonLeft() / 60000) + ' 分鐘'; if (el.title !== t) el.title = t;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W._updateUIImpl === 'function') {
     var oU = W._updateUIImpl;
-    W._updateUIImpl = function () { var r = oU.apply(this, arguments); try { paintInfo(); } catch (e) {} try { paintMoon(); } catch (e) {} return r; };
+    W._updateUIImpl = function () {var __pi=__P.e(13866);try{ var r = oU.apply(this, arguments); try { paintInfo(); } catch (e) {} try { paintMoon(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('_updateUIImpl = window._updateUIImpl'); } catch (e) {}
   }
-  setInterval(function () { try { if (!S().ff) paintMoon(); } catch (e) {} }, 5000);
+  setInterval(function () {var __pi=__P.e(13867);try{ try { if (!S().ff) paintMoon(); } catch (e) {} }finally{__P.x(__pi)}}, 5000);
 
-  function growthRestore(q){
+  function growthRestore(q){var __pi=__P.e(13868);try{
     if(!q){run=null;lastMap=mapState.current;return;}
     if(!KN[q.k]||!['dream','rift'].includes(q.mode)||q.done||!(q.until>api.now())||!Number.isInteger(q.wave)||q.wave<1||q.wave>DG.waves+1||mapState.current!==mapOf(q.k))throw Error('守護者試煉已逾時或進度不相容，請結束本輪');
     run=JSON.parse(JSON.stringify(q));store(P()).run=run;lastMap=mapOf(q.k);leaving=false;
-  }
+  }finally{__P.x(__pi)}}
   var api = W.__afkGuardRing = {
-    growthCheckpoint:function(){return run&&!run.done?JSON.parse(JSON.stringify(run)):null;},growthRestore:growthRestore,
+    growthCheckpoint:function(){var __pi=__P.e(13869);try{return run&&!run.done?JSON.parse(JSON.stringify(run)):null;}finally{__P.x(__pi)}},growthRestore:growthRestore,
     KEYS: KEYS, KN: KN, VAL: VAL, CD: CD, OWEN: OWEN, ZEUS: ZEUS, COMMON: COMMON, RESO: RESO, GUARD: GUARD, CAPS: CAPS, COST: COST, M: M, RIFT: RIFT, TOKENS: TOKENS, BOSS_LINES: BOSS_LINES, QUESTS: QUESTS, DG: DG, DGK: DGK, DROP: DROP,
     MOON: MOON, ART: ART, stepVal: stepVal, stepCd: stepCd, DREAM_SET: DREAM_SET, REFINE_PART: REFINE_PART,
     store: store, stageOf: stageOf, mainOf: mainOf, sysOn: sysOn, slotOn: slotOn, legacy: legacy, shelter: shelter, marks: marks, valOf: valOf, txtOf: txtOf, compute: compute, cur: cur, refresh: refresh,
@@ -1109,4 +1109,4 @@
     fieldBoss: function (key,level) { return tpl(key,true,level)?.base; },
     roll: function () { return Math.random(); }, now: function () { return Date.now(); }, testRift: false
   };
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-polys-item.js — 道具專用變身型態（玩家 2026-10-26：補齊缺少的變身型態）
  *
  * 天堂透視鏡有一批變身卷軸、變身道具，指定的型態本作沒有（狂暴將軍、甘特、布魯迪卡、丹特斯、海露拜、
@@ -11,18 +11,18 @@
  *   同一型態的不同等級速度共用同一套外觀。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7107);try{
   if (typeof POLY_TIERS === 'undefined' || typeof window.findPolyForm !== 'function') { console.warn('[AFK-polys-item] 找不到變身表，略過'); return; }
   var COLS = [['單手劍'], ['單手鈍器', '雙手鈍器'], ['弓', '十字弓'], ['單手矛', '雙手矛'], ['魔杖'], ['匕首'], ['雙手劍'], ['雙刀'], ['鋼爪', '奇古獸'], ['鎖鏈劍'], ['雙斧']];
-  var form = function (n, lv, atk, walk, castDir, stunSec, look) {
+  var form = function (n, lv, atk, walk, castDir, stunSec, look) {var __pi=__P.e(7102);try{
     var apm = {};
-    atk.forEach(function (v, i) { if (v > 0) COLS[i].forEach(function (f) { apm[f] = v; }); });
+    atk.forEach(function (v, i) {var __pi=__P.e(7101);try{ if (v > 0) COLS[i].forEach(function (f) { apm[f] = v; }); }finally{__P.x(__pi)}});
     return { n: n, lv: lv, apm: apm, wlk: Math.max(6, Math.round(1440 / (walk || 90))), cast: castDir > 0 ? Math.round(600 / castDir * 10) / 10 : 12, stun: Math.max(1, Math.round(stunSec * 10)), itemOnly: true, c: 'text-teal-300', look: look || n };
-  };
+  }finally{__P.x(__pi)}};
   // 透視鏡速度表（11 欄：單手劍、斧頭、弓、矛、魔杖、匕首、雙手劍、雙刀、鋼爪、鎖鏈劍、雙斧）
   var K55 = [110, 90, 0, 96, 110, 111, 90, 110, 110, 96, 110], K75 = [110, 96, 0, 103, 110, 120, 96, 110, 110, 103, 110];
   var K80 = [120, 103, 0, 111, 120, 131, 103, 120, 120, 111, 120], K82 = [122, 105, 0, 113, 122, 133, 105, 122, 122, 113, 122];
-  var bow = function (v) { return [0, 0, v, 0, 0, 0, 0, 0, 0, 0, 0]; };
+  var bow = function (v) {var __pi=__P.e(7103);try{ return [0, 0, v, 0, 0, 0, 0, 0, 0, 0, 0]; }finally{__P.x(__pi)}};
   var M55 = [103, 85, 0, 90, 103, 103, 85, 103, 103, 90, 103], M75 = [103, 90, 0, 97, 103, 112, 90, 103, 103, 97, 103];
   var EV = [60, 55, 55, 57, 60, 62, 55, 60, 60, 57, 60];
   var LIST = [
@@ -47,9 +47,9 @@
   window.__afkItemPolyForms = LIST;
   var BY = Object.create(null); LIST.forEach(function (f) { BY[f.n] = f; });
   var oFind = window.findPolyForm;
-  window.findPolyForm = function (name) { var r = oFind.apply(this, arguments); if (r) return r; var f = BY[name]; return f ? { form: f, color: f.c } : null; };
+  window.findPolyForm = function (name) {var __pi=__P.e(7104);try{ var r = oFind.apply(this, arguments); if (r) return r; var f = BY[name]; return f ? { form: f, color: f.c } : null; }finally{__P.x(__pi)}};
   // 裝備變身（核心補丁 45）：穿著帶 ttmiEquipPoly 的裝備時變身；套裝變身、武器變身優先
-  window.__afkEquipPoly = function (p) {
+  window.__afkEquipPoly = function (p) {var __pi=__P.e(7105);try{
     if (!p || !p.eq || p._setPoly) return;
     for (var k in p.eq) {
       var it = p.eq[k], d = it && DB.items[it.id];
@@ -57,16 +57,16 @@
       var r = window.findPolyForm(d.ttmiEquipPoly);
       if (r && typeof makePolyState === 'function') { p._setPoly = makePolyState(r.form, r.color); p._setPoly.equipPoly = it.id; return; }
     }
-  };
+  }finally{__P.x(__pi)}};
   // 外觀：自己的資料夾，或同一型態共用
   try {
-    LIST.forEach(function (f) {
+    LIST.forEach(function (f) {var __pi=__P.e(7106);try{
       var look = f.look;
       if (look === f.n || !MORPH_BATTLE_ANIM.has(look)) { MORPH_BATTLE_ANIM.add(look); MORPH_ANIM_3DIR.add(look); }
       if (look !== f.n) MORPH_BATTLE_ALIAS[f.n] = (typeof MORPH_BATTLE_ALIAS[look] === 'string' ? MORPH_BATTLE_ALIAS[look] : look);
       else MORPH_BATTLE_ALIAS[f.n] = f.n;
-    });
+    }finally{__P.x(__pi)}});
     ['黑暗精靈(Lv55)', '黑暗精靈(Lv75)', '黑暗精靈(Lv80)', '海露拜', '火焰弓箭手'].forEach(function (n) { RANGED_POLY_FORMS.add(n); });
   } catch (e) {}
   console.log('[AFK-polys-item] 已登錄道具專用變身 ' + LIST.length + ' 種');
-})();
+}finally{__P.x(__pi)}})();

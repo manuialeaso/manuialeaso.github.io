@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-killlog.js — 擊殺掉落合併成一行（只改顯示）
  *
  * 問題：
@@ -26,7 +26,7 @@
  * 關掉開關（遊戲介面 → 擊殺掉落合併成一行）＝立刻恢復逐行顯示。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9910);try{
   var T = window.AFK_TOGGLES;
   if (T) T.register({
     id: 'killlog', name: '擊殺掉落合併成一行', group: '遊戲介面', def: true,
@@ -40,7 +40,7 @@
   if (window.killMob.__afkKillLog) return;   // 冪等：重複載入不疊包
 
   var on = function () { return !T || T.enabled('killlog'); };
-  var inFF = function () { return typeof state !== 'undefined' && state && state.ff; };
+  var inFF = function () {var __pi=__P.e(9898);try{ return typeof state !== 'undefined' && state && state.ff; }finally{__P.x(__pi)}};
 
   // 核心 js/08 gainItem 的擊殺掉落行（逐字對照）：
   //   `<span class="sys-item-gain"><span class="${_mc}">${_lootMobInfo.n}</span> 給你 ${_nameHtml} 。</span>`
@@ -49,23 +49,23 @@
   var MARK = '<span class="text-slate-400" title="卡頓或背景補跑期間發生">⏩</span> ';
   var RANK = { relic: 2, legend: 1 };
 
-  var parse = function (msg) {
+  var parse = function (msg) {var __pi=__P.e(9899);try{
     if (typeof msg !== 'string') return null;
     var m = DROP_RE.exec(msg);
     return m ? { cls: m[1], n: m[2], item: m[3] } : null;
-  };
+  }finally{__P.x(__pi)}};
 
   // 首領判定：擊殺當下的掉落來源（核心 _lootMobInfo.boss）優先；補印時沒有上下文 → 依怪名查 DB.mobs，名字有「首領」也算
   var bossByName = null;
-  var isBoss = function (n) {
+  var isBoss = function (n) {var __pi=__P.e(9900);try{
     try { if (typeof _lootMobInfo !== 'undefined' && _lootMobInfo && _lootMobInfo.n === n) return !!_lootMobInfo.boss || /首領/.test(n); } catch (e) {}
     if (!bossByName) { bossByName = {}; try { for (var k in DB.mobs) { var m = DB.mobs[k]; if (m && m.n && m.boss) bossByName[m.n] = 1; } } catch (e) {} }
     return !!bossByName[n] || /首領/.test(n);
-  };
+  }finally{__P.x(__pi)}};
 
   // 一個暫存框＝一隻怪的掉落；groups 依怪名分（同一次結算理論上只有一個怪名，保險起見分開）
   var newBox = function () { return { groups: [], byKey: {} }; };
-  var addTo = function (box, d, rare) {
+  var addTo = function (box, d, rare) {var __pi=__P.e(9901);try{
     var key = d.cls + '|' + d.n;
     var g = box.byKey[key];
     if (!g) { g = box.byKey[key] = { cls: d.cls, n: d.n, boss: isBoss(d.n), items: [], byItem: {}, rare: '' }; box.groups.push(g); }
@@ -73,35 +73,35 @@
     if (!it) { it = g.byItem[d.item] = { html: d.item, k: 0 }; g.items.push(it); }
     it.k++;
     if ((RANK[rare] || 0) > (RANK[g.rare] || 0)) g.rare = rare;
-  };
+  }finally{__P.x(__pi)}};
   try { if (!document.getElementById('afk-killlog-css')) { var kcss = document.createElement('style'); kcss.id = 'afk-killlog-css'; kcss.textContent = '.sys-item-gain .afk-kl-mob{color:#7dd3fc!important;font-weight:700}.sys-item-gain .afk-kl-boss{color:#fbbf24!important}.sys-item-gain .afk-kl-kill{color:#f87171!important;font-weight:700}'; (document.head || document.documentElement).appendChild(kcss); } } catch (e) {}
-  var emit = function (box, prefix) {
+  var emit = function (box, prefix) {var __pi=__P.e(9903);try{
     var out = 0;
     for (var i = 0; i < box.groups.length; i++) {
       var g = box.groups[i];
       if (!g.items.length) continue;
-      var list = g.items.map(function (it) { return it.html + (it.k > 1 ? ' ×' + it.k : ''); }).join('、');
+      var list = g.items.map(function (it) {var __pi=__P.e(9902);try{ return it.html + (it.k > 1 ? ' ×' + it.k : ''); }finally{__P.x(__pi)}}).join('、');
       // 玩家 2026-10-27：「擊敗」紅色；怪名一般怪淺藍、首領（頭目）金色，跟物品分得開
       var html = (prefix || '') + '<span class="sys-item-gain"><span class="afk-kl-kill" style="color:#f87171!important;font-weight:700">擊敗</span> <span class="afk-kl-mob' + (g.boss ? ' afk-kl-boss' : '') + '" style="color:' + (g.boss ? '#fbbf24' : '#7dd3fc') + '!important;font-weight:700">' + g.n + '</span>：' + list + '</span>';
       try { if (g.rare) window.logSys(html, g.rare); else window.logSys(html); out++; } catch (e) {}
     }
     return out;
-  };
+  }finally{__P.x(__pi)}};
 
   var stack = [];          // 即時擊殺的暫存框（巢狀擊殺各自一框）
   var replayBox = null;    // droplog 補印期間的暫存框
   var inFinish = 0;        // 是否在 _ffFinishCatchup（droplog 補印）裡
   var st = { kills: 0, merged: 0, lines: 0, replayMerged: 0 };
 
-  var flushReplay = function () {
+  var flushReplay = function () {var __pi=__P.e(9904);try{
     if (!replayBox) return;
     var b = replayBox; replayBox = null;
     st.replayMerged += emit(b, MARK);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── logSys：只在擊殺結算中／補印中攔掉落行 ──
   var oSys = window.logSys;
-  var wSys = function (msg, rare) {
+  var wSys = function (msg, rare) {var __pi=__P.e(9905);try{
     if (!inFF()) {
       if (stack.length) {
         var d = parse(msg);
@@ -123,22 +123,22 @@
       }
     }
     return oSys.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   wSys.__afkKillLog = true;
   window.logSys = wSys;
 
   // ── logCombat：補印期間，戰鬥日誌的「擊敗了…」代表下一隻開始 → 結束上一隻 ──
   var oCom = window.logCombat;
-  var wCom = function () {
+  var wCom = function () {var __pi=__P.e(9906);try{
     if (inFinish && replayBox && !inFF()) flushReplay();
     return oCom.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   wCom.__afkKillLog = true;
   window.logCombat = wCom;
 
   // ── killMob：即時（非補跑）結算期間開暫存框，結束合併印出 ──
   var oKill = window.killMob;
-  var wKill = function (idx) {
+  var wKill = function (idx) {var __pi=__P.e(9907);try{
     if (inFF() || !on()) return oKill.apply(this, arguments);
     var box = newBox();
     stack.push(box);
@@ -149,21 +149,21 @@
       st.kills++;
       st.merged += emit(box, '');
     }
-  };
+  }finally{__P.x(__pi)}};
   wKill.__afkKillLog = true;
   window.killMob = wKill;
 
   // ── 補跑收尾：afk-droplog 在這裡逐行補印 → 本檔把同一隻怪的掉落併行 ──
   if (typeof window._ffFinishCatchup === 'function') {
     var oFinish = window._ffFinishCatchup;
-    window._ffFinishCatchup = function () {
+    window._ffFinishCatchup = function () {var __pi=__P.e(9908);try{
       if (!on()) return oFinish.apply(this, arguments);
       inFinish++;
       try { return oFinish.apply(this, arguments); }
       finally { inFinish--; if (!inFinish) flushReplay(); }
-    };
+    }finally{__P.x(__pi)}};
   }
 
-  window.__afkKillLog = { stats: function () { return Object.assign({ open: stack.length }, st); }, isBoss: isBoss };
+  window.__afkKillLog = { stats: function () {var __pi=__P.e(9909);try{ return Object.assign({ open: stack.length }, st); }finally{__P.x(__pi)}}, isBoss: isBoss };
   console.log('[AFK-killlog] 已啟用：同一隻怪的掉落合併成一行');
-})();
+}finally{__P.x(__pi)}})();

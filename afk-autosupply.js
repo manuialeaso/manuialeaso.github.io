@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-autosupply.js — 自動喝／自動買：三段加速藥水、增益料理（玩家 2026-11-01 18:23；外掛開關 autosupply，預設開）
  *
  *   技能設定分頁的藥水區（自我加速藥水、變形卷軸、魔法屏障卷軸…那一塊）多兩個勾選，跟原本的勾選一樣「自動使用＝自動購買」：
@@ -12,33 +12,33 @@
  *   設定每個角色各自記住（player._afkAutoSupply）。經典模式不顯示、不動作。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11508);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'autosupply', name: '自動喝三段加速藥水、增益料理', group: '遊戲玩法', seal: true,
     desc: '技能設定的藥水區多兩個勾選：三段加速藥水、增益料理；身上沒有效果時自動使用，背包沒有就自動向洛依的價格買一份' });
-  var on = function () { return !T || T.enabled('autosupply'); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var on = function () {var __pi=__P.e(11472);try{ return !T || T.enabled('autosupply'); }finally{__P.x(__pi)}};
+  var P = function () {var __pi=__P.e(11473);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var A = function () { return W.AFK_TTMI_ITEMS || null; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = function (x) {var __pi=__P.e(11475);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11474);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
-  var cfg = function (p) { p = p || P(); if (!p) return { haste3: false, food: false, foodSel: 'all' }; var c = p._afkAutoSupply; if (!c || typeof c !== 'object') c = p._afkAutoSupply = { haste3: false, food: false, foodSel: 'all' }; return c; };
-  var stock = function () { var a = A(); try { var s = a && a.shopStock ? a.shopStock() : []; return (Array.isArray(s) ? s : Object.keys(s || {})).map(function (x) { return typeof x === 'string' ? x : (x && x.id); }).filter(Boolean); } catch (e) { return []; } };
-  var isH3 = function (d) { return !!(d && !d.ttmiRiftOnly && !d.gmOnly && (d.ttmiAction === 'thirdHaste' || (d.ttmiHaste || []).some(function (h) { return h && h.stage === 3 && !h.moveOnly; }))); };
+  var cfg = function (p) {var __pi=__P.e(11476);try{ p = p || P(); if (!p) return { haste3: false, food: false, foodSel: 'all' }; var c = p._afkAutoSupply; if (!c || typeof c !== 'object') c = p._afkAutoSupply = { haste3: false, food: false, foodSel: 'all' }; return c; }finally{__P.x(__pi)}};
+  var stock = function () {var __pi=__P.e(11478);try{ var a = A(); try { var s = a && a.shopStock ? a.shopStock() : []; return (Array.isArray(s) ? s : Object.keys(s || {})).map(function (x) {var __pi=__P.e(11477);try{ return typeof x === 'string' ? x : (x && x.id); }finally{__P.x(__pi)}}).filter(Boolean); } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var isH3 = function (d) {var __pi=__P.e(11480);try{ return !!(d && !d.ttmiRiftOnly && !d.gmOnly && (d.ttmiAction === 'thirdHaste' || (d.ttmiHaste || []).some(function (h) {var __pi=__P.e(11479);try{ return h && h.stage === 3 && !h.moveOnly; }finally{__P.x(__pi)}}))); }finally{__P.x(__pi)}};
   var FOOD_PREFIX = 'ttmi_mix_food_';
-  var isFood = function (id) { var d = DB.items[id]; return !!(d && id.indexOf(FOOD_PREFIX) === 0 && d.ttmiBuffFamily === 'food' && !d.ttmiRiftOnly); };
-  var priceOf = function (id) { var a = A(); try { var v = a && a.price ? Number(a.price(id)) : 0; return Number.isFinite(v) && v > 0 ? Math.ceil(v) : 0; } catch (e) { return 0; } };
-  var bestH3 = function () {
-    var ids = stock().filter(function (id) { return isH3(DB.items[id]) && priceOf(id) > 0 && !(A().priceDia && A().priceDia(id)); });
-    ids.sort(function (a, b) { return ((DB.items[b].dur || 0) - (DB.items[a].dur || 0)) || (priceOf(a) - priceOf(b)) || (a < b ? -1 : 1); });
+  var isFood = function (id) {var __pi=__P.e(11481);try{ var d = DB.items[id]; return !!(d && id.indexOf(FOOD_PREFIX) === 0 && d.ttmiBuffFamily === 'food' && !d.ttmiRiftOnly); }finally{__P.x(__pi)}};
+  var priceOf = function (id) {var __pi=__P.e(11482);try{ var a = A(); try { var v = a && a.price ? Number(a.price(id)) : 0; return Number.isFinite(v) && v > 0 ? Math.ceil(v) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var bestH3 = function () {var __pi=__P.e(11485);try{
+    var ids = stock().filter(function (id) {var __pi=__P.e(11483);try{ return isH3(DB.items[id]) && priceOf(id) > 0 && !(A().priceDia && A().priceDia(id)); }finally{__P.x(__pi)}});
+    ids.sort(function (a, b) {var __pi=__P.e(11484);try{ return ((DB.items[b].dur || 0) - (DB.items[a].dur || 0)) || (priceOf(a) - priceOf(b)) || (a < b ? -1 : 1); }finally{__P.x(__pi)}});
     return ids[0] || null;
-  };
+  }finally{__P.x(__pi)}};
   var foods = function () { return stock().filter(isFood); };
-  var invOf = function (pred) { var p = P(); return (p.inv || []).find(function (i) { return i && pred(i.id); }) || null; };
-  var potBlocked = function () { try { return typeof pvpArenaPotionBlocked === 'function' && pvpArenaPotionBlocked(); } catch (e) { return false; } };
+  var invOf = function (pred) {var __pi=__P.e(11486);try{ var p = P(); return (p.inv || []).find(function (i) { return i && pred(i.id); }) || null; }finally{__P.x(__pi)}};
+  var potBlocked = function () {var __pi=__P.e(11487);try{ try { return typeof pvpArenaPotionBlocked === 'function' && pvpArenaPotionBlocked(); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var stats = { used: 0, bought: 0, gold: 0 };
 
   // 用一份：背包有就用，沒有就買一份再用；buyId＝要買的那一種
-  var supply = function (pred, buyId) {
+  var supply = function (pred, buyId) {var __pi=__P.e(11488);try{
     var p = P(), it = invOf(pred);
     if (!it && buyId) {
       var cost = priceOf(buyId);
@@ -50,40 +50,40 @@
     }
     if (!it) return false;
     try { useItem(it.uid, true); stats.used++; return true; } catch (e) { return false; }
-  };
-  var buffLeft = function (k) { var p = P(); return Number(p && p.buffs && p.buffs[k]) || 0; };
+  }finally{__P.x(__pi)}};
+  var buffLeft = function (k) {var __pi=__P.e(11489);try{ var p = P(); return Number(p && p.buffs && p.buffs[k]) || 0; }finally{__P.x(__pi)}};
 
-  var step = function () {
+  var step = function () {var __pi=__P.e(11491);try{
     var p = P(); if (!p || !on() || p.classicMode || p.dead || !A() || potBlocked()) return;
     var c = cfg(p);
     if (c.haste3 && buffLeft('ttmi_haste3') <= 0) supply(function (id) { return isH3(DB.items[id]); }, bestH3());
     riftOut(p, c);
     if (c.food) {
       var list = foods(), want = c.foodSel && c.foodSel !== 'all' ? [c.foodSel] : list;
-      want.forEach(function (id) { if (!isFood(id) || buffLeft('ttmi_food:' + id) > 0) return; supply(function (x) { return x === id; }, list.indexOf(id) >= 0 ? id : null); });
+      want.forEach(function (id) {var __pi=__P.e(11490);try{ if (!isFood(id) || buffLeft('ttmi_food:' + id) > 0) return; supply(function (x) { return x === id; }, list.indexOf(id) >= 0 ? id : null); }finally{__P.x(__pi)}});
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 帶出裂痕的加速／魔力藥水（玩家 2026-11-03 23:11）：一般地圖上沒有效果時自動喝背包裡的，每次照 riftout 收龍鑽；龍鑽不夠就安靜跳過 ──
   //   裂痕裡照舊由 afk-riftsupply 自己自動喝；這裡只管裂痕外。不會自動買（裂痕補給只能在裂痕裡用戰勳換）。
   var RS = function () { return W.__afkRiftSupply || null; };
-  var riftOutOk = function () { var r = RS(); try { return !!(r && r.outOn && r.outOn()); } catch (e) { return false; } };
+  var riftOutOk = function () {var __pi=__P.e(11492);try{ var r = RS(); try { return !!(r && r.outOn && r.outOn()); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 11-19（Ping 04:18、04:30）：背包沒有就自動買——裂痕裡用戰勳（照補給原價），一般地圖用龍鑽（每瓶 OUT_BUY，只扣龍鑽；喝的時候另照 riftout 收費）
   var OUT_BUY = { h1: 50, h2: 50, h3: 50, blue: 30 };
-  var credits = function () { var A0 = A(), cid = null; try { cid = A0 && A0.resolve ? A0.resolve(12039) : null; } catch (e) {} if (!cid) return { id: null, n: 0 }; var p = P(); return { id: cid, n: (p.inv || []).reduce(function (s, it) { return s + (it && it.id === cid && !it.lock ? Math.max(0, Number(it.cnt) || 1) : 0); }, 0) }; };
-  var diaHave = function () { try { return Math.max(0, Math.floor(Number(W.pandoraGetSharedDiamonds()) || 0)); } catch (e) { return 0; } };
+  var credits = function () {var __pi=__P.e(11494);try{ var A0 = A(), cid = null; try { cid = A0 && A0.resolve ? A0.resolve(12039) : null; } catch (e) {} if (!cid) return { id: null, n: 0 }; var p = P(); return { id: cid, n: (p.inv || []).reduce(function (s, it) {var __pi=__P.e(11493);try{ return s + (it && it.id === cid && !it.lock ? Math.max(0, Number(it.cnt) || 1) : 0); }finally{__P.x(__pi)}}, 0) }; }finally{__P.x(__pi)}};
+  var diaHave = function () {var __pi=__P.e(11495);try{ try { return Math.max(0, Math.floor(Number(W.pandoraGetSharedDiamonds()) || 0)); } catch (e) { return 0; } }finally{__P.x(__pi)}};
   var riftRetry = { p: null };   // 測試對話 11-19：這一次沒喝成／沒買成 → 5 拍後再試，不每一拍都掃整個背包
-  var riftOut = function (p, c) {
+  var riftOut = function (p, c) {var __pi=__P.e(11499);try{
     var r = RS(); if (!r || !(c.riftHaste || c.riftBlue) || !riftOutOk()) return;
     var A0 = A(), inR = false; try { inR = !!(A0 && A0.inRift && A0.inRift()); } catch (e) {}
     var ids = r.ids(), DC = W.__afkDiaCost;
     var ks = (c.riftHaste ? ['h1', 'h2', 'h3'] : []).concat(c.riftBlue ? ['blue'] : []);
-    ks.forEach(function (k) {
+    ks.forEach(function (k) {var __pi=__P.e(11498);try{
       if ((Number(p.buffs && p.buffs[r.BUFF[k]]) || 0) > 0) return;
       var tk = (typeof state !== 'undefined' && state) ? Number(state.ticks) || 0 : 0;
       if (riftRetry.p === p && riftRetry[k] > tk && riftRetry[k] - tk <= 5) return;
       riftRetry.p = p; riftRetry[k] = tk + 5;
-      var it = (p.inv || []).find(function (x) { return x && x.id === ids[k] && !x.lock && (Number(x.cnt) || 1) > 0; }) || null;
+      var it = (p.inv || []).find(function (x) {var __pi=__P.e(11496);try{ return x && x.id === ids[k] && !x.lock && (Number(x.cnt) || 1) > 0; }finally{__P.x(__pi)}}) || null;
       if (!it) {
         var d = DB.items[ids[k]]; if (!d) return;
         if (inR) {   // 裂痕裡：戰勳買 1 瓶（afk-riftsupply 會在同一輪自動喝）
@@ -100,17 +100,17 @@
         try { gainItem(ids[k], 1, true, true); } catch (e) { try { W.pandoraAdjustSharedDiamonds(price); } catch (e2) {} return; }
         stats.bought++;
         try { if (typeof logSys === 'function' && !(state && state.ff)) logSys('自動花費 ' + price + ' 龍之鑽石購買了 1 瓶' + esc(d.n) + '。'); } catch (e) {}
-        it = (p.inv || []).find(function (x) { return x && x.id === ids[k] && !x.lock; }) || null;
+        it = (p.inv || []).find(function (x) {var __pi=__P.e(11497);try{ return x && x.id === ids[k] && !x.lock; }finally{__P.x(__pi)}}) || null;
         if (!it) return;
       }
       if (inR) return;   // 裂痕裡的喝由 afk-riftsupply 處理
       try { if (DC && DC.check(r.OUT_FEE)) return; } catch (e) { return; }   // 龍鑽／金幣不夠：安靜跳過
       try { if (r.use(it, true) === true) { stats.used++; riftRetry[k] = 0; } } catch (e) {}
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 設定介面：藥水區（弓箭自動購買那一列的上面）──
-  var ui = function () {
+  var ui = function () {var __pi=__P.e(11501);try{
     var p = P(), arrow = document.getElementById('set-auto-buy-arrow'), box = arrow && arrow.closest('label') && arrow.closest('label').parentElement;
     var old = document.getElementById('afk-autosupply-rows');
     if (!box || !p || !on() || p.classicMode) { if (old) old.style.display = 'none'; return; }
@@ -122,7 +122,7 @@
         + '<label class="cursor-pointer flex items-center gap-2" id="afk-rift-blue-row"><input type="checkbox" id="set-afk-rift-blue" class="w-4 h-4"> <span class="text-violet-300" id="afk-rift-blue-lb">時空裂痕魔力藥水</span></label>'
         + '<div id="afk-food-sel-row" class="col-span-2 flex items-center gap-2 text-xs text-slate-400"><span>料理</span><select id="set-afk-food-sel" class="flex-1 bg-slate-900 border text-orange-200 px-2 py-1 rounded text-xs"></select></div>';
       box.insertBefore(old, arrow.closest('label'));
-      old.addEventListener('change', function (ev) {
+      old.addEventListener('change', function (ev) {var __pi=__P.e(11500);try{
         var c = cfg(); if (!c) return;
         if (ev.target.id === 'set-afk-haste3') c.haste3 = !!ev.target.checked;
         if (ev.target.id === 'set-afk-food') c.food = !!ev.target.checked;
@@ -130,24 +130,24 @@
         if (ev.target.id === 'set-afk-rift-haste') c.riftHaste = !!ev.target.checked;
         if (ev.target.id === 'set-afk-rift-blue') c.riftBlue = !!ev.target.checked;
         sync(); try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
-      });
+      }finally{__P.x(__pi)}});
     }
     old.style.display = '';
     sync();
-  };
+  }finally{__P.x(__pi)}};
   var lastSel = null;   // 11-21：洛依沒賣料理時清單是空字串，原本跟初值相同＝選單一直空白
-  var sync = function () {
+  var sync = function () {var __pi=__P.e(11504);try{
     var p = P(); if (!p) return; var c = cfg(p);
     var h = document.getElementById('set-afk-haste3'), f = document.getElementById('set-afk-food'), s = document.getElementById('set-afk-food-sel'), row = document.getElementById('afk-food-sel-row');
     if (h) h.checked = !!c.haste3; if (f) f.checked = !!c.food;
     if (s) {
       var list = foods(), key = list.join(',');
-      if (key !== lastSel) { lastSel = key; s.innerHTML = '<option value="all">全部營養料理（各盤疊加）</option>' + list.map(function (id) { return '<option value="' + esc(id) + '">' + esc(DB.items[id].n) + '（' + priceOf(id).toLocaleString() + ' 金幣）</option>'; }).join(''); }
+      if (key !== lastSel) { lastSel = key; s.innerHTML = '<option value="all">全部營養料理（各盤疊加）</option>' + list.map(function (id) {var __pi=__P.e(11502);try{ return '<option value="' + esc(id) + '">' + esc(DB.items[id].n) + '（' + priceOf(id).toLocaleString() + ' 金幣）</option>'; }finally{__P.x(__pi)}}).join(''); }
       s.value = (c.foodSel && list.indexOf(c.foodSel) >= 0) ? c.foodSel : 'all';
     }
     if (row) row.style.display = c.food ? '' : 'none';
     var rok = riftOutOk(), fee = (RS() && RS().OUT_FEE) || 10;
-    [['afk-rift-haste', 'riftHaste', '時空裂痕加速藥水（1～3 段）'], ['afk-rift-blue', 'riftBlue', '時空裂痕魔力藥水']].forEach(function (x) {
+    [['afk-rift-haste', 'riftHaste', '時空裂痕加速藥水（1～3 段）'], ['afk-rift-blue', 'riftBlue', '時空裂痕魔力藥水']].forEach(function (x) {var __pi=__P.e(11503);try{
       var r0 = document.getElementById(x[0] + '-row'), cb = document.getElementById('set-' + x[0]), lb = document.getElementById(x[0] + '-lb');
       if (r0) { r0.style.display = rok ? '' : 'none'; r0.title = '沒有效果時自動喝；背包沒有就自動買（裂痕內花戰勳、一般地圖花龍鑽），不夠就不買不喝'; }
       if (cb) cb.checked = !!c[x[1]];
@@ -156,26 +156,26 @@
         var t = x[2] + '<br><small class="text-slate-400">沒有就自動買：裂痕內 ' + cc + ' 戰勳／瓶、一般地圖 ' + bp + ' 龍鑽／瓶；一般地圖每次喝另付 ' + fee + ' 龍鑽＋' + (fee * 10) + ' 萬金幣</small>';
         if (lb.innerHTML !== t) lb.innerHTML = t;
       }
-    });
+    }finally{__P.x(__pi)}});
     var hl = h && h.closest('label'); if (hl) { var b = bestH3(); hl.title = b ? '沒有三段加速時自動喝；背包沒有就買「' + DB.items[b].n + '」（' + priceOf(b).toLocaleString() + ' 金幣）' : '洛依沒有賣三段加速藥水'; }
-  };
+  }finally{__P.x(__pi)}};
 
   var lastP = null;
   if (typeof W.autoActions === 'function') {
     var oAA = W.autoActions;
-    W.autoActions = function () {
+    W.autoActions = function () {var __pi=__P.e(11505);try{
       var r = oAA.apply(this, arguments);
       try { var p = P(); if (p !== lastP) { lastP = p; ui(); } step(); } catch (e) { console.warn('[AFK-autosupply]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('autoActions = window.autoActions'); } catch (e) {}
   }
-  ['loadGame', 'renderTabs'].forEach(function (fn) {
+  ['loadGame', 'renderTabs'].forEach(function (fn) {var __pi=__P.e(11507);try{
     var o = W[fn]; if (typeof o !== 'function') return;
-    W[fn] = function () { var r = o.apply(this, arguments); try { if (fn === 'loadGame' || !document.getElementById('afk-autosupply-rows')) ui(); } catch (e) {} return r; };
+    W[fn] = function () {var __pi=__P.e(11506);try{ var r = o.apply(this, arguments); try { if (fn === 'loadGame' || !document.getElementById('afk-autosupply-rows')) ui(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)(fn + ' = window.' + fn); } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   setTimeout(function () { try { ui(); } catch (e) {} }, 0);
 
   W.__afkAutoSupply = { OUT_BUY: OUT_BUY, step: step, riftOut: riftOut, ui: ui, sync: sync, cfg: cfg, bestH3: bestH3, foods: foods, stats: stats, isH3: isH3 };
-})();
+}finally{__P.x(__pi)}})();

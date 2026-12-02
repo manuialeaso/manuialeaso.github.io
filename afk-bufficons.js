@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bufficons.js — 料理、三段加速等古物增益在戰鬥畫面右上的狀態圖示（玩家 2026-11-01 23:44；外掛開關 bufficons，預設開）
  *
  *   原本營養料理、三段加速藥水、戰鬥補給、歷練加持、魔力湧泉、疾行，以及裂痕補給的加速與魔力，身上有效果卻看不到。
@@ -6,56 +6,56 @@
  *   （玩家 2026-11-02 02:56：圖示上不常駐倒數）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11591);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'bufficons', name: '料理與三段加速的狀態圖示', group: '遊戲介面', seal: true,
     desc: '營養料理、三段加速、戰鬥補給、裂痕補給等增益在戰鬥畫面右上顯示圖示；滑鼠移上去或點一下看說明與剩餘時間' });
-  var on = function () { return !T || T.enabled('bufficons'); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var on = function () {var __pi=__P.e(11569);try{ return !T || T.enabled('bufficons'); }finally{__P.x(__pi)}};
+  var P = function () {var __pi=__P.e(11570);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var A = function () { return W.AFK_TTMI_ITEMS || null; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var R = function (sid) { var a = A(); try { return a && a.resolve ? a.resolve(sid) : null; } catch (e) { return null; } };
-  var icon = function (id) { var d = id && DB.items[id]; try { return d && typeof getIconUrl === 'function' ? getIconUrl(d) : ''; } catch (e) { return ''; } };
-  var fmt = function (s) { s = Math.max(0, Math.ceil(s)); if (s >= 3600) return Math.floor(s / 3600) + 'h'; if (s >= 600) return Math.floor(s / 60) + 'm'; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
-  var fmtLong = function (s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' 分 ' : '') + x + ' 秒'; };
-  var plain = function (h) { return String(h || '').replace(/<[^>]*>/g, ''); };
-  var h3Item = function () {
+  var esc = function (x) {var __pi=__P.e(11572);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11571);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var R = function (sid) {var __pi=__P.e(11573);try{ var a = A(); try { return a && a.resolve ? a.resolve(sid) : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var icon = function (id) {var __pi=__P.e(11574);try{ var d = id && DB.items[id]; try { return d && typeof getIconUrl === 'function' ? getIconUrl(d) : ''; } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  var fmt = function (s) {var __pi=__P.e(11575);try{ s = Math.max(0, Math.ceil(s)); if (s >= 3600) return Math.floor(s / 3600) + 'h'; if (s >= 600) return Math.floor(s / 60) + 'm'; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }finally{__P.x(__pi)}};
+  var fmtLong = function (s) {var __pi=__P.e(11576);try{ s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' 分 ' : '') + x + ' 秒'; }finally{__P.x(__pi)}};
+  var plain = function (h) {var __pi=__P.e(11577);try{ return String(h || '').replace(/<[^>]*>/g, ''); }finally{__P.x(__pi)}};
+  var h3Item = function () {var __pi=__P.e(11578);try{
     var a = A(), s = W.__afkAutoSupply;
     try { var b = s && s.bestH3 && s.bestH3(); if (b) return b; } catch (e) {}
     try { var st = a && a.shopStock ? a.shopStock() : []; for (var i = 0; i < st.length; i++) { var id = typeof st[i] === 'string' ? st[i] : st[i] && st[i].id, d = DB.items[id]; if (d && (d.ttmiAction === 'thirdHaste' || (d.ttmiHaste || []).some(function (h) { return h && h.stage === 3; }))) return id; } } catch (e) {}
     return R(12033);
-  };
+  }finally{__P.x(__pi)}};
 
   // 目前要顯示的增益：[{ key, id(道具), name, desc, sec }]
-  var rows = function (p) {
+  var rows = function (p) {var __pi=__P.e(11582);try{
     var out = [], b = p.buffs || {};
-    Object.keys(b).forEach(function (k) {
+    Object.keys(b).forEach(function (k) {var __pi=__P.e(11579);try{
       if (!(b[k] > 0) || k.indexOf('ttmi_food:') !== 0) return;
       var id = k.slice(10), d = DB.items[id]; if (!d) return;
       out.push({ key: k, id: id, name: d.n, desc: plain(d.d), sec: b[k] });
-    });
+    }finally{__P.x(__pi)}});
     var fam = p.ttmiBuffs || {};
-    Object.keys(fam).forEach(function (f) {
+    Object.keys(fam).forEach(function (f) {var __pi=__P.e(11580);try{
       var k = 'ttmi_' + f, id = fam[f], d = DB.items[id]; if (!(b[k] > 0) || !d) return;
       out.push({ key: k, id: id, name: d.n, desc: plain(d.d), sec: b[k] });
-    });
+    }finally{__P.x(__pi)}});
     if (b.ttmi_haste3 > 0) { var f3 = Number(p.ttmiHaste3Factor) || 1.15; out.push({ key: 'ttmi_haste3', id: h3Item(), name: '三段加速', desc: '攻擊、移動與施法速度 +' + Math.round((f3 - 1) * 100) + '%。', sec: b.ttmi_haste3 }); }
     if (b.ttmi_blue > 0) out.push({ key: 'ttmi_blue', id: R(12034), name: '魔力湧泉', desc: '提高 MP 自然恢復：精神未滿 12 時 +1；精神達 12 時增加「精神－' + (p.ttmiBlueBase || 8) + '」。', sec: b.ttmi_blue });
     if (b.ttmi_walk2 > 0) out.push({ key: 'ttmi_walk2', id: R(12032), name: '疾行加持', desc: '移動速度提高（×' + (Number(p.ttmiWalkFactor) || 1) + '）。', sec: b.ttmi_walk2 });
     var S = W.__afkRiftSupply;
     if (S) {
       var map = { h1: 12031, h2: 12032, h3: 12033, blue: 12034 };
-      Object.keys(map).forEach(function (k) {
+      Object.keys(map).forEach(function (k) {var __pi=__P.e(11581);try{
         var key = S.BUFF[k]; if (!(b[key] > 0)) return;
         var id = R(map[k]), d = DB.items[id];
         out.push({ key: key, id: id, name: S.NAMES[key], desc: plain(d && d.d), sec: b[key] });
-      });
+      }finally{__P.x(__pi)}});
       if (S.BUFF.bone && b[S.BUFF.bone] > 0) { var bid = S.ids().bone, bd = DB.items[bid]; out.push({ key: S.BUFF.bone, id: bid, name: S.NAMES[S.BUFF.bone], desc: plain(bd && bd.d), sec: b[S.BUFF.bone] }); }   // 骸之護符（2026-11-03）
     }
     return out;
-  };
+  }finally{__P.x(__pi)}};
 
-  var css = function () {
+  var css = function () {var __pi=__P.e(11583);try{
     if (document.getElementById('afk-bufficons-css')) return;
     var s = document.createElement('style'); s.id = 'afk-bufficons-css';
     s.textContent = '#afk-buff-extra{display:contents}'
@@ -64,10 +64,10 @@
       + '#afk-bi-tip{position:fixed;z-index:10050;max-width:min(280px,86vw);background:#0f172a;border:1px solid #a78bfa;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.6)}'
       + '#afk-bi-tip b{color:#fde68a}#afk-bi-tip .t{color:#93c5fd}';
     document.head.appendChild(s);
-  };
+  }finally{__P.x(__pi)}};
   var tipKey = null, tipTimer = 0;
-  var hideTip = function () { var t = document.getElementById('afk-bi-tip'); if (t) t.remove(); tipKey = null; };
-  var showTip = function (el, r) {
+  var hideTip = function () {var __pi=__P.e(11584);try{ var t = document.getElementById('afk-bi-tip'); if (t) t.remove(); tipKey = null; }finally{__P.x(__pi)}};
+  var showTip = function (el, r) {var __pi=__P.e(11585);try{
     hideTip(); tipKey = r.key;
     var t = document.createElement('div'); t.id = 'afk-bi-tip';
     t.innerHTML = '<b>' + esc(r.name) + '</b><div>' + esc(r.desc || '') + '</div><div class="t">剩餘 ' + fmtLong(r.sec) + '</div>';
@@ -75,9 +75,9 @@
     var rc = el.getBoundingClientRect(), w = t.offsetWidth, x = Math.min(window.innerWidth - w - 8, Math.max(8, rc.left + rc.width / 2 - w / 2));
     t.style.left = x + 'px'; t.style.top = Math.min(window.innerHeight - t.offsetHeight - 8, rc.bottom + 6) + 'px';
     clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 5000);
-  };
+  }finally{__P.x(__pi)}};
   var cur = [];
-  var render = function () {
+  var render = function () {var __pi=__P.e(11588);try{
     var bar = document.getElementById('status-icon-bar'), p = P();
     var box = document.getElementById('afk-buff-extra');
     if (!bar || !p || !on() || p.classicMode) { if (box) box.innerHTML = ''; cur = []; return; }
@@ -87,32 +87,32 @@
     var sig = cur.map(function (r) { return r.key + '|' + r.id; }).join(',');
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig;
-      box.innerHTML = cur.map(function (r, i) {
+      box.innerHTML = cur.map(function (r, i) {var __pi=__P.e(11586);try{
         return '<button type="button" class="status-icon afk-bi" data-afk-bi="' + i + '"><img src="' + esc(icon(r.id)) + '" alt="' + esc(r.name) + '"></button>';
-      }).join('');
+      }finally{__P.x(__pi)}}).join('');
     }
-    cur.forEach(function (r, i) {
+    cur.forEach(function (r, i) {var __pi=__P.e(11587);try{
       var el = box.querySelector('[data-afk-bi="' + i + '"]'); if (!el) return;
       var title = r.name + '｜' + (r.desc || '') + '｜剩餘 ' + fmtLong(r.sec); if (el.title !== title) el.title = title;
       if (tipKey === r.key) { var tip = document.getElementById('afk-bi-tip'), tt = tip && tip.querySelector('.t'); if (tt) tt.textContent = '剩餘 ' + fmtLong(r.sec); }
-    });
+    }finally{__P.x(__pi)}});
     if (tipKey && !cur.some(function (r) { return r.key === tipKey; })) hideTip();
-  };
-  document.addEventListener('click', function (ev) {
+  }finally{__P.x(__pi)}};
+  document.addEventListener('click', function (ev) {var __pi=__P.e(11589);try{
     var el = ev.target && ev.target.closest && ev.target.closest('[data-afk-bi]');
     if (!el) { if (!(ev.target && ev.target.closest && ev.target.closest('#afk-bi-tip'))) hideTip(); return; }
     if (ev.defaultPrevented) { hideTip(); return; }
     var r = cur[Number(el.getAttribute('data-afk-bi'))]; if (!r) return;
     if (tipKey === r.key) hideTip(); else showTip(el, r);
-  });
+  }finally{__P.x(__pi)}});
   if (typeof W.renderStatusIconBar === 'function') {
     var o = W.renderStatusIconBar;
-    W.renderStatusIconBar = function () {
+    W.renderStatusIconBar = function () {var __pi=__P.e(11590);try{
       var r = o.apply(this, arguments);
       try { if (!(typeof state !== 'undefined' && state.ff)) render(); } catch (e) { console.warn('[AFK-bufficons]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('renderStatusIconBar = window.renderStatusIconBar'); } catch (e) {}
   }
   W.__afkBuffIcons = { rows: rows, render: render, fmt: fmt };
-})();
+}finally{__P.x(__pi)}})();

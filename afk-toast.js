@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-toast.js — 手機:點按鈕觸發的系統日誌訊息,同時用 toast 浮出提示
  *
  * 為什麼:手機版系統日誌是「可開關的浮動面板」,平常收起來。像倉庫「一鍵存入」這種
@@ -20,7 +20,7 @@
  *   (純包 logSys + 自注 DOM,無「必須命中的原作者 DOM 掛點」,故不列入 smoke-hooks。)
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6684);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('mobile')) return;   // 🎚️ 併入「手機版面」開關(toast 屬手機介面一部分)
 
   var TOAST_MS = 3500;          // 每則 toast 停留時間(毫秒)
@@ -28,7 +28,7 @@
   var MAX_LINES_PER_CLICK = 4;  // 單次點擊抓到多則(如某些一鍵操作)時最多顯示幾則
   var FLOOD_CAP = 6;            // 單次點擊產生超過這麼多則 logSys → 視為結算/批次洗版,整批不冒 toast
 
-  function init() {
+  function init() {var __pi=__P.e(6683);try{
     if (typeof window.logSys !== 'function') {
       console.warn('[AFK-toast] 找不到 logSys,toast 停用。');
       return;
@@ -40,14 +40,14 @@
     // 故 toast 用同一個上限值 → 平手時由 DOM 順序決勝 → 這裡確保容器永遠排在 body 最後。
     // (橫幅被移除時 gameLoop 會重掛、屆時它會跑到後面;每次 toast 都重新確認位置就不會被它蓋回去。)
     var container = null;
-    function ensureContainer() {
+    function ensureContainer() {var __pi=__P.e(6673);try{
       if (!container) {
         container = document.createElement('div');
         container.id = 'm-toast-wrap';
       }
       if (container !== document.body.lastElementChild) document.body.appendChild(container);
       return container;
-    }
+    }finally{__P.x(__pi)}}
 
     // click 派發是同步的:capture 階段先把旗標立起來(早於各 onclick),
     // onclick 同步呼叫的 logSys 會被收進 buf;本輪 task 跑完後用 setTimeout(0) flush。
@@ -56,11 +56,11 @@
     var inClick = false;
     var buf = [];
     var flooded = false;
-    document.addEventListener('click', function () {
+    document.addEventListener('click', function () {var __pi=__P.e(6675);try{
       inClick = true;
       buf = [];
       flooded = false;
-      setTimeout(function () {
+      setTimeout(function () {var __pi=__P.e(6674);try{
         var msgs = buf;
         var wasFlood = flooded;
         buf = [];
@@ -69,30 +69,30 @@
         if (wasFlood || !msgs.length) return;                        // 批次洗版整批略過
         if (!document.body.classList.contains('m-mobile')) return;   // 只手機顯示
         showToast(msgs);
-      }, 0);
-    }, true);
+      }finally{__P.x(__pi)}}, 0);
+    }finally{__P.x(__pi)}}, true);
 
     // 包住 logSys:原行為照跑(訊息照樣進日誌);若在點擊同步窗內,順手收進 buf。
     // 補跑/結算期間(state.ff)的訊息不收(那是背景批次,不是使用者點按鈕的即時回饋)。
     var orig = window.logSys;
-    window.logSys = function (msg) {
+    window.logSys = function (msg) {var __pi=__P.e(6676);try{
       var r = orig.apply(this, arguments);
       if (inClick && typeof msg === 'string' && !(window.state && window.state.ff)) {
         if (buf.length >= FLOOD_CAP) flooded = true;   // 超量 → 標記整批洗版,停止累積
         else buf.push(msg);
       }
       return r;
-    };
+    }finally{__P.x(__pi)}};
 
-    function showToast(msgs) {
+    function showToast(msgs) {var __pi=__P.e(6681);try{
       var wrap = ensureContainer();
       var card = document.createElement('div');
       card.className = 'm-toast';
       var shown = msgs.slice(-MAX_LINES_PER_CLICK);
       // logSys 訊息本身帶顏色 span,直接以 innerHTML 呈現保留配色(遊戲自家內容,可信)。
-      card.innerHTML = shown.map(function (m) {
+      card.innerHTML = shown.map(function (m) {var __pi=__P.e(6677);try{
         return '<div class="m-toast-line">' + m + '</div>';
-      }).join('');
+      }finally{__P.x(__pi)}}).join('');
       if (msgs.length > shown.length) {
         card.insertAdjacentHTML('afterbegin',
           '<div class="m-toast-more">…(共 ' + msgs.length + ' 則,顯示最後 ' + shown.length + ' 則)</div>');
@@ -103,20 +103,20 @@
       requestAnimationFrame(function () { card.classList.add('m-toast-in'); });
 
       var killed = false;
-      function kill() {
+      function kill() {var __pi=__P.e(6680);try{
         if (killed) return;
         killed = true;
         card.classList.remove('m-toast-in');
-        card.addEventListener('transitionend', function () {
+        card.addEventListener('transitionend', function () {var __pi=__P.e(6678);try{
           if (card.parentNode) card.parentNode.removeChild(card);
-        });
-        setTimeout(function () { if (card.parentNode) card.parentNode.removeChild(card); }, 400);
-      }
+        }finally{__P.x(__pi)}});
+        setTimeout(function () {var __pi=__P.e(6679);try{ if (card.parentNode) card.parentNode.removeChild(card); }finally{__P.x(__pi)}}, 400);
+      }finally{__P.x(__pi)}}
       // 2026-10-30 QA：toast 不吃點擊（原本點一下提早關，但它疊在視窗右上角的「關閉」上，第一下會被吃掉）
       setTimeout(kill, TOAST_MS);
-    }
+    }finally{__P.x(__pi)}}
 
-    function injectCSS() {
+    function injectCSS() {var __pi=__P.e(6682);try{
       var css = [
         /* 浮在畫面最頂端,刻意不讓開官方版指引橫幅——直接蓋在它上面(使用者要求),把遊戲畫面完整留給遊戲。
            z-index 用 int 上限與橫幅打平,再靠 DOM 順序壓過它(見 ensureContainer)。toast 是點擊回饋、3.5 秒自動消失。 */
@@ -130,11 +130,11 @@
       st.id = 'm-toast-style';
       st.textContent = css;
       document.head.appendChild(st);
-    }
+    }finally{__P.x(__pi)}}
 
     console.log('[AFK-toast] hooks OK');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

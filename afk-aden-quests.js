@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-aden-quests.js — 亞丁的陰影（55～80 級任務）與亞丁 NPC 佐姆格（玩家 2026-10-26 指定；2026-10-27 延續到 80 級）
  *
  * 世界觀：反王肯恩被逐出亞丁後，與魔女賽尼斯、冥皇丹特斯暗中結盟，想奪回王座（接續「謀叛者的低語」）。
@@ -17,13 +17,13 @@
  *   六件套（再加王室勳章）：最大 HP 再 +100、五屬性抗性 +10、額外傷害／命中再 +1
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9305);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.items || !DB.towns || !DB.towns.town_aden || typeof TRIAL_Q === 'undefined') { console.warn('[AFK-aden-quests] 缺少任務系統，略過'); return; }
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(9252);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(9253);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var esc = function (x) {var __pi=__P.e(9255);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(9254);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(9256);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var CLASSES = ['knight', 'mage', 'elf', 'dark', 'illusion', 'warrior', 'dragon', 'royal'];
 
   // ── 任務道具 ──
@@ -35,12 +35,12 @@
     afk_aq_contract: { n: '地獄的契約書殘頁', img: 'assets/icons/items/妖魔搜索文件.png', d: '冥皇丹特斯與地獄簽下的契約書殘頁，字跡用黑色的血寫成。' },
     afk_aq_order: { n: '風龍的密令', img: 'assets/icons/items/古老的交易文件.png', d: '風龍棲息地的魔物隨身帶著的密令，蓋著風龍林德拜爾的爪印——叛黨連龍都借來了。' }
   };
-  Object.keys(QI).forEach(function (id) { var x = QI[id]; if (!DB.items[id]) DB.items[id] = { n: x.n, type: 'etc', p: 0, c: 'text-sky-300', img: x.img, noUse: true, gachaWeight: 0, questItem: true, d: x.d + '（亞丁的陰影任務道具）' }; });
+  Object.keys(QI).forEach(function (id) {var __pi=__P.e(9257);try{ var x = QI[id]; if (!DB.items[id]) DB.items[id] = { n: x.n, type: 'etc', p: 0, c: 'text-sky-300', img: x.img, noUse: true, gachaWeight: 0, questItem: true, d: x.d + '（亞丁的陰影任務道具）' }; }finally{__P.x(__pi)}});
 
   // ── 亞丁近衛裝備 ──
   var ZOMG_TXT = '安定值 +9、最高 +9；只能在亞丁的佐姆格用祝福的強化卷軸強化。';
   var SET_TXT = '【亞丁近衛】五件套：最大 HP +100、額外傷害 +1、額外命中 +1、魔防 +5；六件套（含王室勳章）：最大 HP 再 +100、五屬性抗性 +10、額外傷害／命中再 +1。';
-  var base = function (o) { return Object.assign({ type: 'arm', safe: 9, maxEn: 9, req: 'all', p: 50000, gachaWeight: 0, afkZomg: true, afkAdenSet: true, c: 'text-amber-200' }, o); };
+  var base = function (o) {var __pi=__P.e(9258);try{ return Object.assign({ type: 'arm', safe: 9, maxEn: 9, req: 'all', p: 50000, gachaWeight: 0, afkZomg: true, afkAdenSet: true, c: 'text-amber-200' }, o); }finally{__P.x(__pi)}};
   var ARMS = {
     arm_aden_helm: base({ n: '亞丁近衛頭盔', slot: 'helm', ac: 4, mr: 6, hpR: 3, img: 'assets/icons/armors/鋼鐵頭盔.png', d: '亞丁王室近衛的制式頭盔。AC 4、魔防 +6、HP 自然恢復 +3。' }),
     arm_aden_gloves: base({ n: '亞丁近衛手套', slot: 'gloves', ac: 3, extraHit: 2, img: 'assets/icons/armors/鋼鐵手套.png', d: '亞丁王室近衛的鋼鐵手套。AC 3、額外命中 +2。' }),
@@ -50,7 +50,7 @@
   };
   ARMS.acc_aden_medal = Object.assign({ type: 'acc', slot: 'amulet', safe: 9, maxEn: 9, req: 'all', p: 120000, gachaWeight: 0, afkZomg: true, afkAdenSet: true, c: 'text-amber-200', ac: 2, mr: 5, mhp: 50, img: 'assets/icons/accessories/守護項鍊.png', n: '亞丁王室勳章', d: '亞丁王室頒給近衛隊長的勳章，背面刻著「守護王座者」。AC 2、魔防 +5、最大 HP +50。' });
   var SET_IDS = Object.keys(ARMS);
-  Object.keys(ARMS).forEach(function (id) { var d = ARMS[id]; d.d += ZOMG_TXT + SET_TXT; if (!DB.items[id]) DB.items[id] = d; });
+  Object.keys(ARMS).forEach(function (id) {var __pi=__P.e(9259);try{ var d = ARMS[id]; d.d += ZOMG_TXT + SET_TXT; if (!DB.items[id]) DB.items[id] = d; }finally{__P.x(__pi)}});
   // 職業武器（70 級任務）：照同類武器複製型態欄位，再改數值
   var WPN = {
     wpn_aden_sword: { src: 'wpn_longsword', n: '亞丁近衛長劍', req: 'knight,royal,dragon', dmgS: 14, dmgL: 16, hit: 3, dmgBonus: 3, img: 'assets/icons/weapons/拉斯塔巴德長劍.png', txt: '小／大傷 14／16、命中 +3、額外傷害 +3' },
@@ -60,7 +60,7 @@
     wpn_aden_dual: { src: 'wpn_dual_silver', n: '亞丁近衛雙刀', req: 'dark', dmgS: 15, dmgL: 12, hit: 3, dmgBonus: 3, img: 'assets/icons/weapons/幽暗雙刀.png', txt: '小／大傷 15／12、命中 +3、額外傷害 +3' }
   };
   var CLS_WPN = { knight: 'wpn_aden_sword', royal: 'wpn_aden_sword', dragon: 'wpn_aden_sword', warrior: 'wpn_aden_axe', elf: 'wpn_aden_bow', mage: 'wpn_aden_wand', illusion: 'wpn_aden_wand', dark: 'wpn_aden_dual' };
-  Object.keys(WPN).forEach(function (id) {
+  Object.keys(WPN).forEach(function (id) {var __pi=__P.e(9260);try{
     var w = WPN[id], s = DB.items[w.src]; if (DB.items[id] || !s) return;
     var d = JSON.parse(JSON.stringify(s));
     ['legend', 'relic', 'procSkill', 'procRate', 'p', 'd', 'mpR', 'mdmg', 'int', 'str', 'dex', 'con', 'wis', 'cha'].forEach(function (k) { delete d[k]; });
@@ -69,7 +69,7 @@
     if (w.dmgBonus) d.dmgBonus = w.dmgBonus; if (w.mdmg) d.mdmg = w.mdmg; if (w.magicHit) d.magicHit = w.magicHit; if (w.mpR) d.mpR = w.mpR;
     DB.items[id] = d;
     try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[w.src] && !WEAPON_TAGS[id]) WEAPON_TAGS[id] = WEAPON_TAGS[w.src].slice ? WEAPON_TAGS[w.src].slice() : WEAPON_TAGS[w.src]; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 六個任務（每個職業一份，共用任務道具）──
   var QUESTS = [
@@ -86,39 +86,39 @@
     { lv: 80, key: 'aden80', title: '風龍的密使', item: 'afk_aq_order', need: 6, map: '風龍棲息地', mobs: ['佩利克', '菲爾菲爾', '瑪依奴'], reward: ['acc_aden_medal'], scrolls: [['scroll_armor_b', 3], ['scroll_weapon_b', 3]],
       story: '契約書燒掉了，但肯恩沒有停手。災厄守望者希爾芙帶來消息：風龍棲息地的魔物開始替叛黨送信——他們要向風龍林德拜爾借風暴的力量，從天上攻進亞丁。去把那些密令搶回來。這枚王室勳章是王座對你的承諾：等你查完這條線，亞丁的告密者伊菈會告訴你叛黨最後藏身的地方（謀叛者的低語）。' }
   ];
-  QUESTS.forEach(function (q) {
-    CLASSES.forEach(function (cls) {
+  QUESTS.forEach(function (q) {var __pi=__P.e(9263);try{
+    CLASSES.forEach(function (cls) {var __pi=__P.e(9261);try{
       var k = q.key + '_' + cls; if (TRIAL_Q[k]) return;
       var rw = q.reward.slice(); if (q.clsWeapon && CLS_WPN[cls]) rw.push(CLS_WPN[cls]);
       TRIAL_Q[k] = { cls: cls, lv: q.lv, npc: '近衛隊長 雷歐', reqs: [[q.item, q.need]], rewards: rw, afkAden: q.key };
       try { (TRIAL_ITEM_Q[q.item] = TRIAL_ITEM_Q[q.item] || []).push(k); } catch (e) {}
-    });
-    try { if (typeof MOB_DROPS !== 'undefined') q.mobs.forEach(function (mn) { MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.item; })) MOB_DROPS[mn].push([q.item, 1]); }); } catch (e) {}
+    }finally{__P.x(__pi)}});
+    try { if (typeof MOB_DROPS !== 'undefined') q.mobs.forEach(function (mn) {var __pi=__P.e(9262);try{ MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.item; })) MOB_DROPS[mn].push([q.item, 1]); }finally{__P.x(__pi)}}); } catch (e) {}
     try { if (typeof WH_NO_STORE !== 'undefined' && WH_NO_STORE.indexOf(q.item) < 0) WH_NO_STORE.push(q.item); } catch (e) {}
     try { if (typeof TRIAL_ITEM_CLASS !== 'undefined') TRIAL_ITEM_CLASS[q.item] = CLASSES.slice(); } catch (e) {}   // 掉落閘：接取中且未集滿才掉
-  });
-  var keyOf = function (q, p) { return q.key + '_' + (QC(p || P() || {}) || ''); };
-  var prevDone = function (i, p) { return i === 0 || trialQStateFor(p || P(), keyOf(QUESTS[i - 1], p)) === 2; };
+  }finally{__P.x(__pi)}});
+  var keyOf = function (q, p) {var __pi=__P.e(9264);try{ return q.key + '_' + (QC(p || P() || {}) || ''); }finally{__P.x(__pi)}};
+  var prevDone = function (i, p) {var __pi=__P.e(9265);try{ return i === 0 || trialQStateFor(p || P(), keyOf(QUESTS[i - 1], p)) === 2; }finally{__P.x(__pi)}};
   // 11-21：隊長替隊員接取也要過同一道關（afk-lore-kit 的 allyAcceptTrialQuest 包裝）
-  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) { var i = QUESTS.findIndex(function (q) { return String(key || '').indexOf(q.key + '_') === 0; }); return i > 0 && !prevDone(i, p) ? '近衛隊長 雷歐：先把「' + QUESTS[i - 1].title + '」的事辦完再說。' : ''; });
+  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) {var __pi=__P.e(9267);try{ var i = QUESTS.findIndex(function (q) {var __pi=__P.e(9266);try{ return String(key || '').indexOf(q.key + '_') === 0; }finally{__P.x(__pi)}}); return i > 0 && !prevDone(i, p) ? '近衛隊長 雷歐：先把「' + QUESTS[i - 1].title + '」的事辦完再說。' : ''; }finally{__P.x(__pi)}});
   if (typeof W.trialQAccept === 'function') {
     var oAcc = W.trialQAccept;
-    W.trialQAccept = function (key) {
-      var i = QUESTS.findIndex(function (q) { return String(key || '').indexOf(q.key + '_') === 0; });
+    W.trialQAccept = function (key) {var __pi=__P.e(9269);try{
+      var i = QUESTS.findIndex(function (q) {var __pi=__P.e(9268);try{ return String(key || '').indexOf(q.key + '_') === 0; }finally{__P.x(__pi)}});
       if (i > 0 && !prevDone(i)) { sys('<span class="text-amber-300">近衛隊長 雷歐：先把「' + QUESTS[i - 1].title + '」的事辦完再說。</span>'); return; }
       return oAcc.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 第一次完成另送祝福卷軸（試煉批次兌換只換裝備，不換卷軸）
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
-      var q = QUESTS.filter(function (x) { return String(key || '').indexOf(x.key + '_') === 0; })[0], before = q ? trialQState(key) : 0;
+    W.trialQComplete = function (key) {var __pi=__P.e(9272);try{
+      var q = QUESTS.filter(function (x) {var __pi=__P.e(9270);try{ return String(key || '').indexOf(x.key + '_') === 0; }finally{__P.x(__pi)}})[0], before = q ? trialQState(key) : 0;
       var r = oDone.apply(this, arguments);
-      try { if (q && before === 1 && trialQState(key) === 2) { q.scrolls.forEach(function (x) { gainItem(x[0], x[1], true, true); }); sys('<span class="text-amber-200">近衛隊長 雷歐另外交給你：' + q.scrolls.map(function (x) { return DB.items[x[0]].n + ' ×' + x[1]; }).join('、') + '。</span>'); saveGame(); } } catch (e) {}
+      try { if (q && before === 1 && trialQState(key) === 2) { q.scrolls.forEach(function (x) { gainItem(x[0], x[1], true, true); }); sys('<span class="text-amber-200">近衛隊長 雷歐另外交給你：' + q.scrolls.map(function (x) {var __pi=__P.e(9271);try{ return DB.items[x[0]].n + ' ×' + x[1]; }finally{__P.x(__pi)}}).join('、') + '。</span>'); saveGame(); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── NPC ──
   var aden = DB.towns.town_aden; aden.npcs = aden.npcs || [];
@@ -126,27 +126,27 @@
     { id: 'npc_aden_leo', n: '近衛隊長 雷歐', title: '任務', type: 'quest', pos: [26, 52], d: '亞丁王室近衛的隊長雷歐，正暗中追查反王肯恩復辟的陰謀。55～80 級的冒險者可以向他接取「亞丁的陰影」任務。' },
     { id: 'npc_zomg', n: '佐姆格', title: '強化', type: 'craft', pos: [58, 70], spr: '1768', d: '亞丁王室的老鐵匠佐姆格，近衛的裝備都出自他的手。只有他能用祝福的強化卷軸替亞丁近衛裝備強化（最高 +9，不會失敗）。' }
   ];
-  NPCS.forEach(function (x) {
+  NPCS.forEach(function (x) {var __pi=__P.e(9273);try{
     if (!aden.npcs.some(function (n) { return n.id === x.id; })) aden.npcs.push({ id: x.id, n: x.n, title: x.title, type: x.type, d: x.d });
     try { if (typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE.town_aden = TOWN_NPC_POS_OVERRIDE.town_aden || {})[x.id] = x.pos; } catch (e) {}
     try { if (x.spr && typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED[x.id]) NPC_SPR_FIXED[x.id] = x.spr; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
 
   // 2026-11-01（玩家：劇情任務介面美化、標楷體放大）：跟其他劇情線用同一套卡片（afk-lore-kit 的 questUI）；讀不到就用舊版
-  function renderLeoNew(div, p, U) {
+  function renderLeoNew(div, p, U) {var __pi=__P.e(9280);try{
     U.ensureCss();
-    var rr = 'afkRenderLeo', n = QUESTS.length, have = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
-    var done = QUESTS.filter(function (q) { return trialQStateFor(p, keyOf(q, p)) === 2; }).length;
+    var rr = 'afkRenderLeo', n = QUESTS.length, have = function (id) {var __pi=__P.e(9274);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
+    var done = QUESTS.filter(function (q) {var __pi=__P.e(9275);try{ return trialQStateFor(p, keyOf(q, p)) === 2; }finally{__P.x(__pi)}}).length;
     var h = '<div class="alq" style="margin-top:0"><div class="alq-head"><span class="alq-title">📜 劇情「亞丁的陰影」</span><span class="alq-sum">已完成 ' + done + '／' + n + ' 章</span></div>'
       + '<div class="alq-intro">「反王肯恩還沒死心。他和魔女賽尼斯、冥皇丹特斯勾結，想奪回亞丁的王座。我需要能打的人替我追查線索。」</div>';
-    QUESTS.forEach(function (q, i) {
+    QUESTS.forEach(function (q, i) {var __pi=__P.e(9279);try{
       var k = keyOf(q, p), st = trialQStateFor(p, k), c = TRIAL_Q[k] || { reqs: [], rewards: [] }, reqs = c.reqs || [];
       var ok = reqs.every(function (r) { return have(r[0]) >= r[1]; });
       var s = st === 2 ? 'done' : !prevDone(i, p) ? 'lock' : (p.lv || 1) < q.lv ? 'lv' : st === 0 ? 'new' : ok ? 'ready' : 'active';
       var ext = (s === 'done' || s === 'ready' || s === 'active') ? U.extOf(k, rr) : { blocks: '', anc: {} };
-      var reqH = reqs.map(function (r) { var d = DB.items[r[0]] || {}, hv = have(r[0]); return U.chip(r[0], d.n || r[0], 'text-sky-300', '<span class="' + (hv >= r[1] ? 'ok' : 'no') + '">' + Math.min(hv, r[1]) + '</span>/' + r[1]); }).join('');
-      var rwH = (c.rewards || []).map(function (id) { var d = DB.items[id] || {}; return U.chip(id, d.n || id, U.colorOf(id), '', '', ext.anc[d.n] || ''); }).join('');
-      var firstH = q.scrolls.map(function (x) { return U.chip(x[0], (DB.items[x[0]] || {}).n || x[0], U.colorOf(x[0]), '×' + x[1]); }).join('');
+      var reqH = reqs.map(function (r) {var __pi=__P.e(9276);try{ var d = DB.items[r[0]] || {}, hv = have(r[0]); return U.chip(r[0], d.n || r[0], 'text-sky-300', '<span class="' + (hv >= r[1] ? 'ok' : 'no') + '">' + Math.min(hv, r[1]) + '</span>/' + r[1]); }finally{__P.x(__pi)}}).join('');
+      var rwH = (c.rewards || []).map(function (id) {var __pi=__P.e(9277);try{ var d = DB.items[id] || {}; return U.chip(id, d.n || id, U.colorOf(id), '', '', ext.anc[d.n] || ''); }finally{__P.x(__pi)}}).join('');
+      var firstH = q.scrolls.map(function (x) {var __pi=__P.e(9278);try{ return U.chip(x[0], (DB.items[x[0]] || {}).n || x[0], U.colorOf(x[0]), '×' + x[1]); }finally{__P.x(__pi)}}).join('');
       var body = '<div class="alq-story">' + esc(q.story) + '</div><div class="alq-meta">地點：<b>' + esc(q.map) + '</b>（' + q.mobs.map(esc).join('、') + '）</div>'
         + U.row('需求：', reqH) + U.row('獎勵：', rwH) + U.row('首次另送：', firstH);
       h += '<div class="alq-ch s-' + s + '"><div class="alq-chh"><span class="alq-no">亞丁的陰影 ' + (i + 1) + '／' + n + '</span><span class="alq-cht">' + esc(q.title) + '</span><span class="alq-lv">Lv' + q.lv + '</span><span class="alq-badge s-' + (s === 'new' ? 'new' : s) + '">' + U.STN[s] + '</span></div>';
@@ -161,38 +161,38 @@
         h += '</div>' + (ext.blocks ? '<div class="alq-ext">' + ext.blocks + '</div>' : '');
       }
       h += '</div>';
-    });
+    }finally{__P.x(__pi)}});
     if (done === n) h += '<div class="alq-outro">「謝謝你。亞丁有個叫伊菈的告密者，她知道肯恩藏身的密室（謀叛者的低語）入口——去找她吧。」</div>';
     div.innerHTML = h + '</div>';
-  }
-  function renderLeo(div) {
+  }finally{__P.x(__pi)}}
+  function renderLeo(div) {var __pi=__P.e(9284);try{
     var p = P(); if (!p || !div) return;
     var U = W.__afkLore && W.__afkLore.questUI;
     if (U) { try { renderLeoNew(div, p, U); return; } catch (e) { console.warn('[AFK-aden-quests] ui', e); } }
     var h = '<div class="text-sm space-y-2"><div class="text-slate-300">「反王肯恩還沒死心。他和魔女賽尼斯、冥皇丹特斯勾結，想奪回亞丁的王座。我需要能打的人替我追查線索。」</div>';
-    QUESTS.forEach(function (q, i) {
+    QUESTS.forEach(function (q, i) {var __pi=__P.e(9282);try{
       var k = keyOf(q, p), st = trialQStateFor(p, k);
       h += '<div class="p-2 rounded border border-slate-700 bg-slate-900/40"><div class="font-bold text-amber-300">亞丁的陰影 ' + (i + 1) + '／' + QUESTS.length + '・' + esc(q.title) + '（Lv' + q.lv + '）</div>';
-      h += '<div class="text-xs text-slate-400 my-1">' + esc(q.story) + '</div><div class="text-xs text-slate-400 mb-1">首次完成另送：' + q.scrolls.map(function (x) { return (DB.items[x[0]] || {}).n + ' ×' + x[1]; }).join('、') + '</div><div class="text-xs text-slate-400 mb-1">地點：' + esc(q.map) + '（' + q.mobs.map(esc).join('、') + '）</div>';
+      h += '<div class="text-xs text-slate-400 my-1">' + esc(q.story) + '</div><div class="text-xs text-slate-400 mb-1">首次完成另送：' + q.scrolls.map(function (x) {var __pi=__P.e(9281);try{ return (DB.items[x[0]] || {}).n + ' ×' + x[1]; }finally{__P.x(__pi)}}).join('、') + '</div><div class="text-xs text-slate-400 mb-1">地點：' + esc(q.map) + '（' + q.mobs.map(esc).join('、') + '）</div>';
       if (st !== 2 && !prevDone(i, p)) h += '<div class="text-xs text-slate-500">完成「' + esc(QUESTS[i - 1].title) + '」後才能接取。</div></div>';
       else h += (typeof trialQHTML === 'function' ? trialQHTML(k, 'afkRenderLeo').replace(/⚔️ \d+ 級試煉/, '任務進度').replace(/接取試煉任務/g, '接取任務').replace(/完成試煉（獲得全部獎勵）/g, '交付任務（獲得全部獎勵）').replace(/試煉/g, '任務') : '') + '</div>';
-    });
-    if (QUESTS.every(function (q) { return trialQStateFor(p, keyOf(q, p)) === 2; })) h += '<div class="text-xs text-fuchsia-300">「謝謝你。亞丁有個叫伊菈的告密者，她知道肯恩藏身的密室（謀叛者的低語）入口——去找她吧。」</div>';
+    }finally{__P.x(__pi)}});
+    if (QUESTS.every(function (q) {var __pi=__P.e(9283);try{ return trialQStateFor(p, keyOf(q, p)) === 2; }finally{__P.x(__pi)}})) h += '<div class="text-xs text-fuchsia-300">「謝謝你。亞丁有個叫伊菈的告密者，她知道肯恩藏身的密室（謀叛者的低語）入口——去找她吧。」</div>';
     div.innerHTML = h + '</div>';
-  }
+  }finally{__P.x(__pi)}}
   W.afkRenderLeo = renderLeo;
 
   // ── 佐姆格：祝福卷軸強化 ──
-  var scrollFor = function (d) { return d && d.type === 'wpn' ? 'scroll_weapon_b' : 'scroll_armor_b'; };
+  var scrollFor = function (d) {var __pi=__P.e(9285);try{ return d && d.type === 'wpn' ? 'scroll_weapon_b' : 'scroll_armor_b'; }finally{__P.x(__pi)}};
   var MAXEN = 9;
-  var listGear = function () {
+  var listGear = function () {var __pi=__P.e(9288);try{
     var p = P(), out = []; if (!p) return out;
-    Object.keys(p.eq || {}).forEach(function (s) { var it = p.eq[s], d = it && DB.items[it.id]; if (d && d.afkZomg) out.push({ it: it, d: d, eq: true }); });
-    (p.inv || []).forEach(function (it) { var d = it && DB.items[it.id]; if (d && d.afkZomg) out.push({ it: it, d: d, eq: false }); });
+    Object.keys(p.eq || {}).forEach(function (s) {var __pi=__P.e(9286);try{ var it = p.eq[s], d = it && DB.items[it.id]; if (d && d.afkZomg) out.push({ it: it, d: d, eq: true }); }finally{__P.x(__pi)}});
+    (p.inv || []).forEach(function (it) {var __pi=__P.e(9287);try{ var d = it && DB.items[it.id]; if (d && d.afkZomg) out.push({ it: it, d: d, eq: false }); }finally{__P.x(__pi)}});
     return out;
-  };
-  var cntOf = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (s, i) { return s + (i && i.id === id && !i.lock ? Math.max(1, Number(i.cnt) || 1) : 0); }, 0) : 0; };
-  function zomgEnhance(uid) {
+  }finally{__P.x(__pi)}};
+  var cntOf = function (id) {var __pi=__P.e(9290);try{ var p = P(); return p ? (p.inv || []).reduce(function (s, i) {var __pi=__P.e(9289);try{ return s + (i && i.id === id && !i.lock ? Math.max(1, Number(i.cnt) || 1) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  function zomgEnhance(uid) {var __pi=__P.e(9291);try{
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     var g = listGear().filter(function (x) { return x.it.uid === uid; })[0]; if (!g) return { ok: false, msg: '找不到這件裝備。' };
     var en = Number(g.it.en) || 0; if (en >= MAXEN) return { ok: false, msg: '已經是 +' + MAXEN + '（最高）。' };
@@ -206,24 +206,24 @@
     var msg = '佐姆格用祝福的卷軸敲了幾下：' + g.d.n + ' +' + en + ' → +' + g.it.en + '。';
     sys('<span class="text-amber-200">' + esc(msg) + '</span>');
     return { ok: true, msg: msg, en: g.it.en };
-  }
-  function renderZomg(div) {
+  }finally{__P.x(__pi)}}
+  function renderZomg(div) {var __pi=__P.e(9294);try{
     var p = P(); if (!p || !div) return;
     var gs = listGear();
     var h = '<div class="text-sm space-y-2"><div class="text-slate-300">「近衛的裝備是我打的，別拿外面那些來路不明的卷軸亂敲。拿祝福的卷軸來，我保證不會壞。」</div>'
       + '<div class="text-xs text-slate-400">亞丁近衛裝備安定值 +9、最高 +9；每次消耗 1 張祝福的強化卷軸（武器用祝福武捲、防具用祝福防捲），每次固定 +1、不會失敗。持有：祝福的 對武器施法的卷軸 <b>' + cntOf('scroll_weapon_b') + '</b>｜祝福的 對盔甲施法的卷軸 <b>' + cntOf('scroll_armor_b') + '</b></div>';
     if (!gs.length) h += '<div class="text-xs text-slate-500">你身上沒有亞丁近衛裝備（向近衛隊長 雷歐接「亞丁的陰影」任務取得）。</div>';
-    gs.forEach(function (g) {
+    gs.forEach(function (g) {var __pi=__P.e(9292);try{
       var en = Number(g.it.en) || 0, sid = scrollFor(g.d), can = en < MAXEN && cntOf(sid) > 0;
       h += '<div class="flex items-center gap-2 p-2 rounded border border-slate-700 bg-slate-900/40"><span class="flex-1"><b class="text-amber-200">+' + en + ' ' + esc(g.d.n) + '</b>' + (g.eq ? ' <small class="text-emerald-300">（裝備中）</small>' : '') + '</span>'
         + '<button class="btn py-1 px-3 font-bold" data-zomg="' + esc(g.it.uid) + '"' + (can ? '' : ' disabled') + '>' + (en >= MAXEN ? '已達 +9' : (g.d.type === 'wpn' ? '用祝福武捲強化' : '用祝福防捲強化')) + '</button></div>';
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = h + '</div>';
-    div.onclick = function (e) { var b = e.target.closest('[data-zomg]'); if (!b || b.disabled) return; var r = zomgEnhance(b.getAttribute('data-zomg')); if (!r.ok) sys('<span class="text-red-400">' + esc(r.msg) + '</span>'); renderZomg(div); };
-  }
+    div.onclick = function (e) {var __pi=__P.e(9293);try{ var b = e.target.closest('[data-zomg]'); if (!b || b.disabled) return; var r = zomgEnhance(b.getAttribute('data-zomg')); if (!r.ok) sys('<span class="text-red-400">' + esc(r.msg) + '</span>'); renderZomg(div); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}}
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(9295);try{
       var r = oNpc.apply(this, arguments);
       try {
         var div = document.getElementById('interaction-content');
@@ -231,25 +231,25 @@
         else if (div && npcId === 'npc_zomg') renderZomg(div);
       } catch (e) { console.warn('[AFK-aden-quests] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 一般的強化（卷軸、快速強化）不能用在亞丁近衛裝備上
-  var isZ = function (uid) { try { var p = P(); var it = (p.inv || []).find(function (i) { return i.uid === uid; }) || Object.values(p.eq || {}).find(function (e) { return e && e.uid === uid; }); var d = it && DB.items[it.id]; return !!(d && d.afkZomg); } catch (e) { return false; } };
-  var deny = function () { sys('<span class="text-amber-300">亞丁近衛裝備只能在亞丁的「佐姆格」用祝福的強化卷軸強化。</span>'); };
-  ['showEnhanceOptions', 'doEnhance'].forEach(function (fn) {
+  var isZ = function (uid) {var __pi=__P.e(9296);try{ try { var p = P(); var it = (p.inv || []).find(function (i) { return i.uid === uid; }) || Object.values(p.eq || {}).find(function (e) { return e && e.uid === uid; }); var d = it && DB.items[it.id]; return !!(d && d.afkZomg); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var deny = function () {var __pi=__P.e(9297);try{ sys('<span class="text-amber-300">亞丁近衛裝備只能在亞丁的「佐姆格」用祝福的強化卷軸強化。</span>'); }finally{__P.x(__pi)}};
+  ['showEnhanceOptions', 'doEnhance'].forEach(function (fn) {var __pi=__P.e(9299);try{
     var o = W[fn]; if (typeof o !== 'function') return;
-    W[fn] = function (uid) { if (isZ(uid)) { deny(); return false; } return o.apply(this, arguments); };
-  });
-  if (typeof W._qeCanSelect === 'function') { var oQe = W._qeCanSelect; W._qeCanSelect = function (d) { if (d && d.afkZomg) return false; return oQe.apply(this, arguments); }; }
+    W[fn] = function (uid) {var __pi=__P.e(9298);try{ if (isZ(uid)) { deny(); return false; } return o.apply(this, arguments); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
+  if (typeof W._qeCanSelect === 'function') { var oQe = W._qeCanSelect; W._qeCanSelect = function (d) {var __pi=__P.e(9300);try{ if (d && d.afkZomg) return false; return oQe.apply(this, arguments); }finally{__P.x(__pi)}}; }
 
   // ── 五件套 ──
-  var setCount = function (p) { var n = 0; Object.keys((p && p.eq) || {}).forEach(function (s) { var it = p.eq[s]; if (it && SET_IDS.indexOf(it.id) >= 0) n++; }); return n; };
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { var n = setCount(p); if (n >= 5) p.mhp = (p.mhp || 0) + 100; if (n >= 6) p.mhp = (p.mhp || 0) + 100; });
+  var setCount = function (p) {var __pi=__P.e(9302);try{ var n = 0; Object.keys((p && p.eq) || {}).forEach(function (s) {var __pi=__P.e(9301);try{ var it = p.eq[s]; if (it && SET_IDS.indexOf(it.id) >= 0) n++; }finally{__P.x(__pi)}}); return n; }finally{__P.x(__pi)}};
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(9303);try{ var n = setCount(p); if (n >= 5) p.mhp = (p.mhp || 0) + 100; if (n >= 6) p.mhp = (p.mhp || 0) + 100; }finally{__P.x(__pi)}});
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () { var r = oRe.apply(this, arguments); try { var p = P(); if (p && p.d && setCount(p) >= 5) { p.d.extraDmg = (p.d.extraDmg || 0) + 1; p.d.extraHit = (p.d.extraHit || 0) + 1; p.d.mr = (p.d.mr || 0) + 5; if (setCount(p) >= 6) { p.d.extraDmg += 1; p.d.extraHit += 1; ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + 10; }); } } } catch (e) {} return r; };
+    W.recomputeStats = function () {var __pi=__P.e(9304);try{ var r = oRe.apply(this, arguments); try { var p = P(); if (p && p.d && setCount(p) >= 5) { p.d.extraDmg = (p.d.extraDmg || 0) + 1; p.d.extraHit = (p.d.extraHit || 0) + 1; p.d.mr = (p.d.mr || 0) + 5; if (setCount(p) >= 6) { p.d.extraDmg += 1; p.d.extraHit += 1; ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + 10; }); } } } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
 
   W.AFK_ADEN_QUESTS = { quests: QUESTS, keyOf: keyOf, setIds: SET_IDS, weapons: Object.keys(WPN), clsWeapon: CLS_WPN, enhance: zomgEnhance, renderLeo: renderLeo, renderZomg: renderZomg, setCount: setCount, maxEn: MAXEN };
   console.log('[AFK-aden-quests] 已啟用：亞丁的陰影 55～80 級任務、佐姆格祝福強化');
-})();
+}finally{__P.x(__pi)}})();

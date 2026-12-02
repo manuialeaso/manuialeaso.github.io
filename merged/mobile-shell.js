@@ -1,6 +1,6 @@
-/* Unified phone navigation. Game data and native action handlers stay authoritative. */
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Unified phone navigation. Game data and native action handlers stay authoritative. */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(16944);try{
   const $ = id => document.getElementById(id);
   const body = document.body;
   const game = $('game-screen');
@@ -51,14 +51,14 @@
     adventure:'assets/icons/weapons/長劍.png', logs:'assets/icons/items/古代的卷軸.png',
     more:'assets/icons/items/甘地妖魔魔法書.png'
   };
-  ['character','bag','adventure','logs','more'].forEach(id => {
+  ['character','bag','adventure','logs','more'].forEach(id => {var __pi=__P.e(16892);try{
     const group=groups[id];
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.page = id;
     b.innerHTML = '<span class="lm-nav-icon"><img src="'+navArt[id]+'" alt=""></span><span>'+group.title+'</span>';
     b.addEventListener('click', () => go(id));
     nav.appendChild(b);
-  });
+  }finally{__P.x(__pi)}});
   const more = document.createElement('section');
   more.id = 'lm-more'; more.setAttribute('aria-label','更多功能');
   more.innerHTML = '<label class="lm-menu-search">'+icon('grid')+'<input id="lm-menu-search" type="search" placeholder="搜尋功能、收藏、小說…" aria-label="搜尋功能"></label>'+
@@ -109,7 +109,7 @@
     'm-afk-nav-junkmgr':'assets/icons/items/金幣.png',
     'm-afk-nav-relicbatch':'assets/icons/items/上鎖的庫庫爾坎高級寶箱.png'
   };
-  function openMenuAction(action){
+  function openMenuAction(action){var __pi=__P.e(16893);try{
     if(action==='recovery'){$('lm-recovery').click();return;}
     if(action==='giran-map'||action==='giran-room'){go('adventure');$(action)?.click();return;}
     if(action==='display'){window.AFK_MOBILE_SCALE?.open();return;}
@@ -118,8 +118,8 @@
     else if(action==='m-afk-nav-novel'&&window.__afkNovel)window.__afkNovel.open();
     else if(nativeButton(action))chooseTab(action);
     else if(typeof window.alert==='function')window.alert('這個功能目前未啟用，請先在外掛選項確認。');
-  }
-  menu.forEach(([label, desc, action]) => {
+  }finally{__P.x(__pi)}}
+  menu.forEach(([label, desc, action]) => {var __pi=__P.e(16895);try{
     const b = document.createElement('button'); b.type='button'; b.dataset.action=action;
     const title=document.createElement('strong'); title.textContent=label;
     const small=document.createElement('span'); small.textContent=desc;
@@ -128,37 +128,37 @@
     if(menuArt[action]){
       const art=document.createElement('img');art.src=menuArt[action];art.alt='';
       art.addEventListener('load',()=>mark.classList.add('has-art'));
-      art.addEventListener('error',()=>{art.remove();mark.classList.remove('has-art');});
+      art.addEventListener('error',()=>{var __pi=__P.e(16894);try{art.remove();mark.classList.remove('has-art');}finally{__P.x(__pi)}});
       mark.appendChild(art);
     }
     b.append(mark,title,small);
     b.addEventListener('click',()=>openMenuAction(action));
     const category=['automation','logout','audit','clan'].includes(action)?'common':'other';
     more.querySelector('[data-menu-group="'+category+'"] .lm-menu-items').appendChild(b);
-  });
+  }finally{__P.x(__pi)}});
   const logs = document.createElement('section'); logs.id='lm-logs';
   logs.setAttribute('aria-label','冒險日誌');
   const combatLog=$('combat-log'),filterKeys=['enemy','player','mercenary','summon','pet'];
-  document.addEventListener('click',event=>{
+  document.addEventListener('click',event=>{var __pi=__P.e(16896);try{
     const button=event.target.closest?.('[data-market-section]');
     if(!enabled||!button)return;
     const section=button.dataset.marketSection;
     if(!['pandora-market-grid','pandora-buy-box','pandora-relic-board'].includes(section))return;
     button.closest('.pandora-market-panel')?.querySelector('.'+section)?.scrollIntoView({block:'start'});
-  });
+  }finally{__P.x(__pi)}});
   if(combatLog){
     const options=document.createElement('details');options.id='lm-log-options';
     options.innerHTML='<summary>戰鬥訊息篩選</summary><div class="lm-log-filter-buttons"></div>';
     const empty=document.createElement('div');empty.id='lm-log-empty';empty.innerHTML='<span>目前已隱藏全部戰鬥訊息</span><button type="button">顯示全部</button>';
     const viewKeys=['hp','status'];   // 11-16（Ping）：手機版也要有「血量」「狀態」（怪物血量條、狀態徽章）
-    const refresh=()=>{
+    const refresh=()=>{var __pi=__P.e(16897);try{
       for(const key of viewKeys){const src=$('cf-btn-'+key),btn=options.querySelector('[data-log-view="'+key+'"]');if(src&&btn)btn.setAttribute('aria-pressed',String(!src.classList.contains('cf-off')));}
       for(const key of filterKeys)options.querySelector('[data-log-filter="'+key+'"]').setAttribute('aria-pressed',String(!combatLog.classList.contains('cf-hide-'+key)));
       empty.hidden=!filterKeys.every(key=>combatLog.classList.contains('cf-hide-'+key));
-    };
+    }finally{__P.x(__pi)}};
     for(const key of viewKeys){const source=$('cf-btn-'+key);if(!source)continue;const button=document.createElement('button');button.type='button';button.dataset.logView=key;button.textContent=source.textContent;button.addEventListener('click',()=>{source.click();refresh();});options.lastElementChild.append(button);}
     for(const key of filterKeys){const source=$('cf-btn-'+key),button=document.createElement('button');button.type='button';button.dataset.logFilter=key;button.textContent=source?.textContent||key;button.addEventListener('click',()=>{source?.click();refresh();});options.lastElementChild.append(button);}
-    empty.querySelector('button').addEventListener('click',()=>{for(const key of filterKeys)if(combatLog.classList.contains('cf-hide-'+key))$('cf-btn-'+key)?.click();refresh();});
+    empty.querySelector('button').addEventListener('click',()=>{var __pi=__P.e(16898);try{for(const key of filterKeys)if(combatLog.classList.contains('cf-hide-'+key))$('cf-btn-'+key)?.click();refresh();}finally{__P.x(__pi)}});
     combatLog.before(options,empty);new MutationObserver(refresh).observe(combatLog,{attributes:true,attributeFilter:['class']});refresh();
   }
   const detail = document.createElement('section'); detail.id='lm-detail';
@@ -169,7 +169,7 @@
   $('lm-player').addEventListener('click',()=>go('character','stats'));
   $('lm-rename').addEventListener('click',openRename);
   $('lm-castle').addEventListener('click',()=>openMenuAction('clan'));
-  function openRename(){
+  function openRename(){var __pi=__P.e(16902);try{
     if(!enabled||stack.length||window._editingName||typeof window.startEditName!=='function')return;
     window.startEditName();
     const input=$('name-edit-input');if(!input)return;
@@ -177,39 +177,39 @@
     modal.innerHTML='<form class="lm-rename-form"><label for="name-edit-input">角色名稱</label><p>最多 12 個字</p><div class="lm-rename-actions"><button type="button" data-rename-cancel>取消</button><button type="submit">確認修改</button></div></form>';
     input.removeAttribute('onkeydown');input.removeAttribute('onclick');input.setAttribute('autocomplete','off');
     const form=modal.querySelector('form');form.insertBefore(input,form.querySelector('p'));
-    const close=()=>{window.cancelEditName?.();modal.remove();queueHud();scheduleSync();};
-    form.addEventListener('submit',event=>{event.preventDefault();if(!window.confirmEditName())return;modal.remove();queueHud();scheduleSync();});
+    const close=()=>{var __pi=__P.e(16899);try{window.cancelEditName?.();modal.remove();queueHud();scheduleSync();}finally{__P.x(__pi)}};
+    form.addEventListener('submit',event=>{var __pi=__P.e(16900);try{event.preventDefault();if(!window.confirmEditName())return;modal.remove();queueHud();scheduleSync();}finally{__P.x(__pi)}});
     modal.querySelector('[data-rename-cancel]').addEventListener('click',close);
-    input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}});
+    input.addEventListener('keydown',event=>{var __pi=__P.e(16901);try{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}}finally{__P.x(__pi)}});
     body.appendChild(modal);discover(modal);sync();input.focus();input.select();
-  }
+  }finally{__P.x(__pi)}}
   const squad=$('squad-panel');
-  function syncTeam(){
+  function syncTeam(){var __pi=__P.e(16903);try{
     if(!squad)return;const empty=squad.style.display==='none';squad.dataset.mobileEmpty=String(empty);
     let note=$('lm-team-empty');if(!note){note=document.createElement('p');note.id='lm-team-empty';note.textContent='目前沒有出戰的隊友、召喚物、寵物或守衛。';squad.querySelector('#squad-body')?.appendChild(note);}note.hidden=!empty;
-  }
+  }finally{__P.x(__pi)}}
   if(squad){new MutationObserver(syncTeam).observe(squad,{attributes:true,attributeFilter:['style']});syncTeam();}
-  $('lm-menu-search').addEventListener('input',e=>{
+  $('lm-menu-search').addEventListener('input',e=>{var __pi=__P.e(16906);try{
     const query=e.target.value.trim().toLocaleLowerCase();let matches=0;
-    more.querySelectorAll('[data-action]').forEach(button=>{
+    more.querySelectorAll('[data-action]').forEach(button=>{var __pi=__P.e(16904);try{
       button.hidden=!button.textContent.toLocaleLowerCase().includes(query);
       if(!button.hidden)matches++;
-    });
-    more.querySelectorAll('[data-menu-group]').forEach(group=>{
+    }finally{__P.x(__pi)}});
+    more.querySelectorAll('[data-menu-group]').forEach(group=>{var __pi=__P.e(16905);try{
       group.hidden=![...group.querySelectorAll('[data-action]')].some(button=>!button.hidden);
-    });
+    }finally{__P.x(__pi)}});
     $('lm-menu-empty').hidden=matches>0;
-  });
+  }finally{__P.x(__pi)}});
   // Mirror native HUD fields. Currency uses the native read-only API and inventory,
   // throttled to once per second; never write saves or rebuild inventory.
   let hudFrame=0,currencyUpdatedAt=0;
-  function nativeHeaderVisible(){return enabled&&!document.hidden&&!(body.classList.contains('giran-chrome')&&body.classList.contains('giran-running'));}
-  function updateHud(){
+  function nativeHeaderVisible(){var __pi=__P.e(16907);try{return enabled&&!document.hidden&&!(body.classList.contains('giran-chrome')&&body.classList.contains('giran-running'));}finally{__P.x(__pi)}}
+  function updateHud(){var __pi=__P.e(16910);try{
     hudFrame=0;if(!nativeHeaderVisible())return;
-    const text=(dest,source,fallback)=>{
+    const text=(dest,source,fallback)=>{var __pi=__P.e(16908);try{
       const value=$(source)?.textContent.trim()||fallback;
       if($(dest).textContent!==value)$(dest).textContent=value;
-    };
+    }finally{__P.x(__pi)}};
     if(!window._editingName)text('lm-player-name','st-class','冒險者');
     const level='Lv '+($('st-lv')?.textContent.trim()||'—')+' · '+($('st-classname')?.textContent.trim()||'');
     if($('lm-player-level').textContent!==level)$('lm-player-level').textContent=level;
@@ -218,7 +218,7 @@
     text('lm-ac','st-ac','—');text('lm-mr','st-mr','—');{const el=$('lm-law');if(el&&typeof player!=='undefined'&&player){const v=typeof pvpClampAlignment==='function'?pvpClampAlignment(player.alignmentValue):Math.round(Number(player.alignmentValue)||0),t=Number(v).toLocaleString('en-US');if(el.textContent!==t){el.textContent=t;try{el.style.color=typeof pvpAlignmentColor==='function'?pvpAlignmentColor(v):'';}catch(e){}}}}
     if(Date.now()-currencyUpdatedAt>=1000){
       currencyUpdatedAt=Date.now();
-      const amount=(id,value)=>{const node=$(id),n=Number(value),label=Number.isFinite(n)?Math.max(0,Math.floor(n)).toLocaleString():'—';if(node.textContent!==label)node.textContent=label;};
+      const amount=(id,value)=>{var __pi=__P.e(16909);try{const node=$(id),n=Number(value),label=Number.isFinite(n)?Math.max(0,Math.floor(n)).toLocaleString():'—';if(node.textContent!==label)node.textContent=label;}finally{__P.x(__pi)}};
       try{amount('lm-diamonds',window.pandoraGetSharedDiamonds?.());}catch{amount('lm-diamonds',undefined);}
       const inventory=typeof player!=='undefined'&&Array.isArray(player?.inv)?player.inv:null;
       amount('lm-blood-diamonds',inventory?inventory.reduce((sum,item)=>sum+(item?.id==='afk_blood_dia'?(Number(item.cnt)||1):0),0):undefined);
@@ -243,49 +243,49 @@
       image.parentElement.classList.remove('has-portrait');
       if(portrait)image.setAttribute('src',portrait);else image.removeAttribute('src');
     }
-  }
-  function queueHud(){if(!hudFrame&&nativeHeaderVisible())hudFrame=requestAnimationFrame(updateHud);}
+  }finally{__P.x(__pi)}}
+  function queueHud(){var __pi=__P.e(16911);try{if(!hudFrame&&nativeHeaderVisible())hudFrame=requestAnimationFrame(updateHud);}finally{__P.x(__pi)}}
   const hudObserver=new MutationObserver(queueHud);
   for(const id of ['st-class','st-classname','st-lv','st-gold','st-ac','st-mr','txt-hp','txt-mp','bar-hp','bar-mp','bar-exp','txt-exp','status-panel','victory-badge','classic-badge','status-alerts']){
     const node=id==='status-alerts'?$(id)?.parentElement:$(id);if(node)hudObserver.observe(node,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['style','class','title','hidden']});
   }
-  $('lm-portrait').addEventListener('load',()=>{$('lm-portrait').parentElement.classList.add('has-portrait');});
-  $('lm-portrait').addEventListener('error',()=>{$('lm-portrait').parentElement.classList.remove('has-portrait');});
+  $('lm-portrait').addEventListener('load',()=>{var __pi=__P.e(16912);try{$('lm-portrait').parentElement.classList.add('has-portrait');}finally{__P.x(__pi)}});
+  $('lm-portrait').addEventListener('error',()=>{var __pi=__P.e(16913);try{$('lm-portrait').parentElement.classList.remove('has-portrait');}finally{__P.x(__pi)}});
   document.addEventListener('visibilitychange',queueHud);
   $('lm-back').addEventListener('click',back);
-  $('lm-home').addEventListener('click',()=>{
+  $('lm-home').addEventListener('click',()=>{var __pi=__P.e(16914);try{
     if(stack.length && window.AFK_NAV) AFK_NAV.pop(stack[0].layer);
     else for(const r of [...stack].reverse())nativeClose(r);
     scheduleSync();
-  });
-  $('lm-recovery').addEventListener('click',e=>{
+  }finally{__P.x(__pi)}});
+  $('lm-recovery').addEventListener('click',e=>{var __pi=__P.e(16915);try{
     if(window.LineageBoot && LineageBoot.goRecovery) {e.preventDefault();LineageBoot.goRecovery();}
-  });
+  }finally{__P.x(__pi)}});
   let logHome = null;
   // Keep the explicit preview URL; normal play selects its layout automatically.
   // No floating layout switch: it covered desktop ability values and controls.
   const phoneDisplay = GiranPartyView.phonePreview;
   const mobile = GiranPartyView.mobile;
-  function inGame() {return !game.classList.contains('hidden');}
+  function inGame() {var __pi=__P.e(16916);try{return !game.classList.contains('hidden');}finally{__P.x(__pi)}}
   function scrollKey(){return page+':'+tab;}
-  function nativeButton(id) {
+  function nativeButton(id) {var __pi=__P.e(16917);try{
     return [...document.querySelectorAll('#col-right > .tab-bar button')].find(b=>(b.getAttribute('onclick')||'').includes("switchTab('"+id+"'"));
-  }
-  function chooseTab(id) {
+  }finally{__P.x(__pi)}}
+  function chooseTab(id) {var __pi=__P.e(16918);try{
     const group=['stats','equip','skill','team'].includes(id)?'character':
       ['items','weapons','armors'].includes(id)?'bag':'more';
     go(group,id);
-  }
-  function setMainLayer() {
+  }finally{__P.x(__pi)}}
+  function setMainLayer() {var __pi=__P.e(16920);try{
     if(!window.AFK_NAV)return;
-    if(page!=='adventure'&&!mainLayer) mainLayer=AFK_NAV.push(()=>{
+    if(page!=='adventure'&&!mainLayer) mainLayer=AFK_NAV.push(()=>{var __pi=__P.e(16919);try{
       mainLayer=null; if(enabled && page!=='adventure') go('adventure','',true);
-    });
+    }finally{__P.x(__pi)}});
     else if(page==='adventure'&&mainLayer) {
       const h=mainLayer; mainLayer=null; AFK_NAV.pop(h);
     }
-  }
-  function go(id,nextTab,fromBack) {
+  }finally{__P.x(__pi)}}
+  function go(id,nextTab,fromBack) {var __pi=__P.e(16921);try{
     if(!enabled||!groups[id]||stack.length)return;
     if(id==='logs'&&window.GiranPanels){
       const channels={world:'world',combat:'combat',sys:'system',exp:'experience'};
@@ -332,27 +332,27 @@
     stats.navigation++;
     measure();
     scheduleSync();
-  }
-  window.switchTab=function(t,b){
+  }finally{__P.x(__pi)}}
+  window.switchTab=function(t,b){var __pi=__P.e(16922);try{
     if(enabled&&!switching&&!body.dataset.giranPane) {chooseTab(t);return;}
     return nativeSwitch.apply(this,arguments);
-  };
-  function measure(){
+  }finally{__P.x(__pi)}};
+  function measure(){var __pi=__P.e(16925);try{
     if(raf)return;
-    raf=requestAnimationFrame(()=>{
+    raf=requestAnimationFrame(()=>{var __pi=__P.e(16924);try{
       raf=0;if(!enabled)return;
       const headerHeight=header.getBoundingClientRect().height;
       const h=Math.ceil(headerHeight+subnav.getBoundingClientRect().height);
       const n=Math.ceil(nav.getBoundingClientRect().height);
       // 先集中量測，再只寫入有變更的值，避免額外的版面重算。
-      [[body,'--lm-header-h',Math.ceil(headerHeight)], [body,'--lm-top',h], [document.documentElement,'--m-nav-h',n]].forEach(([el,key,value])=>{
+      [[body,'--lm-header-h',Math.ceil(headerHeight)], [body,'--lm-top',h], [document.documentElement,'--m-nav-h',n]].forEach(([el,key,value])=>{var __pi=__P.e(16923);try{
         const next=value+'px';if(el.style.getPropertyValue(key)!==next)el.style.setProperty(key,next);
-      });
+      }finally{__P.x(__pi)}});
       stats.layouts++;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   const sized=new ResizeObserver(measure);sized.observe(header);sized.observe(subnav);sized.observe(nav);
-  function activate() {
+  function activate() {var __pi=__P.e(16926);try{
     const next=mobile()&&inGame();
     body.classList.toggle('lm-phone-display',phoneDisplay&&inGame());
     if(next===enabled){if(next)measure();return;}
@@ -383,7 +383,7 @@
     window.AFK_MOBILE_SCALE?.refresh?.();
     window.AFK_HOTBAR?.render();
     window.dispatchEvent(new Event('giran-mobile-layout'));
-  }
+  }finally{__P.x(__pi)}}
   const extra = '#afk-radio-menu,#collection-panel,#item-modal,#town-interaction-container,#warehouse-window,#afk-alert-modal,#afk-confirm-modal,#m-logout-modal,#m-stat-modal,#afk-toggles-overlay,#afk-ms-overlay,#afk-ps-overlay,#rb-modal,#rp-modal,.afk-ca-overlay,#afk-novel,#afk-gd-ov';
   const known=(window.AFK_BANNER?.MODAL_HOSTS||'')+','+extra;
   const discoverSelector=known.replace(/^,/,'')+',[role="dialog"],[id$="-modal"],[id$="-overlay"],[id$="-book"]';
@@ -403,16 +403,16 @@
   let recentLayers=[];
   if(window.AFK_NAV){
     const push=AFK_NAV.push;
-    AFK_NAV.push=function(fn){
+    AFK_NAV.push=function(fn){var __pi=__P.e(16927);try{
       const layer=push.call(this,fn);
       recentLayers.push(layer);scheduleSync();return layer;
-    };
+    }finally{__P.x(__pi)}};
   }
-  function visibleOwn(el) {
+  function visibleOwn(el) {var __pi=__P.e(16928);try{
     return el.isConnected&&!el.hidden&&!el.classList.contains('hidden')&&
       el.style.display!=='none'&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
-  }
-  function register(el) {
+  }finally{__P.x(__pi)}}
+  function register(el) {var __pi=__P.e(16929);try{
     if(!(el instanceof HTMLElement)||registered.has(el)||excludes.has(el.id)||el.closest('#growth-overlay,#class-overlay,#attribute-help')||el.closest('#lm-header,#lm-nav,#lm-subnav')||
       [...registered.keys()].some(p=>p!==el&&p.contains(el)))return;
     // Named overlay assets and nested cards are not application windows.
@@ -421,13 +421,13 @@
     r.observer=new MutationObserver(scheduleSync);
     r.observer.observe(el,{attributes:true,attributeFilter:['class','style','hidden']});
     registered.set(el,r);stats.discoveries++;
-  }
-  function discover(root) {
+  }finally{__P.x(__pi)}}
+  function discover(root) {var __pi=__P.e(16930);try{
     if(!(root instanceof Element))return;
     if(root.matches(discoverSelector))register(root);
     if(root.childElementCount)root.querySelectorAll(discoverSelector).forEach(register);
-  }
-  function nativeClose(r) {
+  }finally{__P.x(__pi)}}
+  function nativeClose(r) {var __pi=__P.e(16932);try{
     // 11-24：視窗已經被換掉（重畫時先移除舊的、再放新的）就不要再「關閉」——舊視窗的關閉鈕會把新開的那個一起關掉、還原草稿（手機版自動販賣例外加不進去）
     if(!r.el.isConnected)return;
     // 11-24 13:05：視窗自己藏起來了（例如遊戲廳縮成小球）也不要再「關閉」——不然會連小球一起關掉，手機版縮小後就回不去
@@ -440,31 +440,31 @@
     if(r.el.id==='afk-novel'&&window.__afkNovel){window.__afkNovel.close();return;}
     const fn=closeFunctions[r.el.id];
     if(fn&&typeof window[fn]==='function'){window[fn]();return;}
-    const b=[...r.el.querySelectorAll('button,[role="button"]')].find(b=>{
+    const b=[...r.el.querySelectorAll('button,[role="button"]')].find(b=>{var __pi=__P.e(16931);try{
       const label=((b.getAttribute('aria-label')||'')+' '+b.textContent).trim();
       return /^(取消|關閉|返回|Close|Cancel|✕|×|✖|X)(\s|$|視窗|頁面)/i.test(label);
-    });
+    }finally{__P.x(__pi)}});
     if(b){b.click();return;}
     // Last resort is UI-only. Never run a confirm/purchase/restore action as a close handler.
     r.el.classList.remove('open');r.el.classList.add('hidden');
     r.el.setAttribute('aria-hidden','true');
-  }
-  function mount(r){
+  }finally{__P.x(__pi)}}
+  function mount(r){var __pi=__P.e(16933);try{
     if(!enabled||r.wrapper)return;
     r.placeholder=document.createComment('mobile-surface-home');r.el.before(r.placeholder);
     r.wrapper=document.createElement('div');r.wrapper.className='lm-detail-page';
     $('lm-detail-body').appendChild(r.wrapper);r.wrapper.appendChild(r.el);
     r.el.classList.add('lm-surface');
-  }
-  function unmount(r){
+  }finally{__P.x(__pi)}}
+  function unmount(r){var __pi=__P.e(16934);try{
     if(!r.wrapper)return;
     r.el.classList.remove('lm-surface');
     if(!r.el.isConnected)r.placeholder?.remove();
     else if(r.placeholder?.isConnected)r.placeholder.replaceWith(r.el);
     else body.appendChild(r.el);
     r.wrapper.remove();r.placeholder=null;r.wrapper=null;
-  }
-  function renderStack(){
+  }finally{__P.x(__pi)}}
+  function renderStack(){var __pi=__P.e(16935);try{
     const top=stack[stack.length-1],on=enabled&&!!top;
     body.classList.toggle('lm-detail-open',on);
     game.inert=on;header.inert=on;nav.inert=on;subnav.inert=on;
@@ -474,8 +474,8 @@
         top.el.querySelector('h1,h2,h3')?.textContent.trim()||'功能詳情';
       $('lm-detail-title').textContent=label.slice(0,36);
     }
-  }
-  function sync(){
+  }finally{__P.x(__pi)}}
+  function sync(){var __pi=__P.e(16936);try{
     syncQueued=false;stats.reconciliations++;
     if(!enabled){recentLayers=[];return;}
     let changed=false,lastFocus=null;
@@ -502,16 +502,16 @@
     recentLayers=[];
     renderStack();
     if(changed&&!stack.length&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
-  }
-  function scheduleSync(){
+  }finally{__P.x(__pi)}}
+  function scheduleSync(){var __pi=__P.e(16937);try{
     if(syncQueued)return;syncQueued=true;queueMicrotask(sync);
-  }
-  function back(){
+  }finally{__P.x(__pi)}}
+  function back(){var __pi=__P.e(16938);try{
     const r=stack[stack.length-1];if(!r)return;
     if(r.layer&&window.AFK_NAV)AFK_NAV.pop(r.layer);else nativeClose(r);
     scheduleSync();
-  }
-  document.addEventListener('keydown',e=>{
+  }finally{__P.x(__pi)}}
+  document.addEventListener('keydown',e=>{var __pi=__P.e(16939);try{
     if(!enabled||!stack.length||e.key!=='Tab')return;
     const focusable=[...detail.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')]
       .filter(el=>!el.disabled&&!el.closest('[hidden],[inert]')&&el.getClientRects().length);
@@ -519,8 +519,8 @@
     const first=focusable[0],last=focusable[focusable.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-  },true);
-  const discoveryObserver=new MutationObserver(records=>{
+  }finally{__P.x(__pi)}},true);
+  const discoveryObserver=new MutationObserver(records=>{var __pi=__P.e(16940);try{
     // Some upstream windows (notably the guardian oath) close by removing their
     // root node. Attribute observers cannot see removal; retire the detail layer.
     let added=stack.some(r=>!r.el.isConnected);
@@ -529,7 +529,7 @@
       const count=registered.size;discover(n);if(registered.size!==count)added=true;
     }
     if(added)scheduleSync();
-  });
+  }finally{__P.x(__pi)}});
   discoveryObserver.observe(body,{childList:true,subtree:true});
   discover(body);
   new MutationObserver(activate).observe(game,{attributes:true,attributeFilter:['class']});
@@ -538,9 +538,9 @@
   window.addEventListener('pageshow',activate);
   window.__afkm=Object.assign({},oldMobile,{
     version:'4.1.0',isMobile:mobile,
-    setView:id=>{if(enabled)go(({center:'adventure',left:'character',right:'bag'})[id]||id);else oldMobile.setView?.(id);},
-    openLog:()=>{if(enabled)go('logs','sys');else oldMobile.openLog?.();},
-    setLog:which=>{if(enabled)go('logs',which==='sys'?'sys':'combat');else oldMobile.setLog?.(which);}
+    setView:id=>{var __pi=__P.e(16941);try{if(enabled)go(({center:'adventure',left:'character',right:'bag'})[id]||id);else oldMobile.setView?.(id);}finally{__P.x(__pi)}},
+    openLog:()=>{var __pi=__P.e(16942);try{if(enabled)go('logs','sys');else oldMobile.openLog?.();}finally{__P.x(__pi)}},
+    setLog:which=>{var __pi=__P.e(16943);try{if(enabled)go('logs',which==='sys'?'sys':'combat');else oldMobile.setLog?.(which);}finally{__P.x(__pi)}}
   });
   window.LineageMobile={
     go,back,menuEntries:menu,menuArt,openMenuAction,
@@ -549,4 +549,4 @@
       registered:registered.size,...stats})
   };
   activate();
-})();
+}finally{__P.x(__pi)}})();

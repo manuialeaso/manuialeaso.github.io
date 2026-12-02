@@ -1,4 +1,4 @@
-// ===== 🎴 卡片收集系統（依 Downloads\卡片收集系統 (1).md）=====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 🎴 卡片收集系統（依 Downloads\卡片收集系統 (1).md）=====
 // 載入順序最後：可安全引用 DB.mobs / DB.maps（js/00）、MAP_REGIONS（js/11）、HIDDEN_AREA_NAMES（js/02）。
 // recompute/掉落/使用 等鉤子由各檔以 typeof 守衛呼叫本檔函式（皆執行期才呼叫，故順序無虞）。
 
@@ -11,7 +11,7 @@ const CARD_TIERS = [
     { t: 2, key: 's', sfx: '銀卡', col: 'c-card-silver', img: 'assets/icons/items/銀卡.png', price: 1000, weight: 10 },
     { t: 3, key: 'g', sfx: '金卡', col: 'c-card-gold',   img: 'assets/icons/items/金卡.png', price: 10000, weight: 1 }
 ];
-function cardId(name, tier) { return 'card_' + CARD_TIERS[tier - 1].key + '_' + name; }
+function cardId(name, tier) {var __pi=__P.e(1969);try{ return 'card_' + CARD_TIERS[tier - 1].key + '_' + name; }finally{__P.x(__pi)}}
 
 // ---- 卡片地區（大區域；小區域與對應隱藏區整併；只含有怪物的圖）----
 //  stat：完成加成屬性；vals：[全普卡, 全銀卡, 全金卡]；maps：DB.maps key（'__pride__' 動態展開為全部 pride_* 樓層池）。
@@ -58,7 +58,7 @@ const CARD_SPECIAL_MOBS = { lindvior: { region: 'aden', mapLabel: '野外（持�
 
 // ---- 地圖 key → 中文名（供金卡「出沒地圖」顯示）----
 const _CARD_MAP_NAMES = {};
-(function () {
+(function () {var __pi=__P.e(1970);try{
     if (typeof MAP_REGIONS !== 'undefined') MAP_REGIONS.forEach(r => r.maps.forEach(m => { _CARD_MAP_NAMES[m.v] = m.t; }));
     if (typeof HIDDEN_AREA_NAMES !== 'undefined') for (let k in HIDDEN_AREA_NAMES) _CARD_MAP_NAMES[k] = HIDDEN_AREA_NAMES[k];
     if (typeof SANCTUARY_MAP_NAMES !== 'undefined') for (let k in SANCTUARY_MAP_NAMES) _CARD_MAP_NAMES[k] = SANCTUARY_MAP_NAMES[k];   // 🏰 聖地三張隱藏圖不在 MAP_REGIONS 下拉內，需另補中文名供金卡「出沒地圖」顯示
@@ -68,26 +68,26 @@ const _CARD_MAP_NAMES = {};
     _CARD_MAP_NAMES['windwood_dungeon'] = '風木地監';
     // 🐉 v3.7.66 安塔瑞斯巢穴四張圖不在 MAP_REGIONS（副本走推進制·地圖清單隱藏）→ 不補中文名金卡「出沒」會印英文 key
     if (typeof ANTHARAS_AREA_NAMES !== 'undefined') for (let k in ANTHARAS_AREA_NAMES) _CARD_MAP_NAMES[k] = ANTHARAS_AREA_NAMES[k];
-})();
-function _cardMapName(k) {
+}finally{__P.x(__pi)}})();
+function _cardMapName(k) {var __pi=__P.e(1971);try{
     if (_CARD_MAP_NAMES[k]) return _CARD_MAP_NAMES[k];
     let sp = k.match(/^__special_(.+)$/); if (sp && CARD_SPECIAL_MOBS[sp[1]]) return CARD_SPECIAL_MOBS[sp[1]].mapLabel;   // 🐉 特殊刷出怪：顯示自訂出沒說明
     let m = k.match(/^pride_f(\d+)$/); if (m) return '傲慢之塔' + m[1] + '樓';
     m = k.match(/^pride_(\d+)_(\d+)$/); if (m) return '傲慢之塔' + m[1] + '~' + m[2] + '樓';
     return k;
-}
+}finally{__P.x(__pi)}}
 
 // ---- 由地圖反推：地區→怪物名單、怪物→代表資料/地區/出沒圖 ----
 const CARD_REGION_MOBS = {};   // regionKey -> [mobName,...]（依等級排序）
 const CARD_MOB_INFO = {};      // mobName -> { id, mob }
 const CARD_MOB_REGIONS = {};   // mobName -> [regionKey,...]
 const CARD_MOB_MAPS = {};      // mobName -> [mapKey,...]
-(function buildCardIndex() {
+(function buildCardIndex() {var __pi=__P.e(1976);try{
     let prideMaps = Object.keys(DB.maps).filter(k => /^pride_/.test(k));
-    CARD_REGIONS.forEach(reg => {
+    CARD_REGIONS.forEach(reg => {var __pi=__P.e(1975);try{
         let maps = (reg.maps === '__pride__') ? prideMaps : reg.maps;
         let names = [];
-        function regMob(mid, mob, mk) {   // 單一登錄點（出怪池怪＋變身鏈後續階共用）
+        function regMob(mid, mob, mk) {var __pi=__P.e(1972);try{   // 單一登錄點（出怪池怪＋變身鏈後續階共用）
             let nm = mob.n;
             if (names.indexOf(nm) === -1) names.push(nm);
             if (!CARD_MOB_INFO[nm]) CARD_MOB_INFO[nm] = { id: mid, mob: mob };
@@ -95,63 +95,63 @@ const CARD_MOB_MAPS = {};      // mobName -> [mapKey,...]
             if (CARD_MOB_REGIONS[nm].indexOf(reg.key) === -1) CARD_MOB_REGIONS[nm].push(reg.key);
             (CARD_MOB_MAPS[nm] = CARD_MOB_MAPS[nm] || []);
             if (CARD_MOB_MAPS[nm].indexOf(mk) === -1) CARD_MOB_MAPS[nm].push(mk);
-        }
-        maps.forEach(mk => {
+        }finally{__P.x(__pi)}}
+        maps.forEach(mk => {var __pi=__P.e(1974);try{
             let pool = DB.maps[mk]; if (!pool) return;
-            pool.forEach(mid => {
+            pool.forEach(mid => {var __pi=__P.e(1973);try{
                 let mob = DB.mobs[mid]; if (!mob || !mob.n) return;
                 if (mob.race === '血盟' || mob.race === '建築') return;   // 血盟／建築標籤排除（不收集、不掉卡：守護塔/城門/樓梯/傳送門等）
                 regMob(mid, mob, mk);
                 // 🦊 v3.5.2 變身鏈後續階（transformTo 目標·不在出怪池：九尾/殺生石）＝跟隨鏈根同圖同地區入圖鑑
                 let seen = {}; seen[mid] = 1; let t = mob.transformTo;
                 while (t && DB.mobs[t] && DB.mobs[t].n && !seen[t]) { seen[t] = 1; regMob(t, DB.mobs[t], mk); t = DB.mobs[t].transformTo; }
-            });
-        });
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
         // 🐉 特殊刷出怪（CARD_SPECIAL_MOBS）：歸入指定地區——入 CARD_MOB_INFO 後 killMob 的掉卡閘（rollCardDrops）自動放行
         for (let sid in CARD_SPECIAL_MOBS) { let sp = CARD_SPECIAL_MOBS[sid]; if (sp.region === reg.key && DB.mobs[sid] && DB.mobs[sid].n) regMob(sid, DB.mobs[sid], '__special_' + sid); }
         names.sort((a, b) => (CARD_MOB_INFO[a].mob.lv || 0) - (CARD_MOB_INFO[b].mob.lv || 0));
         CARD_REGION_MOBS[reg.key] = names;
-    });
-})();
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}})();
 
 // ---- 程式化生成卡片物品（每個怪名 3 張）----
-(function generateCardItems() {
-    Object.keys(CARD_MOB_INFO).forEach(nm => {
-        CARD_TIERS.forEach(ct => {
+(function generateCardItems() {var __pi=__P.e(1979);try{
+    Object.keys(CARD_MOB_INFO).forEach(nm => {var __pi=__P.e(1978);try{
+        CARD_TIERS.forEach(ct => {var __pi=__P.e(1977);try{
             DB.items[cardId(nm, ct.t)] = {
                 n: nm + ' 的' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: nm,
                 c: ct.col, img: ct.img, p: ct.price, gachaWeight: ct.weight,
                 d: '怪物卡片。使用以在卡片收集冊中登錄「' + nm + '」（' + ct.sfx + '效果）。'
             };
-        });
-    });
-})();
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}})();
 
 // ---- 圖鑑狀態助手（player.cardDex：怪名 -> 隱藏積分 0~100；使用普卡+1/銀卡+10/金卡+100分）----
 //  顯示階由積分推導：≥1→普卡資訊、≥10→銀卡、≥100→金卡（單獨使用效果同舊制；亦可靠累積低階卡開通高階）。此為內部判斷，不對玩家說明。
 const CARD_POINTS = [1, 10, 100];   // 🎴 普/銀/金 使用所得積分
-function cardDexScore(name) { return (player.cardDex && player.cardDex[name]) || 0; }
-function cardDexTier(name) { let s = cardDexScore(name); return s >= 100 ? 3 : (s >= 10 ? 2 : (s >= 1 ? 1 : 0)); }
-function cardTierToScore(v) { v = v || 0; return v >= 3 ? 100 : (v === 2 ? 10 : (v >= 1 ? 1 : 0)); }   // 🎴 舊存檔遷移：階級(1/2/3)→積分(1/10/100)（僅 loadSharedCollections 遷移時呼叫）
-function cardAddScore(name, points) { if (!player.cardDex) player.cardDex = {}; let cur = player.cardDex[name] || 0; let nv = Math.min(100, cur + points); if (nv !== cur) { player.cardDex[name] = nv; if (typeof saveCardDex === 'function') saveCardDex(); } return nv; }   // 🎴 加分（上限100），登錄即回寫共用桶
-function cardRegionTier(key) {   // 該地區「全部怪物皆達」的最高階（0=未完成）
+function cardDexScore(name) {var __pi=__P.e(1980);try{ return (player.cardDex && player.cardDex[name]) || 0; }finally{__P.x(__pi)}}
+function cardDexTier(name) {var __pi=__P.e(1981);try{ let s = cardDexScore(name); return s >= 100 ? 3 : (s >= 10 ? 2 : (s >= 1 ? 1 : 0)); }finally{__P.x(__pi)}}
+function cardTierToScore(v) {var __pi=__P.e(1982);try{ v = v || 0; return v >= 3 ? 100 : (v === 2 ? 10 : (v >= 1 ? 1 : 0)); }finally{__P.x(__pi)}}   // 🎴 舊存檔遷移：階級(1/2/3)→積分(1/10/100)（僅 loadSharedCollections 遷移時呼叫）
+function cardAddScore(name, points) {var __pi=__P.e(1983);try{ if (!player.cardDex) player.cardDex = {}; let cur = player.cardDex[name] || 0; let nv = Math.min(100, cur + points); if (nv !== cur) { player.cardDex[name] = nv; if (typeof saveCardDex === 'function') saveCardDex(); } return nv; }finally{__P.x(__pi)}}   // 🎴 加分（上限100），登錄即回寫共用桶
+function cardRegionTier(key) {var __pi=__P.e(1984);try{   // 該地區「全部怪物皆達」的最高階（0=未完成）
     let names = CARD_REGION_MOBS[key]; if (!names || !names.length) return 0;
     let minT = 3;
     for (let i = 0; i < names.length; i++) { let t = cardDexTier(names[i]); if (t < minT) minT = t; if (minT === 0) return 0; }
     return minT;
-}
+}finally{__P.x(__pi)}}
 
 // ---- 創角/讀檔保底：確保道具欄有一本收集冊 ----
-function ensureCardBook() {
+function ensureCardBook() {var __pi=__P.e(1985);try{
     if (!player || !Array.isArray(player.inv)) return;
     if (!player.cardDex) player.cardDex = {};
     // 🎴 怪物（卡片）收集冊改由「收藏」面板開啟→不再放在道具欄；移除舊存檔殘留的收集冊本體（資料在 player.cardDex·與本體無關）
     if (player.inv.some(i => i.id === 'item_card_book')) player.inv = player.inv.filter(i => i.id !== 'item_card_book');
-}
+}finally{__P.x(__pi)}}
 
 // ---- 掉落（killMob 呼叫）：血盟以外、且該怪屬於某卡片地區才有卡；三階各自獨立、一般＝經典機率（不乘 classicDropMult）----
 // 🦊 v3.5.2 變身鏈卡片規則：中間階（有 transformTo·玉藻/九尾）不掉卡；最終階（殺生石）擲中時從整鏈三張卡隨機選一張。
-const CARD_CHAIN_BY_FINAL = (() => {   // 最終階怪名 -> 整鏈怪名清單（從鏈根走到底·目前僅九尾狐鏈）
+const CARD_CHAIN_BY_FINAL = (() => {var __pi=__P.e(1986);try{   // 最終階怪名 -> 整鏈怪名清單（從鏈根走到底·目前僅九尾狐鏈）
     const isTarget = {}; for (const k in DB.mobs) { const t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) isTarget[t] = 1; }
     const m = {};
     for (const k in DB.mobs) {
@@ -162,10 +162,10 @@ const CARD_CHAIN_BY_FINAL = (() => {   // 最終階怪名 -> 整鏈怪名清單�
         m[chain[chain.length - 1]] = chain;
     }
     return m;
-})();
+}finally{__P.x(__pi)}})();
 // 🐉 v3.7.66 「整鏈只有鏈根有卡」的變身鏈（被侵蝕的安塔瑞斯：後兩階刻意不入圖鑑）：最終階名 → 改用鏈根的名字擲卡。
 //    自動推導，不寫死怪名；九尾狐鏈因最終階（殺生石）本身有卡而不會被收進來 → 維持原本的整鏈隨機規則。
-const CARD_DROP_ALIAS = (() => {
+const CARD_DROP_ALIAS = (() => {var __pi=__P.e(1987);try{
     const isTarget = {}; for (const k in DB.mobs) { const t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) isTarget[t] = 1; }
     const m = {};
     for (const k in DB.mobs) {
@@ -176,8 +176,8 @@ const CARD_DROP_ALIAS = (() => {
         if (last && CARD_MOB_INFO[d.n] && !CARD_MOB_INFO[last]) m[last] = d.n;
     }
     return m;
-})();
-function rollCardDrops(mob) {
+}finally{__P.x(__pi)}})();
+function rollCardDrops(mob) {var __pi=__P.e(1988);try{
     if (!mob || mob.race === '血盟' || mob.race === '建築') return;
     if (mob.transformTo) return;   // 🦊 變身中間階被「擊敗」不掉卡——整鏈卡由最終階出
     const nm = CARD_DROP_ALIAS[mob.n] || mob.n;   // 🐉 後續階無卡的鏈（安塔瑞斯）→ 打倒最終階＝掉鏈根那張卡
@@ -186,9 +186,9 @@ function rollCardDrops(mob) {
     _cardDropRoll(nm, 3, 0.00001, chainPool);    // 金卡 0.001%
     _cardDropRoll(nm, 2, 0.0001, chainPool);     // 銀卡 0.01%
     _cardDropRoll(nm, 1, 0.001, chainPool);      // 普卡 0.1%
-}
+}finally{__P.x(__pi)}}
 // 🎴 加分登錄 + 開通溢出退費（普/銀/金共用·useCardItem 與 acquireCard 單一真相）。回傳 {useN, overflow}。
-function _cardRegister(name, tier, count) {
+function _cardRegister(name, tier, count) {var __pi=__P.e(1989);try{
     let pts = CARD_POINTS[tier - 1], cur = cardDexScore(name);
     let useN = Math.max(0, Math.min(count, Math.ceil((100 - cur) / pts)));
     if (useN <= 0) return { useN: 0, overflow: 0 };
@@ -196,10 +196,10 @@ function _cardRegister(name, tier, count) {
     let overflow = useN * pts - (cardDexScore(name) - cur);   // 推到滿100被夾掉的部分
     if (overflow > 0) { let bS = Math.floor(overflow / 10), bP = overflow % 10; if (bS > 0) gainItem(cardId(name, 2), bS, true); if (bP > 0) gainItem(cardId(name, 1), bP, true); }   // 退費實體卡（每10分1銀、每1分1普）
     return { useN: useN, overflow: overflow };
-}
-function _cardRefundMsg(overflow) { if (overflow <= 0) return ''; let bS = Math.floor(overflow / 10), bP = overflow % 10; return [bS > 0 ? bS + ' 張銀卡' : '', bP > 0 ? bP + ' 張普卡' : ''].filter(Boolean).join('、'); }
+}finally{__P.x(__pi)}}
+function _cardRefundMsg(overflow) {var __pi=__P.e(1990);try{ if (overflow <= 0) return ''; let bS = Math.floor(overflow / 10), bP = overflow % 10; return [bS > 0 ? bS + ' 張銀卡' : '', bP > 0 ? bP + ' 張普卡' : ''].filter(Boolean).join('、'); }finally{__P.x(__pi)}}
 // 🎴 取得卡片（單一樞紐）：圖鑑未開通(score<100)→自動使用登錄(完成時依規則退溢出實體卡)；已開通(score>=100)→實體卡進背包（打怪才會獲得實體卡片·供收藏/合成/販售/廢品）。
-function acquireCard(name, tier, count) {
+function acquireCard(name, tier, count) {var __pi=__P.e(1991);try{
     count = Math.max(1, count || 1);
     if (!DB.items[cardId(name, tier)]) return;
     let ct = CARD_TIERS[tier - 1];
@@ -212,16 +212,16 @@ function acquireCard(name, tier, count) {
     if (cardDexTier(name) > oldTier && typeof calcStats === 'function') calcStats();   // 階級提升→重算地區完成加成
     if ((r.overflow > 0 || count > r.useN) && typeof renderTabs === 'function') renderTabs(true);   // 有實體退費/多餘卡進背包→刷新道具欄
     if (typeof _cardBookOpen !== 'undefined' && _cardBookOpen && typeof renderCardBook === 'function') renderCardBook();
-}
-function _cardDropRoll(name, tier, rate, pool) {
+}finally{__P.x(__pi)}}
+function _cardDropRoll(name, tier, rate, pool) {var __pi=__P.e(1992);try{
     let finalRate = (typeof partyDropRate === 'function') ? partyDropRate(rate) : rate;
     if (Math.random() >= finalRate) return;
     if (pool && pool.length) name = pool[Math.floor(Math.random() * pool.length)];   // 🦊 變身鏈最終階：擲中後從整鏈隨機選一張（每階獨立選）
     acquireCard(name, tier, 1);   // 🎴 未開通→自動登錄(完成退溢出)；已開通→實體卡進背包
-}
+}finally{__P.x(__pi)}}
 
 // ---- 使用卡片（useItem 分派）：加積分登錄；持有多張同卡 → 自動全部使用至滿100分即止；已開通則無法使用 ----
-function useCardItem(item) {
+function useCardItem(item) {var __pi=__P.e(1993);try{
     let d = DB.items[item.id]; if (!d || !d.cardMob) return;
     let nm = d.cardMob, tier = d.cardTier, ct = CARD_TIERS[tier - 1];
     if (cardDexScore(nm) >= 100) {   // 🎴 圖鑑已開通(滿100分)：無法使用
@@ -241,10 +241,10 @@ function useCardItem(item) {
     if (typeof saveGame === 'function') saveGame();
     if (_cardBookOpen) renderCardBook();
     if (typeof closeModal === 'function') closeModal();
-}
+}finally{__P.x(__pi)}}
 
 // ---- recomputeStats 鉤子：套用各地區「完成」加成（只取該區最高已達階；金=普+銀）----
-function cardCollectionBonus(p, d) {
+function cardCollectionBonus(p, d) {var __pi=__P.e(1994);try{
     d._cardWeightBonus = 0;
     if (!p || !p.cardDex) return;
     for (let r = 0; r < CARD_REGIONS.length; r++) {
@@ -268,23 +268,23 @@ function cardCollectionBonus(p, d) {
             case 'weight': d._cardWeightBonus += val; break;
         }
     }
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🎴 威頓村 魔法娃娃商人：卡片合成（同名同階滿 10 張 → 1 張高一階；普→銀→金連鎖）=====
 //  只看「身上攜帶（背包 player.inv）」的卡片，不含倉庫。合成出的高階卡用 gainItem 發放（不走掉落路徑，不會被「已收錄自動賣」折現）。
-function _cardCountsByTier(ft) {   // {怪名: 張數}：背包內第 ft 階實體卡·限「已開通圖鑑」(cardDexTier>=1·實體卡本即 score100) 且高一階卡存在(血盟/建築無卡→跳過)
+function _cardCountsByTier(ft) {var __pi=__P.e(1996);try{   // {怪名: 張數}：背包內第 ft 階實體卡·限「已開通圖鑑」(cardDexTier>=1·實體卡本即 score100) 且高一階卡存在(血盟/建築無卡→跳過)
     let cnt = {};
-    player.inv.forEach(it => {
+    player.inv.forEach(it => {var __pi=__P.e(1995);try{
         let d = DB.items[it.id];
         if (d && d.eff === 'card' && !it.lock && d.cardTier === ft && DB.items[cardId(d.cardMob, ft + 1)] && cardDexTier(d.cardMob) >= 1) cnt[d.cardMob] = (cnt[d.cardMob] || 0) + (it.cnt || 1);   // 🔒 鎖定卡不計入合成池（與 dollTierCount 一致）
-    });
+    }finally{__P.x(__pi)}});
     return cnt;
-}
+}finally{__P.x(__pi)}}
 // 貪婪合成：每湊滿 10 張 → 1 張高一階卡；輸出怪＝當前剩餘「最多」的怪(平手取圖鑑分較高)·先扣它自己·不足再從其他怪任意補足 10。回 {made, out:{怪:張}, leftover:{怪:剩餘}}
-function _cardSynthGreedy(counts) {
+function _cardSynthGreedy(counts) {var __pi=__P.e(1998);try{
     let c = {}; for (let m in counts) c[m] = counts[m];
     let out = {}, made = 0;
-    let total = () => { let s = 0; for (let m in c) s += c[m]; return s; };
+    let total = () => {var __pi=__P.e(1997);try{ let s = 0; for (let m in c) s += c[m]; return s; }finally{__P.x(__pi)}};
     while (total() >= 10) {
         let best = null, bestN = -1;
         for (let m in c) { if (c[m] <= 0) continue; if (c[m] > bestN || (c[m] === bestN && best !== null && cardDexScore(m) > cardDexScore(best))) { best = m; bestN = c[m]; } }
@@ -295,15 +295,15 @@ function _cardSynthGreedy(counts) {
         out[best] = (out[best] || 0) + 1; made++;
     }
     return { made: made, out: out, leftover: c };
-}
-function _cardSynthPlan() {   // 純計算預覽（不改狀態）：回 {2:銀卡可合成數, 3:金卡可合成數}（含普→銀後併入銀→金連鎖）
+}finally{__P.x(__pi)}}
+function _cardSynthPlan() {var __pi=__P.e(1999);try{   // 純計算預覽（不改狀態）：回 {2:銀卡可合成數, 3:金卡可合成數}（含普→銀後併入銀→金連鎖）
     let g2 = _cardSynthGreedy(_cardCountsByTier(1));
     let sc = _cardCountsByTier(2);
     for (let m in g2.out) sc[m] = (sc[m] || 0) + g2.out[m];   // 普合成出的銀卡併入銀卡池，續算金卡
     let g3 = _cardSynthGreedy(sc);
     return { 2: g2.made, 3: g3.made };
-}
-function magicDollSynth() {   // 一鍵合成：先普→銀(任意湊10·輸出多者)，再銀→金(新銀卡一起參與連鎖)。無 RNG＝決定論
+}finally{__P.x(__pi)}}
+function magicDollSynth() {var __pi=__P.e(2001);try{   // 一鍵合成：先普→銀(任意湊10·輸出多者)，再銀→金(新銀卡一起參與連鎖)。無 RNG＝決定論
     let made = { 2: 0, 3: 0 };
     for (let ft = 1; ft <= 2; ft++) {   // 兩階段各自重掃 inv：銀卡那輪會掃到上一輪剛 gainItem 的銀卡（連鎖）
         let counts = _cardCountsByTier(ft);
@@ -312,7 +312,7 @@ function magicDollSynth() {   // 一鍵合成：先普→銀(任意湊10·輸出
         for (let nm in counts) {   // 消耗：每隻怪扣掉「初始 − 剩餘」張實體卡（跨該怪所有 entry 依 cnt 扣，歸 0 的 entry 記 uid 移除）
             let consume = counts[nm] - (g.leftover[nm] || 0);
             if (consume <= 0) continue;
-            let entries = player.inv.filter(it => { let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === ft && d.cardMob === nm; });   // 🔒 鎖定卡不被消耗（須與 _cardCountsByTier 的計數口徑一致）
+            let entries = player.inv.filter(it => {var __pi=__P.e(2000);try{ let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === ft && d.cardMob === nm; }finally{__P.x(__pi)}});   // 🔒 鎖定卡不被消耗（須與 _cardCountsByTier 的計數口徑一致）
             let rm = [];
             for (let it of entries) { if (consume <= 0) break; let cc = it.cnt || 1; if (cc <= consume) { consume -= cc; rm.push(it.uid); } else { it.cnt = cc - consume; consume = 0; } }
             if (rm.length) player.inv = player.inv.filter(i => rm.indexOf(i.uid) === -1);
@@ -333,29 +333,29 @@ function magicDollSynth() {   // 一鍵合成：先普→銀(任意湊10·輸出
     if (typeof renderTabs === 'function') renderTabs(true);
     if (typeof saveGame === 'function') saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c);   // 就地重渲染：更新預覽數
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🪆 魔法娃娃：袋子（開袋）/ 金卡兌換 / 合成（皆 committed RNG：player.enSeed + player.dollSeq 決定論，save/load 不變）=====
 // 袋子權重池：一階 8 種各 11.75%(權重1175) + 二階 6 種各 1%(權重100) = 總權重 10000
 const DOLL_BAG_POOL = [['doll_野狼寶寶',1175],['doll_史巴托',1175],['doll_奎斯坦修',1175],['doll_稻草人',1175],['doll_蛇女',1175],['doll_肥肥',1175],['doll_希爾黛斯',1175],['doll_石頭高崙',1175],['doll_長老',100],['doll_雪怪',100],['doll_亞力安',100],['doll_美人魚',100],['doll_小思克巴',100],['doll_巨人',100]];
 // 各階娃娃 id 清單（合成隨機抽下一階用）；於載入時掃 DB.items 一次建立
 const DOLL_BY_TIER = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
-(function(){ for (let id in DB.items) { let d = DB.items[id]; if (d && d.doll && d.dollTier && DOLL_BY_TIER[d.dollTier]) DOLL_BY_TIER[d.dollTier].push(id); } })();
+(function(){var __pi=__P.e(2002);try{ for (let id in DB.items) { let d = DB.items[id]; if (d && d.doll && d.dollTier && DOLL_BY_TIER[d.dollTier]) DOLL_BY_TIER[d.dollTier].push(id); } }finally{__P.x(__pi)}})();
 // 合成成功率表：DOLL_SYNTH_RATES[來源階][放入數量] = %（1→2,2→3,...,5→6）
 const DOLL_SYNTH_RATES = { 1:{2:8,3:23,4:45}, 2:{2:7,3:20,4:40}, 3:{2:4,3:12,4:23}, 4:{2:2,3:6,4:12}, 5:{2:1,3:3,4:6} };
-function _dollRng(tag, seq) { return _seededFloat(((player && player.enSeed) || 'x') + '|doll' + tag + '|' + seq); }   // 決定論 [0,1)
-function _dollBagOutcome(seq) { let r = _dollRng('bag', seq) * 10000, acc = 0; for (let p of DOLL_BAG_POOL) { acc += p[1]; if (r < acc) return p[0]; } return DOLL_BAG_POOL[0][0]; }
+function _dollRng(tag, seq) {var __pi=__P.e(2003);try{ return _seededFloat(((player && player.enSeed) || 'x') + '|doll' + tag + '|' + seq); }finally{__P.x(__pi)}}   // 決定論 [0,1)
+function _dollBagOutcome(seq) {var __pi=__P.e(2004);try{ let r = _dollRng('bag', seq) * 10000, acc = 0; for (let p of DOLL_BAG_POOL) { acc += p[1]; if (r < acc) return p[0]; } return DOLL_BAG_POOL[0][0]; }finally{__P.x(__pi)}}
 // 🎁 高級魔法娃娃的盒子：80% 二階 / 18% 三階 / 2% 四階（總權重 10000）；選定階後該階娃娃「平均」抽一隻。committed RNG（dollSeq·save/load 不變）。
 const DOLL_BOX_TIER_POOL = [[2, 8000], [3, 1800], [4, 200]];
-function _dollBoxOutcome(seq) {
+function _dollBoxOutcome(seq) {var __pi=__P.e(2005);try{
     let r = _dollRng('boxT', seq) * 10000, acc = 0, tier = 2;
     for (let p of DOLL_BOX_TIER_POOL) { acc += p[1]; if (r < acc) { tier = p[0]; break; } }
     let pool = (DOLL_BY_TIER[tier] && DOLL_BY_TIER[tier].length) ? DOLL_BY_TIER[tier] : (DOLL_BY_TIER[2] || []);   // 防呆：該階無娃娃→退二階
     return pool[Math.floor(_dollRng('boxR', seq) * pool.length)] || pool[0];
-}
+}finally{__P.x(__pi)}}
 
 // 開啟魔法娃娃的袋子（all=true 一次開完所有）：每袋消耗 1 個 dollSeq → save/load 後 seq 已存、結果固定不可重抽
-function openDollBag(item, all) {
+function openDollBag(item, all) {var __pi=__P.e(2006);try{
     let bag = player.inv.find(i => i.id === 'doll_bag');
     if (!bag) { logSys('<span class="text-slate-400">沒有魔法娃娃的袋子可開。</span>'); return; }
     bag.cnt = bag.cnt || 1;
@@ -377,10 +377,10 @@ function openDollBag(item, all) {
     if (typeof updateUI === 'function') updateUI();
     if (typeof saveGame === 'function') saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c);
-}
+}finally{__P.x(__pi)}}
 
 // 🎁 開啟高級魔法娃娃的盒子（all=true 一次開完）：committed RNG（dollSeq），save/load 後結果固定不可重抽
-function openDollBox(item, all) {
+function openDollBox(item, all) {var __pi=__P.e(2007);try{
     let box = player.inv.find(i => i.id === 'doll_box_high');
     if (!box) { logSys('<span class="text-slate-400">沒有高級魔法娃娃的盒子可開。</span>'); return; }
     box.cnt = box.cnt || 1;
@@ -402,17 +402,17 @@ function openDollBox(item, all) {
     if (typeof updateUI === 'function') updateUI();
     if (typeof saveGame === 'function') saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c);
-}
+}finally{__P.x(__pi)}}
 // 多餘卡片＝背包內該階卡片 且 該怪圖鑑「已開金階」(score>=100)：⚠️維持「需圖鑑開通金卡」才可兌換（銀卡/金卡皆 gate on 金階·只動用已收滿該怪的重複卡）
-function dollExcessSilverCards() { return player.inv.filter(it => { let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === 2 && cardDexTier(d.cardMob) >= 3; }); }   // 🔒 鎖定卡不列入可兌換
-function dollExcessSilverCount() { return dollExcessSilverCards().reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(2); }   // 🔧 含倉庫多餘銀卡
-function dollExcessGoldCards() { return player.inv.filter(it => { let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === 3 && cardDexTier(d.cardMob) >= 3; }); }   // 🔒 鎖定卡不列入可兌換
-function dollExcessGoldCount() { return dollExcessGoldCards().reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(3); }   // 🔧 含倉庫多餘金卡
+function dollExcessSilverCards() {var __pi=__P.e(2009);try{ return player.inv.filter(it => {var __pi=__P.e(2008);try{ let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === 2 && cardDexTier(d.cardMob) >= 3; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}   // 🔒 鎖定卡不列入可兌換
+function dollExcessSilverCount() {var __pi=__P.e(2010);try{ return dollExcessSilverCards().reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(2); }finally{__P.x(__pi)}}   // 🔧 含倉庫多餘銀卡
+function dollExcessGoldCards() {var __pi=__P.e(2012);try{ return player.inv.filter(it => {var __pi=__P.e(2011);try{ let d = DB.items[it.id]; return d && d.eff === 'card' && !it.lock && d.cardTier === 3 && cardDexTier(d.cardMob) >= 3; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}   // 🔒 鎖定卡不列入可兌換
+function dollExcessGoldCount() {var __pi=__P.e(2013);try{ return dollExcessGoldCards().reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(3); }finally{__P.x(__pi)}}   // 🔧 含倉庫多餘金卡
 // 🔧 倉庫「多餘卡片」支援（僅圖鑑已開金階的重複卡）：兌換娃娃袋子/盒子時，背包不足自動動用倉庫存量（背包優先）。走 load→save 成對、吃倉庫安全網（拒寫失敗檔＋多分頁 uid 合併）。⚠️ 僅「兌換」用；卡片/娃娃「合成」仍只讀背包（見 magicDollSynth／dollSynth 不變量）。
-function _dollWhExcessCount(tier) {
-    try { return loadWarehouse().items.filter(it => { let d = DB.items[it.id]; return d && !it.lock && d.eff === 'card' && d.cardTier === tier && cardDexTier(d.cardMob) >= 3; }).reduce((s, it) => s + (it.cnt || 1), 0); } catch (e) { return 0; }
-}
-function _dollWhExcessConsume(tier, n) {   // 自倉庫扣除最多 n 張符合條件的卡；回傳實扣數（只動被消耗的堆疊、不碰其餘，避免誤刪無 cnt 項）
+function _dollWhExcessCount(tier) {var __pi=__P.e(2015);try{
+    try { return loadWarehouse().items.filter(it => {var __pi=__P.e(2014);try{ let d = DB.items[it.id]; return d && !it.lock && d.eff === 'card' && d.cardTier === tier && cardDexTier(d.cardMob) >= 3; }finally{__P.x(__pi)}}).reduce((s, it) => s + (it.cnt || 1), 0); } catch (e) { return 0; }
+}finally{__P.x(__pi)}}
+function _dollWhExcessConsume(tier, n) {var __pi=__P.e(2016);try{   // 自倉庫扣除最多 n 張符合條件的卡；回傳實扣數（只動被消耗的堆疊、不碰其餘，避免誤刪無 cnt 項）
     if (n <= 0) return 0;
     try {
         let w = loadWarehouse(), need = n, changed = false;
@@ -426,9 +426,9 @@ function _dollWhExcessConsume(tier, n) {   // 自倉庫扣除最多 n 張符合�
         if (changed) saveWarehouse(w);
         return n - need;
     } catch (e) { return 0; }
-}
+}finally{__P.x(__pi)}}
 // 通用兌換：把多餘卡片(pool)依數量扣除 n 張，發 n 個 rewardId（不足整疊則部分扣）
-function _dollCardExchange(pool, n, rewardId, whTier) {
+function _dollCardExchange(pool, n, rewardId, whTier) {var __pi=__P.e(2017);try{
     let need = n, rm = [];
     for (let it of pool) { if (need <= 0) break; let c = it.cnt || 1; if (c <= need) { need -= c; rm.push(it.uid); } else { it.cnt = c - need; need = 0; } }
     if (rm.length) player.inv = player.inv.filter(i => rm.indexOf(i.uid) === -1);
@@ -440,45 +440,45 @@ function _dollCardExchange(pool, n, rewardId, whTier) {
     if (typeof saveGame === 'function') saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c);
     return got;
-}
+}finally{__P.x(__pi)}}
 // 用多餘銀卡兌換娃娃袋子（1 銀卡 = 1 袋；all=true 全換）
-function exchangeSilverForBags(all) {
+function exchangeSilverForBags(all) {var __pi=__P.e(2018);try{
     let pool = dollExcessSilverCards();
     let total = pool.reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(2);   // 🔧 含倉庫多餘銀卡
     if (total <= 0) { logSys('<span class="text-slate-400">沒有可兌換的多餘銀卡（需「圖鑑已開金階」的重複銀卡）。</span>'); return; }
     let n = all ? total : 1;
     let got = _dollCardExchange(pool, n, 'doll_bag', 2);
     if (got > 0) logSys(`🎴 → 🪆 用 <span class="c-card-silver font-bold">${got} 張多餘銀卡</span> 兌換了 <span class="text-pink-300 font-bold">${got} 個魔法娃娃的袋子</span>。`);
-}
+}finally{__P.x(__pi)}}
 // 用多餘金卡兌換高級魔法娃娃的盒子（1 金卡 = 1 盒；all=true 全換）
-function exchangeGoldForBoxes(all) {
+function exchangeGoldForBoxes(all) {var __pi=__P.e(2019);try{
     let pool = dollExcessGoldCards();
     let total = pool.reduce((s, it) => s + (it.cnt || 1), 0) + _dollWhExcessCount(3);   // 🔧 含倉庫多餘金卡
     if (total <= 0) { logSys('<span class="text-slate-400">沒有可兌換的多餘金卡（需「圖鑑已開金階」的重複金卡）。</span>'); return; }
     let n = all ? total : 1;
     let got = _dollCardExchange(pool, n, 'doll_box_high', 3);
     if (got > 0) logSys(`🎴 → 🎁 用 <span class="c-card-gold font-bold">${got} 張多餘金卡</span> 兌換了 <span class="text-amber-300 font-bold">${got} 個高級魔法娃娃的盒子</span>。`);
-}
+}finally{__P.x(__pi)}}
 
 // 背包內某階娃娃總數
-function dollTierCount(t) { return player.inv.filter(it => { let d = DB.items[it.id]; return d && d.doll && d.dollTier === t && !it.lock; }).reduce((s, it) => s + (it.cnt || 1), 0); }   // 🔒 只計「未鎖定」娃娃＝可合成數；鎖定的娃娃受保護、不列入也不會被消耗
+function dollTierCount(t) {var __pi=__P.e(2021);try{ return player.inv.filter(it => {var __pi=__P.e(2020);try{ let d = DB.items[it.id]; return d && d.doll && d.dollTier === t && !it.lock; }finally{__P.x(__pi)}}).reduce((s, it) => s + (it.cnt || 1), 0); }finally{__P.x(__pi)}}   // 🔒 只計「未鎖定」娃娃＝可合成數；鎖定的娃娃受保護、不列入也不會被消耗
 // 🗑️ v3.5.87 移除 _dollBatchSummary（零賦值死旗標）：批次彙總由 dollSynthAll/dollRerollT6All 的區域 sum 承載
-function _dollAfterChange() {
+function _dollAfterChange() {var __pi=__P.e(2022);try{
     if (typeof calcStats === 'function') calcStats();
     if (typeof renderTabs === 'function') renderTabs(true);
     if (typeof updateUI === 'function') updateUI();
     if (typeof saveGame === 'function') saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c);
-}
-function _dollCountListHtml(map, max) {
+}finally{__P.x(__pi)}}
+function _dollCountListHtml(map, max) {var __pi=__P.e(2023);try{
     let ids = Object.keys(map || {}).filter(id => map[id] > 0 && DB.items[id]);
     ids.sort((a, b) => (DB.items[a].dollTier || 0) - (DB.items[b].dollTier || 0) || (DB.items[a].n || '').localeCompare(DB.items[b].n || ''));
     let shown = ids.slice(0, max || 6).map(id => `<span class="${DB.items[id].c || ''} font-bold">${DB.items[id].n}</span>×${map[id]}`);
     if (ids.length > shown.length) shown.push(`等 ${ids.length} 種`);
     return shown.join('、');
-}
+}finally{__P.x(__pi)}}
 // 批次操作先固定本次材料與分組；產物／退還物在全部結果算完前不回到背包，避免被後續批次再次選為材料。
-function _dollBatchSnapshot(tier, groupSize) {
+function _dollBatchSnapshot(tier, groupSize) {var __pi=__P.e(2024);try{
     let units = [];
     for (let it of player.inv) {
         let d = DB.items[it.id];
@@ -495,21 +495,21 @@ function _dollBatchSnapshot(tier, groupSize) {
         takeMap.set(u.item, (takeMap.get(u.item) || 0) + 1);
     }
     return { groups: groups, takes: Array.from(takeMap, ([item, count]) => ({ item: item, count: count })) };
-}
-function _dollCommitBatchSnapshot(snapshot) {
+}finally{__P.x(__pi)}}
+function _dollCommitBatchSnapshot(snapshot) {var __pi=__P.e(2025);try{
     for (let t of snapshot.takes) t.item.cnt = (t.item.cnt == null ? 1 : t.item.cnt) - t.count;
     player.inv = player.inv.filter(it => it.cnt == null || it.cnt > 0);
-}
-function _dollGrantBatchCounts(map) {
+}finally{__P.x(__pi)}}
+function _dollGrantBatchCounts(map) {var __pi=__P.e(2026);try{
     for (let id of Object.keys(map || {})) {
         let n = map[id] || 0;
         if (n > 0) gainItem(id, n, true, true, false, true);   // 延後 renderTabs／自動排序，由批次交易結尾統一處理
     }
-}
+}finally{__P.x(__pi)}}
 // 合成：放入 count（2~4）個 fromTier 娃娃 → 機率得 1 個 fromTier+1；失敗退還 1 個輸入娃娃。
 //   只有「放 4 個」失敗才累積 1 點保底（per-tier 分開）；保底達 5 時下次 4 個合成必定成功並清空。committed RNG。
 //   ⚠️不變量：合成只讀寫「背包 player.inv」，絕不碰共用倉庫(loadWarehouse w.items)——存進倉庫的娃娃不計入也不會被消耗。dollTierCount 同。新增取料路徑勿改讀倉庫。
-function dollSynth(fromTier, count) {
+function dollSynth(fromTier, count) {var __pi=__P.e(2027);try{
     fromTier = +fromTier; count = +count;
     if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">無效的合成設定。</span>'); return; }
     if (dollTierCount(fromTier) < count) { logSys(`<span class="text-red-400 font-bold">第 ${fromTier} 階魔法娃娃不足 ${count} 個。</span>`); return; }
@@ -544,8 +544,8 @@ function dollSynth(fromTier, count) {
         logSys(`<span class="text-slate-400">🪆 合成失敗…</span>退還 <span class="${DB.items[back].c || ''}">${DB.items[back].n}</span>。` + (count === 4 ? ` <span class="text-amber-300 text-xs">(第${fromTier}階保底 ${player.dollPity[fromTier]}/5)</span>` : ''));
     }
     _dollAfterChange();
-}
-function dollSynthAll(fromTier, count) {
+}finally{__P.x(__pi)}}
+function dollSynthAll(fromTier, count) {var __pi=__P.e(2028);try{
     fromTier = +fromTier; count = +count;
     if (!DOLL_SYNTH_RATES[fromTier] || !DOLL_SYNTH_RATES[fromTier][count]) { logSys('<span class="text-red-400">無效的合成設定。</span>'); return; }
     let snapshot = _dollBatchSnapshot(fromTier, count);
@@ -586,10 +586,10 @@ function dollSynthAll(fromTier, count) {
     if (sum.guaranteed) details.push(`保底成功 ${sum.guaranteed} 次`);
     logSys(`<span class="text-amber-200 font-bold">🪆 全部合成完成！</span><span class="text-slate-300">第 ${fromTier} 階每次消耗 ${count} 個，共嘗試 ${sum.tries} 次，成功 ${sum.success} 次，失敗 ${sum.fail} 次${details.length ? '；' + details.join('；') : ''}。</span>`);
     _dollAfterChange();
-}
+}finally{__P.x(__pi)}}
 // 🔄 6 階重組：消耗 2 個（未鎖定）第 6 階娃娃 → 必得 1 個「與這 2 個材料皆不同」的第 6 階娃娃（現有 4 隻六階互換）。
 //   committed RNG（dollSeq·save/load 不變）；100% 成功（2→1 已是代價，不再賭機率）；⚠️同 dollSynth 只讀寫背包、不碰倉庫。
-function dollRerollT6() {
+function dollRerollT6() {var __pi=__P.e(2029);try{
     if (dollTierCount(6) < 2) { logSys('<span class="text-red-400 font-bold">第 6 階魔法娃娃不足 2 個（未鎖定）。</span>'); return; }
     let consumed = [], need = 2;
     for (let it of player.inv) {   // 依背包順序取 2 個未鎖定六階（鎖定的受保護不消耗）；記錄 id 供「排除材料」
@@ -609,8 +609,8 @@ function dollRerollT6() {
     gainItem(pick, 1, true, true);
     logSys(`<span class="text-rose-300 font-bold">🔄 6 階重組完成！</span>消耗 2 個第 6 階，獲得 <span class="${DB.items[pick].c || ''} font-bold">${DB.items[pick].n}</span>。`);   // 🗑️ v3.5.87 _dollBatchSummary 死分支移除（同上）
     _dollAfterChange();
-}
-function dollRerollT6All() {
+}finally{__P.x(__pi)}}
+function dollRerollT6All() {var __pi=__P.e(2030);try{
     let snapshot = _dollBatchSnapshot(6, 2);
     if (!snapshot.groups.length) { logSys('<span class="text-red-400 font-bold">第 6 階魔法娃娃不足 2 個（未鎖定）。</span>'); return; }
     let sum = { type: 'reroll', tries: 0, made: {} };
@@ -630,13 +630,13 @@ function dollRerollT6All() {
     let made = _dollCountListHtml(sum.made, 8);
     logSys(`<span class="text-rose-300 font-bold">🔄 全部重組完成！</span><span class="text-slate-300">共重組 ${sum.tries} 次${made ? '，獲得 ' + made : ''}。</span>`);
     _dollAfterChange();
-}
+}finally{__P.x(__pi)}}
 // 合成面板的階級/數量選擇（暫存於模組變數）
 let _dollSynthTier = 1, _dollSynthCount = 2;
-function setDollSynthTier(t) { _dollSynthTier = +t; let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c); }
-function setDollSynthCount(n) { _dollSynthCount = +n; let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c); }
+function setDollSynthTier(t) {var __pi=__P.e(2031);try{ _dollSynthTier = +t; let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c); }finally{__P.x(__pi)}}
+function setDollSynthCount(n) {var __pi=__P.e(2032);try{ _dollSynthCount = +n; let _c = document.getElementById('interaction-content'); if (_c) renderCardSynth(_c); }finally{__P.x(__pi)}}
 
-function renderCardSynth(div) {
+function renderCardSynth(div) {var __pi=__P.e(2033);try{
     let made = _cardSynthPlan();
     let can = (made[2] + made[3]) > 0;
     let h = `<div class="p-4 text-slate-300 leading-relaxed">魔法娃娃商人：把重複的卡片交給我吧。<br>
@@ -711,7 +711,7 @@ function renderCardSynth(div) {
             </div>
         </div></div>`;
     div.innerHTML = h;
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.5.83 移除 buyDoll()：零引用（魔法娃娃改為袋子/盒子/合成取得）。且全部娃娃的 p 皆為 0，
 //    金幣守衛 `player.gold < dd.p` 永遠不成立——一旦誤接到任何按鈕就會變成「免費無限發放最高 6 階娃娃」，繞過 DOLL_SYNTH_RATES 與保底經濟。
 
@@ -720,7 +720,7 @@ const _CARD_ELE = { fire: '火', water: '水', wind: '風', earth: '地', none: 
 let _cardBookOpen = false;
 let _cardBookRegion = CARD_REGIONS[0].key;
 
-function openCardBook() {
+function openCardBook() {var __pi=__P.e(2034);try{
     if (!player.cardDex) player.cardDex = {};
     if (typeof mergeSharedIntoPlayer === 'function' && mergeSharedIntoPlayer('card') && typeof calcStats === 'function') calcStats();   // 🔄 多開兜底：開書前先併入其他分頁的卡片進度（file:// storage 事件不保證觸發）
     if (typeof closeModal === 'function') closeModal();   // 先關掉物品操作彈窗（z-50），避免書頁(z-45)開在其後方
@@ -728,17 +728,17 @@ function openCardBook() {
     let el = document.getElementById('card-book'); if (!el) return;
     el.classList.remove('hidden');
     renderCardBook();
-}
-function closeCardBook() {
+}finally{__P.x(__pi)}}
+function closeCardBook() {var __pi=__P.e(2035);try{
     _cardBookOpen = false;
     let el = document.getElementById('card-book'); if (el) el.classList.add('hidden');
-}
-function cardBookTab(key) { _cardBookRegion = key; renderCardBook(); }
-function cardBookBackdrop(ev) { if (ev && ev.target && ev.target.id === 'card-book') closeCardBook(); }
+}finally{__P.x(__pi)}}
+function cardBookTab(key) {var __pi=__P.e(2036);try{ _cardBookRegion = key; renderCardBook(); }finally{__P.x(__pi)}}
+function cardBookBackdrop(ev) {var __pi=__P.e(2037);try{ if (ev && ev.target && ev.target.id === 'card-book') closeCardBook(); }finally{__P.x(__pi)}}
 
-function _cardMobImg(mob, name) { return mob.img || ('assets/icons/monsters/' + name + '.png'); }
+function _cardMobImg(mob, name) {var __pi=__P.e(2038);try{ return mob.img || ('assets/icons/monsters/' + name + '.png'); }finally{__P.x(__pi)}}
 // 🖼️ v2.7.43 圖鑑縮圖：已收集(非剪影)的動畫怪→合併 idle_s(影子·multiply)＋本體(idle_0)＋idle_w/idle_w2(武器·screen)第一張(同 --multi 共畫布→object-fit:contain 同尺寸像素級對齊)；剪影/無額外圖層→單張本體(維持原樣)。inline style 免依賴 Tailwind class。
-function _codexMobThumbHtml(nm, mi, silh) {
+function _codexMobThumbHtml(nm, mi, silh) {var __pi=__P.e(2039);try{
     let fb = mi.fb.concat(['assets/ui/missing-icon.png']).join('|');
     let single = `<img src="${mi.src}" data-fb="${fb}" alt="${nm}" class="w-16 h-16 object-contain${silh}" onerror="_mobImgErr(this)">`;
     if (silh) return single;   // 剪影(未收集)：黑影單張即可
@@ -756,19 +756,19 @@ function _codexMobThumbHtml(nm, mi, silh) {
     if (hasW) L += `<img src="assets/anim/${enc}/${_dp}idle_w_0.png" style="${st}mix-blend-mode:screen" alt="" aria-hidden="true" onerror="this.style.display='none'">`;
     if (hasW2) L += `<img src="assets/anim/${enc}/${_dp}idle_w2_0.png" style="${st}mix-blend-mode:screen" alt="" aria-hidden="true" onerror="this.style.display='none'">`;
     return `<div style="position:relative;width:64px;height:64px">${L}</div>`;
-}
+}finally{__P.x(__pi)}}
 
-function renderCardBook() {
+function renderCardBook() {var __pi=__P.e(2043);try{
     let host = document.getElementById('card-book-body'); if (!host) return;
     // 分頁列
     let tabHost = document.getElementById('card-book-tabs');
     if (tabHost) {
-        tabHost.innerHTML = CARD_REGIONS.map(reg => {
+        tabHost.innerHTML = CARD_REGIONS.map(reg => {var __pi=__P.e(2040);try{
             let t = cardRegionTier(reg.key);
             let active = (reg.key === _cardBookRegion);
             let badge = t > 0 ? `<span class="${CARD_TIERS[t - 1].col}"> ●</span>` : '';
             return `<button onclick="cardBookTab('${reg.key}')" class="btn px-3 py-1.5 text-sm font-bold whitespace-nowrap ${active ? 'bg-amber-800 border-amber-500 text-amber-100' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'}">${reg.name}${badge}</button>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
     }
     // 內文
     let reg = CARD_REGIONS.find(r => r.key === _cardBookRegion) || CARD_REGIONS[0];
@@ -779,17 +779,17 @@ function renderCardBook() {
     let cG = names.filter(n => cardDexTier(n) >= 3).length;
     let rt = cardRegionTier(reg.key);
     let lab = CARD_STAT_LABEL[reg.stat] || reg.stat;
-    let bonusLine = CARD_TIERS.map(x => x.t).map(tt => {   /* 🔌 加掛版補丁:白金／鑽石卡 */
+    let bonusLine = CARD_TIERS.map(x => x.t).map(tt => {var __pi=__P.e(2041);try{   /* 🔌 加掛版補丁:白金／鑽石卡 */
         let on = rt >= tt;
         return `<span class="${on ? CARD_TIERS[tt - 1].col + ' font-bold' : 'text-slate-500'}">全${CARD_TIERS[tt - 1].sfx} ${lab}+${reg.vals[tt - 1]}${on ? ' ✓' : ''}</span>`;
-    }).join('<span class="text-slate-600 mx-1">/</span>');
+    }finally{__P.x(__pi)}}).join('<span class="text-slate-600 mx-1">/</span>');
 
     let head = `<div class="lm-book-heading flex flex-wrap items-baseline justify-between gap-2 mb-3">
         <div class="text-xl font-bold text-amber-200">${reg.name}<span class="text-sm text-slate-400 font-normal ml-2">收集 普${cP} / 銀${cS} / 金${cG}${CARD_TIERS.length > 3 ? ' / 白金' + names.filter(n => cardDexTier(n) >= 4).length + ' / 鑽石' + names.filter(n => cardDexTier(n) >= 5).length : ''}　共 ${total} 種</span></div>
         <div class="text-sm">完成加成（取最高）：${bonusLine}</div>
     </div>`;
 
-    let cards = names.map(nm => {
+    let cards = names.map(nm => {var __pi=__P.e(2042);try{
         let info = CARD_MOB_INFO[nm]; let mob = info.mob;
         let tier = cardDexTier(nm);
         let _mi = (typeof mobStillImg === 'function') ? mobStillImg(nm, mob.img, false) : { src: _cardMobImg(mob, nm), fb: [] };   // 🎬 圖鑑縮圖：有動畫→idle_0（退舊靜態）；無動畫→舊靜態
@@ -815,7 +815,7 @@ function renderCardBook() {
             ${_codexMobThumbHtml(nm, _mi, silh)}
             <div class="text-center w-full">${nameHtml}${info2}</div>
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
 
     host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cards || '<div class="text-slate-500 p-8">此地區暫無可收集的怪物。</div>'}</div>`;
-}
+}finally{__P.x(__pi)}}

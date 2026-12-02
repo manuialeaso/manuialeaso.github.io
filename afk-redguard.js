@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-redguard.js — 避免紅人持續追殺（玩家 2026-10-29；外掛開關 redguard，預設開）
  *
  *   席琳神殿多一位 NPC「女神嘆息信徒 京」：花 10 顆龍之鑽石 或 100 萬金幣，
@@ -11,7 +11,7 @@
  *   追殺名單 player.trollPlayers、密語 player.pvpKillWhispers 是核心欄位。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10128);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'redguard', name: '避免紅人持續追殺（女神嘆息信徒 京）', group: '遊戲玩法',
     desc: '席琳神殿的「女神嘆息信徒 京」：花 10 龍之鑽石或 100 萬金幣，正義值歸 0、追殺你的紅人全部散去，而且追殺永久解除' });
@@ -19,37 +19,37 @@
   var K = W.__afkNpcKit; if (!K || typeof DB === 'undefined' || !DB.towns) return;
   var NPC_ID = 'npc_kyo_sigh', NPC_N = '女神嘆息信徒 京', TITLE = '淨化', TOWN = 'town_sherine';
   var COST = { dia: 10, gold: 1000000 }, H = 3600 * 1000, FOREVER = Number.MAX_SAFE_INTEGER;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(10101);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var esc = K.esc;
-  var chasers = function (p) { return (p.trollPlayers || []).filter(function (t) { return t && (t.pvpRevenge || t.noExpire || t.until > Date.now()); }); };
-  var protectedUntil = function (p) { return Number(p && p.afkRedGuardUntil) || 0; };
-  var isProtected = function (p) { return protectedUntil(p) > Date.now(); };
-  var dia = function () { try { return Math.floor(Number(W.pandoraGetSharedDiamonds()) || 0); } catch (e) { return 0; } };
+  var chasers = function (p) {var __pi=__P.e(10103);try{ return (p.trollPlayers || []).filter(function (t) {var __pi=__P.e(10102);try{ return t && (t.pvpRevenge || t.noExpire || t.until > Date.now()); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var protectedUntil = function (p) {var __pi=__P.e(10104);try{ return Number(p && p.afkRedGuardUntil) || 0; }finally{__P.x(__pi)}};
+  var isProtected = function (p) {var __pi=__P.e(10105);try{ return protectedUntil(p) > Date.now(); }finally{__P.x(__pi)}};
+  var dia = function () {var __pi=__P.e(10106);try{ try { return Math.floor(Number(W.pandoraGetSharedDiamonds()) || 0); } catch (e) { return 0; } }finally{__P.x(__pi)}};
   var say = function (h) { try { logSys(h); } catch (e) {} };
 
   // 保護期間不加進追殺名單
   if (typeof W.pvpMarkForChase === 'function') {
     var oMark = W.pvpMarkForChase;
-    W.pvpMarkForChase = function (entry) {
+    W.pvpMarkForChase = function (entry) {var __pi=__P.e(10107);try{
       var p = P();
       if (p && isProtected(p)) { try { if (entry && entry.n && typeof pvpReleaseAlignLock === 'function' && !(p.trollPlayers || []).some(function (t) { return t && t.n === entry.n; })) pvpReleaseAlignLock(entry.n); } catch (e) {} return; }
       return oMark.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 保護期間：出怪前把追殺名單清掉（世界頻道記仇、白目玩家等其他地方加進來的也算）
-  var sweep = function (p) {
+  var sweep = function (p) {var __pi=__P.e(10109);try{
     var gone = chasers(p).map(function (t) { return t.n; }); if (!gone.length) return 0;
     p.trollPlayers = (p.trollPlayers || []).filter(function (t) { return t && gone.indexOf(t.n) < 0; });
-    gone.forEach(function (n) { try { if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(n); } catch (e) {} });
+    gone.forEach(function (n) {var __pi=__P.e(10108);try{ try { if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(n); } catch (e) {} }finally{__P.x(__pi)}});
     return gone.length;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function () { try { var p = P(); if (p && isProtected(p) && p.trollPlayers && p.trollPlayers.length) sweep(p); } catch (e) {} return oSpawn.apply(this, arguments); };
+    W.spawnMob = function () {var __pi=__P.e(10110);try{ try { var p = P(); if (p && isProtected(p) && p.trollPlayers && p.trollPlayers.length) sweep(p); } catch (e) {} return oSpawn.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
-  var purify = function (pay) {
+  var purify = function (pay) {var __pi=__P.e(10113);try{
     var p = P(); if (!p) return '請先進入遊戲。';
     if (pay === 'dia') {
       if (typeof W.pandoraAdjustSharedDiamonds !== 'function') return '龍之鑽石帳戶暫時無法使用。';
@@ -65,15 +65,15 @@
     var gone = chasers(p).map(function (t) { return t.n; });
     sweep(p);
     // 場上正在追殺的紅人離場
-    try { (mapState.mobs || []).forEach(function (m, i) { if (m && m.trollPlayer && gone.indexOf(m.n) >= 0) mapState.mobs[i] = null; }); } catch (e) {}
+    try { (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(10111);try{ if (m && m.trollPlayer && gone.indexOf(m.n) >= 0) mapState.mobs[i] = null; }finally{__P.x(__pi)}}); } catch (e) {}
     // 等著尋仇的密語作廢
-    (p.pvpKillWhispers || []).forEach(function (w) { if (w) { w.awaitingRevenge = false; w.revengeCount = 99; w.expiresAt = Date.now(); w.nextCheckAt = 0; } });
+    (p.pvpKillWhispers || []).forEach(function (w) {var __pi=__P.e(10112);try{ if (w) { w.awaitingRevenge = false; w.revengeCount = 99; w.expiresAt = Date.now(); w.nextCheckAt = 0; } }finally{__P.x(__pi)}});
     p.afkRedGuardUntil = FOREVER;
     say('<span class="font-bold" style="color:#f9a8d4">🕊 ' + NPC_N + '為你向女神祈禱：正義值 ' + before.toLocaleString() + ' → 0' + (gone.length ? '，追殺你的 ' + gone.length + ' 名紅人散去了' : '') + '；追殺永久解除，之後不會再被紅人追殺。</span>');
     try { if (typeof renderPvpTab === 'function') renderPvpTab(); } catch (e) {}
     try { renderMobs(); } catch (e) {} try { updateUI(); } catch (e) {} try { saveGame(); } catch (e) {}
     return null;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 消除宣戰（玩家 2026-11-06 21:59：誰都可以用）──
   //   七城宣戰（持有城堡數帶來的宣戰）的血盟全部撤回；一直到你的城數再變動為止（打回、攻下新城或又失城都會失效）。
@@ -81,22 +81,22 @@
   var WAR_COST = { dia: 100, gold: 10000000 };
   var CWa = function () { return W.__afkCastleWar || null; };
   // Ping 11-13 22:26：只有一座城卻被 30 個血盟宣戰（殺了他們的人、仇恨滿 50 就會「對方宣戰」，不是城堡帶來的）→ 消除宣戰改成「所有對你宣戰的 NPC 血盟」都算；強制宣戰那一個不算
-  var mode = function () { try { return typeof clanModeKey === 'function' ? clanModeKey(P()) : (P() && P().classicMode ? 'classic' : 'normal'); } catch (e) { return 'normal'; } };
-  var world = function (st) { if (!st || !st.npcWorlds) return null; var w = st.npcWorlds[mode()]; if (w && Array.isArray(w.clans)) return w; var ks = Object.keys(st.npcWorlds); for (var i = 0; i < ks.length; i++) { var x = st.npcWorlds[ks[i]]; if (x && Array.isArray(x.clans) && x.clans.some(function (c) { return c && c.hostile; })) return x; } return null; };
-  var forcedId = function () { try { var c = CWa(), f = c && c.data().forced; return f && f.until > Date.now() ? f.clanId : null; } catch (e) { return null; } };
-  var hostileIds = function () {
+  var mode = function () {var __pi=__P.e(10114);try{ try { return typeof clanModeKey === 'function' ? clanModeKey(P()) : (P() && P().classicMode ? 'classic' : 'normal'); } catch (e) { return 'normal'; } }finally{__P.x(__pi)}};
+  var world = function (st) {var __pi=__P.e(10115);try{ if (!st || !st.npcWorlds) return null; var w = st.npcWorlds[mode()]; if (w && Array.isArray(w.clans)) return w; var ks = Object.keys(st.npcWorlds); for (var i = 0; i < ks.length; i++) { var x = st.npcWorlds[ks[i]]; if (x && Array.isArray(x.clans) && x.clans.some(function (c) { return c && c.hostile; })) return x; } return null; }finally{__P.x(__pi)}};
+  var forcedId = function () {var __pi=__P.e(10116);try{ try { var c = CWa(), f = c && c.data().forced; return f && f.until > Date.now() ? f.clanId : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var hostileIds = function () {var __pi=__P.e(10119);try{
     var ids = [];
     try {
-      var c = CWa(); if (c) (c.data().warIds || []).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
+      var c = CWa(); if (c) (c.data().warIds || []).forEach(function (id) {var __pi=__P.e(10117);try{ if (ids.indexOf(id) < 0) ids.push(id); }finally{__P.x(__pi)}});
       var st = typeof _clanReadState === 'function' ? _clanReadState() : null;
       var w = world(st), fid = forcedId();
-      if (w) w.clans.forEach(function (cl) { if (cl && cl.hostile && cl.id !== fid && ids.indexOf(cl.id) < 0) ids.push(cl.id); });
+      if (w) w.clans.forEach(function (cl) {var __pi=__P.e(10118);try{ if (cl && cl.hostile && cl.id !== fid && ids.indexOf(cl.id) < 0) ids.push(cl.id); }finally{__P.x(__pi)}});
     } catch (e) {}
     return ids;
-  };
+  }finally{__P.x(__pi)}};
   var warN = function () { return hostileIds().length; };
-  var truceOn = function () { try { var c = CWa(); if (!c) return false; var d = c.data(); return !!(d.truceN && d.truceN === c.held().length); } catch (e) { return false; } };
-  var endWar = function (pay) {
+  var truceOn = function () {var __pi=__P.e(10120);try{ try { var c = CWa(); if (!c) return false; var d = c.data(); return !!(d.truceN && d.truceN === c.held().length); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var endWar = function (pay) {var __pi=__P.e(10124);try{
     var p = P(), c = CWa(); if (!p || !c) return '請先進入遊戲。';
     var d = c.data(), ids = hostileIds(), n = ids.length;
     if (!n) return '目前沒有血盟對你宣戰。';
@@ -117,20 +117,20 @@
     try { c.syncWar(true); } catch (e) {}
     // 其他對你宣戰的血盟（仇恨帶來的）：撤回宣戰、仇恨歸零
     try {
-      if (typeof _clanWithLock === 'function') _clanWithLock(function (st) {
+      if (typeof _clanWithLock === 'function') _clanWithLock(function (st) {var __pi=__P.e(10122);try{
         var w = world(st), ch = false; if (!w) return { commit: false };
-        w.clans.forEach(function (cl) { if (cl && ids.indexOf(cl.id) >= 0 && cl.hostile) { cl.hostile = false; cl.hatred = 0; cl.counterWarChance = 0; if (cl.mercy && cl.mercy.pending) cl.mercy = null; ch = true; } });
+        w.clans.forEach(function (cl) {var __pi=__P.e(10121);try{ if (cl && ids.indexOf(cl.id) >= 0 && cl.hostile) { cl.hostile = false; cl.hatred = 0; cl.counterWarChance = 0; if (cl.mercy && cl.mercy.pending) cl.mercy = null; ch = true; } }finally{__P.x(__pi)}});
         return ch ? {} : { commit: false };
-      });
+      }finally{__P.x(__pi)}});
     } catch (e) {}
-    try { (mapState.mobs || []).forEach(function (m, i) { if (m && m.trollPlayer && m._npcClanId && ids.indexOf(m._npcClanId) >= 0 && !m._afkForcedWar) mapState.mobs[i] = null; }); } catch (e) {}
+    try { (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(10123);try{ if (m && m.trollPlayer && m._npcClanId && ids.indexOf(m._npcClanId) >= 0 && !m._afkForcedWar) mapState.mobs[i] = null; }finally{__P.x(__pi)}}); } catch (e) {}
     say('<span class="font-bold" style="color:#f9a8d4">🕊 ' + NPC_N + '為你向女神祈禱：' + n + ' 個血盟撤回了對你的宣戰。</span>');
     try { renderMobs(); } catch (e) {} try { updateUI(); } catch (e) {} try { saveGame(); } catch (e) {}
     return null;
-  };
+  }finally{__P.x(__pi)}};
 
   var ui = { err: '' };
-  var render = function (host) {
+  var render = function (host) {var __pi=__P.e(10125);try{
     var p = P(); if (!p) { host.innerHTML = '<div class="ax-note">請先進入遊戲。</div>'; return; }
     var cs = chasers(p), left = protectedUntil(p) - Date.now(), al = Number(p.alignmentValue) || 0;
     var h = '<div class="ax-h">女神嘆息信徒 京</div>'
@@ -150,12 +150,12 @@
       h += K.rowHtml({ key: 'wgold', ico: '', name: '消除宣戰（金幣）', color: '#fde68a', desc: '同上。', req: wn ? K.reqTxt(Number(p.gold) || 0, ng, '金幣') : '沒有宣戰中的血盟', btns: [['wgold', '消除', wn > 0 && (Number(p.gold) || 0) >= ng]] }, 'data-rg');
     }
     K.repaint(host, h);
-  };
-  var embed = function (div) {
+  }finally{__P.x(__pi)}};
+  var embed = function (div) {var __pi=__P.e(10127);try{
     if (!div) return; K.css();
     var host = document.createElement('div'); host.className = 'afk-ax'; host.id = 'afk-rg-embed';
     div.innerHTML = ''; div.appendChild(host); ui.err = '';
-    host.addEventListener('click', function (ev) {
+    host.addEventListener('click', function (ev) {var __pi=__P.e(10126);try{
       var b = ev.target.closest('button[data-rg]'); if (!b || b.disabled) return;
       var pay = b.getAttribute('data-rg'), p = P();
       if (pay === 'wdia' || pay === 'wgold') {
@@ -166,11 +166,11 @@
       var msg = '確定要花 ' + (pay === 'dia' ? COST.dia + ' 顆龍之鑽石' : COST.gold.toLocaleString() + ' 金幣') + '，讓正義值歸 0、解除紅人追殺嗎？' + (p && Number(p.alignmentValue) > 0 ? '\n（你現在是正義，正義值也會歸 0。）' : '');
       if (typeof confirm === 'function' && !confirm(msg)) return;
       ui.err = purify(pay) || ''; render(host);
-    });
+    }finally{__P.x(__pi)}});
     render(host);
-  };
+  }finally{__P.x(__pi)}};
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: TITLE, type: 'quest',
     d: '在席琳神殿為女神的嘆息祈禱的信徒京。花 10 顆龍之鑽石或 100 萬金幣，替你把正義值洗回 0、讓追殺你的紅人散去，而且追殺永久解除；也能替你向對你宣戰的血盟求和。' });
   K.hookNpc(NPC_ID, NPC_N, TITLE, embed);
   W.__afkRedGuard = { endWar: endWar, warN: warN, truceOn: truceOn, NPC_ID: NPC_ID, COST: COST, FOREVER: FOREVER, purify: purify, chasers: chasers, isProtected: isProtected };
-})();
+}finally{__P.x(__pi)}})();

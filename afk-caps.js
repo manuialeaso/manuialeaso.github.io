@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-caps.js — 副手武器的能力也算進去＋爆擊率／迴避率上限 80%（玩家 2026-10-27）
  *
  * ① 副手武器：轉生後任何武器都能雙持，但核心的副手只當「第二攻擊來源」，
@@ -13,7 +13,7 @@
  * 排在所有包 recomputeStats 的外掛之後（最外層），其他外掛加完的爆擊率也會被夾住。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11215);try{
   var W = window, T = W.AFK_TOGGLES;
   var CAP = 80;
   if (T && T.register) T.register({ id: 'statcap', name: '能力上限', desc: '爆擊率、迴避率、命中率最高 80%（敵人永遠有 20% 閃開）；爆擊傷害最多 +500%；HP／MP 消耗最多減半；百分比減傷合計最多 75%（之後才扣最終減傷）；爆擊率堆滿 80% 時，物理爆擊把 50% 傷害濺射給其他敵人（從主目標扣掉）', group: '遊戲玩法' });
@@ -24,9 +24,9 @@
   var CRIT_DMG_CAP = 500, COST_FLOOR = 0.5, SPLASH = 0.5;
   W.__afkHitHv = capOn ? 15 : null;
   if (T && T.register) T.register({ id: 'offhandstats', name: '副手武器能力計入', desc: '轉生後雙持的副手武器，固定加成（傷害、命中、爆擊率…）比照主手算進能力', group: '遊戲玩法' });
-  var on = function () { return !T || T.enabled('offhandstats'); };
+  var on = function () {var __pi=__P.e(11197);try{ return !T || T.enabled('offhandstats'); }finally{__P.x(__pi)}};
   var num = function (v) { return Number(v) || 0; };
-  function addOffhand(p) {
+  function addOffhand(p) {var __pi=__P.e(11198);try{
     var o = p.eq && p.eq.offwpn, d = p.d; if (!o || !d) return;
     var w = DB.items[o.id]; if (!w || w.type !== 'wpn') return;
     var r = !!w.ranged;
@@ -37,33 +37,33 @@
     d.mpR += num(w.mpR); d.hpR += num(w.hpR); d.dr += num(w.dr); d.mr += num(w.mr);
     d.meleeCrit += num(w.mcrit); d.meleeCritDmg += num(w.mcritDmg); d.rangedCrit += num(w.rcrit);
     // 最大 HP／MP 改在核心「夾 HP 之前」的掛點加（下方 __afkMaxAdd），否則每次重算 HP 會先被夾到沒有副手加成的上限（2026-10-29 22:19）
-  }
-  function offhandMax(p) {
+  }finally{__P.x(__pi)}}
+  function offhandMax(p) {var __pi=__P.e(11199);try{
     var o = p && p.eq && p.eq.offwpn; if (!o) return;
     var w = DB.items[o.id]; if (!w || w.type !== 'wpn') return;
     if (w.mhp) p.mhp = (Number(p.mhp) || 0) + num(w.mhp);
     if (w.mmp) p.mmp = (Number(p.mmp) || 0) + num(w.mmp);
-  }
-  function clamp(p) {
+  }finally{__P.x(__pi)}}
+  function clamp(p) {var __pi=__P.e(11202);try{
     var d = p && p.d; if (!d || !capOn) return;
     p._rawCrit = { melee: num(d.meleeCrit), ranged: num(d.rangedCrit), magic: num(d.magicCrit) };
     ['meleeCrit', 'rangedCrit', 'magicCrit'].forEach(function (k) { if (num(d[k]) > CAP) d[k] = CAP; });
-    ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'].forEach(function (k) { if (num(d[k]) > CRIT_DMG_CAP) d[k] = CRIT_DMG_CAP; });
+    ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'].forEach(function (k) {var __pi=__P.e(11200);try{ if (num(d[k]) > CRIT_DMG_CAP) d[k] = CRIT_DMG_CAP; }finally{__P.x(__pi)}});
     if (typeof d.getMpCost === 'function' && !d.getMpCost._afkCap) {   // MP 消耗最少是原本的一半
-      var g = d.getMpCost; d.getMpCost = function (mp) { var c = g.apply(this, arguments); return (mp > 0) ? Math.max(Number(c) || 0, Math.ceil(mp * COST_FLOOR)) : c; }; d.getMpCost._afkCap = true;
+      var g = d.getMpCost; d.getMpCost = function (mp) {var __pi=__P.e(11201);try{ var c = g.apply(this, arguments); return (mp > 0) ? Math.max(Number(c) || 0, Math.ceil(mp * COST_FLOOR)) : c; }finally{__P.x(__pi)}}; d.getMpCost._afkCap = true;
     }
-  }
+  }finally{__P.x(__pi)}}
   // HP 消耗最少是原本的一半
   if (capOn && typeof W.effHpCost === 'function') {
     var oHp = W.effHpCost;
-    W.effHpCost = function (sk) { var c = oHp.apply(this, arguments); var base = (sk && sk.hpCost) || 0; return base > 0 ? Math.max(Number(c) || 0, Math.ceil(base * COST_FLOOR)) : c; };
+    W.effHpCost = function (sk) {var __pi=__P.e(11203);try{ var c = oHp.apply(this, arguments); var base = (sk && sk.hpCost) || 0; return base > 0 ? Math.max(Number(c) || 0, Math.ceil(base * COST_FLOOR)) : c; }finally{__P.x(__pi)}};
   }
   // 爆擊溢出：爆擊率（加總前）已到 80% 以上 → 物理爆擊把該擊傷害的 50% 濺射給場上其他敵人（每隻各 50%）。
   //   2026-10-29 晚（玩家）：濺射的部分要從主目標扣掉——有濺到其他敵人時，主目標只吃剩下的 50%；場上沒有別的敵人就不扣。
   //   W.__afkSplashRule(actor, 爆擊率) 可以改規則（符文用）：回傳 { pct: 濺射比例, keep: true＝主目標不扣 }，回傳 null＝不濺射。
   var splashing = false;
-  var baseRule = function (actor, rc) { return rc >= CAP ? { pct: SPLASH, keep: false } : null; };
-  var splash = function (actor, target, v, opt) {
+  var baseRule = function (actor, rc) {var __pi=__P.e(11204);try{ return rc >= CAP ? { pct: SPLASH, keep: false } : null; }finally{__P.x(__pi)}};
+  var splash = function (actor, target, v, opt) {var __pi=__P.e(11206);try{
     var cr = actor && actor._afkCrit; if (!cr || cr.t !== target) return 0;
     actor._afkCrit = null;
     var raw = actor._rawCrit || {}, kind = opt && opt.kind, rc = Number(kind === 'ranged' ? raw.ranged : raw.melee) || 0;
@@ -74,28 +74,28 @@
     var hits = 0;
     splashing = true;
     try {
-      (mapState.mobs || []).forEach(function (m, i) {
+      (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(11205);try{
         if (!m || m === target || m._dead || !(m.curHp > 0)) return;
         hits++;
         m.curHp -= amt;
         if (m.curHp <= 0) { try { killMob(i); } catch (e) {} }
-      });
+      }finally{__P.x(__pi)}});
     } finally { splashing = false; }
     return hits && !rule.keep ? Math.floor(amt * (rule.deduct != null ? rule.deduct : 1)) : 0;   // deduct：主目標扣多少（濺 ★3＝一半）
-  };
+  }finally{__P.x(__pi)}};
   var C = W.AFK_CARD_COMBAT;
   if (capOn && C && typeof C.damage === 'function') {
     var oDmg = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(11207);try{
       var v = oDmg.apply(this, arguments);
       try { if (!splashing && actor && actor._afkCrit && opt && (opt.kind === 'melee' || opt.kind === 'ranged' || opt.kind === 'phys')) { var cut = splash(actor, target, v, opt); if (cut > 0) v = Math.max(0, v - cut); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.AFK_SPLASH = { CAP: CAP, PCT: SPLASH, baseRule: baseRule };
   if (typeof W.recomputeStats === 'function') {
     var o = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(11208);try{
       var r = o.apply(this, arguments);
       try {
         var p = (typeof player !== 'undefined') ? player : null;
@@ -105,18 +105,18 @@
         }
       } catch (e) { console.warn('[AFK-caps]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(11209);try{
     try { if (p && p === ((typeof player !== 'undefined') ? player : null) && on() && p.rebirth > 0) offhandMax(p); } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   // 11-11 21:39：_afkCrit 記的是「剛爆擊的那隻怪」本身，不能進存檔——怪身上若又指回角色（例如夢域頭目的疼痛的歡愉），
   //   整份存檔會變成循環參照、保存失敗（遠征「存檔失敗，已暫停」）。存檔前先拿掉、存完放回去。
   if (typeof W.saveStateJson === 'function') {
     var oSSJ = W.saveStateJson;
-    W.saveStateJson = function () {
+    W.saveStateJson = function () {var __pi=__P.e(11214);try{
       var held = [];
-      try { var pp = (typeof player !== 'undefined') ? player : null; [pp].concat((pp && pp.allies) || []).forEach(function (x) { if (x && Object.prototype.hasOwnProperty.call(x, '_afkCrit')) { held.push([x, x._afkCrit]); delete x._afkCrit; } }); } catch (e) {}
+      try { var pp = (typeof player !== 'undefined') ? player : null; [pp].concat((pp && pp.allies) || []).forEach(function (x) {var __pi=__P.e(11210);try{ if (x && Object.prototype.hasOwnProperty.call(x, '_afkCrit')) { held.push([x, x._afkCrit]); delete x._afkCrit; } }finally{__P.x(__pi)}}); } catch (e) {}
       try {
         try { return oSSJ.apply(this, arguments); }
         catch (err) {
@@ -124,19 +124,19 @@
           // 保險：別的地方又掛了循環參照 → 這一次改用「遇到正在展開的物件就略過」的方式存，不要讓存檔整個失敗
           try { console.warn('[AFK-caps] 存檔遇到循環參照，略過循環的欄位', err.message); } catch (e) {}
           var js = JSON.stringify, self = this, args = arguments;
-          JSON.stringify = function (v, rep, sp) {
+          JSON.stringify = function (v, rep, sp) {var __pi=__P.e(11212);try{
             var stack = [];
-            return js.call(JSON, v, function (k, val) {
+            return js.call(JSON, v, function (k, val) {var __pi=__P.e(11211);try{
               if (typeof rep === 'function') val = rep.call(this, k, val);
               if (val && typeof val === 'object') { while (stack.length && stack[stack.length - 1] !== this) stack.pop(); if (stack.indexOf(val) >= 0) return undefined; stack.push(val); }
               return val;
-            }, sp);
-          };
+            }finally{__P.x(__pi)}}, sp);
+          }finally{__P.x(__pi)}};
           try { return oSSJ.apply(self, args); } finally { JSON.stringify = js; }
         }
-      } finally { held.forEach(function (h) { try { h[0]._afkCrit = h[1]; } catch (e) {} }); }
-    };
+      } finally { held.forEach(function (h) {var __pi=__P.e(11213);try{ try { h[0]._afkCrit = h[1]; } catch (e) {} }finally{__P.x(__pi)}}); }
+    }finally{__P.x(__pi)}};
     try { (0, eval)('saveStateJson = window.saveStateJson'); } catch (e) {}
   }
   W.AFK_CAPS = { cap: CAP, addOffhand: addOffhand, offhandMax: offhandMax, clamp: clamp };
-})();
+}finally{__P.x(__pi)}})();

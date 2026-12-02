@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-eqlist.js — 「裝備」分頁條列式
  *
  * 核心的 renderTabs 本來就把 #tab-equip 畫成完整的部位條列(圖示/E 角標/套裝發光/
@@ -9,7 +9,7 @@
  * 關掉外掛開關 → 完全回原版圖形視窗。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6453);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('eqlist')) return;   // 🎚️ 外掛開關
     if (typeof window.setEquipmentPanelEmbedded !== 'function') {
         try { console.warn('[AFK-eqlist] 缺核心函式(setEquipmentPanelEmbedded),裝備條列式停用。'); } catch (e) {}
@@ -23,4 +23,4 @@
     window.setEquipmentPanelEmbedded = function (visible) { return _orig.call(this, false); };
 
     try { console.log('[AFK-eqlist] hooks OK — 裝備分頁條列式已啟用(外掛開關可關回圖形視窗)。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

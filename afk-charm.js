@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-charm.js — 迷魅術改版（玩家 2026-11-03；外掛開關 charmrework，預設開；經典模式照原版）
  *
  * 一、學習：所有職業都能學（同一本「魔法書(迷魅術)」）
@@ -18,57 +18,57 @@
  *       被殺的角色不能復活、被送回村莊；傭兵要等你回到村莊才會恢復；被殺的是你 → 迷魅隨之解除
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13440);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'charmrework', name: '迷魅術改版', group: '遊戲玩法', seal: true,
     desc: '所有職業都能學迷魅術；成功率看魅力、智力、精神與怪物魔防；可以迷魅頭目（5%），但頭目會反噬你的隊伍' });
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(13394);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(13395);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var now = function () { return Number(S().ticks) || 0; };
-  var on = function () { var p = P(); return (!T || T.enabled('charmrework')) && !!(p && !p.classicMode); };
+  var on = function () {var __pi=__P.e(13396);try{ var p = P(); return (!T || T.enabled('charmrework')) && !!(p && !p.classicMode); }finally{__P.x(__pi)}};
   // 規則是否套用（不需要已載入角色：小百科、技能說明用）；已載入經典模式角色時不套用
-  var ruleOn = function () { var p = P(); return (!T || T.enabled('charmrework')) && !(p && p.classicMode); };
+  var ruleOn = function () {var __pi=__P.e(13397);try{ var p = P(); return (!T || T.enabled('charmrework')) && !(p && p.classicMode); }finally{__P.x(__pi)}};
   var SK = 'sk_charm';
   var CFG = { mp: 200, cdTicks: 50, durTicks: 9000, resist: 5, bossRate: 5, splash: 0.30, killEvery: 1800, killPct: 15,
     lvMain: 20, lvOther: 40, mainCls: { mage: 1, royal: 1 } };
-  var clog = function (h, kind) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, kind || 'magic'); } catch (e) {} };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var mobName = function (m) { return '<span class="' + (typeof getMobColor === 'function' ? getMobColor(m.lv) : '') + '">' + m.n + '</span>'; };
+  var clog = function (h, kind) {var __pi=__P.e(13398);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, kind || 'magic'); } catch (e) {} }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(13399);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var mobName = function (m) {var __pi=__P.e(13400);try{ return '<span class="' + (typeof getMobColor === 'function' ? getMobColor(m.lv) : '') + '">' + m.n + '</span>'; }finally{__P.x(__pi)}};
 
   // ── 成功率公式 ──
-  var charmValue = function (cha, int, wis, mr) {
+  var charmValue = function (cha, int, wis, mr) {var __pi=__P.e(13401);try{
     var v = Math.floor(Number(cha) || 0) + Math.floor((Number(int) || 0) / 3) + Math.floor((Number(wis) || 0) / 5) - Math.floor(Number(mr) || 0);
     if (v < 0) v = -v;
     while (v > 100) v = v % 100;
     return v;
-  };
-  var rateFor = function (p, t) {
+  }finally{__P.x(__pi)}};
+  var rateFor = function (p, t) {var __pi=__P.e(13402);try{
     if (t && t.boss) return CFG.bossRate;
     var d = (p && p.d) || {};
     return charmValue(d.cha, d.int, d.wis, t ? t.mr : 0);
-  };
+  }finally{__P.x(__pi)}};
   // 擲骰：回傳 'ok'｜'resist'｜'fail'
-  var rollCharm = function (p, t) {
+  var rollCharm = function (p, t) {var __pi=__P.e(13403);try{
     if (t.boss) return Math.random() * 100 < CFG.bossRate ? 'ok' : 'fail';
     if (Math.random() * 100 < CFG.resist) return 'resist';
     return Math.random() * 100 < rateFor(p, t) ? 'ok' : 'fail';
-  };
-  var blockedTarget = function (t) {
+  }finally{__P.x(__pi)}};
+  var blockedTarget = function (t) {var __pi=__P.e(13404);try{
     if (!t) return '沒有目標。';
     if (t.noCharm) return '這個目標無法被迷魅。';
     if (t.trollPlayer || t._pvpDuelFoe || t._afkFinal || t._afkApostle) return '這個目標無法被迷魅。';
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(mapState.current)) return '攻城區無法使用迷魅術。'; } catch (e) {}
     return '';
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 學習等級：所有職業 ──
-  var reqLv = function (cls) { return CFG.mainCls[cls] ? CFG.lvMain : CFG.lvOther; };
+  var reqLv = function (cls) {var __pi=__P.e(13405);try{ return CFG.mainCls[cls] ? CFG.lvMain : CFG.lvOther; }finally{__P.x(__pi)}};
   if (typeof W.skillReqLv === 'function') {
     var oReq = W.skillReqLv;
-    W.skillReqLv = function (sk, skId) {
+    W.skillReqLv = function (sk, skId) {var __pi=__P.e(13406);try{
       if ((skId === SK || (sk && DB.skills[SK] === sk)) && on()) return reqLv(P().cls);
       return oReq.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 技能資料：改版時顯示 MP 200 與說明（經典模式照原版） ──
@@ -83,20 +83,20 @@
   } catch (e) { console.warn('[AFK-charm] skill data', e); }
 
   // ── 施放 ──
-  var snapMob = function (t) {
+  var snapMob = function (t) {var __pi=__P.e(13408);try{
     var o = {};
     try {
-      Object.keys(t).forEach(function (k) {
+      Object.keys(t).forEach(function (k) {var __pi=__P.e(13407);try{
         if (k.charAt(0) === '_' || k === 'st') return;
         var v = t[k]; if (typeof v === 'function') return;
         o[k] = v;
-      });
+      }finally{__P.x(__pi)}});
       o = JSON.parse(JSON.stringify(o));
     } catch (e) { o = { n: t.n, lv: t.lv, boss: true, hp: t.hp, mr: t.mr, dmg: t.dmg, db: t.db, e: t.e }; }
     o.curHp = o.hp || 1; o.uid = 'afk-charm-' + (t.uid || now()); o._afkCharmSnap = true;
     return o;
-  };
-  var cast = function () {
+  }finally{__P.x(__pi)}};
+  var cast = function () {var __pi=__P.e(13409);try{
     var p = P(), sk = DB.skills[SK];
     if (!p || !sk || (p.skills || []).indexOf(SK) < 0) return;
     if (typeof inAbsBarrier === 'function' && inAbsBarrier()) { sys('絕對屏障期間與世界隔絕，無法行動。'); return; }
@@ -132,51 +132,51 @@
     } else clog(r === 'resist' ? mobName(t) + ' 抵抗了迷魅術。' : '迷魅術失敗了。', 'miss');
     try { if (typeof manaMasteryRefund === 'function' && (typeof _afkM === 'function' ? _afkM(p, 'i_mana') : p.mastery === 'i_mana')) manaMasteryRefund(mp0 - p.mp); } catch (e) {}
     try { calcStats(); updateUI(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.manualCast === 'function') {
     var oMC = W.manualCast;
-    W.manualCast = function (skId) {
+    W.manualCast = function (skId) {var __pi=__P.e(13410);try{
       if (skId !== SK || !on()) return oMC.apply(this, arguments);
       try { if (mapState && mapState.current === 'afk_dummy') return oMC.apply(this, arguments); } catch (e) {}   // 木人場：交給木人場自己擋
       return cast();
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 隊伍 ──
-  var party = function () {
+  var party = function () {var __pi=__P.e(13412);try{
     var p = P(), out = []; if (!p) return out;
     if (!p.dead && p.hp > 0) out.push(p);
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); });
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(13411);try{ if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); }finally{__P.x(__pi)}});
     return out;
-  };
-  var who = function (x) { return x === P() ? '你' : '協力·' + (x._allyName || '傭兵'); };
+  }finally{__P.x(__pi)}};
+  var who = function (x) {var __pi=__P.e(13413);try{ return x === P() ? '你' : '協力·' + (x._allyName || '傭兵'); }finally{__P.x(__pi)}};
 
   // ── 頭目的一般攻擊波及你方角色 30% ──
   if (typeof W.summonAttack === 'function') {
     var oSA = W.summonAttack;
-    W.summonAttack = function (sm) {
+    W.summonAttack = function (sm) {var __pi=__P.e(13418);try{
       var p = P();
       if (!p || !sm || sm !== p.charmed || !sm._afkC || !sm._afkC.boss || !on()) return oSA.apply(this, arguments);
       var before = [];
-      try { (mapState.mobs || []).forEach(function (m) { if (m && !m._dead && m.curHp > 0) before.push([m, m.curHp]); }); } catch (e) {}
+      try { (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(13414);try{ if (m && !m._dead && m.curHp > 0) before.push([m, m.curHp]); }finally{__P.x(__pi)}}); } catch (e) {}
       // 被迷魅的王，普攻照王原本的傷害（骰＋傷害加值）：暫時把加值算進目標減傷的反向，打完還原
       var db = Number(sm._afkC.db) || 0, adj = [];
-      if (db) before.forEach(function (b) { adj.push([b[0], b[0].dr]); b[0].dr = (Number(b[0].dr) || 0) - db; });
+      if (db) before.forEach(function (b) {var __pi=__P.e(13415);try{ adj.push([b[0], b[0].dr]); b[0].dr = (Number(b[0].dr) || 0) - db; }finally{__P.x(__pi)}});
       var r;
       try { r = oSA.apply(this, arguments); }
-      finally { adj.forEach(function (a) { if (a[1] === undefined) delete a[0].dr; else a[0].dr = a[1]; }); }
+      finally { adj.forEach(function (a) {var __pi=__P.e(13416);try{ if (a[1] === undefined) delete a[0].dr; else a[0].dr = a[1]; }finally{__P.x(__pi)}}); }
       try {
         var dealt = 0;
-        before.forEach(function (b) { dealt += Math.max(0, b[1] - Math.max(0, Number(b[0].curHp) || 0)); });
+        before.forEach(function (b) {var __pi=__P.e(13417);try{ dealt += Math.max(0, b[1] - Math.max(0, Number(b[0].curHp) || 0)); }finally{__P.x(__pi)}});
         if (dealt > 0) splash(Math.floor(dealt * CFG.splash), sm);
       } catch (e) { console.warn('[AFK-charm] splash', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var splash = function (dmg, sm) {
+  var splash = function (dmg, sm) {var __pi=__P.e(13420);try{
     if (!(dmg > 0)) return;
     var p = P(), hit = [];
-    party().forEach(function (x) {
+    party().forEach(function (x) {var __pi=__P.e(13419);try{
       if (x === p) {
         p.hp -= dmg; hit.push('你');
         if (p.hp <= 0 && typeof killPlayer === 'function') killPlayer();
@@ -184,27 +184,27 @@
         x.curHp -= dmg; hit.push(who(x));
         if (x.curHp <= 0) { x.curHp = 0; x._downed = true; x._reviveCd = 150; }
       }
-    });
+    }finally{__P.x(__pi)}});
     if (hit.length) clog('<span class="text-rose-300">' + (sm.n || '僕人') + ' 的攻擊波及了你的隊伍：</span>' + hit.join('、') + (hit.length > 1 ? ' 各' : ' ') + '受到 ' + dmg + ' 點傷害。', 'enemy');
     try { updateUI(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 頭目繼續施放自己的技能 ──
   var MAGK = ['mag', 'mag2', 'mag3', 'mag4', 'mag5'];
   var HARM = ['stone', 'paralyze', 'silence', 'magicseal', 'freeze', 'sleep', 'scald', 'stun', 'slowatk', 'poison', 'burn', 'bleed', 'frost_breath', 'weaken', 'disease', 'potionfrost', 'foulwater'];
-  var castBossSkill = function (sm, mob, sk) {
+  var castBossSkill = function (sm, mob, sk) {var __pi=__P.e(13422);try{
     var p = P(); if (!p || p.dead) return;
     if (!(sk.dmg || HARM.indexOf(sk.type) >= 0)) return;   // 自我增益、治療、召喚等不放
     // 敵方：傷害型技能也打到畫面上所有敵人
     if (sk.dmg && sk.dmg[1]) {
       var hit = 0;
-      (mapState.mobs || []).forEach(function (m, i) {
+      (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(13421);try{
         if (!m || m._dead || !(m.curHp > 0)) return;
         var d = Math.max(1, (typeof roll === 'function' ? roll(sk.dmg[0], sk.dmg[1]) : sk.dmg[0]) + (Number(sk.db) || 0));
         m.curHp -= d; hit++;
         try { if (typeof mobWake === 'function') mobWake(m); } catch (e) {}
         if (m.curHp <= 0 && typeof killMob === 'function') killMob(i);
-      });
+      }finally{__P.x(__pi)}});
       if (hit) { try { renderMobs(); } catch (e) {} }
     }
     // 你方全體
@@ -217,12 +217,12 @@
     try { if (typeof castMobMagic === 'function') castMobMagic(mob, sk2); }
     catch (e) { console.warn('[AFK-charm] boss skill', e); }
     finally { if (set && !had) set.delete(skn); }
-  };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var bossSkillTick = function (sm) {
+  }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(13424);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(13423);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var bossSkillTick = function (sm) {var __pi=__P.e(13426);try{
     var mob = sm._afkMob; if (!mob) return;
     var cd = mob._magCd || (mob._magCd = {});
-    MAGK.forEach(function (mk) {
+    MAGK.forEach(function (mk) {var __pi=__P.e(13425);try{
       var sk = mob[mk]; if (!sk || !(sk.cd > 0)) return;
       if (sk.reqAlign != null) return;
       if (cd[mk] == null) cd[mk] = sk.cd;
@@ -230,11 +230,11 @@
       cd[mk] = sk.cd;
       if (sk.chance !== undefined && Math.random() > sk.chance) return;
       castBossSkill(sm, mob, sk);
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 頭目反噬：每 3 分鐘 15%；15 分鐘結束時沒殺過就殺一名 ──
-  var doomKill = function (sm, reason) {
+  var doomKill = function (sm, reason) {var __pi=__P.e(13427);try{
     var p = P(), list = party(); if (!p || !list.length) return null;
     var v = list[Math.floor(Math.random() * list.length)];
     var nm = (sm && sm.n ? sm.n.replace(/^迷魅：/, '') : '頭目');
@@ -254,12 +254,12 @@
     }
     try { updateUI(); } catch (e) {}
     return v;
-  };
-  var endCharm = function (p, sm) {
+  }finally{__P.x(__pi)}};
+  var endCharm = function (p, sm) {var __pi=__P.e(13428);try{
     p.charmed = null; if (p.buffs) p.buffs[SK] = 0;
     clog('<span class="text-purple-300">' + esc(sm.n) + '</span> 的迷魅效果結束，消失了。');
-  };
-  var charmTick = function () {
+  }finally{__P.x(__pi)}};
+  var charmTick = function () {var __pi=__P.e(13429);try{
     var p = P(); if (!p || p.dead) return;
     var sm = p.charmed; if (!sm || !sm._afkC) return;
     var c = sm._afkC;
@@ -276,55 +276,55 @@
     bossSkillTick(sm);
     if (p.charmed !== sm || p.dead) return;
     if (c.el % CFG.killEvery === 0 && Math.random() * 100 < CFG.killPct) doomKill(sm, 'roll');
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 被殺的角色不能復活 ──
   var doomed = function (a) { return !!(a && a._afkCharmDoom); };
-  var inTown = function () { try { return String(mapState.current || '').indexOf('town_') === 0; } catch (e) { return false; } };
+  var inTown = function () {var __pi=__P.e(13430);try{ try { return String(mapState.current || '').indexOf('town_') === 0; } catch (e) { return false; } }finally{__P.x(__pi)}};
   if (typeof W.reviveMercenary === 'function') {
     var oRM = W.reviveMercenary;
-    W.reviveMercenary = function (slotN) {
-      var p = P(), a = p && (p.allies || []).find(function (x) { return x && String(x._slot) === String(slotN); });
+    W.reviveMercenary = function (slotN) {var __pi=__P.e(13432);try{
+      var p = P(), a = p && (p.allies || []).find(function (x) {var __pi=__P.e(13431);try{ return x && String(x._slot) === String(slotN); }finally{__P.x(__pi)}});
       if (doomed(a) && !inTown()) { sys('<span class="text-slate-400">' + esc(a._allyName || '傭兵') + ' 被頭目奪走了性命，這場戰鬥無法復活；回到村莊就會恢復。</span>'); return; }
       return oRM.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.tryAutoReviveMercScroll === 'function') {
     var oTAR = W.tryAutoReviveMercScroll;
-    W.tryAutoReviveMercScroll = function (a) { if (doomed(a) && !inTown()) return false; return oTAR.apply(this, arguments); };
+    W.tryAutoReviveMercScroll = function (a) {var __pi=__P.e(13433);try{ if (doomed(a) && !inTown()) return false; return oTAR.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (typeof W._reviveAllyDone === 'function') {
     var oRAD = W._reviveAllyDone;
-    W._reviveAllyDone = function (a) { if (doomed(a) && !inTown()) return; return oRAD.apply(this, arguments); };
+    W._reviveAllyDone = function (a) {var __pi=__P.e(13434);try{ if (doomed(a) && !inTown()) return; return oRAD.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (typeof W.reviveDownedMercsAtTown === 'function') {
     var oRDT = W.reviveDownedMercsAtTown;
-    W.reviveDownedMercsAtTown = function () {
+    W.reviveDownedMercsAtTown = function () {var __pi=__P.e(13435);try{
       try { var p = P(); (p && p.allies || []).forEach(function (a) { if (a) delete a._afkCharmDoom; }); } catch (e) {}
       return oRDT.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.reviveInPlace === 'function') {
     var oRIP = W.reviveInPlace;
-    W.reviveInPlace = function () { var p = P(); if (p && p._afkCharmDoomed) return; return oRIP.apply(this, arguments); };
+    W.reviveInPlace = function () {var __pi=__P.e(13436);try{ var p = P(); if (p && p._afkCharmDoomed) return; return oRIP.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(13439);try{
       var t0 = now();
       try { return oTick.apply(this, arguments); }
       finally {
         try {
           if (now() !== t0) charmTick();
           var p = P();
-          if (p && inTown()) (p.allies || []).forEach(function (a) { if (a && a._afkCharmDoom) { delete a._afkCharmDoom; } });
-          if (p && !inTown()) (p.allies || []).forEach(function (a) { if (a && a._afkCharmDoom && !a._downed) { a.curHp = 0; a._downed = true; a._reviveCd = 150; } });
+          if (p && inTown()) (p.allies || []).forEach(function (a) {var __pi=__P.e(13437);try{ if (a && a._afkCharmDoom) { delete a._afkCharmDoom; } }finally{__P.x(__pi)}});
+          if (p && !inTown()) (p.allies || []).forEach(function (a) {var __pi=__P.e(13438);try{ if (a && a._afkCharmDoom && !a._downed) { a.curHp = 0; a._downed = true; a._reviveCd = 150; } }finally{__P.x(__pi)}});
         } catch (e) { console.warn('[AFK-charm] tick', e); }
       }
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.__afkCharm = { CFG: CFG, on: on, ruleOn: ruleOn, charmValue: charmValue, rateFor: rateFor, rollCharm: rollCharm, reqLv: reqLv, cast: cast, doomKill: doomKill, charmTick: charmTick, splash: splash, castBossSkill: castBossSkill, snapMob: snapMob };
   console.log('[AFK-charm] 迷魅術改版已啟用（所有職業可學、頭目 5%、15 分鐘）');
-})();
+}finally{__P.x(__pi)}})();

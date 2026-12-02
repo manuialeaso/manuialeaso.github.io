@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-hdmobs.js — GPT新美術：新怪物專屬動畫（寫實復古版，29 隻；玩家 2026-10-30 15:40 提供；開關併入「GPT新美術」art-v3，預設開）
  *
  *   這 29 隻原本借用現有怪物的圖（庫傑＝強盜頭目、歐林＝玩家男法師…，見 docs/gpt-art-brief.md），
@@ -8,7 +8,7 @@
  *   壓縮：1,124 張 PNG 原本 6.0 MB → 無損重壓 5.5 MB（像素完全一樣）；檢視用 GIF、圖集與製作腳本不放進遊戲。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11408);try{
   var W = window, T = W.AFK_TOGGLES;
   // 開關：併入「GPT新美術」（art-v3，玩家 2026-10-30 16:27），由 afk-gptart-icons／afk-art-v3 登錄
   var NAMES = ['通緝犯 庫傑', '大魔法師 歐林', '黑翼賽尼斯', '失控的巴風特', '大魔法師 哈汀', '火焰之影（真身）', '闇龍 哈爾巴斯',
@@ -20,40 +20,40 @@
     '幽靈船長': 1, '魔族獵龍隊長': 1, '篡位者的刺客頭目': 1, '叛亂的黑暗長老': 1 };
   var SETS = ['MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'];
   var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX'];   // 音效（受擊、擊殺、攻擊）與登場特效保留借圖那隻的
-  var GET = function (n) { try { return (0, eval)(n); } catch (e) { return undefined; } };   // const／let 宣告的全域不在 window 上
+  var GET = function (n) {var __pi=__P.e(11396);try{ try { return (0, eval)(n); } catch (e) { return undefined; } }finally{__P.x(__pi)}};   // const／let 宣告的全域不在 window 上
   var saved = null;   // 借圖時的設定，關掉開關時還原
-  var dropCache = function (n) { try { var c = GET('_mobAnimCache'); if (c) delete c[n]; } catch (e) {} };
-  var apply = function () {
+  var dropCache = function (n) {var __pi=__P.e(11397);try{ try { var c = GET('_mobAnimCache'); if (c) delete c[n]; } catch (e) {} }finally{__P.x(__pi)}};
+  var apply = function () {var __pi=__P.e(11401);try{
     if (saved) return;
     var alias = GET('MOB_ANIM_ALIAS'), names = GET('MOB_ANIM_NAMES'); if (!alias || !names) return;
     saved = {};
-    NAMES.forEach(function (n) {
+    NAMES.forEach(function (n) {var __pi=__P.e(11400);try{
       var s = saved[n] = { alias: alias[n], had: names.has(n), sets: [], objs: {} };
       delete alias[n]; names.add(n);
-      SETS.forEach(function (k) { var o = GET(k); if (o && o.has && o.has(n)) { o.delete(n); s.sets.push(k); } });
-      OBJS.forEach(function (k) { var o = GET(k); if (o && o[n] != null) { s.objs[k] = o[n]; delete o[n]; } });
+      SETS.forEach(function (k) {var __pi=__P.e(11398);try{ var o = GET(k); if (o && o.has && o.has(n)) { o.delete(n); s.sets.push(k); } }finally{__P.x(__pi)}});
+      OBJS.forEach(function (k) {var __pi=__P.e(11399);try{ var o = GET(k); if (o && o[n] != null) { s.objs[k] = o[n]; delete o[n]; } }finally{__P.x(__pi)}});
       dropCache(n);
-    });
-  };
-  var restore = function () {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var restore = function () {var __pi=__P.e(11405);try{
     if (!saved) return;
     var alias = GET('MOB_ANIM_ALIAS'), names = GET('MOB_ANIM_NAMES');
-    Object.keys(saved).forEach(function (n) {
+    Object.keys(saved).forEach(function (n) {var __pi=__P.e(11404);try{
       var s = saved[n];
       if (alias && s.alias != null) alias[n] = s.alias;
       if (names && !s.had) names.delete(n);
-      s.sets.forEach(function (k) { var o = GET(k); if (o && o.add) o.add(n); });
-      Object.keys(s.objs).forEach(function (k) { var o = GET(k); if (o) o[n] = s.objs[k]; });
+      s.sets.forEach(function (k) {var __pi=__P.e(11402);try{ var o = GET(k); if (o && o.add) o.add(n); }finally{__P.x(__pi)}});
+      Object.keys(s.objs).forEach(function (k) {var __pi=__P.e(11403);try{ var o = GET(k); if (o) o[n] = s.objs[k]; }finally{__P.x(__pi)}});
       dropCache(n);
-    });
+    }finally{__P.x(__pi)}});
     saved = null;
-  };
+  }finally{__P.x(__pi)}};
   var on = function () { return !T || T.enabled('art-v3'); };
-  var sync = function () { if (on()) apply(); else restore(); try { if (typeof renderMobs === 'function' && typeof state !== 'undefined' && !state.ff) renderMobs(); } catch (e) {} };
+  var sync = function () {var __pi=__P.e(11406);try{ if (on()) apply(); else restore(); try { if (typeof renderMobs === 'function' && typeof state !== 'undefined' && !state.ff) renderMobs(); } catch (e) {} }finally{__P.x(__pi)}};
   sync();
   if (T && typeof T.set === 'function') {
     var oSet = T.set;
-    T.set = function (id) { var r = oSet.apply(this, arguments); if (id === 'art-v3') sync(); return r; };
+    T.set = function (id) {var __pi=__P.e(11407);try{ var r = oSet.apply(this, arguments); if (id === 'art-v3') sync(); return r; }finally{__P.x(__pi)}};
   }
   W.__afkHdMobs = { NAMES: NAMES, SKILL: SKILL, applied: function () { return !!saved; }, apply: apply, restore: restore };
-})();
+}finally{__P.x(__pi)}})();

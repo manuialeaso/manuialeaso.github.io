@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-junkmgr.js — 廢品標記管理（自動化分頁「🔌 外掛」列，木人場按鈕下方）
  *
  * 為什麼需要：玩家標一件廢品時，core 的 toggleJunk 會把該物品的完整簽章寫進 player.junkPrefs，
@@ -21,7 +21,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-junkmgr.js">。缺核心函式 → warn 後安靜停用。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4773);try{
 
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('junkmgr')) return;
 
@@ -36,16 +36,16 @@
   var lastStart = -1, lastEnd = -1, rafPend = false, searchTimer = 0, layer = null;
 
   // ⚠ DB 是 `const DB`(全域語彙環境),不是 window 屬性 → 只能用裸識別字判斷,不可寫 window.DB
-  function ready() {
-    return ['itemSig', 'getItemFullName', 'getIconUrl', 'renderTabs'].every(function (n) { return typeof window[n] === 'function'; })
+  function ready() {var __pi=__P.e(4738);try{
+    return ['itemSig', 'getItemFullName', 'getIconUrl', 'renderTabs'].every(function (n) {var __pi=__P.e(4737);try{ return typeof window[n] === 'function'; }finally{__P.x(__pi)}})
       && typeof DB !== 'undefined' && !!DB.items;
-  }
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function loaded() { try { return !!(player && player.cls); } catch (e) { return false; } }   // player 同 DB：`let player`，不是 window 屬性
+  }finally{__P.x(__pi)}}
+  function esc(s) {var __pi=__P.e(4739);try{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }finally{__P.x(__pi)}}
+  function loaded() {var __pi=__P.e(4740);try{ try { return !!(player && player.cls); } catch (e) { return false; } }finally{__P.x(__pi)}}   // player 同 DB：`let player`，不是 window 屬性
 
   // ---- 簽章 → 假物件（讓 core 的 getItemFullName/getIconUrl 直接吃）-------
   //   itemSig 格式：id|en|bless(0/B/C)|anc(0/A/字串)|attr|seteff[|attrMagic[@星]]
-  function sigToItem(sig) {
+  function sigToItem(sig) {var __pi=__P.e(4741);try{
     var p = String(sig).split('|');
     var it = { id: p[0], en: Number(p[1]) || 0, cnt: 1 };
     if (p[2] === 'B') it.bless = true; else if (p[2] === 'C') it.bless = 'cursed';
@@ -58,9 +58,9 @@
       it.attrMagicStar = Number(am[1]) || 1;
     }
     return it;
-  }
+  }finally{__P.x(__pi)}}
 
-  function infoOf(sig) {
+  function infoOf(sig) {var __pi=__P.e(4742);try{
     var c = nameCache[sig];
     if (c) return c;
     var it = sigToItem(sig);
@@ -82,39 +82,39 @@
       order: [(d && TYPE_ORDER[d.type] != null) ? TYPE_ORDER[d.type] : 3, (d && d.n) || it.id, it.en]
     };
     return c;
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 資料重建（O(標記數)）-----------------------------------------------
-  function rebuild() {
+  function rebuild() {var __pi=__P.e(4746);try{
     var prefs = (player.junkPrefs = player.junkPrefs || {});
     var seen = Object.create(null);
     rows = [];
-    Object.keys(prefs).forEach(function (s) {
+    Object.keys(prefs).forEach(function (s) {var __pi=__P.e(4743);try{
       if (!prefs[s] || seen[s]) return;
       seen[s] = 1;
       rows.push({ sig: s });
-    });
-    rows.forEach(function (r) {
+    }finally{__P.x(__pi)}});
+    rows.forEach(function (r) {var __pi=__P.e(4744);try{
       var c = infoOf(r.sig);
       r.html = c.html; r.plain = c.plain; r.icon = c.icon; r.order = c.order;
-    });
-    rows.sort(function (a, b) {
+    }finally{__P.x(__pi)}});
+    rows.sort(function (a, b) {var __pi=__P.e(4745);try{
       if (a.order[0] !== b.order[0]) return a.order[0] - b.order[0];
       if (a.order[1] !== b.order[1]) return String(a.order[1]).localeCompare(String(b.order[1]), 'zh-Hant');
       return a.order[2] - b.order[2];
-    });
+    }finally{__P.x(__pi)}});
     for (var k in sel) if (!seen[k]) delete sel[k];   // 已不存在的簽章不留在勾選集
     applyFilter();
-  }
+  }finally{__P.x(__pi)}}
 
-  function applyFilter() {
+  function applyFilter() {var __pi=__P.e(4747);try{
     var q = (document.getElementById('m-junk-search') || {}).value || '';
     q = q.trim().toLowerCase();
     view = q ? rows.filter(function (r) { return r.plain.indexOf(q) >= 0; }) : rows.slice();
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 虛擬捲動 -----------------------------------------------------------
-  function renderWindow(force) {
+  function renderWindow(force) {var __pi=__P.e(4748);try{
     var list = document.getElementById('m-junk-list');
     var vp = document.getElementById('m-junk-view');
     if (!list || !vp) return;
@@ -140,38 +140,38 @@
         + '</div>';
     }
     list.innerHTML = h;
-  }
+  }finally{__P.x(__pi)}}
 
-  function selCount() { var n = 0; for (var k in sel) n++; return n; }
+  function selCount() {var __pi=__P.e(4749);try{ var n = 0; for (var k in sel) n++; return n; }finally{__P.x(__pi)}}
 
-  function refreshCounts() {
+  function refreshCounts() {var __pi=__P.e(4750);try{
     var sub = document.getElementById('m-junk-sub');
     if (sub) sub.textContent = '共 ' + rows.length + ' 種標記' + (view.length !== rows.length ? '（顯示 ' + view.length + ' 種）' : '') + '・已選 ' + selCount() + ' 種';
     var del = document.getElementById('m-junk-del');
     if (del) { var n = selCount(); del.disabled = !n; del.textContent = n ? ('🗑️ 刪除選取（' + n + '）') : '🗑️ 刪除選取'; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 刪除（記憶＋背包標記一起清）----------------------------------------
   //   與 core toggleJunk 的「取消標記」等價：規則標記的物品要記玩家意圖（_userKeep），
   //   否則 applyAutoSellRules 下一輪又把它標回廢品。
-  function unmarkSigs(sigMap) {
+  function unmarkSigs(sigMap) {var __pi=__P.e(4752);try{
     var prefs = (player.junkPrefs = player.junkPrefs || {});
     for (var k in sigMap) delete prefs[k];
-    (player.inv || []).forEach(function (i) {
+    (player.inv || []).forEach(function (i) {var __pi=__P.e(4751);try{
       if (!i.junk || !sigMap[itemSig(i)]) return;
       i.junk = false;
       if (i._ruleJunk) { i._userKeep = true; i._ruleJunk = false; delete i.junkSince; delete i._autoSellQty; }
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function commit(msg) {
+  function commit(msg) {var __pi=__P.e(4753);try{
     try { if (typeof saveGame === 'function' && loaded()) saveGame(); } catch (e) {}
     try { renderTabs(true); } catch (e) {}
     if (msg && typeof logSys === 'function') logSys('<span class="text-amber-300">' + msg + '</span>');
-  }
+  }finally{__P.x(__pi)}}
 
   // 刪除後維持捲動位置：記住視窗頂端第一列「不會被刪掉」的簽章，重建後把它捲回同一個位置。
-  function deleteSelected() {
+  function deleteSelected() {var __pi=__P.e(4754);try{
     var n = selCount();
     if (!n) return;
     var vp = document.getElementById('m-junk-view');
@@ -191,16 +191,16 @@
     renderWindow(true);
     refreshCounts();
     commit('已刪除 ' + n + ' 種廢品標記（含背包內同款物品的標記）。');
-  }
+  }finally{__P.x(__pi)}}
 
-  function clearAll() {
+  function clearAll() {var __pi=__P.e(4756);try{
     if (!rows.length) { alert('目前沒有任何廢品標記。'); return; }
     var n = rows.length;
     AFK_UI.confirm({
       title: '清除全部廢品標記',
       message: '將取消全部 ' + n + ' 種廢品標記，以後掉到這些東西不會再自動標成廢品；背包裡同款的廢品標記也會一起取消。\n\n此動作無法復原，要繼續嗎？',
       okText: '全部清除', danger: true,
-      onOk: function () {
+      onOk: function () {var __pi=__P.e(4755);try{
         var all = Object.create(null);
         rows.forEach(function (r) { all[r.sig] = 1; });
         sel = Object.create(null);
@@ -211,12 +211,12 @@
         renderWindow(true);
         refreshCounts();
         commit('已清除全部 ' + n + ' 種廢品標記。');
-      }
+      }finally{__P.x(__pi)}}
     });
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 彈窗 ---------------------------------------------------------------
-  function build() {
+  function build() {var __pi=__P.e(4764);try{
     var m = document.createElement('div');
     m.id = 'm-junk-modal';
     m.innerHTML =
@@ -243,30 +243,30 @@
     document.getElementById('m-junk-del').addEventListener('click', deleteSelected);
     document.getElementById('m-junk-clearall').addEventListener('click', clearAll);
 
-    document.getElementById('m-junk-selall').addEventListener('click', function () {
+    document.getElementById('m-junk-selall').addEventListener('click', function () {var __pi=__P.e(4757);try{
       view.forEach(function (r) { sel[r.sig] = 1; });
       renderWindow(true); refreshCounts();
-    });
-    document.getElementById('m-junk-selnone').addEventListener('click', function () {
+    }finally{__P.x(__pi)}});
+    document.getElementById('m-junk-selnone').addEventListener('click', function () {var __pi=__P.e(4758);try{
       sel = Object.create(null);
       renderWindow(true); refreshCounts();
-    });
+    }finally{__P.x(__pi)}});
 
     var s = document.getElementById('m-junk-search');
-    s.addEventListener('input', function () {
+    s.addEventListener('input', function () {var __pi=__P.e(4760);try{
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () {
+      searchTimer = setTimeout(function () {var __pi=__P.e(4759);try{
         var vp = document.getElementById('m-junk-view');
         if (vp) vp.scrollTop = 0;   // 換搜尋條件＝換一份清單，回到頂端（不是「刪除後跳動」那種非預期位移）
         applyFilter();
         renderWindow(true);
         refreshCounts();
-      }, 150);
-    });
+      }finally{__P.x(__pi)}}, 150);
+    }finally{__P.x(__pi)}});
 
     // 整列可點＝切換勾選（委派，不逐列掛 listener；只改自己那列的 class → 不重排、不跳動）
     var listEl = document.getElementById('m-junk-list');
-    listEl.addEventListener('click', function (e) {
+    listEl.addEventListener('click', function (e) {var __pi=__P.e(4761);try{
       var row = e.target.closest ? e.target.closest('.m-junk-row') : null;
       if (!row) return;
       var r = view[+row.dataset.i];
@@ -274,20 +274,20 @@
       if (sel[r.sig]) { delete sel[r.sig]; row.classList.remove('on'); }
       else { sel[r.sig] = 1; row.classList.add('on'); }
       refreshCounts();
-    });
+    }finally{__P.x(__pi)}});
 
-    document.getElementById('m-junk-view').addEventListener('scroll', function () {
+    document.getElementById('m-junk-view').addEventListener('scroll', function () {var __pi=__P.e(4763);try{
       if (rafPend) return;
       rafPend = true;
-      requestAnimationFrame(function () { rafPend = false; renderWindow(false); });
-    }, { passive: true });
+      requestAnimationFrame(function () {var __pi=__P.e(4762);try{ rafPend = false; renderWindow(false); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}, { passive: true });
 
     window.addEventListener('resize', function () { if (isOpen()) renderWindow(true); });
-  }
+  }finally{__P.x(__pi)}}
 
-  function isOpen() { var m = document.getElementById('m-junk-modal'); return !!m && m.style.display === 'flex'; }
+  function isOpen() {var __pi=__P.e(4765);try{ var m = document.getElementById('m-junk-modal'); return !!m && m.style.display === 'flex'; }finally{__P.x(__pi)}}
 
-  function open() {
+  function open() {var __pi=__P.e(4766);try{
     if (!loaded()) { alert('請先載入角色，再管理廢品標記。'); return; }
     if (!document.getElementById('m-junk-modal')) build();
     try { if (window.AFK_BANNER) AFK_BANNER.remeasure(); } catch (e) {}   // 開啟當下重量橫幅 → --orig-bar-h 一定是最新的
@@ -300,16 +300,16 @@
     renderWindow(true);
     refreshCounts();
     layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(doClose) : null;   // 手機返回鍵 / ESC 可關
-  }
-  function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }
-  function doClose() {
+  }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(4767);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }finally{__P.x(__pi)}}
+  function doClose() {var __pi=__P.e(4768);try{
     layer = null;
     var m = document.getElementById('m-junk-modal');
     if (m) m.style.display = 'none';
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 入口：自動化面板「🔌 外掛」列，木人場按鈕下方 ----------------------
-  function injectAutoNav() {
+  function injectAutoNav() {var __pi=__P.e(4769);try{
     var panel = document.getElementById('tab-automation');
     if (!panel) return false;
     if (document.getElementById('m-afk-nav-junkmgr')) return true;
@@ -333,9 +333,9 @@
     if (train) train.insertAdjacentElement('afterend', b);   // 指定排在木人場下方（不靠載入順序）
     else row.appendChild(b);
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(4770);try{
     if (document.getElementById('m-junk-css')) return;
     var st = document.createElement('style');
     st.id = 'm-junk-css';
@@ -372,20 +372,20 @@
       '@media (max-width:640px){.m-junk-box{max-width:none;max-height:calc((100dvh - var(--orig-bar-h,0px)) * .94);}.m-junk-tools,.m-junk-foot{padding-left:10px;padding-right:10px;}.m-junk-btn{padding:9px 4px;}}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4772);try{
     if (!ready()) { console.warn('[AFK-junkmgr] 缺必要核心函式，停用'); return; }
     injectCss();
     console.log('[AFK-junkmgr] hooks OK');
     var tries = 0;
-    (function tryInject() {
+    (function tryInject() {var __pi=__P.e(4771);try{
       if (injectAutoNav()) return;
       if (++tries < 40) setTimeout(tryInject, 500);
       else console.warn('[AFK-junkmgr] 找不到 tab-automation，入口未注入');
-    })();
-  }
+    }finally{__P.x(__pi)}})();
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

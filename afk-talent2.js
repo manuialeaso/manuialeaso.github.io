@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-talent2.js — 第二套天賦「極意」（Ping 2026-11-13 03:54／04:26 定案；設計稿 docs/talent2-design.md）
  *
  *   開放：巔峰 500 等以後，每 3 等 1 點（巔峰點數另外算，不共用）。極意本體 135 點＋融會升星 35 點＝170 點（巔峰 1010 等拿滿）。
@@ -8,13 +8,13 @@
  *   效果的掛點與近似做法見 docs/formulas.md「極意」。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19182);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'talent2', name: '第二套天賦「極意」', group: '遊戲玩法', desc: '巔峰 500 等開放的第二套天賦（六系選三、融會 20 種組合、可升星）' });
   if (T && !T.enabled('talent2')) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(19114);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var N = function (x) { return Number(x) || 0; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = function (s) {var __pi=__P.e(19116);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19115);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var G = function () { return W.LineageGrowth; };
   var now = function () { return Date.now(); };
 
@@ -68,19 +68,19 @@
     'dot+guard+time': ['毒霧', '每 10 秒，全部敵人中毒（每秒你攻擊力 20%，5 秒）', { miasma: 20 }],
     'boss+guard+time': ['君臨', '頭目戰開始後 30 秒內，造成的傷害 +15%、受到的傷害 −10%', { reign: 15 }]
   };
-  var comboKey = function (o) { return o.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }).join('+'); };
+  var comboKey = function (o) {var __pi=__P.e(19118);try{ return o.slice().sort(function (a, b) {var __pi=__P.e(19117);try{ return ORDER.indexOf(a) - ORDER.indexOf(b); }finally{__P.x(__pi)}}).join('+'); }finally{__P.x(__pi)}};
 
   // ── 規則 ──
-  var parse = function (id) { var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; };
+  var parse = function (id) {var __pi=__P.e(19119);try{ var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; }finally{__P.x(__pi)}};
   var fresh = function () { return { o: [], n: [], j: -1 }; };
-  var data = function (p) { p = p || P(); if (!p) return null; var t = p.afkTal2; if (!t || typeof t !== 'object' || !Array.isArray(t.o) || !Array.isArray(t.n)) t = p.afkTal2 = fresh(); if (t.j == null) t.j = -1; return t; };
-  var complete = function (t, d, s) { var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; };
-  var spent = function (t) { var s = 0; t.n.forEach(function (id) { var x = parse(id); s += x ? x.cost : 0; }); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; };
-  var paragonLv = function (p) { try { var g = G() && G().read(p); return g ? N(g.paragon.level) : 0; } catch (e) { return 0; } };
-  var pool = function (p) { return Math.max(0, Math.floor((paragonLv(p) - 500) / 3)); };
+  var data = function (p) {var __pi=__P.e(19120);try{ p = p || P(); if (!p) return null; var t = p.afkTal2; if (!t || typeof t !== 'object' || !Array.isArray(t.o) || !Array.isArray(t.n)) t = p.afkTal2 = fresh(); if (t.j == null) t.j = -1; return t; }finally{__P.x(__pi)}};
+  var complete = function (t, d, s) {var __pi=__P.e(19121);try{ var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; }finally{__P.x(__pi)}};
+  var spent = function (t) {var __pi=__P.e(19123);try{ var s = 0; t.n.forEach(function (id) {var __pi=__P.e(19122);try{ var x = parse(id); s += x ? x.cost : 0; }finally{__P.x(__pi)}}); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; }finally{__P.x(__pi)}};
+  var paragonLv = function (p) {var __pi=__P.e(19124);try{ try { var g = G() && G().read(p); return g ? N(g.paragon.level) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var pool = function (p) {var __pi=__P.e(19125);try{ return Math.max(0, Math.floor((paragonLv(p) - 500) / 3)); }finally{__P.x(__pi)}};
   var MAXPTS = 170;
   var earned = function (p) { return Math.min(MAXPTS, pool(p)); };
-  var canAdd = function (t, id) {
+  var canAdd = function (t, id) {var __pi=__P.e(19126);try{
     var x = parse(id); if (!x || t.n.indexOf(id) >= 0) return false;
     var pos = t.o.indexOf(x.d);
     if (pos < 0) { if (t.o.length >= 3 || (t.o.length && !complete(t, t.o[t.o.length - 1], 'K'))) return false; }
@@ -88,60 +88,60 @@
     if (x.i > 1 && t.n.indexOf(x.d + '.' + x.s + '.' + (x.i - 1)) < 0) return false;
     var pre = { N1: ['A'], N2: ['B'], N3: ['A', 'B', 'N1', 'N2'], K: ['N3'] }[x.s] || [];
     return pre.every(function (s) { return complete(t, x.d, s); });
-  };
-  var allK = function (t) { return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); };
-  var nodeEff = function (id) { var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; };
+  }finally{__P.x(__pi)}};
+  var allK = function (t) {var __pi=__P.e(19127);try{ return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); }finally{__P.x(__pi)}};
+  var nodeEff = function (id) {var __pi=__P.e(19128);try{ var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; }finally{__P.x(__pi)}};
   var sig = '', cache = {};
-  var eff = function (p) {
+  var eff = function (p) {var __pi=__P.e(19130);try{
     p = p || P(); if (!p || p !== P() || p.classicMode) return {};
     var t = data(p); if (!t || !t.n.length) return {};
     var s = t.n.join(',') + '|' + t.j + '|' + t.o.join(','); if (s === sig) return cache;
-    var e = {}; t.n.forEach(function (id) { var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; });
+    var e = {}; t.n.forEach(function (id) {var __pi=__P.e(19129);try{ var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; }finally{__P.x(__pi)}});
     if (t.j >= 0 && allK(t)) { var c = COMBO[comboKey(t.o)]; if (c) { var m = STAR_MULT[t.j] * (typeof window.__afkFusionMult === 'function' ? (Number(window.__afkFusionMult()) || 1) : 1);   /* 12-02 巔峰頂點・萬象 */ for (var k2 in c[2]) e[k2] = (e[k2] || 0) + c[2][k2] * m; } if (t.j >= 3) e.finalDmg = (e.finalDmg || 0) + 2; }
     sig = s; cache = e; return e;
-  };
+  }finally{__P.x(__pi)}};
   var E = function (k, p) { return N(eff(p)[k]); };
 
   // ── 操作（點了就鎖定）──
-  var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} };
-  var addNode = function (id) {
+  var save = function () {var __pi=__P.e(19131);try{ try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} }finally{__P.x(__pi)}};
+  var addNode = function (id) {var __pi=__P.e(19132);try{
     var p = P(), t = data(p); if (!p || !t) throw Error('沒有角色');
     if (paragonLv(p) < 500) throw Error('巔峰 500 等開放');
     var x = parse(id); if (!x || !canAdd(t, id)) throw Error('還沒滿足前置節點');
     if (spent(t) + x.cost > earned(p)) throw Error('極意點數不夠');
     if (t.o.indexOf(x.d) < 0) t.o.push(x.d); t.n.push(id); sig = ''; save();
-  };
-  var starUp = function () {
+  }finally{__P.x(__pi)}};
+  var starUp = function () {var __pi=__P.e(19133);try{
     var p = P(), t = data(p); if (!allK(t)) throw Error('三系的核心都點了才能點融會'); if (t.j >= 3) throw Error('融會已經 ★3');
     var c = STAR_COST[t.j + 1]; if (spent(t) + c > earned(p)) throw Error('極意點數不夠（需要 ' + c + ' 點）');
     t.j++; sig = ''; save();
-  };
-  var wash = function () {
+  }finally{__P.x(__pi)}};
+  var wash = function () {var __pi=__P.e(19135);try{
     var p = P(), t = data(p); if (!t.n.length && t.j < 0) throw Error('極意還沒有配點');
     var g = G(); if (!g) throw Error('目前不能洗點');
-    return g.transaction('極意洗點', function () { g.spendBlood(g.WASH || 50000); p.afkTal2 = fresh(); sig = ''; });
-  };
+    return g.transaction('極意洗點', function () {var __pi=__P.e(19134);try{ g.spendBlood(g.WASH || 50000); p.afkTal2 = fresh(); sig = ''; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 文字 ──
-  var fmtEff = function (e) { return Object.keys(e).map(function (k) { var L = LABEL[k]; if (!L) return ''; if (!L[1] && k !== 'chaseMp') return L[0]; return L[0] + ' ' + (L[2] ? '−' : '+') + e[k] + L[1]; }).filter(Boolean).join('、'); };
-  var nodeText = function (id) { var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); };
+  var fmtEff = function (e) {var __pi=__P.e(19137);try{ return Object.keys(e).map(function (k) {var __pi=__P.e(19136);try{ var L = LABEL[k]; if (!L) return ''; if (!L[1] && k !== 'chaseMp') return L[0]; return L[0] + ' ' + (L[2] ? '−' : '+') + e[k] + L[1]; }finally{__P.x(__pi)}}).filter(Boolean).join('、'); }finally{__P.x(__pi)}};
+  var nodeText = function (id) {var __pi=__P.e(19138);try{ var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); }finally{__P.x(__pi)}};
 
   // ── 畫面（「天賦・巔峰」多一個分頁）──
   var view = { dir: 'crit' };
   // 星圖（跟天賦一樣一圈；共用 LineageGrowthViews.constellation）
-  var xState = function (t, pts, used, op, id) { var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; };
-  var xReason = function (st) { return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; };
-  var xInspect = function (id) {
+  var xState = function (t, pts, used, op, id) {var __pi=__P.e(19139);try{ var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; }finally{__P.x(__pi)}};
+  var xReason = function (st) {var __pi=__P.e(19140);try{ return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; }finally{__P.x(__pi)}};
+  var xInspect = function (id) {var __pi=__P.e(19141);try{
     var p = P(), t = data(p); if (!p || !t) return ''; var x = parse(id); if (!x) return ''; var D = DIRS[x.d], st = xState(t, earned(p), spent(t), paragonLv(P()) >= 500, id);
     return '<span class="growth-eyebrow">' + D.name + ' · ' + (x.s === 'K' ? '核心' : x.s + ' · ' + x.i) + '</span><div class="growth-insignia" style="--branch:' + D.color + '"><span class="growth-emblem" style="background-image:url(assets/ui/growth-v5/tal2/tal2_icon_' + x.d + '.webp)"></span></div><h3>' + D.name + ' · ' + (x.s === 'K' ? '核心 K' : x.s + ' 節點 ' + x.i) + '</h3><p class="growth-effect">' + esc(nodeText(id)) + '</p><div class="growth-detail-cost"><span>點亮消耗</span><b>' + x.cost + ' 點</b></div><p class="growth-state ' + st + '">' + xReason(st) + '</p><div class="growth-inspect-rule">A／B 每顆 1 點、N1／N2 每顆 2 點<br>N3 每顆 3 點、核心 5 點<br>A → N1 · B → N2<br>四組全滿 → N3 → 核心<br>每系 44 點 · 三系核心後點融會</div>';
-  };
-  var xTree = function (t, pts, used, op) {
+  }finally{__P.x(__pi)}};
+  var xTree = function (t, pts, used, op) {var __pi=__P.e(19145);try{
     var V = W.LineageGrowthViews; if (!V || !V.constellation) return '';
-    return V.constellation({ cmd: 'ext:t2|', dirs: ORDER.map(function (d) { return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: 'assets/ui/growth-v5/tal2/tal2_icon_' + d + '.webp', bg: 'assets/ui/growth-v5/tal2/tal2_bg_' + d + '.webp' }; }), dir: view.dir, order: t.o,
-      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) { return xState(t, pts, used, op, id); }, desc: nodeText, inspect: xInspect, selected: view.sel,
-      coreLabel: function (d) { return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; } });
-  };
-  var render = function () {
+    return V.constellation({ cmd: 'ext:t2|', dirs: ORDER.map(function (d) {var __pi=__P.e(19142);try{ return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: 'assets/ui/growth-v5/tal2/tal2_icon_' + d + '.webp', bg: 'assets/ui/growth-v5/tal2/tal2_bg_' + d + '.webp' }; }finally{__P.x(__pi)}}), dir: view.dir, order: t.o,
+      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) {var __pi=__P.e(19143);try{ return xState(t, pts, used, op, id); }finally{__P.x(__pi)}}, desc: nodeText, inspect: xInspect, selected: view.sel,
+      coreLabel: function (d) {var __pi=__P.e(19144);try{ return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; }finally{__P.x(__pi)}} });
+  }finally{__P.x(__pi)}};
+  var render = function () {var __pi=__P.e(19146);try{
     var p = P(), t = data(p); if (!p || !t) return '';
     var lv = paragonLv(p), pts = earned(p), used = spent(t), open = lv >= 500;
     var h = '<div class="growth-heading"><div><span class="growth-eyebrow">MASTERY</span><h3>極意</h3></div><div class="growth-balance"><b>' + Math.max(0, pts - used) + '</b><span>可用極意點<small>已配置 ' + used + ' / ' + pts + '（最多 ' + MAXPTS + '）</small></span></div></div>';
@@ -158,49 +158,49 @@
     h += '</div>';
     h += '<div class="growth-bottom"><p class="growth-note">極意點數跟巔峰點數分開算。之後的第三套天賦「匣之」在融會 ★3 後開啟。</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="ext:t2|wash|1">洗點（50,000 血龍鑽）</button></div></div>';
     return h;
-  };
-  var click = function (cmd, arg) {
+  }finally{__P.x(__pi)}};
+  var click = function (cmd, arg) {var __pi=__P.e(19147);try{
     if (cmd === 'dir') { view.dir = arg; view.sel = arg + '.A.1'; return; }
     if (cmd === 'node') { view.sel = arg; var p0 = P(), t0 = data(p0); if (xState(t0, earned(p0), spent(t0), paragonLv(P()) >= 500, arg) === 'available') addNode(arg); return; }
     if (cmd === 'star') { starUp(); return; }
     if (cmd === 'wash') { if (!confirm('花 50,000 血龍鑽洗掉極意目前的全部點數？\n點數會全部退還，讓你重新配一次。')) return; return wash(); }
-  };
-  (W.LineageGrowthExtraTabs = W.LineageGrowthExtraTabs || {}).t2 = { name: '極意', order: 1, visible: function () { var p = P(); return !!(p && !p.classicMode && N(p.rebirth) >= 1); }, view: render, click: click, inspect: xInspect };
+  }finally{__P.x(__pi)}};
+  (W.LineageGrowthExtraTabs = W.LineageGrowthExtraTabs || {}).t2 = { name: '極意', order: 1, visible: function () {var __pi=__P.e(19148);try{ var p = P(); return !!(p && !p.classicMode && N(p.rebirth) >= 1); }finally{__P.x(__pi)}}, view: render, click: click, inspect: xInspect };
 
   // ════════ 效果 ════════
-  var ticks = function () { return (typeof state !== 'undefined' && state) ? N(state.ticks) : 0; };
-  var st = function (p) { return p._afkT2s || (p._afkT2s = { crits: 0, critK: 0, critKcd: 0, heal: 0, hits: 0, bossHits: [], bossBuff: null, bossKcd: 0, guardKcd: 0, casts: 0, dance: [], stand: [], swarm: {}, hurtAt: 0, shieldAt: 0, whirlAt: 0, swiftAt: 0, castAt: 0, fight: null, miasma: 0 }); };
-  var hasDebuffN = function (t) {
+  var ticks = function () {var __pi=__P.e(19149);try{ return (typeof state !== 'undefined' && state) ? N(state.ticks) : 0; }finally{__P.x(__pi)}};
+  var st = function (p) {var __pi=__P.e(19150);try{ return p._afkT2s || (p._afkT2s = { crits: 0, critK: 0, critKcd: 0, heal: 0, hits: 0, bossHits: [], bossBuff: null, bossKcd: 0, guardKcd: 0, casts: 0, dance: [], stand: [], swarm: {}, hurtAt: 0, shieldAt: 0, whirlAt: 0, swiftAt: 0, castAt: 0, fight: null, miasma: 0 }); }finally{__P.x(__pi)}};
+  var hasDebuffN = function (t) {var __pi=__P.e(19151);try{
     var n = 0, s = t && t.st; if (s) for (var k in s) { if (/^(poisonTick|poisonDmg|poisonStacks|poisonUnit|blindVal)$/.test(k)) continue; if (N(s[k]) > 0) n++; }
     if (t && t.bleeds && t.bleeds.length) n++;
     return n;
-  };
-  var hasDot = function (t) { return !!(t && ((t.st && N(t.st.poison) > 0) || (t.bleeds && t.bleeds.length))); };
+  }finally{__P.x(__pi)}};
+  var hasDot = function (t) {var __pi=__P.e(19152);try{ return !!(t && ((t.st && N(t.st.poison) > 0) || (t.bleeds && t.bleeds.length))); }finally{__P.x(__pi)}};
   var mhp = function (p) { return Math.max(1, N(p.mhp)); };
-  var shieldOf = function (p, ratio, src) { try { var R = W.AFK_RELIC_RUNTIME; if (R && R.api && R.api.shield) R.api.shield(p, mhp(p) * ratio, { source: src, owner: p, duration: 6 }); } catch (e) {} };
-  var stack = function (arr, ms, max) { var t = now(); while (arr.length && arr[0] < t) arr.shift(); arr.push(t + ms); while (arr.length > max) arr.shift(); };
-  var live = function (arr) { var t = now(); while (arr.length && arr[0] < t) arr.shift(); return arr.length; };
-  var cdShift = function (p, sec, skipUlt) { try { var cp = p.classPath, cds = cp && cp.cooldowns; if (!cds) return; for (var k in cds) { if (skipUlt && k === 'ult') continue; cds[k] = N(cds[k]) - sec * 1000; } } catch (e) {} };
+  var shieldOf = function (p, ratio, src) {var __pi=__P.e(19153);try{ try { var R = W.AFK_RELIC_RUNTIME; if (R && R.api && R.api.shield) R.api.shield(p, mhp(p) * ratio, { source: src, owner: p, duration: 6 }); } catch (e) {} }finally{__P.x(__pi)}};
+  var stack = function (arr, ms, max) {var __pi=__P.e(19154);try{ var t = now(); while (arr.length && arr[0] < t) arr.shift(); arr.push(t + ms); while (arr.length > max) arr.shift(); }finally{__P.x(__pi)}};
+  var live = function (arr) {var __pi=__P.e(19155);try{ var t = now(); while (arr.length && arr[0] < t) arr.shift(); return arr.length; }finally{__P.x(__pi)}};
+  var cdShift = function (p, sec, skipUlt) {var __pi=__P.e(19156);try{ try { var cp = p.classPath, cds = cp && cp.cooldowns; if (!cds) return; for (var k in cds) { if (skipUlt && k === 'ult') continue; cds[k] = N(cds[k]) - sec * 1000; } } catch (e) {} }finally{__P.x(__pi)}};
 
   // 能力（重算時）
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(19158);try{
     var e = eff(p); if (!e || !p.d) return; var d = p.d;
     var cr = N(e.critRate); if (cr) { d.meleeCrit = N(d.meleeCrit) + cr; d.rangedCrit = N(d.rangedCrit) + cr; d.magicCrit = N(d.magicCrit) + cr; }
-    var cd = N(e.critDmg) + N(e.critIgnore); if (cd) ['melee', 'ranged', 'magic'].forEach(function (k) { d[k + 'CritDmg'] = N(d[k + 'CritDmg']) + cd; });
+    var cd = N(e.critDmg) + N(e.critIgnore); if (cd) ['melee', 'ranged', 'magic'].forEach(function (k) {var __pi=__P.e(19157);try{ d[k + 'CritDmg'] = N(d[k + 'CritDmg']) + cd; }finally{__P.x(__pi)}});
     if (e.hp) p.mhp = Math.floor(N(p.mhp) * (1 + e.hp / 100));
-  });
+  }finally{__P.x(__pi)}});
 
   // 攻速、施法速度、冷卻
   if (typeof W.playerAttackIntervalTicks === 'function') {
     var oItv = W.playerAttackIntervalTicks;
-    W.playerAttackIntervalTicks = function () { var v = oItv.apply(this, arguments); try { var a = E('aspd'); if (a && v > 0) v = v / (1 + a / 100); } catch (e) {} return v; };
+    W.playerAttackIntervalTicks = function () {var __pi=__P.e(19159);try{ var v = oItv.apply(this, arguments); try { var a = E('aspd'); if (a && v > 0) v = v / (1 + a / 100); } catch (e) {} return v; }finally{__P.x(__pi)}};
   }
   if (typeof W.getAutoCastInterval === 'function') {
     var oCast = W.getAutoCastInterval;
-    W.getAutoCastInterval = function (actor) { var v = oCast.apply(this, arguments); try { if (actor === P() && v > 0) { var m = (1 - E('castSpd') / 100) * (1 - E('cdr') / 100); if (m < 1) v = v * m; } } catch (e) {} return v; };
+    W.getAutoCastInterval = function (actor) {var __pi=__P.e(19160);try{ var v = oCast.apply(this, arguments); try { if (actor === P() && v > 0) { var m = (1 - E('castSpd') / 100) * (1 - E('cdr') / 100); if (m < 1) v = v * m; } } catch (e) {} return v; }finally{__P.x(__pi)}};
   }
   var oCdr = W.__afkCdrMult;
-  W.__afkCdrMult = function (p, s) {
+  W.__afkCdrMult = function (p, s) {var __pi=__P.e(19161);try{
     var m = typeof oCdr === 'function' ? oCdr.apply(this, arguments) : 1;
     try {
       if (p !== P() || !s || s.type === '大絕') return m;
@@ -212,12 +212,12 @@
       if (e.cdReset && Math.random() * 100 < e.cdReset) return 0.001;
     } catch (er) {}
     return m;
-  };
+  }finally{__P.x(__pi)}};
 
   // MP 消耗、增益持續時間（成長事件）
-  var hookEvent = function () {
+  var hookEvent = function () {var __pi=__P.e(19163);try{
     var g = G(); if (!g || g.__afkT2) return; var o = g.event;
-    g.event = function (name, c) {
+    g.event = function (name, c) {var __pi=__P.e(19162);try{
       var r = o.apply(this, arguments);
       try {
         var p = c && c.actor; if (!p || p !== P()) return r; var e = eff(p);
@@ -237,13 +237,13 @@
         if (name === 'afterHit' && c.target) afterHit(p, c, e);
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     g.__afkT2 = true;
-  };
+  }finally{__P.x(__pi)}};
   hookEvent(); W.addEventListener('load', hookEvent);
 
   var chasing = function () { return !!W.__afkChasing; };
-  var afterHit = function (p, c, e) {
+  var afterHit = function (p, c, e) {var __pi=__P.e(19165);try{
     var S = st(p), t = c.target, crit = !!c.critical, ch = chasing();
     if (crit) {
       if (e.critHeal && now() - S.heal >= 1000) { S.heal = now(); p.hp = Math.min(mhp(p), N(p.hp) + Math.floor(mhp(p) * e.critHeal / 100)); }
@@ -264,15 +264,15 @@
       if (t.boss && e.swarm) { var sw = t._afkT2Swarm || (t._afkT2Swarm = []); stack(sw, 10000, 10); }
       if (e.chainCurse && hasDebuffN(t) && Math.random() * 100 < e.chainCurse) cdShift(p, 9999, true);
     }
-    if (t.boss && e.bossK && now() >= S.bossKcd) { S.bossHits = S.bossHits.filter(function (x) { return x.t === t && now() - x.at < 10000; }); S.bossHits.push({ t: t, at: now() }); if (S.bossHits.length >= 20) { S.bossHits = []; S.bossBuff = { t: t, until: now() + 10000 }; S.bossKcd = now() + 20000; } }
+    if (t.boss && e.bossK && now() >= S.bossKcd) { S.bossHits = S.bossHits.filter(function (x) {var __pi=__P.e(19164);try{ return x.t === t && now() - x.at < 10000; }finally{__P.x(__pi)}}); S.bossHits.push({ t: t, at: now() }); if (S.bossHits.length >= 20) { S.bossHits = []; S.bossBuff = { t: t, until: now() + 10000 }; S.bossKcd = now() + 20000; } }
     if (e.chaseK) { S.hits++; }
-  };
+  }finally{__P.x(__pi)}};
 
   // 造成的傷害
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(19167);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.__afkT2) return;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(19166);try{
       var r = o.apply(this, arguments);
       try {
         var p = P(); if (!(r > 0) || !p || actor !== p || !target) return r;
@@ -293,13 +293,13 @@
         if (m !== 1) r = Math.max(1, Math.floor(r * m));
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     C.__afkT2 = true;
-  };
+  }finally{__P.x(__pi)}};
   hookDamage(); W.addEventListener('load', hookDamage);
 
   // 受到的傷害
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {var __pi=__P.e(19168);try{
     var p = P(); if (!p || ent !== p) return 1; var e = eff(p); if (!e || !Object.keys(e).length) return 1;
     var S = st(p), cut = 0;
     if (mob && mob.boss) { cut += N(e.bossDef); if (kind === 'magic') cut += N(e.bossSkillDef); cut += live(S.stand) * N(e.stand); if (e.venomKing) cut += Math.min(5, hasDebuffN(mob)) * e.venomKing; if (e.reign && S.fight && S.fight.t === mob && now() - S.fight.at < 30000) cut += e.reign * 10 / 15; }
@@ -307,10 +307,10 @@
     if (N(p.hp) / mhp(p) < .3) cut += N(e.lowDef);
     cut += live(S.dance) * N(e.bladeDance);
     return Math.max(0, 1 - cut / 100);
-  });
-  var hookTaken = function () {
+  }finally{__P.x(__pi)}});
+  var hookTaken = function () {var __pi=__P.e(19170);try{
     var o = W.__afkTaken; if (typeof o !== 'function' || W.__afkT2Taken) return; W.__afkT2Taken = true;
-    W.__afkTaken = function (ent, dmg, mob) {
+    W.__afkTaken = function (ent, dmg, mob) {var __pi=__P.e(19169);try{
       var v = o.apply(this, arguments);
       try {
         var p = P(); if (!(v > 0) || ent !== p) return v; var e = eff(p), S = st(p);
@@ -320,21 +320,21 @@
         if (e.venomArmor && mob && mob.curHp > 0 && Math.random() < .1 && typeof applyMobStatus === 'function') { var atk = Math.max(1, N(p.d && (p.d.meleeDmg || p.d.magicDmg))) * e.venomArmor / 100; applyMobStatus(mob, { kind: 'poison', dur: 50, dmg: Math.floor(atk), tick: 10, force: true }, '毒甲'); }
       } catch (er) {}
       return v;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookTaken(); W.addEventListener('load', hookTaken);
 
   // 護盾量
-  var hookShield = function () {
+  var hookShield = function () {var __pi=__P.e(19172);try{
     var R = W.AFK_RELIC_RUNTIME; if (!R || !R.api || typeof R.api.shield !== 'function' || R.api.__afkT2) return;
-    var o = R.api.shield; R.api.shield = function (actor, amount, opt) { try { var p = P(), x; if (actor === p && (x = E('shield'))) amount = amount * (1 + x / 100); } catch (e) {} return o.call(this, actor, amount, opt); }; R.api.__afkT2 = true;
-  };
+    var o = R.api.shield; R.api.shield = function (actor, amount, opt) {var __pi=__P.e(19171);try{ try { var p = P(), x; if (actor === p && (x = E('shield'))) amount = amount * (1 + x / 100); } catch (e) {} return o.call(this, actor, amount, opt); }finally{__P.x(__pi)}}; R.api.__afkT2 = true;
+  }finally{__P.x(__pi)}};
   hookShield(); W.addEventListener('load', hookShield);
 
   // 負面狀態：持續時間、命中、衰亡
   if (typeof W.applyMobStatus === 'function') {
     var oSt = W.applyMobStatus;
-    W.applyMobStatus = function (m, s) {
+    W.applyMobStatus = function (m, s) {var __pi=__P.e(19173);try{
       try {
         var p = P(), e = p && eff(p);
         if (e && s && typeof s === 'object' && (e.debuffDur || e.debuffHit || (e.decay && m && m.boss))) {
@@ -345,30 +345,30 @@
         }
       } catch (er) {}
       return oSt.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 目標死亡：毒、流血傳給最近一隻
   // 保險：任何來源把出血疊超過上限（最多 200 層）就砍回上限，避免陣列無限長大拖垮網頁
-  setInterval(function () { try { (mapState.mobs || []).forEach(function (m) { if (m && m.bleeds && m.bleeds.length > 200) { var c = Math.min(200, Math.max(5, N(m._bleedCap) || 50)); m.bleeds = m.bleeds.slice(m.bleeds.length - c); } }); } catch (e) {} }, 1000);
+  setInterval(function () {var __pi=__P.e(19175);try{ try { (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(19174);try{ if (m && m.bleeds && m.bleeds.length > 200) { var c = Math.min(200, Math.max(5, N(m._bleedCap) || 50)); m.bleeds = m.bleeds.slice(m.bleeds.length - c); } }finally{__P.x(__pi)}}); } catch (e) {} }finally{__P.x(__pi)}}, 1000);
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (i) {
+    W.killMob = function (i) {var __pi=__P.e(19177);try{
       try {
         var p = P(), e = p && eff(p), t = mapState.mobs[i];
         if (e && e.dotSpread && t && hasDot(t)) {
-          var o2 = (mapState.mobs || []).filter(function (x) { return x && x !== t && x.curHp > 0 && !x._dead; })[0];
+          var o2 = (mapState.mobs || []).filter(function (x) {var __pi=__P.e(19176);try{ return x && x !== t && x.curHp > 0 && !x._dead; }finally{__P.x(__pi)}})[0];
           if (o2) { o2.st = o2.st || newMobStatus(); if (t.st && t.st.poison > 0) { o2.st.poison = Math.max(N(o2.st.poison), t.st.poison); o2.st.poisonDmg = Math.max(N(o2.st.poisonDmg), N(t.st.poisonDmg)); } if (t.bleeds && t.bleeds.length) { var cap2 = Math.max(N(o2._bleedCap), N(t._bleedCap), 5); o2.bleeds = (o2.bleeds || []).concat(t.bleeds.map(function (b) { return Object.assign({}, b); })); if (o2.bleeds.length > cap2) o2.bleeds = o2.bleeds.slice(o2.bleeds.length - cap2); o2._bleedCap = cap2; } }   // 11-15 修正：轉移出血要照層數上限，不然長時間打王會一直疊（Ping 回報 250 萬層、網頁崩潰）
         }
       } catch (er) {}
       return oKill.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 追擊（跟巔峰的追擊共用「正在追擊」旗標，追擊出來的那一下不會再追擊）
   if (typeof W.playerAttack === 'function') {
     var oAtk = W.playerAttack;
-    W.playerAttack = function () {
+    W.playerAttack = function () {var __pi=__P.e(19178);try{
       var r = oAtk.apply(this, arguments);
       try {
         var p = P(); if (!p || p.dead || W.__afkChasing) return r; var e = eff(p), S = st(p);
@@ -379,19 +379,19 @@
         for (var i = 0; i < times; i++) { W.__afkChasing = true; try { oAtk.apply(this, arguments); } finally { W.__afkChasing = false; } }
       } catch (er) { W.__afkChasing = false; }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 毒霧：每 10 秒全部敵人中毒
-  setInterval(function () {
+  setInterval(function () {var __pi=__P.e(19180);try{
     try { var p = P(); if (!p || p.dead || typeof state === 'undefined' || !state.running) return; var e = eff(p); if (!e.miasma) return;
       var atk = Math.max(1, N(p.d && (p.d.meleeDmg || p.d.magicDmg))) * e.miasma / 100;
-      (mapState.mobs || []).forEach(function (m) { if (m && m.curHp > 0 && !m._dead && typeof applyMobStatus === 'function') applyMobStatus(m, { kind: 'poison', dur: 50, dmg: Math.floor(atk), tick: 10, force: true }, '毒霧'); });
+      (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(19179);try{ if (m && m.curHp > 0 && !m._dead && typeof applyMobStatus === 'function') applyMobStatus(m, { kind: 'poison', dur: 50, dmg: Math.floor(atk), tick: 10, force: true }, '毒霧'); }finally{__P.x(__pi)}});
     } catch (er) {}
-  }, 10000);
+  }finally{__P.x(__pi)}}, 10000);
 
   // 受到的爆擊傷害（afk-enemyx 讀；敵人會爆擊了，Ping 11-13 13:39）
   var oCritT2 = W.__afkEnemyCritDef;   // 接在巔峰（afk-paragon2）之後
-  W.__afkEnemyCritDef = function (ent) { var v = typeof oCritT2 === 'function' ? N(oCritT2(ent)) : 0; return ent && ent === P() ? v + E('critDef', ent) : v; };
+  W.__afkEnemyCritDef = function (ent) {var __pi=__P.e(19181);try{ var v = typeof oCritT2 === 'function' ? N(oCritT2(ent)) : 0; return ent && ent === P() ? v + E('critDef', ent) : v; }finally{__P.x(__pi)}};
   W.LineageTalent2 = { DIRS: DIRS, COMBO: COMBO, data: data, eff: eff, spent: spent, earned: earned, pool: pool, canAdd: canAdd, addNode: addNode, starUp: starUp, wash: wash, comboKey: comboKey, nodeText: nodeText, MAXPTS: MAXPTS };
-})();
+}finally{__P.x(__pi)}})();

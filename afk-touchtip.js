@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-touchtip.js — 手機長按看資料(技能/商店/製作/收集冊/背包)
  *
  * 為什麼:核心的資料提示框(.game-tooltip)是純 hover 型——js/14 在 document 上委派
@@ -38,25 +38,25 @@
  *   任何一步失敗都不影響遊戲原本操作。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6703);try{
 
     // 🚫 點一下不閃資料框（玩家 2026-10-31 15:30：手機快速廢品勾選時，點一下就跳出物品說明，礙事又多餘——點物品本來就會開完整說明）。
     //    原因：手指點一下，瀏覽器會補送一個「真的」mousemove → 核心的懸停資訊框以為滑鼠移上去而顯示。
     //    放開手指後 800ms 內的真 mousemove 一律攔下（不管「手機長按看資料」開不開都生效，只在觸控裝置）；
     //    長按看資料是本檔自己派的合成事件（isTrusted=false），不受影響。
-    (function () {
+    (function () {var __pi=__P.e(6686);try{
         var touchDev = false;
         try { touchDev = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches); } catch (e) {}
         if (!touchDev) return;
         var tapEndAt = 0, TAP_MOUSE_MS = 800;
         document.addEventListener('touchend', function () { tapEndAt = Date.now(); }, { passive: true, capture: true });
-        window.addEventListener('mousemove', function (e) {
+        window.addEventListener('mousemove', function (e) {var __pi=__P.e(6685);try{
             if (!e.isTrusted || !tapEndAt) return;
             if (Date.now() - tapEndAt > TAP_MOUSE_MS) { tapEndAt = 0; return; }
             if (e.stopImmediatePropagation) e.stopImmediatePropagation();
             e.stopPropagation();
-        }, true);
-    })();
+        }finally{__P.x(__pi)}}, true);
+    }finally{__P.x(__pi)}})();
 
     // 先登錄再問開關:關掉時本檔提早 return,但面板仍列得出這一項(玩家才有辦法開回來)
     if (window.AFK_TOGGLES) {
@@ -74,12 +74,12 @@
     var EXCLUDE_SEL = '#wh-inv-list,#wh-store-list';   // 倉庫兩清單由 afk-warehouse.js 自理(見檔頭)
     var TIP_SEL = '.game-tooltip';
 
-    var isTouch = (function () {
+    var isTouch = (function () {var __pi=__P.e(6687);try{
         try {
             return ('ontouchstart' in window)
                 || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
         } catch (e) { return false; }
-    })();
+    }finally{__P.x(__pi)}})();
     if (!isTouch) return;   // 桌機本來就有 hover,不需要也不該掛
 
     if (typeof window.MouseEvent !== 'function') {
@@ -89,44 +89,44 @@
 
     var timer = null, sx = 0, sy = 0, guardUntil = 0, pressEl = null;
 
-    function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } pressEl = null; }
+    function clearTimer() {var __pi=__P.e(6688);try{ if (timer) { clearTimeout(timer); timer = null; } pressEl = null; }finally{__P.x(__pi)}}
 
-    function fireMouseMove(target, x, y) {
+    function fireMouseMove(target, x, y) {var __pi=__P.e(6689);try{
         try {
             target.dispatchEvent(new MouseEvent('mousemove', {
                 bubbles: true, cancelable: true, view: window, clientX: x, clientY: y
             }));
         } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
     // 「我們叫出過框」的旗標:捲動/觸控事件量很大,不能每次都去查 DOM。
     //   沒叫過就一定不用收(核心自己 hover 叫出來的由核心自己收),直接早退。
     var shown = false;
     var _tipEl = null;
-    function tipVisible() {
+    function tipVisible() {var __pi=__P.e(6690);try{
         try {
             if (!_tipEl || !_tipEl.isConnected) _tipEl = document.querySelector(TIP_SEL);
             var el = _tipEl;
             return !!(el && el.style.display !== 'none' && el.offsetWidth > 0);
         } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function hideTip() {
+    function hideTip() {var __pi=__P.e(6691);try{
         shown = false;
         if (!document.body) return;
         fireMouseMove(document.body, 0, 0);   // 目標不是 tip-host → 核心委派自己收框
-    }
+    }finally{__P.x(__pi)}}
 
-    function show(host, x, y) {
+    function show(host, x, y) {var __pi=__P.e(6692);try{
         timer = null;
         fireMouseMove(host, x, y);
         // 核心沒把框叫出來(資料查不到/條件不符)就當作沒發生:不攔 click,讓該格原本的操作照常
         if (tipVisible()) { shown = true; guardUntil = Date.now() + LP_GUARD_MS; }
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 原生 title 的那條路(見檔頭「第二條路」)──────────────────────────
     var titleBox = null;
-    function ensureTitleBox() {
+    function ensureTitleBox() {var __pi=__P.e(6693);try{
         if (titleBox && titleBox.isConnected) return titleBox;
         titleBox = document.createElement('div');
         titleBox.id = 'afk-tt-title';
@@ -136,16 +136,16 @@
             + 'font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.78),inset 0 0 0 1px #141318;';
         document.body.appendChild(titleBox);
         return titleBox;
-    }
+    }finally{__P.x(__pi)}}
     // 頂端不可壓到非官方橫幅(它 z-index 是 int 上限,壓不過;貼上去只會被蓋住看不到)
-    function topLimit() {
+    function topLimit() {var __pi=__P.e(6694);try{
         try {
             var bar = document.getElementById('_orig_pbar');
             if (bar) { var r = bar.getBoundingClientRect(); if (r.height > 0) return r.bottom + 4; }
         } catch (e) {}
         return 4;
-    }
-    function showTitle(el, text, x, y) {
+    }finally{__P.x(__pi)}}
+    function showTitle(el, text, x, y) {var __pi=__P.e(6695);try{
         timer = null;
         var box = ensureTitleBox();
         box.textContent = text;
@@ -158,14 +158,14 @@
         box.style.top = Math.max(topLimit(), top) + 'px';
         titleShown = true;
         guardUntil = Date.now() + LP_GUARD_MS;
-    }
+    }finally{__P.x(__pi)}}
     var titleShown = false;
-    function hideTitle() {
+    function hideTitle() {var __pi=__P.e(6696);try{
         titleShown = false;
         if (titleBox) titleBox.style.display = 'none';
-    }
+    }finally{__P.x(__pi)}}
 
-    function injectCSS() {
+    function injectCSS() {var __pi=__P.e(6697);try{
         if (document.getElementById('afk-touchtip-style')) return;
         var s = document.createElement('style');
         s.id = 'afk-touchtip-style';
@@ -177,9 +177,9 @@
             + '[title]{-webkit-touch-callout:none;}'
             + '[title] img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;}';
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
 
-    document.addEventListener('touchstart', function (e) {
+    document.addEventListener('touchstart', function (e) {var __pi=__P.e(6698);try{
         clearTimer();
         // 新的一次觸控開始 → 上一次長按的攔截窗結束。要攔的假滑鼠事件是長按放開後「馬上」補送的,
         //   中間不會夾新的 touchstart;不清掉的話長按看完資料後 0.9 秒內想點別的鈕會被整個吃掉。
@@ -203,14 +203,14 @@
         if (!txt) return;
         pressEl = tEl;
         timer = setTimeout(function () { showTitle(tEl, txt, sx, sy); }, LP_MS);
-    }, { passive: true, capture: true });   // 不 preventDefault → 標 passive,不拖累捲動
+    }finally{__P.x(__pi)}}, { passive: true, capture: true });   // 不 preventDefault → 標 passive,不拖累捲動
 
-    document.addEventListener('touchmove', function (e) {
+    document.addEventListener('touchmove', function (e) {var __pi=__P.e(6699);try{
         if (!timer) return;
         var t = e.touches && e.touches[0];
         if (!t) return;
         if (Math.abs(t.clientX - sx) > LP_MOVE_TOL || Math.abs(t.clientY - sy) > LP_MOVE_TOL) clearTimer();
-    }, { passive: true, capture: true });
+    }finally{__P.x(__pi)}}, { passive: true, capture: true });
 
     document.addEventListener('touchend', clearTimer, { passive: true, capture: true });
     document.addEventListener('touchcancel', clearTimer, { passive: true, capture: true });
@@ -220,22 +220,22 @@
     //    scroll 事件),那不是玩家在捲 —— 無條件清掉會讓長按看說明在戰鬥中隨機失敗(玩家回報
     //    「有時候按了沒反應」)。手指真的移動有 touchmove 會擋,這裡只在「捲的那個容器就包著
     //    你按住的東西」時才取消(＝手指底下的東西真的位移了)。
-    document.addEventListener('scroll', function (e) {
+    document.addEventListener('scroll', function (e) {var __pi=__P.e(6700);try{
         if (timer && pressEl && e.target && e.target.contains && e.target.contains(pressEl)) clearTimer();
         if (shown && tipVisible()) hideTip();
         if (titleShown) hideTitle();
-    }, { passive: true, capture: true });
+    }finally{__P.x(__pi)}}, { passive: true, capture: true });
 
     // 🚨 長按已顯示資料 → 攔掉隨後那組滑鼠事件(見檔頭)。capture 階段掛在 document,
     //    才擋得住格子上 inline 的 onclick(事件根本到不了目標)。
-    function guard(e) {
+    function guard(e) {var __pi=__P.e(6701);try{
         if (!guardUntil) return;
         if (Date.now() > guardUntil) { guardUntil = 0; return; }
         if (e.type === 'click') guardUntil = 0;   // 一次點擊只擋一次,之後恢復正常
         e.preventDefault();
         e.stopPropagation();
         if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    }
+    }finally{__P.x(__pi)}}
     document.addEventListener('mousedown', guard, true);
     document.addEventListener('mouseup', guard, true);
     document.addEventListener('click', guard, true);
@@ -244,11 +244,11 @@
     //    iOS 的分享選單)。CSS 的 -webkit-touch-callout 只有 iOS 吃,Android 一定要攔 contextmenu。
     //    只攔「我們真的會顯示說明」的那些元素,其餘(例如想長按複製文字)完全不動。
     //    本檔在非觸控裝置已提早 return,所以桌機的右鍵選單不受影響。
-    document.addEventListener('contextmenu', function (e) {
+    document.addEventListener('contextmenu', function (e) {var __pi=__P.e(6702);try{
         if (!e.target || !e.target.closest) return;
         if (e.target.closest(HOST_SEL + ',[title]')) e.preventDefault();
-    }, true);
+    }finally{__P.x(__pi)}}, true);
 
     injectCSS();
     console.log('[AFK-touchtip] hooks OK — 長按 .tip-host 顯示原版資料框、長按帶 title 的元素顯示其說明(倉庫清單除外,由 afk-warehouse 自理)。');
-})();
+}finally{__P.x(__pi)}})();

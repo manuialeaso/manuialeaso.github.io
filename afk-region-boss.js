@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-region-boss.js — 地區霸主（玩家 2026-10-30：「每個地區有自己的地區特殊王，打倒會掉落道具」）
  *
  *   15 個地區各有一名霸主（銀騎士村、妖精森林、說話之島、燃柳村、古魯丁、肯特、風木、海音、奇岩、龍之谷、威頓、歐瑞、亞丁、傲慢之塔、拉斯塔巴德）。
@@ -17,15 +17,15 @@
  *   外掛開關 regionboss（預設開）。
  * ========================================================================== */
 (function () {
-  'use strict';
-  (function () {   // 世界事件狀態列：多個倒數改成上下排，不擠壓「冒險地圖」標題（玩家 2026-10-30 13:49）
+  'use strict';var __pi=__P.e(10541);try{
+  (function () {var __pi=__P.e(10496);try{   // 世界事件狀態列：多個倒數改成上下排，不擠壓「冒險地圖」標題（玩家 2026-10-30 13:49）
     if (document.getElementById('afk-ev-badges-css')) return;
     var st = document.createElement('style'); st.id = 'afk-ev-badges-css';
     st.textContent = '#afk-ev-badges{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.2;white-space:nowrap;font-size:13px;min-width:0}'
       + '#afk-ev-badges>span{margin-left:0!important}#afk-ev-badges:empty{display:none}'
       + '#map-view-panel>.panel-header>span:first-child{white-space:nowrap;min-width:0}';
     (document.head || document.documentElement).appendChild(st);
-  })();
+  }finally{__P.x(__pi)}})();
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore;
   if (T && T.register) T.register({ id: 'regionboss', name: '地區霸主', group: '遊戲內容',
     desc: '每個地區有自己的霸主：在該地區的野外與地監每次出怪 1% 現身（同地區 30 分鐘一次），守在原地 5 分鐘，打倒得寶箱與霸主的證明' });
@@ -33,13 +33,13 @@
   if (!L || typeof DB === 'undefined' || !DB.mobs || typeof MAP_REGIONS === 'undefined') return;
 
   var RATE = 0.01, CD_MS = 30 * 60 * 1000, GAP_MS = 5 * 60 * 1000, DUR = 3000, LV_MIN = 15, REF = 65;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10497);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(10498);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var esc = L.esc, sys = L.sys, clog = L.clog;
-  var IC = function (p) { return 'assets/icons/' + p + '.png'; };
-  var mobIdByName = function (n) { for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n && !DB.mobs[k].boss) return k; return null; };
-  var protoOf = function (n) { var hit = null; for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n) { hit = k; if (!DB.mobs[k].afkTtmi) break; } return hit; };
+  var IC = function (p) {var __pi=__P.e(10499);try{ return 'assets/icons/' + p + '.png'; }finally{__P.x(__pi)}};
+  var mobIdByName = function (n) {var __pi=__P.e(10500);try{ for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n && !DB.mobs[k].boss) return k; return null; }finally{__P.x(__pi)}};
+  var protoOf = function (n) {var __pi=__P.e(10501);try{ var hit = null; for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n) { hit = k; if (!DB.mobs[k].afkTtmi) break; } return hit; }finally{__P.x(__pi)}};
 
   // ── 十五名霸主（mech：summon／enrage／quake／regen／shieldM／shieldP）──
   var R = [
@@ -80,26 +80,26 @@
   var regionLabel = {}; MAP_REGIONS.forEach(function (x) { regionLabel[x.key] = x.label; });
   var BY = {}, TTMI = {};
   try { ((W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items) || []).forEach(function (id) { TTMI[id] = 1; }); } catch (e) {}
-  R.forEach(function (b) {
+  R.forEach(function (b) {var __pi=__P.e(10503);try{
     b.id = 'afk_rb_' + b.r; b.label = regionLabel[b.r] || b.r; b.trophyId = 'afk_rb_tr_' + b.r;
     var pk = protoOf(b.proto), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
     ['n', 'afkTtmi', 'hard', 'img', 'boss', 'mag', 'mag2', 'mag3'].forEach(function (k) { delete base[k]; });
     L.addMob(b.id, Object.assign(base, { s: 'L', beh: '主動', lv: REF }, { n: b.n, boss: true, race: b.race, e: b.e, hp: 30000, ac: -65, mr: 90, exp: 5000, goldMin: 3000, goldMax: 7000,
       atkSpd: 1.6, dmg: [3, 40], db: 40, hit: 80, afkRb: b.r,
       mag: { skn: b.n.split(' ').pop() + '的重擊', cd: 70, chance: 0.4, dmg: [4, 60], db: 80, ele: b.e === 'none' ? 'none' : b.e, alwaysHit: true } }), b.proto);
-    try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[b.n] && MOB_DROPS[b.proto]) MOB_DROPS[b.n] = MOB_DROPS[b.proto].filter(function (x) { return !TTMI[x[0]] && !(DB.items[x[0]] && DB.items[x[0]].questItem); }).map(function (x) { return x.slice(); }); } catch (e) {}   // 只抄原作掉落（材料工坊等外掛道具有自己的掉落規則）
+    try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[b.n] && MOB_DROPS[b.proto]) MOB_DROPS[b.n] = MOB_DROPS[b.proto].filter(function (x) {var __pi=__P.e(10502);try{ return !TTMI[x[0]] && !(DB.items[x[0]] && DB.items[x[0]].questItem); }finally{__P.x(__pi)}}).map(function (x) { return x.slice(); }); } catch (e) {}   // 只抄原作掉落（材料工坊等外掛道具有自己的掉落規則）
     L.addItem(b.trophyId, { n: b.trophy, type: 'misc', c: 'text-amber-200', img: IC(b.ti), p: 2000, afkRbTrophy: b.r,
       d: b.label + '的霸主「' + b.n + '」留下的證明。' + b.lore + '（特殊收藏：地區霸主）' });
     BY[b.r] = b;
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 寶箱 ──
   var BOX = 'afk_rb_box';
   L.addItem(BOX, { n: '地區霸主的寶箱', type: 'misc', eff: 'afk_rb_box', c: 'text-amber-300', img: IC('items/戰士的印記(亡命之徒)'), p: 0, afkRbBox: true,   /* eff：道具視窗才會出現「使用」按鈕（2026-10-30 修） */
     d: '打倒地區霸主得到的寶箱。打開隨機得到：魔法結晶體 20～40（55%）、金幣（霸主等級×1,000，10%）、祝福的 對盔甲施法的卷軸（20%）、祝福的 對武器施法的卷軸（10%）、龍之鑽石 ×3（5%）。' });
-  var CRYSTAL = function () { try { return W.AFK_TTMI_ITEMS.resolve(7102); } catch (e) { return null; } };
-  var rint = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
-  var openBox = function (it) {
+  var CRYSTAL = function () {var __pi=__P.e(10504);try{ try { return W.AFK_TTMI_ITEMS.resolve(7102); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var rint = function (a, b) {var __pi=__P.e(10505);try{ return a + Math.floor(Math.random() * (b - a + 1)); }finally{__P.x(__pi)}};
+  var openBox = function (it) {var __pi=__P.e(10506);try{
     var p = P(); if (!p || !it) return;
     if ((Number(it.cnt) || 1) > 1) it.cnt = (Number(it.cnt) || 1) - 1; else p.inv.splice(p.inv.indexOf(it), 1);
     var r = Math.random(), got = '', lv = Number(it.rbLv) || Number(p.lv) || 30;
@@ -110,20 +110,20 @@
     else { var ok = false; try { ok = !!(W.pandoraAdjustSharedDiamonds(3) || {}).ok; } catch (e) {} if (ok) got = '龍之鑽石 ×3'; else { gainItem('scroll_weapon_b', 1, true, true); got = DB.items.scroll_weapon_b.n; } }
     sys('<span class="text-amber-300">打開地區霸主的寶箱：' + got + '</span>');
     try { renderTabs(); updateUI(); saveGame(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (uid) {
+    W.useItem = function (uid) {var __pi=__P.e(10507);try{
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; });
       if (it && it.id === BOX && !it.lock) { openBox(it); try { var left = p.inv.find(function (x) { return x.uid === uid; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       return oUse.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 地圖、等級 ──
-  var catOf = function (id) { if (typeof MAP_CATEGORIES === 'undefined') return null; for (var k in MAP_CATEGORIES) if ((MAP_CATEGORIES[k] || []).some(function (m) { return m.v === id; })) return k; return null; };
+  var catOf = function (id) {var __pi=__P.e(10508);try{ if (typeof MAP_CATEGORIES === 'undefined') return null; for (var k in MAP_CATEGORIES) if ((MAP_CATEGORIES[k] || []).some(function (m) { return m.v === id; })) return k; return null; }finally{__P.x(__pi)}};
   var NO = { training: 1, dream_island: 1, barlog_room: 1, town_pride: 1 };
-  var okMap = function (id) {
+  var okMap = function (id) {var __pi=__P.e(10509);try{
     if (W.__afkKurtHunt && W.__afkKurtHunt.okMap) return W.__afkKurtHunt.okMap(id);
     if (!id || id === 'rift_battle' || NO[id] || /^afk_|^dom_tower|^town_/.test(id)) return false;
     var c = catOf(id); if (c !== 'wild' && c !== 'dungeon' && c !== 'tower' && c !== 'pirate_island') return false;
@@ -133,42 +133,42 @@
     if ((W.__afkNoOfflineMaps || []).indexOf(id) >= 0) return false;
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(id)) return false; } catch (e) {}
     return !!(DB.maps[id] && DB.maps[id].length);
-  };
-  var regionOf = function (id) { try { var al = typeof W.__afkRbRegionOf === 'function' ? W.__afkRbRegionOf(id, Object.keys(BY)) : null; if (al && BY[al]) return al; var k = typeof mapRegionOf === 'function' ? mapRegionOf(id) : null; return k && BY[k] ? k : null; } catch (e) { return null; } };   // 時光屋（afk-timeroom）：隨機挑一個地區的霸主
-  var mapLv = function (id) { var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.round(ls.reduce(function (a, b) { return a + b; }, 0) / ls.length) : 1; };
-  var levelFor = function (id) { return Math.max(18, Math.min(120, mapLv(id) + 5)); };
-  var scale = function (base, Lv, hpMult) {
+  }finally{__P.x(__pi)}};
+  var regionOf = function (id) {var __pi=__P.e(10510);try{ try { var al = typeof W.__afkRbRegionOf === 'function' ? W.__afkRbRegionOf(id, Object.keys(BY)) : null; if (al && BY[al]) return al; var k = typeof mapRegionOf === 'function' ? mapRegionOf(id) : null; return k && BY[k] ? k : null; } catch (e) { return null; } }finally{__P.x(__pi)}};   // 時光屋（afk-timeroom）：隨機挑一個地區的霸主
+  var mapLv = function (id) {var __pi=__P.e(10511);try{ var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.round(ls.reduce(function (a, b) { return a + b; }, 0) / ls.length) : 1; }finally{__P.x(__pi)}};
+  var levelFor = function (id) {var __pi=__P.e(10512);try{ return Math.max(18, Math.min(120, mapLv(id) + 5)); }finally{__P.x(__pi)}};
+  var scale = function (base, Lv, hpMult) {var __pi=__P.e(10514);try{
     var k = Lv / REF, m = JSON.parse(JSON.stringify(base));
     m.lv = Lv; m.hp = Math.max(1, Math.round(base.hp * Math.pow(k, 2.5) * (hpMult || 1)));
     if (Array.isArray(base.dmg)) m.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k))];
     m.db = Math.max(0, Math.round((base.db || 0) * Math.pow(k, 1.3))); m.hit = Math.round((base.hit || 0) * k); m.ac = Math.round((base.ac || 0) * k); m.mr = Math.round((base.mr || 0) * k);
-    ['mag', 'mag2'].forEach(function (f) { var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } });
+    ['mag', 'mag2'].forEach(function (f) {var __pi=__P.e(10513);try{ var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } }finally{__P.x(__pi)}});
     m.exp = Math.round((base.exp || 0) * k * k * 3); m.goldMin = Math.round((base.goldMin || 0) * k * 3); m.goldMax = Math.round((base.goldMax || 0) * k * 3);
     return m;
-  };
-  var allyCount = function () { var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; };
+  }finally{__P.x(__pi)}};
+  var allyCount = function () {var __pi=__P.e(10515);try{ var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; }finally{__P.x(__pi)}};
 
   // ── 狀態（冷卻、紀錄存在角色上）──
   var act = null;
-  var store = function () { var p = P(); if (!p) return { cd: {}, gap: 0, stats: {} }; if (!p.afkRb || typeof p.afkRb !== 'object') p.afkRb = { cd: {}, gap: 0, stats: {} }; p.afkRb.cd = p.afkRb.cd || {}; p.afkRb.stats = p.afkRb.stats || {}; return p.afkRb; };
-  var stat = function (r) { var s = store().stats; return s[r] || (s[r] = { met: 0, kills: 0, first: 0 }); };
-  var busy = function () {
+  var store = function () {var __pi=__P.e(10516);try{ var p = P(); if (!p) return { cd: {}, gap: 0, stats: {} }; if (!p.afkRb || typeof p.afkRb !== 'object') p.afkRb = { cd: {}, gap: 0, stats: {} }; p.afkRb.cd = p.afkRb.cd || {}; p.afkRb.stats = p.afkRb.stats || {}; return p.afkRb; }finally{__P.x(__pi)}};
+  var stat = function (r) {var __pi=__P.e(10517);try{ var s = store().stats; return s[r] || (s[r] = { met: 0, kills: 0, first: 0 }); }finally{__P.x(__pi)}};
+  var busy = function () {var __pi=__P.e(10518);try{
     try { if (W.__afkWorldEvents && W.__afkWorldEvents.active && W.__afkWorldEvents.active()) return true; } catch (e) {}
     try { if (W.__afkKurtHunt && W.__afkKurtHunt.hunt && W.__afkKurtHunt.hunt()) return true; } catch (e) {}
     try { if (W.__afkGhostShip && W.__afkGhostShip.run && W.__afkGhostShip.run()) return true; } catch (e) {}
     try { if (typeof W.__afkOfflineNow === 'function' && W.__afkOfflineNow()) return true; } catch (e) {}
     return false;
-  };
-  var canTrigger = function (mapId) {
+  }finally{__P.x(__pi)}};
+  var canTrigger = function (mapId) {var __pi=__P.e(10519);try{
     var p = P(); if (!p || act || p.dead || (Number(p.lv) || 0) < LV_MIN || busy()) return null;
     if (p.sherineWorld && !p.sherineMad && !p.classicMode) return null;   // 11-19（Ping）：一般席琳模式沒有地區霸主、世界事件（瘋狂席琳、夢域鏡、次元照舊）
     if (!okMap(mapId)) return null;
     var r = regionOf(mapId); if (!r) return null;
     var s = store(); if (Date.now() < (Number(s.gap) || 0) || Date.now() < (Number(s.cd[r]) || 0)) return null;
     return r;
-  };
-  var onField = function (role) { return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) { var m = x[0]; return m && act && m._afkRb === act.r && !m._dead && m.curHp > 0 && (role === 'boss' ? m._rbBoss : role === 'minion' ? m._rbMinion : true); }); };
-  var badge = function () {
+  }finally{__P.x(__pi)}};
+  var onField = function (role) {var __pi=__P.e(10521);try{ return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) {var __pi=__P.e(10520);try{ var m = x[0]; return m && act && m._afkRb === act.r && !m._dead && m.curHp > 0 && (role === 'boss' ? m._rbBoss : role === 'minion' ? m._rbMinion : true); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var badge = function () {var __pi=__P.e(10522);try{
     try {
       var el = document.getElementById('afk-rb-badge');
       if (!act) { if (el) el.remove(); return; }
@@ -178,8 +178,8 @@
       var s = Math.max(0, Math.ceil(act.left / 10)), mm = Math.floor(s / 60), ss = s % 60;
       var tx = '👑 ' + BY[act.r].label + '霸主 ' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss; if (el.textContent !== tx) el.textContent = tx;
     } catch (e) {}
-  };
-  var start = function (r, idx) {
+  }finally{__P.x(__pi)}};
+  var start = function (r, idx) {var __pi=__P.e(10524);try{
     var b = BY[r], cur = mapState.current, Lv = levelFor(cur), p = P();
     var m = scale(DB.mobs[b.id], Lv, 1 + 0.15 * allyCount());
     var mob = L.boss.place(idx, m, { mobId: b.id, _afkRb: r, _rbBoss: true, _rbL: Lv });
@@ -188,10 +188,10 @@
     var DBS = W.__afkDreamBoss, swarm = 0;
     try {
       if (DBS && DBS.on && DBS.on() && Math.random() < DBS.SWARM) {
-        (mapState.mobs || []).forEach(function (o, j) {
+        (mapState.mobs || []).forEach(function (o, j) {var __pi=__P.e(10523);try{
           if (j === idx || (o && !o._dead && (o.boss || o._afkFinal))) return;
           if (L.boss.place(j, scale(DB.mobs[b.id], Lv, 1 + 0.15 * allyCount()), { mobId: b.id, _afkRb: r, _rbBoss: true, _rbL: Lv, _rbSwarmCopy: true })) swarm++;
-        });
+        }finally{__P.x(__pi)}});
         if (swarm) mob._rbSwarm = swarm;
       }
     } catch (e) { console.warn('[AFK-region-boss] swarm', e); }
@@ -203,35 +203,35 @@
     if (swarm) sys('<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 8px #000">👑 霸主群！場上 ' + (swarm + 1) + ' 隻都是「' + esc(b.n) + '」！</span>');
     badge();
     return true;
-  };
-  var end = function (why) {
+  }finally{__P.x(__pi)}};
+  var end = function (why) {var __pi=__P.e(10526);try{
     if (!act) return;
     var b = BY[act.r];
-    onField().forEach(function (x) { if (why !== 'kill' || !x[0]._rbBoss) mapState.mobs[x[1]] = null; });
+    onField().forEach(function (x) {var __pi=__P.e(10525);try{ if (why !== 'kill' || !x[0]._rbBoss) mapState.mobs[x[1]] = null; }finally{__P.x(__pi)}});
     try { if (!S().ff) renderMobs(); } catch (e) {}
     if (why === 'leave') sys('<span style="color:#fcd34d">👑 ' + esc(b.n) + ' 回到了巢穴。</span>');
     else if (why === 'time') sys('<span style="color:#fcd34d">👑 ' + esc(b.n) + ' 不再理會你們，回到了巢穴。</span>');
     else if (why === 'kill') sys('<span class="font-bold" style="color:#fcd34d">👑 ' + esc(b.label) + '的霸主「' + esc(b.n) + '」倒下了！</span>');
     store().gap = Date.now() + GAP_MS;
     act = null; badge();
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10527);try{
       var r = oSpawn.apply(this, arguments);
       try {
         var m = mapState.mobs && mapState.mobs[idx];
         if (m && !m.boss && !m._afkWe && !m._afkKurt && !m._afkRb && !act) { var rg = canTrigger(mapState.current); if (rg && Math.random() < (typeof W.__afkEventRateMult === 'function' ? (Number(W.__afkEventRateMult(mapState.current)) || 1) : 1) * RATE + (typeof W.__afkRbRateAdd === 'function' ? (Number(W.__afkRbRateAdd(rg)) || 0) : 0)) start(rg, idx); }   /* 村長系統：聲望懸殊加出現率（afk-village） */   // 先看條件再擲骰（不在可出現的地圖就不消耗亂數）
       } catch (e) { console.warn('[AFK-region-boss] spawn', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 招式 ──
   // 11-17（Ping）：地區霸主的招式只在夢域鏡以上（次元裂縫開著時夢域鏡也開著）
-  var dreamUp = function () { try { return !!((W.__afkDreamHell && W.__afkDreamHell.on && W.__afkDreamHell.on()) || (W.__afkDimRiftOn && W.__afkDimRiftOn())); } catch (e) { return false; } };
-  var has = function (k) { if (!dreamUp()) return false; return BY[act.r].mech.indexOf(k) >= 0; };
-  var skills = function (m) {
+  var dreamUp = function () {var __pi=__P.e(10528);try{ try { return !!((W.__afkDreamHell && W.__afkDreamHell.on && W.__afkDreamHell.on()) || (W.__afkDimRiftOn && W.__afkDimRiftOn())); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var has = function (k) {var __pi=__P.e(10529);try{ if (!dreamUp()) return false; return BY[act.r].mech.indexOf(k) >= 0; }finally{__P.x(__pi)}};
+  var skills = function (m) {var __pi=__P.e(10531);try{
     var t = tk(), b = BY[act.r];
     if (L.boss.halted(m)) { ['summonAt', 'quakeAt', 'regenAt', 'shieldAt'].forEach(function (k) { act[k]++; }); return; }
     if (has('enrage') && !act.enraged && m.curHp <= m.hp * 0.3) {
@@ -245,7 +245,7 @@
     }
     if (has('quake') && t >= act.quakeAt) {
       act.quakeAt = t + 300;
-      L.boss.party().forEach(function (x) { if (!x || x.dead || x._downed) return; var mx = x === P() ? (x.mhp || 1) : (x.mhp || x.curHp || 1); L.boss.hurt(x, mx * 0.06, true, m); });
+      L.boss.party().forEach(function (x) {var __pi=__P.e(10530);try{ if (!x || x.dead || x._downed) return; var mx = x === P() ? (x.mhp || 1) : (x.mhp || x.curHp || 1); L.boss.hurt(x, mx * 0.06, true, m); }finally{__P.x(__pi)}});
       clog('<span class="font-bold" style="color:#fb923c">【震地】</span>' + esc(m.n) + ' 重重踏地——全隊受到最大 HP 6% 的傷害。');
     }
     if (has('regen') && t >= act.regenAt) { act.regenAt = t + 100; if (m.curHp < m.hp) m.curHp = Math.min(m.hp, m.curHp + Math.ceil(m.hp * 0.02)); }
@@ -255,8 +255,8 @@
       m._reflectWall = { kind: magic ? 'magic' : 'phys', until: t + 60, block: true, afkRb: true };
       clog('<span class="font-bold" style="color:#a78bfa">【' + MECH_N[k] + '】</span>' + esc(m.n) + ' 張開了' + MECH_N[k] + '——6 秒內' + (magic ? '魔法' : '物理') + '傷害無效' + (magic ? '（幻術士的粉碎能量可以打破）' : '（妖精的污濁之水可以沖散）') + '。');
     }
-  };
-  var step = function () {
+  }finally{__P.x(__pi)}};
+  var step = function () {var __pi=__P.e(10532);try{
     if (!act) return;
     var p = P(); if (!p) return;
     if (mapState.current !== act.map) { end('leave'); return; }
@@ -266,27 +266,27 @@
     if (act.left <= 0) { end('time'); return; }
     skills(bb[0]);
     if (tk() % 10 === 0) badge();
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-region-boss] tick', e); } } return r; };
+    W.tick = function () {var __pi=__P.e(10533);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-region-boss] tick', e); } } return r; }finally{__P.x(__pi)}};
   }
   // 狂暴：造成的傷害 ×1.3
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return mob && mob._rbEnraged && mob._afkRb ? 1.3 : 1; });
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(10534);try{ return mob && mob._rbEnraged && mob._afkRb ? 1.3 : 1; }finally{__P.x(__pi)}});
   // 屏障的戰鬥訊息改成「霸主的屏障」（核心 block 訊息寫死成「恐怖的面貌」）
   if (typeof W.reflectWallOnDamage === 'function') {
     var oRW = W.reflectWallOnDamage;
-    W.reflectWallOnDamage = function (mob) {
+    W.reflectWallOnDamage = function (mob) {var __pi=__P.e(10536);try{
       var w = mob && mob._reflectWall; if (!w || !w.afkRb || typeof W.logCombat !== 'function') return oRW.apply(this, arguments);
       var oLog = W.logCombat;
-      W.logCombat = function (h, c) { return oLog.call(this, String(h).replace('【恐怖的面貌】', '【霸主的屏障】'), c); };
+      W.logCombat = function (h, c) {var __pi=__P.e(10535);try{ return oLog.call(this, String(h).replace('【恐怖的面貌】', '【霸主的屏障】'), c); }finally{__P.x(__pi)}};
       try { return oRW.apply(this, arguments); } finally { W.logCombat = oLog; }
-    };
+    }finally{__P.x(__pi)}};
   }
   // 擊殺
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(10537);try{
       var m = mapState.mobs ? mapState.mobs[idx] : null, r = oKill.apply(this, arguments);
       try {
         if (m && m._dead && m._rbBoss && !m._rbPaid && act && m._afkRb === act.r) {
@@ -303,22 +303,22 @@
         }
       } catch (e) { console.warn('[AFK-region-boss] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 11-19（Ping）：一般席琳模式碰到王的機率下降（隨機遇到頭目 ×0.5）；傳送控制戒指／瞬移找王（forceBoss）不受影響
   var PLAIN_SHERINE_BOSS = 0.5;
-  (function () {
+  (function () {var __pi=__P.e(10539);try{
     var prev = W.__afkBossChanceAdj;
-    W.__afkBossChanceAdj = function (c) {
+    W.__afkBossChanceAdj = function (c) {var __pi=__P.e(10538);try{
       if (typeof prev === 'function') c = prev(c);
       var p = P();
       if (p && p.sherineWorld && !p.sherineMad && !p.classicMode) c = c * PLAIN_SHERINE_BOSS;
       return c;
-    };
-  })();
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}})();
   W.__afkRegionBoss = { PLAIN_SHERINE_BOSS: PLAIN_SHERINE_BOSS, LIST: R, BY: BY, RATE: RATE, CD_MS: CD_MS, GAP_MS: GAP_MS, DUR: DUR, LV_MIN: LV_MIN, BOX: BOX, MECH_N: MECH_N, MECH_D: MECH_D,
     active: function () { return act; }, canTrigger: canTrigger, regionOf: regionOf, okMap: okMap, levelFor: levelFor, stats: stat, store: store, step: step, end: end, openBox: openBox,
-    start: function (r) { var ms = mapState.mobs || [], i; for (i = 0; i < ms.length; i++) if (!ms[i] || ms[i]._dead) break; if (i >= ms.length) for (i = 0; i < ms.length; i++) if (ms[i] && !ms[i].boss) break; if (i >= ms.length) return false; return start(r || regionOf(mapState.current), i); } };
+    start: function (r) {var __pi=__P.e(10540);try{ var ms = mapState.mobs || [], i; for (i = 0; i < ms.length; i++) if (!ms[i] || ms[i]._dead) break; if (i >= ms.length) for (i = 0; i < ms.length; i++) if (ms[i] && !ms[i].boss) break; if (i >= ms.length) return false; return start(r || regionOf(mapState.current), i); }finally{__P.x(__pi)}} };
   try { console.log('[AFK-region-boss] 已載入：地區霸主 ' + R.length + ' 名'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

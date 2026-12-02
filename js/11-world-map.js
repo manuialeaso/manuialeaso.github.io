@@ -1,4 +1,4 @@
-// ===== 地圖分類選單（村莊／野外／地監／特殊） =====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 地圖分類選單（村莊／野外／地監／特殊） =====
 const MAP_CATEGORIES = {
     village: [
         {v:'town_silver_knight',t:'銀騎士村'}, {v:'town_elf',t:'妖精森林'}, {v:'town_talking',t:'說話之島'},
@@ -161,9 +161,9 @@ const MAP_REGIONS = [
     ]}
 ];
 // 由地圖 v 找回 MAP_CATEGORIES 的原始定義（顏色/進入條件/原名）
-function mapEntryOf(v) { for (let c in MAP_CATEGORIES) { let e = MAP_CATEGORIES[c].find(x => x.v === v); if (e) return e; } return null; }
+function mapEntryOf(v) {var __pi=__P.e(1479);try{ for (let c in MAP_CATEGORIES) { let e = MAP_CATEGORIES[c].find(x => x.v === v); if (e) return e; } return null; }finally{__P.x(__pi)}}
 // 地圖 v 屬於哪個「地區」下拉分類（特例：攻城動態、攻城獲勝城堡歸所屬地區、傲慢之塔攀登樓層、時空裂痕戰場）
-function mapRegionOf(v) {
+function mapRegionOf(v) {var __pi=__P.e(1480);try{
     if (SIEGE_OUTER_INNER.includes(v)) return 'siege';
     if (CASTLE_EXTRA.includes(v)) return 'windwood';   // 🏰 風木地監→風木地區（攻城獲勝後開放）
     for (let _ck in SIEGE_CITY) { if (SIEGE_CITY[_ck].castle === v) return _ck; }   // 🏰 攻城獲勝城堡→所屬地區(地區 key 與 SIEGE_CITY key 同名：kent/windwood/heine)
@@ -171,21 +171,21 @@ function mapRegionOf(v) {
     if (v === 'rift_battle') return 'rift';   // 🌀 時空裂痕戰場歸入時空裂痕
     for (let r of MAP_REGIONS) { if (r.maps.some(m => m.v === v)) return r.key; }
     return null;
-}
+}finally{__P.x(__pi)}}
 // 某地區下拉應顯示的地圖清單（攻城動態另接；其餘由 MAP_REGIONS 取 v、自 MAP_CATEGORIES 解析顏色/條件、以地區自訂名覆寫顯示）
-function regionMapList(rk) {
+function regionMapList(rk) {var __pi=__P.e(1482);try{
     if (rk === 'siege') return getSiegeAreas();
     let reg = MAP_REGIONS.find(r => r.key === rk); if (!reg) return [];
-    let out = reg.maps.map(m => { let ce = mapEntryOf(m.v) || {}; return Object.assign({}, ce, { v: m.v, t: m.t || ce.t || m.v }); });
+    let out = reg.maps.map(m => {var __pi=__P.e(1481);try{ let ce = mapEntryOf(m.v) || {}; return Object.assign({}, ce, { v: m.v, t: m.t || ce.t || m.v }); }finally{__P.x(__pi)}});
     // 🏰 攻城獲勝城堡：依位置注入所屬地區（取代舊「城堡」分類）。getCastleAreas 自帶 siegeVictoryActive 時效守衛、只回傳當前獲勝城池(風木另含風木地監)
     if (reg.castleCity && siegeVictoryActive() && victoryCityCfg().key === reg.castleCity) {
         let _at = reg.castleAt || 0;
         out = out.slice(0, _at).concat(getCastleAreas(), out.slice(_at));
     }
     return out.filter(m => !m.requiresDimRift || window.TwistedSpace?.open());
-}
+}finally{__P.x(__pi)}}
 // 地區在目前模式下是否有可見地圖（經典模式隱藏整個只剩席琳神殿的地區，避免空分類）
-function regionHasVisible(rk) { return regionMapList(rk).some(m => !(m.classicHide && player.classicMode)); }
+function regionHasVisible(rk) {var __pi=__P.e(1483);try{ return regionMapList(rk).some(m => !(m.classicHide && player.classicMode)); }finally{__P.x(__pi)}}
 // ===== 🔧 攻城城池設定（肯特城／風木城；機制相同，僅城門/守護塔/地圖/城堡不同）=====
 const SIEGE_CITY = {
     kent:     { key:'kent',     name:'肯特城', outer:'kent_outer', outerName:'肯特外門區', inner:'kent_inner', innerName:'肯特內城', castle:'town_kent_castle',     castleName:'肯特城', gate:'肯特城門', tower:'肯特守護塔' },
@@ -196,15 +196,15 @@ const SIEGE_CITY = {
 // 宣戰與勝敗結算再由事件刷新；補跑及一般戰鬥不再定時解壓、解析血盟共用資料。
 let _castleOwnerCache = { playerRef:null, mode:null, ready:false, city:null };
 let _castleOwnerChannel = null;
-function _castleOwnerContext() {
+function _castleOwnerContext() {var __pi=__P.e(1484);try{
     let p = (typeof player !== 'undefined') ? player : null;
     return { playerRef:p, mode:p && p.classicMode ? 'classic' : 'normal' };
-}
-function _castleOwnerCacheReady() {
+}finally{__P.x(__pi)}}
+function _castleOwnerCacheReady() {var __pi=__P.e(1485);try{
     let ctx = _castleOwnerContext();
     return _castleOwnerCache.ready && _castleOwnerCache.playerRef === ctx.playerRef && _castleOwnerCache.mode === ctx.mode;
-}
-function _castleOwnerApply(city) {
+}finally{__P.x(__pi)}}
+function _castleOwnerApply(city) {var __pi=__P.e(1486);try{
     city = SIEGE_CITY[city] ? city : null;
     // 🏰 v3.7.96 城堡歸屬變動 → 護衛實體立即失效（名冊由 castleGuardRosterActive 動態驗證·此處只清戰場暫存）
     if (typeof player !== 'undefined' && player && player.guardsV2 && player.guardsV2.length) {
@@ -212,18 +212,18 @@ function _castleOwnerApply(city) {
         if (!r || r.city !== city) player.guardsV2 = [];
     }
     return city;
-}
-function castleOwnerCity(force) {
+}finally{__P.x(__pi)}}
+function castleOwnerCity(force) {var __pi=__P.e(1487);try{
     let ctx = _castleOwnerContext();
     if (!force && _castleOwnerCacheReady()) return _castleOwnerCache.city;
     let city = (ctx.playerRef && typeof clanGetCastleCity === 'function') ? clanGetCastleCity(ctx.playerRef) : null;
     _castleOwnerCache = { playerRef:ctx.playerRef, mode:ctx.mode, ready:true, city:_castleOwnerApply(city) };
     return _castleOwnerCache.city;
-}
-function ownsCastle(city) {
+}finally{__P.x(__pi)}}
+function ownsCastle(city) {var __pi=__P.e(1488);try{
     return !!city && (window.__afkCastleWar ? window.__afkCastleWar.held().includes(city) : castleOwnerCity()===city);
-}
-function rememberCastleOwnerCity(city, broadcast) {
+}finally{__P.x(__pi)}}
+function rememberCastleOwnerCity(city, broadcast) {var __pi=__P.e(1489);try{
     let ctx = _castleOwnerContext();
     _castleOwnerCache = {
         playerRef:ctx.playerRef,
@@ -235,63 +235,63 @@ function rememberCastleOwnerCity(city, broadcast) {
         try { _castleOwnerChannel.postMessage({ type:'castle-owner', mode:ctx.mode, city:_castleOwnerCache.city }); } catch (e) {}
     }
     return _castleOwnerCache.city;
-}
+}finally{__P.x(__pi)}}
 try {
     if (typeof BroadcastChannel === 'function') {
         _castleOwnerChannel = new BroadcastChannel('fb5-castle-owner-v1');
-        _castleOwnerChannel.onmessage = function(ev) {
+        _castleOwnerChannel.onmessage = function(ev) {var __pi=__P.e(1490);try{
             let data = ev && ev.data, ctx = _castleOwnerContext();
             if (!data || data.type !== 'castle-owner' || data.mode !== ctx.mode) return;
             rememberCastleOwnerCity(data.city, false);
-        };
+        }finally{__P.x(__pi)}};
     }
 } catch (e) { _castleOwnerChannel = null; }
-function siegeCityCfg() { return SIEGE_CITY[(player.siege && player.siege.city) || 'kent']; }   // 進行中攻城的城池
-function victoryCityCfg() {
+function siegeCityCfg() {var __pi=__P.e(1491);try{ return SIEGE_CITY[(player.siege && player.siege.city) || 'kent']; }finally{__P.x(__pi)}}   // 進行中攻城的城池
+function victoryCityCfg() {var __pi=__P.e(1492);try{
     let city = castleOwnerCity();
     return SIEGE_CITY[city] || SIEGE_CITY.kent;
-}   // 血盟同模式共用的永久城堡
+}finally{__P.x(__pi)}}   // 血盟同模式共用的永久城堡
 const SIEGE_OUTER_INNER = ['kent_outer', 'kent_inner', 'ww_outer', 'ww_inner', 'heine_outer', 'heine_inner'];
 const SIEGE_CASTLES = ['town_kent_castle', 'town_windwood_castle', 'town_heine_castle'];
 
 // 🏰 城堡護衛 v2（可招募協同角色·死亡30秒復活·血盟共用名冊）已移至 js/31-castle-guards.js（舊「承擔10%傷害」制 v3.7.96 移除）。
 const CASTLE_EXTRA = ['windwood_dungeon'];   // 🔧 風木地監歸入「城堡」分類（隨風木城一起，攻城獲勝後開放）
 // 🔧 城堡分類清單：依獲勝城池組成。肯特城＝僅肯特城；風木城＝風木城（安全）＋風木地監（狩獵）
-function getCastleAreas() {
+function getCastleAreas() {var __pi=__P.e(1493);try{
     if (!siegeVictoryActive()) return [];
     let c = victoryCityCfg();
     if (c.key === 'windwood') return [{v:'town_windwood_castle', t:'風木城'}, {v:'windwood_dungeon', t:'風木地監', c:'#34d399'}];
     return [{v:c.castle, t:c.castleName}];
-}
-function mapCategoryOf(v) {
+}finally{__P.x(__pi)}}
+function mapCategoryOf(v) {var __pi=__P.e(1494);try{
     if (SIEGE_OUTER_INNER.includes(v)) return 'siege';
     if (SIEGE_CASTLES.includes(v) || CASTLE_EXTRA.includes(v)) return 'castle';
     if (typeof v === 'string' && (v.startsWith('pride_f') || v === 'pride_climb')) return 'tower';   // 🗼 攀登中的樓層歸入傲慢之塔分類
     if (v === 'rift_battle') return 'rift';   // 🌀 時空裂痕戰場歸入時空裂痕分類
     for (let cat in MAP_CATEGORIES) { if (MAP_CATEGORIES[cat].some(m => m.v === v)) return cat; }
     return 'wild';
-}
-function isSiegeArea(v) { return SIEGE_OUTER_INNER.includes(v); }
-function getSiegeAreas() {
+}finally{__P.x(__pi)}}
+function isSiegeArea(v) {var __pi=__P.e(1495);try{ return SIEGE_OUTER_INNER.includes(v); }finally{__P.x(__pi)}}
+function getSiegeAreas() {var __pi=__P.e(1496);try{
     let s = player.siege || {};
     let c = siegeCityCfg();
     if (s.gateKilled) return [{v:c.inner, t:c.innerName}];   // 攻破城門後：外門區隱藏，只剩內城
     return [{v:c.outer, t:c.outerName}, {v:c.inner, t:c.innerName + '（需先攻破城門）', disabled:true, c:'#64748b'}];
-}
-function rebuildMapCategoryOptions() {
+}finally{__P.x(__pi)}}
+function rebuildMapCategoryOptions() {var __pi=__P.e(1498);try{
     let catSel = document.getElementById('map-category'); if (!catSel) return;
     let opts = [];
     if (player.siege && player.siege.active) opts.push(['siege','攻城']);   // ⚔️ 攻城進行中（攻城獲勝城堡不再獨立成「城堡」分類，已注入肯特/風木/海音地區）
-    MAP_REGIONS.forEach(r => { if (r.key === 'giran_floors' && (document.documentElement.dataset.playMode === 'dimension' || !window.__giranTester) && !r.maps.some(m => m.v === mapState.current)) return;   /* 11-30 Ping：地界只留給測試裝置，其他人看不到 */   /* 11-27 Ping：地界要走到過才能選，固定站位走不到→整區不列 */ if (regionHasVisible(r.key)) opts.push([r.key, r.label]); });   // 🗺️ 17 地區（依 map_categories.md 順序；經典模式空地區自動隱藏）
+    MAP_REGIONS.forEach(r => {var __pi=__P.e(1497);try{ if (r.key === 'giran_floors' && (document.documentElement.dataset.playMode === 'dimension' || !window.__giranTester) && !r.maps.some(m => m.v === mapState.current)) return;   /* 11-30 Ping：地界只留給測試裝置，其他人看不到 */   /* 11-27 Ping：地界要走到過才能選，固定站位走不到→整區不列 */ if (regionHasVisible(r.key)) opts.push([r.key, r.label]); }finally{__P.x(__pi)}});   // 🗺️ 17 地區（依 map_categories.md 順序；經典模式空地區自動隱藏）
     catSel.innerHTML = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
-}
+}finally{__P.x(__pi)}}
 // 🗼 是否持有指定樓層區間(N)的 傳送符 / 支配符 / 移動卷軸（任一即可進入；支配符可在塔內手動傳送）
 //    封印傳送符(prideKind:'sealed')不算數——必須先使用解封成傳送符才生效
-function prideHasTalisman(tier, kinds) {
+function prideHasTalisman(tier, kinds) {var __pi=__P.e(1500);try{
     let allow = kinds || ['pass', 'dom', 'scroll'];
-    return player.inv.some(i => { let d = DB.items[i.id]; return d && d.prideTier === tier && d.prideKind && allow.includes(d.prideKind) && (i.cnt || 1) >= 1; });
-}
-function mapOptDisabled(m) {
+    return player.inv.some(i => {var __pi=__P.e(1499);try{ let d = DB.items[i.id]; return d && d.prideTier === tier && d.prideKind && allow.includes(d.prideKind) && (i.cnt || 1) >= 1; }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function mapOptDisabled(m) {var __pi=__P.e(1501);try{
     if (m.requiresDimRift && !window.TwistedSpace?.open()) return true;
     if(m.giranFloor && !window.GiranGates?.accessible(m.v))return true;
     if (m.disabled) return true;
@@ -307,21 +307,21 @@ function mapOptDisabled(m) {
     if (m.prideReq === 'jenis' && !player.prideBeatJenis) return true;
     if (typeof m.prideReq === 'number' && !prideHasTalisman(m.prideReq)) return true;
     return false;
-}
-function populateMapSelect(cat) {
+}finally{__P.x(__pi)}}
+function populateMapSelect(cat) {var __pi=__P.e(1503);try{
     let sel = document.getElementById('map-select'); if (!sel) return;
     sel.innerHTML = '';
     let list = regionMapList(cat);
-    list.forEach(m => {
+    list.forEach(m => {var __pi=__P.e(1502);try{
         if (m.classicHide && player.classicMode) return;   // 🔥 經典模式：隱藏席琳神殿（連選項都不顯示）
         let o = document.createElement('option');
         o.value = m.v; o.textContent = m.t;
         if (mapOptDisabled(m)) { o.disabled = true; o.style.color = '#64748b'; }
         else if (m.c) o.style.color = m.c;
         sel.appendChild(o);
-    });
-}
-function onMapCategoryChange() {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function onMapCategoryChange() {var __pi=__P.e(1504);try{
     // 切換分類時，重建右側清單並讓人物一併移動到該分類的第一個可選地圖
     let cat = document.getElementById('map-category').value;
     populateMapSelect(cat);
@@ -336,8 +336,8 @@ function onMapCategoryChange() {
     }
     // 🧑‍🤝‍🧑 v3.7.84 隊員期間切到「沒有安全區」的地區＝整區灰階、無可選目標 → 補一則提示，否則畫面毫無回應
     else if (typeof mercRoleSafeAreaOnly === 'function' && mercRoleSafeAreaOnly() && typeof mercenaryRoleNotifySafeAreaOnly === 'function') mercenaryRoleNotifySafeAreaOnly();
-}
-function setMapSelectors(mapKey) {
+}finally{__P.x(__pi)}}
+function setMapSelectors(mapKey) {var __pi=__P.e(1505);try{
     if (mapKey === window.TwistedSpace?.map && !TwistedSpace.open()) mapKey = 'town_sherine';
     // 將「分類選單 + 地圖選單」同步到指定地圖
     rebuildMapCategoryOptions();
@@ -348,14 +348,14 @@ function setMapSelectors(mapKey) {
     if (sel) sel.value = mapKey;
     updatePrideFloorIndicator();
     updateMercRoleHint();
-}
+}finally{__P.x(__pi)}}
 // 🧑‍🤝‍🧑 v3.7.84 地圖列右側「目前擔任隊員中」常駐提示：受僱期間非安全區全部灰階＝點不下去，
 //    所以改用一個常駐標籤說明原因（否則玩家只會看到一整排灰色而不知道為什麼）。setMapSelectors 與每輪 updateUI 各呼叫一次。
-function updateMercRoleHint() {
+function updateMercRoleHint() {var __pi=__P.e(1506);try{
     let el = document.getElementById('merc-role-hint'); if (!el) return;
     let on = (typeof mercRoleSafeAreaOnly === 'function') && mercRoleSafeAreaOnly();
     el.classList.toggle('hidden', !on);
-}
+}finally{__P.x(__pi)}}
 function syncMapSelectors() { setMapSelectors(mapState.current); }
 // ===== 🖥️ 打包版自訂下拉選單（僅 pkg-build）=====
 //   Electron 原生 <select> 彈出選單間距太擠且 padding/行高不可調。改法：保留原生 <select> 承載 value/狀態/onchange
@@ -367,40 +367,40 @@ var _cddOpenTs = 0;
 //   打包版 Electron 對原生 <select> 的焦點/blur 殘響，會在「mousedown 開啟」後緊接著噴一個 blur/click 把剛開的彈出層秒關
 //   （瀏覽器版用合成事件測不出來，故僅打包版重現）。此窗只擋「剛開那一瞬間」的殘留事件，之後一切行為照常。
 //   只有「再次點同一個 select」(mousedown 委派的 toggle·走 openCustomSelectPopup) 例外，仍可在窗內收合。
-function _cddFresh() { return (Date.now() - _cddOpenTs) < 300; }
-function _cddClose() {
+function _cddFresh() {var __pi=__P.e(1507);try{ return (Date.now() - _cddOpenTs) < 300; }finally{__P.x(__pi)}}
+function _cddClose() {var __pi=__P.e(1508);try{
     var p = document.getElementById('cdd-pop'); if (p) p.remove();
     _cddSel = null;
     document.removeEventListener('click', _cddOutside, true);
     document.removeEventListener('keydown', _cddKey, true);
     document.removeEventListener('scroll', _cddScroll, true);
-}
-function _cddOutside(e) {
+}finally{__P.x(__pi)}}
+function _cddOutside(e) {var __pi=__P.e(1509);try{
     if (_cddFresh()) return;                                                // 🔧 開啟手勢殘留的 click（打包版可能 target 落在 body 而非 select）→ 冷卻窗內一律忽略
     var p = document.getElementById('cdd-pop'); if (!p) return;
     if (p.contains(e.target)) return;                                       // 點在彈出層內 → 由選項自己處理，不關
     if (_cddSel && (e.target === _cddSel || _cddSel.contains(e.target))) return;   // 🔧 點在觸發的 <select> 上 → 忽略（否則「開啟手勢」的 click 會立刻把剛開的選單關掉）；再次開合由 mousedown 委派的 toggle 處理
     _cddClose();
-}
-function _cddKey(e) { if (e.key === 'Escape') _cddClose(); }
+}finally{__P.x(__pi)}}
+function _cddKey(e) {var __pi=__P.e(1510);try{ if (e.key === 'Escape') _cddClose(); }finally{__P.x(__pi)}}
 // 🔧 捲動時「不關閉、改跟著觸發 <select> 重新定位」：戰鬥日誌/系統日誌持續自動捲動、
 //    或倉庫面板自身(interaction-content=overflow-y-auto·是 select 的祖先)捲動，都不再誤關下拉，
 //    彈出層只是黏著 select 移動。只有 select 被移除(面板重繪)或整個捲出畫面時才關閉。
-function _cddPositionPop(pop, r) {
+function _cddPositionPop(pop, r) {var __pi=__P.e(1511);try{
     pop.style.left = r.left + 'px'; pop.style.top = (r.bottom + 2) + 'px'; pop.style.minWidth = r.width + 'px';
     var pr = pop.getBoundingClientRect();
     if (pr.bottom > window.innerHeight - 4) pop.style.top = Math.max(4, r.top - pr.height - 2) + 'px';   // 下方不足→往上開
     if (pr.right > window.innerWidth - 4) pop.style.left = Math.max(4, window.innerWidth - pr.width - 4) + 'px';   // 右側超出→靠右
-}
-function _cddScroll() {
+}finally{__P.x(__pi)}}
+function _cddScroll() {var __pi=__P.e(1512);try{
     if (!_cddSel) return;
     var pop = document.getElementById('cdd-pop'); if (!pop) return;
     if (!document.body.contains(_cddSel)) { _cddClose(); return; }   // 觸發的 select 已被移除（面板重繪）→ 關閉
     var r = _cddSel.getBoundingClientRect();
     if (!_cddFresh() && (r.bottom <= 0 || r.top >= window.innerHeight || (r.width === 0 && r.height === 0))) { _cddClose(); return; }   // select 已捲出畫面→關閉（冷卻窗內不關·避免開啟瞬間版面微調誤判）
     _cddPositionPop(pop, r);   // 否則黏著 select 重新定位
-}
-function openCustomSelectPopup(sel) {
+}finally{__P.x(__pi)}}
+function openCustomSelectPopup(sel) {var __pi=__P.e(1516);try{
     if (_cddSel === sel) { _cddClose(); return; }   // 再點同一個 → 收合
     _cddClose();
     if (!sel.options || !sel.options.length) return;
@@ -410,27 +410,27 @@ function openCustomSelectPopup(sel) {
     var pop = document.createElement('div');
     pop.id = 'cdd-pop'; pop.className = 'cdd-pop';
     pop.style.minWidth = r.width + 'px';
-    Array.prototype.forEach.call(sel.options, function (o, idx) {
+    Array.prototype.forEach.call(sel.options, function (o, idx) {var __pi=__P.e(1514);try{
         var row = document.createElement('div');
         row.className = 'cdd-opt' + (o.disabled ? ' cdd-disabled' : '') + (idx === sel.selectedIndex ? ' cdd-sel' : '');
         row.textContent = o.textContent;
         if (o.style && o.style.color) row.style.color = o.style.color;
-        if (!o.disabled) row.addEventListener('click', function () {
+        if (!o.disabled) row.addEventListener('click', function () {var __pi=__P.e(1513);try{
             if (_cddFresh()) return;   // 🔧 開啟手勢殘留 click 落在彈出層選項上（彈出層蓋住點擊點時）→ 冷卻窗內不誤選
             if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
             _cddClose();
-        });
+        }finally{__P.x(__pi)}});
         pop.appendChild(row);
-    });
+    }finally{__P.x(__pi)}});
     document.body.appendChild(pop);
     _cddPositionPop(pop, r);   // 定位＋視窗邊界夾擠（下方不足往上開／右側超出靠右）
-    setTimeout(function () {
+    setTimeout(function () {var __pi=__P.e(1515);try{
         document.addEventListener('click', _cddOutside, true);
         document.addEventListener('keydown', _cddKey, true);
         document.addEventListener('scroll', _cddScroll, true);
-    }, 0);
-}
-document.addEventListener('mousedown', function (e) {
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
+document.addEventListener('mousedown', function (e) {var __pi=__P.e(1517);try{
     if (e.button !== 0) return;
     if (!document.documentElement.classList.contains('pkg-build')) return;   // 僅打包版啟用，網頁版維持原生選單
     var s = e.target;
@@ -438,14 +438,14 @@ document.addEventListener('mousedown', function (e) {
         e.preventDefault();   // 阻止原生彈出選單
         openCustomSelectPopup(s);
     }
-}, true);
-function _cddWinClose() { if (_cddFresh()) return; _cddClose(); }   // 🔧 blur/resize 在「開啟手勢冷卻窗」內不關（打包版 Electron 原生 select 焦點殘響會在開啟瞬間噴 blur）
+}finally{__P.x(__pi)}}, true);
+function _cddWinClose() {var __pi=__P.e(1518);try{ if (_cddFresh()) return; _cddClose(); }finally{__P.x(__pi)}}   // 🔧 blur/resize 在「開啟手勢冷卻窗」內不關（打包版 Electron 原生 select 焦點殘響會在開啟瞬間噴 blur）
 window.addEventListener('resize', _cddWinClose);
 window.addEventListener('blur', _cddWinClose);
 // 🌑 v3.4.7 黑暗妖精聖地 3 隱藏圖（NPC 進入·不在任何下拉）→右上角改顯示地名（比照傲慢之塔/遺忘之島）
 const SANCTUARY_MAP_NAMES = { dark_elf_sanctuary: '黑暗妖精聖地', cursed_dark_elf_sanctuary: '受詛咒的黑暗妖精聖地', collapsed_elder_council_hall: '崩壞的長老會議廳' };
 // 🗼 攀登/排名模式：右上角原本空白的地圖選單改顯示「傲慢之塔 X 樓」（與系統日誌的樓層資訊同色 text-rose-200）
-function updatePrideFloorIndicator() {
+function updatePrideFloorIndicator() {var __pi=__P.e(1519);try{
     let ind = document.getElementById('pride-floor-indicator');
     let sel = document.getElementById('map-select');
     let cat = document.getElementById('map-category');
@@ -493,8 +493,8 @@ function updatePrideFloorIndicator() {
         if (sel) sel.classList.remove('hidden');
         if (cat) cat.classList.remove('hidden');   // 還原左側分類選單
     }
-}
-function getHomeTown() {
+}finally{__P.x(__pi)}}
+function getHomeTown() {var __pi=__P.e(1520);try{
     // 血盟優先回到盟主所在村莊；否則回該職業創角起始村莊
     if (player.cls === 'royal') return 'town_talking';   // 👑 王族：恆回說話之島（雖天生入盟，出生地仍為說話之島）
     if (player.bloodPledge === 'esti') return 'town_heine';
@@ -506,17 +506,17 @@ function getHomeTown() {
     if (player.cls === 'mage') return 'town_talking';
     if (player.cls === 'elf') return 'town_elf';
     return 'town_silver_knight';
-}
+}finally{__P.x(__pi)}}
 // 🏘️ v3.0.94 回村改「回上一個待過的安全區」：changeMap 進村分支記錄 player.lastTownVisited；無紀錄/地圖無效→回家鄉。
 //    如果上次停留的城堡已失守，回到該城的公共村莊。
-function getLastTown() {
+function getLastTown() {var __pi=__P.e(1521);try{
     let t = player && player.lastTownVisited;
     if (!t || typeof t !== 'string' || !t.startsWith('town_') || !(DB.towns[t] || DB.maps[t])) return getHomeTown();
     if (window.GiranGates && DB.towns[t]) return GiranGates.unownedCastleVillage(t)||t;
     const city=Object.values(SIEGE_CITY).find(c=>c.castle===t);
     return city&&!ownsCastle(city.key)?getHomeTown():t;
-}
-function returnToTown(toCastle=false) {
+}finally{__P.x(__pi)}}
+function returnToTown(toCastle=false) {var __pi=__P.e(1522);try{
     if(player.dead||document.body.classList.contains('giran-guest'))return;
     const castle=toCastle===true&&(window.__afkCastleWar?.homeCity()||castleOwnerCity());
     if(toCastle===true&&(!SIEGE_CITY[castle]||!ownsCastle(castle))){logSys('目前沒有可返回的血盟城堡。');return;}
@@ -539,37 +539,37 @@ function returnToTown(toCastle=false) {
     //    （舊寫法寫的是 lastMapByCat.special，但分類改用 MAP_REGIONS 後 'special' 不再是任何鍵＝死碼。）
     if (_wasKingRoom) { if (!player.lastMapByCat) player.lastMapByCat = {}; if (_kingRegion) delete player.lastMapByCat[_kingRegion]; saveGame(); }
     return true;
-}
+}finally{__P.x(__pi)}}
 
 // ===== ⌨️ 鍵盤快捷鍵（v3.1.13）=====
 //  Tab       → 背包三分頁輪替：武器 → 防具 → 道具 → 武器…（不在三分頁時→武器）
 //  Ctrl+S    → 技能欄　  Ctrl+A → 裝備欄　  Ctrl+B → 圖鑑（收藏）選單
 //  Ctrl+C    → 立即返回血盟據點（持有城堡→城堡）；未加入血盟則提示。有選取文字時放行瀏覽器複製。
 //  ⚠️ 只在遊戲畫面(game-screen 顯示中·已有職業)且焦點不在輸入框時生效；避免攔截打字/登入頁。
-function _hkInGame() {
+function _hkInGame() {var __pi=__P.e(1523);try{
     let gs = document.getElementById('game-screen');
     return !!(gs && !gs.classList.contains('hidden') && typeof player !== 'undefined' && player && player.cls);
-}
-function _hkTyping(el) {
+}finally{__P.x(__pi)}}
+function _hkTyping(el) {var __pi=__P.e(1524);try{
     if (!el) return false;
     let tag = el.tagName;
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
-}
+}finally{__P.x(__pi)}}
 // 依分頁名找到對應切換按鈕並呼叫 switchTab（沿用既有 UI 流程·同步 active 樣式）
-function _hkSwitchTab(name) {
+function _hkSwitchTab(name) {var __pi=__P.e(1525);try{
     let btn = document.querySelector('[onclick*="switchTab(\'' + name + '\'"]');
     if (btn && typeof switchTab === 'function') switchTab(name, btn);
-}
+}finally{__P.x(__pi)}}
 // Tab：武器 → 防具 → 道具 → 武器 輪替（找出目前顯示中的三分頁·切下一個；都沒顯示→武器）
-function hotkeyCycleInventory() {
+function hotkeyCycleInventory() {var __pi=__P.e(1527);try{
     let order = ['weapons', 'armors', 'items'];
-    let cur = order.findIndex(id => { let e = document.getElementById('tab-' + id); return e && !e.classList.contains('hidden'); });
+    let cur = order.findIndex(id => {var __pi=__P.e(1526);try{ let e = document.getElementById('tab-' + id); return e && !e.classList.contains('hidden'); }finally{__P.x(__pi)}});
     _hkSwitchTab(order[(cur < 0) ? 0 : (cur + 1) % order.length]);
-}
+}finally{__P.x(__pi)}}
 // 保留原本的按鍵位置，與畫面上的回家共用最近村落規則。
 function returnToPledgeBase() { return returnToTown(); }
 if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', function (e) {var __pi=__P.e(1528);try{
         if (!_hkInGame() || _hkTyping(e.target)) return;
         if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {   // 只吃「純 Ctrl/⌘＋鍵」；放行 Ctrl+Shift+* 瀏覽器快捷（開發者工具／強制重載）
             let k = (e.key || '').toLowerCase();
@@ -584,11 +584,11 @@ if (typeof document !== 'undefined' && document.addEventListener) {
             return;
         }
         if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); hotkeyCycleInventory(); }
-    }, false);
+    }finally{__P.x(__pi)}}, false);
 }
 
 // 🔧 村莊「出發」按鈕：一鍵回到上一張戰鬥地圖。軍王之室需鑰匙，無鑰匙顯示鑰匙不足。
-function departToLastBattle() {
+function departToLastBattle() {var __pi=__P.e(1529);try{
     if(player.dead)return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法出發。');
@@ -640,10 +640,10 @@ function departToLastBattle() {
         return;
     }
     changeMap();   // 走既有切換流程（軍王之室在此消耗 1 把鑰匙）
-}
+}finally{__P.x(__pi)}}
 
 // ===== 攻城戰 =====
-function openSiegeSelect(faction, targetEl) {
+function openSiegeSelect(faction, targetEl) {var __pi=__P.e(1531);try{
     let s = player.siege || {};
     let clan = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
     if (!clan) { alert('你尚未加入血盟，無法宣布攻城戰。'); return; }
@@ -651,13 +651,13 @@ function openSiegeSelect(faction, targetEl) {
     if (s.active) { alert('攻城戰正在進行中！'); return; }
     faction = clan.faction;
     let held = rememberCastleOwnerCity(clan.castle);
-    let choice = (city, label, style) => {
+    let choice = (city, label, style) => {var __pi=__P.e(1530);try{
         let defender = typeof npcClanCastleDefender === 'function' ? npcClanCastleDefender(city, player) : null;
         let defenderText = defender ? `<span class="block text-xs font-normal mt-1">守城血盟：${typeof clanEsc === 'function' ? clanEsc(defender.name) : defender.name}</span>` : '';
         return held === city
             ? `<button class="btn flex-1 py-4 text-lg font-bold bg-slate-700 border-slate-500 text-slate-400 opacity-60 cursor-not-allowed" disabled>${label}<span class="block text-xs font-normal mt-1">目前持有</span></button>`
             : `<button class="btn flex-1 py-4 text-lg font-bold ${style}" onclick="startSiege('${faction}','${city}')">${label}${defenderText}</button>`;
-    };
+    }finally{__P.x(__pi)}};
     let el = targetEl || document.getElementById('interaction-content'); if (!el) return;
     el.innerHTML = `
         <div class="flex flex-col gap-4 p-2 items-center text-center">
@@ -673,8 +673,8 @@ function openSiegeSelect(faction, targetEl) {
             </div>
             <div class="flex w-full">${choice('heine', '🌊 海音城', 'bg-sky-900 hover:bg-sky-800 border-sky-400 text-sky-100')}</div>
         </div>`;
-}
-function startSiege(faction, city) {
+}finally{__P.x(__pi)}}
+function startSiege(faction, city) {var __pi=__P.e(1532);try{
     city = SIEGE_CITY[city] ? city : 'kent';
     let cfg = SIEGE_CITY[city];
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(cfg.outer)) return;
@@ -696,8 +696,8 @@ function startSiege(faction, city) {
     setMapSelectors(cfg.outer);
     changeMap(true);
     updateUI();
-}
-function endSiege(result) {
+}finally{__P.x(__pi)}}
+function endSiege(result) {var __pi=__P.e(1533);try{
     let s = player.siege; if (!s || !s.active) return;
     let _npcDefenderClanId = s.npcDefenderClanId || null;
     s.active = false; s.result = result;
@@ -732,8 +732,8 @@ function endSiege(result) {
     changeMap(true);
     updateUI();
     saveGame();   // 攻城戰結束時自動存檔
-}
-function siegeTick() {
+}finally{__P.x(__pi)}}
+function siegeTick() {var __pi=__P.e(1534);try{
     let s = player.siege;
     if (mapState.current && CASTLE_EXTRA.includes(mapState.current) && !(s && s.active) && (!siegeVictoryActive() || victoryCityCfg().key !== 'windwood')) {
         logSys('<span class="text-amber-300 font-bold">血盟目前未持有風木城，城堡狩獵區不再開放，你被送回村莊。</span>');
@@ -752,17 +752,17 @@ function siegeTick() {
         timer.classList.remove('hidden');
     }
     if (!s.towerKilled && Date.now() >= (s.endTime || 0)) endSiege('lose');
-}
-function saveSiegeBossHp() {
+}finally{__P.x(__pi)}}
+function saveSiegeBossHp() {var __pi=__P.e(1536);try{
     if (!player.siege) return;
     let c = siegeCityCfg();
-    (mapState.mobs || []).forEach(m => {
+    (mapState.mobs || []).forEach(m => {var __pi=__P.e(1535);try{
         if (!m) return;
         if (m.n === c.gate) player.siege.gateHp = m.curHp;
         if (m.n === c.tower) player.siege.towerHp = m.curHp;
-    });
-}
-function handleSiegeKill(mob) {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function handleSiegeKill(mob) {var __pi=__P.e(1537);try{
     let s = player.siege;
     if (!s || !s.active || !mob || !mob.siegeEnemy) return;
     let c = siegeCityCfg();
@@ -776,30 +776,30 @@ function handleSiegeKill(mob) {
         s.towerKilled = true;
         endSiege('win');
     }
-}
+}finally{__P.x(__pi)}}
 function siegeVictoryActive() { return !!castleOwnerCity(); }
-function shopPrice(base) { return siegeVictoryActive() ? Math.floor((base || 0) * 0.8) : (base || 0); }
-function ismaelAccCooldownMs() { return Math.max(0, Number(player.siege && player.siege.accCdUntil) - Date.now()); }
+function shopPrice(base) {var __pi=__P.e(1538);try{ return siegeVictoryActive() ? Math.floor((base || 0) * 0.8) : (base || 0); }finally{__P.x(__pi)}}
+function ismaelAccCooldownMs() {var __pi=__P.e(1539);try{ return Math.max(0, Number(player.siege && player.siege.accCdUntil) - Date.now()); }finally{__P.x(__pi)}}
 function ismaelAccAvailable() { return ismaelAccCooldownMs() <= 0; }
-function ismaelAccCooldownText() {
+function ismaelAccCooldownText() {var __pi=__P.e(1540);try{
     let ms = ismaelAccCooldownMs();
     if (ms <= 0) return '';
     let h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000);
     return `${h} 小時 ${m} 分`;
-}
+}finally{__P.x(__pi)}}
 let _obelSel = { map: '', mob: '' };
 let _activePanel = null;   // 'obel' | null：目前開啟、需每分鐘刷新剩餘時間的面板（唯一有倒數的是奧貝勒魔物追蹤）
-function startPanelRefresh() {
+function startPanelRefresh() {var __pi=__P.e(1542);try{
     if(window._panelRefreshTimer) return;
-    window._panelRefreshTimer = setInterval(() => {
+    window._panelRefreshTimer = setInterval(() => {var __pi=__P.e(1541);try{
         let cont = document.getElementById('town-interaction-container');
         let el = document.getElementById('interaction-content');
         if(!cont || cont.classList.contains('hidden') || !el || !_activePanel) return;
         if(_activePanel === 'obel') {
             if(player.tracking && player.tracking.until > Date.now()) renderObelNPC(el);   // 追蹤中(有倒數)才刷新，避免打斷選取
         }
-    }, 60000);
-}
+    }finally{__P.x(__pi)}}, 60000);
+}finally{__P.x(__pi)}}
 // 🔍 魔物追蹤可指定地圖：野外/地監/特殊＋底比斯(rift)＋海賊島(pirate_island) 三類掃 MAP_CATEGORIES（濾掉村莊與純BOSS房），
 //    再補上「不在 MAP_CATEGORIES」的遺忘之島(途中/島)＋風木地監。
 //    刻意排除：村莊(town_)、純BOSS房(PURE_BOSS_MAPS)、攻城內外城(siege_* 限時活動)、傲慢之塔攀登樓層(pride_f* 攀登模式·非固定地圖)、
@@ -810,21 +810,21 @@ const OBEL_EXTRA_MAPS = [
     { v: 'oblivion_travel', t: '遺忘之島途中' }, { v: 'oblivion_island', t: '遺忘之島' },
     { v: 'windwood_dungeon', t: '風木地監' }
 ];
-function obelMapList() {
+function obelMapList() {var __pi=__P.e(1547);try{
     let out = [];
-    ['wild', 'dungeon', 'special', 'rift', 'pirate_island'].forEach(cat => {
-        (MAP_CATEGORIES[cat] || []).forEach(e => {
+    ['wild', 'dungeon', 'special', 'rift', 'pirate_island'].forEach(cat => {var __pi=__P.e(1544);try{
+        (MAP_CATEGORIES[cat] || []).forEach(e => {var __pi=__P.e(1543);try{
             if(DB.maps[e.v] && !PURE_BOSS_MAPS.includes(e.v) && e.v.indexOf('town_') !== 0) out.push({ v: e.v, t: e.t });
-        });
-    });
-    OBEL_EXTRA_MAPS.forEach(e => { if(DB.maps[e.v]) out.push({ v: e.v, t: e.t }); });
-    [11, 21, 31, 41, 51, 61, 71, 81, 91].forEach(N => {   // 🗼 v3.6.25 支配符樓層
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+    OBEL_EXTRA_MAPS.forEach(e => {var __pi=__P.e(1545);try{ if(DB.maps[e.v]) out.push({ v: e.v, t: e.t }); }finally{__P.x(__pi)}});
+    [11, 21, 31, 41, 51, 61, 71, 81, 91].forEach(N => {var __pi=__P.e(1546);try{   // 🗼 v3.6.25 支配符樓層
         let _pv = 'pride_' + N + '_' + (N + 9);
         if(DB.maps[_pv] && typeof prideHasTalisman === 'function' && prideHasTalisman(N, ['dom'])) out.push({ v: _pv, t: '傲慢之塔' + N + '~' + (N + 9) + '樓' });
-    });
+    }finally{__P.x(__pi)}});
     return out;
-}
-function renderObelNPC(div) {
+}finally{__P.x(__pi)}}
+function renderObelNPC(div) {var __pi=__P.e(1549);try{
     _activePanel = 'obel'; startPanelRefresh();
     let tr = player.tracking;
     if(tr && tr.until > Date.now()) {
@@ -849,14 +849,14 @@ function renderObelNPC(div) {
     let mapOpts = '<option value="">— 選擇地區 —</option>' + maps.map(x => `<option value="${x.v}" ${_obelSel.map === x.v ? 'selected' : ''}>${x.t}</option>`).join('');
     let mobHtml = '';
     if(_obelSel.map && DB.maps[_obelSel.map]) {
-        mobHtml = DB.maps[_obelSel.map].map(id => {
+        mobHtml = DB.maps[_obelSel.map].map(id => {var __pi=__P.e(1548);try{
             let mb = DB.mobs[id]; if(!mb) return '';
             if(mb.boss) {
                 return `<label class="flex items-center gap-2 py-1 px-2 rounded opacity-50 cursor-not-allowed"><input type="checkbox" disabled> <span class="${getMobColor(mb.lv)}">${mb.n}</span> <span class="text-xs text-slate-500">Lv${mb.lv}</span> <span class="text-xs text-red-400">（頭目無法追蹤）</span></label>`;
             }
             let checked = _obelSel.mob === id;
             return `<label class="flex items-center gap-2 cursor-pointer py-1 px-2 rounded ${checked ? 'bg-sky-900/50' : ''}"><input type="checkbox" ${checked ? 'checked' : ''} onclick="onObelMobToggle('${id}')"> <span class="${getMobColor(mb.lv)}">${mb.n}</span> <span class="text-xs text-slate-500">Lv${mb.lv}</span></label>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
     }
     let canStart = !!_obelSel.mob;
     div.innerHTML = `
@@ -866,10 +866,10 @@ function renderObelNPC(div) {
             ${_obelSel.map ? `<div class="bg-slate-800/40 border border-slate-700 rounded p-2 max-h-60 overflow-y-auto flex flex-col gap-0.5">${mobHtml || '<span class="text-slate-500 text-sm">此地區無可追蹤的怪物</span>'}</div>` : ''}
             <button class="btn ${canStart ? 'bg-red-700 hover:bg-red-600 border-red-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold" ${canStart ? '' : 'disabled'} onclick="obelStartTracking()">開始追蹤（消耗 100,000 金幣）</button>
         </div>`;
-}
-function onObelMapChange(v) { _obelSel.map = v; _obelSel.mob = ''; let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el); }
-function onObelMobToggle(id) { if(DB.mobs[id] && DB.mobs[id].boss) return; _obelSel.mob = (_obelSel.mob === id) ? '' : id; let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el); }
-function obelStartTracking() {
+}finally{__P.x(__pi)}}
+function onObelMapChange(v) {var __pi=__P.e(1550);try{ _obelSel.map = v; _obelSel.mob = ''; let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el); }finally{__P.x(__pi)}}
+function onObelMobToggle(id) {var __pi=__P.e(1551);try{ if(DB.mobs[id] && DB.mobs[id].boss) return; _obelSel.mob = (_obelSel.mob === id) ? '' : id; let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el); }finally{__P.x(__pi)}}
+function obelStartTracking() {var __pi=__P.e(1552);try{
     if(!_obelSel.mob || !_obelSel.map) return;
     const TRACKING_GOLD_COST = 100000;
     if ((player.gold || 0) < TRACKING_GOLD_COST) { alert(`金幣不足，追蹤需要 ${TRACKING_GOLD_COST.toLocaleString()} 金幣。`); return; }
@@ -880,15 +880,15 @@ function obelStartTracking() {
     logSys(`花費 ${TRACKING_GOLD_COST.toLocaleString()} 金幣，奧貝勒開始追蹤 <span class="text-amber-300 font-bold">${(DB.mobs[player.tracking.mob] || {}).n}</span>，持續 8 小時。`);
     let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el);
     updateUI();
-}
-function obelCancelTracking() {
+}finally{__P.x(__pi)}}
+function obelCancelTracking() {var __pi=__P.e(1553);try{
     if(!confirm('確定要取消追蹤嗎？（已支付的金幣不會退還）')) return;
     player.tracking = null;
     saveGame();
     logSys('已取消追蹤。');
     let el = document.getElementById('interaction-content'); if(el) renderObelNPC(el);
-}
-function renderIsmaelExchange(el) {
+}finally{__P.x(__pi)}}
+function renderIsmaelExchange(el) {var __pi=__P.e(1554);try{
     let sw = invCountId('scroll_weapon'), sa = invCountId('scroll_armor');   // 🔧 含倉庫存量
     let swc = invCountId('scroll_weapon_c'), sac = invCountId('scroll_armor_c');
     let accOk = ismaelAccAvailable();
@@ -927,8 +927,8 @@ function renderIsmaelExchange(el) {
                 <button class="btn ${!accOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500'} py-2 px-4 font-bold shrink-0" ${!accOk ? 'disabled' : ''} onclick="ismaelBuyAcc()">購買</button>
             </div>
         </div>`;
-}
-function ismaelExchange(kind) {   // 🆕 v2.6.84 可選兌換數量（共用 trial-qty 數量列·自動以可負擔上限為準）
+}finally{__P.x(__pi)}}
+function ismaelExchange(kind) {var __pi=__P.e(1555);try{   // 🆕 v2.6.84 可選兌換數量（共用 trial-qty 數量列·自動以可負擔上限為準）
     let id = kind === 'weapon' ? 'scroll_weapon' : 'scroll_armor';
     let outId = kind === 'weapon' ? 'scroll_weapon_b' : 'scroll_armor_b';
     let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
@@ -941,9 +941,9 @@ function ismaelExchange(kind) {   // 🆕 v2.6.84 可選兌換數量（共用 tr
     logSys(`以 ${100 * n} 張 ${nm} 兌換了 ${n} 張 <span class="text-amber-300 font-bold">祝福的 ${nm}</span>。`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
-}
+}finally{__P.x(__pi)}}
 // 🏝️ 伊賽馬利：100 張 一般施法卷軸 → 1 張 詛咒的 施法卷軸（無次數限制·🆕 可選數量）
-function ismaelMakeCursed(kind) {
+function ismaelMakeCursed(kind) {var __pi=__P.e(1556);try{
     let id = kind === 'weapon' ? 'scroll_weapon' : 'scroll_armor';
     let outId = kind === 'weapon' ? 'scroll_weapon_c' : 'scroll_armor_c';
     let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
@@ -956,9 +956,9 @@ function ismaelMakeCursed(kind) {
     logSys(`以 ${100 * n} 張 ${nm} 兌換了 ${n} 張 <span class="c-cursed">詛咒的 ${nm}</span>。`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
-}
+}finally{__P.x(__pi)}}
 // 伊賽馬利：3 張 詛咒的 施法卷軸 → 1 張 祝福的 施法卷軸（無次數限制·🆕 可選數量）
-function ismaelCursedExchange(kind) {
+function ismaelCursedExchange(kind) {var __pi=__P.e(1557);try{
     let id = kind === 'weapon' ? 'scroll_weapon_c' : 'scroll_armor_c';
     let outId = kind === 'weapon' ? 'scroll_weapon_b' : 'scroll_armor_b';
     let nm = kind === 'weapon' ? '對武器施法的卷軸' : '對盔甲施法的卷軸';
@@ -971,7 +971,7 @@ function ismaelCursedExchange(kind) {
     logSys(`以 ${3 * n} 張 <span class="c-cursed">詛咒的 ${nm}</span> 兌換了 ${n} 張 <span class="text-amber-300 font-bold">祝福的 ${nm}</span>。`);
     updateUI(); saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
-}
+}finally{__P.x(__pi)}}
 // ===== 🔥 碧恩：屬性強化卷軸「賦予屬性」（v3.0.77 屬性強化系統改版·取代舊「祝福裝備」功能；克里斯特已移除） =====
 //   規則：只能用在「裝備中武器／副手武器(戰士限定)」；每次使用皆為獨立事件，成功率 7%；
 //   無屬性成功→1階、同屬性成功→+1階（最高5階）、不同屬性成功→變成該屬性1階；
@@ -984,7 +984,7 @@ const ATTR_SCROLLS = {
     wind:  { id: 'scroll_attr_wind',  n: '風之武器強化卷軸', btn: 'bg-green-900 border-green-500 text-green-200 hover:bg-green-800' },
     earth: { id: 'scroll_attr_earth', n: '地之武器強化卷軸', btn: 'bg-amber-900 border-amber-600 text-amber-200 hover:bg-amber-800' },
 };
-function doBianAttr(slotKey, ele) {
+function doBianAttr(slotKey, ele) {var __pi=__P.e(1558);try{
     let item = player.eq[slotKey];
     if (!item) { logSys('該欄位沒有裝備武器。'); return; }
     let d = DB.items[item.id];
@@ -1039,9 +1039,9 @@ function doBianAttr(slotKey, ele) {
     }
     calcStats(); updateUI(); renderTabs(true); saveGame();
     let _e = document.getElementById('interaction-content'); if (_e) renderBianAttr(_e);
-}
+}finally{__P.x(__pi)}}
 // 解除詛咒（保留原功能）：優先消耗 解除詛咒的卷軸；沒有卷軸時可付 100 萬金幣（克里斯特已移除→金幣後備，避免詛咒裝備無解）
-function doBianUncurse(slotKey) {
+function doBianUncurse(slotKey) {var __pi=__P.e(1559);try{
     let item = player.eq[slotKey];
     if (!item) { logSys('該欄位沒有裝備。'); return; }
     if (item.bless !== 'cursed') { logSys('該裝備沒有詛咒。'); return; }
@@ -1058,37 +1058,37 @@ function doBianUncurse(slotKey) {
     calcStats(); updateUI(); renderTabs(true); saveGame();
     logSys(`碧恩為你的裝備解除了詛咒 → ${getItemFullName(item)}。`);
     let _e = document.getElementById('interaction-content'); if (_e) renderBianAttr(_e);
-}
-function renderBianAttr(el) {
+}finally{__P.x(__pi)}}
+function renderBianAttr(el) {var __pi=__P.e(1564);try{
     // 只列出 裝備中武器 與 副手武器（戰士雙持時才有 offwpn）
     let slots = [{ k: 'wpn', n: '武器' }];
     if (player.eq && player.eq.offwpn) slots.push({ k: 'offwpn', n: '副手武器' });
-    let cnt = id => { let it = player.inv.find(i => i.id === id); return it ? it.cnt : 0; };
-    let rows = slots.map(sl => {
+    let cnt = id => {var __pi=__P.e(1560);try{ let it = player.inv.find(i => i.id === id); return it ? it.cnt : 0; }finally{__P.x(__pi)}};
+    let rows = slots.map(sl => {var __pi=__P.e(1562);try{
         let it = player.eq[sl.k];
         let name = it ? getItemFullName(it) : '<span class="text-slate-500">（未裝備）</span>';
         let cur = it && getAttrAffix(it.attr);
         let curTxt = cur ? `<span class="c-attr-${attrCanon(it.attr)}">${cur.n}（第${cur.tier}階）</span>` : '<span class="text-slate-500">無屬性</span>';
         let magic = it && getAttrMagicProc(it);
         if (magic) curTxt += `｜<span class="text-yellow-300">${'★'.repeat(magic.star)} ${(DB.skills[magic.skId] && DB.skills[magic.skId].n) || magic.skId} ${magic.rate}%</span>`;
-        let btns = it ? Object.keys(ATTR_SCROLLS).map(e2 => {
+        let btns = it ? Object.keys(ATTR_SCROLLS).map(e2 => {var __pi=__P.e(1561);try{
             let c = ATTR_SCROLLS[e2], have = cnt(c.id);
             return have > 0
                 ? `<button class="btn py-1 px-2 text-xs font-bold shrink-0 ${c.btn}" onclick="doBianAttr('${sl.k}','${e2}')">${c.n.slice(0, 2)}強化 (${have})</button>`
                 : `<button class="btn py-1 px-2 text-xs font-bold shrink-0 bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed" disabled title="缺少 ${c.n}">${c.n.slice(0, 2)}強化 (0)</button>`;
-        }).join('') : '';
+        }finally{__P.x(__pi)}}).join('') : '';
         return `<div class="flex flex-col gap-1 bg-slate-800/60 border border-slate-600 rounded p-2 text-sm">
             <span class="truncate"><b class="text-amber-300">${sl.n}</b>：${name}｜${curTxt}</span>
             <div class="flex items-center gap-1 flex-wrap">${btns}</div>
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     // 🔒 被詛咒的「已裝備」裝備仍可在此解除詛咒（任何部位·詛咒裝備無法卸下的唯一解）
-    let cursedRows = Object.keys(player.eq).filter(k => player.eq[k] && player.eq[k].bless === 'cursed').map(k => {
+    let cursedRows = Object.keys(player.eq).filter(k => player.eq[k] && player.eq[k].bless === 'cursed').map(k => {var __pi=__P.e(1563);try{
         return `<div class="flex items-center justify-between gap-2 bg-slate-800/60 border border-red-900 rounded p-2 text-sm">
             <span class="truncate">${getItemFullName(player.eq[k])}</span>
             <button class="btn py-1 px-2 text-sm font-bold shrink-0 bg-cyan-800 border-cyan-500 text-cyan-100" onclick="doBianUncurse('${k}')">解除詛咒</button>
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     el.innerHTML = `
         <div class="flex flex-col gap-2 p-1">
             <div class="text-slate-300 text-sm leading-relaxed">碧恩：我能將四大元素之力銘刻於你手中的武器。屬性提升成功率為 <b>7%</b>；第5階使用同屬性卷軸附加／重抽魔法的成功率為 <b>1%</b>。失敗僅消耗卷軸，武器不會消失。</div>
@@ -1098,8 +1098,8 @@ function renderBianAttr(el) {
             ${rows}
             ${cursedRows ? `<div class="text-xs text-slate-400 mt-1">被詛咒的裝備（優先消耗 解除詛咒的卷軸，持有 ${cnt('new_item_uncurse')}；無卷軸時花費 100 萬金幣）：</div>${cursedRows}` : ''}
         </div>`;
-}
-function ismaelBuyAcc() {
+}finally{__P.x(__pi)}}
+function ismaelBuyAcc() {var __pi=__P.e(1565);try{
     if (!ismaelAccAvailable()) { alert(`購買冷卻中，尚餘 ${ismaelAccCooldownText()}。`); return; }
     if (player.gold < 1000000) { alert(`金幣不足（需 1,000,000，目前 ${player.gold.toLocaleString()}）。`); return; }
     player.gold -= 1000000;
@@ -1110,9 +1110,9 @@ function ismaelBuyAcc() {
     logSys('花費 1,000,000 金幣購買了 1 張 <span class="text-sky-300 font-bold">對飾品施法的卷軸</span>。（24 小時後可再次購買）');
     updateUI();
     let el = document.getElementById('interaction-content'); if (el) renderIsmaelExchange(el);
-}
+}finally{__P.x(__pi)}}
 
-function changeMap(force) {
+function changeMap(force) {var __pi=__P.e(1568);try{
     if(!force&&player.dead){syncMapSelectors();return false;}
     // 行動限制狀態（石化／麻痺／冰凍／暈眩）時無法主動切換地圖；force=true 供復活、載入等內部流程略過
     if (!force && player.statuses &&
@@ -1168,7 +1168,7 @@ function changeMap(force) {
             if (_tier >= 11) {
                 if (!DB.maps[_tgt]) { syncMapSelectors(); logSys('<span class="text-amber-300">傲慢之塔 ' + _tier + '~' + (_tier + 9) + ' 樓尚未開放，敬請期待後續更新。</span>'); return; }
                 if (!prideHasTalisman(_tier, ['pass', 'dom'])) {   // 無傳送符/支配符、僅有移動卷軸 → 消耗一張
-                    let _si = player.inv.findIndex(i => { let d = DB.items[i.id]; return d && d.prideKind === 'scroll' && d.prideTier === _tier && (i.cnt || 1) >= 1; });
+                    let _si = player.inv.findIndex(i => {var __pi=__P.e(1566);try{ let d = DB.items[i.id]; return d && d.prideKind === 'scroll' && d.prideTier === _tier && (i.cnt || 1) >= 1; }finally{__P.x(__pi)}});
                     if (_si < 0) { syncMapSelectors(); logSys('<span class="text-red-400">沒有對應的傲慢之塔傳送符／支配符／移動卷軸，無法進入。</span>'); return; }
                     let _sit = player.inv[_si];
                     if ((_sit.cnt || 1) > 1) _sit.cnt -= 1; else player.inv.splice(_si, 1);
@@ -1225,7 +1225,7 @@ function changeMap(force) {
         try { if (typeof refreshAllAllies === 'function') refreshAllAllies(); } catch (e) {}   // 🔄 v3.7.87 隊長進安全區＝自動刷新一次隊員資料（結算待領經驗＋依來源存檔重建戰力快照·取代 v2.6.68 只結算的 mercBankAlliesAtTown、與舊「重新招募」按鈕同動作）。⚠️ loadGame 也走 getHomeTown()+changeMap(true) 進到這裡→「隊長登入自動刷新」共用此掛點，勿再另外掛一次
         try { if (typeof mercExpClaimPending === 'function') mercExpClaimPending(); } catch (e) {}     // 🤝 v2.6.68 本角色回村/載入（loadGame 一律回家鄉村莊）：自動領取自己的待領經驗
         // 🏰 城堡護衛 v2：回城/回村補滿全部護衛 HP、清死亡倒數（castleGuardSync 依名冊重建·此處只補血）
-        if (typeof player.guardsV2 !== 'undefined' && player.guardsV2) player.guardsV2.forEach(g => { if (g) { g.hp = g.mhp; g._downed = false; g._reviveAt = 0; g._diedAt = 0; } });
+        if (typeof player.guardsV2 !== 'undefined' && player.guardsV2) player.guardsV2.forEach(g => {var __pi=__P.e(1567);try{ if (g) { g.hp = g.mhp; g._downed = false; g._reviveAt = 0; g._diedAt = 0; } }finally{__P.x(__pi)}});
         // 協力角色：進村莊一併回滿 MP（與玩家一致）
         if (player.allies) player.allies.forEach(a => { if (a) a.mp = a.mmp; });
         // 進入村莊解除所有異常狀態（中毒/灼燒/燙傷/石化/麻痺/冰凍/暈眩/沉默/封印）
@@ -1262,10 +1262,10 @@ function changeMap(force) {
         renderMobs();
     }
     syncMapSelectors();   // 切換完成後，同步分類選單與地圖選單為目前所在地圖
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔮 席琳神殿：祈禱（席琳的世界 開關介面）=====
-function toggleSherineWorld() {
+function toggleSherineWorld() {var __pi=__P.e(1569);try{
     if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">等級未達 40，席琳對你的祈禱沒有回應。</span>'); return; }
     player.sherineWorld = !player.sherineWorld;
     if (player.sherineWorld) player.sherineMad = false;   // 🔮 互斥：開啟一般席琳 → 關閉瘋狂席琳
@@ -1276,8 +1276,8 @@ function toggleSherineWorld() {
     saveGame();
     renderMobs();
     let el = document.getElementById('interaction-content'); if (el) renderSherinePray(el);
-}
-function toggleSherineMad() {
+}finally{__P.x(__pi)}}
+function toggleSherineMad() {var __pi=__P.e(1570);try{
     if ((player.lv || 1) < 40) { logSys('<span class="text-red-400">等級未達 40，席琳對你的祈禱沒有回應。</span>'); return; }
     player.sherineMad = !player.sherineMad;
     if (player.sherineMad) player.sherineWorld = false;   // 🔮 互斥：開啟瘋狂席琳 → 關閉一般席琳
@@ -1288,8 +1288,8 @@ function toggleSherineMad() {
     saveGame();
     renderMobs();
     let el = document.getElementById('interaction-content'); if (el) renderSherinePray(el);
-}
-function renderSherinePray(div) {
+}finally{__P.x(__pi)}}
+function renderSherinePray(div) {var __pi=__P.e(1571);try{
     let on = !!(player && player.sherineWorld);
     let mad = !!(player && player.sherineMad);
     let lvOk = (player.lv || 1) >= 40;
@@ -1309,18 +1309,18 @@ function renderSherinePray(div) {
             <button class="btn py-3 text-base font-bold ${!lvOk ? 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed' : (mad ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-rose-900 hover:bg-rose-800 border-rose-600')}"
                 ${!lvOk ? 'disabled' : ''} onclick="toggleSherineMad()">${!lvOk ? '等級不足（需 Lv40）' : (mad ? '🙏 祈禱：關閉瘋狂的席琳世界' : '🔥 祈禱：開啟瘋狂的席琳世界')}</button>
         </div>`;
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🏅 威頓村 漢：職業精通任務 =====
-function hanAcceptQuest() {
+function hanAcceptQuest() {var __pi=__P.e(1572);try{
     if ((player.lv || 1) < 50) return;
     player.masteryQuest = 'active';
     let boss = MASTERY_DATA[player.cls].boss;
     logSys(`<span class="text-amber-300 font-bold">【精通任務】</span>漢：去吧，擊敗 <span class="text-red-300 font-bold">${boss}</span>，把「精通之證」帶回來給我。`);
     saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderHanNPC(el);
-}
-function hanSubmitProof() {
+}finally{__P.x(__pi)}}
+function hanSubmitProof() {var __pi=__P.e(1573);try{
     if (player.masteryQuest !== 'active') return;
     // 🔒 v3.5.87 閘門口徑＝扣除口徑（questCountId 排除鎖定件）：舊寫法 inv.some 不看 lock，
     //    鎖定的精通之證會「過閘但扣不到」→ 白拿 done 狀態、證還留在背包。
@@ -1334,8 +1334,8 @@ function hanSubmitProof() {
     saveGame();
     updateUI();   // 職業名旁顯示精通標誌
     let el = document.getElementById('interaction-content'); if (el) renderHanNPC(el);
-}
-function chooseMastery(id) {
+}finally{__P.x(__pi)}}
+function chooseMastery(id) {var __pi=__P.e(1575);try{
     if (player.masteryQuest !== 'done') return;
     let md = MASTERY_DATA[player.cls];
     if (!md || !md.list[id] || player.mastery === id) return;
@@ -1385,9 +1385,9 @@ function chooseMastery(id) {
     //    否則先前同時開啟的三種覺醒會殘留到自然倒數結束（自動施放互斥只擋新施放、不會收回既有的）。
     if (id !== 'k_awaken' && player.buffs) {
         let _kept = false;
-        ['sk_dragon_awaken_antares', 'sk_dragon_awaken_falion', 'sk_dragon_awaken_baraka'].forEach(_ak => {
+        ['sk_dragon_awaken_antares', 'sk_dragon_awaken_falion', 'sk_dragon_awaken_baraka'].forEach(_ak => {var __pi=__P.e(1574);try{
             if ((player.buffs[_ak] || 0) > 0) { if (_kept) player.buffs[_ak] = 0; else _kept = true; }
-        });
+        }finally{__P.x(__pi)}});
     }
     if (prev === 'e_sword' && player.eq.wpn) {
         let wd = DB.items[player.eq.wpn.id];
@@ -1400,8 +1400,8 @@ function chooseMastery(id) {
     renderTabs(true);
     saveGame();
     let el = document.getElementById('interaction-content'); if (el) renderHanNPC(el);
-}
-function renderHanNPC(div) {
+}finally{__P.x(__pi)}}
+function renderHanNPC(div) {var __pi=__P.e(1577);try{
     let md = MASTERY_DATA[player.cls];
     if ((player.lv || 1) < 50) {
         div.innerHTML = `<div class="p-6 text-slate-400">漢瞇起眼打量著你……<br><span class="text-red-400">「還不夠。等你站上 50 級的高度，再來與我談『精通』二字。」</span></div>`;
@@ -1434,14 +1434,14 @@ function renderHanNPC(div) {
     let costTxt = (cur === null)
         ? '<span class="text-emerald-300 font-bold">初次選擇免費</span>'
         : `更換費用：<span class="text-yellow-300 font-bold">${cost.gold.toLocaleString()} 金幣</span>（固定費用）`;
-    let btn = (id) => {
+    let btn = (id) => {var __pi=__P.e(1576);try{
         let m = md.list[id];
         let active = cur === id;
         return `<button class="btn w-full h-full py-3 px-2 border-2 ${MASTERY_POS_STYLE[m.pos]} ${active ? 'ring-2 ring-yellow-300 shadow-[0_0_14px_rgba(253,224,71,0.6)]' : ''}" onclick="chooseMastery('${id}')" title="${m.d}">
             <div class="font-bold text-base ${active ? 'text-yellow-300' : 'text-white'}">${active ? '★ ' : ''}${m.n}</div>
             <div class="text-[11px] text-slate-300 leading-tight mt-1">${m.msg}</div>
         </button>`;
-    };
+    }finally{__P.x(__pi)}};
     let ids = Object.keys(md.list);
     let byPos = {}; ids.forEach(k => byPos[md.list[k].pos] = k);
     div.innerHTML = `
@@ -1460,9 +1460,9 @@ function renderHanNPC(div) {
         ${cur ? `<div class="text-sm text-slate-300">目前精通：<span class="text-yellow-300 font-bold">${md.list[cur].n}</span></div>` : ''}
         <div class="text-slate-500 text-xs">將滑鼠移至按鈕可查看完整效果說明。</div>
     </div>`;
-}
+}finally{__P.x(__pi)}}
 
-function renderTownNPCs(townId) {
+function renderTownNPCs(townId) {var __pi=__P.e(1578);try{
     renderTownNPCMap(townId);   // 🏘️ v3.2.83 城鎮 NPC 改為地圖式動態站位（與狩獵框同尺寸·散佈景深·hover 名字·點擊開功能）
     let container = document.getElementById('town-npc-container');
     container.innerHTML = '';
@@ -1470,19 +1470,19 @@ function renderTownNPCs(townId) {
     container.classList.add('hidden');
     // 🗑️ v3.5.87 移除註解掉的舊 NPC 卡片清單死碼（48 行）：其城堡血盟過濾漏 heine、typeIcon 表漏 warehouse、
     //    無 classicOnly 過濾——三處皆與現行單一真相 renderTownNPCMap 不符，留著只會誤導維護。
-}
+}finally{__P.x(__pi)}}
 
 // 🗼 傲慢之塔入口：攀登與排名模式的大按鈕＋紀錄面板
-function fmtPrideTime(ms) {
+function fmtPrideTime(ms) {var __pi=__P.e(1579);try{
     if (!ms && ms !== 0) return '--:--:--';
     let s = Math.floor(ms / 1000);
     let h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     let p = n => (n < 10 ? '0' : '') + n;
     return `${p(h)}:${p(m)}:${p(sec)}`;
-}
-function renderPrideEntrance(container) {
+}finally{__P.x(__pi)}}
+function renderPrideEntrance(container) {var __pi=__P.e(1581);try{
     // 一般 / 席琳的世界 兩種排名各自獨立顯示；席琳的紀錄以綠色呈現
-    let rankBlock = (r, sherine) => {
+    let rankBlock = (r, sherine) => {var __pi=__P.e(1580);try{
         r = r || { best: null, last: null, isNew: false };
         let lastTxt = r.last ? `第 ${r.last.floor} 樓，花費時間 ${fmtPrideTime(r.last.ms)}` : '尚無紀錄';
         let bestTxt = r.best ? `第 ${r.best.floor} 樓，花費時間 ${fmtPrideTime(r.best.ms)}` : '尚無紀錄';
@@ -1495,7 +1495,7 @@ function renderPrideEntrance(container) {
             <div class="${bodyCls}">本次紀錄　${lastTxt}</div>
             <div class="${bodyCls}">最高紀錄　${bestTxt}${newBadge}</div>
         </div>`;
-    };
+    }finally{__P.x(__pi)}};
     let box = document.createElement('div');
     box.className = 'w-full mt-2 flex flex-col gap-3';
     box.innerHTML = `
@@ -1505,20 +1505,20 @@ function renderPrideEntrance(container) {
         ${player.classicMode ? '' : rankBlock(player.prideRankSherine, true)}
         <div class="text-slate-500 text-xs">排名模式中即使持有支配符也無法使用傳送術與瞬間移動卷軸；回村或擊敗 100 層頭目時結算。${player.classicMode ? '' : '一般與席琳的世界的排名各自獨立計算。'}</div>`;
     container.appendChild(box);
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🌑 v3.3.33 真‧冥皇丹特斯（長老會議廳·黑暗妖精聖地.md）：三選項入口 =====
 //   進入 黑暗妖精聖地／受詛咒的黑暗妖精聖地＝各消耗 1 本 死亡騎士之書；交出 吉爾塔斯的封印＝消耗 1 個→傳送 崩壞的長老會議廳。
 //   三張圖皆不在地圖選單（隱藏圖）→ 直接設定 mapState 進圖（仿 js/05 enterOblivionMap 的直接進圖流程）。
-function _sanctItemCount(id) { let c = 0; player.inv.forEach(i => { if (i.id === id) c += (i.cnt || 1); }); return c; }
-function _sanctConsume(id) {
+function _sanctItemCount(id) {var __pi=__P.e(1582);try{ let c = 0; player.inv.forEach(i => { if (i.id === id) c += (i.cnt || 1); }); return c; }finally{__P.x(__pi)}}
+function _sanctConsume(id) {var __pi=__P.e(1583);try{
     let i = player.inv.findIndex(x => x.id === id && (x.cnt || 1) >= 1);
     if (i < 0) return false;
     let it = player.inv[i];
     if ((it.cnt || 1) > 1) it.cnt -= 1; else player.inv.splice(i, 1);
     return true;
-}
-function sanctuaryEnter(mapKey, costId) {
+}finally{__P.x(__pi)}}
+function sanctuaryEnter(mapKey, costId) {var __pi=__P.e(1584);try{
     let d0 = DB.items[costId];
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(mapKey)) return;
     if (!_sanctConsume(costId)) { logSys(`<span class="text-red-400">沒有 ${d0 ? d0.n : costId}，無法進入。</span>`); return; }
@@ -1549,8 +1549,8 @@ function sanctuaryEnter(mapKey, costId) {
     syncMapSelectors();
     updateUI();
     renderTabs(true); saveGame();
-}
-function renderDantesGate(div) {
+}finally{__P.x(__pi)}}
+function renderDantesGate(div) {var __pi=__P.e(1585);try{
     let books = _sanctItemCount('item_dk_book'), seals = _sanctItemCount('item_giltas_seal'), orbs = _sanctItemCount('item_summonorb_full');
     div.innerHTML = `
         <div class="text-sm text-slate-300 space-y-2">
@@ -1563,13 +1563,13 @@ function renderDantesGate(div) {
             </div>
             <p class="text-xs text-slate-500 pt-1">挑戰吉爾塔斯時若身上持有 完整的召喚球：戰敗回村將消耗 1 顆，吉爾塔斯的 HP 會保持不變（暫停回血）直到你再次進入；沒有完整的召喚球則重新進入將是全新的吉爾塔斯。</p>
         </div>`;
-}
+}finally{__P.x(__pi)}}
 // 🕊️ v3.4.73 聖使阿卡塔（亞丁·經典限定）：死亡經驗買回。
 //   ・killPlayer（js/04）只在「實際損失 > 0」時記 player.deathLog:{lv,loss,t}（上限 10 筆·滿了淘汰最舊·逐角色隨存檔）——當級 0% 死亡不建檔，無法買回沒失去的經驗。
 //   ・買回：花費 死亡時等級×等級×1000 金幣 → 取回該筆「實際損失經驗」的 50%（floor），紀錄即銷毀；回灌走 player.exp += n + checkLvUp()（可正常升級）。
-function renderArkataBuyback(el) {
+function renderArkataBuyback(el) {var __pi=__P.e(1588);try{
     let log = Array.isArray(player.deathLog) ? player.deathLog : [];
-    let rows = log.map((r, i) => {
+    let rows = log.map((r, i) => {var __pi=__P.e(1586);try{
         let cost = (typeof window.__afkBuybackCost === 'function') ? window.__afkBuybackCost(r) : (r.lv || 1) * (r.lv || 1) * 1000;   /* 🔌 加掛版補丁:經典原版經驗死亡掉落 */
         let back = Math.floor((r.loss || 0) * 0.5);
         let when = r.t ? new Date(r.t).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -1580,11 +1580,11 @@ function renderArkataBuyback(el) {
                     <span class="text-xs text-slate-400">買回 <span class="text-emerald-300 font-bold">${back.toLocaleString()}</span> 經驗（50%）・費用 <span class="text-yellow-300">${cost.toLocaleString()}</span> 金幣</span></div>
                 <button class="btn ${ok ? 'bg-yellow-700 hover:bg-yellow-600 border-yellow-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataBuyback(${i})">買回</button>
             </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     // 🕊️ v3.6.84 裝備贖回（兩模式皆可）：邪惡狀態死亡遺失的裝備（player.pvpLostItems·上限 5 件）花 1000 龍鑽指定贖回一件
     let lost = Array.isArray(player.pvpLostItems) ? player.pvpLostItems : [];
     let dia = (typeof pandoraGetSharedDiamonds === 'function') ? pandoraGetSharedDiamonds() : 0;
-    let itemRows = lost.map((r, i) => {
+    let itemRows = lost.map((r, i) => {var __pi=__P.e(1587);try{
         let d = r && r.item && DB.items[r.item.id];
         if (!d) return '';
         let nm = (typeof getItemFullName === 'function') ? getItemFullName(r.item) : d.n;
@@ -1597,7 +1597,7 @@ function renderArkataBuyback(el) {
                     <span class="text-xs text-slate-400">贖回費用 <span class="text-sky-300 font-bold">${ARKATA_REDEEM_COST.toLocaleString()}</span> 龍之鑽石</span></div>
                 <button class="btn ${ok ? 'bg-sky-800 hover:bg-sky-700 border-sky-500' : 'bg-slate-600 border-slate-500 opacity-60 cursor-not-allowed'} py-2 px-4 font-bold shrink-0" ${ok ? '' : 'disabled'} onclick="arkataRedeemItem(${i})">贖回</button>
             </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     el.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
             <div class="text-slate-300 text-sm leading-relaxed">聖使阿卡塔：逝者失去的事物不會真正消散——我能以聖光為你凝聚回來。</div>
@@ -1610,11 +1610,11 @@ function renderArkataBuyback(el) {
             <div class="text-xs text-slate-400">每筆死亡紀錄可花費「死亡時等級×等級×1000」金幣，取回實際損失經驗的一半。死亡紀錄：${log.length} / 10（滿 10 筆後新的死亡會擠掉最舊的一筆）・持有金幣：<span class="text-yellow-300">${(player.gold || 0).toLocaleString()}</span></div>
             ${rows || '<div class="text-slate-500 text-sm bg-slate-800/40 border border-slate-700 rounded p-4 text-center">目前沒有死亡紀錄。願聖光持續眷顧你。</div>'}` : ''}
         </div>`;
-}
+}finally{__P.x(__pi)}}
 const ARKATA_REDEEM_COST = 1000;   // 🕊️ v3.6.84 裝備贖回費用（龍之鑽石）
 // 🕊️ v3.6.84 指定贖回一件遺失裝備：扣 1000 龍鑽 → 以**完整快照**還原（強化值/祝福/遠古/屬性全保留），紀錄即銷毀。
 //   ⚠️ 先驗物品有效性、再扣款、最後才 splice+回灌——順序顛倒會出現「扣了鑽石卻沒拿到東西」。
-function arkataRedeemItem(i) {
+function arkataRedeemItem(i) {var __pi=__P.e(1589);try{
     let list = Array.isArray(player.pvpLostItems) ? player.pvpLostItems : [];
     let rec = list[i];
     let host = document.getElementById('interaction-content');
@@ -1634,8 +1634,8 @@ function arkataRedeemItem(i) {
     if (typeof renderTabs === 'function') renderTabs();
     updateUI(); saveGame();
     if (host) renderArkataBuyback(host);
-}
-function arkataBuyback(i) {
+}finally{__P.x(__pi)}}
+function arkataBuyback(i) {var __pi=__P.e(1590);try{
     if (!player || !player.classicMode) return;   // 🕊️ 經典限定（縱深防護）
     let log = Array.isArray(player.deathLog) ? player.deathLog : [];
     let r = log[i];
@@ -1652,18 +1652,18 @@ function arkataBuyback(i) {
     if (typeof calcStats === 'function') calcStats();
     updateUI(); saveGame();
     renderArkataBuyback(document.getElementById('interaction-content'));
-}
+}finally{__P.x(__pi)}}
 
 // 🏴 潘朵拉黑市快捷鍵：不切換地圖，直接沿用村莊 NPC 的同一個浮動視窗與市場狀態。
 // 浮動視窗原本位於 #town-view；狩獵中父層會隱藏，因此首次使用時移至 body，之後所有 NPC 互動仍共用此視窗。
-function openPandoraShortcut() {
+function openPandoraShortcut() {var __pi=__P.e(1591);try{
     let panel = document.getElementById('town-interaction-container');
     if (!panel) return;
     if (panel.parentElement && panel.parentElement.id === 'town-view') document.body.appendChild(panel);
     interactNPC('npc_pandora', 'town_talking');
-}
+}finally{__P.x(__pi)}}
 
-function interactNPC(npcId, townId) {
+function interactNPC(npcId, townId) {var __pi=__P.e(1592);try{
     let npc = DB.towns[townId].npcs.find(n => n.id === npcId);
     if(!npc) return;
     if ((npc.id === 'npc_esti' || npc.id === 'npc_tros') && typeof clanNpcVisible === 'function' && !clanNpcVisible(npc.id, townId)) return;
@@ -1791,9 +1791,9 @@ function interactNPC(npcId, townId) {
             </div>
         `;
     }
-}
+}finally{__P.x(__pi)}}
 
-function closeNpcInteraction() {
+function closeNpcInteraction() {var __pi=__P.e(1593);try{
     // ⚠️ 勿在此關閉浮動倉庫視窗：本函式在城鎮內「切換 NPC 面板」時也會被呼叫，
     //    那樣會變成點任何一個 NPC 都把倉庫關掉。倉庫的關閉點在 changeMap 的「離開安全區」分支。
     document.getElementById('town-interaction-container').classList.add('hidden');
@@ -1801,7 +1801,7 @@ function closeNpcInteraction() {
     { let _m = document.getElementById('town-npc-map'); if (_m) _m.classList.remove('hidden'); }   // 🏘️ v3.2.83 關閉功能視窗→重新顯示地圖
     // NPC 底列容器：v3.2.89 起恆為空（傲慢之塔/時空裂痕入口改地圖告示 NPC＋浮動視窗），維持收合即可
     { let _c = document.getElementById('town-npc-container'); if (_c) _c.classList.add('hidden'); }   // 🗑️ v3.5.87 原 children.length 判斷恆 0·簡化
-}
+}finally{__P.x(__pi)}}
 
 // ================= 🏘️ v3.2.83 城鎮 NPC 地圖系統 =================
 // 依 Downloads/NPC 資料夾轉出的站立序列幀(assets/npc/<gfx>/idle_N.png·單一面向鏡頭方向)，
@@ -1891,7 +1891,7 @@ const NPC_FEMALE_IDS = new Set([
     'npc_mimi'      // 🚺 v3.7.57 威頓村 米米（安塔瑞斯裝備製作）＝女性外型
 ]);
 
-function _npcSpriteKey(npc, usedSet) {
+function _npcSpriteKey(npc, usedSet) {var __pi=__P.e(1594);try{
     if (NPC_SPR_FIXED[npc.id]) return NPC_SPR_FIXED[npc.id];
     if (NPC_SPR_ROLE[npc.type]) return NPC_SPR_ROLE[npc.type];   // 倉庫/協力/城堡護衛：每城鎮唯一
     let fem = NPC_FEMALE_IDS.has(npc.id);
@@ -1909,24 +1909,24 @@ function _npcSpriteKey(npc, usedSet) {
     for (const k of NPC_SPR_FALLBACK) if (!usedSet.has(k) && NPC_SPR[k] && (fem || !NPC_SPR_FEMALE.has(k))) return k;
     for (const k of NPC_SPR_FALLBACK) if (!usedSet.has(k) && NPC_SPR[k]) return k;   // 真的用光→放寬(含女性外型)避免沒圖
     return '1256';
-}
+}finally{__P.x(__pi)}}
 
 let _npcFrameCache = {};
-function _npcFrames(key) {
+function _npcFrames(key) {var __pi=__P.e(1595);try{
     if (_npcFrameCache[key]) return _npcFrameCache[key];
     let cat = NPC_SPR[key], arr = [];
     if (cat) for (let i = 0; i < cat.f; i++) { let im = new Image(); im.src = 'assets/npc/' + cat.g + '/idle_' + i + '.png'; arr.push(im); }
     _npcFrameCache[key] = arr;
     return arr;
-}
+}finally{__P.x(__pi)}}
 let _npcWeaponFrameCache = {};
-function _npcWeaponFrames(key) {   // 🔥 火焰/武器疊層幀(idle_w_N)：僅 NPC_SPR 有 w 的（如宙斯之熔岩高崙）·與本體同幀數同步
+function _npcWeaponFrames(key) {var __pi=__P.e(1596);try{   // 🔥 火焰/武器疊層幀(idle_w_N)：僅 NPC_SPR 有 w 的（如宙斯之熔岩高崙）·與本體同幀數同步
     if (_npcWeaponFrameCache[key]) return _npcWeaponFrameCache[key];
     let cat = NPC_SPR[key], arr = [];
     if (cat && cat.w) for (let i = 0; i < cat.w; i++) { let im = new Image(); im.src = 'assets/npc/' + cat.g + '/idle_w_' + i + '.png'; arr.push(im); }
     _npcWeaponFrameCache[key] = arr;
     return arr;
-}
+}finally{__P.x(__pi)}}
 
 // 🏘️ v3.2.90 逐城手工站位表（依 1920×1080 背景圖逐張檢視空地標定·%座標＝腳點·避開建築/牆面/水面/樓梯/柱台）
 //   順序＝由中央往外；NPC 數超過表長時回繞並向右下微移。未列城鎮(3攻城城堡=無專屬圖)走 fallback 置中帶。
@@ -2020,19 +2020,19 @@ const ALLY_GUILD_TOWN_SPOTS = {
     town_sherine: [28, 72], town_silent: [64, 74], town_hyperia: [73, 65], town_behemoth: [75, 52],
     town_flame_audience: [65, 74], town_pirate_village: [28, 70]
 };
-function ensureTownAllyGuilds() {
+function ensureTownAllyGuilds() {var __pi=__P.e(1598);try{
     if (!DB || !DB.towns) return;
-    Object.keys(ALLY_GUILD_TOWN_SPOTS).forEach(townId => {
+    Object.keys(ALLY_GUILD_TOWN_SPOTS).forEach(townId => {var __pi=__P.e(1597);try{
         let town = DB.towns[townId];
         if (!town || !Array.isArray(town.npcs) || town.npcs.some(npc => npc && npc.type === 'ally')) return;
         let id = 'npc_ally_' + townId.replace(/^town_/, '');
         town.npcs.push({ id:id, n:'傭兵公會', title:'協力', type:'ally', d:'傭兵公會替你牽起命運的絲線，召喚其他存檔位的角色一起作戰，並可管理出戰隊員的裝備與專屬任務。' });
         let overrides = TOWN_NPC_POS_OVERRIDE[townId] || (TOWN_NPC_POS_OVERRIDE[townId] = {});
         overrides[id] = ALLY_GUILD_TOWN_SPOTS[townId];
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 ensureTownAllyGuilds();
-function _townNpcLayout(n, townId) {
+function _townNpcLayout(n, townId) {var __pi=__P.e(1599);try{
     if (n <= 0) return [];
     let spots = TOWN_NPC_SPOTS[townId];
     let out = [];
@@ -2059,19 +2059,19 @@ function _townNpcLayout(n, townId) {
         }
     }
     return out;
-}
+}finally{__P.x(__pi)}}
 
-function _townNpcMapPoint(npc, index, pos, overrides) {
+function _townNpcMapPoint(npc, index, pos, overrides) {var __pi=__P.e(1600);try{
     let ov = overrides[npc.id];
     return ov ? { x: ov[0], y: ov[1] } : (pos[npc._spotIdx != null ? npc._spotIdx : index] || { x: 50, y: 60 });
-}
+}finally{__P.x(__pi)}}
 
-function _townPointDistance(a, b) {
+function _townPointDistance(a, b) {var __pi=__P.e(1601);try{
     // 地圖為 16:9，x 軸每 1% 的實際像素約為 y 軸的 1.78 倍。
     return Math.hypot((a.x - b.x) * (16 / 9), a.y - b.y);
-}
+}finally{__P.x(__pi)}}
 
-function _townWanderingBuyerPositions(vis, townId, pos, overrides) {
+function _townWanderingBuyerPositions(vis, townId, pos, overrides) {var __pi=__P.e(1603);try{
     let base = TOWN_WANDERING_BUYER_SPOTS[townId];
     if (!base) return {};
     let occupied = vis
@@ -2082,7 +2082,7 @@ function _townWanderingBuyerPositions(vis, townId, pos, overrides) {
         .sort((a, b) => (a.currency === 'gold' ? 1 : 0) - (b.currency === 'gold' ? 1 : 0));
     let out = {};
 
-    buyers.forEach((npc, index) => {
+    buyers.forEach((npc, index) => {var __pi=__P.e(1602);try{
         let candidates = TOWN_WANDERING_BUYER_OFFSETS.map(offset => ({
             x: Math.max(8, Math.min(92, base[0] + offset[0])),
             y: Math.max(22, Math.min(90, base[1] + offset[1]))
@@ -2097,12 +2097,12 @@ function _townWanderingBuyerPositions(vis, townId, pos, overrides) {
             : candidates.reduce((picked, point) => gapOf(point) > gapOf(picked) ? point : picked, candidates[0]);
         out[npc.id] = best;
         occupied.push(best);   // 第二位同時避開第一位，避免立繪與名牌互相吃掉點擊。
-    });
+    }finally{__P.x(__pi)}});
     return out;
-}
+}finally{__P.x(__pi)}}
 
 // 城鎮地圖背景：沿用 TOWN_BG_1920/SPECIAL_TOWN_BG/TOWN_AREA_BG 解析，但用較淡遮罩(場景清楚)
-function _townMapBg(townId) {
+function _townMapBg(townId) {var __pi=__P.e(1604);try{
     let cat = (typeof mapCategoryOf === 'function') ? mapCategoryOf(townId) : null;
     let ov = 'linear-gradient(rgba(15,23,42,.12), rgba(15,23,42,.30))';
     try {
@@ -2113,24 +2113,24 @@ function _townMapBg(townId) {
         if (timg) return ov + ', url("assets/background/' + timg + '")';
     } catch (e) {}
     return 'linear-gradient(#334155, #1e293b)';
-}
+}finally{__P.x(__pi)}}
 
 let _townNpcSprites = [];
-function _townCastleCrownHtml(npc) {
+function _townCastleCrownHtml(npc) {var __pi=__P.e(1605);try{
     if (!npc || typeof siegeVictoryActive !== 'function' || !siegeVictoryActive()) return '';
     let royalNpc = npc.id === 'npc_esti' || npc.id === 'npc_tros';
     let royalPlayer = !!npc._wanderer && (npc.avatar === '王子' || npc.avatar === '公主');
     return (royalNpc || royalPlayer)
         ? '<img class="tn-castle-crown" src="assets/ui/castle-crown.gif?v=v3.6.22" alt="" aria-hidden="true" draggable="false">'
         : '';
-}
+}finally{__P.x(__pi)}}
 // 👑 v3.6.76 城鎮 NPC 王冠錨點（tools/crown-anchor-gen.js 離線掃 idle 幀產出·勿手改）。
 //    值＝[頭頂質心x, 畫布底至頭頂px+2]，與 js/09 的 PM_CROWN_ANCHOR 同語意。3227＝依詩蒂(公主)／3225＝特羅斯(王子)。
 const TN_NPC_CROWN_ANCHOR = { '3227':[19,53], '3225':[18,87] };
 // ⚠️ v3.6.76 本函式**不得**再用 canvas getImageData 找頭頂：file:// 下本地圖片污染 canvas → 擲 SecurityError
 //    被 catch 吃掉 → 靜默落到 {x:寬/2, bottom:高} 粗略後備 → 王冠飄在頭頂正上方好幾十 px（叫賣王族玩家最明顯：
 //    公主畫布 144 高、真實頭頂只有 88 → 高出 56px）。一律查離線錨點表。
-function _townCastleCrownBox(img) {
+function _townCastleCrownBox(img) {var __pi=__P.e(1606);try{
     if (!img || !img.complete || !(img.naturalWidth > 0) || !(img.naturalHeight > 0)) return null;
     let src = img.currentSrc || img.src || '';
     let srcText = '';
@@ -2148,19 +2148,19 @@ function _townCastleCrownBox(img) {
         return { x: a[0], bottom: a[1] };
     }
     return { x: Math.round(img.naturalWidth / 2), bottom: img.naturalHeight };   // 表外安全網（正常不會走到：有王冠的 sprite 只有上面兩類）
-}
-function _townCastleCrownAlign(crown, bodyImg) {
+}finally{__P.x(__pi)}}
+function _townCastleCrownAlign(crown, bodyImg) {var __pi=__P.e(1607);try{
     if (!crown || !bodyImg) return;
     let box = _townCastleCrownBox(bodyImg);
     if (!box) return;
     crown.style.left = box.x + 'px';
     crown.style.bottom = box.bottom + 'px';
-}
-function townResidentsForMap(townId) {
+}finally{__P.x(__pi)}}
+function townResidentsForMap(townId) {var __pi=__P.e(1610);try{
     const td = DB.towns[townId];
     if (!td) return [];
     // 與舊卡片清單相同的可見性過濾
-    let vis = (td.npcs || []).filter(npc => {
+    let vis = (td.npcs || []).filter(npc => {var __pi=__P.e(1608);try{
         if (npc.id === 'npc_esti' || npc.id === 'npc_tros') {
             return typeof clanNpcVisible === 'function' && clanNpcVisible(npc.id, townId);
         }
@@ -2168,18 +2168,18 @@ function townResidentsForMap(townId) {
         if (npc.classicHide && player.classicMode) return false;
         if (npc.classicOnly && !player.classicMode) return false;   // 🕊️ 經典限定 NPC（聖使阿卡塔）：一般模式不渲染
         return true;
-    }).map(npc => {
+    }finally{__P.x(__pi)}}).map(npc => {var __pi=__P.e(1609);try{
         if ((npc.id === 'npc_esti' || npc.id === 'npc_tros') && typeof clanNpcDisplayName === 'function') {
             return Object.assign({}, npc, { n:clanNpcDisplayName(), _sourceSpotIdx:(td.npcs || []).indexOf(npc) });
         }
         return npc;
-    });
+    }finally{__P.x(__pi)}});
     // 🗼🌀 v3.2.89 傲慢之塔／時空裂痕：入口告示改成地圖上的可點 NPC（_spr 專屬圖·_float 專屬點擊→浮動視窗）
     if (townId === 'town_pride') vis.push({ id: '_pride_entrance', n: '傲慢之塔', title: '入口', _spr: '1148', _float: 'pride' });
     if (townId === 'town_rift') vis.push({ id: '_rift_entrance', n: '時空裂痕', title: '入口', _spr: '1149', _float: 'rift' });
     return vis;
-}
-function renderTownNPCMap(townId) {
+}finally{__P.x(__pi)}}
+function renderTownNPCMap(townId) {var __pi=__P.e(1614);try{
     let map = document.getElementById('town-npc-map');
     if (!map) return;
     map.classList.remove('hidden');
@@ -2205,10 +2205,10 @@ function renderTownNPCMap(townId) {
     //    其後所有 NPC 的手工站位會整體前移一格、最後一格閒置。虛擬 NPC（塔/裂痕入口、叫賣玩家）續接末尾。
     {
         let _base = (td.npcs || []).length, _extra = 0;
-        vis.forEach(npc => {
+        vis.forEach(npc => {var __pi=__P.e(1611);try{
             let _oi = Number.isInteger(npc._sourceSpotIdx) ? npc._sourceSpotIdx : (td.npcs || []).indexOf(npc);
             npc._spotIdx = (_oi >= 0) ? _oi : (_base + (_extra++));
-        });
+        }finally{__P.x(__pi)}});
     }
     let _spotN = vis.reduce((m, npc) => Math.max(m, (npc._spotIdx || 0) + 1), 0);
     let pos = _townNpcLayout(_spotN, townId);
@@ -2217,8 +2217,8 @@ function renderTownNPCMap(townId) {
     let used = new Set();
     // 🔒 v3.2.99 先把所有「專屬/固定/角色」sprite 佔位，避免池分配的 NPC 搶走稍後才出現的固定 NPC 的圖
     //   （例：肯特城堡 奧貝勒固定 1049，若 伊賽馬利 先抽到 1049 就會撞臉；先預留固定圖 → 池分配自動避開）
-    vis.forEach(npc => { let fk = npc._spr || NPC_SPR_FIXED[npc.id] || NPC_SPR_ROLE[npc.type]; if (fk) used.add(fk); });
-    vis.forEach((npc, i) => {
+    vis.forEach(npc => {var __pi=__P.e(1612);try{ let fk = npc._spr || NPC_SPR_FIXED[npc.id] || NPC_SPR_ROLE[npc.type]; if (fk) used.add(fk); }finally{__P.x(__pi)}});
+    vis.forEach((npc, i) => {var __pi=__P.e(1613);try{
         let p = (npc._wanderer && buyerPositions[npc.id]) || _townNpcMapPoint(npc, i, pos, ovr);
         // 玩家 NPC 使用 classanim 的無武器 idle（三方向隨機·由 wanderingBuyerSpriteData 依 id 決定），本體與影子各自同步播放。
         if (npc._wanderer && typeof wanderingBuyerSpriteData === 'function') {
@@ -2282,14 +2282,14 @@ function renderTownNPCMap(townId) {
         bodyImg.addEventListener('load', _scheduleTownLabelResolve, { once: true });   // 🏷️ 圖片載入拿到真實高度後再排名牌
         let wImg = cat.w ? el.querySelector('.tn-weapon') : null;   // 🔥 火焰疊層與本體同步推進
         _townNpcSprites.push({ img: bodyImg, crown: crownImg, wimg: wImg, wframes: (cat.w ? _npcWeaponFrames(key) : null), frames: _npcFrames(key), phase: (i * 3) % 8, last: -1 });
-    });
+    }finally{__P.x(__pi)}});
     // 🏷️ v3.2.92 名牌常駐開關：跟隨戰鬥日誌「狀態」鈕(_showMobStatus)·開→所有 NPC 名字常駐頭頂；關→僅 hover
     map.classList.toggle('show-labels', (typeof _showMobStatus === 'undefined') ? true : !!_showMobStatus);
     _scheduleTownLabelResolve();
-}
+}finally{__P.x(__pi)}}
 
 // 🗼🌀 v3.2.89 開啟城鎮浮動視窗並注入任意內容（傲慢之塔／時空裂痕入口共用·與 interactNPC 同一個 #town-interaction-container 浮動視窗）
-function openTownFloatWindow(name, title, renderFn) {
+function openTownFloatWindow(name, title, renderFn) {var __pi=__P.e(1615);try{
     if (typeof _activePanel !== 'undefined') _activePanel = null;
     let c = document.getElementById('town-npc-container'); if (c) c.classList.add('hidden');
     let tic = document.getElementById('town-interaction-container');
@@ -2300,11 +2300,11 @@ function openTownFloatWindow(name, title, renderFn) {
     let content = document.getElementById('interaction-content');
     content.innerHTML = '';
     try { if (typeof renderFn === 'function') renderFn(content); } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 
 // 🏷️ v3.2.92 名牌防重疊：常駐名牌開啟時，逐一把互相重疊的名字往上抬離(仍在頭頂之上·不超出地圖頂端)
 //   幾何用 getBoundingClientRect(已含舞台縮放)·抬升量換算回 CSS px(÷scale) 再寫入 margin-bottom
-function _resolveTownLabelOverlap() {
+function _resolveTownLabelOverlap() {var __pi=__P.e(1618);try{
     try {
         let map = document.getElementById('town-npc-map');
         if (!map || map.dataset.worldTown || map.classList.contains('hidden') || !map.classList.contains('show-labels')) return;
@@ -2312,7 +2312,7 @@ function _resolveTownLabelOverlap() {
         let mapTop = map.getBoundingClientRect().top;
         let labels = [].slice.call(map.querySelectorAll('.town-npc .tn-label'));
         if (!labels.length) return;
-        labels.forEach(l => { l.style.marginBottom = ''; l.style.marginLeft = ''; });   // 先歸零(回 CSS 預設 5px)再量測
+        labels.forEach(l => {var __pi=__P.e(1616);try{ l.style.marginBottom = ''; l.style.marginLeft = ''; }finally{__P.x(__pi)}});   // 先歸零(回 CSS 預設 5px)再量測
         let entries = labels.map(l => ({
             l,
             r: l.getBoundingClientRect(),
@@ -2341,7 +2341,7 @@ function _resolveTownLabelOverlap() {
                 let c = cands.find(c => !hit(c.x, c.t));
                 if (!c && cands.length) {   // 真的沒有空位：挑重疊面積最小的
                     let ov = (x, t) => placed.reduce((a, p) => a + Math.max(0, Math.min(x + w, p.right) - Math.max(x, p.left)) * Math.max(0, Math.min(t + h, p.bottom) - Math.max(t, p.top)), 0);
-                    c = cands.reduce((m, q) => { q.o = ov(q.x, q.t) + q.d * 0.5; return !m || q.o < m.o ? q : m; }, null);
+                    c = cands.reduce((m, q) => {var __pi=__P.e(1617);try{ q.o = ov(q.x, q.t) + q.d * 0.5; return !m || q.o < m.o ? q : m; }finally{__P.x(__pi)}}, null);
                 }
                 if (c) { bx = c.x; bt = c.t; }
             }
@@ -2351,14 +2351,14 @@ function _resolveTownLabelOverlap() {
             e.l.style.marginLeft = Math.abs(dx) > 0.5 ? (dx / scale) + 'px' : '';
         }
     } catch (err) {}
-}
+}finally{__P.x(__pi)}}
 let _townLabelResolveT = null;
-function _scheduleTownLabelResolve() {
+function _scheduleTownLabelResolve() {var __pi=__P.e(1620);try{
     if (_townLabelResolveT) return;
-    _townLabelResolveT = setTimeout(() => { _townLabelResolveT = null; _resolveTownLabelOverlap(); }, 70);
-}
+    _townLabelResolveT = setTimeout(() => {var __pi=__P.e(1619);try{ _townLabelResolveT = null; _resolveTownLabelOverlap(); }finally{__P.x(__pi)}}, 70);
+}finally{__P.x(__pi)}}
 
-function _townNpcAnimTick() {
+function _townNpcAnimTick() {var __pi=__P.e(1621);try{
     let tv = document.getElementById('town-view');
     if (!tv || tv.classList.contains('hidden')) return;
     let map = document.getElementById('town-npc-map');
@@ -2375,5 +2375,5 @@ function _townNpcAnimTick() {
             if (s.wimg && s.wframes && s.wframes.length) { let wf = s.wframes[fi % s.wframes.length]; if (wf && wf.src) s.wimg.src = wf.src; }   // 🔥 火焰疊層同幀
         }
     }
-}
+}finally{__P.x(__pi)}}
 setInterval(_townNpcAnimTick, 125);   // 8fps 站立循環

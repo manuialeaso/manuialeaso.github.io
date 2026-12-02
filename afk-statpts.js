@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-statpts.js — 能力值面板:在每個能力值底下補一行「點數來源分解」（始/升/藥/總，不含裝備）。
  *
  * 始 = 出生點數 = player.base[s]（職業起始能力 ＋ 創角時分配的點，遊戲創角時就加進 base）
@@ -16,7 +16,7 @@
  *      分解行不再前綴屬性名——它就在該屬性(原作已標「力量 (STR)」)正下方,再標一次會變兩個名字、反而醜。
  *      優雅降級:找不到 updateUI / player.base / 屬性元素就安靜停用。
  */
-(function () {
+(function () {var __pi=__P.e(4541);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('statpts')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
   var STATS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
   function n(o, s) { return (o && o[s]) || 0; }
@@ -28,7 +28,7 @@
   var lines = {};       // s -> 已插入的分解行元素(快取重用)
   var lastSig = null;   // 上次「始/升/藥」簽章
 
-  function buildBreakdown() {
+  function buildBreakdown() {var __pi=__P.e(4537);try{
     if (typeof player === 'undefined' || !player || !player.base) return;
     var sig = '';
     for (var i = 0; i < STATS.length; i++) {
@@ -53,18 +53,18 @@
     }
     var LBL = { str: '力量', dex: '敏捷', con: '體質', int: '智力', wis: '精神', cha: '魅力' };
     var html = '<div class="afk-stpts-hd">點數來源（始出生／升升級／藥萬能藥／總＝不含裝備 buff）</div>';
-    STATS.forEach(function (s) {
+    STATS.forEach(function (s) {var __pi=__P.e(4536);try{
       var bi = n(player.base, s), al = n(player.alloc, s), pa = n(player.panacea, s);
       html += '<div class="afk-stpts-row"><b>' + LBL[s] + '</b><span>始 ' + bi + '</span><span>升 ' + al + '</span><span>藥 ' + pa + '</span><span class="afk-stpts-tot">總 ' + (bi + al + pa) + '</span></div>';
-    });
+    }finally{__P.x(__pi)}});
     if (block._h !== html) { block.innerHTML = html; block._h = html; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function hook() {
+  function hook() {var __pi=__P.e(4539);try{
     if (typeof window.updateUI !== 'function') return false;
     if (window.updateUI.__afkStpts) return true;
     var orig = window.updateUI;
-    window.updateUI = function () {
+    window.updateUI = function () {var __pi=__P.e(4538);try{
       var r = orig.apply(this, arguments);
       // ⚡ 離線補跑期間(catchupActive)不重算能力值分解:核心 updateUI 此時本就早退、畫面沒人看,
       //   而戰鬥路徑每殺都呼叫 updateUI → buildBreakdown 每殺白跑(離線結算 profile 佔 ~3%)。
@@ -72,10 +72,10 @@
       if (typeof catchupActive === 'function' && catchupActive()) return r;
       try { buildBreakdown(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     window.updateUI.__afkStpts = true;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   var st = document.createElement('style');
   st.textContent =
@@ -89,7 +89,7 @@
 
   // updateUI 可能還沒定義(遊戲腳本載入順序) → 輪詢幾次掛上
   var tries = 0;
-  (function tryHook() {
+  (function tryHook() {var __pi=__P.e(4540);try{
     if (hook()) {
       buildBreakdown();
       console.log('[AFK-statpts] hooks OK — 能力值分解（始/升/藥/總，不含裝備）已掛上。');
@@ -97,5 +97,5 @@
     }
     if (++tries < 40) setTimeout(tryHook, 250);
     else console.warn('[AFK-statpts] 找不到 updateUI,能力值分解停用。');
-  })();
-})();
+  }finally{__P.x(__pi)}})();
+}finally{__P.x(__pi)}})();

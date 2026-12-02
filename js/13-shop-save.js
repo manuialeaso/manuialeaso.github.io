@@ -1,4 +1,4 @@
-// ===================== 妖精屬性系統 (NPC 艾利溫) =====================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===================== 妖精屬性系統 (NPC 艾利溫) =====================
 const ELF_ELE = {
     fire:  { name:'火', color:'#ef4444', cls:'text-red-400',     border:'#ef4444' },
     water: { name:'水', color:'#3b82f6', cls:'text-blue-400',    border:'#3b82f6' },
@@ -92,8 +92,8 @@ AREA_1920.add('古魯丁村莊');
 AREA_1920.add('決鬥競技場');
 ['肯特外門區','肯特內城','風木外門區','風木內城','海音外門區','海音內城','時空裂痕戰場','日出之國城墎','日出之國東之地','日出之國西之地','日出之國北之地'].forEach(name => AREA_1920.add(name));
 ['侵蝕的安塔瑞斯巢穴入口','侵蝕的安塔瑞斯巢穴通道','侵蝕的安塔瑞斯巢穴深處','侵蝕的安塔瑞斯棲息地'].forEach(name => AREA_1920.add(name));   // 🐉 v3.7.58 安塔瑞斯副本 4 區專屬背景（名稱對應 js/05 ANTHARAS_AREA_NAMES）
-function areaBg1920(name) { return (name && AREA_1920.has(name)) ? ('assets/area/1920x1080/' + name + '.jpg') : null; }   // 名稱→1920 路徑(存在才回傳)
-function upgradeAreaPath(path) { if (!path) return path; let m = /^assets\/area\/([^\/]+)\.jpg$/.exec(path); return (m && AREA_1920.has(m[1])) ? ('assets/area/1920x1080/' + m[1] + '.jpg') : path; }   // 舊 assets/area/<名>.jpg fallback 路徑就地升級到 1920×1080(若有新圖)；非此格式(如 castle.png)原樣
+function areaBg1920(name) {var __pi=__P.e(1737);try{ return (name && AREA_1920.has(name)) ? ('assets/area/1920x1080/' + name + '.jpg') : null; }finally{__P.x(__pi)}}   // 名稱→1920 路徑(存在才回傳)
+function upgradeAreaPath(path) {var __pi=__P.e(1738);try{ if (!path) return path; let m = /^assets\/area\/([^\/]+)\.jpg$/.exec(path); return (m && AREA_1920.has(m[1])) ? ('assets/area/1920x1080/' + m[1] + '.jpg') : path; }finally{__P.x(__pi)}}   // 舊 assets/area/<名>.jpg fallback 路徑就地升級到 1920×1080(若有新圖)；非此格式(如 castle.png)原樣
 // 🏙️ v3.2.80 安全區逐城 1920×1080 背景(town id → 檔名)：命名差異(村/村莊/城鎮/full-width括號)以此表精準對應；未列者(攻城城堡 town_*_castle 等)退回舊 assets/background 通用圖
 const TOWN_BG_1920 = {
     town_aden: '亞丁城鎮', town_giran: '奇岩城鎮', town_heine: '海音城鎮', town_oren: '歐瑞村莊',
@@ -104,8 +104,8 @@ const TOWN_BG_1920 = {
     town_pride: '傲慢之塔1樓', town_rift: '時空裂痕入口', town_pirate_village: '海賊島村莊',
     town_elder_council: '長老會議廳'   // 🌑 v3.3.33 黑暗妖精聖地樞紐安全區
 };
-function mapDisplayName(v) { for (let _c in MAP_CATEGORIES) { let _e = MAP_CATEGORIES[_c].find(x => x.v === v); if (_e) return _e.t; } return null; }
-function applyAreaBackground() {
+function mapDisplayName(v) {var __pi=__P.e(1739);try{ for (let _c in MAP_CATEGORIES) { let _e = MAP_CATEGORIES[_c].find(x => x.v === v); if (_e) return _e.t; } return null; }finally{__P.x(__pi)}}
+function applyAreaBackground() {var __pi=__P.e(1740);try{
     let cur = mapState.current, cat = mapCategoryOf(cur);
     let ov = a => `linear-gradient(rgba(15,23,42,${a}), rgba(15,23,42,${a}))`;
     let bv = document.getElementById('battle-view');
@@ -131,14 +131,14 @@ function applyAreaBackground() {
         //   → town-view 不再鋪舊的半透明底圖與 has-bg 圓角框（移除城鎮舊 assets/background 底圖與框架，只保留新區域）
         tv.style.backgroundImage = ''; tv.classList.remove('has-bg');
     }
-}
-function applyElfBorder() {
+}finally{__P.x(__pi)}}
+function applyElfBorder() {var __pi=__P.e(1741);try{
     if(!document.body) return;
     let e = (player.cls === 'elf' && player.elfEle) ? ELF_ELE[player.elfEle] : null;
     document.body.style.boxShadow = e ? `inset 0 0 0 6px ${e.border}` : 'none';   // 攻城獲勝標記改用頭像旁徽章顯示，避免與妖精地屬性黃色邊框衝突
-}
+}finally{__P.x(__pi)}}
 
-function renderElionUI(div) {
+function renderElionUI(div) {var __pi=__P.e(1743);try{
     if(player.cls !== 'elf') {
         div.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-slate-400 py-12">
             <span class="text-5xl mb-4">🚫</span><span class="text-lg">只有妖精能夠選擇屬性。</span></div>`;
@@ -155,7 +155,7 @@ function renderElionUI(div) {
         ? `<p class="text-slate-300 mb-1">目前屬性：<span class="${cur.cls} font-bold text-lg">${cur.name}屬性</span></p>
            <p class="text-sm text-yellow-400 mb-4">轉換屬性需花費 ${ELF_SWITCH_COST.toLocaleString()} 金幣（目前持有 ${player.gold.toLocaleString()}）</p>`
         : `<p class="text-slate-300 mb-4">選擇一種屬性，首次選擇免費。選擇後將解鎖對應的三、四階精靈魔法。</p>`;
-    let btns = Object.keys(ELF_ELE).map(k => {
+    let btns = Object.keys(ELF_ELE).map(k => {var __pi=__P.e(1742);try{
         let e = ELF_ELE[k];
         let isCur = player.elfEle === k;
         return `<button onclick="chooseElfElement('${k}')" ${isCur?'disabled':''}
@@ -165,11 +165,11 @@ function renderElionUI(div) {
             <span class="text-3xl font-bold ${e.cls}">${e.name}</span>
             <span class="text-xs text-slate-400">${isCur?'目前屬性':e.name+'屬性'}</span>
         </button>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     div.innerHTML = `<div class="p-4">${header}<div class="grid grid-cols-2 md:grid-cols-4 gap-3">${btns}</div></div>`;
-}
+}finally{__P.x(__pi)}}
 
-function chooseElfElement(ele) {
+function chooseElfElement(ele) {var __pi=__P.e(1744);try{
     if(player.cls !== 'elf' || player.lv < 30 || !ELF_ELE[ele]) return;
     if(player.elfEle === ele) return;
     if(player.elfEle) {
@@ -196,7 +196,7 @@ function chooseElfElement(ele) {
     let div = document.getElementById('interaction-content');
     if(div) renderElionUI(div);
     updateUI();
-}
+}finally{__P.x(__pi)}}
 
 // ========== 村莊商店 ─ 單頁捲動版 ==========
 let _currentShopNpc = ''; // 用來記住目前是哪位商人
@@ -217,9 +217,9 @@ const SHOP_LISTS = {
     default: ['potion_heal','potion_strong','potion_ult','potion_blue','potion_haste','potion_brave','new_item_140','new_item_139','scroll_poly','scroll_magicbarrier','scroll_teleport','scroll_revive','wpn_5','wpn_22','candle']   // 🚫 v3.2.17 哨子/肉已隨舊項圈系統移除
 };
 // 🔧 商店販售清單（單一來源）：getShopItemsForNpc 與潘朵拉權重覆寫共用此表
-function getShopItemsForNpc(npcId) {
+function getShopItemsForNpc(npcId) {var __pi=__P.e(1746);try{
     let list = SHOP_LISTS[npcId] || SHOP_LISTS.default;
-    return list.filter(id => {
+    return list.filter(id => {var __pi=__P.e(1745);try{
         let d = DB.items[id];
         if (!d) return false;
         // 🔧 武器/防具：不限職業，全部販售（買得到；能否裝備仍由 equipItem/checkCanEquip 白名單把關）。
@@ -228,10 +228,10 @@ function getShopItemsForNpc(npcId) {
         if (d.type === 'acc') return checkCanEquip({ id });
         // 其餘（消耗品/技能書/材料等）：沿用職業白名單
         return reqAllowsClass(d, player.cls) || loadUpAllows(id);
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function renderTownShop(containerElement, npcId = '') {
+function renderTownShop(containerElement, npcId = '') {var __pi=__P.e(1747);try{
     if (npcId) _currentShopNpc = npcId;
     let div = containerElement || document.getElementById('interaction-content');
     div.innerHTML = '';
@@ -242,9 +242,9 @@ function renderTownShop(containerElement, npcId = '') {
     div.appendChild(listDiv);
 
     renderShopItems();
-}
+}finally{__P.x(__pi)}}
 
-function renderShopItems() {
+function renderShopItems() {var __pi=__P.e(1749);try{
     let listDiv = document.getElementById('shop-items-list');
     if(!listDiv) return;
     listDiv.innerHTML = '';
@@ -255,7 +255,7 @@ function renderShopItems() {
         return;
     }
     
-    ids.forEach(id => {
+    ids.forEach(id => {var __pi=__P.e(1748);try{
         let d = DB.items[id];
         let el = document.createElement('div');
         el.className = 'lm-shop-row list-item bg-slate-800 rounded mb-2 border border-slate-700 p-3 gap-3 hover:bg-slate-750 transition-colors';
@@ -298,47 +298,47 @@ function renderShopItems() {
                    </div>` }
         `;
         listDiv.appendChild(el);
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function migrateSaves(){
+function migrateSaves(){var __pi=__P.e(1750);try{
     // 舊單一存檔 → 第1格（既有玩家預設落在存檔1）
     let oldS = _lsGet('lineage_idle_save');
     if(oldS && !_lsGet('lineage_idle_save_1')) _lzSetStoredRaw('lineage_idle_save_1', oldS);
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.7.94 清掉離線掛機（js/27，已整檔刪除）留下的 localStorage 殘骸：
 //    checkpoint／catchup／claim／profile 四種 key 都以 `lineage_idle_offline_v1_` 開頭，現在沒有任何讀取者，
 //    留著只是白佔配額（本專案的 localStorage 配額本來就吃緊）。存檔內的 player.offlineHunt 由 loadGame 順手刪除。
-(function _purgeOfflineLeftovers(){
+(function _purgeOfflineLeftovers(){var __pi=__P.e(1752);try{
     try {
         if(typeof localStorage === 'undefined') return;
         Object.keys(localStorage)
             .filter(k => String(k).indexOf('lineage_idle_offline_v1_') === 0)
-            .forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+            .forEach(k => {var __pi=__P.e(1751);try{ try { localStorage.removeItem(k); } catch(e){} }finally{__P.x(__pi)}});
     } catch(e){}
-})();
+}finally{__P.x(__pi)}})();
 // 🗑️ v3.5.83 移除 anySaveExists()：唯一用途是顯示主選單的 #btn-load，而該按鈕早已從 HTML 移除
 //    （主選單只剩「開始遊戲」→ openLoadSelect），四處 `btnLoad &&` 守衛全部恆為 null 短路。
 // 🗑️ v3.7.94 用戶指定移除離線掛機（js/27 整檔刪除）：登入畫面的「掛機中」徽章、離線收益明細與其
 //    checkpoint 資料源（_slotOfflineStatusNow／_slotOfflineDuration／savedHunt／offlineId）一併移除。
 //    這個位置現在只剩「擔任傭兵」徽章，故 meta 縮到 mercEmployerOfSlot 需要的最小身分欄位。
-function _slotBadgeMeta(n, sum){
+function _slotBadgeMeta(n, sum){var __pi=__P.e(1753);try{
     if(!sum) return null;
     // 🧑‍🤝‍🧑 v3.7.85 「擔任傭兵」徽章：僱傭關係會變·每次刷新現查·不快取結果
     return { slot: n, mercWho: { cls: sum.rawCls, name: sum.name, enSeed: sum.enSeed, classic: !!sum.classic } };
-}
+}finally{__P.x(__pi)}}
 // 🧑‍🤝‍🧑 v3.7.85 該存檔位角色是否正受僱為別人的傭兵（受僱＝只能待安全區）
-function _slotPartyStatusNow(meta){
+function _slotPartyStatusNow(meta){var __pi=__P.e(1754);try{
     if(!meta || !meta.mercWho || typeof mercEmployerOfSlot !== 'function') return null;
     try { return mercEmployerOfSlot(meta.slot, meta.mercWho); } catch(e){ return null; }
-}
+}finally{__P.x(__pi)}}
 // 立繪頭頂置中的單行徽章。class 名沿用 `.load-slot-badge`＋紫色 `.load-badge-party`（v3.7.94 由 .load-offline-* 更名）。
-function _slotBadgeHtml(party){
+function _slotBadgeHtml(party){var __pi=__P.e(1755);try{
     if(!party) return '';
     return `<span class="load-slot-status"><span class="load-slot-badge load-badge-party"><strong>擔任傭兵</strong></span></span>`;
-}
+}finally{__P.x(__pi)}}
 
-function _summaryFromRaw(s){
+function _summaryFromRaw(s){var __pi=__P.e(1756);try{
     if(!s) return null;
     s = _saveUnwrap(s).payload;   // 🛡️ 先解存檔簽章（摘要顯示不驗章、僅取 payload；舊明文檔原樣回傳）
     try { let d = JSON.parse(s); let p = d.p;
@@ -362,9 +362,9 @@ function _summaryFromRaw(s){
             base: p.base || {}
         };   // 🎮 經典模式旗標：供存檔位顯示與傭兵同模式招募限制（🏛️v3.0.83 傳統已取消·未載入過的舊傳統存檔以 classicMode 歸類）；avatar＝職業性別頭像名（assets/character/<avatar>.png）；name 未命名時留空字串（顯示端自行省略）
     } catch(e){ return null; }
-}
+}finally{__P.x(__pi)}}
 const SAVE_SLOT_MAX = 16;   // 🔌 加掛版補丁：存檔位 8 → 16（匯入重複掃描/傭兵招募/選角面板共用）
-function slotSummary(n){ return _summaryFromRaw(_lzGet('lineage_idle_save_' + n)); }
+function slotSummary(n){var __pi=__P.e(1757);try{ return _summaryFromRaw(_lzGet('lineage_idle_save_' + n)); }finally{__P.x(__pi)}}
 
 // ===== 角色多開／刪除保護 =====
 // 每個正在遊戲中的分頁每 2 秒留下心跳。刪角時只要還有其他活躍分頁就拒絕，
@@ -373,38 +373,38 @@ const ROLE_SESSION_REGISTRY_KEY = 'fb5_active_role_sessions_v1';
 const ROLE_DELETED_GUARD_KEY = 'fb5_deleted_role_guards_v1';
 const ROLE_SESSION_TTL_MS = 90000;   // ⏱️ v3.6.97 8秒→90秒：背景分頁計時器被 Chrome 節流到每分鐘一拍，8 秒會把「還開著的隱藏分頁」誤判成離線（掛機中徽章誤亮＋刪角保護空窗）；正常關頁走 pagehide/beforeunload 立即除名，不受 TTL 影響
 const _roleSessionId = 'rs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2);
-function _roleEpoch(){ return 're_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2); }
-function _roleFingerprint(p){
+function _roleEpoch(){var __pi=__P.e(1758);try{ return 're_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2); }finally{__P.x(__pi)}}
+function _roleFingerprint(p){var __pi=__P.e(1759);try{
     if(!p || !p.cls) return '';
     // ⚠️ 舊存檔無 enSeed：必須用與 loadGame 完全相同的衍生式（名稱|職業|lz），否則
     //    「記憶體 player 已補種子 vs 磁碟 d.p 尚未補」會算出兩個不同指紋 →_roleSaveAllowed 恆為 false
     //    → 該角色此後 saveGame 一律靜默失敗，且因寫不進去而永遠補不到種子（死鎖）。
     let owner = p.enSeed || ('es' + _seedHash((p.name || '') + '|' + (p.cls || '') + '|lz').toString(36));
     return String(owner) + '|' + String(p._roleEpoch || 'legacy');
-}
-function _roleReadSavePlayer(slot){
+}finally{__P.x(__pi)}}
+function _roleReadSavePlayer(slot){var __pi=__P.e(1760);try{
     try {
         let u = _saveUnwrap(_lzGet('lineage_idle_save_' + slot));
         if(!u || !u.ok || !u.payload) return null;
         let d = JSON.parse(u.payload);
         return d && d.p && d.p.cls ? d.p : null;
     } catch(e){ return null; }
-}
-function _roleReadObject(key){
+}finally{__P.x(__pi)}}
+function _roleReadObject(key){var __pi=__P.e(1761);try{
     try { let v = JSON.parse(_lsGet(key) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
     catch(e){ return {}; }
-}
-function _roleWriteObject(key, value){ return _lsSet(key, JSON.stringify(value)); }
-function _rolePruneSessions(reg, now){
+}finally{__P.x(__pi)}}
+function _roleWriteObject(key, value){var __pi=__P.e(1762);try{ return _lsSet(key, JSON.stringify(value)); }finally{__P.x(__pi)}}
+function _rolePruneSessions(reg, now){var __pi=__P.e(1763);try{
     now = now || Date.now();
     for(let id in reg) if(!reg[id] || now - (Number(reg[id].ts) || 0) > ROLE_SESSION_TTL_MS) delete reg[id];
     return reg;
-}
-function _roleSessionForget(){
+}finally{__P.x(__pi)}}
+function _roleSessionForget(){var __pi=__P.e(1764);try{
     let reg = _rolePruneSessions(_roleReadObject(ROLE_SESSION_REGISTRY_KEY));
     if(reg[_roleSessionId]) { delete reg[_roleSessionId]; _roleWriteObject(ROLE_SESSION_REGISTRY_KEY, reg); }
-}
-function _roleSessionHeartbeat(){
+}finally{__P.x(__pi)}}
+function _roleSessionHeartbeat(){var __pi=__P.e(1765);try{
     let gs = document.getElementById('game-screen');
     let active = !!(typeof state !== 'undefined' && state.running && player && player.cls && gs && !gs.classList.contains('hidden'));
     let reg = _rolePruneSessions(_roleReadObject(ROLE_SESSION_REGISTRY_KEY));
@@ -413,36 +413,36 @@ function _roleSessionHeartbeat(){
     _roleWriteObject(ROLE_SESSION_REGISTRY_KEY, reg);
     if(active && typeof syncMercenaryEmploymentRegistry === 'function') syncMercenaryEmploymentRegistry();
     if(active && typeof enforceMercenarySafeArea === 'function') enforceMercenarySafeArea();
-}
-function _roleOtherActiveSessions(){
+}finally{__P.x(__pi)}}
+function _roleOtherActiveSessions(){var __pi=__P.e(1766);try{
     let reg = _rolePruneSessions(_roleReadObject(ROLE_SESSION_REGISTRY_KEY));
     _roleWriteObject(ROLE_SESSION_REGISTRY_KEY, reg);
     return Object.keys(reg).filter(id => id !== _roleSessionId).map(id => reg[id]);
-}
-function _roleMarkDeleted(fp){
+}finally{__P.x(__pi)}}
+function _roleMarkDeleted(fp){var __pi=__P.e(1767);try{
     if(!fp) return false;
     let guards = _roleReadObject(ROLE_DELETED_GUARD_KEY), now = Date.now();
     for(let k in guards) if(now - (Number(guards[k]) || 0) > 30 * 86400000) delete guards[k];
     guards[fp] = now;
     return _roleWriteObject(ROLE_DELETED_GUARD_KEY, guards);
-}
-function _roleSaveAllowed(){
+}finally{__P.x(__pi)}}
+function _roleSaveAllowed(){var __pi=__P.e(1768);try{
     let fp = _roleFingerprint(player);
     if(!fp) return false;
     let guards = _roleReadObject(ROLE_DELETED_GUARD_KEY);
     let stored = _roleReadSavePlayer(currentSlot);
     if(guards[fp] && !(stored && _roleFingerprint(stored) === fp)) return false; /* 🔌 加掛版補丁:已刪除名單只擋不在這格的角色 */
     return !stored || _roleFingerprint(stored) === fp;
-}
+}finally{__P.x(__pi)}}
 setInterval(_roleSessionHeartbeat, 2000);
 // 🔄 登入畫面徽章活刷：只重算徽章、原地增刪 span——不整頁重繪（不打斷選取與立繪動畫），存檔面資料用 _loadSlotMeta 快取。
 //    🗑️ v3.7.94 移除離線掛機後這裡只剩「擔任傭兵」：僱主在別的分頁解散傭兵→這裡 2 秒內消失。
-setInterval(function(){
+setInterval(function(){var __pi=__P.e(1770);try{
     let panel = document.getElementById('load-select-panel');
     if(!panel || panel.classList.contains('hidden')) return;
     let grid = document.getElementById('load-slot-grid');
     if(!grid) return;
-    grid.querySelectorAll('.load-slot-card[data-slot]').forEach(btn => {
+    grid.querySelectorAll('.load-slot-card[data-slot]').forEach(btn => {var __pi=__P.e(1769);try{
         let party = _slotPartyStatusNow(_loadSlotMeta[Number(btn.getAttribute('data-slot'))]);
         let old = btn.querySelector('.load-slot-status');
         if(party){
@@ -450,24 +450,24 @@ setInterval(function(){
             if(old) old.outerHTML = html;
             else btn.insertAdjacentHTML('beforeend', html);
         } else if(old) old.remove();
-    });
-}, 2000);
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}, 2000);
 // 💾 v3.7.94 關頁／切背景的最終存檔。
 //    ⚠️ **這段不是可有可無的**：離線掛機（js/27）被移除前，唯一的 visibilitychange／pagehide／beforeunload
 //    存檔掛點在 js/27 裡（_offlinePauseAndSave／_offlineCloseAndSave）。整檔刪掉而不補這段的話，
 //    自動存檔是每 5 分鐘一次 → 關分頁最多會吐掉 5 分鐘進度。
 //    __fb5CloseFlush＝繞過下方 saveGame 的「補跑期間延後存檔」閘（背景節流喚醒間 _tickDebt 常 ≥100ms，
 //    不繞過＝最終進度不落地）。旗標名沿用 v3.7.31，由此處設定與清除。
-function _flushSaveNow(){
+function _flushSaveNow(){var __pi=__P.e(1771);try{
     if(typeof player === 'undefined' || !player || !player.cls || typeof saveGame !== 'function') return;
     if(typeof window !== 'undefined') window.__fb5CloseFlush = true;
     try { saveGame(); } catch(e) {}
     finally { if(typeof window !== 'undefined') window.__fb5CloseFlush = false; }
-}
+}finally{__P.x(__pi)}}
 if(typeof document !== 'undefined' && document.addEventListener)
-    document.addEventListener('visibilitychange', function(){ if(document.hidden) _flushSaveNow(); });
-if(typeof window !== 'undefined') window.addEventListener('beforeunload', function(){ _flushSaveNow(); _roleSessionForget(); });
-if(typeof window !== 'undefined') window.addEventListener('pagehide', function(){ _flushSaveNow(); _roleSessionForget(); });   // beforeunload 在背景分頁被關閉時常不觸發；bfcache 還原後心跳 2 秒內自動重新註冊
+    document.addEventListener('visibilitychange', function(){var __pi=__P.e(1772);try{ if(document.hidden) _flushSaveNow(); }finally{__P.x(__pi)}});
+if(typeof window !== 'undefined') window.addEventListener('beforeunload', function(){var __pi=__P.e(1773);try{ _flushSaveNow(); _roleSessionForget(); }finally{__P.x(__pi)}});
+if(typeof window !== 'undefined') window.addEventListener('pagehide', function(){var __pi=__P.e(1774);try{ _flushSaveNow(); _roleSessionForget(); }finally{__P.x(__pi)}});   // beforeunload 在背景分頁被關閉時常不觸發；bfcache 還原後心跳 2 秒內自動重新註冊
 
 // 🗑️ v3.5.83 移除 openSlotSelect／chooseSlot／slotBackToMenu 與 #slot-select-panel：
 //    主選單唯一入口早已是 openLoadSelect()（index.html「開始遊戲」），舊的兩段式存檔位面板不可達。
@@ -475,17 +475,17 @@ if(typeof window !== 'undefined') window.addEventListener('pagehide', function()
 
 // ===== 存檔 匯出 / 匯入 =====
 // 單一角色匯出不攜帶跨角色的出戰歸屬：傭兵由其他存檔位衍生，寵物名冊則保留但全部回到保管。
-function portablePetRoster(list){
+function portablePetRoster(list){var __pi=__P.e(1776);try{
     let stamp = () => (typeof _petNowStamp === 'function') ? _petNowStamp() : (Date.now() * 1024);
-    return (Array.isArray(list) ? list : []).filter(p => p && typeof p === 'object').map(p => {
+    return (Array.isArray(list) ? list : []).filter(p => p && typeof p === 'object').map(p => {var __pi=__P.e(1775);try{
         let clean = JSON.parse(JSON.stringify(p));
         clean.outOwner = null;
         clean.outSlot = null;
         clean.outV = stamp();
         delete clean.out;
         return clean;
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 // 匯出：先儲存當前進度，再把該角色存檔寫成 .json 檔。優先用檔案系統 API（可自選資料夾），
 //       不支援時退回瀏覽器下載（落在預設下載資料夾）。
 async function exportSave(slot){
@@ -577,7 +577,7 @@ async function exportSave(slot){
     }
     downloadSaveFile(data, fname);
 }
-function downloadSaveFile(data, fname){
+function downloadSaveFile(data, fname){var __pi=__P.e(1777);try{
     let blob = new Blob([data], { type: 'application/json' });
     let url = URL.createObjectURL(blob);
     let a = document.createElement('a');
@@ -585,13 +585,13 @@ function downloadSaveFile(data, fname){
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     logSys(`<span class="text-indigo-300 font-bold">✔ 存檔已匯出至下載資料夾：${fname}</span>`);
-}
+}finally{__P.x(__pi)}}
 // 匯入：對指定存檔位 n 開啟選檔視窗，驗證後用匯入的存檔「取代」該位置的存檔，並刷新清單。
-function importSave(n){
+function importSave(n){var __pi=__P.e(1779);try{
     let input = document.createElement('input');
     input.type = 'file';
     input.accept = '.json,application/json';
-    input.onchange = function(){
+    input.onchange = function(){var __pi=__P.e(1778);try{
         let file = input.files && input.files[0];
         if(!file) return;
         let reader = new FileReader();
@@ -775,9 +775,9 @@ function importSave(n){
             alert(`已匯入到存檔 ${n}：${ns ? (ns.cls + ' Lv.' + ns.lv + '　' + ns.name) : '完成'}。${whMsg}${petMsg}${pandoraMsg}${clanMsg}`);
         };
         reader.readAsText(file);
-    };
+    }finally{__P.x(__pi)}};
     input.click();
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.5.83 移除 restoreBackup／slotBackupSummary：「匯入前自動備份」機制早已改成 importSave 內的
 //    記憶體 before[] 回滾（本檔 importSave），全專案不再有任何 lineage_idle_save_<n>_bak 寫入點，
 //    復原按鈕也因舊 slot-select-panel 移除而無入口 → 整條救援路徑不存在。
@@ -814,24 +814,24 @@ let _loadSlotMeta = {};   // 🔋 存檔位徽章快取（renderLoadSelect 建�
 let _loadAnimState = { key: null, frame: 0, noneFrame: LOAD_NONE_ANIM_FRAMES[0], lastAt: 0, stepMs: 92 };
 let _loadLastClickSlot = 0;
 let _loadLastClickAt = 0;
-function loadEsc(v){
+function loadEsc(v){var __pi=__P.e(1780);try{
     return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-function loadStartKeyFromSummary(sum){
+}finally{__P.x(__pi)}}
+function loadStartKeyFromSummary(sum){var __pi=__P.e(1781);try{
     if(!sum) return 'none';
     if(sum.avatar && LOAD_AVATAR_TO_START_KEY[sum.avatar]) return LOAD_AVATAR_TO_START_KEY[sum.avatar];
     return LOAD_CLASS_TO_START_KEY[sum.rawCls] || LOAD_CLASS_TO_START_KEY[sum.cls] || 'prince';
-}
-function loadFrameSrc(key, frame){
+}finally{__P.x(__pi)}}
+function loadFrameSrc(key, frame){var __pi=__P.e(1782);try{
     if(key === 'none') return `assets/start/none/${frame}.webp`;
     return `assets/start/${key}/${frame}.webp`;
-}
-function loadFirstFrame(key){
+}finally{__P.x(__pi)}}
+function loadFirstFrame(key){var __pi=__P.e(1783);try{
     if(key === 'none') return LOAD_NONE_ANIM_FRAMES[0];
     const range = CREATION_CLASS_ANIM_FRAMES[key] || CREATION_CLASS_ANIM_FRAMES.prince;
     return range[0];
-}
-function openLoadSelect(){
+}finally{__P.x(__pi)}}
+function openLoadSelect(){var __pi=__P.e(1784);try{
     const main = document.getElementById('main-menu');
     const create = document.getElementById('creation-panel');
     const load = document.getElementById('load-select-panel');
@@ -842,24 +842,24 @@ function openLoadSelect(){
     _loadPage = 0;
     _loadSelectedSlot = [1,2,3,4].find(n => !!slotSummary(n)) || 1;
     renderLoadSelect();
-}
-function loadSetPage(page){
+}finally{__P.x(__pi)}}
+function loadSetPage(page){var __pi=__P.e(1785);try{
     _loadLastClickSlot = 0; _loadLastClickAt = 0;
     _loadPage = page === 2 ? 1 : 0;
     const start = _loadPage * 4 + 1;
     const slots = [start, start + 1, start + 2, start + 3];
     _loadSelectedSlot = slots.find(n => !!slotSummary(n)) || start;
     renderLoadSelect();
-}
-function loadBackToMenu(){
+}finally{__P.x(__pi)}}
+function loadBackToMenu(){var __pi=__P.e(1786);try{
     const load = document.getElementById('load-select-panel');
     const main = document.getElementById('main-menu');
     _loadLastClickSlot = 0; _loadLastClickAt = 0;
     if(load) load.classList.add('hidden');
     if(main) main.classList.remove('hidden');
-}
+}finally{__P.x(__pi)}}
 
-function returnToCharacterSelect(){
+function returnToCharacterSelect(){var __pi=__P.e(1787);try{
     if(typeof player === 'undefined' || !player || !player.cls) return false;
     _flushSaveNow();   // 🗑️ v3.7.94 原本走 js/27 的 offlinePrepareCharacterSelect（存檔＋寫離線快照）；離線掛機移除後只留最終存檔
 
@@ -887,8 +887,8 @@ function returnToCharacterSelect(){
     renderLoadSelect();
     try { if(typeof _bgmTick === 'function') { _bgmScene = null; _bgmTick(); } } catch(e) {}
     return true;
-}
-function renderLoadSelect(){
+}finally{__P.x(__pi)}}
+function renderLoadSelect(){var __pi=__P.e(1788);try{
     const grid = document.getElementById('load-slot-grid');
     if(!grid) return;
     let html = '';
@@ -917,10 +917,10 @@ function renderLoadSelect(){
     if(page1) page1.classList.toggle('active', _loadPage === 0);
     if(page2) page2.classList.toggle('active', _loadPage === 1);
     updateLoadInfo();
-}
-function updateLoadInfo(){
+}finally{__P.x(__pi)}}
+function updateLoadInfo(){var __pi=__P.e(1790);try{
     const sum = slotSummary(_loadSelectedSlot);
-    const set = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
+    const set = (id, text) => {var __pi=__P.e(1789);try{ const el = document.getElementById(id); if(el) el.innerText = text; }finally{__P.x(__pi)}};
     const base = (sum && sum.base) || {};
     const empty = !sum;
     set('load-info-name', empty ? '' : (sum.name || '未命名'));
@@ -947,8 +947,8 @@ function updateLoadInfo(){
     if(enter) enter.classList.toggle('hidden', empty);
     if(exportBtn) exportBtn.classList.toggle('hidden', empty);
     if(del) del.classList.toggle('hidden', empty);
-}
-function loadSelectSlot(n){
+}finally{__P.x(__pi)}}
+function loadSelectSlot(n){var __pi=__P.e(1791);try{
     const sum = slotSummary(n);
     const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     const doubleClick = !!sum && _loadLastClickSlot === n && now - _loadLastClickAt <= 500;
@@ -961,22 +961,22 @@ function loadSelectSlot(n){
         return;
     }
     renderLoadSelect();
-}
-function loadCreateSelected(){
+}finally{__P.x(__pi)}}
+function loadCreateSelected(){var __pi=__P.e(1792);try{
     const sum = slotSummary(_loadSelectedSlot);
     if(sum){ alert(`存檔 ${_loadSelectedSlot} 已有角色，請先刪除角色後再創建新角色。`); return; }
     currentSlot = _loadSelectedSlot;
     const load = document.getElementById('load-select-panel');
     if(load) load.classList.add('hidden');
     showCreation();
-}
-function loadEnterSelected(){
+}finally{__P.x(__pi)}}
+function loadEnterSelected(){var __pi=__P.e(1793);try{
     const sum = slotSummary(_loadSelectedSlot);
     if(!sum) return;
     _loadLastClickSlot = 0; _loadLastClickAt = 0;
     currentSlot = _loadSelectedSlot;
     loadGame();
-}
+}finally{__P.x(__pi)}}
 function loadImportSelected(){ importSave(_loadSelectedSlot); }
 function loadExportSelected(){ exportSave(_loadSelectedSlot); }
 async function loadDeleteSelected(){
@@ -1020,12 +1020,12 @@ async function loadDeleteSelected(){
     renderLoadSelect();
     alert(`角色「${expected}」已刪除。現在可以在此欄位創建新角色或匯入進度。`);
 }
-(function animateLoadSelectPreview(){
-    function tick(now){
+(function animateLoadSelectPreview(){var __pi=__P.e(1796);try{
+    function tick(now){var __pi=__P.e(1795);try{
         const panel = document.getElementById('load-select-panel');
         if(panel && !panel.classList.contains('hidden') && now - _loadAnimState.lastAt >= _loadAnimState.stepMs){
             _loadAnimState.noneFrame = _loadAnimState.noneFrame >= LOAD_NONE_ANIM_FRAMES[1] ? LOAD_NONE_ANIM_FRAMES[0] : _loadAnimState.noneFrame + 1;
-            document.querySelectorAll('.load-slot-card.empty img').forEach(img => { img.src = loadFrameSrc('none', _loadAnimState.noneFrame); });
+            document.querySelectorAll('.load-slot-card.empty img').forEach(img => {var __pi=__P.e(1794);try{ img.src = loadFrameSrc('none', _loadAnimState.noneFrame); }finally{__P.x(__pi)}});
             const selected = document.querySelector('.load-slot-card.selected.filled');
             if(selected){
                 const key = selected.dataset.key || 'prince';
@@ -1042,11 +1042,11 @@ async function loadDeleteSelected(){
             _loadAnimState.lastAt = now;
         }
         (window.__afkIdleRaf || requestAnimationFrame)(tick);   /* 🔌 加掛版補丁:進遊戲後動畫迴圈降頻 */
-    }
+    }finally{__P.x(__pi)}}
     requestAnimationFrame(tick);
-})();
+}finally{__P.x(__pi)}})();
 let creationClassAnim = { key: 'prince', frame: 714, first: 714, last: 798, lastAt: 0, stepMs: 82, static: false };
-function creationAnimKey(c){ if(!c || c === 'none') return 'none'; return c === 'm_royal' ? 'prince' : (c === 'f_royal' ? 'princess' : c); }
+function creationAnimKey(c){var __pi=__P.e(1797);try{ if(!c || c === 'none') return 'none'; return c === 'm_royal' ? 'prince' : (c === 'f_royal' ? 'princess' : c); }finally{__P.x(__pi)}}
 const CREATION_CLASS_BASE_TO_RAW = {
     royal: { m: 'm_royal', f: 'f_royal' }, knight: { m: 'm_knight', f: 'f_knight' },
     mage: { m: 'm_mage', f: 'f_mage' }, elf: { m: 'm_elf', f: 'f_elf' },
@@ -1055,7 +1055,7 @@ const CREATION_CLASS_BASE_TO_RAW = {
 };
 let creationSelectedClassBase = null;
 let creationSelectedGender = 'm';
-function creationClassBaseFromRaw(raw){
+function creationClassBaseFromRaw(raw){var __pi=__P.e(1798);try{
     if(!raw) return null;
     if(raw.includes('royal')) return 'royal';
     if(raw.includes('Dknight')) return 'Dknight';
@@ -1066,23 +1066,23 @@ function creationClassBaseFromRaw(raw){
     if(raw.includes('elf')) return 'elf';
     if(raw.includes('warrior')) return 'warrior';
     return null;
-}
-function rawClassFromBaseAndGender(base, gender){
+}finally{__P.x(__pi)}}
+function rawClassFromBaseAndGender(base, gender){var __pi=__P.e(1799);try{
     const pair = CREATION_CLASS_BASE_TO_RAW[base] || CREATION_CLASS_BASE_TO_RAW.royal;
     return pair[gender] || pair.m;
-}
-function selectClassBase(base){
+}finally{__P.x(__pi)}}
+function selectClassBase(base){var __pi=__P.e(1800);try{
     creationSelectedClassBase = base;
     selectClass(rawClassFromBaseAndGender(creationSelectedClassBase, creationSelectedGender));
-}
-function selectGender(gender){
+}finally{__P.x(__pi)}}
+function selectGender(gender){var __pi=__P.e(1801);try{
     creationSelectedGender = gender === 'f' ? 'f' : 'm';
     document.querySelectorAll('.creation-gender-btn').forEach(btn => btn.classList.remove('active'));
     const genderBtn = document.getElementById('btn-gender-' + creationSelectedGender);
     if(genderBtn) genderBtn.classList.add('active');
     if(creationSelectedClassBase) selectClass(rawClassFromBaseAndGender(creationSelectedClassBase, creationSelectedGender));
-}
-function updateCreationChoiceButtons(raw){
+}finally{__P.x(__pi)}}
+function updateCreationChoiceButtons(raw){var __pi=__P.e(1802);try{
     creationSelectedClassBase = creationClassBaseFromRaw(raw);
     creationSelectedGender = raw.startsWith('f_') ? 'f' : 'm';
     document.querySelectorAll('.creation-class-btn,.creation-gender-btn').forEach(btn => btn.classList.remove('active'));
@@ -1090,8 +1090,8 @@ function updateCreationChoiceButtons(raw){
     const genderBtn = document.getElementById('btn-gender-' + creationSelectedGender);
     if(classBtn) classBtn.classList.add('active');
     if(genderBtn) genderBtn.classList.add('active');
-}
-function resetCreationSelection(){
+}finally{__P.x(__pi)}}
+function resetCreationSelection(){var __pi=__P.e(1803);try{
     creationSelectedClassBase = null;
     creationSelectedGender = 'm';
     curCreate.rawCls = null;
@@ -1104,8 +1104,8 @@ function resetCreationSelection(){
     if(descEl) descEl.innerText = '';
     setCreationClassAnimation('none');
     updateCreateUI();
-}
-function setCreationClassAnimation(c){
+}finally{__P.x(__pi)}}
+function setCreationClassAnimation(c){var __pi=__P.e(1804);try{
     const key = creationAnimKey(c);
     if(key === 'none'){
         if(typeof stopCreationFrameSfx === 'function') stopCreationFrameSfx();
@@ -1128,9 +1128,9 @@ function setCreationClassAnimation(c){
     for(let n = range[0]; n <= Math.min(range[1], range[0] + 10); n++){
         const pre = new Image(); pre.src = `assets/start/${key}/${n}.webp`;
     }
-}
-(function animateCreationClassPreview(){
-    function tick(now){
+}finally{__P.x(__pi)}}
+(function animateCreationClassPreview(){var __pi=__P.e(1806);try{
+    function tick(now){var __pi=__P.e(1805);try{
         const panel = document.getElementById('creation-panel');
         const img = document.getElementById('class-preview-img');
         const gs = document.getElementById('game-screen');   // 🔊 v3.4.17 已進遊戲→停創角動畫（防 creation-panel classList 殘留→動畫續跑並每 loop 重觸發創角音效）
@@ -1141,10 +1141,10 @@ function setCreationClassAnimation(c){
             creationClassAnim.lastAt = now;
         }
         (window.__afkIdleRaf || requestAnimationFrame)(tick);   /* 🔌 加掛版補丁:進遊戲後動畫迴圈降頻 */
-    }
+    }finally{__P.x(__pi)}}
     requestAnimationFrame(tick);
-})();
-function showCreation() {
+}finally{__P.x(__pi)}})();
+function showCreation() {var __pi=__P.e(1807);try{
     const main = document.getElementById('main-menu');
     const creation = document.getElementById('creation-panel');
     const load = document.getElementById('load-select-panel');
@@ -1158,9 +1158,9 @@ function showCreation() {
     creationSelectedClassBase = 'royal';
     creationSelectedGender = 'm';
     selectClass('m_royal');
-}
+}finally{__P.x(__pi)}}
 
-function backToMenu() {
+function backToMenu() {var __pi=__P.e(1808);try{
     const main = document.getElementById('main-menu');
     const creation = document.getElementById('creation-panel');
     const load = document.getElementById('load-select-panel');
@@ -1173,9 +1173,9 @@ function backToMenu() {
     } else {
         if(main) main.classList.remove('hidden');
     }
-}
+}finally{__P.x(__pi)}}
 
-function selectClass(c) {
+function selectClass(c) {var __pi=__P.e(1810);try{
     curCreate.rawCls = c; // 記住玩家選的具體選項 (例如 f_knight)
     
     updateCreationChoiceButtons(c);
@@ -1212,21 +1212,21 @@ function selectClass(c) {
     // 🖋️ v3.2.5 排版自動適配：先重設回 CSS 預設（15px/行高1.5），若文案超出框高（overflow:hidden 會無聲裁切）則
     //    ①字級 0.5px 步進縮小（地板 11px）→ ②仍超出再微收行高（1.5 → 最低 1.2·仍優於舊版 1.1）。
     //    行高/字距為相對單位會等比縮放；面板隱藏時 clientHeight=0 → 跳過（開啟創角時 selectClassBase 會再跑一次）。
-    (function () {
+    (function () {var __pi=__P.e(1809);try{
         let _de = document.getElementById('class-desc'); if (!_de || !_de.clientHeight) return;
         _de.style.fontSize = ''; _de.style.lineHeight = '';
         let _fs = parseFloat(getComputedStyle(_de).fontSize) || 15;
         while (_fs > 11 && _de.scrollHeight > _de.clientHeight + 1) { _fs -= 0.5; _de.style.fontSize = _fs + 'px'; }
         let _lh = 1.5;
         while (_lh > 1.2 && _de.scrollHeight > _de.clientHeight + 1) { _lh -= 0.05; _de.style.lineHeight = _lh.toFixed(2); }
-    })();
+    }finally{__P.x(__pi)}})();
 
     curCreate.str = 0; curCreate.dex = 0; curCreate.con = 0; curCreate.int = 0; curCreate.wis = 0; curCreate.cha = 0;
     updateCreateUI();
     if(typeof _bgmTick === 'function') _bgmTick();
-}
+}finally{__P.x(__pi)}}
 
-function adjStat(s, v) {
+function adjStat(s, v) {var __pi=__P.e(1811);try{
     if(!curCreate.cls || !createBase[curCreate.cls]) return;
     let b = createBase[curCreate.cls];
     let spent = curCreate.str + curCreate.dex + curCreate.con + curCreate.int + curCreate.wis + curCreate.cha;
@@ -1235,28 +1235,28 @@ function adjStat(s, v) {
     if (v > 0 && left > 0 && (b[s] + curCreate[s]) < capN) curCreate[s]++;
     else if (v < 0 && curCreate[s] > 0) curCreate[s]--;
     updateCreateUI();
-}
+}finally{__P.x(__pi)}}
 
-function cleanRoleName(value) {
+function cleanRoleName(value) {var __pi=__P.e(1812);try{
     return value.replace(/[<>&"']/g, '').trim();
-}
+}finally{__P.x(__pi)}}
 
-function readCreationName() {
+function readCreationName() {var __pi=__P.e(1813);try{
     const input = document.getElementById('creation-name');
     const name = cleanRoleName(input.value);
     const message = !name ? '請輸入角色名稱' : name.length > 12 ? '角色名稱最多 12 個字' : '';
     input.setCustomValidity(message);
     document.getElementById('creation-name-hint').textContent = message;
     return message ? '' : name;
-}
+}finally{__P.x(__pi)}}
 
-function updateCreateUI() {
+function updateCreateUI() {var __pi=__P.e(1815);try{
     const name = readCreationName();
     if(!curCreate.cls || !createBase[curCreate.cls]){
-        ['str','dex','con','int','wis','cha'].forEach(s => {
+        ['str','dex','con','int','wis','cha'].forEach(s => {var __pi=__P.e(1814);try{
             let el = document.getElementById(`c-${s}`);
             if(el) el.innerText = '';
-        });
+        }finally{__P.x(__pi)}});
         document.getElementById('creation-pts').innerText = '';
         document.getElementById('btn-start').disabled = true;
         return;
@@ -1266,14 +1266,14 @@ function updateCreateUI() {
     let left = b.pts - (curCreate.str + curCreate.dex + curCreate.con + curCreate.int + curCreate.wis + curCreate.cha);
     document.getElementById('creation-pts').innerText = left;
     document.getElementById('btn-start').disabled = left > 0 || !name;
-}
+}finally{__P.x(__pi)}}
 
-function onToggleClassic(el) {
+function onToggleClassic(el) {var __pi=__P.e(1816);try{
     if (!el.checked) return;   // 取消勾選不需確認
     let ok = confirm('⚔ 經典模式（硬核挑戰）\n\n開啟後，此角色將「永久」套用下列規則，建立後無法關閉：\n\n‧ 死亡 → 損失該等級 5% 最大經驗（不會降等）\n‧ 無法進行職業精通\n‧ 無法進入「席琳的世界」\n\n確定要以「經典模式」創建此角色嗎？');   // 🎮 v3.2.9 文案精簡：移除「無法賦予裝備祝福」與「掉落率/經驗值/金幣相同」說明（用戶要求）
     if (!ok) { el.checked = false; return; }
-}
-function startGame() {
+}finally{__P.x(__pi)}}
+function startGame() {var __pi=__P.e(1818);try{
     if(!curCreate.cls || !curCreate.rawCls) return;
     const name = readCreationName();
     if (!name) {
@@ -1334,10 +1334,10 @@ function startGame() {
     player.summon = null; player.charmed = null; player.manualCd = {}; player.hots = {}; player.elfEle = null; player.buffs = { haste: 0, brave: 0, blue: 0, cautious: 0, elfcookie: 0, poly: 0, shield: 0 };   // 🔧 v3.5.94 移除零讀取的舊制孤兒欄位 hot(單數)；團隊 HoT 休眠機制狀態一律存 hots(複數 dict)
     
     resetConfigDomToDefaults();   // 🧼 v3.7.73 設定面板還原為預設：原本只清下面 7 個勾選框，藥水/施法門檻(HP%、MP%)、技能下拉與其餘勾選會被新角色繼承
-    ['set-haste', 'set-brave', 'set-blue', 'set-cautious', 'set-poly', 'set-auto-buy-pot', 'set-auto-buy-arrow'].forEach(id => {
+    ['set-haste', 'set-brave', 'set-blue', 'set-cautious', 'set-poly', 'set-auto-buy-pot', 'set-auto-buy-arrow'].forEach(id => {var __pi=__P.e(1817);try{
         let el = document.getElementById(id);
         if(el) el.checked = false;   // 這 7 項維持「新角色一律關閉」（set-auto-buy-arrow 的 HTML 預設為勾選，但新角色刻意不開）
-    });
+    }finally{__P.x(__pi)}});
 
     // 依據不同職業配發專屬起始道具
     if (player.cls === 'elf') {
@@ -1432,7 +1432,7 @@ function startGame() {
     logSys(`===== 歡迎來到天堂放置冒險 =====`);
     if (typeof applyGlobalAutoSellSettings === 'function') applyGlobalAutoSellSettings();   // 🔧 v2.6.91 功能5：新角色套用全域自動販賣設定（若已啟用共用）
     saveGame();   // 🔧 創角完成立即存檔：先前要等 5 分鐘自動存檔，期間關閉頁面角色會直接消失
-}
+}finally{__P.x(__pi)}}
 
 // 🧼 v3.7.73 自動化設定面板的「頁面載入預設值」快照＋還原（新角色專用）。
 //   不還原的話：saveGame 會用「上一個角色留在畫面上的設定」重建新角色的 player.config
@@ -1441,17 +1441,17 @@ function startGame() {
 const CONFIG_DOM_IDS = ['set-pot', 'set-hp-pot', 'set-auto-buy-pot', 'set-mp-atk', 'sel-atk-skill', 'set-mp-heal', 'sel-heal-skill',
     'set-hp-skill', 'set-hp-convert', 'sel-convert-skill', 'set-haste', 'set-brave', 'set-blue', 'set-cautious',
     'set-elfcookie', 'set-poly', 'set-magicbarrier', 'set-teleport', 'set-auto-buy-arrow'];
-const CONFIG_DOM_DEFAULTS = (function () {
+const CONFIG_DOM_DEFAULTS = (function () {var __pi=__P.e(1820);try{
     let d = {};
-    try { CONFIG_DOM_IDS.forEach(id => { let el = document.getElementById(id); if (el) d[id] = (el.type === 'checkbox') ? el.checked : el.value; }); } catch (e) {}
+    try { CONFIG_DOM_IDS.forEach(id => {var __pi=__P.e(1819);try{ let el = document.getElementById(id); if (el) d[id] = (el.type === 'checkbox') ? el.checked : el.value; }finally{__P.x(__pi)}}); } catch (e) {}
     return d;
-})();
-function resetConfigDomToDefaults() {
-    CONFIG_DOM_IDS.forEach(id => {
+}finally{__P.x(__pi)}})();
+function resetConfigDomToDefaults() {var __pi=__P.e(1822);try{
+    CONFIG_DOM_IDS.forEach(id => {var __pi=__P.e(1821);try{
         let el = document.getElementById(id);
         if (!el || CONFIG_DOM_DEFAULTS[id] === undefined) return;
         if (el.type === 'checkbox') el.checked = CONFIG_DOM_DEFAULTS[id]; else el.value = CONFIG_DOM_DEFAULTS[id];
-    });
+    }finally{__P.x(__pi)}});
     // 藥水下拉的文字顏色由 onchange 維護，程式化賦值不會觸發 → 比照 loadGame 自行補上
     let ps = document.getElementById('set-pot');
     if (ps) {
@@ -1460,8 +1460,8 @@ function resetConfigDomToDefaults() {
     }
     // 動態產生的法術 Buff 勾選列（上一角色的技能）：全部取消；新角色的清單稍後由 renderSkillSelects 重建
     try { document.querySelectorAll('#auto-buff-skills input[type="checkbox"]').forEach(c => { c.checked = false; }); } catch (e) {}
-}
-function updateClassPotionRows() {
+}finally{__P.x(__pi)}}
+function updateClassPotionRows() {var __pi=__P.e(1823);try{
     // 勇敢藥水：騎士／龍騎士限定；慎重藥水：法師／幻術士限定；精靈餅乾：妖精限定
     let braveRow = document.getElementById('ui-brave-row');
     let cautiousRow = document.getElementById('ui-cautious-row');
@@ -1469,34 +1469,34 @@ function updateClassPotionRows() {
     if(braveRow) braveRow.classList.toggle('hidden', player.cls !== 'knight' && player.cls !== 'dragon' && player.cls !== 'warrior' && player.cls !== 'royal');
     if(cautiousRow) cautiousRow.classList.toggle('hidden', player.cls !== 'mage' && player.cls !== 'illusion');
     if(elfRow) elfRow.classList.toggle('hidden', player.cls !== 'elf');
-}
+}finally{__P.x(__pi)}}
 
 // 🛡️ v2.6.69 修（審計#1）：UI「自動化設定」是否已與目前角色同步完成。
 //    loadGame 途中（config 還原在尾端）觸發的 saveGame（如進村領取傭兵經驗）若照舊以「當下 DOM」重建 player.config，
 //    會把靜態預設 UI 寫進存檔、永久洗掉玩家全部自動化設定。未就緒時保留既有 player.config 原樣入檔。
 let _uiConfigReady = false;
 let _saveFailureNotified = false;
-function normalizeFacingRefsForSave() {
+function normalizeFacingRefsForSave() {var __pi=__P.e(1826);try{
     if(!player) return;
     if(player._faceTgt) {
         if(player._faceTgt.uid != null) player._faceTgtUid = player._faceTgt.uid;
         delete player._faceTgt;
     }
-    (player.allies || []).forEach(a => {
+    (player.allies || []).forEach(a => {var __pi=__P.e(1824);try{
         if(a && a._faceTgt) {
             if(a._faceTgt.uid != null) a._faceTgtUid = a._faceTgt.uid;
             delete a._faceTgt;
         }
-    });
-    ((mapState && mapState.mobs) || []).forEach(m => {
+    }finally{__P.x(__pi)}});
+    ((mapState && mapState.mobs) || []).forEach(m => {var __pi=__P.e(1825);try{
         if(!m || !m._faceTgt) return;
         if(m._faceTgt === player) m._facePartyKey = 'P';
         else if(m._faceTgt._slot != null) m._facePartyKey = 'A:' + String(m._faceTgt._slot);
         delete m._faceTgt;
-    });
+    }finally{__P.x(__pi)}});
     if (typeof stripThreatForSave === 'function') stripThreatForSave();   // 🎯 v3.7.97 仇恨制：mob._threat/_threatT 是 runtime 狀態·不入檔（也避免進 SIG1 簽章）
-}
-function saveStateJson() {
+}finally{__P.x(__pi)}}
+function saveStateJson() {var __pi=__P.e(1827);try{
     normalizeFacingRefsForSave();
     // Facing references are normalized above. Avoid a replacer callback for every field in
     // the save, which becomes noticeably expensive for large inventories and companion data.
@@ -1508,13 +1508,13 @@ function saveStateJson() {
     if (_gv2 && _gv2.length) player.guardsV2 = [];
     try { return JSON.stringify({ v: SAVE_VERSION, p: player, ms: mapState, ticks: state.ticks }); }
     finally { if (_sv2 && _sv2.length) player.summonsV2 = _sv2; if (_gv2 && _gv2.length) player.guardsV2 = _gv2; }
-}
+}finally{__P.x(__pi)}}
 // 🤝 v3.8.2 受僱中角色「經驗只增不減」防護（用戶指定）：擔任傭兵的角色被鎖在安全區、無法自行掛機打怪，
 //    其存檔經驗的唯一來源＝待領帳本領取（additive）。若另一情境（別分頁／先前一次領取）已把「磁碟上的」
 //    經驗墊高，本情境用較舊的記憶體快照存回會覆蓋掉墊高的經驗＝待領經驗遺失。對策：存檔序列化前，
 //    若「目前正擔任傭兵（mercRoleSafeAreaOnly·2 秒快取）」且磁碟等級/經驗高於記憶體 → 吸收磁碟較高值，
 //    保證存回只增不減（不以舊經驗覆蓋主玩家攜帶存回的經驗）。非受僱角色不受影響（閘門快取 false 直接早退）。
-function _mercMonotonicExpGuard() {
+function _mercMonotonicExpGuard() {var __pi=__P.e(1828);try{
     try {
         if (typeof mercRoleSafeAreaOnly !== 'function' || !mercRoleSafeAreaOnly()) return;   // 只在「受僱中·被鎖安全區·無法外掛」時啟用
         if (!player || !player.cls || typeof currentSlot === 'undefined' || currentSlot == null) return;
@@ -1532,8 +1532,8 @@ function _mercMonotonicExpGuard() {
         if (dLv !== mLv && typeof calcStats === 'function') { try { calcStats(); } catch (e) {} }   // 升級 → 重算 HP/MP 上限
         try { logSys(`<span class="text-emerald-300">受僱中偵測到存檔經驗較新（Lv.${dLv}），已保留較高進度、不以舊經驗覆蓋。</span>`); } catch (e) {}
     } catch (e) {}
-}
-function saveGame() {
+}finally{__P.x(__pi)}}
+function saveGame() {var __pi=__P.e(1830);try{
     if(window.GiranPartyGuestPending||document.body.classList.contains('giran-guest'))return false;
     // Temporary arena knockouts and native events settle through their own exit.
     if (player?.dead && !player.giranDeath) return false;
@@ -1584,10 +1584,10 @@ function saveGame() {
     };
     
     // 收集所有法術 Buff 勾選框的狀態
-    player.skills.forEach(sid => {
+    player.skills.forEach(sid => {var __pi=__P.e(1829);try{
         let chk = document.getElementById(`auto-sk-${sid}`);
         if (chk) player.config.autoBuffSkills[sid] = chk.checked;
-    });
+    }finally{__P.x(__pi)}});
     }   // ← _uiConfigReady 閘（審計#1）
 
     _mercMonotonicExpGuard();   // 🤝 v3.8.2 受僱中經驗只增不減：序列化前吸收磁碟較高的等級/經驗，防舊快照覆蓋待領帳本領取的經驗
@@ -1606,7 +1606,7 @@ function saveGame() {
         }
         return false;
     }
-}
+}finally{__P.x(__pi)}}
 
 // 合併同一性物品堆疊（相容舊存檔：修復前被拆分的相同卷軸/物品會重新合併）。
 // 僅合併未強化(en===0)的物品；強化品(+N)維持獨立。
@@ -1614,11 +1614,11 @@ function saveGame() {
 //    原本是「合併後只要任一原堆疊鎖定就整疊鎖定」，等於每次載入都把 gainItem 刻意分開的兩疊(v3.5.84)
 //    重新黏回去，並讓新獲得的同名物品連帶變成鎖定 → 製作/任務扣料會跳過它們（「看得到卻扣不到」）。
 // 🏺 巨靈的三個願望(gw)每只戒指的願望各自獨立，永不合併（sameItemSig 不含 gw，須顯式排除）。
-function consolidateInventory() {
+function consolidateInventory() {var __pi=__P.e(1832);try{
     if (!player.inv) return;
     let seen = {};
     let out = [];
-    player.inv.forEach(it => {
+    player.inv.forEach(it => {var __pi=__P.e(1831);try{
         if (it.gw) { out.push(it); return; }                // 巨靈願望戒指：逐只獨立
         let key = itemSig(it);   // 🔧 架構#3：統一簽章（祝福/詛咒/遠古變體/屬性/en 全部入鍵；不同來源不分堆）
         // 🔒 v3.6.92 鎖定狀態不再入鍵（取代 v3.6.57 的 `|lock` 分堆）：同簽章一律併成一格，任一方鎖定→整疊鎖定。
@@ -1632,16 +1632,16 @@ function consolidateInventory() {
             seen[key] = it;
             out.push(it);
         }
-    });
+    }finally{__P.x(__pi)}});
     out.forEach(it => { if (it.lock) it.junk = false; });   // 鎖定的堆疊不視為廢品
     player.inv = out;
-}
+}finally{__P.x(__pi)}}
 
 // 🧹 v3.2.62 清除「已停用的舊版物品」：功能被移除後連 DB.items 定義都刪掉的孤兒物品（如舊版進化果實/肉/哨子）
 //   ——渲染時被 `if(!DB.items[id])` 守衛跳過（看不到卻仍佔背包格＋脹存檔）、無價格無法販售、無 eff/type 無法使用。
 //   載入時自動從「背包＋共用倉庫」移除並彙總一則訊息。⚠️保留舊項圈 ID（由 petMigrateLegacy 轉為寵物·勿當孤兒刪）。
 //   倉庫僅在「讀取成功」時寫回（沿用 saveWarehouse 的 _whLoadOk 防護·不覆蓋救得回的位元組）。
-function purgeOrphanItems(warehouse) {
+function purgeOrphanItems(warehouse) {var __pi=__P.e(1833);try{
     try {
         if (!player || typeof DB === 'undefined' || !DB.items) return 0;
         let _keepCollar = (typeof _PET_LEGACY_COLLARS !== 'undefined') ? _PET_LEGACY_COLLARS : {};
@@ -1667,9 +1667,9 @@ function purgeOrphanItems(warehouse) {
         }
         return removed;
     } catch (e) { console.warn('purgeOrphanItems', e); return 0; }
-}
+}finally{__P.x(__pi)}}
 
-function loadGame() {
+function loadGame() {var __pi=__P.e(1855);try{
     _uiConfigReady = false;   // 🛡️ 審計#1：載入期間 DOM 仍是上一個畫面/預設值，禁止 saveGame 以它重建 config
     let _masteryRepair = null;
     // 🐾 v3.3.16 換角色前：先把上一角色未存的寵物進度 flush 進共用桶，再失效記憶體快取→新角色 petRoster() 從桶重載（防跨角色髒鏡像互洗裝備/出戰）。
@@ -1693,7 +1693,7 @@ function loadGame() {
         if(window.GiranAtlas){
             GiranAtlas.archiveActor(player);
             for(const ally of player.allies||[])GiranAtlas.archiveActor(ally);
-            if(Array.isArray(mapState.mobs))mapState.mobs=mapState.mobs.map(m=>{
+            if(Array.isArray(mapState.mobs))mapState.mobs=mapState.mobs.map(m=>{var __pi=__P.e(1834);try{
                 if(!m)return m;
                 delete m._giranLoot;
                 const old=/^giran_mob_(\d+)$/.exec(m.mobId||'');
@@ -1702,7 +1702,7 @@ function loadGame() {
                 if(key!==m.mobId)return null;
                 if(DB.mobs[key]?._giranGeneralLoot){m._giranGeneralLoot=true;m._giranArt=DB.mobs[key]._giranArt;}
                 return m;
-            });
+            }finally{__P.x(__pi)}});
         }
         delete player.offlineHunt;   // 🗑️ v3.7.94 離線掛機已移除：舊存檔的逐地圖速率快照沒有讀取者，載入即丟掉（否則每次存檔都白帶一份）
         normalizeFacingRefsForSave();   // 舊存檔若含 v3.2.12 面向物件副本，載入時立即轉為 UID／隊員鍵並移除物件參照
@@ -1719,16 +1719,16 @@ function loadGame() {
         document.getElementById('game-screen').classList.remove('hidden');
         document.body.classList.add('game-bg-dim');   // 正式遊戲後：背景淡化
         
-        player.inv.forEach(i => { if(i.lock === undefined) i.lock = false; });
-        player.inv.forEach(i => { if(i.junk === undefined) i.junk = false; });
+        player.inv.forEach(i => {var __pi=__P.e(1835);try{ if(i.lock === undefined) i.lock = false; }finally{__P.x(__pi)}});
+        player.inv.forEach(i => {var __pi=__P.e(1836);try{ if(i.junk === undefined) i.junk = false; }finally{__P.x(__pi)}});
         // 🔧 v2.6.91 功能1：娃娃為系統保護物品——修復舊存檔殘留的廢品標記與規則記憶
-        player.inv.forEach(i => { let _d=DB.items[i.id]; if(_d&&(_d.doll||_d.slot==='doll')){i.junk=false;delete i.junkSince;delete i._autoSellQty;delete i._ruleJunk;delete i._userKeep;} });
+        player.inv.forEach(i => {var __pi=__P.e(1837);try{ let _d=DB.items[i.id]; if(_d&&(_d.doll||_d.slot==='doll')){i.junk=false;delete i.junkSince;delete i._autoSellQty;delete i._ruleJunk;delete i._userKeep;} }finally{__P.x(__pi)}});
         // 修復重複 uid：強化裝備曾因共用 uid 互相覆蓋/消失，載入時確保 inv+eq 所有物品 uid 唯一
-        { let _seen = new Set(); let _fix = (it) => { if(!it) return; if(it.uid === undefined || _seen.has(it.uid)) it.uid = uid(); _seen.add(it.uid); }; player.inv.forEach(_fix); if(player.eq) Object.values(player.eq).forEach(_fix); }
+        { let _seen = new Set(); let _fix = (it) => {var __pi=__P.e(1838);try{ if(!it) return; if(it.uid === undefined || _seen.has(it.uid)) it.uid = uid(); _seen.add(it.uid); }finally{__P.x(__pi)}}; player.inv.forEach(_fix); if(player.eq) Object.values(player.eq).forEach(_fix); }
         // 廢品記憶（依完整簽章）：舊存檔初始化，並把目前已標記為廢品的物品轉成記憶
         if(!player.junkPrefs) {
             player.junkPrefs = {};
-            player.inv.forEach(i => { if(i.junk) player.junkPrefs[itemSig(i)] = true; });
+            player.inv.forEach(i => {var __pi=__P.e(1839);try{ if(i.junk) player.junkPrefs[itemSig(i)] = true; }finally{__P.x(__pi)}});
         }
         // 🔧 廢品記憶改以「完整簽章」為鍵（同 id＋完全相同詞綴才自動標記）；舊存檔的純 id 鍵轉為無詞綴簽章
         {
@@ -1736,7 +1736,7 @@ function loadGame() {
             for (let k in player.junkPrefs) { if (player.junkPrefs[k]) _np[k.includes('|') ? k : (k + '|0|0|0||')] = true; }
             player.junkPrefs = _np;
         }
-        player.inv.forEach(i=>{let _d=DB.items[i.id];if(_d&&(_d.doll||_d.slot==='doll'))delete player.junkPrefs[itemSig(i)];});   // 🔧 v2.6.91 功能1：娃娃移出廢品記憶（未來掉落不再自動標記）
+        player.inv.forEach(i=>{var __pi=__P.e(1840);try{let _d=DB.items[i.id];if(_d&&(_d.doll||_d.slot==='doll'))delete player.junkPrefs[itemSig(i)];}finally{__P.x(__pi)}});   // 🔧 v2.6.91 功能1：娃娃移出廢品記憶（未來掉落不再自動標記）
         // 相容舊存檔：新增第六屬性 魅力(cha)，起始 8
         if(player.base && player.base.cha === undefined) player.base.cha = (createBase[player.cls] ? createBase[player.cls].cha : 8);
         if(player.alloc && player.alloc.cha === undefined) player.alloc.cha = 0;
@@ -1772,7 +1772,7 @@ function loadGame() {
         if (player.castleGuard !== undefined) delete player.castleGuard;   // 🏰 v3.7.96 舊「承擔傷害的城堡護衛」已移除→清掉舊存檔殘留欄位
         if(player.summon && typeof refreshSummonBalance === 'function') refreshSummonBalance(player.summon, player);   // 召喚平衡改版：既有存檔中的召喚物同步新階級倍率、穿透與技能間隔
         if(!player.summon && player.buffs) {
-            (player.skills || []).forEach(s => { if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; });
+            (player.skills || []).forEach(s => {var __pi=__P.e(1841);try{ if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; }finally{__P.x(__pi)}});
         }
         if(!player.charmed && player.buffs) player.buffs.sk_charm = 0;
         if(player.bloodPledge === undefined) player.bloodPledge = null;   // 相容舊存檔：血盟陣營（null/esti/tros）
@@ -1785,21 +1785,21 @@ function loadGame() {
         // 🔥 v3.0.77 屬性詞綴改版遷移：舊12代碼→新5階代碼（fire1/3/5→fr1/fr2/fr3…名稱身分不變·冪等）；
         //    屬性詞綴只能存在於武器→防具/飾品上的舊屬性詞綴一律清除；非法值（true/未知碼）清除。
         //    倉庫刻意不改寫（資料遺失敏感）——讀取路徑 getAttrAffix 相容舊碼，提領後下次載入在此轉正。
-        let _normAttr = (i) => {
+        let _normAttr = (i) => {var __pi=__P.e(1842);try{
             if (!i) return;
             if (typeof i.attr === 'string' && ATTR_LEGACY[i.attr]) i.attr = ATTR_LEGACY[i.attr];
             if (i.attr) { let dd = DB.items[i.id]; if (!getAttrAffix(i.attr) || !dd || dd.type !== 'wpn') i.attr = false; }
-        };
+        }finally{__P.x(__pi)}};
         player.inv.forEach(_normAttr);
         for (let k in player.eq) _normAttr(player.eq[k]);
-        (player.allies || []).forEach(a => { if (a && a.eq) { for (let k in a.eq) _normAttr(a.eq[k]); } if (a && a.inv) a.inv.forEach(_normAttr); });
+        (player.allies || []).forEach(a => {var __pi=__P.e(1843);try{ if (a && a.eq) { for (let k in a.eq) _normAttr(a.eq[k]); } if (a && a.inv) a.inv.forEach(_normAttr); }finally{__P.x(__pi)}});
         // 🔮 席琳套裝效果改置腰帶：一次性清除既有「項鍊」上的套裝效果（背包/裝備/傭兵快照/共用倉庫）
         {
-            let _fixSet = (it) => { if (it && it.seteff) { let dd = DB.items[it.id]; if (dd && dd.slot === 'amulet') it.seteff = false; } };
+            let _fixSet = (it) => {var __pi=__P.e(1844);try{ if (it && it.seteff) { let dd = DB.items[it.id]; if (dd && dd.slot === 'amulet') it.seteff = false; } }finally{__P.x(__pi)}};
             player.inv.forEach(_fixSet);
             for (let k in player.eq) _fixSet(player.eq[k]);
-            (player.allies || []).forEach(a => { if (a && a.eq) { for (let k in a.eq) _fixSet(a.eq[k]); } if (a && a.inv) a.inv.forEach(_fixSet); });
-            try { let _w = _loadWarehouseReady ? _loadWarehouse : loadWarehouse(); let _chg = false; _w.items.forEach(it => { if (it && it.seteff) { let dd = DB.items[it.id]; if (dd && dd.slot === 'amulet') { it.seteff = false; _chg = true; } } }); if (_chg) saveWarehouse(_w); } catch (e) {}
+            (player.allies || []).forEach(a => {var __pi=__P.e(1845);try{ if (a && a.eq) { for (let k in a.eq) _fixSet(a.eq[k]); } if (a && a.inv) a.inv.forEach(_fixSet); }finally{__P.x(__pi)}});
+            try { let _w = _loadWarehouseReady ? _loadWarehouse : loadWarehouse(); let _chg = false; _w.items.forEach(it => {var __pi=__P.e(1846);try{ if (it && it.seteff) { let dd = DB.items[it.id]; if (dd && dd.slot === 'amulet') { it.seteff = false; _chg = true; } } }finally{__P.x(__pi)}}); if (_chg) saveWarehouse(_w); } catch (e) {}
         }
         consolidateInventory();   // 相容舊存檔：合併修復前被拆分的相同卷軸/物品堆疊
         purgeCompletedElfWhisper();   // 🔥 載入時：若已交付完成精靈的私語階段，自動清除身上殘留的精靈的私語
@@ -1810,13 +1810,13 @@ function loadGame() {
         // 🏺 v3.2.79 相容舊存檔：聖伯納的急救酒桶／貴重狐毛圍巾曾誤用 slot:'neck'（非法欄位）→ 裝備後落入幽靈槽 eq.neck、界面不顯示而「消失」。
         //   定義已改回 'amulet'；此處把卡在幽靈槽的既有裝備搬回項鍊欄（項鍊欄已占用則退回背包），玩家＋傭兵皆處理。
         {
-            let _fixNeck = (owner) => {
+            let _fixNeck = (owner) => {var __pi=__P.e(1847);try{
                 if (!owner || !owner.eq || !owner.eq.neck) return;
                 let _it = owner.eq.neck;
                 if (!owner.eq.amulet) owner.eq.amulet = _it;
                 else (Array.isArray(owner.inv) ? owner.inv : player.inv).push(_it);   // 項鍊欄已有裝備→退回背包（傭兵無自身背包則退玩家背包，與卸下傭兵裝備一致）
                 delete owner.eq.neck;
-            };
+            }finally{__P.x(__pi)}};
             _fixNeck(player);
             (player.allies || []).forEach(_fixNeck);
         }
@@ -1839,13 +1839,13 @@ function loadGame() {
         // ⚠️ v3.0.82 經驗刻度遷移（expMigV=2）：升級需求改「天堂經典表」——等級不變、該級剩餘經驗以進度 % 等比換算（玩家＋受雇傭兵）。
         //   newExp = floor(oldExp ÷ 舊需求(lv) × 新需求(lv))，夾在 < 新需求（絕不因遷移白升級）；滿等(100)歸 0。
         if ((player.expMigV || 0) < 2) {
-            let _mig2 = (lv, exp) => {
+            let _mig2 = (lv, exp) => {var __pi=__P.e(1848);try{
                 lv = Math.max(1, Math.min(100, Math.floor(lv || 1)));
                 if (lv >= 100) return 0;
                 let o = _expReqOldV1(lv), n = _expReqClassicV2(lv);
                 if (!isFinite(o) || !isFinite(n) || o <= 0) return 0;
                 return Math.min(Math.floor(Math.max(0, exp || 0) / o * n), n - 1);
-            };
+            }finally{__P.x(__pi)}};
             player.exp = _mig2(player.lv, player.exp);
             (player.allies || []).forEach(a => { if (a) a.exp = _mig2(a.lv, a.exp); });
             player.expMigV = 2;
@@ -1853,13 +1853,13 @@ function loadGame() {
         // ⚖️ v3.4.58 經驗刻度遷移（expMigV=3）：Lv70-99 改為與同級怪經驗等比例。
         //   玩家與目前在隊傭兵保留該級原有進度百分比，避免需求降低後下一次擊殺連升多級；Lv1-69 數值不變。
         if ((player.expMigV || 0) < 3) {
-            let _mig3 = (lv, exp) => {
+            let _mig3 = (lv, exp) => {var __pi=__P.e(1849);try{
                 lv = Math.max(1, Math.min(100, Math.floor(lv || 1)));
                 if (lv >= 100) return 0;
                 let o = _expReqClassicV2(lv), n = getExpReq(lv);
                 if (!isFinite(o) || !isFinite(n) || o <= 0) return 0;
                 return Math.min(Math.floor(Math.max(0, exp || 0) / o * n), n - 1);
-            };
+            }finally{__P.x(__pi)}};
             player.exp = _mig3(player.lv, player.exp);
             (player.allies || []).forEach(a => { if (a) a.exp = _mig3(a.lv, a.exp); });
             player.expMigV = 3;
@@ -1874,10 +1874,10 @@ function loadGame() {
         // ⚔️ v3.0.75 武器強化上限 +20→+15：既有 >+15 武器一律實體降為 +15（數值＝能力·搭配 ENHANCE_CAP.wpn=15＋capWpnEn/enhanceWpnFinalMult 讀取夾擠）。
         //    範圍＝玩家背包／已裝備（含副手 offwpn）／傭兵裝備；每次載入都跑（只夾 >15·冪等·免版本戳）。倉庫武器靠 capEn 顯示 +15、提領後下次載入自動夾。
         try {
-            let _cwp = it => { if (it && it.id && DB.items[it.id] && DB.items[it.id].type === 'wpn' && (Number(it.en) || 0) > 15) it.en = 15; };
+            let _cwp = it => {var __pi=__P.e(1850);try{ if (it && it.id && DB.items[it.id] && DB.items[it.id].type === 'wpn' && (Number(it.en) || 0) > 15) it.en = 15; }finally{__P.x(__pi)}};
             (player.inv || []).forEach(_cwp);
             if (player.eq) Object.values(player.eq).forEach(_cwp);
-            (player.allies || []).forEach(a => { if (a && a.eq) Object.values(a.eq).forEach(_cwp); });
+            (player.allies || []).forEach(a => {var __pi=__P.e(1851);try{ if (a && a.eq) Object.values(a.eq).forEach(_cwp); }finally{__P.x(__pi)}});
         } catch (e) {}
 
         // 🔧 架構#6：集中式預設值合併（放在所有「轉換型」遷移之後，作為缺漏欄位的統一保底）。
@@ -1891,7 +1891,7 @@ function loadGame() {
         // 🛡️ v2.6.69 審計#8：上次分頁關閉前未寫進帳本的傭兵經驗待寫紀錄（隨存檔攜帶）→ 重載後補 flush（uid 冪等·帳本已有同 uid 自動跳過）
         if (typeof _mercLedgerOutbox !== 'undefined' && Array.isArray(player.mercLedgerOutbox) && player.mercLedgerOutbox.length) {
             let _mNow = Date.now();
-            player.mercLedgerOutbox.forEach(r => { if (r && r.uid && (_mNow - (r.ts || 0)) < MERC_LEDGER_KEEP_CLAIMED) _mercLedgerOutbox.push(r); });   // 超過已領保留期(7天)的陳舊鏡像不再補寫（防已領又被清的紀錄復活＝重複領取）
+            player.mercLedgerOutbox.forEach(r => {var __pi=__P.e(1852);try{ if (r && r.uid && (_mNow - (r.ts || 0)) < MERC_LEDGER_KEEP_CLAIMED) _mercLedgerOutbox.push(r); }finally{__P.x(__pi)}});   // 超過已領保留期(7天)的陳舊鏡像不再補寫（防已領又被清的紀錄復活＝重複領取）
             player.mercLedgerOutbox = [];
             try { _mercLedgerFlush(); } catch (e) {}
         }
@@ -1921,7 +1921,7 @@ function loadGame() {
         if (player.eq && player.eq.ring3 === undefined) player.eq.ring3 = null;   // 🔧 舊存檔補上第三戒指欄
         if (player.eq && player.eq.ring4 === undefined) player.eq.ring4 = null;   // 🔧 舊存檔補上第四戒指欄
         // 🔧 負重改版遷移：負重強化不再開放重甲，卸下現在無法裝備的裝備到背包
-        ['wpn','arrow','helm','armor','shin','shield','cloak','tshirt','gloves','boots','ring1','ring2','ring3','ring4','amulet','belt'].forEach(_sl => {
+        ['wpn','arrow','helm','armor','shin','shield','cloak','tshirt','gloves','boots','ring1','ring2','ring3','ring4','amulet','belt'].forEach(_sl => {var __pi=__P.e(1853);try{
             let _e = player.eq && player.eq[_sl]; if (!_e) return;
             let _ok = true; try { _ok = checkCanEquip(_e); } catch(err) { _ok = true; }
             if (!_ok) {
@@ -1929,7 +1929,7 @@ function loadGame() {
                 player.eq[_sl] = null;
                 logSys(`<span class="text-amber-300">因負重強化改版，無法再裝備的 ${DB.items[_e.id] ? DB.items[_e.id].n : '裝備'} 已自動卸下至背包。</span>`);
             }
-        });
+        }finally{__P.x(__pi)}});
         syncShahaArrow();   // 🏝️ 沙哈之弓：載入時校正無限箭狀態
         calcStats();
         try { if (typeof _petEnforceCarry === 'function') { _petEnforceCarry(); if (_petRosterDirty) petRosterSave(); } } catch (e) { console.warn('pet carry enforcement', e); }
@@ -1998,10 +1998,10 @@ function loadGame() {
             }
         } else {
             // 舊版存檔相容：如果沒有 config 就預設全關
-            ['set-haste', 'set-brave', 'set-blue', 'set-cautious', 'set-poly', 'set-auto-buy-pot', 'set-auto-buy-arrow'].forEach(id => {
+            ['set-haste', 'set-brave', 'set-blue', 'set-cautious', 'set-poly', 'set-auto-buy-pot', 'set-auto-buy-arrow'].forEach(id => {var __pi=__P.e(1854);try{
                 let el = document.getElementById(id);
                 if(el) el.checked = false;
-            });
+            }finally{__P.x(__pi)}});
         }
         
         updateClassPotionRows();
@@ -2024,23 +2024,23 @@ function loadGame() {
         if (_masteryRepair && _masteryRepair.changed) saveGame();   // 修復後立即固化，避免重載時再次遇到同一壞狀態
         try { if (typeof purgeReplacedAllies === 'function') purgeReplacedAllies(); } catch (e) {}   // 🤝 v3.4.23 載入後掃描：出戰傭兵的來源存檔位若已換成新角色（enSeed 不同）→ 自動解散
     }
-}
+}finally{__P.x(__pi)}}
 
 // 配點/萬能藥的「自然屬性值」：基礎+配點+萬能藥（不含裝備與 buff）；屬性上限只套用在此值上，裝備/buff 可再往上疊加
-function naturalStat(s) { return (player.base[s] || 0) + (player.alloc[s] || 0) + ((player.panacea && player.panacea[s]) || 0); }
-function adjBonusStat(s) {
+function naturalStat(s) {var __pi=__P.e(1856);try{ return (player.base[s] || 0) + (player.alloc[s] || 0) + ((player.panacea && player.panacea[s]) || 0); }finally{__P.x(__pi)}}
+function adjBonusStat(s) {var __pi=__P.e(1857);try{
     let capN = (typeof window.__afkAllocCap === 'function') ? window.__afkAllocCap() : 60;   /* 🔌 加掛版補丁:輪迴轉生 */   // 屬性配點上限：一律 60，不分等級；上限只看 naturalStat(base+配點+萬能藥)，裝備/buff 一律不計入、可再往上疊加
     if (player.bonus > 0 && naturalStat(s) < capN) {
         player.alloc[s]++; player.bonus--;
         calcStats();
     }
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🕯️ 回憶蠟燭：六大屬性「配點重置」（草稿式：玩家實際數值不變、確認後才一次套用；資訊面板顯示 Lv1+草稿）=====
 let _respec = null;   // { draft:{str..cha}, pts:N }；null=非重置中
-function _respecSpent() { let d = _respec.draft; return d.str + d.dex + d.con + d.int + d.wis + d.cha; }
-function respecPtsLeft() { return _respec ? (_respec.pts - _respecSpent()) : 0; }
-function startRespec() {
+function _respecSpent() {var __pi=__P.e(1858);try{ let d = _respec.draft; return d.str + d.dex + d.con + d.int + d.wis + d.cha; }finally{__P.x(__pi)}}
+function respecPtsLeft() {var __pi=__P.e(1859);try{ return _respec ? (_respec.pts - _respecSpent()) : 0; }finally{__P.x(__pi)}}
+function startRespec() {var __pi=__P.e(1860);try{
     if (_respec) return;   // 已在重置中
     let c = player.inv.find(i => i.id === 'candle');
     if (!c) { logSys('你沒有回憶蠟燭。'); return; }
@@ -2049,9 +2049,9 @@ function startRespec() {
     { let _sb = document.querySelector('[onclick*="switchTab(\'stats\'"]'); if (_sb) switchTab('stats', _sb); }   // 切到能力分頁讓玩家配點
     updateUI();
     logSys('🕯️ 回憶蠟燭：六大屬性已暫時回到 Lv1，請以 +／- 重新分配後按「確認」生效（「取消」則不消耗蠟燭）。');
-}
+}finally{__P.x(__pi)}}
 // 六大屬性的 +/- 路由：重置中＝改草稿；否則＝花用升級點數（僅 +、不可退）
-function adjAlloc(s, dir) {
+function adjAlloc(s, dir) {var __pi=__P.e(1861);try{
     let capN = (typeof window.__afkAllocCap === 'function' && !(typeof player !== 'undefined' && player && player.classicMode)) ? window.__afkAllocCap() : 60;   /* 🔌 加掛版補丁:重配點上限（經典模式照原版 60） */
     if (_respec) {
         let b = createBase[player.cls];
@@ -2061,8 +2061,8 @@ function adjAlloc(s, dir) {
     } else if (dir > 0 && (player.bonus || 0) > 0) {
         adjBonusStat(s); updateUI();
     }
-}
-function confirmRespec() {
+}finally{__P.x(__pi)}}
+function confirmRespec() {var __pi=__P.e(1862);try{
     if (!_respec) return;
     let c = player.inv.find(i => i.id === 'candle');
     if (!c) { _respec = null; updateUI(); logSys('沒有回憶蠟燭，已取消重置。'); return; }
@@ -2083,13 +2083,13 @@ function confirmRespec() {
     try { if (typeof _petEnforceCarry === 'function') { _petEnforceCarry(); petRosterSave(); } } catch (e) {}
     renderTabs(true); updateUI(); saveGame();
     logSys('配點已確認生效。' + (left > 0 ? ` 尚有 <b>${left}</b> 點未分配（已轉為升級點數，可日後再配）。` : ''));
-}
-function cancelRespec() {
+}finally{__P.x(__pi)}}
+function cancelRespec() {var __pi=__P.e(1863);try{
     if (!_respec) return;
     _respec = null;
     updateUI();
     logSys('已取消配點重置，未使用回憶蠟燭。');
-}
+}finally{__P.x(__pi)}}
 function useCandle() { startRespec(); }   // 🔧 舊入口（保留相容）：導向新的配點重置流程
 
 // 🗑️ v3.5.83 移除 resetStatsCandle()：零引用的舊「一次性蠟燭配點重置」，已被草稿式 startRespec/confirmRespec 取代；

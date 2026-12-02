@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-sigil.js — 聖紋 第二版（玩家 2026-11-02 13:10 定案；設計稿 docs/mio-sigil-design.md 第四版；外掛開關 sigil；經典模式沒有）
  *
  *   借鑑《死神》聖文字「一個字母一種力量」的概念：26 個字母，各配一個首字母相同的單字和一種特效。
@@ -10,18 +10,18 @@
  *   觸發時角色頭上閃一下字母圖，戰鬥日誌同一個聖紋每 5 秒最多一行（共用 afk-procfx.js）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11991);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'sigil', name: '聖紋（項鍊位置）', group: '遊戲內容', seal: true,
     desc: '副本怪物與靈魂石王掉聖紋（26 個字母各一種特效），裝在裝備視窗第二頁項鍊的位置，只能裝一個' });
   if (T && !T.enabled('sigil')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
   var X = W.__afkProc;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(11961);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(11963);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11962);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(11964);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var on = function (p) { return !!(p && !p.classicMode); };
-  var tk = function () { return (typeof state !== 'undefined' && state) ? (Number(state.ticks) || 0) : 0; };
+  var tk = function () {var __pi=__P.e(11965);try{ return (typeof state !== 'undefined' && state) ? (Number(state.ticks) || 0) : 0; }finally{__P.x(__pi)}};
   var rnd = function () { return api.roll(); };
 
   // [字母, 單字, 中文, 說明, 道具數值, 掉率（每次擊殺）]
@@ -55,7 +55,7 @@
   ];
   var idOf = function (L) { return 'afk_sigil_' + L; };
   var BY = {};
-  LIST.forEach(function (s) {
+  LIST.forEach(function (s) {var __pi=__P.e(11966);try{
     var id = idOf(s[0]), d = DB.items[id] || (DB.items[id] = {});
     BY[id] = s;
     ['mr', 'resFire', 'resWater', 'resWind', 'resEarth', 'resNone', 'extraHit', 'mdmg', 'mhp', 'extraDmg', 'dr', 'abnormalResist', 'potionBonus', 'mmp', 'meleeDmg', 'rangedDmg', 'er', 'atkSpdPct', 'str', 'dex', 'con', 'int', 'wis', 'magicHit', 'weightCap', 'moveSpeedPct', 'rangedHit'].forEach(function (k) { delete d[k]; });   // 第一版的數值拿掉
@@ -63,54 +63,54 @@
       img: 'assets/icons/items/' + id + '.png', afkSigil: s[0],
       d: '刻著一個字母的聖紋。裝在聖紋欄位（裝備視窗第二頁、項鍊的位置），只能裝一個，不能強化。效果：' + s[3] + '。' }, s[4]);
     try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[d.n] == null) ITEM_WEIGHTS[d.n] = 0; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   try { if (typeof WEIGHT_COUNT_SLOTS !== 'undefined' && WEIGHT_COUNT_SLOTS.indexOf('sigil') < 0) WEIGHT_COUNT_SLOTS.push('sigil'); } catch (e) {}
-  W.__afkSigilSlotOn = function (p) { return on(p) && (!T || T.enabled('sigil')); };
+  W.__afkSigilSlotOn = function (p) {var __pi=__P.e(11967);try{ return on(p) && (!T || T.enabled('sigil')); }finally{__P.x(__pi)}};
 
-  var cur = function () { var p = P(), e = p && on(p) && p.eq && p.eq.sigil, s = e && BY[e.id]; return s ? s[0] : null; };
-  var fire = function (L, detail) {
+  var cur = function () {var __pi=__P.e(11968);try{ var p = P(), e = p && on(p) && p.eq && p.eq.sigil, s = e && BY[e.id]; return s ? s[0] : null; }finally{__P.x(__pi)}};
+  var fire = function (L, detail) {var __pi=__P.e(11969);try{
     if (!X) return; var s = BY[idOf(L)]; if (!s) return;
     X.pop('sig' + L, (DB.items[idOf(L)] || {}).img, '「' + L + '」' + s[2], '#7dd3fc', detail || {owner:P(),verb:'聖紋觸發'});
     X.note('sig' + L, '<span style="color:#7dd3fc">✠【' + s[0] + ' ' + s[2] + '】</span>' + esc(s[3]));
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 回響：施放範圍攻擊魔法時 10% 機率這一次不進 3 秒冷卻（玩家 2026-11-02 15:20；冷卻本身在 afk-balance1101）──
-  (function () {
+  (function () {var __pi=__P.e(11971);try{
     var o = W.__afkAoeCdFree;
-    W.__afkAoeCdFree = function (sk, x) {
+    W.__afkAoeCdFree = function (sk, x) {var __pi=__P.e(11970);try{
       try { if (o && o(sk, x)) return true; } catch (e) {}
       try { if (x && x === P() && cur() === 'E' && rnd() < 0.10) { fire('E'); return true; } } catch (e) {}
       return false;
-    };
-  })();
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}})();
   // ── 受到傷害的百分比：鋼鐵、結界、騎士 ──
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {var __pi=__P.e(11972);try{
     var p = P(), L = cur(); if (!p || !L) return 1;
     if (ent === p) { if (L === 'I' && kind === 'phys') return 0.94; if (L === 'W' && kind === 'magic') return 0.92; return 1; }
     if (L === 'K' && (p.allies || []).indexOf(ent) >= 0) return 0.9;
     return 1;
-  });
+  }finally{__P.x(__pi)}});
   // ── 生命：HP 自然回復 ×1.5 ──
   if (typeof W._regenHP === 'function') {
     var oReg = W._regenHP;
-    W._regenHP = function () { var p = P(), h0 = p ? p.hp : 0; var r = oReg.apply(this, arguments); try { if (p && cur() === 'L' && p.hp > h0) p.hp = Math.min(p.mhp, p.hp + Math.floor((p.hp - h0) * 0.5)); } catch (e) {} return r; };
+    W._regenHP = function () {var __pi=__P.e(11973);try{ var p = P(), h0 = p ? p.hp : 0; var r = oReg.apply(this, arguments); try { if (p && cur() === 'L' && p.hp > h0) p.hp = Math.min(p.mhp, p.hp + Math.floor((p.hp - h0) * 0.5)); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('_regenHP = window._regenHP'); } catch (e) {}
   }
   // ── 豐收：金幣、經驗 ──
   if (typeof W.dollFieldVal === 'function') {
     var oDoll = W.dollFieldVal;
-    W.dollFieldVal = function (f) { var v = oDoll.apply(this, arguments); try { if (f === 'goldBonus' && cur() === 'Y') v = (Number(v) || 0) + 10; } catch (e) {} return v; };
+    W.dollFieldVal = function (f) {var __pi=__P.e(11974);try{ var v = oDoll.apply(this, arguments); try { if (f === 'goldBonus' && cur() === 'Y') v = (Number(v) || 0) + 10; } catch (e) {} return v; }finally{__P.x(__pi)}};
     try { (0, eval)('dollFieldVal = window.dollFieldVal'); } catch (e) {}
   }
   if (typeof W.__afkTtmiExpMult === 'function') {
     var oExp = W.__afkTtmiExpMult;
-    W.__afkTtmiExpMult = function (p) { var v = oExp.apply(this, arguments); try { if (p && p === P() && cur() === 'Y') v *= 1.05; } catch (e) {} return v; };
+    W.__afkTtmiExpMult = function (p) {var __pi=__P.e(11975);try{ var v = oExp.apply(this, arguments); try { if (p && p === P() && cur() === 'Y') v *= 1.05; } catch (e) {} return v; }finally{__P.x(__pi)}};
   }
 
   if (X) {
     var hunt = { until: 0 }, guard = { next: 0 }, oath = { used: false }, und = { at: -1e9 }, zeal = { start: -1 }, dots = [];
-    var others = function (t) { return (mapState.mobs || []).filter(function (m) { return m && m !== t && !m._dead && m.curHp > 0; }); };
-    X.on('dealt', function (actor, target, v, opt) {
+    var others = function (t) {var __pi=__P.e(11977);try{ return (mapState.mobs || []).filter(function (m) {var __pi=__P.e(11976);try{ return m && m !== t && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+    X.on('dealt', function (actor, target, v, opt) {var __pi=__P.e(11978);try{
       var p = P(), L = cur(); if (!p || actor !== p || !L) return v;
       var m = 1, pk = opt.packet;
       if (L === 'A' && pk && pk.ranged && rnd() < 0.12) { m *= 2; fire('A'); }
@@ -131,14 +131,14 @@
       if (L === 'T' && rnd() < 0.08) { var md = Math.floor(Number(p.d && p.d.magicDmg) || 0); if (md > 0) { v += md; fire('T'); } }
       if (L === 'V' && rnd() < 0.15) { dots.push({ m: target, left: 5, per: base * 0.2, next: tk() + 10 }); fire('V'); }
       return v;
-    });
-    X.on('kill', function () { if (cur() === 'H') hunt.until = tk() + 50; });
-    X.on('evade', function () { var p = P(); if (p && cur() === 'N') { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * 0.02)); fire('N'); } });
-    X.on('death', function () {
+    }finally{__P.x(__pi)}});
+    X.on('kill', function () {var __pi=__P.e(11979);try{ if (cur() === 'H') hunt.until = tk() + 50; }finally{__P.x(__pi)}});
+    X.on('evade', function () {var __pi=__P.e(11980);try{ var p = P(); if (p && cur() === 'N') { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * 0.02)); fire('N'); } }finally{__P.x(__pi)}});
+    X.on('death', function () {var __pi=__P.e(11981);try{
       var p = P(); if (!p || cur() !== 'U' || tk() - und.at < 3000) return false;
       und.at = tk(); p.hp = 1; fire('U'); return true;
-    });
-    X.on('tick', function () {
+    }finally{__P.x(__pi)}});
+    X.on('tick', function () {var __pi=__P.e(11982);try{
       var p = P(), L = cur(), t = tk(), fight = X.inCombat();
       if (!fight) { oath.used = false; zeal.start = -1; }
       else if (zeal.start < 0) zeal.start = t;
@@ -149,19 +149,19 @@
         var d = dots[i]; if (!d.m || d.m._dead || !(d.m.curHp > 0) || d.left <= 0) { dots.splice(i, 1); continue; }
         if (t >= d.next) { d.next = t + 10; d.left--; X.hitMob(d.m, d.per); }
       }
-    });
+    }finally{__P.x(__pi)}});
   }
 
   // ── 掉落：副本怪物、靈魂石訓練所的王、靈魂石名單上的王；乘隊伍人數 ──
   var soulNames = null;
-  var isSoulBoss = function (m) {
+  var isSoulBoss = function (m) {var __pi=__P.e(11984);try{
     if (m._afkSoul) return true;
-    if (!soulNames) { soulNames = {}; try { (W.__afkSoulStone ? W.__afkSoulStone.bosses() : []).forEach(function (id) { var d = DB.mobs[id]; if (d && d.n) soulNames[d.n] = 1; }); } catch (e) {} }
+    if (!soulNames) { soulNames = {}; try { (W.__afkSoulStone ? W.__afkSoulStone.bosses() : []).forEach(function (id) {var __pi=__P.e(11983);try{ var d = DB.mobs[id]; if (d && d.n) soulNames[d.n] = 1; }finally{__P.x(__pi)}}); } catch (e) {} }
     return !!(m.boss && soulNames[m.n]);
-  };
-  var inDungeon = function () { try { return !!(W.AFK_CARD_COMBAT && W.AFK_CARD_COMBAT.inDungeon && W.AFK_CARD_COMBAT.inDungeon()); } catch (e) { return false; } };
+  }finally{__P.x(__pi)}};
+  var inDungeon = function () {var __pi=__P.e(11985);try{ try { return !!(W.AFK_CARD_COMBAT && W.AFK_CARD_COMBAT.inDungeon && W.AFK_CARD_COMBAT.inDungeon()); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var TOTAL = LIST.reduce(function (s, x) { return s + x[5]; }, 0);
-  if (X) X.on('kill', function (m) {
+  if (X) X.on('kill', function (m) {var __pi=__P.e(11986);try{
     var p = P(); if (!on(p) || m._afkSigilRoll || m._train || m.siegeEnemy || m.pledgeEnemy) return;
     m._afkSigilRoll = true;
     if (!(inDungeon() || isSoulBoss(m))) return;
@@ -171,14 +171,14 @@
     for (var i = 0; i < LIST.length; i++) { r -= LIST[i][5]; if (r < 0) { s = LIST[i]; break; } }
     gainItem(idOf(s[0]), 1, true, true);
     sys('<span class="font-bold" style="color:#7dd3fc">✠ ' + esc(m.n) + ' 身上浮出一枚聖紋——「' + s[0] + '」' + s[1] + '・' + s[2] + '（' + esc(s[3]) + '）。</span>');
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 裝上、拆下收費（玩家 2026-11-03 04:25）：裝上 龍鑽 50,000＋金幣、拆下 10,000＋金幣 ──
-  var fee = function (kind) { var DC = W.__afkDiaCost; return DC ? DC.COST[kind === 'on' ? 'sigilOn' : 'sigilOff'] : 0; };
-  var feeMiss = function (kind) { var DC = W.__afkDiaCost, d = fee(kind); var m = DC && d ? DC.check(d) : null; return m ? (kind === 'on' ? '裝上聖紋' : '拆下聖紋') + '要' + DC.txt(d) + '：' + m + '。' : null; };
+  var fee = function (kind) {var __pi=__P.e(11987);try{ var DC = W.__afkDiaCost; return DC ? DC.COST[kind === 'on' ? 'sigilOn' : 'sigilOff'] : 0; }finally{__P.x(__pi)}};
+  var feeMiss = function (kind) {var __pi=__P.e(11988);try{ var DC = W.__afkDiaCost, d = fee(kind); var m = DC && d ? DC.check(d) : null; return m ? (kind === 'on' ? '裝上聖紋' : '拆下聖紋') + '要' + DC.txt(d) + '：' + m + '。' : null; }finally{__P.x(__pi)}};
   if (typeof W.equipItem === 'function') {
     var oEqS = W.equipItem;
-    W.equipItem = function (item) {
+    W.equipItem = function (item) {var __pi=__P.e(11989);try{
       var p = P(), d = item && DB.items[item.id];
       if (!p || !on(p) || !d || d.slot !== 'sigil' || !p.eq) return oEqS.apply(this, arguments);
       if (p.eq.sigil && p.eq.sigil.uid === item.uid) return oEqS.apply(this, arguments);
@@ -186,21 +186,21 @@
       var before = p.eq.sigil, r = oEqS.apply(this, arguments);
       if (p.eq.sigil && p.eq.sigil !== before) W.__afkDiaCost.pay(fee('on'));
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('equipItem = window.equipItem'); } catch (e) {}
   }
   if (typeof W.unequipItem === 'function') {
     var oUnS = W.unequipItem;
-    W.unequipItem = function (slot) {
+    W.unequipItem = function (slot) {var __pi=__P.e(11990);try{
       var p = P();
       if (slot !== 'sigil' || !p || !on(p) || !p.eq || !p.eq.sigil) return oUnS.apply(this, arguments);
       var m = feeMiss('off'); if (m) { sys('<span class="text-amber-300">' + m + '</span>'); return; }
       var r = oUnS.apply(this, arguments);
       if (!p.eq.sigil) W.__afkDiaCost.pay(fee('off'));
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('unequipItem = window.unequipItem'); } catch (e) {}
   }
 
   var api = W.__afkSigil = { LIST: LIST, TOTAL: TOTAL, idOf: idOf, cur: cur, inDungeon: inDungeon, isSoulBoss: isSoulBoss, roll: function () { return Math.random(); } };
-})();
+}finally{__P.x(__pi)}})();

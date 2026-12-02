@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dreamstar.js — 暗夢星迴（單機版，玩家 2026-10-21 指定）
  *
  * 進入：時空裂痕入口多一組「🌌 暗夢星迴」按鈕。
@@ -32,7 +32,7 @@
  *   集齊六種時空材料＋Lv100：時空裂痕入口可進入「時空裂痕-冥王域」＝輪迴轉生（等級回 1、回到說話之島）
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(5719);try{
   var T = window.AFK_TOGGLES;
   // 玩家 2026-10-28：暗夢星迴（魔改）只在席琳夢域鏡；冥王域（輪迴轉生入口）拆成自己的開關，關掉暗夢星迴也照樣能轉生
   if (T && T.register) T.register({ id: 'hades', name: '冥王域（輪迴轉生入口）', desc: '時空裂痕入口的「時空裂痕-冥王域」：集齊六種時空材料、Lv100 進入就輪迴轉生；第二次轉生也從這裡進', group: '遊戲玩法' });
@@ -43,24 +43,24 @@
   }
 
   var NAME = '裂縫夢境者投影';
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var on = function () { var s = S(); return !!(s.dreamStar && s.riftRun); };
-  var log = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + (c || '#c084fc') + ';">【' + t + '】</span>'; };
+  var S = function () {var __pi=__P.e(5637);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var on = function () {var __pi=__P.e(5638);try{ var s = S(); return !!(s.dreamStar && s.riftRun); }finally{__P.x(__pi)}};
+  var log = function (h) {var __pi=__P.e(5639);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(5640);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var tag = function (t, c) {var __pi=__P.e(5641);try{ return '<span class="font-bold" style="color:' + (c || '#c084fc') + ';">【' + t + '】</span>'; }finally{__P.x(__pi)}};
 
   // ── 頭目池：所有頭目（排除攻城／血盟／建築／卡瑞／變身中後段）──
   var bossPool = null;
-  var pool = function () {
+  var pool = function () {var __pi=__P.e(5644);try{
     if (bossPool) return bossPool;
     var stages = {};
-    Object.keys(DB.mobs).forEach(function (k) { var t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) stages[t] = 1; });
-    bossPool = Object.keys(DB.mobs).filter(function (id) {
+    Object.keys(DB.mobs).forEach(function (k) {var __pi=__P.e(5642);try{ var t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) stages[t] = 1; }finally{__P.x(__pi)}});
+    bossPool = Object.keys(DB.mobs).filter(function (id) {var __pi=__P.e(5643);try{
       var m = DB.mobs[id];
       return m && m.boss && typeof m.lv === 'number' && !m.siegeEnemy && !m.pledgeEnemy && m.race !== '建築' && id !== 'kari' && !stages[id] && !m.transformTo && !m.trollPlayer;   // 玩家 2026-10-27：會變身的頭目（安塔瑞斯、玉藻、巴拉卡斯…）變身後新的那隻不是試煉頭目，打倒不掉試煉獎勵 → 不抽
-    });
+    }finally{__P.x(__pi)}});
     return bossPool;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 星迴試煉的數值（玩家 2026-10-24）──
   //   hp：頭目血量；body：夢境之軀，所有傷害 −30%；phase：每分鐘輪替「星輝護甲」物理 −30%／「夢紗」魔法 −30%
@@ -72,15 +72,15 @@
   //   同一份存檔實測 4 隻隨機頭目 27～30 秒。10-30 的存檔（未轉生 Lv100）約 1 分半～2 分。
   window.__afkDreamStarCfg = DS;
   // 暴走：一開場就暴走（+10%），之後每分鐘再 +10%，最多 +100%；瘋狂席琳版不暴走
-  var rageOf = function (m) { if (m._dsMode === 'mad') return 1; var age = (S().ticks || 0) - (m._dsBorn || 0); return 1 + Math.min(DS.rageMax, DS.rage * (Math.floor(age / 600) + 1)); };
+  var rageOf = function (m) {var __pi=__P.e(5645);try{ if (m._dsMode === 'mad') return 1; var age = (S().ticks || 0) - (m._dsBorn || 0); return 1 + Math.min(DS.rageMax, DS.rage * (Math.floor(age / 600) + 1)); }finally{__P.x(__pi)}};
   var full = function (m) { return m._dsMode !== 'mad'; };
-  var phaseOf = function (m) { var age = (S().ticks || 0) - (m._dsBorn || 0); return Math.floor(age / 600) % 2 === 0 ? 'phys' : 'magic'; };
+  var phaseOf = function (m) {var __pi=__P.e(5646);try{ var age = (S().ticks || 0) - (m._dsBorn || 0); return Math.floor(age / 600) % 2 === 0 ? 'phys' : 'magic'; }finally{__P.x(__pi)}};
   var hooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(5648);try{
     var C = window.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return;
     hooked = true;
     var oD = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(5647);try{
       var r = oD.apply(this, arguments);
       try {
         if (target && target._dreamStar && r > 0 && on()) {
@@ -90,13 +90,13 @@
         }
       } catch (e) {}
       return r;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
 
   // ── 出怪：只在中央格、場上沒有活著的怪時才出一隻頭目 ──
   var dsBoss = null;   // 這一場的試煉頭目（被移出場也找得到，才能補發掉落）
   var oSpawn = window.spawnRiftMob;
-  window.spawnRiftMob = function (idx) {
+  window.spawnRiftMob = function (idx) {var __pi=__P.e(5650);try{
     if (!on()) return oSpawn.apply(this, arguments);
     if (idx !== 1) return;
     if (S()._dsOver) return;   // 打倒後到離場前（0.3 秒）不再出新頭目
@@ -104,7 +104,7 @@
     var unpaid = (mapState.mobs || []).concat([dsBoss]).filter(function (x) { return deadBoss(x) && !x._dsPaid; });
     if (unpaid.length) { unpaid.forEach(payLoot); finish(); return; }
     if (dsBoss && !dsBoss._dsPaid && !dsBoss._dsBlast && mapState.mobs.indexOf(dsBoss) < 0) { payLoot(dsBoss); finish(); return; }   // 頭目被移出場（沒走擊殺流程）
-    if (mapState.mobs.some(function (m) { return m && !m._dead && m.curHp > 0; })) return;
+    if (mapState.mobs.some(function (m) {var __pi=__P.e(5649);try{ return m && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}})) return;
     var ids = pool(); if (!ids.length) return;
     var id = (window.__afkDsForceBoss && DB.mobs[window.__afkDsForceBoss]) ? window.__afkDsForceBoss : ids[Math.floor(Math.random() * ids.length)], base = DB.mobs[id];
     var m = { ...base, curHp: base.hp, uid: uid(), _born: ++_mobBornSeq, _magCd: {}, justHit: false, st: newMobStatus() };
@@ -143,17 +143,17 @@
     sys('<span class="font-bold" style="color:#c084fc;">夢境的裂縫無聲張開，' + NAME + '——' + base.n + '的投影——自星屑中走出。</span>');
     if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(m); } catch (e) {} }
     if (!S().ff) { try { renderMobs(); } catch (e) {} }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 角色清單：你＋存活傭兵 ──
-  var members = function () {
+  var members = function () {var __pi=__P.e(5652);try{
     var a = [];
     if (!player.dead) a.push(player);
-    GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) a.push(x); });
+    GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(5651);try{ if (x && !x._downed && (x.curHp || 0) > 0) a.push(x); }finally{__P.x(__pi)}});
     return a;
-  };
-  var nameOf = function (t) { return t === player ? '你' : '協力·' + (t._allyName || '傭兵'); };
-  var hurt = function (t, dmg, why) {
+  }finally{__P.x(__pi)}};
+  var nameOf = function (t) {var __pi=__P.e(5653);try{ return t === player ? '你' : '協力·' + (t._allyName || '傭兵'); }finally{__P.x(__pi)}};
+  var hurt = function (t, dmg, why) {var __pi=__P.e(5654);try{
     dmg = Math.max(1, Math.floor(dmg));
     if (window.__afkPetTank && why !== '死亡藥水' && why !== '血壁空間') { dmg = window.__afkPetTank.split(t, dmg); if (!(dmg > 0)) return false; }   // 寵物頑強抵抗：頭目技能由出戰寵物分擔（afk-pettank.js；藥水反轉與反彈不算）
     if (t === player) {
@@ -164,45 +164,45 @@
       if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; log('<span class="text-amber-400 font-bold">協力傭兵 ' + t._allyName + ' 被' + why + '擊倒。</span>'); }
     }
     return false;
-  };
-  var hpNow = function (t) { return t === player ? (player.hp || 0) : (t.curHp || 0); };
-  var pctAll = function (pct, why) { var dead = false; members().forEach(function (x) { if (dead) return; dead = hurt(x, (x.mhp || 1) * pct, why); }); return dead; };
-  var dispel = function (m, t) {
+  }finally{__P.x(__pi)}};
+  var hpNow = function (t) {var __pi=__P.e(5655);try{ return t === player ? (player.hp || 0) : (t.curHp || 0); }finally{__P.x(__pi)}};
+  var pctAll = function (pct, why) {var __pi=__P.e(5657);try{ var dead = false; members().forEach(function (x) {var __pi=__P.e(5656);try{ if (dead) return; dead = hurt(x, (x.mhp || 1) * pct, why); }finally{__P.x(__pi)}}); return dead; }finally{__P.x(__pi)}};
+  var dispel = function (m, t) {var __pi=__P.e(5658);try{
     if (t === player) { try { applyMobMagic(m, { type: 'dispel', skn: '魔法相消術' }); } catch (e) {} return; }
     var kept = {};
     for (var k in (t.buffs || {})) { var d = DB.skills[k]; if (k === 'poly' || (d && d.summon)) kept[k] = t.buffs[k]; }
     t.buffs = kept;
     log('<span class="text-fuchsia-300">' + NAME + '</span> 低誦相消之咒，' + nameOf(t) + ' 身上的祝福盡數剝落。');
-  };
-  var stun = function (m, t) {
+  }finally{__P.x(__pi)}};
+  var stun = function (m, t) {var __pi=__P.e(5659);try{
     var sk = { type: 'stun', pbase: 250, skn: '衝擊之暈' };
     try { if (t === player) applyMobMagic(m, sk); else applyMobMagicToAlly(m, sk, t); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
-  var effRes = function (t, ele) {
+  var effRes = function (t, ele) {var __pi=__P.e(5660);try{
     if (window.__afkEleMult) return window.__afkEleMult(t.d || {}, ele, false, true);   // 抗性新制（afk-resist）
     var d = t.d || {}, v = { fire: d.resFire, water: d.resWater, wind: d.resWind, earth: d.resEarth }[ele] || 0;
     var pct = (typeof effResistPct === 'function') ? effResistPct(v) : v;
     return Math.max(0, Math.min(1, 1 - pct / 100));
-  };
-  var invCnt = function (id) { return (player.inv || []).reduce(function (s2, i) { return s2 + (i && i.id === id ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }, 0); };
+  }finally{__P.x(__pi)}};
+  var invCnt = function (id) {var __pi=__P.e(5662);try{ return (player.inv || []).reduce(function (s2, i) {var __pi=__P.e(5661);try{ return s2 + (i && i.id === id ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }finally{__P.x(__pi)}}, 0); }finally{__P.x(__pi)}};
   // 龜裂之核：背包＋倉庫（afk-matwh 開著時）；進場前先從倉庫補到背包
-  var coreCnt = function () { var m = window.__afkMatWh; return (m && m.on()) ? m.total('mat_crack_core') : invCnt('mat_crack_core'); };
-  var takeN = function (id, k) {
+  var coreCnt = function () {var __pi=__P.e(5663);try{ var m = window.__afkMatWh; return (m && m.on()) ? m.total('mat_crack_core') : invCnt('mat_crack_core'); }finally{__P.x(__pi)}};
+  var takeN = function (id, k) {var __pi=__P.e(5664);try{
     for (var i = player.inv.length - 1; i >= 0 && k > 0; i--) {
       var it = player.inv[i]; if (!it || it.id !== id || it.lock) continue;
       var c = Math.max(1, Math.floor(Number(it.cnt) || 1)), use = Math.min(c, k);
       k -= use; if (c - use <= 0) player.inv.splice(i, 1); else it.cnt = c - use;
     }
     return k <= 0;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 聖結界：免疫直接傷害（包 reflectWallOnDamage，所有直擊點都會經過）與持續傷害（包 __afkDotCap）──
-  var holy = function (m) { return !!(m && m._dsHolyUntil && (S().ticks || 0) <= m._dsHolyUntil); };
+  var holy = function (m) {var __pi=__P.e(5665);try{ return !!(m && m._dsHolyUntil && (S().ticks || 0) <= m._dsHolyUntil); }finally{__P.x(__pi)}};
   window.__afkDsHoly = holy;   // 給 afk-relic-runtime 的持續傷害上限用（它會在載入後換掉 __afkDotCap）
   var oRW = window.reflectWallOnDamage;
   if (typeof oRW === 'function') {
-    window.reflectWallOnDamage = function (mob, dmg) {
+    window.reflectWallOnDamage = function (mob, dmg) {var __pi=__P.e(5666);try{
       if (holy(mob) && dmg > 0 && !mob._dead) {
         mob.curHp = Math.min(mob.hp, mob.curHp + dmg);
         var now = Date.now();
@@ -229,19 +229,19 @@
         }
       } catch (e) {}
       return oRW.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   var oCap = window.__afkDotCap;
-  window.__afkDotCap = function (m, dmg) { if (holy(m)) return 0; return typeof oCap === 'function' ? oCap.apply(this, arguments) : dmg; };
-  var holyMob = function () { return (mapState.mobs || []).filter(function (m) { return m && m._dreamStar && holy(m); })[0] || null; };
+  window.__afkDotCap = function (m, dmg) {var __pi=__P.e(5667);try{ if (holy(m)) return 0; return typeof oCap === 'function' ? oCap.apply(this, arguments) : dmg; }finally{__P.x(__pi)}};
+  var holyMob = function () {var __pi=__P.e(5669);try{ return (mapState.mobs || []).filter(function (m) {var __pi=__P.e(5668);try{ return m && m._dreamStar && holy(m); }finally{__P.x(__pi)}})[0] || null; }finally{__P.x(__pi)}};
   var CANCEL_MARK = 'foulWater';   // 只有魔法相消術的解除清單含汙濁之水
   var oHas = window.teamHasCurableStatus;
-  if (typeof oHas === 'function') window.teamHasCurableStatus = function (kinds) {
+  if (typeof oHas === 'function') window.teamHasCurableStatus = function (kinds) {var __pi=__P.e(5670);try{
     if (on() && kinds && kinds.indexOf(CANCEL_MARK) >= 0 && holyMob()) return true;
     return oHas.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   var oClean = window.teamCleanseOne;
-  if (typeof oClean === 'function') window.teamCleanseOne = function (kinds) {
+  if (typeof oClean === 'function') window.teamCleanseOne = function (kinds) {var __pi=__P.e(5671);try{
     var hm = on() && kinds && kinds.indexOf(CANCEL_MARK) >= 0 ? holyMob() : null;
     if (hm) {
       hm._dsHolyUntil = 0;
@@ -249,30 +249,30 @@
       return player;
     }
     return oClean.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
 
-  var useCancelScroll = function (m) {
+  var useCancelScroll = function (m) {var __pi=__P.e(5672);try{
     if (invCnt('afk_cancel_scroll') > 0 && takeN('afk_cancel_scroll', 1)) {
       m._dsHolyUntil = 0;
       log(tag('相消術卷軸', '#86efac') + '你撕開一張相消術卷軸，聖結界應聲碎裂。（剩 ' + invCnt('afk_cancel_scroll') + ' 張）');
       try { if (typeof renderTabs === 'function' && !S().ff) renderTabs(true); } catch (e) {}
     }
-  };
+  }finally{__P.x(__pi)}};
   // 隊伍裡有沒有人能馬上放魔法相消術（傭兵：會、沒倒、沒被控、MP 夠；你自己：會、勾了自動施放、MP 夠）
-  var teamCanCancel = function () {
+  var teamCanCancel = function () {var __pi=__P.e(5675);try{
     try {
       var sk = DB.skills.sk_cancel || {}, mp = sk.mp || 40;
-      var blocked = function (st) { return typeof dispelCasterBlocked === 'function' && dispelCasterBlocked(st); };
+      var blocked = function (st) {var __pi=__P.e(5673);try{ return typeof dispelCasterBlocked === 'function' && dispelCasterBlocked(st); }finally{__P.x(__pi)}};
       if ((player.skills || []).indexOf('sk_cancel') >= 0 && !player.dead && (player.mp || 0) >= mp && !blocked(player.statuses)) {
         var cb = document.getElementById('auto-sk-' + 'sk_cancel'); if (cb && cb.checked) return true;
       }
-      return GiranPartyView.combatAllies().some(function (a) { return a && !a._downed && (a.skills || []).indexOf('sk_cancel') >= 0 && (a.mp || 0) >= mp && !blocked(a.statuses); });
+      return GiranPartyView.combatAllies().some(function (a) {var __pi=__P.e(5674);try{ return a && !a._downed && (a.skills || []).indexOf('sk_cancel') >= 0 && (a.mp || 0) >= mp && !blocked(a.statuses); }finally{__P.x(__pi)}});
     } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   // ── 時間軸：每 tick 檢查一次 ──
   var SEC = 10;
-  var every = function (age, sec) { return age > 0 && age % (sec * SEC) === 0; };
-  var timeline = function () {
+  var every = function (age, sec) {var __pi=__P.e(5676);try{ return age > 0 && age % (sec * SEC) === 0; }finally{__P.x(__pi)}};
+  var timeline = function () {var __pi=__P.e(5682);try{
     if (!on() || player.dead) return;
     var t = S().ticks || 0;
     for (var i = 0; i < mapState.mobs.length; i++) {
@@ -280,13 +280,13 @@
       if (!m || !m._dreamStar || m._dead || m.curHp <= 0) continue;
       var age = t - (m._dsBorn || t);
       var team = members(); if (!team.length) return;
-      var pick = function () { return team[Math.floor(Math.random() * team.length)]; };
+      var pick = function () {var __pi=__P.e(5677);try{ return team[Math.floor(Math.random() * team.length)]; }finally{__P.x(__pi)}};
       if (m._dsIllu && t > m._dsIllu) { m._dsIllu = 0; log(NAME + ' 的幻影褪去，回歸本相。'); }
       // 暴走：每過 1 分鐘傷害 +10%（全幻覺期間再 ×1.5）
       m.rageDmgMult = m._dsRage * rageOf(m) * (m._dsIllu ? 1.5 : 1) * (full(m) ? 1 : 0.5);
       if (!full(m)) {   // 瘋狂席琳版：只有每 20 秒的星蝕
         if (age >= 10 * SEC && every(age - 10 * SEC, 20)) { pctAll(DS.eclipse, '星蝕'); log(tag('星蝕', '#a78bfa') + '星光一暗，全隊失去最大 HP ' + Math.round(DS.eclipse * 100) + '% 的生命。'); }
-        if (age >= 900 * SEC) { m.curHp = 0; m._dsBlast = true; sys('<span class="text-red-500 font-bold">' + NAME + ' 的身軀化為光焰炸裂，夢境隨之崩塌——無人生還。</span>'); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } }); player.hp = 0; forceDie(); return; }
+        if (age >= 900 * SEC) { m.curHp = 0; m._dsBlast = true; sys('<span class="text-red-500 font-bold">' + NAME + ' 的身軀化為光焰炸裂，夢境隨之崩塌——無人生還。</span>'); GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(5678);try{ if (x && !x._downed) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } }finally{__P.x(__pi)}}); player.hp = 0; forceDie(); return; }
         continue;
       }
       if (age > 0 && age % (60 * SEC) === 0) {
@@ -322,11 +322,11 @@
       if (age === 360 * SEC) { m._dsMirror = { kind: 'phys', until: t + 10 * SEC }; log(tag('疼痛歡愉', '#fca5a5') + NAME + ' 沉醉於痛楚之中，10 秒內刀劍之傷的一成將反噬其主。'); }
       if (age >= 420 * SEC && age % SEC === 0) {
         var dead = false;
-        members().forEach(function (x) {
+        members().forEach(function (x) {var __pi=__P.e(5679);try{
           if (dead) return;
           var dm = ['earth', 'water', 'fire', 'wind'].reduce(function (a, e) { return a + 100 * effRes(x, e); }, 0);
           if (dm >= 1) dead = hurt(x, dm, '四屬性風暴');
-        });
+        }finally{__P.x(__pi)}});
         if (age % (10 * SEC) === 0) log(tag('四屬性風暴', '#fb923c') + '地、水、火、風四道洪流席捲全隊（每秒各 100，受屬性抗性減免）。');
         if (dead) return;
       }
@@ -334,52 +334,52 @@
         var k4 = (age - 605 * SEC) / (2 * SEC), nm = ['流星雨', '冰雪颶風', '雷霆風暴', '大地崩裂'][k4], ele = ['fire', 'water', 'wind', 'earth'][k4];
         log(tag('究極魔法・' + nm, '#f472b6') + NAME + ' 詠唱禁忌的究極魔法，全隊受到最大 HP 12% 的傷害（受屬性抗性減免，至少 5%）。');
         var dd = false;
-        members().forEach(function (x) { if (dd) return; var mh = x.mhp || x.hp || x.curHp || 1; dd = hurt(x, Math.max(mh * 0.05, mh * 0.12 * effRes(x, ele)), '究極魔法'); });
+        members().forEach(function (x) {var __pi=__P.e(5680);try{ if (dd) return; var mh = x.mhp || x.hp || x.curHp || 1; dd = hurt(x, Math.max(mh * 0.05, mh * 0.12 * effRes(x, ele)), '究極魔法'); }finally{__P.x(__pi)}});
         if (dd) return;
       }
       if (age >= 900 * SEC) {
         sys('<span class="text-red-500 font-bold">' + NAME + ' 的身軀化為光焰炸裂，夢境隨之崩塌——無人生還。</span>');
-        GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } });
+        GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(5681);try{ if (x && !x._downed) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } }finally{__P.x(__pi)}});
         m.curHp = 0; m._dsBlast = true;
         player.hp = 0; forceDie();
         return;
       }
     }
-  };
+  }finally{__P.x(__pi)}};
   // 15 分鐘自爆＝必死：禁衛軍代死不擋（2026-10-31 實測：被代死吃掉，試煉結束不了、又出新頭目）
-  var forceDie = function () {
+  var forceDie = function () {var __pi=__P.e(5683);try{
     window.__afkForceDeath = true;
     try { if (typeof killPlayer === 'function') killPlayer(); } finally { window.__afkForceDeath = false; }
     try { if (S().dreamStar && S().riftRun && player && !player.dead) { riftEndRun(); setMapSelectors('town_rift'); changeMap(true); saveGame(); } } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   var oTick = window.tick;
-  window.tick = function () {
+  window.tick = function () {var __pi=__P.e(5684);try{
     var t0 = S().ticks;
     try { return oTick.apply(this, arguments); }
     finally { if (S().ticks !== t0) { try { timeline(); } catch (e) { console.warn('[AFK-dreamstar] timeline', e); } } }   // tick 提早返回（暫停／倒地）時不跑時間軸
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 死亡藥水（減半版，只在席琳夢域鏡的星迴試煉）：喝下的治療量一半回復、一半變成傷害（藥水加成都算進去）──
-  var trialFull = function () { return on() && (mapState.mobs || []).some(function (m) { return m && m._dreamStar && !m._dead && m._dsMode !== 'mad'; }); };
-  var HEAL_POT = function (id) { return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); };
+  var trialFull = function () {var __pi=__P.e(5686);try{ return on() && (mapState.mobs || []).some(function (m) {var __pi=__P.e(5685);try{ return m && m._dreamStar && !m._dead && m._dsMode !== 'mad'; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var HEAL_POT = function (id) {var __pi=__P.e(5687);try{ return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); }finally{__P.x(__pi)}};
   if (typeof window.useItem === 'function') {
     var oUse = window.useItem;
-    window.useItem = function (u) {
+    window.useItem = function (u) {var __pi=__P.e(5688);try{
       var it = trialFull() ? (player.inv || []).find(function (i) { return i && i.uid === u; }) : null;
       if (!it || !HEAL_POT(it.id)) return oUse.apply(this, arguments);
       var h0 = player.hp, r = oUse.apply(this, arguments), gain = player.hp - h0;
       if (gain > 0) { var half = Math.floor(gain / 2); player.hp = h0 + (gain - half); hurt(player, half, '死亡藥水'); log(tag('死亡藥水', '#f87171') + '夢境扭曲了藥效：回復 ' + (gain - half) + '，同時灼傷 ' + half + '。'); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.allyTryPotion === 'function') {
     var oAp = window.allyTryPotion;
-    window.allyTryPotion = function (ally) {
+    window.allyTryPotion = function (ally) {var __pi=__P.e(5689);try{
       if (!trialFull()) return oAp.apply(this, arguments);
       var h0 = ally.curHp, r = oAp.apply(this, arguments), gain = (ally.curHp || 0) - h0;
       if (gain > 0) { var half = Math.floor(gain / 2); ally.curHp = h0 + (gain - half); hurt(ally, half, '死亡藥水'); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 擊殺：只給固定掉落 ──
@@ -388,22 +388,22 @@
   // 不屈的命運：八職業各一顆，星迴試煉每隻頭目必掉一顆（隨機職業）；集滿八顆，冥王域開放第二次轉生（內容暫無）
   var FATE = [['royal', '王族', '王冠'], ['knight', '騎士', '斷劍'], ['elf', '妖精', '弓弦'], ['mage', '法師', '法典'], ['dark', '黑暗妖精', '暗刃'], ['dragon', '龍騎士', '龍鱗'], ['illusion', '幻術師', '幻晶'], ['warrior', '戰士', '戰斧']];
   var FATE_IDS = FATE.map(function (f) { return 'afk_fate_' + f[0]; });
-  FATE.forEach(function (f) {
+  FATE.forEach(function (f) {var __pi=__P.e(5690);try{
     var id = 'afk_fate_' + f[0]; if (DB.items[id]) return;
     DB.items[id] = { n: '不屈的命運(' + f[1] + ')', type: 'etc', p: 0, c: 'text-amber-200', noUse: true, noSell: true, gachaWeight: 0, img: 'assets/icons/items/不屈的命運.png',
       d: '一枚刻著' + f[2] + '紋樣的命運碎片——' + f[1] + '的靈魂一次次倒下，又一次次站起。暗夢星迴・星迴試煉的頭目必定掉落一顆（隨機職業）。八職業各一顆全部集齊，時空裂痕-冥王域會為走過輪迴的人再次開門（第二次轉生，內容暫無）。' };
-  });
-  var fateHave = function () { var M = window.__afkMatWh, mw = M && M.on && M.on() ? M : null; return FATE_IDS.filter(function (id) { return invCnt(id) > 0 || (mw && mw.wh(id) > 0); }).length; };   // 11-25 Ping：倉庫裡的也算
-  var pickW = function (arr) { var tot = 0; arr.forEach(function (x) { tot += x[1]; }); var r = Math.random() * tot; for (var i = 0; i < arr.length; i++) { r -= arr[i][1]; if (r < 0) return arr[i][0]; } return arr[arr.length - 1][0]; };
-  var addDia = function (n) { try { if (typeof window.pandoraAdjustSharedDiamonds === 'function') return !!(window.pandoraAdjustSharedDiamonds(n) || {}).ok; } catch (e) {} return false; };
+  }finally{__P.x(__pi)}});
+  var fateHave = function () {var __pi=__P.e(5692);try{ var M = window.__afkMatWh, mw = M && M.on && M.on() ? M : null; return FATE_IDS.filter(function (id) {var __pi=__P.e(5691);try{ return invCnt(id) > 0 || (mw && mw.wh(id) > 0); }finally{__P.x(__pi)}}).length; }finally{__P.x(__pi)}};   // 11-25 Ping：倉庫裡的也算
+  var pickW = function (arr) {var __pi=__P.e(5693);try{ var tot = 0; arr.forEach(function (x) { tot += x[1]; }); var r = Math.random() * tot; for (var i = 0; i < arr.length; i++) { r -= arr[i][1]; if (r < 0) return arr[i][0]; } return arr[arr.length - 1][0]; }finally{__P.x(__pi)}};
+  var addDia = function (n) {var __pi=__P.e(5694);try{ try { if (typeof window.pandoraAdjustSharedDiamonds === 'function') return !!(window.pandoraAdjustSharedDiamonds(n) || {}).ok; } catch (e) {} return false; }finally{__P.x(__pi)}};
   // （舊規格的 1% 昇華支配遺物已依 2026-10-21 新規格移除；relicBases/randomAscRelic 保留給測試與日後使用）
-  var relicBases = function () {
-    return Object.keys(DB.items).filter(function (id) {
+  var relicBases = function () {var __pi=__P.e(5696);try{
+    return Object.keys(DB.items).filter(function (id) {var __pi=__P.e(5695);try{
       var d = DB.items[id];
       return d && typeof isRelic === 'function' && isRelic(d) && !d.relicPlus && !d.isArrow && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0;
-    });
-  };
-  var randomAscRelic = function () {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var randomAscRelic = function () {var __pi=__P.e(5697);try{
     var RP = window.__afkRelicPlus; if (!RP) return null;
     var bases = relicBases();
     for (var tries = 0; tries < 20 && bases.length; tries++) {
@@ -413,10 +413,10 @@
       if (RP.ensure(id)) return id;
     }
     return null;
-  };
+  }finally{__P.x(__pi)}};
   // 11-16（Ping）：打太快會沒掉東西 → 頭目出場就先骰好掉落（m._dsLoot），倒下時照單發；
   //   不管頭目是從哪條路倒下（別的模組先標了 _dead、同一刻多段傷害、離場前才發現死了），都會補發一次
-  var rollLoot = function () {
+  var rollLoot = function () {var __pi=__P.e(5698);try{
     var L = [];
     L.push(['item', TS[Math.floor(Math.random() * TS.length)], 1]);
     L.push(['dia', 5000]);
@@ -424,41 +424,41 @@
     if (Math.random() < 0.5) { for (var q = 0; q < 3; q++) L.push(['item', pickW(MATS), 1]); }
     if (Math.random() < 0.0001) L.push(['item', 'afk_card_pick', 1]);
     return L;
-  };
-  var payLoot = function (m) {
+  }finally{__P.x(__pi)}};
+  var payLoot = function (m) {var __pi=__P.e(5700);try{
     if (!m || !m._dreamStar || m._dsPaid || m._dsBlast) return false;
     m._dsPaid = true;
     var info = (typeof _lootMobInfo !== 'undefined') ? _lootMobInfo : null;
     try { _lootMobInfo = { n: NAME, lv: m.lv, boss: true }; } catch (e) {}
     try {
       var got = [];
-      (m._dsLoot || rollLoot()).forEach(function (x) {
+      (m._dsLoot || rollLoot()).forEach(function (x) {var __pi=__P.e(5699);try{
         if (x[0] === 'dia') { if (addDia(x[1])) got.push('龍之鑽石 ' + x[1]); return; }
         if (DB.items[x[1]]) { gainItem(x[1], x[2]); got.push(DB.items[x[1]].n); }
-      });
+      }finally{__P.x(__pi)}});
       sys('<span class="font-bold" style="color:#c084fc;">' + NAME + ' 化作星屑散去。</span>' + (got.length ? '<span class="text-fuchsia-200">它遺下了：' + got.join('、') + '</span>' : '<span class="text-slate-400">夢境什麼也沒有留下。</span>'));
     } catch (e) { console.warn('[AFK-dreamstar] 掉落', e); }
     finally { try { _lootMobInfo = info; } catch (e) {} }
     return true;
-  };
-  var deadBoss = function (m) { return !!(m && m._dreamStar && !m._dsBlast && (m._dead || !(m.curHp > 0))); };
-  var finish = function () {
+  }finally{__P.x(__pi)}};
+  var deadBoss = function (m) {var __pi=__P.e(5701);try{ return !!(m && m._dreamStar && !m._dsBlast && (m._dead || !(m.curHp > 0))); }finally{__P.x(__pi)}};
+  var finish = function () {var __pi=__P.e(5703);try{
     if (S()._dsOver) return;
     S()._dsOver = true;
     // 跟四龍副本一樣：打倒一隻頭目就結束，回到時空裂痕入口（擊殺流程跑完再走，避免在怪物迴圈中途換圖）
-    setTimeout(function () {
+    setTimeout(function () {var __pi=__P.e(5702);try{
       try {
         if (!S().dreamStar || !S().riftRun) return;
         riftEndRun(); setMapSelectors('town_rift'); changeMap(true); saveGame();
       } catch (e) { console.warn('[AFK-dreamstar] 離開', e); }
-    }, 300);
-  };
-  var sweepDead = function () {   // 補發：場上有已經倒下但還沒發掉落的試煉頭目
+    }finally{__P.x(__pi)}}, 300);
+  }finally{__P.x(__pi)}};
+  var sweepDead = function () {var __pi=__P.e(5705);try{   // 補發：場上有已經倒下但還沒發掉落的試煉頭目
     if (!on() || typeof mapState === 'undefined' || !mapState.mobs) return;
-    mapState.mobs.concat(dsBoss ? [dsBoss] : []).forEach(function (m) { if (deadBoss(m) && !m._dsPaid && m._dsDeadSeen) { if (payLoot(m)) finish(); } else if (deadBoss(m)) m._dsDeadSeen = true; });
-  };
+    mapState.mobs.concat(dsBoss ? [dsBoss] : []).forEach(function (m) {var __pi=__P.e(5704);try{ if (deadBoss(m) && !m._dsPaid && m._dsDeadSeen) { if (payLoot(m)) finish(); } else if (deadBoss(m)) m._dsDeadSeen = true; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   var oKill = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(5706);try{
     var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
     if (!m || !m._dreamStar) return oKill.apply(this, arguments);
     m._afkDreamPaid = true;                // 單機版不吃席琳夢域鏡的額外掉落
@@ -470,29 +470,29 @@
     finally { window.gainItem = gI; if (typeof aC === 'function') window.acquireCard = aC; }
     if (deadBoss(m) && payLoot(m)) finish();
     return r;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.tick === 'function') {
     var oTickL = window.tick;
-    window.tick = function () { var r = oTickL.apply(this, arguments); try { sweepDead(); } catch (e) {} return r; };
+    window.tick = function () {var __pi=__P.e(5707);try{ var r = oTickL.apply(this, arguments); try { sweepDead(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
   // ── 離開：不記排名、不給裂痕獎勵 ──
   var oRecord = window.riftRecord;
-  if (typeof oRecord === 'function') window.riftRecord = function () { if (S().dreamStar) return; return oRecord.apply(this, arguments); };
+  if (typeof oRecord === 'function') window.riftRecord = function () {var __pi=__P.e(5708);try{ if (S().dreamStar) return; return oRecord.apply(this, arguments); }finally{__P.x(__pi)}};
   var oEnd = window.riftEndRun;
-  window.riftEndRun = function () {
+  window.riftEndRun = function () {var __pi=__P.e(5709);try{
     var ds = !!(S().dreamStar && S().riftRun);
     if (ds) { try { (mapState.mobs || []).concat(dsBoss ? [dsBoss] : []).forEach(function (m) { if (deadBoss(m)) payLoot(m); }); } catch (e) {} dsBoss = null; }
     var keep = player.riftRewardMs;
     var r = oEnd.apply(this, arguments);
     if (ds) { player.riftRewardMs = keep; S().dreamStar = false; S()._dsOver = false; sys('<span class="text-fuchsia-300">你自夢境中醒轉，離開了暗夢星迴。</span>'); }
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 入口：單人 1000 顆龜裂之核；多人要境滅亡域鑰匙（連線尚未製作）──
   var SOLO_CORES = 1000;
-  window.enterDreamStar = function (mode) {
+  window.enterDreamStar = function (mode) {var __pi=__P.e(5711);try{
     if (!dsOn) return;
     if (mode === 'multi') { sys('<span class="text-amber-300">境滅亡域的門扉尚未開啟（多人模式尚未開放），目前只能獨自入夢。</span>'); return; }
     if ((player.lv || 1) < 40) { sys('<span class="text-red-400">你的力量尚淺（需 Lv40），夢境拒你於門外。</span>'); return; }
@@ -502,7 +502,7 @@
     if (have < SOLO_CORES) { sys('<span class="text-red-400">入夢需要 ' + SOLO_CORES + ' 顆龜裂之核（你只有 ' + have + ' 顆）。</span>'); return; }
     // 進場提醒（玩家 2026-10-27）：聖結界只有魔法相消術能破；身上沒有相消術卷軸、隊伍裡也沒人會相消術 → 頭目幾乎一直無敵
     if (player.sherineDream && mode !== 'force' && invCnt('afk_cancel_scroll') < 1) {
-      var canCancel = [player].concat(GiranPartyView.combatAllies()).some(function (a) { return a && !a._downed && (a.skills || []).indexOf('sk_cancel') >= 0; });
+      var canCancel = [player].concat(GiranPartyView.combatAllies()).some(function (a) {var __pi=__P.e(5710);try{ return a && !a._downed && (a.skills || []).indexOf('sk_cancel') >= 0; }finally{__P.x(__pi)}});
       if (!canCancel) {
         var msg = '你身上沒有「相消術卷軸」，隊伍裡也沒有人會「魔法相消術」。\n\n星迴試煉的頭目每 30 秒張開聖結界，只有魔法相消術能破——沒有的話它幾乎一直無敵，十五分鐘內打不倒。\n\n相消術卷軸：燃柳村「哈瑪大師」販售，每張 10 顆龍之鑽石，帶在身上會自動使用（一場約 30 張）。';
         if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '星迴試煉：缺少魔法相消術', message: msg, okText: '仍要進入', cancelText: '先去準備', onOk: function () { window.enterDreamStar('force'); } });
@@ -518,10 +518,10 @@
       if (!S().riftRun) { S().dreamStar = false; p.inv = snap; snap.forEach(function (x, j2) { if (x) x.cnt = cnts[j2]; }); }
     }
     if (S().dreamStar) sys('<span class="font-bold" style="color:#c084fc;">' + SOLO_CORES + ' 顆龜裂之核在掌中碎裂，你沉入暗夢星迴。夢境者的投影已在等候——十五分鐘內未能擊倒，它將與夢境一同崩毀。</span>');
-  };
-  var hasAllTS = function () { return TS.every(function (id) { return invCnt(id) > 0; }); };
+  }finally{__P.x(__pi)}};
+  var hasAllTS = function () {var __pi=__P.e(5712);try{ return TS.every(function (id) { return invCnt(id) > 0; }); }finally{__P.x(__pi)}};
   // 冥王域＝輪迴轉生：集齊六種時空材料、Lv100 才能進入；進去後輪迴開始 → 等級回 1、回到說話之島（轉生內容見 afk-rebirth.js）
-  window.enterHades = function () {
+  window.enterHades = function () {var __pi=__P.e(5714);try{
     if (!hadesOn) { sys('<span class="text-slate-300">冥王域（外掛開關）目前關閉。</span>'); return; }
     if (!hasAllTS()) { sys('<span class="text-red-400">六種時空材料未齊，冥王域的大門紋絲不動。</span>'); return; }
     if (player.rebirth > 0) {
@@ -531,28 +531,28 @@
     }
     if ((player.lv || 1) < 100) { sys('<span class="text-red-400">冥王域只接納 Lv100 的靈魂（你目前 Lv' + (player.lv || 1) + '）。</span>'); return; }
     if (S().riftRun) { sys('<span class="text-amber-300">你仍身在時空裂痕之中，先離開才能走向冥王域。</span>'); return; }
-    var go = function () {
+    var go = function () {var __pi=__P.e(5713);try{
       player.hadesUnlocked = true;
       var r = (typeof window.doRebirth === 'function') ? window.doRebirth(true) : { ok: false, msg: '輪迴轉生未啟用。' };
       if (!r || !r.ok) { sys('<span class="text-red-400">' + ((r && r.msg) || '輪迴失敗') + '</span>'); return; }
       sys('<span class="font-bold" style="color:#fda4af;">冥王域吞沒了你半生的修為。黑暗退去時，你在說話之島的海風中重新睜開雙眼。</span>');
       try { setMapSelectors('town_talking'); changeMap(true); } catch (e) {}
       try { saveGame(); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     var msg = '⚰️ 輪迴開始\n\n進入冥王域就會輪迴轉生：等級回到 1、經驗歸零，並傳送回說話之島。\n屬性、技能、裝備、背包都保留（Lv50～100 的 51 點升級點數收回，練回來再拿）；換來屬性上限 200、裝備不限職業、面板能力 +50。\n每個角色只能輪迴一次，確定要進入嗎？';
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '⚰️ 輪迴開始', message: msg, okText: '進入冥王域', cancelText: '取消', danger: true, onOk: go });
     else if (confirm(msg)) go();
-  };
+  }finally{__P.x(__pi)}};
   window.unlockHades = window.enterHades;   // 舊名稱相容
   if (typeof window.renderRiftEntrance === 'function') {
     var oEnt = window.renderRiftEntrance;
-    window.renderRiftEntrance = function (container) {
+    window.renderRiftEntrance = function (container) {var __pi=__P.e(5716);try{
       var r = oEnt.apply(this, arguments);
       try {
         var box = container && container.querySelector('button[onclick="enterRift()"]');
         if (box && !container.querySelector('#afk-ds-box')) {
           var cores = coreCnt(), keys = invCnt('afk_abyss_key');
-          var MWx = window.__afkMatWh, tsHave = TS.filter(function (id) { return invCnt(id) > 0 || !!(MWx && MWx.on() && MWx.wh(id) > 0); }).length;   // 倉庫裡的也算（按冥王域時 afk-hadesinfo 先拿進背包）
+          var MWx = window.__afkMatWh, tsHave = TS.filter(function (id) {var __pi=__P.e(5715);try{ return invCnt(id) > 0 || !!(MWx && MWx.on() && MWx.wh(id) > 0); }finally{__P.x(__pi)}}).length;   // 倉庫裡的也算（按冥王域時 afk-hadesinfo 先拿進背包）
           var fbOk = true; try { var FBB = window.__afkFinalBoss, fr = FBB && FBB.rec ? FBB.rec() : null; if (FBB && FBB.rec) fbOk = !!(fr && !fr.pending); } catch (e) {}   // 2026-10-30 QA：沒挑戰過席琳不能輪迴（afk-finalboss 會擋），按鈕先寫出來
           var dsHtml = ('<button id="afk-ds-btn" onclick="enterDreamStar()" class="btn w-full py-4 text-xl font-bold ' + (cores >= SOLO_CORES ? 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-500' : 'bg-slate-700 border-slate-500 opacity-70') + ' border text-white shadow-lg">🌌 暗夢星迴・單人（龜裂之核 ' + cores.toLocaleString() + '／' + SOLO_CORES + '）</button>'
             + '<button id="afk-ds-multi" onclick="enterDreamStar(\'multi\')" class="btn w-full py-2 font-bold bg-slate-800 border border-slate-600 text-slate-300">👥 暗夢星迴・多人（境滅亡域鑰匙 ' + keys + '）— 尚未開放</button>'
@@ -566,28 +566,28 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 顯示名稱：畫面上改成「裂縫夢境者投影」，並標示聖結界 ──
   if (typeof window._renderMobsImpl === 'function') {
     var oRender = window._renderMobsImpl;
-    window._renderMobsImpl = function () {
+    window._renderMobsImpl = function () {var __pi=__P.e(5718);try{
       var r = oRender.apply(this, arguments);
       try {
-        (mapState.mobs || []).forEach(function (m) {
+        (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(5717);try{
           if (!m || !m._dsName) return;
           var nmEl = document.querySelector('.mob-target[data-uid="' + m.uid + '"] .mob-name');
           if (!nmEl) return;
           var tg = nmEl.previousElementSibling;
           if (!tg || !tg.classList.contains('afk-ds-tag')) { tg = document.createElement('div'); tg.className = 'afk-ds-tag text-[11px] font-bold text-center'; tg.style.color = '#c084fc'; nmEl.parentNode.insertBefore(tg, nmEl); }
           tg.textContent = m._dsName + (holy(m) ? '【聖結界】' : '');
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   window.__afkDreamStar = { coreCnt: coreCnt, FATE_IDS: FATE_IDS, fateHave: function () { return fateHave(); }, on: on, pool: pool, randomAscRelic: randomAscRelic, timeline: timeline, NAME: NAME };
   console.log('[AFK-dreamstar] 已啟用：暗夢星迴（單機版）');
-})();
+}finally{__P.x(__pi)}})();

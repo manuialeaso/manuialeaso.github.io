@@ -1,12 +1,12 @@
-(function(){
-  'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());(function(){
+  'use strict';var __pi=__P.e(64);try{
   const format=/^[A-HJKMNP-Z2-9]{8}$/;
   const normalize=code=>String(code||'').toUpperCase().replace(/[\s-]/g,'');
   const excluded=new Set(['afk_hb_id','afk_mkt_jr','afk_mkt_done','afk_clock_v1','fb5_active_role_sessions_v1','lineage_growth_transaction_backup_v1','lineage_admin_receipts_v1']);
-  function forCode(keys) {
+  function forCode(keys) {var __pi=__P.e(62);try{
     return Object.fromEntries(Object.entries(keys).filter(([k])=>!excluded.has(k)&&!k.startsWith('afk_diag_')));
-  }
-  function receive(pack,storage) {
+  }finally{__P.x(__pi)}}
+  function receive(pack,storage) {var __pi=__P.e(63);try{
     if(!pack?.keys||Array.isArray(pack.keys)||typeof pack.keys!=='object'||(pack.keyCount!=null&&Object.keys(pack.keys).length!==pack.keyCount))throw Error('轉移存檔不完整');
     const keys=forCode(pack.keys);
     for(const name of ['afk_hb_id','afk_mkt_jr','afk_mkt_done']){
@@ -14,7 +14,7 @@
       if(existing!==null)keys[name]=existing;
     }
     return {...pack,keyCount:Object.keys(keys).length,keys};
-  }
+  }finally{__P.x(__pi)}}
   async function error(res) {
     const data=await res.json().catch(()=>({}));
     return Object.assign(new Error(data.error||'連線服務回應 '+res.status),{status:res.status});
@@ -52,4 +52,4 @@
     return unpackText(res);
   }
   window.LineageTransfer=Object.freeze({put,get,identityHeaders,packBody,unpackText,error,normalize,valid:code=>format.test(normalize(code)),forCode,receive});
-})();
+}finally{__P.x(__pi)}})();

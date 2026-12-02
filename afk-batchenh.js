@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-batchenh.js — 同款批次強化
  *
  * 玩家在背包點一件武器／防具／飾品，物品視窗多一顆「同款批次強化」：
@@ -27,7 +27,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-batchenh.js">（排在 afk-ui 之後）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6626);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -35,35 +35,35 @@
       desc: '物品視窗可把背包裡同款裝備一次強化多件'
     });
   }
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('batchenh'); }
+  function on() {var __pi=__P.e(6582);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('batchenh'); }finally{__P.x(__pi)}}
 
   var MUTE = ['logSys', 'calcStats', 'renderTabs', 'saveGame', 'closeModal'];
   var EDGE = '#765036', GOLD = '#e8c48a', INK = '#ddd8d2', SUB = '#b3aa9e';
 
   // ── 資料判斷 ────────────────────────────────────────────────
-  function plain(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function plain(html) {var __pi=__P.e(6583);try{ return String(html == null ? '' : html).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }finally{__P.x(__pi)}}
+  function esc(s) {var __pi=__P.e(6584);try{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }finally{__P.x(__pi)}}
   function enOf(it) { return Number(it && it.en) || 0; }
-  function fmtEn(en) { return en < 0 ? String(en) : '+' + en; }
-  function busy() { return typeof state !== 'undefined' && state && state.ff; }
+  function fmtEn(en) {var __pi=__P.e(6585);try{ return en < 0 ? String(en) : '+' + en; }finally{__P.x(__pi)}}
+  function busy() {var __pi=__P.e(6586);try{ return typeof state !== 'undefined' && state && state.ff; }finally{__P.x(__pi)}}
 
   // 卷軸 id（與核心 showEnhanceOptions / _quickEnhanceUnit 同一套；飾品沒有祝福卷）
-  function scrollIds(d) {
+  function scrollIds(d) {var __pi=__P.e(6587);try{
     if (d.type === 'wpn') return { norm: 'scroll_weapon', bless: 'scroll_weapon_b' };
     if (d.type === 'arm') return { norm: 'scroll_armor', bless: 'scroll_armor_b' };
     if (d.type === 'acc') return { norm: 'scroll_acc', bless: null };
     return null;
-  }
-  function scrollCnt(id) {
+  }finally{__P.x(__pi)}}
+  function scrollCnt(id) {var __pi=__P.e(6588);try{
     if (!id) return 0;
     var n = 0;
     player.inv.forEach(function (i) { if (i.id === id) n += (i.cnt || 0); });
     return n;
-  }
-  function scrollStack(id) { return player.inv.find(function (i) { return i.id === id && (i.cnt || 0) > 0; }) || null; }
+  }finally{__P.x(__pi)}}
+  function scrollStack(id) {var __pi=__P.e(6590);try{ return player.inv.find(function (i) {var __pi=__P.e(6589);try{ return i.id === id && (i.cnt || 0) > 0; }finally{__P.x(__pi)}}) || null; }finally{__P.x(__pi)}}
 
   // 這件能不能被批次強化（不看鎖定——鎖定在分組時另外排除，讓點到鎖定件也能處理其他同款）
-  function enhanceable(it, d) {
+  function enhanceable(it, d) {var __pi=__P.e(6591);try{
     if (!it || !d) return false;
     if (d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc') return false;
     if (d.isArrow || d.noEnhance || d.afkZomg) return false;
@@ -73,28 +73,28 @@
       if (!_qeCanSelect(d, Object.assign({}, it, { lock: false }), t)) return false;
     }
     return true;
-  }
-  function groupKey(it) {
+  }finally{__P.x(__pi)}}
+  function groupKey(it) {var __pi=__P.e(6592);try{
     var nm = '';
     try { nm = getItemFullName(Object.assign({}, it, { cnt: 1 })); } catch (e) { nm = ''; }   // 名稱尾巴的 (數量) 不入鍵
     return it.id + '|' + enOf(it) + '|' + nm;
-  }
+  }finally{__P.x(__pi)}}
   // 同款群組：{ item, d, key, entries[], count, en, cap, safe, ids }
-  function groupOf(uidOrItem) {
+  function groupOf(uidOrItem) {var __pi=__P.e(6594);try{
     var it = typeof uidOrItem === 'object' ? uidOrItem : player.inv.find(function (i) { return i.uid === uidOrItem; });
     if (!it || player.inv.indexOf(it) < 0) return null;   // 只處理背包裡的（身上裝備不在 inv）
     var d = DB.items[it.id];
     if (!enhanceable(it, d)) return null;
     var key = groupKey(it);
-    var entries = player.inv.filter(function (i) { return !i.lock && i.id === it.id && enhanceable(i, d) && groupKey(i) === key; });
+    var entries = player.inv.filter(function (i) {var __pi=__P.e(6593);try{ return !i.lock && i.id === it.id && enhanceable(i, d) && groupKey(i) === key; }finally{__P.x(__pi)}});
     var count = 0;
     entries.forEach(function (e) { count += (e.cnt || 1); });
     return { item: it, d: d, key: key, entries: entries, count: count, en: enOf(it),
              cap: enhanceCap(d), safe: d.safe || 0, ids: scrollIds(d) };
-  }
+  }finally{__P.x(__pi)}}
 
   // 規劃：數量/卷軸/方式 正規化 + 摘要數字（不擲骰）
-  function plan(g, opt) {
+  function plan(g, opt) {var __pi=__P.e(6595);try{
     opt = opt || {};
     var n = Math.max(1, Math.min(g.count, Math.floor(Number(opt.n) || g.count)));
     var bless = !!(opt.bless && g.ids.bless && DB.items[g.ids.bless]);
@@ -108,10 +108,10 @@
     var extra = g.d.type === 'wpn' && (mode === 'one' ? g.en : target - 1) >= 9;   // 核心：武器 +9 起有 1/6「沒變化」（卷軸照扣）
     return { n: n, bless: bless, sid: sid, mode: mode, target: target, need: need, have: have, risky: risky, extra: extra,
              atCap: g.en >= g.cap };
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 執行（核心 doEnhance × N）──────────────────────────────
-  function run(uidOrItem, opt) {
+  function run(uidOrItem, opt) {var __pi=__P.e(6598);try{
     var res = { ok: false };
     if (!on()) { res.error = '同款批次強化已關閉。'; return res; }
     if (typeof player === 'undefined' || !player || !player.cls || !Array.isArray(player.inv)) { res.error = '尚未載入角色。'; return res; }
@@ -188,20 +188,20 @@
     // 存活件：清掉變動件的廢品標記 → 併回同簽章堆疊（核心 invMergeBack）
     var dist = {};
     var survivors = [];
-    done.forEach(function (u) {
+    done.forEach(function (u) {var __pi=__P.e(6596);try{
       var it = player.inv.find(function (i) { return i.uid === u; });
       if (!it) return;
       var en = enOf(it);
       if (en !== startEn) { it.junk = false; delete it.junkSince; delete it._autoSellQty; delete it._ruleJunk; }
       if (touched[u]) dist[en] = (dist[en] || 0) + 1;
       survivors.push(it);
-    });
-    survivors.forEach(function (it) {
+    }finally{__P.x(__pi)}});
+    survivors.forEach(function (it) {var __pi=__P.e(6597);try{
       var idx = player.inv.indexOf(it);
       if (idx < 0) return;
       player.inv.splice(idx, 1);
       try { if (!invMergeBack(it)) player.inv.push(it); } catch (e) { player.inv.push(it); }
-    });
+    }finally{__P.x(__pi)}});
 
     try { calcStats(); } catch (e) {}
     try { renderTabs(true); } catch (e) {}
@@ -223,12 +223,12 @@
         + (stop ? '<span class="text-amber-300"> 中止：' + esc(stop) + '</span>' : ''));
     } catch (e) {}
     return res;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 介面 ────────────────────────────────────────────────────
   var modal = null, card = null, layer = null, CUR = null;
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(6599);try{
     if (document.getElementById('afk-be-css')) return;
     var PANEL = 'linear-gradient(180deg,var(--lineage-panel,#302f39) 0%,#2a2933 55%,var(--lineage-panel-deep,#24232b) 100%)';
     var BTN = 'linear-gradient(180deg,#332c2c 0%,#211e22 55%,#17161a 100%)';
@@ -274,34 +274,34 @@
       '.afk-be-open{border-color:' + EDGE + '!important;background:linear-gradient(180deg,#493a34 0%,#2c2527 58%,#1b181c 100%)!important;color:' + GOLD + '!important;}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
-  }
-  function build() {
+  }finally{__P.x(__pi)}}
+  function build() {var __pi=__P.e(6601);try{
     injectCss();
     modal = document.createElement('div');
     modal.id = 'afk-be-modal';
     modal.innerHTML = '<div id="afk-be-card"></div>';
     document.body.appendChild(modal);
     card = modal.querySelector('#afk-be-card');
-    modal.addEventListener('click', function (e) { if (e.target === modal && CUR && CUR.view !== 'running') close(); });
-  }
-  function show() {
+    modal.addEventListener('click', function (e) {var __pi=__P.e(6600);try{ if (e.target === modal && CUR && CUR.view !== 'running') close(); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function show() {var __pi=__P.e(6602);try{
     if (!modal) build();
     if (!modal.classList.contains('open')) {
       modal.classList.add('open');
       layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(hide) : null;   // 返回鍵 / ESC 關閉
     }
-  }
-  function hide() { if (modal) modal.classList.remove('open'); layer = null; CUR = null; }
-  function close() { if (layer && window.AFK_UI && AFK_UI.closeLayer) AFK_UI.closeLayer(layer); else hide(); }
+  }finally{__P.x(__pi)}}
+  function hide() {var __pi=__P.e(6603);try{ if (modal) modal.classList.remove('open'); layer = null; CUR = null; }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(6604);try{ if (layer && window.AFK_UI && AFK_UI.closeLayer) AFK_UI.closeLayer(layer); else hide(); }finally{__P.x(__pi)}}
 
-  function itemHead(g, cntText) {
+  function itemHead(g, cntText) {var __pi=__P.e(6605);try{
     var icon = '';
     try { icon = '<img src="' + getIconUrl(g.d) + '" onerror="this.style.display=\'none\'">'; } catch (e) {}
     var nm = getItemFullName(Object.assign({}, g.item, { cnt: 1 }));
     return '<div class="afk-be-item">' + icon + '<span class="nm">' + nm + '</span><span class="ct">' + cntText + '</span></div>';
-  }
+  }finally{__P.x(__pi)}}
 
-  function renderSetup() {
+  function renderSetup() {var __pi=__P.e(6613);try{
     var g = groupOf(CUR.uid);
     if (!g) { close(); return; }
     var o = CUR.opt;
@@ -329,21 +329,21 @@
     card.innerHTML = h;
 
     var nR = card.querySelector('#afk-be-n-r'), nI = card.querySelector('#afk-be-n');
-    var setN = function (v, from) {
+    var setN = function (v, from) {var __pi=__P.e(6606);try{
       v = Math.max(1, Math.min(g.count, Math.floor(Number(v) || 1)));
       o.n = v; if (from !== nR) nR.value = v; if (from !== nI) nI.value = v;
       card.querySelector('.afk-be-sum').innerHTML = sumHTML(g, plan(g, o));
-    };
+    }finally{__P.x(__pi)}};
     nR.addEventListener('input', function () { setN(nR.value, nR); });
     nI.addEventListener('change', function () { setN(nI.value, nI); });
-    card.querySelectorAll('[data-bless]').forEach(function (b) { b.addEventListener('click', function () { o.bless = b.getAttribute('data-bless') === '1'; renderSetup(); }); });
-    card.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { o.mode = b.getAttribute('data-mode'); renderSetup(); }); });
-    card.querySelector('#afk-be-t').addEventListener('change', function () { o.target = Number(this.value); renderSetup(); });
+    card.querySelectorAll('[data-bless]').forEach(function (b) {var __pi=__P.e(6608);try{ b.addEventListener('click', function () {var __pi=__P.e(6607);try{ o.bless = b.getAttribute('data-bless') === '1'; renderSetup(); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+    card.querySelectorAll('[data-mode]').forEach(function (b) {var __pi=__P.e(6610);try{ b.addEventListener('click', function () {var __pi=__P.e(6609);try{ o.mode = b.getAttribute('data-mode'); renderSetup(); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+    card.querySelector('#afk-be-t').addEventListener('change', function () {var __pi=__P.e(6611);try{ o.target = Number(this.value); renderSetup(); }finally{__P.x(__pi)}});
     card.querySelector('[data-act="cancel"]').addEventListener('click', close);
-    card.querySelector('[data-act="next"]').addEventListener('click', function () { CUR.view = 'confirm'; renderConfirm(); });
-  }
+    card.querySelector('[data-act="next"]').addEventListener('click', function () {var __pi=__P.e(6612);try{ CUR.view = 'confirm'; renderConfirm(); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function sumHTML(g, p) {
+  function sumHTML(g, p) {var __pi=__P.e(6614);try{
     var sn = DB.items[p.sid].n;
     var s = '強化 <b>' + p.n + '</b> 件，' + (p.mode === 'one' ? '每件一張 → ' + fmtEn(g.en + 1) + (p.bless ? ' 起' : '') : '逐件衝到 <b>' + fmtEn(p.target) + '</b>') + '<br>'
       + sn + '：需要' + (p.mode === 'one' ? ' ' : '最多 ') + '<b>' + p.need + '</b> 張，持有 <b' + (p.have < p.need ? ' class="bad"' : '') + '>' + p.have + '</b> 張';
@@ -354,9 +354,9 @@
       ? '<span class="bad">超過安定值 ' + fmtEn(g.safe) + '，失敗的裝備會消失。</span>'
       : '<span class="good">都在安定值 ' + fmtEn(g.safe) + ' 內，必定成功。</span>');
     return s;
-  }
+  }finally{__P.x(__pi)}}
 
-  function renderConfirm() {
+  function renderConfirm() {var __pi=__P.e(6616);try{
     var g = groupOf(CUR.uid);
     if (!g) { close(); return; }
     var p = plan(g, CUR.opt);
@@ -366,17 +366,17 @@
       + '<button type="button" class="afk-be-btn ' + (p.risky ? 'danger' : 'go') + '" data-act="go">開始強化</button></div>';
     card.innerHTML = h;
     card.querySelector('[data-act="back"]').addEventListener('click', function () { CUR.view = 'setup'; renderSetup(); });
-    card.querySelector('[data-act="go"]').addEventListener('click', function () {
+    card.querySelector('[data-act="go"]').addEventListener('click', function () {var __pi=__P.e(6615);try{
       if (busy()) { renderError('離線補跑中，請等補跑結束再強化。'); return; }
       CUR.view = 'running';
       var r = run(CUR.uid, CUR.opt);
       if (!r.ok) { renderError(r.error); return; }
       CUR.view = 'result';
       renderResult(r);
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function renderResult(r) {
+  function renderResult(r) {var __pi=__P.e(6617);try{
     var h = '<h3>強化結果</h3><div id="afk-be-body">'
       + '<div class="afk-be-item"><span class="nm">' + esc(r.name) + '</span><span class="ct">× ' + r.processed + '</span></div>'
       + '<div class="afk-be-res">'
@@ -395,14 +395,14 @@
       + '<div class="afk-be-btns"><button type="button" class="afk-be-btn go" data-act="ok">關閉</button></div>';
     card.innerHTML = h;
     card.querySelector('[data-act="ok"]').addEventListener('click', close);
-  }
-  function renderError(msg) {
+  }finally{__P.x(__pi)}}
+  function renderError(msg) {var __pi=__P.e(6618);try{
     card.innerHTML = '<h3>同款批次強化</h3><div id="afk-be-body"><div class="afk-be-sum"><span class="bad">' + esc(msg) + '</span></div></div>'
       + '<div class="afk-be-btns"><button type="button" class="afk-be-btn" data-act="ok">關閉</button></div>';
     card.querySelector('[data-act="ok"]').addEventListener('click', close);
-  }
+  }finally{__P.x(__pi)}}
 
-  function open(uid0, opt) {
+  function open(uid0, opt) {var __pi=__P.e(6620);try{
     if (!on()) return false;
     if (busy()) { try { logSys('<span class="text-amber-300">離線補跑中，請等補跑結束再強化。</span>'); } catch (e) {} return false; }
     var g = groupOf(uid0);
@@ -411,28 +411,28 @@
     CUR = { uid: g.item.uid, view: 'setup', opt: Object.assign({ n: g.count, bless: false, mode: 'one', target: Math.max(g.safe, g.en + 1) }, opt || {}) };
     // 玩家 11-11 15:29：手機版關物品視窗時，介面會在下一刻收掉它的「返回」層，連帶把剛開的批次強化視窗一起關掉 → 等它收完再開
     var cur0 = CUR;
-    setTimeout(function () { if (CUR !== cur0) return; show(); renderSetup(); }, 30);
+    setTimeout(function () {var __pi=__P.e(6619);try{ if (CUR !== cur0) return; show(); renderSetup(); }finally{__P.x(__pi)}}, 30);
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_BATCHENH = {
-    group: function (u) { var g = groupOf(u); return g ? { key: g.key, count: g.count, en: g.en, safe: g.safe, cap: g.cap, uids: g.entries.map(function (e) { return e.uid; }) } : null; },
-    plan: function (u, opt) { var g = groupOf(u); return g ? plan(g, opt) : null; },
+    group: function (u) {var __pi=__P.e(6621);try{ var g = groupOf(u); return g ? { key: g.key, count: g.count, en: g.en, safe: g.safe, cap: g.cap, uids: g.entries.map(function (e) { return e.uid; }) } : null; }finally{__P.x(__pi)}},
+    plan: function (u, opt) {var __pi=__P.e(6622);try{ var g = groupOf(u); return g ? plan(g, opt) : null; }finally{__P.x(__pi)}},
     run: run,     // 不開 UI 直接跑：run(uid, {n, bless, mode:'one'|'target', target}) → 結果物件
     open: open,
     close: close
   };
 
   // ── 入口：物品視窗加按鈕 ─────────────────────────────────────
-  function init() {
+  function init() {var __pi=__P.e(6625);try{
     var missing = ['openModal', 'doEnhance', 'getItemFullName', 'enhanceCap', 'invMergeBack', 'logSys', 'saveGame', 'calcStats', 'renderTabs', 'closeModal', 'uid']
-      .filter(function (n) { return typeof window[n] !== 'function'; });
+      .filter(function (n) {var __pi=__P.e(6623);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length) {
       console.warn('[AFK-batchenh] 缺少核心函式（' + missing.join(',') + '），同款批次強化停用。');
       return;
     }
     var orig = window.openModal;
-    window.openModal = function (item, isEq, slot) {
+    window.openModal = function (item, isEq, slot) {var __pi=__P.e(6624);try{
       var r = orig.apply(this, arguments);
       try {
         if (!on() || isEq || !item || busy()) return r;
@@ -447,10 +447,10 @@
         else act.insertAdjacentHTML('beforeend', html);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-batchenh] hooks OK — 同款批次強化就緒。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

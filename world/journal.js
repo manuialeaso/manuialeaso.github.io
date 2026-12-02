@@ -1,22 +1,22 @@
-'use strict';
-window.GiranJournal=(()=>{
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+window.GiranJournal=(()=>{var __pi=__P.e(20342);try{
   const key='lineage_giran_journal_v1',queue=[];
   const sinks=new Map([['combat-log','戰鬥'],['sys-log','系統'],['exp-log','經驗']]);
   const limits={'戰鬥':400,'系統':600,'掉寶':400,'經驗':400};
   let flushScheduled=false,writeError='',listener=null;
   const template=document.createElement('template');
-  function add(entry){queue.push(entry);if(listener)listener(entry);}
+  function add(entry){var __pi=__P.e(20320);try{queue.push(entry);if(listener)listener(entry);}finally{__P.x(__pi)}}
   // Keep text searchable and store only the offsets where the native ink changes.
   // [offset, classes, optional color] opens a span and [offset] closes it.
   const inkClass=/^(?:text-(?:(?:slate|gray|red|rose|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink)-(?:50|[1-9]00|950)(?:\/\d{1,3})?|white|black)|font-(?:bold|semibold)|crit-hit|log-cat-(?:attack|enemy|skill|dot)|sys-(?:item-gain|drop-(?:rare|legend|relic))|c-[a-z0-9-]+)$/;
   const inkClasses=value=>typeof value==='string'?value.split(/\s+/).filter(c=>inkClass.test(c)).join(' '):'';
   const inkColor=value=>typeof value==='string'&&value.length<=60&&/^(?:#[0-9a-f]{3,8}|rgba?\([\d.,% /]+\)|[a-z]+)$/i.test(value)?value:'';
-  function capture(entry,root){
+  function capture(entry,root){var __pi=__P.e(20322);try{
     if(!root)return;
     let text='';
     const marks=[],classes=inkClasses(root.getAttribute('class'));
     if(classes)entry.classes=classes;
-    function walk(node){
+    function walk(node){var __pi=__P.e(20321);try{
       if(text.length>=340)return;
       if(node.nodeType===3){
         const part=text.length?node.data:node.data.trimStart();
@@ -34,12 +34,12 @@ window.GiranJournal=(()=>{
         if(text.length>offset)marks.push([text.length]);
         else marks.length=start;
       }
-    }
+    }finally{__P.x(__pi)}}
     for(let child=root.firstChild;child&&text.length<340;child=child.nextSibling)walk(child);
     entry.text=text.trimEnd();
     if(marks.length){for(const mark of marks)mark[0]=Math.min(mark[0],entry.text.length);entry.marks=marks;}
-  }
-  function paint(el,row){
+  }finally{__P.x(__pi)}}
+  function paint(el,row){var __pi=__P.e(20323);try{
     el.dataset.tone=tone(row);
     const classes=inkClasses(row.classes);
     if(classes)el.classList.add('log-entry',...classes.split(' '));
@@ -59,42 +59,42 @@ window.GiranJournal=(()=>{
       }
     }
     if(pos<row.text.length)parent.append(row.text.slice(pos));
-  }
-  function normalize(entry){
+  }finally{__P.x(__pi)}}
+  function normalize(entry){var __pi=__P.e(20324);try{
     if(entry.html!==undefined){template.innerHTML=entry.html;capture(entry,template.content.firstElementChild);delete entry.html;}
     if(entry.text)entry.kind=category(entry);return entry;
-  }
-  function subscribe(fn){
+  }finally{__P.x(__pi)}}
+  function subscribe(fn){var __pi=__P.e(20325);try{
     listener=null;
     if(!fn)return [];
     collect(observer.takeRecords());
     let saved=[];try{saved=read();}catch{}
     listener=fn;return saved.concat(queue);
-  }
+  }finally{__P.x(__pi)}}
   // 12-02 效能：戰鬥中每秒約 100 行紀錄，原本每滿 96 行就把整份紀錄（約 350KB）讀出、解析、排序、重寫一次（約每秒一次）。
   //   改成最多每 15 秒寫一次（關閉頁面、開紀錄視窗時照樣立刻寫）；排隊中的戰鬥紀錄超過保留上限時，先丟掉最舊的再處理。
   let lastFlush=0;const FLUSH_GAP=15000;
-  function trimQueue(){
+  function trimQueue(){var __pi=__P.e(20326);try{
     const cap=limits['戰鬥'];let n=0;
     for(const e of queue)if(e.kind==='戰鬥')n++;
     if(n<=cap)return;
     let drop=n-cap;const kept=queue.filter(e=>!(e.kind==='戰鬥'&&drop-->0));
     queue.length=0;queue.push(...kept);
-  }
-  function scheduleFlush(){
+  }finally{__P.x(__pi)}}
+  function scheduleFlush(){var __pi=__P.e(20327);try{
     if(queue.length>=2400)trimQueue();
     if(queue.length<96||flushScheduled||Date.now()-lastFlush<FLUSH_GAP)return;
     flushScheduled=true;Promise.resolve().then(()=>locked(flush)).catch(()=>{}).finally(()=>{flushScheduled=false;});
-  }
-  function category(row){
+  }finally{__P.x(__pi)}}
+  function category(row){var __pi=__P.e(20328);try{
     if(row.kind!=='系統')return row.kind;
     const t=row.text||'';
     if(/留下了\s*.+[×x]\s*\d+|結晶\s*從.+殘骸中浮現/.test(t))return '掉寶';
     if(/^(?:你)?(?:獲得|取得|得到)了?\s*(?:[\d,.萬億]+\s*點?(?:巔峰)?經驗|(?:巔峰)?經驗值?\s*[\d,.萬億]+)/.test(t))return '經驗';
     if(/(?:掉落了|罕見掉落！|掛機期間獲得[：:]|^你獲得了|^獲得物品|^獲得道具|^獲得[：:]|^拾取|^撿到|^.{1,48} 給你 .+ [。！]$)/.test(t))return '掉寶';
     return row.kind;
-  }
-  function tone(row){
+  }finally{__P.x(__pi)}}
+  function tone(row){var __pi=__P.e(20329);try{
     const type=category(row),t=row.text||'';
     if(type==='掉寶')return 'loot';
     if(type==='經驗')return 'experience';
@@ -105,24 +105,24 @@ window.GiranJournal=(()=>{
       return 'combat';
     }
     return 'system';
-  }
-  function markup(id,html){
+  }finally{__P.x(__pi)}}
+  function markup(id,html){var __pi=__P.e(20330);try{
     const kind=sinks.get(id);
     if(!kind||typeof player==='undefined'||!player?.cls||!html.startsWith('<div'))return html;
     add({at:Date.now(),role:player.name||player.cls,map:mapState.current,kind:kind==='系統'&&html.includes('sys-item-gain')?'掉寶':kind,html});
     scheduleFlush();return html.replace(/^<div\b/,'<div data-giran-recorded');
-  }
-  function read(){
+  }finally{__P.x(__pi)}}
+  function read(){var __pi=__P.e(20331);try{
     const data=JSON.parse(localStorage.getItem(key)||'[]');
     if(!Array.isArray(data))throw Error('本機紀錄格式無法辨識，請先匯出完整備份。');
     return data;
-  }
-  function retain(rows){
+  }finally{__P.x(__pi)}}
+  function retain(rows){var __pi=__P.e(20332);try{
     const ordered=rows.slice().sort((a,b)=>a.at-b.at);
     const recent=new Set(Object.entries(limits).flatMap(([kind,cap])=>ordered.filter(x=>x.kind===kind).slice(-cap)));
     return ordered.filter(x=>recent.has(x));
-  }
-  function parseFile(text){
+  }finally{__P.x(__pi)}}
+  function parseFile(text){var __pi=__P.e(20334);try{
     const rows=JSON.parse(text);
     if(!Array.isArray(rows))throw Error('請選擇「下載戰鬥與系統紀錄」匯出的 JSON 檔案。');
     for(const [i,r] of rows.entries()){
@@ -131,7 +131,7 @@ window.GiranJournal=(()=>{
          typeof r.role!=='string'||typeof r.map!=='string'||typeof r.text!=='string'||!r.text.trim())
         throw Error('第 '+(i+1)+' 筆紀錄的時間、角色、地圖、種類或內容有誤。');
     }
-    return rows.map(({at,role,map,kind,text,classes,marks})=>{
+    return rows.map(({at,role,map,kind,text,classes,marks})=>{var __pi=__P.e(20333);try{
       const row={at,role,map,kind,text,...(at===null?{undated:true}:{})};
       const cls=inkClasses(classes);if(cls)row.classes=cls;
       if(Array.isArray(marks)&&marks.length<=1360){
@@ -145,9 +145,9 @@ window.GiranJournal=(()=>{
         if(clean.length&&clean.length===marks.length&&depth===0)row.marks=clean;
       }
       return row;
-    });
-  }
-  function compare(incoming){
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function compare(incoming){var __pi=__P.e(20335);try{
     const current=read(),counts=new Map(),arrivals=[];
     const signature=row=>JSON.stringify([row.at,row.role,row.map,row.kind,row.text]);
     for(const row of current){const sig=signature(row);counts.set(sig,(counts.get(sig)||0)+1);}
@@ -158,16 +158,16 @@ window.GiranJournal=(()=>{
     const rows=retain([...current,...arrivals]),kept=new Set(rows);
     return {rows,total:incoming.length,overlap:incoming.length-arrivals.length,
       added:arrivals.filter(x=>kept.has(x)).length,expired:current.length+arrivals.length-rows.length};
-  }
+  }finally{__P.x(__pi)}}
   const locked=fn=>navigator.locks?navigator.locks.request('giran-journal-write',fn):Promise.resolve().then(fn);
-  function merge(incoming){
-    return locked(()=>{
+  function merge(incoming){var __pi=__P.e(20337);try{
+    return locked(()=>{var __pi=__P.e(20336);try{
       flush();const result=compare(incoming);
       if(result.added)localStorage.setItem(key,JSON.stringify(result.rows));
       return result;
-    });
-  }
-  function collect(records){
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function collect(records){var __pi=__P.e(20338);try{
     if(typeof player==='undefined'||!player?.cls)return;
     for(const event of records){
       const kind=sinks.get(event.target.id);if(!kind)continue;
@@ -177,10 +177,10 @@ window.GiranJournal=(()=>{
         capture(entry,row);if(entry.text)add(entry);
       }
     }
-  }
+  }finally{__P.x(__pi)}}
   const observer=new MutationObserver(records=>{collect(records);scheduleFlush();});
   for(const id of sinks.keys()){const panel=document.getElementById(id);if(panel)observer.observe(panel,{childList:true});}
-  function flush(){
+  function flush(){var __pi=__P.e(20339);try{
     collect(observer.takeRecords());
     if(!queue.length)return;
     let raw;lastFlush=Date.now();trimQueue();
@@ -195,10 +195,10 @@ window.GiranJournal=(()=>{
       if(queue.length>limits['戰鬥']+limits['系統']){const recent=retain(queue);queue.length=0;queue.push(...recent);}
     }
     return raw;
-  }
-  function current(){const raw=flush();return raw?JSON.parse(raw):read();}
+  }finally{__P.x(__pi)}}
+  function current(){var __pi=__P.e(20340);try{const raw=flush();return raw?JSON.parse(raw):read();}finally{__P.x(__pi)}}
   if(document.getElementById('combat-log')){
-    setInterval(()=>{if(queue.length&&Date.now()-lastFlush>=FLUSH_GAP)locked(flush).catch(()=>{});},4000);window.addEventListener('pagehide',flush);
+    setInterval(()=>{var __pi=__P.e(20341);try{if(queue.length&&Date.now()-lastFlush>=FLUSH_GAP)locked(flush).catch(()=>{});}finally{__P.x(__pi)}},4000);window.addEventListener('pagehide',flush);
   }
   return {key,read,current,retain,parseFile,compare,merge,flush,markup,category,tone,subscribe,normalize,paint,get writeError(){return writeError;}};
-})();
+}finally{__P.x(__pi)}})();

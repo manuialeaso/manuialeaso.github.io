@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-slot-sg.js — 遊戲廳拉霸機「沙暴之神的祭壇」的引擎（Ping 2026-11-19 04:13 定；畫面在 afk-gamehall.js）
  *
  *   6 輪 × 5 列、全盤同圖 8 個以上中獎、消除連鎖、倍數球（×2～×10,000，免費遊戲裡較常出現）。
@@ -8,12 +8,12 @@
  *   金額單位：注額的 1/100（跟 afk-gamehall 的沙海法老的寶庫相同）。
  *   瀏覽器：window.__afkSlotSG；node：module.exports（模擬用）。
  * ========================================================================== */
-(function (root, factory) {
+(function (root, factory) {var __pi=__P.e(12930);try{
   var E = factory();
   if (typeof module === 'object' && module.exports) module.exports = E;
   else root.__afkSlotSG = E;
-})(typeof window !== 'undefined' ? window : this, function () {
-  'use strict';
+}finally{__P.x(__pi)}})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';var __pi=__P.e(12946);try{
   var COLS = 6, ROWS = 5, CAP_X = 25000, BUY_X = 100, ANTE = 1.25, FS_N = 15, FS_ADD = 5;
   var NAME = '沙暴之神的祭壇';
   // pay＝[8～9 個, 10～11 個, 12 個以上] 的倍數 ×100
@@ -47,24 +47,24 @@
   // 11-19 16:42（Ping）：每一次再連線的機率照表（第 1 格＝第一盤會不會中）；之後補進來的符號照這個機率決定會不會又湊滿
   var CHAIN_Q = [0.95, 0.925, 0.90, 0.875, 0.85, 0.75, 0.63, 0.57, 0.43, 0.31, 0.22, 0.16, 0.03, 0.015, 0.009];
   // 多連線的追加獎勵：第 3 次連線起該次獎金 ×2、第 5 次起 ×3、第 8 次起 ×5；一轉連線 6 次以上送 2 次免費轉、10 次以上送 5 次
-  var CHAIN_X = function (j) { return j >= 8 ? 5 : j >= 5 ? 3 : j >= 3 ? 2 : 1; };
-  var GIFT = function (w) { return w >= 10 ? 5 : w >= 6 ? 2 : 0; }, GIFT_CAP = 20;
+  var CHAIN_X = function (j) {var __pi=__P.e(12931);try{ return j >= 8 ? 5 : j >= 5 ? 3 : j >= 3 ? 2 : 1; }finally{__P.x(__pi)}};
+  var GIFT = function (w) {var __pi=__P.e(12932);try{ return w >= 10 ? 5 : w >= 6 ? 2 : 0; }finally{__P.x(__pi)}}, GIFT_CAP = 20;
   // 倍數球：[倍數, 一般盤權重, 免費遊戲權重]
   var MV = [[2, 300, 260], [3, 250, 230], [4, 200, 200], [5, 180, 180], [6, 150, 150], [8, 120, 130], [10, 100, 110], [12, 60, 70], [15, 50, 60],
     [20, 40, 50], [25, 25, 32], [50, 12, 16], [100, 5, 7], [250, 1.5, 2.2], [500, 0.5, 0.8], [5000, 0.012, 0.03], [10000, 0.004, 0.012]];
   var mvTot = [0, 0];
-  function tables() {
+  function tables() {var __pi=__P.e(12933);try{
     mvTot = [MV.reduce(function (s, x) { return s + x[1]; }, 0), MV.reduce(function (s, x) { return s + x[2]; }, 0)];
-  }
+  }finally{__P.x(__pi)}}
   tables();
-  function orbTier(v) { return v >= 500 ? 5 : v >= 100 ? 4 : v >= 20 ? 3 : v >= 8 ? 2 : 1; }
-  function pickMv(rng, free) {
+  function orbTier(v) {var __pi=__P.e(12934);try{ return v >= 500 ? 5 : v >= 100 ? 4 : v >= 20 ? 3 : v >= 8 ? 2 : 1; }finally{__P.x(__pi)}}
+  function pickMv(rng, free) {var __pi=__P.e(12935);try{
     var j = free ? 2 : 1, r = rng() * mvTot[free ? 1 : 0];
     for (var i = 0; i < MV.length; i++) { r -= MV[i][j]; if (r < 0) return MV[i][0]; }
     return 2;
-  }
+  }finally{__P.x(__pi)}}
   // mode：'b' 一般盤、'a' 加倍下注的一般盤、'f' 免費遊戲
-  function cell(rng, mode) {
+  function cell(rng, mode) {var __pi=__P.e(12936);try{
     var free = mode === 'f', off = free ? K.offF : K.off, sc = free ? K.scF : mode === 'a' ? K.scA : K.sc, mu = free ? K.muF : K.mu, dom = free ? K.domF : K.dom;
     var n1 = SYMS.length - 1, symTot = n1 * off + 0.5 * n1 * (n1 - 1) / 2 + dom;
     var r = rng() * (symTot + sc + mu);
@@ -72,15 +72,15 @@
     r -= dom; if (r < 0) return { s: n1 };
     r -= sc; if (r < 0) return { s: 'S' };
     return { s: 'M', v: pickMv(rng, free) };
-  }
-  function cloneGrid(g) { return g.map(function (col) { return col.map(function (x) { return x.s === 'M' ? { s: 'M', v: x.v } : { s: x.s }; }); }); }
+  }finally{__P.x(__pi)}}
+  function cloneGrid(g) {var __pi=__P.e(12939);try{ return g.map(function (col) {var __pi=__P.e(12938);try{ return col.map(function (x) {var __pi=__P.e(12937);try{ return x.s === 'M' ? { s: 'M', v: x.v } : { s: x.s }; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
   // 一轉（含消除連鎖）。forceScat＝購買時保證盤面上 4 個分散符號
-  function hasWin(g) {
+  function hasWin(g) {var __pi=__P.e(12940);try{
     var cnt = {};
     for (var c = 0; c < COLS; c++) for (var r = 0; r < ROWS; r++) { var s = g[c][r].s; if (typeof s === 'number') { cnt[s] = (cnt[s] || 0) + 1; if (cnt[s] >= 8) return true; } }
     return false;
-  }
-  function spin(rng, mode, forceScat) {
+  }finally{__P.x(__pi)}}
+  function spin(rng, mode, forceScat) {var __pi=__P.e(12942);try{
     var g, c, r, tries;
     var want = rng() < CHAIN_Q[0];
     for (tries = 0; tries < 40; tries++) {
@@ -106,7 +106,7 @@
       if (!wins.length) break;
       var hit = {}; wins.forEach(function (w) { hit[w.sym] = 1; });
       var keeps = [];
-      for (c = 0; c < COLS; c++) keeps.push(g[c].filter(function (x) { return !(typeof x.s === 'number' && hit[x.s]); }));
+      for (c = 0; c < COLS; c++) keeps.push(g[c].filter(function (x) {var __pi=__P.e(12941);try{ return !(typeof x.s === 'number' && hit[x.s]); }finally{__P.x(__pi)}}));
       var again = nWin < CHAIN_Q.length && rng() < CHAIN_Q[nWin], ng;
       for (tries = 0; tries < 40; tries++) {
         ng = [];
@@ -118,11 +118,11 @@
     var last = steps[steps.length - 1].grid, mults = [], scat = 0;
     for (c = 0; c < COLS; c++) for (r = 0; r < ROWS; r++) { if (last[c][r].s === 'M') mults.push(last[c][r].v); if (last[c][r].s === 'S') scat++; }
     return { steps: steps, pay100: pay100, mults: mults, scat: scat, nWin: nWin };
-  }
-  function sum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+  }finally{__P.x(__pi)}}
+  function sum(a) {var __pi=__P.e(12943);try{ var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }finally{__P.x(__pi)}}
   // 一次下注。opt：{ ante: 加倍下注, buy: 購買免費遊戲 }。回傳的 total 以「注額的 1/100」為單位（注額＝不含加倍的那個數字）
   //   cost：這一注實際扣的倍數（1、1.25 或 100）
-  function play(rng, opt) {
+  function play(rng, opt) {var __pi=__P.e(12944);try{
     opt = opt || {};
     var buy = !!opt.buy, ante = !buy && !!opt.ante, CAP = CAP_X * 100;
     var b = spin(rng, ante ? 'a' : 'b', buy ? 4 : 0), ms = sum(b.mults);
@@ -153,10 +153,10 @@
     }
     if (res.total >= CAP) { res.total = CAP; res.capped = true; }
     return res;
-  }
-  function lastGrid(res) { var s = res.fs && res.fs.length ? res.fs[res.fs.length - 1].spin : res.gift && res.gift.length ? res.gift[res.gift.length - 1].spin : res.base; return s.steps[s.steps.length - 1].grid; }
+  }finally{__P.x(__pi)}}
+  function lastGrid(res) {var __pi=__P.e(12945);try{ var s = res.fs && res.fs.length ? res.fs[res.fs.length - 1].spin : res.gift && res.gift.length ? res.gift[res.gift.length - 1].spin : res.base; return s.steps[s.steps.length - 1].grid; }finally{__P.x(__pi)}}
   return {
     NAME: NAME, COLS: COLS, ROWS: ROWS, CAP_X: CAP_X, BUY_X: BUY_X, ANTE: ANTE, FS_N: FS_N, FS_ADD: FS_ADD, SYMS: SYMS, MV: MV, SCAT_PAY: SCAT_PAY, K: K,
     tables: tables, orbTier: orbTier, cell: cell, spin: spin, play: play, lastGrid: lastGrid
   };
-});
+}finally{__P.x(__pi)}});

@@ -1,4 +1,4 @@
-// 🔊 戰鬥音效引擎（取樣音檔 · HTMLAudioElement 池）
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// 🔊 戰鬥音效引擎（取樣音檔 · HTMLAudioElement 池）
 //   音檔放 assets/sfx/<file>.<mp3|ogg|wav>；缺檔→該事件靜音（優雅降級、無錯誤）。
 //   ⚠️用 <audio> 元素載入而非 fetch：Chromium 會擋下對 file:// 本機檔案的 fetch()，
 //     打包版(Electron·loadFile→file://) 與「直接雙擊網頁(file://)」都會因此無聲；
@@ -27,79 +27,79 @@ const CREATION_FRAME_SFX = {
     m_illusionist: { frame: 968, sound: 4766 }, f_illusionist: { frame: 1039, sound: 4767 },
     m_warrior: { frame: 1992, sound: 6779 }, f_warrior: { frame: 1908, sound: 6787 }
 };
-Object.keys(CREATION_FRAME_SFX).forEach(function (key) {
+Object.keys(CREATION_FRAME_SFX).forEach(function (key) {var __pi=__P.e(2093);try{
     SFX_DEFS['creation_' + key] = { file: '' + CREATION_FRAME_SFX[key].sound, vol: 0.65, throttle: 0 };
-});
+}finally{__P.x(__pi)}});
 var _sfxCfg = { on: true, vol: 50 };          // 預設開啟、音量 50%
 var _sfxPool = {}, _sfxIdx = {}, _sfxLast = {}, _sfxInited = false;
 var SFX_POOL_N = 4;
 var _creationSfxActiveKey = null;
 
-function _sfxLoadCfg() {
+function _sfxLoadCfg() {var __pi=__P.e(2094);try{
     try {
         var s = (typeof _lsGet === 'function') ? _lsGet('fb5_sfx') : null;
         if (s) { var o = JSON.parse(s); if (o && typeof o === 'object') { _sfxCfg.on = (o.on !== false); _sfxCfg.vol = (typeof o.vol === 'number') ? o.vol : 50; } }
     } catch (e) {}
-}
-function _sfxSaveCfg() { try { if (typeof _lsSet === 'function') _lsSet('fb5_sfx', JSON.stringify(_sfxCfg)); } catch (e) {} }
+}finally{__P.x(__pi)}}
+function _sfxSaveCfg() {var __pi=__P.e(2095);try{ try { if (typeof _lsSet === 'function') _lsSet('fb5_sfx', JSON.stringify(_sfxCfg)); } catch (e) {} }finally{__P.x(__pi)}}
 
 // 載入單一音效：素材庫以 ogg 為主，依序試 ogg→mp3→wav；第一個能播者→建立 N 個元素的播放池；全部失敗→該事件保持靜音
-function _sfxTryLoad(key, def) {
+function _sfxTryLoad(key, def) {var __pi=__P.e(2098);try{
     var exts = ['ogg', 'mp3', 'wav'], i = 0;
-    function tryNext() {
+    function tryNext() {var __pi=__P.e(2097);try{
         if (i >= exts.length) { _sfxPool[key] = null; return; }
         var url = 'assets/sfx/' + def.file + '.' + exts[i++];
         var probe = new Audio();
         probe.preload = 'auto';
-        probe.addEventListener('canplaythrough', function () {
+        probe.addEventListener('canplaythrough', function () {var __pi=__P.e(2096);try{
             if (_sfxPool[key]) return;
             var arr = [probe];
             for (var j = 1; j < SFX_POOL_N; j++) { var a = new Audio(url); a.preload = 'auto'; arr.push(a); }
             _sfxPool[key] = arr; _sfxIdx[key] = 0;
-        }, { once: true });
+        }finally{__P.x(__pi)}}, { once: true });
         probe.addEventListener('error', function () { tryNext(); }, { once: true });   // 缺檔／格式不支援 → 換下一個副檔名
         probe.src = url;
         try { probe.load(); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
     tryNext();
-}
+}finally{__P.x(__pi)}}
 
-function _sfxInit() {
+function _sfxInit() {var __pi=__P.e(2100);try{
     if (_sfxInited) return; _sfxInited = true;
     _sfxLoadCfg();
-    Object.keys(SFX_DEFS).forEach(function (k) { var def = SFX_DEFS[k]; if (def.preload !== false) _sfxTryLoad(k, def); });
+    Object.keys(SFX_DEFS).forEach(function (k) {var __pi=__P.e(2099);try{ var def = SFX_DEFS[k]; if (def.preload !== false) _sfxTryLoad(k, def); }finally{__P.x(__pi)}});
     _sfxSyncUI();
-}
+}finally{__P.x(__pi)}}
 // 將 UI 控制項（設定面板的開關 + 音量滑桿）初值同步為目前偏好
-function _sfxSyncUI() {
+function _sfxSyncUI() {var __pi=__P.e(2101);try{
     var c = document.getElementById('set-sfx-on'); if (c) c.checked = !!_sfxCfg.on;
     var v = document.getElementById('set-sfx-vol'); if (v) v.value = _sfxCfg.vol;
-}
+}finally{__P.x(__pi)}}
 
-function setSfxOn(on) { _sfxCfg.on = !!on; _sfxSaveCfg(); if (on) playSfx('attack'); else stopCreationFrameSfx(); }   // 開啟時試播回饋（toggle 點擊即 user gesture，解鎖播放）
-function setSfxVol(v) { _sfxCfg.vol = Math.max(0, Math.min(100, parseInt(v, 10) || 0)); _sfxSaveCfg(); }
+function setSfxOn(on) {var __pi=__P.e(2102);try{ _sfxCfg.on = !!on; _sfxSaveCfg(); if (on) playSfx('attack'); else stopCreationFrameSfx(); }finally{__P.x(__pi)}}   // 開啟時試播回饋（toggle 點擊即 user gesture，解鎖播放）
+function setSfxVol(v) {var __pi=__P.e(2103);try{ _sfxCfg.vol = Math.max(0, Math.min(100, parseInt(v, 10) || 0)); _sfxSaveCfg(); }finally{__P.x(__pi)}}
 
 // 🔊 攻擊音效依「武器類型」分檔(attack_<weaponcat>·用 equipCatKey)；受傷依「職業群組+性別」分檔(hurt_<group>_<m|f>)；其餘事件共用單檔。缺對應變體檔→自動退回通用 key(attack/hurt)。
 //   受傷群組(4組)：knight=騎士/戰士/龍騎士、mage=法師/幻術士、elf=妖精/黑暗妖精、royal=王族；性別由 player.avatar(/女|公主/→f否則m) 判定。
 //   武器類型(equipCatKey·js/16)：dagger/sword1/sword2/katana/blunt1/blunt2/spear/claw/dual/chainsword/bow/xbow/wand/qigu/wpn_other；徒手→unarmed。
 var _SFX_GROUP = { knight: 'knight', warrior: 'knight', dragon: 'knight', mage: 'mage', illusion: 'mage', elf: 'elf', dark: 'elf', royal: 'royal' };
 var _sfxVariantTried = {};
-function _sfxClassGroup() { return (typeof player !== 'undefined' && player && player.cls) ? (_SFX_GROUP[player.cls] || null) : null; }
-function _sfxGender() { var a = (typeof player !== 'undefined' && player && player.avatar) ? player.avatar : ''; return /女|公主/.test(a) ? 'f' : 'm'; }
-function _sfxWeaponCat() {
+function _sfxClassGroup() {var __pi=__P.e(2104);try{ return (typeof player !== 'undefined' && player && player.cls) ? (_SFX_GROUP[player.cls] || null) : null; }finally{__P.x(__pi)}}
+function _sfxGender() {var __pi=__P.e(2105);try{ var a = (typeof player !== 'undefined' && player && player.avatar) ? player.avatar : ''; return /女|公主/.test(a) ? 'f' : 'm'; }finally{__P.x(__pi)}}
+function _sfxWeaponCat() {var __pi=__P.e(2106);try{
     if (typeof player === 'undefined' || !player || !player.eq || !player.eq.wpn) return 'unarmed';   // 徒手（未持武器）
     var id = player.eq.wpn.id, d = (typeof DB !== 'undefined' && DB.items) ? DB.items[id] : null;
     if (!d) return 'unarmed';
     var ck = (typeof equipCatKey === 'function') ? equipCatKey(id, d) : null;
     return ck || 'wpn_other';
-}
-function _sfxVariantKey(base) {
+}finally{__P.x(__pi)}}
+function _sfxVariantKey(base) {var __pi=__P.e(2107);try{
     var key;
     if (base === 'attack') { var wc = _sfxWeaponCat(); if (!wc) return null; key = 'attack_' + wc; }    // 攻擊：依「武器類型」
     else { var g = _sfxClassGroup(); if (!g) return null; key = base + '_' + g + '_' + _sfxGender(); }   // 受傷：依「職業群組+性別」
     if (!_sfxVariantTried[key]) { _sfxVariantTried[key] = true; _sfxTryLoad(key, { file: key }); }       // 首次需要該變體才載入
     return key;
-}
+}finally{__P.x(__pi)}}
 
 // 🗡️ v3.0.111 玩家武器攻擊音改用「天堂正宗揮擊音」（依武器類型→ list.spr `attack <武器>` 動作的攻擊音編號·檔＝assets/sfx/<n>·見 tools/mob-sound-extract.py 同源）。
 //   取代舊 attack_<武器類>（使用者自備檔·仍保留為未載完/缺檔時的後備）。編號共 11 個(部分武器共用同一揮擊音·天堂本即如此·如 斧/鈍器→249、法杖/矛→255)。
@@ -110,7 +110,7 @@ const WPN_ATTACK_SFX = {
     wand: 255, qigu: 249, unarmed: 246, wpn_other: 248,      // 法杖(staff)/氣功(借鈍器)/徒手(unarmed)/其他(預設劍)
 };
 
-function playSfx(key) {
+function playSfx(key) {var __pi=__P.e(2108);try{
     if (typeof catchupActive === 'function' && catchupActive()) return;
     if (!_sfxCfg.on) return;
     var def = SFX_DEFS[key]; if (!def) return;
@@ -148,23 +148,23 @@ function playSfx(key) {
         var p = a.play();
         if (p && p.catch) p.catch(function () {});   // autoplay 尚未解鎖（無互動）→忽略；首次互動後即正常
     } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 
-function stopCreationFrameSfx() {
+function stopCreationFrameSfx() {var __pi=__P.e(2110);try{
     if (!_creationSfxActiveKey) return;
     var arr = _sfxPool[_creationSfxActiveKey];
-    if (arr && arr.length) arr.forEach(function (a) {
+    if (arr && arr.length) arr.forEach(function (a) {var __pi=__P.e(2109);try{
         try { a.pause(); a.currentTime = 0; } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     _creationSfxActiveKey = null;
-}
-function playCreationFrameSfx(animKey, frame) {
+}finally{__P.x(__pi)}}
+function playCreationFrameSfx(animKey, frame) {var __pi=__P.e(2111);try{
     var cfg = CREATION_FRAME_SFX[animKey];
     if (!_sfxCfg.on || !cfg || cfg.frame !== frame) return;
     stopCreationFrameSfx();
     _creationSfxActiveKey = 'creation_' + animKey;
     playSfx(_creationSfxActiveKey);
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔊 怪物受傷 / 法術施展（依「名稱」對應使用者音效庫編號 · 2026-06-30）=====
 //   音檔放 assets/sfx/，檔名＝音效庫編號：怪物受傷 <編號>.<mp3|ogg|wav>、法術施展 <編號>.<…>（怪物與法術編號不重疊故同名規則安全）。一個編號被多隻怪／多技能共用→只需放一個檔。
@@ -349,9 +349,9 @@ Object.assign(MOB_ATTACK_SFX, { "被侵蝕的安塔瑞斯": 445, "被侵蝕的�
 // 🗡️ v3.0.112 持刀劍怪：攻擊時「額外疊一記揮刀聲」(在自身攻擊音之上·重用玩家武器揮擊音池 wpnatk_<n>)。name -> 揮擊音編號(248=單手劍揮擊)。
 const MOB_ATTACK_SWING = { "死亡騎士": 248, "卡瑞": 248 };   // 死亡騎士/卡瑞 同精靈(gfx240)·攻擊 86(本體聲)＋248(揮刀聲)
 // 🧙 v3.0.114 用戶指定：長老/術士系 9 怪 統一音效 攻擊81/受傷79/死亡80（覆蓋三表原值；因怪物本體與玩家變身皆讀此三表→同步生效。名稱相近的變種攻擊音亦由子字串借用同步）。
-["長老", "巫師", "西瑪", "黑長者", "卡士柏", "馬庫爾", "巴土瑟", "火焰之魔法師", "哈汀之影"].forEach(function (n) {
+["長老", "巫師", "西瑪", "黑長者", "卡士柏", "馬庫爾", "巴土瑟", "火焰之魔法師", "哈汀之影"].forEach(function (n) {var __pi=__P.e(2112);try{
     MOB_ATTACK_SFX[n] = 81; MOB_HURT_SFX[n] = 79; MOB_KILL_SFX[n] = 80;
-});
+}finally{__P.x(__pi)}});
 // ❄️ v3.1.36 長老．琪娜(boss Lv78)專屬攻擊音 3580：顯式對應覆蓋上方 forEach 由「長老」子字串借用的 81（精確對應優先於子字串借用）。受擊3583/死亡3585 見上方兩表·技能3582 見 MOB_SKILL_SFX。
 MOB_ATTACK_SFX["長老．琪娜"] = 3580;
 // === 怪物「技能(施法)」音效對應（name -> 音效編號·檔名＝<n>·查無/缺檔→靜音·無通用退回）·來源天堂 list.spr 動作幀 [NNN(skill) ===
@@ -370,19 +370,19 @@ const MOB_SKILL_SFX = {
   ["提卡爾薩德司卡(紫)", 4910, null, 4912, 4924], ["提卡爾薩德司卡(紅)", 4910, null, 4912, 4924],
   ["提卡爾薩德泥偶", 4910, null, 4944, 4924], ["提卡爾薩德泥偶(黑)", 4910, null, 4944, 4924],
   ["提卡爾艾庫阿茲特", 4910, null, 4944, 4924], ["提卡爾艾庫阿茲特(黃)", 4910, null, 4944, 4924],
-].forEach(function (r) {
+].forEach(function (r) {var __pi=__P.e(2113);try{
     MOB_ATTACK_SFX[r[0]] = r[1];
     if (r[2] != null) MOB_SKILL_SFX[r[0]] = r[2];
     MOB_HURT_SFX[r[0]] = r[3];
     MOB_KILL_SFX[r[0]] = r[4];
-});
+}finally{__P.x(__pi)}});
 // 🌑 v3.4.0 黑暗妖精聖地雙 BOSS 戰鬥音（黑暗妖精聖地.md·[名, 攻擊, 技能, 受傷, 死亡]）：吉爾塔斯＝用戶指定 1992/1993/1995/1994；真‧死亡騎士 冥皇丹特斯＝借「死亡騎士」同套（攻86/技91/受88/死89·hurt/kill/skill 表無子字串借用故須顯式）＋攻擊疊揮刀聲 248（同死亡騎士）。
 [
   ["吉爾塔斯", 1992, 1993, 1995, 1994],
   ["真‧死亡騎士 冥皇丹特斯", 86, 91, 88, 89],
-].forEach(function (r) {
+].forEach(function (r) {var __pi=__P.e(2114);try{
     MOB_ATTACK_SFX[r[0]] = r[1]; MOB_SKILL_SFX[r[0]] = r[2]; MOB_HURT_SFX[r[0]] = r[3]; MOB_KILL_SFX[r[0]] = r[4];
-});
+}finally{__P.x(__pi)}});
 MOB_ATTACK_SWING["真‧死亡騎士 冥皇丹特斯"] = 248;
 // 🌑 v3.4.83 冥皇兩「玩家變身」攻擊/技能/受擊/死亡音效借「死亡騎士」（用戶指定）。
 //   ⚠️變身名（js/09 _playerMorphName·**無 ‧**：真死亡騎士 冥皇丹特斯／烈焰的死亡騎士）與怪物名（**有 ‧**：真‧死亡騎士 冥皇丹特斯）不同故須各別註冊。
@@ -393,10 +393,10 @@ const MORPH_SKILL_SFX = {};
 [
   ["真死亡騎士 冥皇丹特斯", 86, 91, 88, 89],
   ["烈焰的死亡騎士",       86, 91, 88, 89],
-].forEach(function (r) {
+].forEach(function (r) {var __pi=__P.e(2115);try{
     MOB_ATTACK_SFX[r[0]] = r[1]; MORPH_SKILL_SFX[r[0]] = r[2]; MOB_HURT_SFX[r[0]] = r[3]; MOB_KILL_SFX[r[0]] = r[4];
     MOB_ATTACK_SWING[r[0]] = 248;
-});
+}finally{__P.x(__pi)}});
 // 🌅 v3.4.100 日出之國 17 怪三組戰鬥音（用戶對照表·[名, 攻擊, 受傷, 死亡]·全數無技能音→施法維持靜音）。
 //   玉藻/九尾 無死亡音＝設計正確：transformTo 在 killMob 頂端攔截（js/05）先於 playMobKill·永不觸發死亡音。229/230/231(牛鬼之子)＝本次新補 .wav·其餘 36 編號 .ogg 已在庫。
 [
@@ -409,22 +409,22 @@ const MORPH_SKILL_SFX = {};
   ["牛鬼",               6014, 6016, 5996], ["巨大骷髏",           7680, 7681, 7682],
   ["白面金毛九尾狐・玉藻", 5943, 5946, null], ["白面金毛九尾狐・九尾", 5636, 5655, null],
   ["白面金毛九尾狐・殺生石", 5651, 7641, 7136],
-].forEach(function (r) {
+].forEach(function (r) {var __pi=__P.e(2116);try{
     MOB_ATTACK_SFX[r[0]] = r[1];
     MOB_HURT_SFX[r[0]] = r[2];
     if (r[3] != null) MOB_KILL_SFX[r[0]] = r[3];
-});
+}finally{__P.x(__pi)}});
 // 莫妮亞與牛鬼之子共用同一組戰鬥音效：攻擊 231、受傷 229、死亡 230。
-["莫妮亞", "牛鬼之子"].forEach(function (n) {
+["莫妮亞", "牛鬼之子"].forEach(function (n) {var __pi=__P.e(2117);try{
     MOB_ATTACK_SFX[n] = 231; MOB_HURT_SFX[n] = 229; MOB_KILL_SFX[n] = 230;
-});
+}finally{__P.x(__pi)}});
 // 🐯 v3.4.102 鵺＝借黑虎音（用戶指定）：受擊 168／死亡 173。
 // 🐯 v3.5.0 黑虎/鵺 攻擊音＝老虎揮擊 520（用戶指定「黑虎套用老虎攻擊音效」·來源 list.spr #1310 tiger attack 幀 [520/[521 取首記·520.wav 新補入庫）。
 MOB_HURT_SFX["鵺"] = 168; MOB_KILL_SFX["鵺"] = 173;
 MOB_ATTACK_SFX["黑虎"] = 520; MOB_ATTACK_SFX["鵺"] = 520;
 var _sfxDynTried = {}, _mobHurtLast = 0, _spellCastLast = 0, _killLast = 0, _mobAtkLast = 0, _mobSkillLast = 0;
 var _mobAtkKeysByLen = null, _mobAtkResolveCache = {};
-function _mobAtkSfxNum(name) {   // 解析怪名→攻擊音編號（精確→別名→最長子字串借用）·查無回 undefined
+function _mobAtkSfxNum(name) {var __pi=__P.e(2118);try{   // 解析怪名→攻擊音編號（精確→別名→最長子字串借用）·查無回 undefined
     if (name == null) return undefined;
     if (Object.prototype.hasOwnProperty.call(_mobAtkResolveCache, name)) return _mobAtkResolveCache[name];
     var v = MOB_ATTACK_SFX[name];
@@ -435,8 +435,8 @@ function _mobAtkSfxNum(name) {   // 解析怪名→攻擊音編號（精確→�
     }
     _mobAtkResolveCache[name] = v;
     return v;
-}
-function _sfxPlayPool(poolKey, vol) {   // 直接播放指定 pool key（不查 SFX_DEFS、不額外節流；節流由呼叫端負責）
+}finally{__P.x(__pi)}}
+function _sfxPlayPool(poolKey, vol) {var __pi=__P.e(2119);try{   // 直接播放指定 pool key（不查 SFX_DEFS、不額外節流；節流由呼叫端負責）
     if (typeof catchupActive === 'function' && catchupActive()) return false;
     var arr = _sfxPool[poolKey]; if (!arr || !arr.length) return false;
     try {
@@ -446,9 +446,9 @@ function _sfxPlayPool(poolKey, vol) {   // 直接播放指定 pool key（不查 
         var p = a.play(); if (p && p.catch) p.catch(function () {});
         return true;
     } catch (e) { return false; }
-}
-function _sfxDynLoad(poolKey, file) { if (typeof catchupActive === 'function' && catchupActive()) return; if (_sfxDynTried[poolKey]) return; _sfxDynTried[poolKey] = true; _sfxTryLoad(poolKey, { file: file || poolKey }); }
-function playMobHurt(mob) {
+}finally{__P.x(__pi)}}
+function _sfxDynLoad(poolKey, file) {var __pi=__P.e(2120);try{ if (typeof catchupActive === 'function' && catchupActive()) return; if (_sfxDynTried[poolKey]) return; _sfxDynTried[poolKey] = true; _sfxTryLoad(poolKey, { file: file || poolKey }); }finally{__P.x(__pi)}}
+function playMobHurt(mob) {var __pi=__P.e(2121);try{
     if (!_sfxCfg.on || !mob) return;
     var n = MOB_HURT_SFX[mob.n]; if (n === undefined) return;   // 沒對應→不出聲（不退回通用，避免亂套）
     var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
@@ -457,8 +457,8 @@ function playMobHurt(mob) {
     var key = 'mob_' + n;
     if (_sfxPool[key] === undefined) { _sfxDynLoad(key, '' + n); return; }   // 檔名＝音效庫編號 <n>（首次載入；載好後下次起出聲）
     _sfxPlayPool(key, 0.50);   // 缺檔(null)→_sfxPlayPool 回 false→靜音
-}
-function playSpellCast(skn) {
+}finally{__P.x(__pi)}}
+function playSpellCast(skn) {var __pi=__P.e(2122);try{
     if (!_sfxCfg.on) return;
     var _msk = (typeof _morphSkillOverride === 'function') ? _morphSkillOverride() : null;   // 🌑 v3.4.83 冥皇變身施法音覆蓋（死亡騎士技能音 91·取代 per-法術；其他變身→null 維持原音）
     if (_msk) {
@@ -475,9 +475,9 @@ function playSpellCast(skn) {
     var key = 'spell_' + n;
     if (_sfxPool[key] === undefined) { _sfxDynLoad(key, '' + n); playSfx('magic'); return; }   // 首次載入時先用通用音墊著
     if (!_sfxPlayPool(key, 0.55)) playSfx('magic');   // 缺檔(null)→退回通用魔法音
-}
+}finally{__P.x(__pi)}}
 
-function playMobKill(mob) {
+function playMobKill(mob) {var __pi=__P.e(2123);try{
     if (!_sfxCfg.on) return;
     var n = (mob && mob.n != null) ? MOB_KILL_SFX[mob.n] : undefined;
     if (n === undefined) { playSfx('kill'); return; }   // 無對應→通用擊殺音
@@ -487,11 +487,11 @@ function playMobKill(mob) {
     var key = 'kill_' + n;
     if (_sfxPool[key] === undefined) { _sfxDynLoad(key, '' + n); playSfx('kill'); return; }   // 首次載入時先用通用擊殺音墊著
     if (!_sfxPlayPool(key, 0.60)) playSfx('kill');   // 缺檔(null)→退回通用擊殺音
-}
+}finally{__P.x(__pi)}}
 
 // 🔊 怪物「一般攻擊」音效（掛 enemyAttackChooseVictim·每次怪物普攻動作觸發一次·不分打玩家/傭兵）。
 //   查 MOB_ATTACK_SFX[mob.n]→播 <n>；查無→靜音（無通用退回·避免亂套，同 playMobHurt）。全域節流避免多怪同回合洗版。
-function playMobAttack(mob) {
+function playMobAttack(mob) {var __pi=__P.e(2124);try{
     if (!_sfxCfg.on || !mob) return;
     var n = _mobAtkSfxNum(mob.n);   // 精確→別名→最長子字串借用（名稱相近就套用）
     var sw = MOB_ATTACK_SWING[mob.n];   // 🗡️ 持刀劍怪：攻擊額外疊一記揮刀聲
@@ -501,10 +501,10 @@ function playMobAttack(mob) {
     _mobAtkLast = now;
     if (n !== undefined) { var key = 'atk_' + n; if (_sfxPool[key] === undefined) _sfxDynLoad(key, '' + n); else _sfxPlayPool(key, 0.45); }   // 本體攻擊音（檔=<n>·首次懶載）
     if (sw !== undefined) { var sk = 'wpnatk_' + sw; if (_sfxPool[sk] === undefined) _sfxDynLoad(sk, '' + sw); else _sfxPlayPool(sk, 0.45); }   // 疊加揮刀聲（重用玩家武器音池 wpnatk_<n>）
-}
+}finally{__P.x(__pi)}}
 
 // 🔊 怪物「技能(施法)」音效（掛 js/04 castMobMagic·怪施放技能一次觸發一次）。查 MOB_SKILL_SFX[mob.n]→播 <n>；查無→靜音（無通用退回·同 playMobAttack）。全域節流避免多怪同 tick 洗版。
-function playMobSkill(mob) {
+function playMobSkill(mob) {var __pi=__P.e(2125);try{
     if (!_sfxCfg.on || !mob) return;
     var n = (mob.n != null) ? MOB_SKILL_SFX[mob.n] : undefined;
     if (n === undefined) return;   // 無對應→靜音（不亂套）
@@ -513,7 +513,7 @@ function playMobSkill(mob) {
     _mobSkillLast = now;
     var key = 'mobsk_' + n;
     if (_sfxPool[key] === undefined) _sfxDynLoad(key, '' + n); else _sfxPlayPool(key, 0.55);   // 本體技能音（檔=<n>·首次懶載·缺檔靜音）
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🧝 v3.0.47 變身音效（Phase 3）：變身為 15 動畫形態之一時，玩家「受傷/死亡」改播該原始怪物音效 =====
 //   有怪物音效對應（MOB_HURT_SFX/MOB_KILL_SFX 查得到·克特/卡司特王/思克巴女皇/死亡騎士/艾莉絲/騎士范德）→ 直接用怪物編號音。
@@ -524,35 +524,35 @@ const MORPH_CLASS_VOICE = { '黃金騎士': 'knight_m', '白金騎士': 'knight_
                             '黃金法師': 'mage_m', '白金法師': 'mage_m', '銀光法師': 'mage_m', '黑暗法師': 'mage_m',
                             '黃金巡守': 'royal_m', '白金巡守': 'royal_m', '銀光巡守': 'royal_m', '黑暗巡守': 'royal_m',   // 🧝 v3.0.57 四巡守→王子(王族男)語音
                             '莉絲安': 'elf_m' };   // 🏹 v3.5.16 莉絲安受傷/死亡音套用男妖精語音（hurt_elf_m·用戶指定）
-function _morphSfxName() { return (typeof _playerMorphName === 'function') ? _playerMorphName() : null; }   // js/09 的 15 形態解析（含套裝別名）
-function _morphHurtOverride() {   // 回傳受傷音 pool key（並確保已排載）；無覆蓋→null
+function _morphSfxName() {var __pi=__P.e(2126);try{ return (typeof _playerMorphName === 'function') ? _playerMorphName() : null; }finally{__P.x(__pi)}}   // js/09 的 15 形態解析（含套裝別名）
+function _morphHurtOverride() {var __pi=__P.e(2127);try{   // 回傳受傷音 pool key（並確保已排載）；無覆蓋→null
     var mn = _morphSfxName(); if (!mn) return null;
     var n = (typeof MOB_HURT_SFX !== 'undefined') ? MOB_HURT_SFX[mn] : undefined;
     if (n !== undefined) { var k = 'mob_' + n; if (_sfxPool[k] === undefined) _sfxDynLoad(k, '' + n); return k; }
     var v = MORPH_CLASS_VOICE[mn];
     if (v) { var k2 = 'hurt_' + v; if (!_sfxVariantTried[k2]) { _sfxVariantTried[k2] = true; _sfxTryLoad(k2, { file: k2 }); } return k2; }
     return null;
-}
-function _morphAtkOverride() {   // 🐲 v3.0.113 變身怪物時攻擊音 pool key（並確保已排載）＝該怪 MOB_ATTACK_SFX（含名稱相近借用·pool key 'atk_'+n 與怪物本體同池）；無對應→null（退回武器揮擊音）
+}finally{__P.x(__pi)}}
+function _morphAtkOverride() {var __pi=__P.e(2128);try{   // 🐲 v3.0.113 變身怪物時攻擊音 pool key（並確保已排載）＝該怪 MOB_ATTACK_SFX（含名稱相近借用·pool key 'atk_'+n 與怪物本體同池）；無對應→null（退回武器揮擊音）
     var mn = _morphSfxName(); if (!mn) return null;
     var n = (typeof _mobAtkSfxNum === 'function') ? _mobAtkSfxNum(mn) : undefined;
     if (n === undefined) return null;
     var k = 'atk_' + n; if (_sfxPool[k] === undefined) _sfxDynLoad(k, '' + n); return k;
-}
-function _morphSkillOverride() {   // 🌑 v3.4.83 變身施法音 pool key（opt-in·僅 MORPH_SKILL_SFX 形態·如冥皇兩變身→死亡騎士技能音）；無→null（維持 per-法術）
+}finally{__P.x(__pi)}}
+function _morphSkillOverride() {var __pi=__P.e(2129);try{   // 🌑 v3.4.83 變身施法音 pool key（opt-in·僅 MORPH_SKILL_SFX 形態·如冥皇兩變身→死亡騎士技能音）；無→null（維持 per-法術）
     var mn = _morphSfxName(); if (!mn) return null;
     var n = (typeof MORPH_SKILL_SFX !== 'undefined') ? MORPH_SKILL_SFX[mn] : undefined;
     if (n === undefined) return null;
     var k = 'spell_' + n; if (_sfxPool[k] === undefined) _sfxDynLoad(k, '' + n); return k;
-}
-function playMorphDeathSfx() {   // js/09 玩家變身死亡動作首次觸發時呼叫：播該怪物死亡音（無對應→職業語音·再無→靜默）
+}finally{__P.x(__pi)}}
+function playMorphDeathSfx() {var __pi=__P.e(2130);try{   // js/09 玩家變身死亡動作首次觸發時呼叫：播該怪物死亡音（無對應→職業語音·再無→靜默）
     if (!_sfxCfg.on) return;
     var mn = _morphSfxName(); if (!mn) return;
     var n = (typeof MOB_KILL_SFX !== 'undefined') ? MOB_KILL_SFX[mn] : undefined;
     if (n !== undefined) { var k = 'kill_' + n; if (_sfxPool[k] === undefined) { _sfxDynLoad(k, '' + n); return; } _sfxPlayPool(k, 0.60); return; }
     var v = MORPH_CLASS_VOICE[mn];
     if (v) { var k2 = 'hurt_' + v; if (!_sfxVariantTried[k2]) { _sfxVariantTried[k2] = true; _sfxTryLoad(k2, { file: k2 }); return; } _sfxPlayPool(k2, 0.60); }
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🎵 背景音樂（分場景 · HTMLAudio 雙元素交叉淡入淡出 · 自我輪詢偵測場景，無戰鬥碼掛鉤）=====
 //   場景 title(登入)/create(創角畫面)/town(共通安全區)/battle(野外戰鬥)/boss(頭目戰)＋專屬創角職業/城鎮 BGM；音檔位於 assets/bgm/。
@@ -584,51 +584,51 @@ var CREATE_BGM = {
     dark: 'music10', illusion: 'music96', dragon: 'music98', warrior: 'music175'
 };
 var BGM_TRACKS = { title: 'title', create: 'create', town: 'town', battle: 'battle', boss: 'boss' };
-TOWN_BGM_LIST.forEach(function (id) { BGM_TRACKS[id] = TOWN_BGM_TRACKS[id] || id; });
-Object.keys(CREATE_BGM).forEach(function (cls) { BGM_TRACKS['create_' + cls] = CREATE_BGM[cls]; });
+TOWN_BGM_LIST.forEach(function (id) {var __pi=__P.e(2131);try{ BGM_TRACKS[id] = TOWN_BGM_TRACKS[id] || id; }finally{__P.x(__pi)}});
+Object.keys(CREATE_BGM).forEach(function (cls) {var __pi=__P.e(2132);try{ BGM_TRACKS['create_' + cls] = CREATE_BGM[cls]; }finally{__P.x(__pi)}});
 var _TOWN_BGM = {}; TOWN_BGM_LIST.forEach(function (id) { _TOWN_BGM[id] = 1; });
 // 🐍 狩獵區專屬 BGM（地圖 id → 曲目檔名·assets/bgm/<檔>.<ext>）：提卡爾蛇神降世 3 圖。優先於通用 battle/boss，故祭壇(純頭目房)也放自己的曲。
 var HUNT_BGM = { 'tikal_area': 'music122', 'tikal_deep': 'music123', 'tikal_altar': 'music125',
     'cursed_dark_elf_sanctuary': 'music153', 'collapsed_elder_council_hall': 'music162',   // 🌑 v3.4.0 黑暗妖精聖地雙 BOSS 房（黑暗妖精聖地.md：music 153／162；一般聖地未指定→維持通用 battle）
     'sunrise_castle': 'music161', 'sunrise_east': 'music167', 'sunrise_west': 'music167', 'sunrise_north': 'music167',   // 🌅 v3.4.98 日出之國：城墎=music161·東/西/北之地=music167
     'antharas_nest_1': 'music128', 'antharas_nest_2': 'music130', 'antharas_nest_3': 'music130', 'antharas_lair': 'music133' };   // 🐉 v3.7.57 侵蝕的安塔瑞斯巢穴：入口128·通道/深處130·棲息地133（規格書指定）
-Object.keys(HUNT_BGM).forEach(function (id) { BGM_TRACKS[HUNT_BGM[id]] = HUNT_BGM[id]; });   // 註冊曲目 scene=檔名，_bgmInit 會預解析 URL
+Object.keys(HUNT_BGM).forEach(function (id) {var __pi=__P.e(2133);try{ BGM_TRACKS[HUNT_BGM[id]] = HUNT_BGM[id]; }finally{__P.x(__pi)}});   // 註冊曲目 scene=檔名，_bgmInit 會預解析 URL
 var _bgmPend = {}, _bgmUrl = {}, _bgmEls = [null, null], _bgmActive = -1, _bgmScene = null, _bgmFadeTimer = null, _bgmInited = false;
 
-function _bgmLoadCfg() {
+function _bgmLoadCfg() {var __pi=__P.e(2134);try{
     try {
         var s = (typeof _lsGet === 'function') ? _lsGet('fb5_bgm') : null;
         if (s) { var o = JSON.parse(s); if (o && typeof o === 'object') { _bgmCfg.on = (o.on !== false); _bgmCfg.vol = (typeof o.vol === 'number') ? o.vol : 35; } }
     } catch (e) {}
-}
-function _bgmSaveCfg() { try { if (typeof _lsSet === 'function') _lsSet('fb5_bgm', JSON.stringify(_bgmCfg)); } catch (e) {} }
-function _bgmTargetVol() { return Math.max(0, Math.min(1, _bgmCfg.vol / 100)); }
+}finally{__P.x(__pi)}}
+function _bgmSaveCfg() {var __pi=__P.e(2135);try{ try { if (typeof _lsSet === 'function') _lsSet('fb5_bgm', JSON.stringify(_bgmCfg)); } catch (e) {} }finally{__P.x(__pi)}}
+function _bgmTargetVol() {var __pi=__P.e(2136);try{ return Math.max(0, Math.min(1, _bgmCfg.vol / 100)); }finally{__P.x(__pi)}}
 
 // 預解析各場景的實際 URL（依序試 mp3→ogg→wav）；缺檔→_bgmUrl[scene]=null
-function _bgmResolve(scene, file) {
+function _bgmResolve(scene, file) {var __pi=__P.e(2138);try{
     var exts = ['mp3', 'ogg', 'wav'], i = 0;
-    (function tryNext() {
+    (function tryNext() {var __pi=__P.e(2137);try{
         if (i >= exts.length) { _bgmUrl[scene] = null; return; }
         var url = 'assets/bgm/' + file + '.' + exts[i++];
         var probe = new Audio(); probe.preload = 'metadata';
         probe.addEventListener('canplay', function () { _bgmUrl[scene] = url; }, { once: true });
         probe.addEventListener('error', function () { tryNext(); }, { once: true });
         probe.src = url; try { probe.load(); } catch (e) {}
-    })();
-}
+    }finally{__P.x(__pi)}})();
+}finally{__P.x(__pi)}}
 
-function _bgmIsCreateScreen() {   // 創角面板可見（#creation-panel 未 hidden）＝玩家正在創角
+function _bgmIsCreateScreen() {var __pi=__P.e(2139);try{   // 創角面板可見（#creation-panel 未 hidden）＝玩家正在創角
     if (typeof document === 'undefined') return false;
     var g = document.getElementById('game-screen');
     if (g && g.classList && !g.classList.contains('hidden')) return false;   // 🔊 v3.4.17 已進遊戲(game-screen 顯示中)→絕非創角畫面（防 creation-panel classList 殘留誤判→登入/創角 BGM 卡住不切）
     var p = document.getElementById('creation-panel');
     return !!(p && p.classList && !p.classList.contains('hidden'));
-}
-function _bgmCreateScene() {
+}finally{__P.x(__pi)}}
+function _bgmCreateScene() {var __pi=__P.e(2140);try{
     var cls = (typeof curCreate !== 'undefined' && curCreate) ? curCreate.cls : '';
     return CREATE_BGM[cls] ? 'create_' + cls : 'create';
-}
-function _bgmDetectScene() {
+}finally{__P.x(__pi)}}
+function _bgmDetectScene() {var __pi=__P.e(2141);try{
     if (_bgmIsCreateScreen()) return _bgmCreateScene();   // 創角畫面優先：依目前選擇的職業播放專屬曲目
     if (typeof document !== 'undefined') {
         var gameScreen = document.getElementById('game-screen');
@@ -640,20 +640,20 @@ function _bgmDetectScene() {
     if (cur && HUNT_BGM[cur]) return HUNT_BGM[cur];   // 🐍 狩獵區專屬 BGM（提卡爾 3 圖）→優先於通用 battle/boss（祭壇即使頭目戰也放 music125）
     if (typeof mapState !== 'undefined' && mapState && mapState.mobs && mapState.mobs.some(function (m) { return m && m.boss && m.curHp > 0; })) return 'boss';
     return 'battle';
-}
+}finally{__P.x(__pi)}}
 
-function _bgmCrossfade(oldEl, newEl) {
+function _bgmCrossfade(oldEl, newEl) {var __pi=__P.e(2143);try{
     if (_bgmFadeTimer) clearInterval(_bgmFadeTimer);
     var target = _bgmTargetVol(), steps = 20, n = 0;
-    _bgmFadeTimer = setInterval(function () {
+    _bgmFadeTimer = setInterval(function () {var __pi=__P.e(2142);try{
         n++; var t = n / steps;
         if (newEl) newEl.volume = Math.max(0, Math.min(1, target * t));
         if (oldEl) oldEl.volume = Math.max(0, Math.min(1, target * (1 - t)));
         if (n >= steps) { clearInterval(_bgmFadeTimer); _bgmFadeTimer = null; if (oldEl) { try { oldEl.pause(); } catch (e) {} } }
-    }, 50);   // 20 步 × 50ms = 1 秒交叉淡化
-}
+    }finally{__P.x(__pi)}}, 50);   // 20 步 × 50ms = 1 秒交叉淡化
+}finally{__P.x(__pi)}}
 
-function _bgmSwitch(scene) {
+function _bgmSwitch(scene) {var __pi=__P.e(2144);try{
     if (!_bgmCfg.on) return;
     if (scene === _bgmScene) return;
     if (!(scene in _bgmUrl) && BGM_TRACKS[scene] && !_bgmPend[scene]) { _bgmPend[scene] = 1; _bgmResolve(scene, BGM_TRACKS[scene]); }   // 用到才解析（11-12：開場不再一次探測全部曲目）
@@ -668,21 +668,21 @@ function _bgmSwitch(scene) {
     var p = nu.play(); if (p && p.catch) p.catch(function () {});   // autoplay 未解鎖→忽略，下次輪詢再試
     _bgmCrossfade(old, nu);
     _bgmActive = newIdx;
-}
-function _bgmStopAll() {
+}finally{__P.x(__pi)}}
+function _bgmStopAll() {var __pi=__P.e(2145);try{
     if (_bgmFadeTimer) { clearInterval(_bgmFadeTimer); _bgmFadeTimer = null; }
     for (var i = 0; i < 2; i++) { if (_bgmEls[i]) { try { _bgmEls[i].pause(); } catch (e) {} _bgmEls[i].volume = 0; } }
     _bgmActive = -1;
-}
-function _bgmTick() { if (_bgmInited) { try { _bgmSwitch(_bgmDetectScene()); } catch (e) {} } }
+}finally{__P.x(__pi)}}
+function _bgmTick() {var __pi=__P.e(2146);try{ if (_bgmInited) { try { _bgmSwitch(_bgmDetectScene()); } catch (e) {} } }finally{__P.x(__pi)}}
 
-function setBgmOn(on) { _bgmCfg.on = !!on; _bgmSaveCfg(); if (!on) { _bgmStopAll(); _bgmScene = null; } else { _bgmScene = null; _bgmTick(); } }
-function setBgmVol(v) { _bgmCfg.vol = Math.max(0, Math.min(100, parseInt(v, 10) || 0)); _bgmSaveCfg(); if (!_bgmFadeTimer && _bgmActive >= 0 && _bgmEls[_bgmActive]) _bgmEls[_bgmActive].volume = _bgmTargetVol(); }
-function _bgmSyncUI() {
+function setBgmOn(on) {var __pi=__P.e(2147);try{ _bgmCfg.on = !!on; _bgmSaveCfg(); if (!on) { _bgmStopAll(); _bgmScene = null; } else { _bgmScene = null; _bgmTick(); } }finally{__P.x(__pi)}}
+function setBgmVol(v) {var __pi=__P.e(2148);try{ _bgmCfg.vol = Math.max(0, Math.min(100, parseInt(v, 10) || 0)); _bgmSaveCfg(); if (!_bgmFadeTimer && _bgmActive >= 0 && _bgmEls[_bgmActive]) _bgmEls[_bgmActive].volume = _bgmTargetVol(); }finally{__P.x(__pi)}}
+function _bgmSyncUI() {var __pi=__P.e(2149);try{
     var c = document.getElementById('set-bgm-on'); if (c) c.checked = !!_bgmCfg.on;
     var v = document.getElementById('set-bgm-vol'); if (v) v.value = _bgmCfg.vol;
-}
-function _bgmInit() {
+}finally{__P.x(__pi)}}
+function _bgmInit() {var __pi=__P.e(2150);try{
     if (_bgmInited) return; _bgmInited = true;
     _bgmLoadCfg();
     // 11-12：不再開場一次探測全部曲目（手機上 41 首同時連網，會跟程式檔搶頻寬）；改成 _bgmSwitch 用到哪首才解析哪首
@@ -691,7 +691,7 @@ function _bgmInit() {
     var kick = function () { _bgmScene = null; _bgmTick(); };   // 首次互動立即啟動（autoplay 解鎖）
     document.addEventListener('pointerdown', kick, { once: true });
     document.addEventListener('keydown', kick, { once: true });
-}
+}finally{__P.x(__pi)}}
 
 if (typeof document !== 'undefined') {
     var _audioInit = function () { _sfxInit(); _bgmInit(); };

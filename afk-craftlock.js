@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-craftlock.js — 暫停「用到次元裂縫材料」的製作（Ping 11-12 22:30）
  *
  *   次元裂縫的材料、次元裂縫副本掉落的材料、二轉後才打得到的材料：用到它們的製作、強化、合成、兌換先全部關閉，
@@ -6,7 +6,7 @@
  *   外掛開關 craftlock（預設開＝暫停中）。11-18 起解除（on() 回 false）。各製作模組在動作開頭呼叫 __afkCraftLock.stop(用到的材料)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11756);try{
   var W = window, T = W.AFK_TOGGLES;
   // 11-18 19:18 Ping：材料比例定案，解除暫停 → 開關拿掉，on() 一律回 false（各模組的 stop() 呼叫留著，之後要再暫停只要改這裡）
   var IDS = ['afk_rift_shard', 'afk_dim_crystal', 'afk_star_dust', 'afk_alien_dust', 'afk_split_dust', 'afk_star_core', 'afk_mio_dim', 'afk_anakin_horn', 'afk_rune_dim',
@@ -19,12 +19,12 @@
   var SET = {}; IDS.forEach(function (id) { SET[id] = 1; });
   var MSG = '這項製作用到次元裂縫的材料，目前暫停中，等材料比例重新調整後再開放。';
   var on = function () { return false; };
-  var hit = function (ids) { if (!ids) return true; return [].concat(ids).some(function (x) { var id = x && typeof x === 'object' ? x.id : x; return !!SET[id]; }); };
+  var hit = function (ids) {var __pi=__P.e(11754);try{ if (!ids) return true; return [].concat(ids).some(function (x) {var __pi=__P.e(11753);try{ var id = x && typeof x === 'object' ? x.id : x; return !!SET[id]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   // stop(用到的材料)：暫停中而且有用到 → 回 true 並在系統訊息說明（不給材料清單＝整個動作都算）
-  var stop = function (ids) {
+  var stop = function (ids) {var __pi=__P.e(11755);try{
     if (!on() || !hit(ids)) return false;
     try { if (typeof logSys === 'function') logSys('<span class="text-amber-300">' + MSG + '</span>'); } catch (e) {}
     return true;
-  };
+  }finally{__P.x(__pi)}};
   W.__afkCraftLock = { on: on, stop: stop, hit: hit, IDS: IDS, MSG: MSG };
-})();
+}finally{__P.x(__pi)}})();

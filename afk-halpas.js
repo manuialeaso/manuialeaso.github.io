@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-halpas.js — 終章「闇龍的低語」（Lv85～100）＋火焰之影（真身）＋闇龍 哈爾巴斯＋反王肯恩／死亡騎士重做
  *   （玩家 2026-10-29；企劃 docs/lore-expansion-plan.md B3、C6、C7、第 5 節）
  *
@@ -28,24 +28,24 @@
  *     死亡騎士：HP 30% 召喚 4 隻骷髏（死亡騎士的誓約）
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10392);try{
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore, K = W.__afkNpcKit;
   if (T && T.register) T.register({ id: 'lorehalpas', name: '終章劇情「闇龍的低語」與闇龍哈爾巴斯', group: '遊戲內容',
     desc: '燃柳村奧拉奇里亞發派的終章 Lv85～100（5 章，獎勵闇龍獵人套裝）；火焰之影（真身）、闇龍 哈爾巴斯；反王肯恩、死亡騎士技能重做' });
   if (T && !T.enabled('lorehalpas')) return;
   if (!L || !K || typeof DB === 'undefined' || !DB.maps) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10339);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(10340);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(10341);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var IC = function (p) { return 'assets/icons/' + p + '.png'; };
+  var IC = function (p) {var __pi=__P.e(10342);try{ return 'assets/icons/' + p + '.png'; }finally{__P.x(__pi)}};
   var esc = L.esc, sys = L.sys, clog = L.clog, B = L.boss;
-  var dayKey = function () { return Math.floor((Date.now() + 8 * 3600000) / 86400000); };
-  var CRYSTAL = (function () { try { return W.AFK_TTMI_ITEMS.resolve(7102) || null; } catch (e) { return null; } })();
-  var alive = function (m) { return !!(m && !m._dead && m.curHp > 0); };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
+  var dayKey = function () {var __pi=__P.e(10343);try{ return Math.floor((Date.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var CRYSTAL = (function () {var __pi=__P.e(10344);try{ try { return W.AFK_TTMI_ITEMS.resolve(7102) || null; } catch (e) { return null; } }finally{__P.x(__pi)}})();
+  var alive = function (m) {var __pi=__P.e(10345);try{ return !!(m && !m._dead && m.curHp > 0); }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(10346);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
   var NPC_ID = 'npc_orachilia', NPC_N = '奧拉奇里亞', TOWN = 'town_gludio';
-  var dia = function (n) { try { var r = W.pandoraAdjustSharedDiamonds(n) || {}; return !!r.ok; } catch (e) { return false; } };
+  var dia = function (n) {var __pi=__P.e(10347);try{ try { var r = W.pandoraAdjustSharedDiamonds(n) || {}; return !!r.ok; } catch (e) { return false; } }finally{__P.x(__pi)}};
 
   // ── 裝備與材料 ──
   var SET_TXT = '【闇龍獵人】2 件：額外傷害 +2、最大 HP +100；3 件：再 傷害減免 +2、魔防 +10；4 件：再 額外傷害 +3、額外命中 +3、最大 HP +200、魔法傷害 +2。';
@@ -60,7 +60,7 @@
     afk_hp_eye: { n: '闇龍之眼', type: 'acc', slot: 'ear', ac: 3, mr: 15, mhp: 150, extraDmg: 3, extraHit: 3, mdmg: 3, safe: 5, c: 'text-fuchsia-300', img: IC('accessories/不死耳環'),
       d: '哈爾巴斯失去的記憶凝成的眼睛。AC 3、魔防 +15、最大 HP +150、額外傷害 +3、額外命中 +3、魔法傷害 +3。' }
   };
-  Object.keys(gear).forEach(function (id) { var g = gear[id]; g.c = g.c || 'text-indigo-300'; g.p = 100000; g.req = 'all'; if (SET.indexOf(id) >= 0) g.d += SET_TXT; L.addItem(id, g); });
+  Object.keys(gear).forEach(function (id) {var __pi=__P.e(10348);try{ var g = gear[id]; g.c = g.c || 'text-indigo-300'; g.p = 100000; g.req = 'all'; if (SET.indexOf(id) >= 0) g.d += SET_TXT; L.addItem(id, g); }finally{__P.x(__pi)}});
   L.defineSet({ name: '闇龍獵人', ids: SET, tiers: [[2, { extraDmg: 2, mhp: 100 }], [3, { dr: 2, mr: 10 }], [4, { extraDmg: 3, extraHit: 3, mhp: 200, mdmg: 2 }]] });
   var SCALE = 'afk_hp_scale', HEART = 'afk_hp_heart', SEED = 'afk_hp_seed';
   L.addItem(SCALE, { n: '闇龍的鱗片', type: 'etc', noUse: true, c: 'text-indigo-300', img: IC('items/光明的鱗片'), d: '闇龍哈爾巴斯身上剝落的鱗片，黑得像沒有星星的夜。可以交給奧拉奇里亞交換物品；也是之後二轉裝備的材料。' });
@@ -68,7 +68,7 @@
   L.addItem(SEED, { n: '生命之樹的種子', type: 'etc', noUse: true, c: 'text-emerald-300', img: IC('items/召喚球碎片'), d: '四龍記憶裡共同指向的種子。哈爾巴斯想要的就是它。之後二轉內容的材料。' });
 
   // ── 新怪物 ──
-  var mk = function (id, def, anim) { return L.addMob(id, Object.assign({ s: 'L', beh: '主動', goldMin: 0, goldMax: 0 }, def), anim); };
+  var mk = function (id, def, anim) {var __pi=__P.e(10349);try{ return L.addMob(id, Object.assign({ s: 'L', beh: '主動', goldMin: 0, goldMax: 0 }, def), anim); }finally{__P.x(__pi)}};
   mk('afk_hp_flame', { n: '火焰之影（真身）', lv: 96, boss: true, race: '惡魔', e: 'fire', hp: 400000, ac: -85, mr: 150, exp: 40000, goldMin: 20000, goldMax: 40000,
     atkSpd: 1.5, dmg: [4, 90], db: 180, hit: 130, afkHp: 'flame',
     mag: { skn: '地獄火', cd: 90, dmg: [3, 200], db: 300, ele: 'fire', alwaysHit: true }, mag2: { skn: '火焰風暴', cd: 120, chance: 0.5, dmg: [5, 80], db: 250, ele: 'fire' } }, '火焰之影');
@@ -89,7 +89,7 @@
   if (!DK_SKEL.length && DB.mobs.skel_axe) DK_SKEL.push('skel_axe');
   try {
     var TTMI = {}; try { (W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items || []).forEach(function (id) { TTMI[id] = 1; }); } catch (e) {}
-    var cp = function (to, from) { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); };   // 天堂透視鏡道具不複製（它自己依怪名掛掉落）
+    var cp = function (to, from) {var __pi=__P.e(10350);try{ if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); }finally{__P.x(__pi)}};   // 天堂透視鏡道具不複製（它自己依怪名掛掉落）
     cp('火焰之影（真身）', '火焰之影'); cp('闇龍 哈爾巴斯', '巴拉卡斯'); cp('黑騎士親衛', '暗黑黑騎士');
   } catch (e) {}
 
@@ -98,20 +98,20 @@
     flame: { map: 'afk_flame_depth', n: '暗影神殿最深處', boss: 'afk_hp_flame', ch: 3, bg: 'assets/area/地監深層.jpg', desc: '暗影神殿最深處的火焰祭壇。魔族之主火焰之影在這裡指揮不死的特別部隊。' },
     halpas: { map: 'afk_halpas_nest', n: '時空裂痕－闇龍的巢', boss: 'afk_hp_halpas', ch: 4, bg: 'assets/area/1920x1080/時空裂痕戰場.jpg', desc: '時空裂痕的盡頭，被吉爾塔斯喚醒的闇龍哈爾巴斯在這裡等待生命之樹。' }
   };
-  Object.keys(ARENA).forEach(function (k) {
+  Object.keys(ARENA).forEach(function (k) {var __pi=__P.e(10351);try{
     var a = ARENA[k];
     DB.maps[a.map] = k === 'flame' ? [a.boss].concat(GUARDS) : [a.boss];
     try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([a.map]); } catch (e) {}
     try { SPECIAL_AREA_BG[a.map] = a.bg; } catch (e) {}
     try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[a.map]) MAP_DESC[a.map] = a.desc; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[a.map] = a.n; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   var HALPAS_LIMIT = 12000;   // 20 分鐘（tick）
 
   // ── 任務線 ──
-  var dragonNames = function (key) { return Object.keys(DB.mobs).map(function (id) { return DB.mobs[id]; }).filter(function (m) { return m && m.boss && m.n && m.n.indexOf(key) >= 0; }).map(function (m) { return m.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }); };
+  var dragonNames = function (key) {var __pi=__P.e(10353);try{ return Object.keys(DB.mobs).map(function (id) { return DB.mobs[id]; }).filter(function (m) {var __pi=__P.e(10352);try{ return m && m.boss && m.n && m.n.indexOf(key) >= 0; }finally{__P.x(__pi)}}).map(function (m) { return m.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }); }finally{__P.x(__pi)}};
   var GUARD_N = GUARDS.map(function (id) { return DB.mobs[id].n; });
-  var mem = function (key, id) { return { id: id, n: key + '的記憶', img: IC('items/光明的鱗片'), d: key + '身上殘留的記憶碎片，裡面一直有個聲音在呼喚：「孩子……」', need: 1, mobs: dragonNames(key) }; };
+  var mem = function (key, id) {var __pi=__P.e(10354);try{ return { id: id, n: key + '的記憶', img: IC('items/光明的鱗片'), d: key + '身上殘留的記憶碎片，裡面一直有個聲音在呼喚：「孩子……」', need: 1, mobs: dragonNames(key) }; }finally{__P.x(__pi)}};
   var line = L.defineLine({
     id: 'halpas', name: '闇龍的低語', hostIds: [NPC_ID], hostN: NPC_N,
     intro: '「我的弟弟——闇龍哈爾巴斯——被吉爾塔斯喚醒了。他忘了自己是龍，只記得飢餓。他想要生命之樹……如果讓他得到，亞丁就會從地圖上消失。」',
@@ -119,14 +119,14 @@
     chapters: [
       { lv: 85, title: '不死的特別部隊', map: '暗影神殿 3 樓（火焰之影親衛兵）', story: '魔族之主火焰之影派出不死的特別部隊，在亞丁各地搜尋生命之樹。從親衛兵身上把他們的密令搶過來。',
         reqs: [{ id: 'afk_q_hp_order', n: '魔族的密令', img: IC('items/密封的情報書'), d: '用魔族文字寫的密令：「找到生命之樹，獻給闇龍。」', need: 6, mobs: GUARD_N }],
-        rewards: { all: ['afk_hp_helm'] }, onDone: function () { if (dia(20)) sys('<span class="text-cyan-300">奧拉奇里亞另外交給你 龍之鑽石 ×20。</span>'); } },
+        rewards: { all: ['afk_hp_helm'] }, onDone: function () {var __pi=__P.e(10355);try{ if (dia(20)) sys('<span class="text-cyan-300">奧拉奇里亞另外交給你 龍之鑽石 ×20。</span>'); }finally{__P.x(__pi)}} },
       { lv: 88, title: '反王的密報', map: '謀叛者的低語（反王肯恩(謀叛)）', story: '是誰把哈爾巴斯復活的消息賣給了魔族？密令的筆跡指向一個你很熟悉的名字——反王肯恩。',
         reqs: [{ id: 'afk_q_hp_letter', n: '肯恩的密信', img: IC('items/古老的交易文件'), d: '肯恩寫給火焰之影的密信：「生命之樹的位置，換我的王座。」', need: 1, mobs: ['反王肯恩(謀叛)'] }],
         rewards: { all: ['afk_hp_gloves'] }, first: DB.items.afk_reverie_crystal ? [['afk_reverie_crystal', 5]] : [] },
       { lv: 91, title: '生命之樹的種子', map: '四龍巢穴（任一階）', story: '四龍的身上都留著哈爾巴斯的呼喚。把四龍的記憶帶回來，奧拉奇里亞就能找出生命之樹的種子藏在哪裡。',
         reqs: [mem('安塔瑞斯', 'afk_q_hp_m_ant'), mem('法利昂', 'afk_q_hp_m_faf'), mem('巴拉卡斯', 'afk_q_hp_m_val'), mem('林德拜爾', 'afk_q_hp_m_lin')],
         rewards: { all: ['afk_hp_boots', SEED] },
-        onDone: function () { sys('<span class="text-yellow-200">奧拉奇里亞把手放在你的額頭上：「帶著我的祝福去吧——它能替你擋下一次哈爾巴斯的吞噬。」</span>'); } },
+        onDone: function () {var __pi=__P.e(10356);try{ sys('<span class="text-yellow-200">奧拉奇里亞把手放在你的額頭上：「帶著我的祝福去吧——它能替你擋下一次哈爾巴斯的吞噬。」</span>'); }finally{__P.x(__pi)}} },
       { lv: 95, title: '火焰之影', map: '暗影神殿最深處（找奧拉奇里亞前往）', story: '火焰之影要搶在你之前把種子獻給闇龍。到暗影神殿最深處，打倒魔族之主。',
         reqs: [{ id: 'afk_q_hp_core', n: '火焰之影的核心', img: IC('items/哀石水晶'), d: '火焰之影胸口的核心，碰到的瞬間會把手燙傷。', need: 1, mobs: ['火焰之影（真身）'] }],
         rewards: { all: ['afk_hp_flame_cloak'] }, first: [['gold', 1000000]] },
@@ -135,18 +135,18 @@
         rewards: { all: ['afk_hp_armor'] }, first: [[SCALE, 10]] }
     ]
   });
-  var chState = function (i) { var p = P(); return p ? trialQStateFor(p, L.keyOf(line, i, QC(p))) : 0; };
+  var chState = function (i) {var __pi=__P.e(10357);try{ var p = P(); return p ? trialQStateFor(p, L.keyOf(line, i, QC(p))) : 0; }finally{__P.x(__pi)}};
 
   // ── 進場 ──
   var run = null, lastMap = null;
-  var partyN = function () { var p = P(); return 1 + ((p && p.allies) || []).filter(function (a) { return a && !a._downed && (a.curHp || 0) > 0; }).length; };
-  var hpScale = function (k, n) { return k === 'flame' ? Math.max(0.36, (1 + 0.25 * (n - 1)) / 2.75) : Math.max(4, n) / 16; };
-  var canEnter = function (k) {
+  var partyN = function () {var __pi=__P.e(10359);try{ var p = P(); return 1 + ((p && p.allies) || []).filter(function (a) {var __pi=__P.e(10358);try{ return a && !a._downed && (a.curHp || 0) > 0; }finally{__P.x(__pi)}}).length; }finally{__P.x(__pi)}};
+  var hpScale = function (k, n) {var __pi=__P.e(10360);try{ return k === 'flame' ? Math.max(0.36, (1 + 0.25 * (n - 1)) / 2.75) : Math.max(4, n) / 16; }finally{__P.x(__pi)}};
+  var canEnter = function (k) {var __pi=__P.e(10361);try{
     var p = P(), a = ARENA[k]; if (!p) return '請先進入遊戲。';
     if (chState(a.ch) < 1) return '先接取第 ' + (a.ch + 1) + ' 章「' + line.chapters[a.ch].title + '」。';
     return null;
-  };
-  var enter = function (k) {
+  }finally{__P.x(__pi)}};
+  var enter = function (k) {var __pi=__P.e(10362);try{
     var p = P(), a = ARENA[k], why = canEnter(k); if (!a) return false;
     if (why) { sys('<span class="text-amber-300">' + esc(NPC_N) + '：' + esc(why) + '</span>'); return false; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(a.map)) return false;
@@ -173,36 +173,36 @@
     try { if (typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
     try { renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     return true;
-  };
-  var arenaOf = function (map) { var r = null; Object.keys(ARENA).forEach(function (k) { if (ARENA[k].map === map) r = k; }); return r; };
-  var leave = function () { setTimeout(function () { try { if (arenaOf(mapState.current)) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }, 1500); };
-  var watchMap = function () {
+  }finally{__P.x(__pi)}};
+  var arenaOf = function (map) {var __pi=__P.e(10363);try{ var r = null; Object.keys(ARENA).forEach(function (k) { if (ARENA[k].map === map) r = k; }); return r; }finally{__P.x(__pi)}};
+  var leave = function () {var __pi=__P.e(10365);try{ setTimeout(function () {var __pi=__P.e(10364);try{ try { if (arenaOf(mapState.current)) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }finally{__P.x(__pi)}}, 1500); }finally{__P.x(__pi)}};
+  var watchMap = function () {var __pi=__P.e(10366);try{
     var cur = (typeof mapState !== 'undefined') ? mapState.current : null;
     if (cur !== lastMap) { if (arenaOf(lastMap)) run = null; lastMap = cur; }
-  };
+  }finally{__P.x(__pi)}};
 
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10368);try{
       var cur = (typeof mapState !== 'undefined') ? mapState.current : null;
       if (!arenaOf(cur)) return oSpawn.apply(this, arguments);
-      var keep = function () { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; };
+      var keep = function () {var __pi=__P.e(10367);try{ if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; }finally{__P.x(__pi)}};
       if (!run || run.done || !run.queue.length || idx !== 1) return keep();
       var id = run.queue.shift(), m = B.place(idx, DB.mobs[id], { mobId: id, _hpRun: true });
       var p = P(), dream = !!(p && p.sherineDream && p.sherineMad);
       m.hp = Math.max(1, Math.round(m.hp * run.scale * (dream && run.k === 'halpas' ? 0.6 : 1))); m.curHp = m.hp;   // 席琳夢域鏡：跟四龍最終龍一樣 6 折
       try { if (typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(m); } catch (e) {}
       try { if (!S().ff) renderMobs(); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 技能 ──
   var member = function () { return B.party(); };
   var mhpOf = function (t) { return Number(t.mhp) || 1; };
-  var cast = function (mob, sk) { try { castMobMagic(mob, sk); } catch (e) {} };
-  var nameOf = function (t) { return t === P() ? '你' : esc(t._allyName || '傭兵'); };
-  var resFire = function (t) { var r = t === P() ? Number(t.d && t.d.resFire) || 0 : Number(t.resFire) || 0; return Math.max(0.3, 1 - r / 150); };
-  var summonScaled = function (id, n, mult) {
+  var cast = function (mob, sk) {var __pi=__P.e(10369);try{ try { castMobMagic(mob, sk); } catch (e) {} }finally{__P.x(__pi)}};
+  var nameOf = function (t) {var __pi=__P.e(10370);try{ return t === P() ? '你' : esc(t._allyName || '傭兵'); }finally{__P.x(__pi)}};
+  var resFire = function (t) {var __pi=__P.e(10371);try{ var r = t === P() ? Number(t.d && t.d.resFire) || 0 : Number(t.resFire) || 0; return Math.max(0.3, 1 - r / 150); }finally{__P.x(__pi)}};
+  var summonScaled = function (id, n, mult) {var __pi=__P.e(10372);try{
     var got = 0;
     for (var i = 0; i < n; i++) {
       var ms = mobs(), j = -1;
@@ -214,15 +214,15 @@
     }
     try { if (got && !S().ff) renderMobs(); } catch (e) {}
     return got;
-  };
-  var hpTick = function () {
+  }finally{__P.x(__pi)}};
+  var hpTick = function () {var __pi=__P.e(10378);try{
     var t = tk(), p = P(); if (!p) return;
     if (run && !run.done && run.k === 'halpas' && arenaOf(mapState.current) === 'halpas' && t - run.start >= HALPAS_LIMIT) {
       run.done = true;
       sys('<span class="text-red-400 font-bold">20 分鐘過去了——哈爾巴斯咬住生命之樹的氣息，鑽進了時空的裂縫。挑戰失敗。</span>');
       leave(); return;
     }
-    mobs().forEach(function (m) {
+    mobs().forEach(function (m) {var __pi=__P.e(10377);try{
       if (!alive(m)) return;
       var hf = m.curHp / (m.hp || 1);
       // 既有 Boss 重做
@@ -232,19 +232,19 @@
       if (B.halted(m)) { ['_hpA', '_hpB', '_hpC', '_hpMarkAt'].forEach(function (k) { if (m[k]) m[k]++; }); return; }
       if (m._hpA == null) { m._hpA = t + 200; m._hpB = t + 180; m._hpC = t + 300; m._hpFire = t; }
       if (m.afkHp === 'flame') {
-        if (t - m._hpFire >= 10) { m._hpFire = t; member().forEach(function (x) { B.hurt(x, mhpOf(x) * 0.01 * resFire(x), false); }); }
-        [0.8, 0.6, 0.4, 0.2].forEach(function (th, k) {
+        if (t - m._hpFire >= 10) { m._hpFire = t; member().forEach(function (x) {var __pi=__P.e(10373);try{ B.hurt(x, mhpOf(x) * 0.01 * resFire(x), false); }finally{__P.x(__pi)}}); }
+        [0.8, 0.6, 0.4, 0.2].forEach(function (th, k) {var __pi=__P.e(10375);try{
           var f = '_hpG' + k; if (m[f] || hf > th) return; m[f] = true;
-          var got = summonScaled(function () { return GUARDS[Math.floor(Math.random() * GUARDS.length)]; }, 4, 3 * (run ? run.scale : 1));
+          var got = summonScaled(function () {var __pi=__P.e(10374);try{ return GUARDS[Math.floor(Math.random() * GUARDS.length)]; }finally{__P.x(__pi)}}, 4, 3 * (run ? run.scale : 1));
           if (got) clog('<span class="font-bold" style="color:#fb923c">【親衛隊召集】</span>火焰之影召喚了 ' + got + ' 名親衛兵。');
-        });
+        }finally{__P.x(__pi)}});
         if (!m._hpMark && t >= m._hpA) {
           m._hpA = t + 200; var ms = member().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2);
           if (ms.length) { m._hpMark = ms; m._hpMarkAt = t + 30; clog('<span class="font-bold" style="color:#ef4444">【煉獄火柱】</span>火焰之影標記了' + ms.map(nameOf).join('、') + '——3 秒後爆炸，傷害由全隊分攤。'); }
         }
         if (m._hpMark && t >= m._hpMarkAt) {
           var tot = m._hpMark.reduce(function (s, x) { return s + mhpOf(x) * 0.3; }, 0), all = member(); m._hpMark = null;
-          if (all.length) { var each = tot / all.length; all.forEach(function (x) { B.hurt(x, each * resFire(x), false); }); clog('<span class="font-bold" style="color:#ef4444">【煉獄火柱】</span>火柱炸開——全隊各分攤 ' + Math.round(each) + ' 點傷害。'); }
+          if (all.length) { var each = tot / all.length; all.forEach(function (x) {var __pi=__P.e(10376);try{ B.hurt(x, each * resFire(x), false); }finally{__P.x(__pi)}}); clog('<span class="font-bold" style="color:#ef4444">【煉獄火柱】</span>火柱炸開——全隊各分攤 ' + Math.round(each) + ' 點傷害。'); }
         }
         if (!m._hpUndying && hf <= 0.1) { m._hpUndying = t + 200; m._hpRegen = t; clog('<span class="font-bold" style="color:#fbbf24">【不死之焰】</span>火焰之影燃起不死之焰——20 秒內每秒回復 1% HP，要在火熄滅前打倒他！'); }
         if (m._hpUndying && t < m._hpUndying && t - m._hpRegen >= 10) { m._hpRegen = t; m.curHp = Math.min(m.hp, m.curHp + Math.round(m.hp * 0.01)); }
@@ -263,38 +263,38 @@
           }
         }
       }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(10379);try{
       try { watchMap(); } catch (e) {}
       var t0 = tk(), r = oTick.apply(this, arguments);
       if (tk() !== t0) { try { hpTick(); } catch (e) { console.warn('[AFK-halpas] tick', e); } }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 篡位者的威壓：反王肯恩活著時，精準目標的加成減半
   if (typeof W.fragileMult === 'function') {
     var oFrag = W.fragileMult;
-    W.fragileMult = function (t) {
+    W.fragileMult = function (t) {var __pi=__P.e(10381);try{
       var r = oFrag.apply(this, arguments);
       try {
         if (t && t.n === '反王肯恩' && alive(t)) {
           var p = P(), pp = null;
           if (p.buffs && p.buffs.sk_royal_precise > 0) pp = p;
-          else GiranPartyView.combatAllies(p).forEach(function (a) { if (!pp && a && !a._downed && a.buffs && a.buffs.sk_royal_precise > 0) pp = a; });
+          else GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10380);try{ if (!pp && a && !a._downed && a.buffs && a.buffs.sk_royal_precise > 0) pp = a; }finally{__P.x(__pi)}});
           if (pp) { var b = (1 + (pp.lv || 1) / ((typeof _afkM === 'function' ? _afkM(pp, 'k_royal_pledge') : pp.mastery === 'k_royal_pledge') ? 10 : 15)) / 100; r = r / (1 + b) * (1 + b / 2); }
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 擊殺 ──
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(10382);try{
       var m = mobs()[idx], cur = mapState.current, r = oKill.apply(this, arguments);
       try {
         if (m && m._dead && m._hpRun && !m._hpDone && run && !run.done && arenaOf(cur) === run.k) {
@@ -317,16 +317,16 @@
         }
       } catch (e) { console.warn('[AFK-halpas] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 奧拉奇里亞：入口與交換 ──
   var EXCH = [
-    { key: 'dia', n: '龍之鑽石 ×10', cost: 5, give: function () { return dia(10) ? null : '龍之鑽石帳戶暫時無法使用。'; } },
+    { key: 'dia', n: '龍之鑽石 ×10', cost: 5, give: function () {var __pi=__P.e(10383);try{ return dia(10) ? null : '龍之鑽石帳戶暫時無法使用。'; }finally{__P.x(__pi)}} },
     { key: 'helm', id: 'afk_hp_helm', cost: 8 }, { key: 'gloves', id: 'afk_hp_gloves', cost: 8 }, { key: 'boots', id: 'afk_hp_boots', cost: 8 }, { key: 'armor', id: 'afk_hp_armor', cost: 12 },
     { key: 'eye', id: 'afk_hp_eye', cost: 20, heart: 1 }
   ];
-  var exchange = function (key) {
+  var exchange = function (key) {var __pi=__P.e(10384);try{
     var x = EXCH.filter(function (e) { return e.key === key; })[0]; if (!x) return '沒有這個選項。';
     if (K.have(SCALE) < x.cost) return DB.items[SCALE].n + '不夠（需要 ' + x.cost + '）。';
     if (x.heart && K.have(HEART) < x.heart) return '需要' + DB.items[HEART].n + '。';
@@ -336,9 +336,9 @@
     sys('<span class="text-indigo-300">' + esc(NPC_N) + '收下 ' + x.cost + ' 片' + esc(DB.items[SCALE].n) + (x.heart ? '與' + esc(DB.items[HEART].n) : '') + '，交給你 ' + esc(x.id ? DB.items[x.id].n : x.n) + '。</span>');
     try { renderTabs(true); saveGame(); } catch (e) {}
     return null;
-  };
+  }finally{__P.x(__pi)}};
   var ui = { err: '' };
-  var paint = function (div) {
+  var paint = function (div) {var __pi=__P.e(10386);try{
     var box = div.querySelector('#afk-hp-panel'); if (!box) return;
     var p = P(); if (!p) return;
     var st = p.afkHpStats || {}, today = p._afkHpDay === dayKey();
@@ -349,41 +349,41 @@
       desc: 'Lv105、HP 150 萬 ×（隊伍人數 ÷ 16，最少 4 人份）、20 分鐘限時。闇之吐息 → 四龍的招式 → 吞噬。完成第 3 章的人帶著奧拉奇里亞的祝福（擋一次吞噬）。次數不限；每天第一次打倒給闇龍的鱗片。打倒 ' + (st.halpas || 0) + ' 次，今天的鱗片：' + (today ? '已領' : '還沒領') + '。',
       why: canEnter('halpas') || '', btns: [['go:halpas', '前往', !canEnter('halpas')]] }, 'data-hp');
     h += '<div class="ax-h">用闇龍的鱗片交換</div>' + K.matBar([SCALE, HEART]);
-    EXCH.forEach(function (x) {
+    EXCH.forEach(function (x) {var __pi=__P.e(10385);try{
       var ok = K.have(SCALE) >= x.cost && (!x.heart || K.have(HEART) >= x.heart);
       h += K.rowHtml({ key: x.key, ico: x.id ? K.itemIco(x.id) : '', name: esc(x.id ? DB.items[x.id].n : x.n), color: '#c7d2fe',
         req: K.reqTxt(K.have(SCALE), x.cost, DB.items[SCALE].n) + (x.heart ? '　' + K.reqTxt(K.have(HEART), x.heart, DB.items[HEART].n) : ''), btns: [['x:' + x.key, '交換', ok]] }, 'data-hp');
-    });
+    }finally{__P.x(__pi)}});
     if (ui.err) h += '<div class="ax-err">' + esc(ui.err) + '</div>';
     K.repaint(box, h);
-  };
-  var renderPanel = function (div) {
+  }finally{__P.x(__pi)}};
+  var renderPanel = function (div) {var __pi=__P.e(10388);try{
     if (!div) return; K.css(); ui.err = '';
     var old = div.querySelector('#afk-hp-panel'); if (old) old.remove();
     var box = document.createElement('div'); box.className = 'afk-ax'; box.id = 'afk-hp-panel'; div.appendChild(box);
     paint(div);
     if (!div.__afkHpBound) {
       div.__afkHpBound = true;
-      div.addEventListener('click', function (ev) {
+      div.addEventListener('click', function (ev) {var __pi=__P.e(10387);try{
         var b = ev.target.closest('button[data-hp]'); if (!b || b.disabled || !div.querySelector('#afk-hp-panel')) return;
         var a = b.getAttribute('data-hp');
         if (a.indexOf('go:') === 0) { enter(a.slice(3)); return; }
         if (a.indexOf('x:') === 0) { ui.err = exchange(a.slice(2)) || ''; paint(div); }
-      });
+      }finally{__P.x(__pi)}});
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(10389);try{
       var r = oNpc.apply(this, arguments);
       try { if (npcId === NPC_ID) renderPanel(document.getElementById('interaction-content')); } catch (e) { console.warn('[AFK-halpas] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 交付章節後重畫時，挑戰面板要留在最下面
   var rr = 'afkLoreRender_halpas', oRR = W[rr];
-  if (typeof oRR === 'function') W[rr] = function (div) { oRR(div); try { renderPanel(div); } catch (e) {} };
+  if (typeof oRR === 'function') W[rr] = function (div) {var __pi=__P.e(10390);try{ oRR(div); try { renderPanel(div); } catch (e) {} }finally{__P.x(__pi)}};
 
-  W.__afkHalpas = { growthRestore:function(q){run=JSON.parse(JSON.stringify(q));lastMap=ARENA[q.k].map;}, line: line, ARENA: ARENA, SET: SET, SCALE: SCALE, HEART: HEART, SEED: SEED, EXCH: EXCH, enter: enter, canEnter: canEnter, exchange: exchange,
+  W.__afkHalpas = { growthRestore:function(q){var __pi=__P.e(10391);try{run=JSON.parse(JSON.stringify(q));lastMap=ARENA[q.k].map;}finally{__P.x(__pi)}}, line: line, ARENA: ARENA, SET: SET, SCALE: SCALE, HEART: HEART, SEED: SEED, EXCH: EXCH, enter: enter, canEnter: canEnter, exchange: exchange,
     run: function () { return run; }, tick: hpTick, hpScale: hpScale, partyN: partyN, renderPanel: renderPanel, LIMIT: HALPAS_LIMIT };
-})();
+}finally{__P.x(__pi)}})();

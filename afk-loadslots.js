@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-loadslots.js — 卡片式選角分頁擴充到 16 格
  *
  * 上游新版「卡片式」選角(openLoadSelect/renderLoadSelect)寫死 2 頁×4=8 格(#load-page-1/2)。
@@ -11,7 +11,7 @@
  * 8 格以內(未套 16 格補丁)自動不啟用＝完全回上游原生。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3995);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('loadslots')) return;   // 🎚️ 外掛開關
     if (typeof renderLoadSelect !== 'function' || typeof loadSetPage !== 'function' || typeof SAVE_SLOT_MAX === 'undefined') {
         try { console.warn('[AFK-loadslots] 缺 renderLoadSelect/loadSetPage/SAVE_SLOT_MAX，分頁擴充停用。'); } catch (e) {}
@@ -44,20 +44,20 @@
     var ART4 = (maxPage === 4);
     if (ART4) {
         var R = 9.7, X0 = 274 - R, X1 = 373 + R, W = X1 - X0;
-        var pct = function (v, of) { return (v / of * 100).toFixed(3) + '%'; };
+        var pct = function (v, of) {var __pi=__P.e(3987);try{ return (v / of * 100).toFixed(3) + '%'; }finally{__P.x(__pi)}};
         var D = 'html.afk-ls-desk ';   // 只在非手機版面生效（class 由下方 matchMedia 維護）
         css = D + '#load-page-tabs{left:' + pct(X0, 640) + ';top:' + pct(287 - 14.6, 480) + ';width:' + pct(W, 640) + ';height:' + pct(29.2, 480) + ';display:block;}'
             + D + '#load-page-tabs button{position:absolute;top:50%;transform:translateY(-50%);width:' + pct(2 * R, W) + ';aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:transparent;font-size:0;cursor:pointer;}'
-            + [274, 307, 340, 373].map(function (cx, i) { return D + '#load-page-' + (i + 1) + '{left:' + pct(cx - R - X0, W) + ';right:auto;}'; }).join('')
+            + [274, 307, 340, 373].map(function (cx, i) {var __pi=__P.e(3988);try{ return D + '#load-page-' + (i + 1) + '{left:' + pct(cx - R - X0, W) + ';right:auto;}'; }finally{__P.x(__pi)}}).join('')
             + D + '#load-page-tabs button::after{content:none !important;}'
             + '@media ' + MOBILE_MQ + '{' + css + '}';   // 手機：沿用原本看得見的數字鈕
         var mq = window.matchMedia(MOBILE_MQ);
-        var syncMq = function () { document.documentElement.classList.toggle('afk-ls-desk', !mq.matches); };
+        var syncMq = function () {var __pi=__P.e(3989);try{ document.documentElement.classList.toggle('afk-ls-desk', !mq.matches); }finally{__P.x(__pi)}};
         syncMq(); try { mq.addEventListener('change', syncMq); } catch (e) { mq.addListener(syncMq); }
-        var swapBg = function () {
+        var swapBg = function () {var __pi=__P.e(3990);try{
             var bg = document.getElementById('load-select-bg');
             if (bg && !/load-4p\./.test(bg.getAttribute('src'))) bg.setAttribute('src', bg.getAttribute('src').replace(/load\.(png|webp)/, 'load-4p.webp'));   // 2026-10-27 改用 WebP
-        };
+        }finally{__P.x(__pi)}};
         swapBg();
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swapBg);
     }
@@ -65,7 +65,7 @@
     (document.head || document.documentElement).appendChild(st);
 
     // 每次重繪後確保 N 顆分頁鈕都在（數字、onclick、active）
-    function ensureTabs() {
+    function ensureTabs() {var __pi=__P.e(3991);try{
         var tabs = document.getElementById('load-page-tabs'); if (!tabs) return;
         var cur = (typeof _loadPage !== 'undefined') ? _loadPage : 0;
         for (var pg = 1; pg <= maxPage; pg++) {
@@ -80,13 +80,13 @@
             t.textContent = String(pg);
             t.classList.toggle('active', cur === (pg - 1));
         }
-    }
+    }finally{__P.x(__pi)}}
 
     var _render = window.renderLoadSelect;
-    window.renderLoadSelect = function () { _render.apply(this, arguments); try { ensureTabs(); } catch (e) {} };
+    window.renderLoadSelect = function () {var __pi=__P.e(3992);try{ _render.apply(this, arguments); try { ensureTabs(); } catch (e) {} }finally{__P.x(__pi)}};
 
     // 支援 1~N 頁（原本 _loadPage = page===2 ? 1 : 0 只認 2 頁）
-    window.loadSetPage = function (page) {
+    window.loadSetPage = function (page) {var __pi=__P.e(3993);try{
         try {
             _loadPage = Math.max(0, Math.min(maxPage - 1, (page || 1) - 1));
             var start = _loadPage * 4 + 1, sel = null;
@@ -94,12 +94,12 @@
             _loadSelectedSlot = sel || start;
         } catch (e) {}
         renderLoadSelect();
-    };
+    }finally{__P.x(__pi)}};
 
     // 遊戲中的「回選角」把頁碼算成 currentSlot > 4 ? 1 : 0（核心只有 2 頁）→ 第 9 格以後回來會停在第 2 頁。
     if (typeof window.returnToCharacterSelect === 'function') {
         var _ret = window.returnToCharacterSelect;
-        window.returnToCharacterSelect = function () {
+        window.returnToCharacterSelect = function () {var __pi=__P.e(3994);try{
             var r = _ret.apply(this, arguments);
             try {
                 var panel = document.getElementById('load-select-panel');
@@ -110,8 +110,8 @@
                 }
             } catch (e) {}
             return r;
-        };
+        }finally{__P.x(__pi)}};
     }
 
     try { console.log('[AFK-loadslots] hooks OK — 卡片選角分頁擴充到 ' + SAVE_SLOT_MAX + ' 格（' + maxPage + ' 頁）。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

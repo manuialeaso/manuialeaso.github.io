@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-matprice.js — 材料賣價重算（玩家 2026-10-27：材料不能都賣 30 元；依怪物等級、稀缺性、需求量計價，最低 500）
  *
  * 只改「賣給商人」的價格（核心 getSellPrice），不動物品定價 d.p，所以：收購 NPC、黑市、古物委託的分級、
@@ -15,7 +15,7 @@
  * 上限約 25,000；原本賣價比算出來的高就維持原本（定價本來就高的不會變便宜）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9367);try{
   var __T = window.AFK_TOGGLES;
   if (__T && __T.register) __T.register({ id: 'matprice', name: '材料賣價重算', desc: '材料賣給商人的價格依掉落怪物等級、稀缺性、配方需求量重算（最低 500）；關掉照原版賣價', group: '遊戲玩法' });
   if (__T && !__T.enabled('matprice')) { console.log('[AFK] 外掛開關「材料賣價重算」已關閉'); return; }
@@ -24,26 +24,26 @@
   if (W.getSellPrice.__afkMatPrice) return;
   var MIN = 500;
   var cache = null;
-  var isMat = function (d) {
+  var isMat = function (d) {var __pi=__P.e(9355);try{
     if (!d || d.noSell || d.questItem || d.card || d.doll || d.relic || d.eff || d.ttmiAction || d.afkZomg) return false;
     if (['wpn', 'arm', 'acc', 'pot', 'scroll', 'skillbk', 'book', 'quest'].indexOf(d.type) >= 0) return false;
     return d.type === 'etc' || d.type === 'mat' || d.type === 'gem' || d.type === 'misc' || d.type === undefined;
-  };
-  var build = function () {
+  }finally{__P.x(__pi)}};
+  var build = function () {var __pi=__P.e(9364);try{
     var src = Object.create(null), dem = Object.create(null), shop = Object.create(null), byName = Object.create(null);
-    try { Object.keys(DB.mobs).forEach(function (k) { var m = DB.mobs[k]; if (m && m.n && !byName[m.n]) byName[m.n] = m; }); } catch (e) {}
+    try { Object.keys(DB.mobs).forEach(function (k) {var __pi=__P.e(9356);try{ var m = DB.mobs[k]; if (m && m.n && !byName[m.n]) byName[m.n] = m; }finally{__P.x(__pi)}}); } catch (e) {}
     try {
-      Object.keys(MOB_DROPS).forEach(function (mn) {
+      Object.keys(MOB_DROPS).forEach(function (mn) {var __pi=__P.e(9358);try{
         var mob = byName[mn]; if (!mob) return;
-        (MOB_DROPS[mn] || []).forEach(function (e) { if (!e || !e[0]) return; var s = src[e[0]] || (src[e[0]] = { lv: 0, boss: false, rate: Infinity }); s.lv = Math.max(s.lv, mob.lv || 1); if (mob.boss) s.boss = true; var r = Number(e[1]); if (isFinite(r) && r > 0) s.rate = Math.min(s.rate, r); });
-      });
+        (MOB_DROPS[mn] || []).forEach(function (e) {var __pi=__P.e(9357);try{ if (!e || !e[0]) return; var s = src[e[0]] || (src[e[0]] = { lv: 0, boss: false, rate: Infinity }); s.lv = Math.max(s.lv, mob.lv || 1); if (mob.boss) s.boss = true; var r = Number(e[1]); if (isFinite(r) && r > 0) s.rate = Math.min(s.rate, r); }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     } catch (e) {}
-    try { Object.keys(CRAFT_RECIPES).forEach(function (k) { (CRAFT_RECIPES[k] || []).forEach(function (r) { (r.req || []).forEach(function (q) { if (!q || q.id === 'gold') return; var d = dem[q.id] || (dem[q.id] = [0, 0]); d[0]++; d[1] += Number(q.cnt) || 1; }); }); }); } catch (e) {}
-    try { Object.keys(SHOP_LISTS).forEach(function (k) { (SHOP_LISTS[k] || []).forEach(function (it) { shop[typeof it === 'string' ? it : (it && it.id)] = 1; }); }); } catch (e) {}
+    try { Object.keys(CRAFT_RECIPES).forEach(function (k) {var __pi=__P.e(9361);try{ (CRAFT_RECIPES[k] || []).forEach(function (r) {var __pi=__P.e(9360);try{ (r.req || []).forEach(function (q) {var __pi=__P.e(9359);try{ if (!q || q.id === 'gold') return; var d = dem[q.id] || (dem[q.id] = [0, 0]); d[0]++; d[1] += Number(q.cnt) || 1; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); } catch (e) {}
+    try { Object.keys(SHOP_LISTS).forEach(function (k) {var __pi=__P.e(9363);try{ (SHOP_LISTS[k] || []).forEach(function (it) {var __pi=__P.e(9362);try{ shop[typeof it === 'string' ? it : (it && it.id)] = 1; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); } catch (e) {}
     try { if (W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.shopStock) W.AFK_TTMI_ITEMS.shopStock().forEach(function (id) { shop[id] = 1; }); } catch (e) {}
     cache = { src: src, dem: dem, shop: shop, price: Object.create(null) };
-  };
-  var calc = function (id) {
+  }finally{__P.x(__pi)}};
+  var calc = function (id) {var __pi=__P.e(9365);try{
     if (!cache) build();
     if (cache.price[id] != null) return cache.price[id];
     var d = DB.items[id], v = 0;
@@ -57,14 +57,14 @@
       } else if ((d.p || 0) > 0) v = MIN;   // 只能製作／兌換的材料：至少 500
     }
     cache.price[id] = v; return v;
-  };
+  }finally{__P.x(__pi)}};
   var o = W.getSellPrice;
-  W.getSellPrice = function (item) {
+  W.getSellPrice = function (item) {var __pi=__P.e(9366);try{
     var r = o.apply(this, arguments);
     try { if (item && item.id) { var v = calc(item.id); if (v > r) return v; } } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   W.getSellPrice.__afkMatPrice = true;
   W.AFK_MATPRICE = { calc: calc, isMat: isMat, invalidate: function () { cache = null; }, min: MIN };
   console.log('[AFK-matprice] 已啟用：材料賣價依等級／稀缺／需求重算，最低 ' + MIN);
-})();
+}finally{__P.x(__pi)}})();

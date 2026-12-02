@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bmprice.js — 黑市收購價提示
  *
  * 潘朵拉黑市可以「掛收購單」：指定一件物品 + 出價，之後每次輪換（10 分鐘一格）系統會
@@ -24,7 +24,7 @@
  *   scripts/smoke-hooks.mjs 的 [AFK-bmprice]）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6391);try{
 
   var HINT_ID = 'afk-bm-hint';
 
@@ -33,22 +33,22 @@
     desc: '潘朵拉收購欄顯示成交價區間與命中機率；小百科／掉落查詢的物品也標成交價'
   });
 
-  function enabled() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('bmprice'); }
+  function enabled() {var __pi=__P.e(6372);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('bmprice'); }finally{__P.x(__pi)}}
 
   // 每格輪換間隔幾分鐘。核心的 PANDORA_SLOT_TICKS 是頂層 const（拿不到），改從面板標題
   //   那句「每 10 分鐘輪換 1 件」抓數字，作者調整時自動跟上；抓不到才退回 10。
   //   ⚠️ 一定要在包裝 pandoraRenderMarket「之前」抓，否則讀到的是我們自己的 wrapper。
   var ROTATE_FROM_CORE = false;
-  var ROTATE_MIN = (function () {
+  var ROTATE_MIN = (function () {var __pi=__P.e(6373);try{
     try {
       var m = String(window.pandoraRenderMarket).match(/每\s*(\d+)\s*分鐘輪換/);
       if (m) { ROTATE_FROM_CORE = true; return Number(m[1]); }
     } catch (e) {}
     return 10;
-  })();
+  }finally{__P.x(__pi)}})();
 
   // ---- 行情價區間（純計算·不擲骰）------------------------------------------
-  function rangeOf(id) {
+  function rangeOf(id) {var __pi=__P.e(6374);try{
     var d = (typeof DB !== 'undefined' && DB.items) ? DB.items[id] : null;
     if (!d) return null;
     if (typeof pandoraCardPriceRange === 'function') {
@@ -62,12 +62,12 @@
       max: Math.max(1, Math.round(p.base * p.maxMult)),
       base: p.base, minMult: p.minMult, maxMult: p.maxMult
     };
-  }
+  }finally{__P.x(__pi)}}
 
   // 出價 offer 時，「每一次輪換」的命中機率。卡片＝區間內均勻取整數；其餘＝倍率取整數後
   //   乘底價，逐一數（式子與核心 pandoraBuyOrderPrice 相同，不用近似公式；價格對倍率單調
   //   遞增，所以第一個超過就能停）。
-  function hitChance(r, offer) {
+  function hitChance(r, offer) {var __pi=__P.e(6375);try{
     if (!r || !(offer > 0)) return 0;
     if (r.card) return Math.max(0, Math.min(1, (offer - r.min + 1) / (r.max - r.min + 1)));
     var n = 0;
@@ -76,11 +76,11 @@
       else break;
     }
     return n / (r.maxMult - r.minMult + 1);
-  }
+  }finally{__P.x(__pi)}}
 
   // 名稱 → 可收購的物品 id。比對規則跟核心 pandoraSetBuyOrder 一致（完全吻合的名字裡挑
   //   第一個可收購的），算出來的數字才會跟按下「確認收購」後真正生效的那件一致。
-  function resolveName(name) {
+  function resolveName(name) {var __pi=__P.e(6376);try{
     name = String(name || '').trim();
     if (!name || typeof DB === 'undefined' || !DB.items) return null;
     var first = null;
@@ -91,27 +91,27 @@
       if (typeof pandoraBuyOrderAllowed === 'function' && pandoraBuyOrderAllowed(id)) return { id: id, d: d, ok: true };
     }
     return first ? { ok: false, d: first } : null;
-  }
+  }finally{__P.x(__pi)}}
 
-  function fmtPct(p) {
+  function fmtPct(p) {var __pi=__P.e(6377);try{
     var v = p * 100;
     if (v > 0 && v < 0.1) return '不到 0.1%';
     return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%';
-  }
-  function fmtWait(p) {
+  }finally{__P.x(__pi)}}
+  function fmtWait(p) {var __pi=__P.e(6378);try{
     var mins = Math.round(ROTATE_MIN / p);
     if (mins >= 1440) return '約 ' + Math.round(mins / 1440) + ' 天';
     if (mins >= 60) return '約 ' + Math.round(mins / 60) + ' 小時';
     return '約 ' + mins + ' 分鐘';
-  }
-  function esc(v) {
-    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+  }finally{__P.x(__pi)}}
+  function esc(v) {var __pi=__P.e(6380);try{
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {var __pi=__P.e(6379);try{
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // ---- 收購欄下面那一行 -----------------------------------------------------
-  function hintHTML() {
+  function hintHTML() {var __pi=__P.e(6382);try{
     var nameEl = document.getElementById('pandora-buy-name');
     if (!nameEl) return '';
     var hit = resolveName(nameEl.value);
@@ -124,7 +124,7 @@
     var r = rangeOf(hit.id);
     if (!r) return '';
     // 每一段各自 nowrap：手機一行放不下時整段換行，不會斷在「平均等 約 / 20 分鐘」中間
-    var seg = function (html, cls) { return '<span class="afk-bm-seg' + (cls ? ' ' + cls : '') + '">' + html + '</span>'; };
+    var seg = function (html, cls) {var __pi=__P.e(6381);try{ return '<span class="afk-bm-seg' + (cls ? ' ' + cls : '') + '">' + html + '</span>'; }finally{__P.x(__pi)}};
     var out = seg('黑市成交價 <b>' + r.min.toLocaleString() + ' ~ ' + r.max.toLocaleString() + '</b> 金幣');
 
     var priceEl = document.getElementById('pandora-buy-price');
@@ -139,9 +139,9 @@
     var gold = (typeof player !== 'undefined' && player) ? (player.gold || 0) : 0;
     if (offer > gold) out += seg('金幣不夠，命中了也買不起', 'afk-bm-warn');
     return out;
-  }
+  }finally{__P.x(__pi)}}
 
-  function hintEl() {
+  function hintEl() {var __pi=__P.e(6383);try{
     var priceEl = document.getElementById('pandora-buy-price');
     if (!priceEl) return null;
     var el = document.getElementById(HINT_ID);
@@ -153,9 +153,9 @@
     el.className = 'afk-bm-hint';
     bar.insertAdjacentElement('afterend', el);
     return el;
-  }
+  }finally{__P.x(__pi)}}
 
-  function update() {
+  function update() {var __pi=__P.e(6384);try{
     var el = document.getElementById(HINT_ID);
     if (!enabled()) { if (el) el.remove(); return; }   // 面板開著時關掉開關 → 下次重繪就收乾淨
     el = hintEl();
@@ -163,18 +163,18 @@
     var html = hintHTML();
     el.innerHTML = html;
     el.style.display = html ? '' : 'none';
-  }
+  }finally{__P.x(__pi)}}
 
-  function closeSuggestions() {
+  function closeSuggestions() {var __pi=__P.e(6385);try{
     var box = document.getElementById('pandora-buy-suggestions');
     if (box && !box.classList.contains('hidden')) { box.innerHTML = ''; box.classList.add('hidden'); }
-  }
+  }finally{__P.x(__pi)}}
 
-  function bindInputs() {
-    ['pandora-buy-name', 'pandora-buy-price'].forEach(function (id) {
+  function bindInputs() {var __pi=__P.e(6387);try{
+    ['pandora-buy-name', 'pandora-buy-price'].forEach(function (id) {var __pi=__P.e(6386);try{
       var el = document.getElementById(id);
       if (el && !el.__afkBm) { el.__afkBm = 1; el.addEventListener('input', update); }
-    });
+    }finally{__P.x(__pi)}});
     // 游標進到價錢欄＝名字已經挑完了 → 收掉建議清單。
     //   ⚠️ 不能假設「玩家去點金額欄，下拉自然就被點掉了」——實測不會：上游收掉清單只有兩處
     //   （點建議項、名字砍到 <2 字），沒有任何 blur／點外面的收合。清單是絕對定位、正好浮在
@@ -184,13 +184,13 @@
       priceEl.__afkBmFocus = 1;
       priceEl.addEventListener('focus', function () { if (enabled()) closeSuggestions(); });
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 對外：小百科／掉落查詢的物品詳情用 -----------------------------------
   //   回 { min, max } ＝黑市成交價區間（出滿 max 必定上架，低於 min 永遠不會）；{ deny } ＝玩家
   //   會拿去試但不給收的（遺物、耳環、箭矢、寵物裝備…）；null ＝不必在詳情裡提（藥水、材料
   //   這些沒人會去掛收購單）。
-  function itemInfo(id) {
+  function itemInfo(id) {var __pi=__P.e(6388);try{
     if (!enabled()) return null;
     var d = (typeof DB !== 'undefined' && DB.items) ? DB.items[id] : null;
     if (!d) return null;
@@ -201,7 +201,7 @@
     if (d.relic) return { deny: 'relic' };
     if (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') return { deny: 'other' };
     return null;
-  }
+  }finally{__P.x(__pi)}}
   // rotateFromCore：輪換間隔是不是真的從核心那句標題抓到的（false＝退回猜 10 分鐘，
   //   「平均等多久」會失準）。smoke 靠它抓「上游改了標題寫法」這種安靜失準。
   window.AFK_BM = {
@@ -210,19 +210,19 @@
   };
 
   // ---- 包核心 --------------------------------------------------------------
-  function wrap(name, after) {
+  function wrap(name, after) {var __pi=__P.e(6390);try{
     var orig = window[name];
     if (typeof orig !== 'function') return false;
     if (orig.__afkBm) return true;   // 冪等：重複載入不疊包
-    var w = function () {
+    var w = function () {var __pi=__P.e(6389);try{
       var r = orig.apply(this, arguments);
       try { after(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     w.__afkBm = 1;
     window[name] = w;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   var style = document.createElement('style');
   style.textContent =
@@ -240,4 +240,4 @@
     console.warn('[AFK-bmprice] 找不到核心收購價函式，成交價全面停用（遊戲照常運作）。');
   }
   console.log('[AFK-bmprice] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-batchopen.js — 禮盒、袋子一次開多個（玩家 2026-10-28：不用一直點，也不會卡）
  *
  * 物品視窗的「使用」下面多兩顆按鈕：「開 10 個」「全部開啟」。
@@ -10,7 +10,7 @@
  *   開到一半東西用完、或某次沒有扣到（例如寶箱沒有鑰匙），就停下來。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11343);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'batchopen', name: '禮盒一次開多個', group: '遊戲介面',
     desc: '物品視窗多「開 10 個」「全部開啟」：禮盒、袋子、寶箱一次開完，最後列出總共拿到的東西' });
@@ -20,15 +20,15 @@
   var EFFS = { doll_bag: 1, doll_box_high: 1, osiris_box: 1, afk_runebox: 1, afk_matgift: 1,
     // 玩家 11-11：大部分道具都能一次用完（經驗兌換、萬能藥、補給包、戰利品袋、霸主寶箱、怪物卡、變身卡、星辰藥水、傲慢之塔傳送符解封）
     expsoul: 1, panacea: 1, afk_pack: 1, afk_we_bag: 1, afk_rb_box: 1, card: 1, afk_pcard: 1, afk_star_elixir: 1, pride_unseal: 1 };   // afk_matgift：嘯龍材料禮包（afk-ttmi-items）   // afk_runebox：失去光芒的符文石（afk-runedata）
-  var eligible = function (d) { return !!d && !d.noUse && ((d.ttmiAction === 'box' && !d.ttmiBoxCooldown) || d.ttmiAction === 'exchange' || !!EFFS[d.eff]); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var counts = function (p) { var m = {}; (p.inv || []).forEach(function (it) { if (it && it.id) m[it.id] = (m[it.id] || 0) + (it.cnt || 1); }); return m; };
+  var eligible = function (d) {var __pi=__P.e(11327);try{ return !!d && !d.noUse && ((d.ttmiAction === 'box' && !d.ttmiBoxCooldown) || d.ttmiAction === 'exchange' || !!EFFS[d.eff]); }finally{__P.x(__pi)}};
+  var P = function () {var __pi=__P.e(11328);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(11330);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(11329);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var counts = function (p) {var __pi=__P.e(11332);try{ var m = {}; (p.inv || []).forEach(function (it) {var __pi=__P.e(11331);try{ if (it && it.id) m[it.id] = (m[it.id] || 0) + (it.cnt || 1); }finally{__P.x(__pi)}}); return m; }finally{__P.x(__pi)}};
   var running = false, stopReq = false, SLICE = 25;
-  var now = function () { return (W.performance && performance.now) ? performance.now() : Date.now(); };
+  var now = function () {var __pi=__P.e(11333);try{ return (W.performance && performance.now) ? performance.now() : Date.now(); }finally{__P.x(__pi)}};
   var QUIET = ['renderTabs', 'updateUI', 'saveGame', 'logSys'];
 
-  var run = function (uid, want) {
+  var run = function (uid, want) {var __pi=__P.e(11341);try{
     var p = P(); if (!p || running) return;
     var it = p.inv.find(function (x) { return x.uid === uid; }), d = it && DB.items[it.id];
     if (!it || !eligible(d) || it.lock) return;
@@ -39,22 +39,22 @@
     // 開啟中：物品視窗裡其他會動到這疊的按鈕（使用、販賣、全部賣出、標記廢品…）一起停用，只留「停止」與「關閉視窗」（2026-10-29 23:06 手機檢查）
     var box0 = document.getElementById('modal-actions');
     var btns = box0 ? box0.querySelectorAll('button, input') : document.querySelectorAll('[data-afk-bo]');
-    btns.forEach(function (b) { if (!/關閉/.test(b.textContent || '')) b.disabled = true; });
+    btns.forEach(function (b) {var __pi=__P.e(11334);try{ if (!/關閉/.test(b.textContent || '')) b.disabled = true; }finally{__P.x(__pi)}});
     var label = document.querySelector('[data-afk-bo="all"]'), ten = document.querySelector('[data-afk-bo="10"]');
     if (ten && want > 10) { ten.disabled = false; ten.textContent = '停止'; ten.setAttribute('onclick', 'afkBatchOpen.stop()'); }
-    var quiet = function (on) {
-      QUIET.forEach(function (k) {
+    var quiet = function (on) {var __pi=__P.e(11336);try{
+      QUIET.forEach(function (k) {var __pi=__P.e(11335);try{
         if (on) { saved[k] = W[k]; W[k] = k === 'logSys' ? function (h) { lastMsg = h; } : function () {}; }
         else if (saved[k]) W[k] = saved[k];
-      });
-    };
-    var finish = function () {
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}};
+    var finish = function () {var __pi=__P.e(11339);try{
       quiet(false); running = false;
       var after = counts(p), gains = [];
-      Object.keys(after).forEach(function (k) { if (k === id) return; var dv = after[k] - (before[k] || 0); if (dv > 0) gains.push([k, dv]); });
+      Object.keys(after).forEach(function (k) {var __pi=__P.e(11337);try{ if (k === id) return; var dv = after[k] - (before[k] || 0); if (dv > 0) gains.push([k, dv]); }finally{__P.x(__pi)}});
       gains.sort(function (a, b) { return b[1] - a[1]; });
       var gold = (Number(p.gold) || 0) - gold0;
-      var list = gains.map(function (g) { var dd = DB.items[g[0]] || {}; return '<span class="' + (dd.c || 'text-slate-200') + '">' + esc(dd.n || g[0]) + '</span> ×' + g[1].toLocaleString(); });
+      var list = gains.map(function (g) {var __pi=__P.e(11338);try{ var dd = DB.items[g[0]] || {}; return '<span class="' + (dd.c || 'text-slate-200') + '">' + esc(dd.n || g[0]) + '</span> ×' + g[1].toLocaleString(); }finally{__P.x(__pi)}});
       if (gold > 0) list.unshift('<span class="text-yellow-300">金幣</span> ×' + gold.toLocaleString());
       try {
         logSys('開啟了 <span class="' + (d.c || 'text-amber-200') + ' font-bold">' + esc(d.n) + '</span> ×' + done.toLocaleString() + '：' + (list.length ? list.join('、') : '沒有拿到東西') + '。'
@@ -67,9 +67,9 @@
         if (!shown) return;   // 開到一半自己關掉了視窗 → 不再跳出來
         if (left) openModal(left, false); else closeModal();
       } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     var cur = null;
-    var step = function () {
+    var step = function () {var __pi=__P.e(11340);try{
       quiet(true);
       var t0 = now();
       try {
@@ -89,15 +89,15 @@
       if (stopReq) total = done;
       if (done < total) { if (label) label.textContent = '開啟中… ' + done.toLocaleString() + '／' + total.toLocaleString(); setTimeout(step, 0); }
       else finish();
-    };
+    }finally{__P.x(__pi)}};
     step();
-  };
+  }finally{__P.x(__pi)}};
   W.afkBatchOpen = run;
   run.stop = function () { stopReq = true; };
   run.eligible = eligible;
 
   var oOpen = W.openModal;
-  W.openModal = function (item, isEq) {
+  W.openModal = function (item, isEq) {var __pi=__P.e(11342);try{
     var r = oOpen.apply(this, arguments);
     try {
       var d = item && DB.items[item.id];
@@ -112,6 +112,6 @@
       }
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   console.log('[AFK-batchopen] 已載入：禮盒一次開多個');
-})();
+}finally{__P.x(__pi)}})();

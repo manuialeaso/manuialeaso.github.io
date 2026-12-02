@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-locksafe.js — 上鎖的裝備不會被潘朵拉的收購／遺物布告欄拿走
  *
  * 問題(玩家回報·已重現):遺物布告欄與安全區的龍鑽／金幣收購 NPC 在挑「要交出去的那一件」時
@@ -27,7 +27,7 @@
  * 優雅降級:那幾支全域函式一支都沒有(上游改名)就 console.warn 後安靜停用,不影響遊戲。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6724);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -40,7 +40,7 @@
   // 會「挑背包裡的東西交出去」的入口(前兩支會真的消耗,後兩支是畫面,一起包才不會前後不一致)
   var TARGETS = ['performWanderingBuyerTrade', 'pandoraExchangeRelic', 'renderWanderingBuyerDialog', 'pandoraRelicBoardHTML'];
 
-  function withLockedHidden(fn, thisArg, args) {
+  function withLockedHidden(fn, thisArg, args) {var __pi=__P.e(6721);try{
     // ⚠️ 一定要用 `typeof player` 探，**不可寫 window.player**：核心是 `let player`(js/01)，
     //    宣告在全域語彙環境、**不會掛上 window** → window.player 永遠 undefined，
     //    整段會安靜地什麼都不做（wrapper 掛得好好的、測起來卻完全沒效果，踩過兩次；同 DB）。
@@ -68,20 +68,20 @@
       }
       p.inv = keep;
     }
-  }
+  }finally{__P.x(__pi)}}
 
   var wrapped = [];
-  TARGETS.forEach(function (name) {
+  TARGETS.forEach(function (name) {var __pi=__P.e(6723);try{
     var orig = window[name];
     if (typeof orig !== 'function' || orig.__afkLockSafe) return;
-    window[name] = function () { return withLockedHidden(orig, this, arguments); };
+    window[name] = function () {var __pi=__P.e(6722);try{ return withLockedHidden(orig, this, arguments); }finally{__P.x(__pi)}};
     window[name].__afkLockSafe = true;
     wrapped.push(name);
-  });
+  }finally{__P.x(__pi)}});
 
   if (!wrapped.length) {
     console.warn('[AFK-locksafe] 找不到潘朵拉收購/布告欄的入口函式，上鎖保護停用（遊戲照常運作）。');
     return;
   }
   console.log('[AFK-locksafe] hooks OK — 上鎖物品不會被收購/布告欄拿走（已包住 ' + wrapped.join('、') + '）。');
-})();
+}finally{__P.x(__pi)}})();

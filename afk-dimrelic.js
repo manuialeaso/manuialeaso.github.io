@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dimrelic.js — 次元遺物（Ping 11-07 06:50、08:02）
  *
  *   180 件：武器 80（14 種武器）、防具 80（8 個部位 × 10）、飾品 20。名字、台詞取自次元裂縫裡出場的角色與怪物。
@@ -13,18 +13,18 @@
  *   效果只算你本人（傭兵身上沒有效果）。經典模式沒有；外掛開關 dimrelic。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(16463);try{
   var W = window, T = W.AFK_TOGGLES, K = W.__afkNpcKit, L = W.__afkLore;
   if (T && T.register) T.register({ id: 'dimrelic', name: '次元遺物', group: '遊戲內容', desc: '180 件次元遺物（+3 套裝、+5 遺物絕技）與四龍專屬的次元時空武器' });
   if (T && !T.enabled('dimrelic')) return;
   if (typeof DB === 'undefined' || !DB.items || !K) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(16279);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(16280);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var esc = K.esc, sys = function (h) { try { logSys(h); } catch (e) {} }, clog = function (h) { try { if (L && L.clog) L.clog(h); else logSys(h); } catch (e) {} };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
-  var cnt = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
-  var take = function (id, n) { try { questConsumeId(id, n); return true; } catch (e) { return false; } };
+  var esc = K.esc, sys = function (h) { try { logSys(h); } catch (e) {} }, clog = function (h) {var __pi=__P.e(16281);try{ try { if (L && L.clog) L.clog(h); else logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(16282);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
+  var cnt = function (id) {var __pi=__P.e(16283);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
+  var take = function (id, n) {var __pi=__P.e(16284);try{ try { questConsumeId(id, n); return true; } catch (e) { return false; } }finally{__P.x(__pi)}};
   var IMG = 'assets/icons/items/', CRYSTAL = 'afk_dim_crystal', DUST = 'afk_alien_dust', STARDUST = 'afk_star_dust', BLOOD = 'afk_blood_dia', MIRROR = 'afk_rd_mirror', FRAG = 'afk_rd_dfrag', SCALE = 'afk_rd_scale';
   // 11-18 材料比例（Ping 19:18 定案）：製作用異化次元結晶；強化 +3、+5 另外要時光之鏡；重抽改用時光之鏡、只能重抽 +3 的套裝
   var XCRY = 'afk_dim_xcrystal', TMIR = 'afk_time_mirror', MERGE = 'afk_merge_dust', LSTONE = 'afk_dimlib_stone';
@@ -126,18 +126,18 @@
       { k: 'sand', n: '時之沙', cd: 120, d: '每 120 秒（侵蝕超過 100 時）清除侵蝕的 AC、魔防、抗性扣減' },
       { k: 'quickcast', n: '疾詠', cd: 60, off: true, d: '每 60 秒，10 秒內施法間隔 −30%、昏迷命中 +10' }]
   };
-  var ULTK = {}; ['w', 'a', 'c'].forEach(function (c) { ULT[c].forEach(function (u) { u.c = c; ULTK[u.k] = u; }); });
+  var ULTK = {}; ['w', 'a', 'c'].forEach(function (c) {var __pi=__P.e(16285);try{ ULT[c].forEach(function (u) { u.c = c; ULTK[u.k] = u; }); }finally{__P.x(__pi)}});
 
   // ── 物品 ──
-  var CAT = {}; try { (W.AFK_RELIC_CATALOG || []).forEach(function (c) { (CAT[c.slot] = CAT[c.slot] || []).push(c); }); } catch (e) {}
-  var nameToId = {}; Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && d.relic && d.n) nameToId[d.n] = nameToId[d.n] || id; });
-  var templateOf = function (slotName) { var rx = new RegExp('^(' + CATALOG_SLOT[slotName] + ')$'), id = null; Object.keys(CAT).some(function (k) { if (!rx.test(k)) return false; return CAT[k].some(function (c) { var i = nameToId[c.name]; if (i && !DB.items[i].armguard) { id = i; return true; } return false; }); }); return id; };
-  var reqUnion = function (slotName) { var rx = new RegExp('^(' + CATALOG_SLOT[slotName] + ')$'), set = {}, all = false; Object.keys(CAT).forEach(function (k) { if (!rx.test(k)) return; CAT[k].forEach(function (c) { var i = nameToId[c.name], q = i && DB.items[i].req; if (!q) return; if (q === 'all') all = true; else q.split(',').forEach(function (x) { set[x.trim()] = 1; }); }); }); return all ? 'all' : Object.keys(set).join(','); };
+  var CAT = {}; try { (W.AFK_RELIC_CATALOG || []).forEach(function (c) {var __pi=__P.e(16286);try{ (CAT[c.slot] = CAT[c.slot] || []).push(c); }finally{__P.x(__pi)}}); } catch (e) {}
+  var nameToId = {}; Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(16287);try{ var d = DB.items[id]; if (d && d.relic && d.n) nameToId[d.n] = nameToId[d.n] || id; }finally{__P.x(__pi)}});
+  var templateOf = function (slotName) {var __pi=__P.e(16290);try{ var rx = new RegExp('^(' + CATALOG_SLOT[slotName] + ')$'), id = null; Object.keys(CAT).some(function (k) {var __pi=__P.e(16289);try{ if (!rx.test(k)) return false; return CAT[k].some(function (c) {var __pi=__P.e(16288);try{ var i = nameToId[c.name]; if (i && !DB.items[i].armguard) { id = i; return true; } return false; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); return id; }finally{__P.x(__pi)}};
+  var reqUnion = function (slotName) {var __pi=__P.e(16293);try{ var rx = new RegExp('^(' + CATALOG_SLOT[slotName] + ')$'), set = {}, all = false; Object.keys(CAT).forEach(function (k) {var __pi=__P.e(16292);try{ if (!rx.test(k)) return; CAT[k].forEach(function (c) {var __pi=__P.e(16291);try{ var i = nameToId[c.name], q = i && DB.items[i].req; if (!q) return; if (q === 'all') all = true; else q.split(',').forEach(function (x) { set[x.trim()] = 1; }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); return all ? 'all' : Object.keys(set).join(','); }finally{__P.x(__pi)}};
   var KEEP = ['type', 'slot', 'isBow', 'ranged', 'w2h', 'chainsword', 'qigu', 'isWand', 'req'];
   var LIST = [], BY = {};
-  var mkItem = function (cat, slotName, idx, ch, part, p2) {
+  var mkItem = function (cat, slotName, idx, ch, part, p2) {var __pi=__P.e(16295);try{
     var id = 'dimr_' + LIST.length, tpl = templateOf(slotName), base = tpl ? DB.items[tpl] : null, d = {};
-    if (base) KEEP.forEach(function (k) { if (base[k] != null) d[k] = base[k]; });
+    if (base) KEEP.forEach(function (k) {var __pi=__P.e(16294);try{ if (base[k] != null) d[k] = base[k]; }finally{__P.x(__pi)}});
     d.type = cat === 'w' ? 'wpn' : cat === 'a' ? 'arm' : 'acc';
     if (cat === 'w') { d.dmgS = 5; d.dmgL = 5; d.hit = 0; d.dmgBonus = 0; } else d.ac = cat === 'a' ? 5 : 2;
     if (cat !== 'w') d.req = 'all'; else d.req = reqUnion(slotName) || d.req || 'all';
@@ -149,11 +149,11 @@
     DB.items[id] = d; LIST.push(row); BY[id] = row;
     try { if (tpl && typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[tpl]) WEAPON_TAGS[id] = WEAPON_TAGS[tpl].slice(); } catch (e) {}
     return row;
-  };
-  var ci = 0, nextCh = function (used) { for (var i = 0; i < CH.length; i++) { var c = CH[(ci + i) % CH.length]; if (!used[c[0]]) { ci = (ci + i + 1) % CH.length; used[c[0]] = 1; return c; } } return CH[(ci++) % CH.length]; };
-  WT.forEach(function (w) { var used = {}; for (var i = 0; i < w[1]; i++) mkItem('w', w[0], i, nextCh(used), w[2], w[3]); });
-  AS.forEach(function (a) { var used = {}; for (var i = 0; i < 10; i++) mkItem('a', a[0], i, nextCh(used), a[2], a[3]); });
-  CS.forEach(function (c) { var used = {}; for (var i = 0; i < c[2]; i++) mkItem('c', c[0], i, nextCh(used), c[3], c[4]); });
+  }finally{__P.x(__pi)}};
+  var ci = 0, nextCh = function (used) {var __pi=__P.e(16296);try{ for (var i = 0; i < CH.length; i++) { var c = CH[(ci + i) % CH.length]; if (!used[c[0]]) { ci = (ci + i + 1) % CH.length; used[c[0]] = 1; return c; } } return CH[(ci++) % CH.length]; }finally{__P.x(__pi)}};
+  WT.forEach(function (w) {var __pi=__P.e(16297);try{ var used = {}; for (var i = 0; i < w[1]; i++) mkItem('w', w[0], i, nextCh(used), w[2], w[3]); }finally{__P.x(__pi)}});
+  AS.forEach(function (a) {var __pi=__P.e(16298);try{ var used = {}; for (var i = 0; i < 10; i++) mkItem('a', a[0], i, nextCh(used), a[2], a[3]); }finally{__P.x(__pi)}});
+  CS.forEach(function (c) {var __pi=__P.e(16299);try{ var used = {}; for (var i = 0; i < c[2]; i++) mkItem('c', c[0], i, nextCh(used), c[3], c[4]); }finally{__P.x(__pi)}});
 
   // 四龍專屬：次元時空・破／斬／解／序
   var DRG = ['破', '斬', '解', '序'], DRG_FX = [
@@ -162,17 +162,17 @@
     '對四大龍造成的傷害 +150%；無視龍之護甲；四龍房間傷害 −50%；龍怒不會疊加',
     '對四大龍造成的傷害 +250%；無視龍之護甲；四龍房間傷害 −75%；龍怒不會疊加；每 30 秒對龍造成最大 HP 1% 的真實傷害'];
   var DRG_EVO = [null, { mirror: 10, frag: 30 }, { mirror: 15, frag: 60 }, { mirror: 20, frag: 100 }];
-  var addMat = function (id, n, c, d) { if (!DB.items[id]) DB.items[id] = { n: n, type: 'etc', p: 0, gachaWeight: 0, weight: 0, noUse: true, noSell: true, c: c, img: IMG + '原石碎片.png', d: d }; };
+  var addMat = function (id, n, c, d) {var __pi=__P.e(16300);try{ if (!DB.items[id]) DB.items[id] = { n: n, type: 'etc', p: 0, gachaWeight: 0, weight: 0, noUse: true, noSell: true, c: c, img: IMG + '原石碎片.png', d: d }; }finally{__P.x(__pi)}};
   addMat(XCRY, '異化次元結晶', 'text-cyan-200', '被裂縫扭過的次元結晶。次元遺物製作（500）、覺醒神話技能書要用。次元裂縫副本的頭目 1% 掉落（隊伍人數加成，最多 ×8）。');
   addMat(MERGE, '聚合的蔑視塵埃', 'text-violet-300', '一千份分裂的蔑視塵埃被壓回一起。幻聖紋要用。次元的鍛造師：分裂的蔑視塵埃 1,000＋血龍鑽 5,000 合成。');
   addMat(LSTONE, '次元支配強化石', 'text-yellow-200', '昇華支配強化石在裂縫裡熔成的一顆。阿納金的號角強化要用。次元的鍛造師：昇華支配強化石 100 顆（三種都算）換 1 顆。');
   var dragonTpl = templateOf('單手劍');
-  DRG.forEach(function (x, i) {
+  DRG.forEach(function (x, i) {var __pi=__P.e(16301);try{
     var id = 'dimr_dragon_' + i, b = dragonTpl ? DB.items[dragonTpl] : {}, d = { type: 'wpn', dmgS: 5, dmgL: 5, hit: 0, dmgBonus: 0, req: 'all', n: '次元時空・' + x, p: 0, gachaWeight: 0, noEnhance: true, noSell: true, dimRelic: true, dimDragon: i, c: 'text-fuchsia-300', weight: 0, img: b.img || IMG + '原石碎片.png' };
     d.d = '【次元遺物・四龍專屬】「龍的同意，是用時間換的。」只在四龍副本裡有效果：' + DRG_FX[i] + '。' + (i < 3 ? '\n用倒影之鏡 ×' + DRG_EVO[i + 1].mirror + '＋四龍的時空碎片 ×' + DRG_EVO[i + 1].frag + ' 進化成「次元時空・' + DRG[i + 1] + '」（次元的鍛造師）。' : '');
     DB.items[id] = d;
     try { if (dragonTpl && typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[dragonTpl]) WEAPON_TAGS[id] = WEAPON_TAGS[dragonTpl].slice(); } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   if (!DB.items[FRAG]) DB.items[FRAG] = { n: '四龍的時空碎片', type: 'etc', p: 0, gachaWeight: 0, weight: 0, noUse: true, noSell: true, c: 'text-fuchsia-300', img: IMG + '原石碎片.png', d: '四龍副本・裂縫的龍留下的時空碎片。用來把「次元時空」武器進化。（次元裂縫限定）' };
 
   // ── 幻聖紋（decisions-1107 1.8）：裝備中的聖紋在裂縫裡升成幻聖紋；原本的特效保留，再加一條新效果 ──
@@ -188,40 +188,40 @@
     V: ['Vow', '打倒怪物回復 2% HP', ['killHeal', 0.02]], W: ['Wing', '每第 6 次攻擊傷害 ×2', ['everyN', 6, 2]], X: ['Xeno', '每次攻擊追加目標最大 HP 0.2% 真實傷害（頭目 0.02%）', ['pctTrue', 0.002, 0.0002]],
     Y: ['Yield', '每 30 秒回復 8% MP', ['mp', 0.08, 30]], Z: ['Zenith', '每 20 秒下一擊傷害 ×2', ['cdHit', 20, 2]]
   };
-  var sigilOf = function (p) { var e = p && p.eq && p.eq.sigil, m = e && /^afk_sigil_([A-Z])$/.exec(e.id); return m ? { it: e, L: m[1] } : null; };
-  function phantomUp() { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  var sigilOf = function (p) {var __pi=__P.e(16302);try{ var e = p && p.eq && p.eq.sigil, m = e && /^afk_sigil_([A-Z])$/.exec(e.id); return m ? { it: e, L: m[1] } : null; }finally{__P.x(__pi)}};
+  function phantomUp() {var __pi=__P.e(16303);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var p = P(), sg = sigilOf(p); if (!sg) { sys('<span class="text-amber-300">要先裝備聖紋。</span>'); return; } if (sg.it.phantom) return;
     if (!(W.__afkDimRiftOn && W.__afkDimRiftOn())) { sys('<span class="text-amber-300">要在次元裂縫裡才能升成幻聖紋。</span>'); return; }
     if (cnt(MERGE) < PHANTOM.merge || cnt(BLOOD) < PHANTOM.blood) { sys('<span class="text-amber-300">要聚合的蔑視塵埃 ' + PHANTOM.merge + '＋血龍鑽 ' + PHANTOM.blood + '。</span>'); return; }
     take(MERGE, PHANTOM.merge); take(BLOOD, PHANTOM.blood); sg.it.phantom = 1;
     sys('<span class="font-bold" style="color:#c4b5fd">✦ 聖紋「' + sg.L + '」成了幻聖紋：多了「' + PH[sg.L][0] + '」——' + esc(PH[sg.L][1]) + '。</span>'); try { calcStats(); saveGame(); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 身上的次元遺物 → 效果 ──
   // 第二版（11-18 21:14）：次元遺物＝原本的至高支配遺物本身，主題記在 it.dimV；舊版（大小傷 5／5）照舊用物品編號
-  var rowOf = function (it) { return it ? (BY[it.dimV] || BY[it.id] || null) : null; };
-  var equipped = function (p) { var e = p && p.eq; if (!e) return []; return Object.keys(e).map(function (k) { return e[k]; }).filter(function (it) { return it && rowOf(it); }); };
-  var lv = function (it) { return Math.max(0, Math.min(5, Number(it.dimEn) || 0)); };
+  var rowOf = function (it) {var __pi=__P.e(16304);try{ return it ? (BY[it.dimV] || BY[it.id] || null) : null; }finally{__P.x(__pi)}};
+  var equipped = function (p) {var __pi=__P.e(16305);try{ var e = p && p.eq; if (!e) return []; return Object.keys(e).map(function (k) { return e[k]; }).filter(function (it) { return it && rowOf(it); }); }finally{__P.x(__pi)}};
+  var lv = function (it) {var __pi=__P.e(16306);try{ return Math.max(0, Math.min(5, Number(it.dimEn) || 0)); }finally{__P.x(__pi)}};
   var FX = null;
-  var build = function (p) {
+  var build = function (p) {var __pi=__P.e(16314);try{
     var f = { out: [], taken: [], stat: {}, list: [], setN: {}, set9: {}, ults: [], cores: [] }, add = function (e) { f.list.push(e); };
-    equipped(p).forEach(function (it) {
+    equipped(p).forEach(function (it) {var __pi=__P.e(16308);try{
       var r = rowOf(it), n = lv(it);
-      [0, 1, 3].forEach(function (i) { if (n >= i + 1) r.fx[i].slice(1).forEach(add); });
+      [0, 1, 3].forEach(function (i) {var __pi=__P.e(16307);try{ if (n >= i + 1) r.fx[i].slice(1).forEach(add); }finally{__P.x(__pi)}});
       if (n >= 3 && it.dimSet && SETK[it.dimSet]) { var s = SETK[it.dimSet]; s.piece.slice(1).forEach(add); f.setN[s.k] = (f.setN[s.k] || 0) + 1; if (n >= 5) f.set9[s.k] = (f.set9[s.k] || 0) + 1; }
       if (n >= 5 && it.dimUlt && ULTK[it.dimUlt]) f.ults.push(ULTK[it.dimUlt]);
-    });
+    }finally{__P.x(__pi)}});
     var sg0 = sigilOf(p); if (sg0 && sg0.it.phantom && PH[sg0.L]) add(PH[sg0.L][2]);
-    Object.keys(f.setN).forEach(function (k) { var s = SETK[k], c = f.setN[k]; if (c >= 3) f.cores.push(s.core); if (c >= 6) s.six.slice(1).forEach(add); if ((f.set9[k] || 0) >= 9) s.nine.slice(1).forEach(add); });
-    var seenU = {}; f.ults = f.ults.filter(function (u) { if (seenU[u.k]) return false; seenU[u.k] = 1; return true; });
-    var seenC = {}; f.cores = f.cores.filter(function (c) { if (seenC[c.n]) return false; seenC[c.n] = 1; return true; });
-    f.sum = function (k) { return f.list.filter(function (e) { return e[0] === k; }); };
-    f.v = function (k) { return f.sum(k).reduce(function (s, e) { return s + (Number(e[1]) || 0); }, 0); };
+    Object.keys(f.setN).forEach(function (k) {var __pi=__P.e(16309);try{ var s = SETK[k], c = f.setN[k]; if (c >= 3) f.cores.push(s.core); if (c >= 6) s.six.slice(1).forEach(add); if ((f.set9[k] || 0) >= 9) s.nine.slice(1).forEach(add); }finally{__P.x(__pi)}});
+    var seenU = {}; f.ults = f.ults.filter(function (u) {var __pi=__P.e(16310);try{ if (seenU[u.k]) return false; seenU[u.k] = 1; return true; }finally{__P.x(__pi)}});
+    var seenC = {}; f.cores = f.cores.filter(function (c) {var __pi=__P.e(16311);try{ if (seenC[c.n]) return false; seenC[c.n] = 1; return true; }finally{__P.x(__pi)}});
+    f.sum = function (k) {var __pi=__P.e(16312);try{ return f.list.filter(function (e) { return e[0] === k; }); }finally{__P.x(__pi)}};
+    f.v = function (k) {var __pi=__P.e(16313);try{ return f.sum(k).reduce(function (s, e) { return s + (Number(e[1]) || 0); }, 0); }finally{__P.x(__pi)}};
     return f;
-  };
+  }finally{__P.x(__pi)}};
   var fx = function () { return FX || (FX = build(P())); };
   var NEWK = { envy: 1, stunHit: 1, cast: 1, faith: 1, rDR: 1, mDR: 1, doubt: 1 };
-  var regNew = function () { if (regNew.done || !W.__afkNewFx) return; regNew.done = true; W.__afkNewFx.add(function (ent) { if (ent !== P()) return []; var l = fx().list.filter(function (e) { return NEWK[e[0]]; }); if (buffOn('quickcast')) l = l.concat([['cast', 0.30], ['stunHit', 10]]); return l; }); };
+  var regNew = function () {var __pi=__P.e(16316);try{ if (regNew.done || !W.__afkNewFx) return; regNew.done = true; W.__afkNewFx.add(function (ent) {var __pi=__P.e(16315);try{ if (ent !== P()) return []; var l = fx().list.filter(function (e) { return NEWK[e[0]]; }); if (buffOn('quickcast')) l = l.concat([['cast', 0.30], ['stunHit', 10]]); return l; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   regNew(); W.addEventListener('load', regNew);
   var dirty = function () { FX = null; };
 
@@ -229,68 +229,68 @@
   var STATK = { critDmg: ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'], crit: ['meleeCrit', 'rangedCrit', 'magicCrit'], hit: ['meleeHit', 'rangedHit', 'magicHit'], res5: ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'] };
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(16319);try{
       var r = oRe.apply(this, arguments);
       try {
         var p = P(); FX = build(p); if (!p || !p.d) return r; try { libUnseal(p.eq && p.eq.wpn); } catch (e) {} if (!p._allyName) { syncFlags(); syncSoul(); }
-        FX.sum('stat').forEach(function (e) { if (e[1] === 'mhpPct') return; (STATK[e[1]] || [e[1]]).forEach(function (k) { p.d[k] = (Number(p.d[k]) || 0) + e[2]; }); });
+        FX.sum('stat').forEach(function (e) {var __pi=__P.e(16318);try{ if (e[1] === 'mhpPct') return; (STATK[e[1]] || [e[1]]).forEach(function (k) {var __pi=__P.e(16317);try{ p.d[k] = (Number(p.d[k]) || 0) + e[2]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
         if (eDR) eDR[1] = Math.min(2, FX.v('erode')); if (eFL) eFL[1] = FX.v('floor');
       } catch (e) { console.warn('[AFK-dimrelic] stats', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
   }
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { if (p !== P()) return; var pct = fx().sum('stat').filter(function (e) { return e[1] === 'mhpPct'; }).reduce(function (s, e) { return s + e[2]; }, 0); if (pct) p.mhp = Math.round(p.mhp * (1 + pct / 100)); });
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(16320);try{ if (p !== P()) return; var pct = fx().sum('stat').filter(function (e) { return e[1] === 'mhpPct'; }).reduce(function (s, e) { return s + e[2]; }, 0); if (pct) p.mhp = Math.round(p.mhp * (1 + pct / 100)); }finally{__P.x(__pi)}});
   var DRm = W.__afkDimRift, eDR = null, eFL = null;
   if (DRm) {
     eDR = ['次元遺物', 0, function (p) { return p === P(); }]; DRm.REDUCE.push(eDR);
     eFL = ['次元遺物', 0, function (p) { return p === P(); }]; DRm.FLOOR.push(eFL);
-    DRm.RECOVER.push(['次元遺物・裂隙行者', function (p) { return p === P() ? fx().v('recover') : 0; }]);
+    DRm.RECOVER.push(['次元遺物・裂隙行者', function (p) {var __pi=__P.e(16321);try{ return p === P() ? fx().v('recover') : 0; }finally{__P.x(__pi)}}]);
   }
 
   // ── 戰鬥狀態 ──
   var B = { hits: 0, lastHit: 0, tgt: null, same: 0, combatAt: 0, lastFight: 0, buffs: {}, cd: {}, next: [], tideUntil: 0, hurtCd: 0, bigCd: 0, reviveCd: 0 };
   var now = function () { return tk(); };
-  var inRift = function () { try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } };
-  var hasDebuff = function (m) { var t = now(); return !!(m && ((m._afkEnvy && m._afkEnvy.u > Date.now()) || (m._dimInk || 0) > t || (m._dimBurn && m._dimBurn.until > t) || (m.st && ((m.st.stun || 0) > 0 || (m.st.freeze || 0) > 0)))); };
-  var burning = function (m) { return !!(m && m._dimBurn && m._dimBurn.until > now()); };
-  var condOk = function (c, m, opt, crit) {
+  var inRift = function () {var __pi=__P.e(16322);try{ try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var hasDebuff = function (m) {var __pi=__P.e(16323);try{ var t = now(); return !!(m && ((m._afkEnvy && m._afkEnvy.u > Date.now()) || (m._dimInk || 0) > t || (m._dimBurn && m._dimBurn.until > t) || (m.st && ((m.st.stun || 0) > 0 || (m.st.freeze || 0) > 0)))); }finally{__P.x(__pi)}};
+  var burning = function (m) {var __pi=__P.e(16324);try{ return !!(m && m._dimBurn && m._dimBurn.until > now()); }finally{__P.x(__pi)}};
+  var condOk = function (c, m, opt, crit) {var __pi=__P.e(16325);try{
     switch (c) {
       case '': return true; case 'rift': return inRift(); case 'boss': return !!(m && m.boss);
       case 'bossLow': return !!(m && m.boss && m.curHp < m.hp * 0.5); case 'low30': return !!(m && m.curHp < m.hp * 0.3);
       case 'burn': return burning(m); case 'debuff': return hasDebuff(m); case 'ranged': return opt && opt.kind === 'ranged'; case 'magic': return opt && opt.kind === 'magic';
       case 'bossCrit': return !!(m && m.boss && crit);
     } return false;
-  };
-  var hurtMob = function (m, v) {
+  }finally{__P.x(__pi)}};
+  var hurtMob = function (m, v) {var __pi=__P.e(16326);try{
     if (!m || m._dead || !(v > 0)) return; m.curHp -= Math.floor(v);
     if (m.curHp <= 0) { var i = mobs().indexOf(m); if (i >= 0) { m.curHp = 0; try { killMob(i); } catch (e) {} } }
-  };
-  var liveMobs = function () { return mobs().filter(function (m) { return m && !m._dead && m.curHp > 0 && !m.isAlly; }); };
+  }finally{__P.x(__pi)}};
+  var liveMobs = function () {var __pi=__P.e(16328);try{ return mobs().filter(function (m) {var __pi=__P.e(16327);try{ return m && !m._dead && m.curHp > 0 && !m.isAlly; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var buffOn = function (k) { return (B.buffs[k] || 0) > now(); };
-  var dragonTier = function (p) { p = p || P(); var w = p && p.eq && p.eq.wpn, d = w && DB.items[w.id]; return d && d.dimDragon != null ? d.dimDragon : -1; };
-  var inDragon = function () { try { var R = W.__afkRiftDg && W.__afkRiftDg.run(); if (R && R.id === 'dragons') return true; } catch (e) {} var s = S(); return !!s.antharas; };
-  var isDragon = function (m) { return !!(m && /安塔瑞斯|法利昂|林德拜爾|巴拉卡斯/.test(m.n || '')); };
+  var dragonTier = function (p) {var __pi=__P.e(16329);try{ p = p || P(); var w = p && p.eq && p.eq.wpn, d = w && DB.items[w.id]; return d && d.dimDragon != null ? d.dimDragon : -1; }finally{__P.x(__pi)}};
+  var inDragon = function () {var __pi=__P.e(16330);try{ try { var R = W.__afkRiftDg && W.__afkRiftDg.run(); if (R && R.id === 'dragons') return true; } catch (e) {} var s = S(); return !!s.antharas; }finally{__P.x(__pi)}};
+  var isDragon = function (m) {var __pi=__P.e(16331);try{ return !!(m && /安塔瑞斯|法利昂|林德拜爾|巴拉卡斯/.test(m.n || '')); }finally{__P.x(__pi)}};
   W.__afkDimRelic = {
     LIST: LIST, BY: BY, SETS: SETS, ULT: ULT, fx: fx, rowOf: function (it) { return rowOf(it); },
-    dragonTier: function () { return inDragon() ? dragonTier() : -1; },
-    roomCut: function () { var t = inDragon() ? dragonTier() : -1; return t >= 3 ? 0.75 : t === 2 ? 0.5 : t === 1 ? 0.3 : 0; },
-    ignoreArmor: function () { return inDragon() && dragonTier() >= 0; },
-    noFury: function () { return inDragon() && dragonTier() >= 2; }
+    dragonTier: function () {var __pi=__P.e(16332);try{ return inDragon() ? dragonTier() : -1; }finally{__P.x(__pi)}},
+    roomCut: function () {var __pi=__P.e(16333);try{ var t = inDragon() ? dragonTier() : -1; return t >= 3 ? 0.75 : t === 2 ? 0.5 : t === 1 ? 0.3 : 0; }finally{__P.x(__pi)}},
+    ignoreArmor: function () {var __pi=__P.e(16334);try{ return inDragon() && dragonTier() >= 0; }finally{__P.x(__pi)}},
+    noFury: function () {var __pi=__P.e(16335);try{ return inDragon() && dragonTier() >= 2; }finally{__P.x(__pi)}}
   };
 
   // 造成的傷害
   var hooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(16343);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return hooked;
     var o = C.damage; hooked = true;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(16342);try{
       var p = P();
       try {
         if (p && actor === p && target && amount > 0 && !(opt && opt._dimNested)) {
           var f = fx(), crit = !!(opt && opt.packet && opt.packet.crit), normal = !!(opt && opt.packet), t = now(), mul = 1;
           B.lastFight = t; if (!B.combatAt) B.combatAt = t;
-          f.sum('out').forEach(function (e) { if (condOk(e[2], target, opt, crit)) mul += e[1]; });
+          f.sum('out').forEach(function (e) {var __pi=__P.e(16336);try{ if (condOk(e[2], target, opt, crit)) mul += e[1]; }finally{__P.x(__pi)}});
           // 越打越強
           if (B.tgt !== target) { B.tgt = target; B.same = Math.floor(B.same * (f.v('sameKeep') ? 0.5 : 0)); }
           B.same++; var sameCap = f.v('same'); if (sameCap) mul += Math.min(sameCap, Math.floor(B.same / 10) * 0.01);
@@ -302,49 +302,49 @@
           var dt = dragonTier(p); if (dt >= 0 && inDragon() && isDragon(target)) mul += [0.5, 1, 1.5, 2.5][dt];
           if (normal) {
             B.hits++;
-            if (f.sum('everyN').length) f.sum('everyN').forEach(function (e) { if (B.hits % e[1] === 0) mul *= e[2]; });
-            f.sum('cdHit').forEach(function (e, i) { var key = 'cdh' + i; if (t >= (B.cd[key] || 0)) { B.cd[key] = t + e[1] * 10; mul *= e[2]; if (i === 0 && f.sum('cdStun').length && !target.boss) stunMob(target, f.sum('cdStun')[0][1] || 1); } });
+            if (f.sum('everyN').length) f.sum('everyN').forEach(function (e) {var __pi=__P.e(16337);try{ if (B.hits % e[1] === 0) mul *= e[2]; }finally{__P.x(__pi)}});
+            f.sum('cdHit').forEach(function (e, i) {var __pi=__P.e(16338);try{ var key = 'cdh' + i; if (t >= (B.cd[key] || 0)) { B.cd[key] = t + e[1] * 10; mul *= e[2]; if (i === 0 && f.sum('cdStun').length && !target.boss) stunMob(target, f.sum('cdStun')[0][1] || 1); } }finally{__P.x(__pi)}});
             if (B.critNext) { mul *= B.critNext; B.critNext = 0; }
             if (B.next.length) mul *= B.next.shift();
-            if (crit) f.sum('critNext').forEach(function (e) { if (Math.random() < e[1]) B.critNext = e[2]; });
+            if (crit) f.sum('critNext').forEach(function (e) {var __pi=__P.e(16339);try{ if (Math.random() < e[1]) B.critNext = e[2]; }finally{__P.x(__pi)}});
           }
           amount = amount * mul;
           f.sum('flat').forEach(function (e) { amount += e[1]; });
-          f.sum('pctTrue').forEach(function (e) { amount += (target.hp || 0) * (target.boss ? e[2] : e[1]); });
+          f.sum('pctTrue').forEach(function (e) {var __pi=__P.e(16340);try{ amount += (target.hp || 0) * (target.boss ? e[2] : e[1]); }finally{__P.x(__pi)}});
           B.lastHit = amount;
           // 命中後的觸發
           var after = amount;
-          setTimeout(function () { try { onHit(p, target, after, opt, f); } catch (e) {} }, 0);
+          setTimeout(function () {var __pi=__P.e(16341);try{ try { onHit(p, target, after, opt, f); } catch (e) {} }finally{__P.x(__pi)}}, 0);
         }
       } catch (e) { console.warn('[AFK-dimrelic] out', e); }
       try { if (p && actor !== p && amount > 0 && buffOn('horn') && (p.allies || []).indexOf(actor) >= 0) amount *= 1.3; } catch (e) {}
       return o.call(this, actor, target, amount, opt);
-    };
+    }finally{__P.x(__pi)}};
     return true;
-  };
-  var stunMob = function (m, sec) { try { var st = m.st || (m.st = {}); st.stun = Math.max(st.stun || 0, sec * 10); } catch (e) {} };
-  function onHit(p, m, v, opt, f) {
+  }finally{__P.x(__pi)}};
+  var stunMob = function (m, sec) {var __pi=__P.e(16344);try{ try { var st = m.st || (m.st = {}); st.stun = Math.max(st.stun || 0, sec * 10); } catch (e) {} }finally{__P.x(__pi)}};
+  function onHit(p, m, v, opt, f) {var __pi=__P.e(16352);try{
     var t = now(), others = liveMobs().filter(function (x) { return x !== m; });
     if (B.collapse && opt && opt.packet) { B.collapse = 0; others.forEach(function (x) { hurtMob(x, v * 0.5); }); }
-    f.sum('leech').forEach(function (e) { p.hp = Math.min(p.mhp, p.hp + Math.floor(v * e[1])); if (f.sum('tide').length) B.tideUntil = t + f.sum('tide')[0][1] * 10; });
-    f.sum('aoe').forEach(function (e) { if (Math.random() < e[1]) { others.forEach(function (x) { hurtMob(x, v * e[2]); }); } });
+    f.sum('leech').forEach(function (e) {var __pi=__P.e(16345);try{ p.hp = Math.min(p.mhp, p.hp + Math.floor(v * e[1])); if (f.sum('tide').length) B.tideUntil = t + f.sum('tide')[0][1] * 10; }finally{__P.x(__pi)}});
+    f.sum('aoe').forEach(function (e) {var __pi=__P.e(16346);try{ if (Math.random() < e[1]) { others.forEach(function (x) { hurtMob(x, v * e[2]); }); } }finally{__P.x(__pi)}});
     var chain = f.v('copyChain');
-    f.sum('copy').forEach(function (e) { if (Math.random() < e[1]) { hurtMob(m, v); if (chain && Math.random() < chain) hurtMob(m, v); } });
-    f.sum('stun').forEach(function (e) { if (!m.boss && Math.random() < e[1]) stunMob(m, e[2]); });
-    f.sum('splash').forEach(function (e) { if (opt && opt.packet && others.length) hurtMob(others[0], v * e[1]); });
+    f.sum('copy').forEach(function (e) {var __pi=__P.e(16347);try{ if (Math.random() < e[1]) { hurtMob(m, v); if (chain && Math.random() < chain) hurtMob(m, v); } }finally{__P.x(__pi)}});
+    f.sum('stun').forEach(function (e) {var __pi=__P.e(16348);try{ if (!m.boss && Math.random() < e[1]) stunMob(m, e[2]); }finally{__P.x(__pi)}});
+    f.sum('splash').forEach(function (e) {var __pi=__P.e(16349);try{ if (opt && opt.packet && others.length) hurtMob(others[0], v * e[1]); }finally{__P.x(__pi)}});
     var bx = f.v('burnX') || 1, stackMax = 1 + f.v('burnStack') - (f.sum('burnStack').length ? f.sum('burnStack').length : 0);
-    f.sum('burn').forEach(function (e) { if (Math.random() < e[1]) { var b = m._dimBurn && m._dimBurn.until > t ? m._dimBurn : (m._dimBurn = { n: 0, per: 0, until: 0 }); b.n = Math.min(Math.max(1, stackMax), b.n + 1); b.per = Math.max(b.per, v * e[2] * bx); b.until = t + e[3] * 10; } });
+    f.sum('burn').forEach(function (e) {var __pi=__P.e(16350);try{ if (Math.random() < e[1]) { var b = m._dimBurn && m._dimBurn.until > t ? m._dimBurn : (m._dimBurn = { n: 0, per: 0, until: 0 }); b.n = Math.min(Math.max(1, stackMax), b.n + 1); b.per = Math.max(b.per, v * e[2] * bx); b.until = t + e[3] * 10; } }finally{__P.x(__pi)}});
     var inkX = f.v('inkX');
-    f.sum('ink').forEach(function (e) { if (Math.random() < e[1]) { m._dimInk = t + e[2] * 10; m._dimInkK = 0.3 + inkX; } });
-  }
+    f.sum('ink').forEach(function (e) {var __pi=__P.e(16351);try{ if (Math.random() < e[1]) { m._dimInk = t + e[2] * 10; m._dimInkK = 0.3 + inkX; } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   if (!hookDamage()) { try { document.addEventListener('DOMContentLoaded', hookDamage); } catch (e) {} }
 
   // 受到的傷害
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(16354);try{
     var p = P(); if (!p) return 1;
     if (ent !== p) { if (fx().v('partyTaken') && (p.allies || []).indexOf(ent) >= 0) return 1 - fx().v('partyTaken'); return 1; }
     var f = fx(), k = 1, t = now();
-    f.sum('taken').forEach(function (e) { if (e[2] === '' || (e[2] === 'boss' && mob && mob.boss) || (e[2] === 'low30' && p.hp < p.mhp * 0.3)) k -= e[1]; });
+    f.sum('taken').forEach(function (e) {var __pi=__P.e(16353);try{ if (e[2] === '' || (e[2] === 'boss' && mob && mob.boss) || (e[2] === 'low30' && p.hp < p.mhp * 0.3)) k -= e[1]; }finally{__P.x(__pi)}});
     var tt = f.v('timeTaken'); if (tt && B.combatAt) k -= Math.min(tt, Math.floor((t - B.combatAt) / 300) * 0.01);
     if (B.tideUntil > t) k -= f.sum('tide').length ? f.sum('tide')[0][2] : 0;
     if (mob && (mob._dimInk || 0) > t) k -= (mob._dimInkK || 0.3) + f.v('inkTaken');
@@ -353,11 +353,11 @@
     if (buffOn('beliefShield')) k *= 0.6; if (buffOn('faithwall')) k *= 0.4; if (B.faithBig > t) k *= 1 - B.faithBigP;
     if (f.v('dodge') && Math.random() < f.v('dodge')) k = 0;
     return Math.max(0, k);
-  });
+  }finally{__P.x(__pi)}});
   var R = W.AFK_RELIC_RUNTIME;
   if (R && typeof R.incoming === 'function') {
     var oInc = R.incoming;
-    R.incoming = function (target, damage, attacker, opts) {
+    R.incoming = function (target, damage, attacker, opts) {var __pi=__P.e(16358);try{
       var out = oInc.apply(this, arguments);
       try {
         var p = P(); if (p && target === p && typeof out === 'number' && out > 0) {
@@ -366,48 +366,48 @@
           if (f.sum('bigHit').length && out > p.mhp * 0.2 && t >= B.bigCd) { var bh = f.sum('bigHit')[0]; out *= 1 - bh[2]; B.bigCd = t + bh[3] * 10; }
           var refl = f.v('reflect') + (buffOn('scale') ? 0.2 : 0) + (buffOn('mirrorback') ? 0.5 : 0);
           if (attacker && attacker !== p && refl > 0 && attacker.curHp > 0 && !attacker.isAlly && mobs().indexOf(attacker) >= 0) hurtMob(attacker, out * refl);
-          f.sum('thorn').forEach(function (e) { if (attacker && mobs().indexOf(attacker) >= 0 && Math.random() < e[1]) attacker._dimThorn = { until: t + e[4] * 10, pct: attacker.boss ? e[3] : e[2] }; });
-          if (p.hp < p.mhp * 0.3 && t >= B.hurtCd) f.sum('hurtHeal').forEach(function (e) { if (Math.random() < e[1]) { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); B.hurtCd = t + e[3] * 10; } });
+          f.sum('thorn').forEach(function (e) {var __pi=__P.e(16355);try{ if (attacker && mobs().indexOf(attacker) >= 0 && Math.random() < e[1]) attacker._dimThorn = { until: t + e[4] * 10, pct: attacker.boss ? e[3] : e[2] }; }finally{__P.x(__pi)}});
+          if (p.hp < p.mhp * 0.3 && t >= B.hurtCd) f.sum('hurtHeal').forEach(function (e) {var __pi=__P.e(16356);try{ if (Math.random() < e[1]) { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); B.hurtCd = t + e[3] * 10; } }finally{__P.x(__pi)}});
           if (out >= p.hp) {
             if (hasUlt('death') && ready('death')) { use('death'); out = Math.max(0, p.hp - 1); B.buffs.invuln = t + 30; clog(tag('借來的死亡') + '死亡被推遲了。'); }
-            else if (f.sum('revive').length && t >= B.reviveCd) { var rv = f.sum('revive')[0]; B.reviveCd = t + rv[2] * 10; out = Math.max(0, p.hp - 1); setTimeout(function () { try { p.hp = Math.max(p.hp, Math.floor(p.mhp * rv[1])); } catch (e) {} }, 0); clog(tag('無盡') + '你又站了起來。'); }
+            else if (f.sum('revive').length && t >= B.reviveCd) { var rv = f.sum('revive')[0]; B.reviveCd = t + rv[2] * 10; out = Math.max(0, p.hp - 1); setTimeout(function () {var __pi=__P.e(16357);try{ try { p.hp = Math.max(p.hp, Math.floor(p.mhp * rv[1])); } catch (e) {} }finally{__P.x(__pi)}}, 0); clog(tag('無盡') + '你又站了起來。'); }
           }
         }
       } catch (e) {}
       return out;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.foulWaterHealMult === 'function') {
     var oFoul = W.foulWaterHealMult;
-    W.foulWaterHealMult = function (target) { var m = oFoul.apply(this, arguments); try { if (target === P() && fx().v('healIn')) m *= 1 + fx().v('healIn'); } catch (e) {} return m; };
+    W.foulWaterHealMult = function (target) {var __pi=__P.e(16359);try{ var m = oFoul.apply(this, arguments); try { if (target === P() && fx().v('healIn')) m *= 1 + fx().v('healIn'); } catch (e) {} return m; }finally{__P.x(__pi)}};
     try { (0, eval)('foulWaterHealMult = window.foulWaterHealMult'); } catch (e) {}
   }
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(16360);try{
       var m = mobs()[idx], was = !!(m && m._dead), r = oKill.apply(this, arguments);
       try { var p = P(); if (p && m && !was && m._dead && !p.dead) { var kh = fx().v('killHeal'); if (kh) p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * kh)); dropDragon(m); var dr0 = drec(); if (dr0 && dr0.libEn && dr0.ero) { dr0.resBack = Math.min(dr0.ero, (dr0.resBack || 0) + 5 * dr0.libEn); } } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 冷卻：核心技能、遺物絕技 ──
-  var tag = function (s) { return '<span class="font-bold" style="color:#67e8f9">【' + s + '】</span>'; };
-  var hasUlt = function (k) { return fx().ults.some(function (u) { return u.k === k; }); };
-  var ready = function (k) { return now() >= (B.cd['u' + k] || 0); };
-  var use = function (k, cd) { var u = ULTK[k]; B.cd['u' + k] = now() + (cd || (u && u.cd) || 60) * 10; };
-  var party = function () { var p = P(); if (!p) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && a.curHp > 0; })); };
-  var heal = function (x, pct) { if (x === P()) x.hp = Math.min(x.mhp, x.hp + Math.floor(x.mhp * pct)); else x.curHp = Math.min(x.mhp, (x.curHp || 0) + Math.floor(x.mhp * pct)); };
-  var tgt = function () { try { var t = typeof getTarget === 'function' ? getTarget() : null; if (t && !t._dead && t.curHp > 0) return t; } catch (e) {} return liveMobs()[0]; };
-  var drec = function () { try { return DRm && DRm.rec(P()); } catch (e) { return null; } };
-  function castUlt(u) {
+  var tag = function (s) {var __pi=__P.e(16361);try{ return '<span class="font-bold" style="color:#67e8f9">【' + s + '】</span>'; }finally{__P.x(__pi)}};
+  var hasUlt = function (k) {var __pi=__P.e(16362);try{ return fx().ults.some(function (u) { return u.k === k; }); }finally{__P.x(__pi)}};
+  var ready = function (k) {var __pi=__P.e(16363);try{ return now() >= (B.cd['u' + k] || 0); }finally{__P.x(__pi)}};
+  var use = function (k, cd) {var __pi=__P.e(16364);try{ var u = ULTK[k]; B.cd['u' + k] = now() + (cd || (u && u.cd) || 60) * 10; }finally{__P.x(__pi)}};
+  var party = function () {var __pi=__P.e(16366);try{ var p = P(); if (!p) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) {var __pi=__P.e(16365);try{ return a && !a._downed && a.curHp > 0; }finally{__P.x(__pi)}})); }finally{__P.x(__pi)}};
+  var heal = function (x, pct) {var __pi=__P.e(16367);try{ if (x === P()) x.hp = Math.min(x.mhp, x.hp + Math.floor(x.mhp * pct)); else x.curHp = Math.min(x.mhp, (x.curHp || 0) + Math.floor(x.mhp * pct)); }finally{__P.x(__pi)}};
+  var tgt = function () {var __pi=__P.e(16368);try{ try { var t = typeof getTarget === 'function' ? getTarget() : null; if (t && !t._dead && t.curHp > 0) return t; } catch (e) {} return liveMobs()[0]; }finally{__P.x(__pi)}};
+  var drec = function () {var __pi=__P.e(16369);try{ try { return DRm && DRm.rec(P()); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  function castUlt(u) {var __pi=__P.e(16372);try{
     var p = P(), t = now(), ms = liveMobs(), tg = tgt(), last = Math.max(1, B.lastHit || (p.d && p.d.meleeDmg) || 50);
     switch (u.k) {
       case 'collapse': if (!tg) return false; B.next.push(12); B.collapse = 1; break;
       case 'ladder': if (!tg) return false; B.next.push(3, 3, 3, 3, 3); break;
       case 'stop': if (!ms.length) return false; ms.forEach(function (m) { stunMob(m, m.boss ? 1 : 3); }); B.buffs.stop = t + 80; break;
       case 'tentacle': if (!ms.length) return false; for (var i = 0; i < 8; i++) hurtMob(ms[Math.floor(Math.random() * ms.length)], last); break;
-      case 'meteor': if (!ms.length) return false; ms.forEach(function (m) { hurtMob(m, p.mhp * (m.boss ? 1 : 3)); }); break;
+      case 'meteor': if (!ms.length) return false; ms.forEach(function (m) {var __pi=__P.e(16370);try{ hurtMob(m, p.mhp * (m.boss ? 1 : 3)); }finally{__P.x(__pi)}}); break;
       case 'drill': if (!tg) return false; tg._dimBurn = { n: 1, per: last, until: t + 100 }; break;
       case 'mirrorwall': if (!ms.length) return false; B.buffs.mirrorwall = t + 40; break;
       case 'song': if (p.hp >= p.mhp * 0.7) return false; party().forEach(function (x) { heal(x, 0.4); }); break;
@@ -415,7 +415,7 @@
       case 'nolight': var r = drec(); if (!r || !(r.light > 0)) return false; r.light = 0; B.buffs.nolight = t + 60; try { calcStats(); } catch (e) {} break;
       case 'death': return false;
       case 'scale': if (!ms.length) return false; B.buffs.scale = t + 80; break;
-      case 'envyblade': if (!ms.length) return false; ms.forEach(function (m) { var e0 = m._afkEnvy && m._afkEnvy.u > Date.now() ? m._afkEnvy.p : 0; m._afkEnvy = { u: Date.now() + 8000, p: Math.max(e0, 0.25) }; }); break;
+      case 'envyblade': if (!ms.length) return false; ms.forEach(function (m) {var __pi=__P.e(16371);try{ var e0 = m._afkEnvy && m._afkEnvy.u > Date.now() ? m._afkEnvy.p : 0; m._afkEnvy = { u: Date.now() + 8000, p: Math.max(e0, 0.25) }; }finally{__P.x(__pi)}}); break;
       case 'faithwall': if (!ms.length) return false; B.buffs.faithwall = t + 60; break;
       case 'quickcast': if (!ms.length) return false; B.buffs.quickcast = t + 100; break;
       case 'agent': if (!ms.length) return false; B.buffs.agent = t + 150; break;
@@ -426,8 +426,8 @@
     }
     use(u.k); clog(tag(u.n) + esc(u.d));
     return true;
-  }
-  function castCore(c) {
+  }finally{__P.x(__pi)}}
+  function castCore(c) {var __pi=__P.e(16375);try{
     var p = P(), t = now(), ms = liveMobs(), tg = tgt(), last = Math.max(1, B.lastHit || 50), key = 'c' + c.n;
     if (t < (B.cd[key] || 0)) return;
     var ok = true;
@@ -439,34 +439,34 @@
       case '墜光': var r3 = drec(); if (r3 && r3.light > 0) { r3.light = Math.max(0, r3.light - 2); try { calcStats(); } catch (e) {} } else ok = false; break;
       case '無盡': if (ms.length) B.buffs.endless = t + 150; else ok = false; break;
       case '鏡返': if (ms.length) B.buffs.mirrorback = t + 30; else ok = false; break;
-      case '燎原': if (ms.length) ms.forEach(function (m) { m._dimBurn = { n: 1, per: last * 0.3, until: t + 50 }; }); else ok = false; break;
-      case '墨潮': if (ms.length) ms.forEach(function (m) { m._dimInk = t + 50; m._dimInkK = 0.3 + fx().v('inkX'); }); else ok = false; break;
+      case '燎原': if (ms.length) ms.forEach(function (m) {var __pi=__P.e(16373);try{ m._dimBurn = { n: 1, per: last * 0.3, until: t + 50 }; }finally{__P.x(__pi)}}); else ok = false; break;
+      case '墨潮': if (ms.length) ms.forEach(function (m) {var __pi=__P.e(16374);try{ m._dimInk = t + 50; m._dimInkK = 0.3 + fx().v('inkX'); }finally{__P.x(__pi)}}); else ok = false; break;
       case '信念之盾': if (ms.length) B.buffs.beliefShield = t + 60; else ok = false; break;
       case '停擺': if (ms.length) ms.forEach(function (m) { stunMob(m, m.boss ? 0.5 : 2); }); else ok = false; break;
     }
     if (ok) B.cd[key] = t + c.cd * 10;
-  }
+  }finally{__P.x(__pi)}}
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(16381);try{
       var t0 = tk(), r = oTick.apply(this, arguments);
       try {
         var p = P(), t = tk(); if (!p || t === t0) return r;
         if (p.dead || (typeof mapState !== 'undefined' && /^town/.test(mapState.current || ''))) { B.combatAt = 0; B.same = 0; B.tgt = null; }
         // 控制縮短
-        var cc = Math.min(1, fx().v('cc')); if (cc && p.statuses) ['stun', 'freeze'].forEach(function (k) { if (p.statuses[k] > 0) { if (cc >= 1) p.statuses[k] = 0; else if (Math.random() < cc) p.statuses[k] = Math.max(0, p.statuses[k] - 1); } });
+        var cc = Math.min(1, fx().v('cc')); if (cc && p.statuses) ['stun', 'freeze'].forEach(function (k) {var __pi=__P.e(16376);try{ if (p.statuses[k] > 0) { if (cc >= 1) p.statuses[k] = 0; else if (Math.random() < cc) p.statuses[k] = Math.max(0, p.statuses[k] - 1); } }finally{__P.x(__pi)}});
         if (t % 10 !== 0) return r;
         var f = fx(), sec = Math.floor(t / 10);
         if (p.dead) return r;
         if (!B.combatAt && liveMobs().length) B.combatAt = t;
-        f.sum('regen').forEach(function (e) { if (sec % e[2] === 0) heal(p, e[1]); });
-        f.sum('regenParty').forEach(function (e) { if (sec % e[2] === 0) party().forEach(function (x) { heal(x, e[1]); }); });
-        f.sum('mp').forEach(function (e) { if (sec % e[2] === 0) p.mp = Math.min(p.mmp || 0, (p.mp || 0) + Math.floor((p.mmp || 0) * e[1])); });
+        f.sum('regen').forEach(function (e) {var __pi=__P.e(16377);try{ if (sec % e[2] === 0) heal(p, e[1]); }finally{__P.x(__pi)}});
+        f.sum('regenParty').forEach(function (e) {var __pi=__P.e(16378);try{ if (sec % e[2] === 0) party().forEach(function (x) { heal(x, e[1]); }); }finally{__P.x(__pi)}});
+        f.sum('mp').forEach(function (e) {var __pi=__P.e(16379);try{ if (sec % e[2] === 0) p.mp = Math.min(p.mmp || 0, (p.mp || 0) + Math.floor((p.mmp || 0) * e[1])); }finally{__P.x(__pi)}});
         // 燃燒、反燒
-        liveMobs().forEach(function (m) {
+        liveMobs().forEach(function (m) {var __pi=__P.e(16380);try{
           if (m._dimBurn && m._dimBurn.until > t) hurtMob(m, m._dimBurn.per * (m._dimBurn.n || 1));
           if (m._dimThorn && m._dimThorn.until > t) hurtMob(m, (m.hp || 0) * m._dimThorn.pct);
-        });
+        }finally{__P.x(__pi)}});
         // 四龍・序：每 30 秒龍 1% 真實
         if (dragonTier(p) >= 3 && inDragon() && sec % 30 === 0) liveMobs().filter(isDragon).forEach(function (m) { hurtMob(m, m.hp * 0.01); });
         if (!liveMobs().length && !f.ults.some(function (u) { return !u.off; })) return r;
@@ -474,12 +474,12 @@
         f.ults.forEach(function (u) { if (ready(u.k)) castUlt(u); });
       } catch (e) { console.warn('[AFK-dimrelic] tick', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
   // ── 四龍掉落 ──
-  function dropDragon(m) {
+  function dropDragon(m) {var __pi=__P.e(16382);try{
     try {
       var R2 = W.__afkRiftDg && W.__afkRiftDg.run(); if (!R2 || R2.id !== 'dragons' || !m._rdBoss) return;
       var n = 3 + Math.floor(Math.random() * 3); gainItem(FRAG, n, true, true);
@@ -487,14 +487,14 @@
       if (Math.random() < 0.1) { gainItem('dimr_dragon_0', 1, true, true); got += '、<b>' + esc(DB.items.dimr_dragon_0.n) + '</b>'; }
       sys('<span class="text-fuchsia-300">' + esc(m.n) + ' 留下了 ' + got + '。</span>');
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 次元支配（至高支配・封 武器解放）、縫天★、阿納金的號角 ──
   var LIB = { en: [100, 150, 200, 250, 500], rate: [100, 80, 60, 40, 100] };
   var WTYPES = WT.map(function (w) { return w[0]; });
-  var wpnOf = function (p) { var w = p && p.eq && p.eq.wpn; return w && DB.items[w.id] ? w : null; };
-  var isSup = function (it) { var d = it && DB.items[it.id]; return !!(d && d.type === 'wpn' && d.relicEvo != null); };
-  var libMats = function () {
+  var wpnOf = function (p) {var __pi=__P.e(16383);try{ var w = p && p.eq && p.eq.wpn; return w && DB.items[w.id] ? w : null; }finally{__P.x(__pi)}};
+  var isSup = function (it) {var __pi=__P.e(16384);try{ var d = it && DB.items[it.id]; return !!(d && d.type === 'wpn' && d.relicEvo != null); }finally{__P.x(__pi)}};
+  var libMats = function () {var __pi=__P.e(16392);try{
     var used = {}, out = {};
     // 11-23 17:57 Ping：奇古獸遺物全部都算（原本只認目錄裡的曼陀羅之靈、阿茲特獻祭亡靈）。
     //   先用目錄裡的，再用其他奇古獸遺物，回響遺物（王的）排最後，免得先被拿去當材料。
@@ -515,13 +515,13 @@
       '雙手鈍器': 'relic_boss_dwarfgen relic_boss_dudama relic_boss_aruba relic_fill_m48 relic_fill_m71 relic_fill_b04 relic_fill_b30 relic_fill_b73 relic_echo_flame_avatar relic_echo_iv_imp',
       '單手鈍器': 'relic_echo_death_boss'
     }, REL_WT_BY = {};
-    Object.keys(REL_WT).forEach(function (k) { REL_WT[k].split(' ').forEach(function (id) { REL_WT_BY[id] = k.split('/'); }); });
+    Object.keys(REL_WT).forEach(function (k) {var __pi=__P.e(16385);try{ REL_WT[k].split(' ').forEach(function (id) { REL_WT_BY[id] = k.split('/'); }); }finally{__P.x(__pi)}});
     relWtBy = REL_WT_BY;
     // 11-24 03:09：目錄裡沒有的遺物武器（日出版、王的、補充的…）照遊戲判定的武器種類算（原本完全不認）
     // 11-24 03:29 Ping：符合武器種類就可以——強化過、昇華過的也算（至高支配、次元遺物、GM 不算）；同一格先用強化值最低的、昇華的排最後
-    var libBase = function (x) { var d = x && DB.items[x.id]; if (!d || d.type !== 'wpn' || !d.relic || d.relicEvo != null || d.gmOnly || d.dimRelic || d.dimDragon != null || x.dimV || x.dimLib) return null; return d.relicBase || String(x.id).split('~')[0]; };
-    var libRank = function (x) { var d = DB.items[x.id] || {}; return (d.relicAsc != null ? 100 + (Number(d.relicAsc) || 0) : 0) + (Number(d.relicPlus) || 0); };
-    var libSlots = function (x) {
+    var libBase = function (x) {var __pi=__P.e(16386);try{ var d = x && DB.items[x.id]; if (!d || d.type !== 'wpn' || !d.relic || d.relicEvo != null || d.gmOnly || d.dimRelic || d.dimDragon != null || x.dimV || x.dimLib) return null; return d.relicBase || String(x.id).split('~')[0]; }finally{__P.x(__pi)}};
+    var libRank = function (x) {var __pi=__P.e(16387);try{ var d = DB.items[x.id] || {}; return (d.relicAsc != null ? 100 + (Number(d.relicAsc) || 0) : 0) + (Number(d.relicPlus) || 0); }finally{__P.x(__pi)}};
+    var libSlots = function (x) {var __pi=__P.e(16388);try{
       var bid = libBase(x); if (!bid || !DB.items[bid]) return [];
       var cs = catalogSlot(bid); if (cs) return [cs];
       if (REL_WT_BY[bid]) return REL_WT_BY[bid];
@@ -532,52 +532,52 @@
       if (fam && WTYPES.indexOf(fam) >= 0) out.push(fam);
       if (tg.indexOf('武士刀') >= 0 && out.indexOf('武士刀') < 0) out.push('武士刀');
       return out;
-    };
-    var qiguRank = function (x) { var bid = libBase(x), d = bid && DB.items[bid]; if (!d || !d.qigu) return 0; return (catalogSlot(bid) === '奇古獸' ? 1 : /^relic_echo_/.test(bid) ? 3 : 2) * 1000 + libRank(x); };
-    WTYPES.forEach(function (t) {
-      var c = inv().filter(function (x) { return x && !x.lock && !used[x.uid] && (libSlots(x).indexOf(t) >= 0 || (t === '奇古獸' && qiguRank(x) > 0)); });
+    }finally{__P.x(__pi)}};
+    var qiguRank = function (x) {var __pi=__P.e(16389);try{ var bid = libBase(x), d = bid && DB.items[bid]; if (!d || !d.qigu) return 0; return (catalogSlot(bid) === '奇古獸' ? 1 : /^relic_echo_/.test(bid) ? 3 : 2) * 1000 + libRank(x); }finally{__P.x(__pi)}};
+    WTYPES.forEach(function (t) {var __pi=__P.e(16391);try{
+      var c = inv().filter(function (x) {var __pi=__P.e(16390);try{ return x && !x.lock && !used[x.uid] && (libSlots(x).indexOf(t) >= 0 || (t === '奇古獸' && qiguRank(x) > 0)); }finally{__P.x(__pi)}});
       if (t === '奇古獸') c.sort(function (a, b) { return qiguRank(a) - qiguRank(b); });
       else c.sort(function (a, b) { return libRank(a) - libRank(b); });
       out[t] = c[0] || null; if (out[t]) used[out[t].uid] = 1;
-    });
+    }finally{__P.x(__pi)}});
     return out;
-  };
-  function liberate() {
+  }finally{__P.x(__pi)}};
+  function liberate() {var __pi=__P.e(16394);try{
     var p = P(), w = wpnOf(p); if (!w || !isSup(w)) { sys('<span class="text-amber-300">要先裝備「至高支配・封」的武器。</span>'); return; }
     if (w.dimLib) { sys('<span class="text-amber-300">已經是次元支配了。</span>'); return; }
     var m = libMats(), miss = WTYPES.filter(function (t) { return !m[t]; }); if (miss.length) { sys('<span class="text-amber-300">還缺這些種類的遺物武器（背包裡、沒上鎖）：' + esc(miss.join('、')) + '。</span>'); return; }
-    WTYPES.forEach(function (t) { var x = m[t], i = p.inv.indexOf(x); if (i >= 0) { if ((x.cnt || 1) > 1) x.cnt--; else p.inv.splice(i, 1); } });
+    WTYPES.forEach(function (t) {var __pi=__P.e(16393);try{ var x = m[t], i = p.inv.indexOf(x); if (i >= 0) { if ((x.cnt || 1) > 1) x.cnt--; else p.inv.splice(i, 1); } }finally{__P.x(__pi)}});
     w.dimLib = 1; w.dimLibEn = 0; try { libUnseal(w); } catch (e) {}
     sys('<span class="font-bold" style="color:#67e8f9">✦ ' + esc(DB.items[w.id].n) + ' 掙開了封印——它成了「次元支配」。</span>'); syncFlags(); try { calcStats(); saveGame(); } catch (e) {}
-  }
-  function libEnhance() { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}}
+  function libEnhance() {var __pi=__P.e(16395);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var p = P(), w = wpnOf(p); if (!w || !w.dimLib) return; var n = w.dimLibEn || 0; if (n >= 5) return;
     var need = LIB.en[n]; if (cnt(DUST) < need) { sys('<span class="text-amber-300">異化星塵不夠（要 ' + need + '）。</span>'); return; }
     if (Math.random() * 100 >= LIB.rate[n]) { sys('<span class="text-amber-300">強化失敗了。（不降級、材料沒有被扣）</span>'); return; }
     take(DUST, need); w.dimLibEn = n + 1;
     sys('<span class="font-bold" style="color:#67e8f9">✦ 次元支配。縫天' + '★'.repeat(w.dimLibEn) + '</span>'); syncFlags(); try { calcStats(); saveGame(); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   var HORN = { stone: 100, blood: 5000, max: 3, block: [30, 40, 45, 50] };
   var STONES = ['afk_asc_stone_wpn', 'afk_asc_stone_arm', 'afk_asc_stone_acc'];
-  var stoneCnt = function () { return STONES.reduce(function (s, id) { return s + cnt(id); }, 0); };
-  var takeStones = function (n) { STONES.forEach(function (id) { var c = Math.min(n, cnt(id)); if (c > 0) { take(id, c); n -= c; } }); };
-  function hornUp() { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  var stoneCnt = function () {var __pi=__P.e(16396);try{ return STONES.reduce(function (s, id) { return s + cnt(id); }, 0); }finally{__P.x(__pi)}};
+  var takeStones = function (n) {var __pi=__P.e(16398);try{ STONES.forEach(function (id) {var __pi=__P.e(16397);try{ var c = Math.min(n, cnt(id)); if (c > 0) { take(id, c); n -= c; } }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  function hornUp() {var __pi=__P.e(16399);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var p = P(), r = drec(); if (!p || !r) return; if (cnt('afk_anakin_horn') < 1 && !(p.eq && p.eq.horn)) { sys('<span class="text-amber-300">你還沒有阿納金的號角。</span>'); return; }
     var lvh = r.hornLv || 0; if (lvh >= HORN.max) return;
     if (cnt(LSTONE) < HORN.stone || cnt(BLOOD) < HORN.blood) { sys('<span class="text-amber-300">要次元支配強化石 ×' + HORN.stone + '＋血龍鑽 ' + HORN.blood + '。</span>'); return; }
     take(LSTONE, HORN.stone); take(BLOOD, HORN.blood); r.hornLv = lvh + 1;
     sys('<span class="font-bold" style="color:#fde047">✦ 阿納金的號角 ' + r.hornLv + ' 級：次元裂縫裡聖十字之盾擋 ' + HORN.block[r.hornLv] + '%。</span>'); try { saveGame(); } catch (e) {}
-  }
-  function pickStone(k) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;  if (cnt('afk_rd_pick') < 1 || STONES.indexOf(k) < 0) return; take('afk_rd_pick', 1); gainItem(k, 1, true, true); sys('<span style="color:#67e8f9">換到了 ' + esc(DB.items[k].n) + '。</span>'); }
+  }finally{__P.x(__pi)}}
+  function pickStone(k) {var __pi=__P.e(16400);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;  if (cnt('afk_rd_pick') < 1 || STONES.indexOf(k) < 0) return; take('afk_rd_pick', 1); gainItem(k, 1, true, true); sys('<span style="color:#67e8f9">換到了 ' + esc(DB.items[k].n) + '。</span>'); }finally{__P.x(__pi)}}
   // 11-23 17:59 Ping：解放成次元支配的武器＝解除封印（跟「做成次元遺物就解除」同一條規則）；已經解放過、還在封印的，穿上時補解
-  var libUnseal = function (w) { if (w && w.dimLib && W.__afkAcSealedItem && W.__afkAcStampFree && W.__afkAcSealedItem(w)) W.__afkAcStampFree(w); };
-  function syncFlags() { var p = P(), r = drec(); if (!p || !r) return; var w = wpnOf(p); r.dimWpn = !!(w && w.dimLib); r.athena = r.dimWpn; r.dimWpn5 = !!(w && w.dimLib && (w.dimLibEn || 0) >= 5); r.supWpn = !!(w && isSup(w) && !w.dimLib); r.libEn = w && w.dimLib ? (w.dimLibEn || 0) : 0; }
+  var libUnseal = function (w) {var __pi=__P.e(16401);try{ if (w && w.dimLib && W.__afkAcSealedItem && W.__afkAcStampFree && W.__afkAcSealedItem(w)) W.__afkAcStampFree(w); }finally{__P.x(__pi)}};
+  function syncFlags() {var __pi=__P.e(16402);try{ var p = P(), r = drec(); if (!p || !r) return; var w = wpnOf(p); r.dimWpn = !!(w && w.dimLib); r.athena = r.dimWpn; r.dimWpn5 = !!(w && w.dimLib && (w.dimLibEn || 0) >= 5); r.supWpn = !!(w && isSup(w) && !w.dimLib); r.libEn = w && w.dimLib ? (w.dimLibEn || 0) : 0; }finally{__P.x(__pi)}}
 
   // ── 裂縫淬鍊：席琳遺骸（夢域效果 ×1.2）、之魂憶起（decisions-1107 1.8） ──
   var SAND = 'afk_rd_sand', WATER = 'afk_rd_water';
   var REF = { remain: { water: 0, sand: 0, crystal: 100 }, soul: { sand: 30, water: 30 } };
   var SD = function () { return W.__afkSherineDream; };
-  var remainsList = function () { var p = P(), sd = SD(); if (!p || !sd) return []; var out = []; Object.keys(p.eq || {}).forEach(function (k) { var e = p.eq[k], d = e && DB.items[e.id]; if (d && d.remains && e.id !== sd.SOUL && sd.isDream(e)) out.push({ it: e, eq: true }); }); (p.inv || []).forEach(function (e) { var d = e && DB.items[e.id]; if (d && d.remains && e.id !== sd.SOUL && sd.isDream(e) && !e.lock) out.push({ it: e, eq: false }); }); return out; };
+  var remainsList = function () {var __pi=__P.e(16405);try{ var p = P(), sd = SD(); if (!p || !sd) return []; var out = []; Object.keys(p.eq || {}).forEach(function (k) {var __pi=__P.e(16403);try{ var e = p.eq[k], d = e && DB.items[e.id]; if (d && d.remains && e.id !== sd.SOUL && sd.isDream(e)) out.push({ it: e, eq: true }); }finally{__P.x(__pi)}}); (p.inv || []).forEach(function (e) {var __pi=__P.e(16404);try{ var d = e && DB.items[e.id]; if (d && d.remains && e.id !== sd.SOUL && sd.isDream(e) && !e.lock) out.push({ it: e, eq: false }); }finally{__P.x(__pi)}}); return out; }finally{__P.x(__pi)}};
   async function riftRefine(uid) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     if(W.LineageSherineForge){try{return await W.LineageSherineForge.refine(uid);}catch(e){alert(e.message);return false;}}
     var x = remainsList().filter(function (r) { return r.it.uid === uid; })[0], c = REF.remain; if (!x || x.it.riftRef) return;
@@ -585,25 +585,25 @@
     take(WATER, c.water); take(SAND, c.sand); take(CRYSTAL, c.crystal); x.it.riftRef = 1;
     sys('<span class="font-bold" style="color:#f87171">✦ ' + esc(DB.items[x.it.id].n) + ' 在裂縫裡被重新淬鍊了。</span>'); try { calcStats(); saveGame(); } catch (e) {}
   }
-  var soulItem = function () { var p = P(), sd = SD(); var e = p && sd && p.eq && p.eq[sd.SOUL]; return e && sd.soulRefined && sd.soulRefined(p) ? e : null; };
-  function soulMem() { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  var soulItem = function () {var __pi=__P.e(16406);try{ var p = P(), sd = SD(); var e = p && sd && p.eq && p.eq[sd.SOUL]; return e && sd.soulRefined && sd.soulRefined(p) ? e : null; }finally{__P.x(__pi)}};
+  function soulMem() {var __pi=__P.e(16407);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var e = soulItem(), c = REF.soul; if (!e) { sys('<span class="text-amber-300">要裝著粹煉過的之魂。</span>'); return; } if (e.soulMem) return;
     if (cnt(SAND) < c.sand || cnt(WATER) < c.water) { sys('<span class="text-amber-300">要凝結的時之沙 ' + c.sand + '、席琳的水之記憶 ' + c.water + '。</span>'); return; }
     take(SAND, c.sand); take(WATER, c.water); e.soulMem = 1;
     sys('<span class="font-bold" style="color:#f87171">✦ 之魂想起來了。</span>'); syncSoul(); try { calcStats(); saveGame(); } catch (e2) {}
-  }
-  function syncSoul() { var r = drec(); if (!r) return; var e = soulItem(); r.soulMem = !!(e && e.soulMem); }
+  }finally{__P.x(__pi)}}
+  function syncSoul() {var __pi=__P.e(16408);try{ var r = drec(); if (!r) return; var e = soulItem(); r.soulMem = !!(e && e.soulMem); }finally{__P.x(__pi)}}
 
   // ── 阿納金的號角：裝備視窗第二頁「聖紋下面、之鱗上面」那一格（底圖本來就有框，核心沒有欄位；這裡在畫完裝備格後補一顆） ──
-  (function () {
+  (function () {var __pi=__P.e(16414);try{
     var HID = 'afk_anakin_horn', d = DB.items[HID]; if (!d) return;
     d.type = 'acc'; d.slot = 'horn'; d.req = 'all'; d.ac = 0; d.noEnhance = true; d.noSell = true; d.noTrade = true; d.safe = 0;
     d.d = '墮光天使 阿納金第一次被擊倒第五形態時留下的號角。裝在裝備視窗第二頁「聖紋下面、之鱗上面」那一格。在「次元的鍛造師」強化（最多 3 級）：次元裂縫裡聖十字之盾擋下的侵蝕 30% → 40／45／50%。';
     try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[d.n] == null) ITEM_WEIGHTS[d.n] = 0; } catch (e) {}
-    var owns = function (p) { return !!(p && ((p.eq && p.eq.horn) || (p.inv || []).some(function (x) { return x && x.id === HID; }))); };
-    var paint = function (host) {
+    var owns = function (p) {var __pi=__P.e(16409);try{ return !!(p && ((p.eq && p.eq.horn) || (p.inv || []).some(function (x) { return x && x.id === HID; }))); }finally{__P.x(__pi)}};
+    var paint = function (host) {var __pi=__P.e(16412);try{
       var p = P(); if (!p || p.classicMode || !host || host.querySelector('.afk-horn-slot')) return;
-      var page2 = Array.prototype.some.call(host.children, function (c) { return /left:\s*80\.1%/.test(c.style.cssText) && /top:\s*15\.81%/.test(c.style.cssText); });
+      var page2 = Array.prototype.some.call(host.children, function (c) {var __pi=__P.e(16410);try{ return /left:\s*80\.1%/.test(c.style.cssText) && /top:\s*15\.81%/.test(c.style.cssText); }finally{__P.x(__pi)}});
       if (!page2 || !owns(p)) return;
       var item = p.eq.horn, data = item && DB.items[item.id], b = document.createElement('button');
       b.type = 'button'; b.className = 'equipment-visual-slot afk-horn-slot ' + (item ? 'is-filled' : 'is-empty');
@@ -613,27 +613,27 @@
         var e = document.createElement('span'); e.className = 'equipment-slot-equipped'; e.textContent = 'E'; e.setAttribute('aria-hidden', 'true'); b.appendChild(e);
         var lv0 = (drec() || {}).hornLv || 0; if (lv0) { var bg = document.createElement('span'); bg.className = 'equipment-slot-enhance'; bg.textContent = '+' + lv0; b.appendChild(bg); }
         b.classList.add('tip-host'); b.setAttribute('data-tip-uid', item.uid); b.setAttribute('data-tip-src', 'eq');
-        b.onclick = function () { try { openModal(item, true, 'horn'); } catch (er) {} };
+        b.onclick = function () {var __pi=__P.e(16411);try{ try { openModal(item, true, 'horn'); } catch (er) {} }finally{__P.x(__pi)}};
       } else { var lb = document.createElement('span'); lb.className = 'equipment-slot-lbl'; lb.textContent = '號角'; b.appendChild(lb); b.title = '阿納金的號角'; }
       host.appendChild(b);
-    };
-    var watch = function () {
+    }finally{__P.x(__pi)}};
+    var watch = function () {var __pi=__P.e(16413);try{
       var host = document.getElementById('equipment-window-slots'); if (!host || host.__afkHorn) return !!host;
       host.__afkHorn = true; new MutationObserver(function () { paint(host); }).observe(host, { childList: true }); paint(host); return true;
-    };
+    }finally{__P.x(__pi)}};
     if (!watch()) { var iv = setInterval(function () { if (watch()) clearInterval(iv); }, 1000); }
-  })();
+  }finally{__P.x(__pi)}})();
 
   // ── 鍛造師 ──
-  var inv = function () { var p = P(); return (p && p.inv) || []; };
-  var findUid = function (uid) { var p = P(); if (!p) return null; var a = inv().filter(function (x) { return x && x.uid === uid; })[0]; if (a) return a; var e = p.eq || {}; return Object.keys(e).map(function (k) { return e[k]; }).filter(function (x) { return x && x.uid === uid; })[0] || null; };
-  var catalogSlot = function (id) { var d = DB.items[id]; if (!d || !d.relic || d.relicPlus != null || d.relicAsc != null) return null; var c = (W.AFK_RELIC_CATALOG || []).filter(function (x) { return x.name === d.n; })[0]; return c ? c.slot : null; };
-  var mySlot = function (row) { return row.slotName === '盾牌' ? /^(盾牌|臂甲)$/ : new RegExp('^' + row.slotName + '$'); };
+  var inv = function () {var __pi=__P.e(16415);try{ var p = P(); return (p && p.inv) || []; }finally{__P.x(__pi)}};
+  var findUid = function (uid) {var __pi=__P.e(16416);try{ var p = P(); if (!p) return null; var a = inv().filter(function (x) { return x && x.uid === uid; })[0]; if (a) return a; var e = p.eq || {}; return Object.keys(e).map(function (k) { return e[k]; }).filter(function (x) { return x && x.uid === uid; })[0] || null; }finally{__P.x(__pi)}};
+  var catalogSlot = function (id) {var __pi=__P.e(16417);try{ var d = DB.items[id]; if (!d || !d.relic || d.relicPlus != null || d.relicAsc != null) return null; var c = (W.AFK_RELIC_CATALOG || []).filter(function (x) { return x.name === d.n; })[0]; return c ? c.slot : null; }finally{__P.x(__pi)}};
+  var mySlot = function (row) {var __pi=__P.e(16418);try{ return row.slotName === '盾牌' ? /^(盾牌|臂甲)$/ : new RegExp('^' + row.slotName + '$'); }finally{__P.x(__pi)}};
   // 製作材料（第二版）：「至高的支配」遺物；武器要先在「次元支配」分頁解放（經過至高支配・封那一段）。背包與身上都算。
   // 11-25 Ping：目錄外的遺物（王的、補充的、回響…）做成至高支配後也能做次元遺物——防具、飾品照部位，武器照武器種類（同次元支配解放材料的分類）
   var relWtBy = null;
   var ARM_SLOT = { helm: '頭盔', armor: '盔甲', tshirt: '內衣', cloak: '斗篷', gloves: '手套', boots: '長靴', shin: '脛甲', amulet: '項鍊', ring: '戒指', ear: '耳環', belt: '腰帶' };
-  var srcSlot = function (it) {
+  var srcSlot = function (it) {var __pi=__P.e(16419);try{
     var d = it && DB.items[it.id]; if (!d) return null;
     var bid = d.relicBase || String(it.id).split('~')[0], cs = catalogSlot(bid); if (cs) return cs;
     var bd = DB.items[bid] || d;
@@ -648,12 +648,12 @@
     if (fam && WTYPES.indexOf(fam) >= 0) return fam;
     if (tg.indexOf('武士刀') >= 0) return '武士刀';
     return null;
-  };
-  var srcOk = function (it) { var d = it && DB.items[it.id]; if (!d || it.lock || it.dimV || BY[it.id] || d.relicEvo == null || !srcSlot(it)) return false; return d.type !== 'wpn' || !!it.dimLib; };
-  var mats = function (uid) { var p = P(), all = inv().concat(p && p.eq ? Object.keys(p.eq).map(function (k) { return p.eq[k]; }) : []); var a = all.filter(srcOk); return uid ? a.filter(function (x) { return x.uid === uid; })[0] : a; };
-  var supWpnNotLib = function () { var p = P(), all = inv().concat(p && p.eq ? Object.keys(p.eq).map(function (k) { return p.eq[k]; }) : []); return all.filter(function (x) { var d = x && DB.items[x.id]; return d && d.type === 'wpn' && d.relicEvo != null && !x.dimLib && !x.dimV; }); };
-  var newInst = function (id) { var p = P(), before = inv().length; gainItem(id, 1, true, true); var it = inv()[inv().length - 1]; if (!it || it.id !== id) it = inv().filter(function (x) { return x && x.id === id && !x.dimEn && !x._dimNew; }).pop(); return it; };
-  function craft(srcUid, dimId) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}};
+  var srcOk = function (it) {var __pi=__P.e(16420);try{ var d = it && DB.items[it.id]; if (!d || it.lock || it.dimV || BY[it.id] || d.relicEvo == null || !srcSlot(it)) return false; return d.type !== 'wpn' || !!it.dimLib; }finally{__P.x(__pi)}};
+  var mats = function (uid) {var __pi=__P.e(16421);try{ var p = P(), all = inv().concat(p && p.eq ? Object.keys(p.eq).map(function (k) { return p.eq[k]; }) : []); var a = all.filter(srcOk); return uid ? a.filter(function (x) { return x.uid === uid; })[0] : a; }finally{__P.x(__pi)}};
+  var supWpnNotLib = function () {var __pi=__P.e(16423);try{ var p = P(), all = inv().concat(p && p.eq ? Object.keys(p.eq).map(function (k) { return p.eq[k]; }) : []); return all.filter(function (x) {var __pi=__P.e(16422);try{ var d = x && DB.items[x.id]; return d && d.type === 'wpn' && d.relicEvo != null && !x.dimLib && !x.dimV; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var newInst = function (id) {var __pi=__P.e(16425);try{ var p = P(), before = inv().length; gainItem(id, 1, true, true); var it = inv()[inv().length - 1]; if (!it || it.id !== id) it = inv().filter(function (x) {var __pi=__P.e(16424);try{ return x && x.id === id && !x.dimEn && !x._dimNew; }finally{__P.x(__pi)}}).pop(); return it; }finally{__P.x(__pi)}};
+  function craft(srcUid, dimId) {var __pi=__P.e(16426);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var src = mats(srcUid), row = BY[dimId]; if (!src || !row) return;
     var sl = srcSlot(src); if (!mySlot(row).test(sl)) { sys('<span class="text-amber-300">部位不同，不能用這個主題。</span>'); return; }
     if (cnt(XCRY) < COST.craft) { sys('<span class="text-amber-300">異化次元結晶不夠（要 ' + COST.craft + '）。</span>'); return; }
@@ -664,9 +664,9 @@
     try { if (W.__afkAcStampFree) W.__afkAcStampFree(src); } catch (e) {}   // 封印中的道具做成次元遺物＝解除封鎖
     sys('<span class="font-bold" style="color:#67e8f9">✦ ' + esc(DB.items[src.id].n) + ' 被裂縫的光照過——「至高的支配」成了「次元」（' + esc(row.ch[0]) + '）。</span>');
     try { calcStats(); saveGame(); } catch (e) {}
-  }
-  var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
-  function enhance(uid) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}}
+  var pick = function (arr) {var __pi=__P.e(16427);try{ return arr[Math.floor(Math.random() * arr.length)]; }finally{__P.x(__pi)}};
+  function enhance(uid) {var __pi=__P.e(16428);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var it = findUid(uid); if (!it || !rowOf(it)) return; var n = lv(it); if (n >= 5) return;
     var need = COST.en[n], nm = COST.mir[n] || 0; if (cnt(DUST) < need) { sys('<span class="text-amber-300">異化星塵不夠（要 ' + need + '）。</span>'); return; }
     if (nm && cnt(TMIR) < nm) { sys('<span class="text-amber-300">強化到 +' + (n + 1) + ' 還要時光之鏡 ' + nm + ' 個。</span>'); return; }
@@ -676,47 +676,47 @@
     if (it.dimEn === 3 && !it.dimSet) { it.dimSet = pick(SETS).k; msg += '套裝：<b>' + esc(SETK[it.dimSet].n) + '</b>。'; }
     if (it.dimEn === 5 && !it.dimUlt) { it.dimUlt = pick(ULT[rowOf(it).cat]).k; msg += '遺物絕技：<b>' + esc(ULTK[it.dimUlt].n) + '</b>。'; }
     sys('<span class="font-bold" style="color:#67e8f9">✦ ' + msg + '</span>'); try { calcStats(); saveGame(); } catch (e) {}
-  }
-  function reroll(uid, what) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}}
+  function reroll(uid, what) {var __pi=__P.e(16429);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var it = findUid(uid); if (!it || !rowOf(it)) return;
     if (cnt(TMIR) < COST.reroll) { sys('<span class="text-amber-300">時光之鏡不夠。</span>'); return; }
     if (what === 'set' && lv(it) >= 3) { take(TMIR, COST.reroll); var o = it.dimSet; it.dimSet = pick(SETS.filter(function (s) { return s.k !== o; })).k; sys('<span style="color:#67e8f9">套裝重抽：<b>' + esc(SETK[it.dimSet].n) + '</b>。</span>'); }
     else if (false && what === 'ult' && lv(it) >= 5) { take(TMIR, 1); var o2 = it.dimUlt; it.dimUlt = pick(ULT[rowOf(it).cat].filter(function (u) { return u.k !== o2; })).k; sys('<span style="color:#67e8f9">遺物絕技重抽：<b>' + esc(ULTK[it.dimUlt].n) + '</b>。</span>'); }
     try { calcStats(); saveGame(); } catch (e) {}
-  }
-  function synth(n) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}}
+  function synth(n) {var __pi=__P.e(16430);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     n = Math.max(1, n | 0); var s = COST.synth;
     var can = Math.min(n, Math.floor(cnt(STARDUST) / s.star), Math.floor(cnt(BLOOD) / s.blood)); if (can < 1) { sys('<span class="text-amber-300">要破碎星光塵埃 ' + s.star + '＋血龍鑽 ' + s.blood + '。</span>'); return; }
     take(STARDUST, s.star * can); take(BLOOD, s.blood * can); gainItem(DUST, can, true, true);
     sys('<span style="color:#67e8f9">合成了異化星塵 ×' + can + '。</span>');
-  }
-  function mergeSynth(n) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;
+  }finally{__P.x(__pi)}}
+  function mergeSynth(n) {var __pi=__P.e(16431);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;
     n = Math.max(1, n | 0); var c = COST.merge, can = Math.min(n, Math.floor(cnt('afk_split_dust') / c.split), Math.floor(cnt(BLOOD) / c.blood));
     if (can < 1) { sys('<span class="text-amber-300">要分裂的蔑視塵埃 ' + c.split + '＋血龍鑽 ' + c.blood + '。</span>'); return; }
     take('afk_split_dust', c.split * can); take(BLOOD, c.blood * can); gainItem(MERGE, can, true, true); sys('<span style="color:#c4b5fd">合成了聚合的蔑視塵埃 ×' + can + '。</span>');
-  }
-  function lstoneSwap(n) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;
+  }finally{__P.x(__pi)}}
+  function lstoneSwap(n) {var __pi=__P.e(16432);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;
     n = Math.max(1, n | 0); var can = Math.min(n, Math.floor(stoneCnt() / COST.lstone));
     if (can < 1) { sys('<span class="text-amber-300">要昇華支配強化石 ' + COST.lstone + ' 顆（三種都算）。</span>'); return; }
     takeStones(COST.lstone * can); gainItem(LSTONE, can, true, true); sys('<span style="color:#fde047">換到了次元支配強化石 ×' + can + '。</span>');
-  }
-  function evolveDragon(uid) { if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
+  }finally{__P.x(__pi)}}
+  function evolveDragon(uid) {var __pi=__P.e(16433);try{ if (W.__afkCraftLock && W.__afkCraftLock.stop()) return;   // 暫停次元裂縫材料的製作（afk-craftlock）
     var it = findUid(uid), d = it && DB.items[it.id]; if (!d || d.dimDragon == null || d.dimDragon >= 3) return;
     var need = DRG_EVO[d.dimDragon + 1]; if (cnt(MIRROR) < need.mirror || cnt(FRAG) < need.frag) { sys('<span class="text-amber-300">要倒影之鏡 ×' + need.mirror + '＋四龍的時空碎片 ×' + need.frag + '。</span>'); return; }
     take(MIRROR, need.mirror); take(FRAG, need.frag); it.id = 'dimr_dragon_' + (d.dimDragon + 1); try { if (W.__afkAcStampFree) W.__afkAcStampFree(it); else if (W.__afkAcStamp) W.__afkAcStamp(it); } catch (e) {}
     sys('<span class="font-bold" style="color:#f0abfc">✦ 次元時空進化成「' + esc(DB.items[it.id].n) + '」。</span>'); try { calcStats(); saveGame(); } catch (e) {}
-  }
-  var fxText = function (row, it) {
+  }finally{__P.x(__pi)}}
+  var fxText = function (row, it) {var __pi=__P.e(16435);try{
     var n = it ? lv(it) : 0, lines = [];
-    [['+1', row.fx[0]], ['+2', row.fx[1]], ['+3', null], ['+4', row.fx[3]], ['+5', null]].forEach(function (x, i) {
+    [['+1', row.fx[0]], ['+2', row.fx[1]], ['+3', null], ['+4', row.fx[3]], ['+5', null]].forEach(function (x, i) {var __pi=__P.e(16434);try{
       var on = n >= i + 1, txt;
       if (i === 2) txt = it && it.dimSet ? '套裝「' + SETK[it.dimSet].n + '」：' + SETK[it.dimSet].piece[0] : '隨機套裝';
       else if (i === 4) txt = it && it.dimUlt ? '遺物絕技「' + ULTK[it.dimUlt].n + '」：' + ULTK[it.dimUlt].d : '隨機遺物絕技';
       else txt = x[1][0];
       lines.push('<span style="color:' + (on ? '#a5f3fc' : '#64748b') + '">' + x[0] + '　' + esc(txt) + '</span>');
-    });
+    }finally{__P.x(__pi)}});
     return lines.join('<br>');
-  };
+  }finally{__P.x(__pi)}};
   var VIEW = { tab: 'mine', slot: '' };
   // 分頁：上排是次元遺物本身，下排是其他裂縫裝備
   var TABS = [
@@ -736,13 +736,13 @@
     dragon: ['四龍副本・裂縫掉落的次元時空，在這裡進化。', '', [MIRROR, FRAG]],
     sherine: ['把舊系與新系的席琳遺骸混搭，締結新舊界約。', '材料與混搭規則可以展開下面的說明。', [CRYSTAL]]
   };
-  var tabName = function (k) { var n = ''; TABS.forEach(function (g) { g[1].forEach(function (t) { if (t[0] === k) n = t[1]; }); }); return n; };
+  var tabName = function (k) {var __pi=__P.e(16437);try{ var n = ''; TABS.forEach(function (g) {var __pi=__P.e(16436);try{ g[1].forEach(function (t) { if (t[0] === k) n = t[1]; }); }finally{__P.x(__pi)}}); return n; }finally{__P.x(__pi)}};
   var reqBtn = function (have, need, label) { return K.reqTxt(have, need, label); };
-  var paint = function (div) {
+  var paint = function (div) {var __pi=__P.e(16455);try{
     var box = div.querySelector('#afk-dimr'); if (!box) return; var p = P(); if (!p) return;
     var info = TAB_INFO[VIEW.tab] || TAB_INFO.mine;
     var h = '<p class="ax-lore">「裂縫裡的東西都記得自己是誰。」鍛造師的爐子裡沒有火，只有一道一直在呼吸的縫。</p>';
-    h += TABS.map(function (g) { return '<div class="ax-filter" style="align-items:center"><span class="ax-where" style="min-width:4.5em">' + g[0] + '</span>' + g[1].map(function (t) { return '<button type="button" data-dr="tab:' + t[0] + '"' + (VIEW.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>'; }).join('');
+    h += TABS.map(function (g) {var __pi=__P.e(16439);try{ return '<div class="ax-filter" style="align-items:center"><span class="ax-where" style="min-width:4.5em">' + g[0] + '</span>' + g[1].map(function (t) {var __pi=__P.e(16438);try{ return '<button type="button" data-dr="tab:' + t[0] + '"' + (VIEW.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div>'; }finally{__P.x(__pi)}}).join('');
     h += '<div class="ax-h">' + esc(tabName(VIEW.tab)) + '</div><div class="ax-desc" style="margin-bottom:4px">' + esc(info[0]) + '</div>' + (info[1] ? '<div class="ax-note" style="margin-bottom:8px">' + esc(info[1]) + '</div>' : '');
     var ml = info[2].filter(function (id) { return DB.items[id]; });
     if (ml.length) h += '<div style="margin-bottom:10px">' + K.matBar(ml) + '</div>';
@@ -751,20 +751,20 @@
     if (VIEW.tab === 'mine') {
       var eqd = equipped(p), mine = eqd.concat(inv().filter(function (x) { return x && rowOf(x); }));
       if (!mine.length) h += '<div class="ax-row off"><div class="ax-main"><div class="ax-desc">你還沒有次元遺物。到「製作」分頁，用一件 +0 遺物＋異化次元結晶 ' + COST.craft + ' 做第一件。</div></div><div class="ax-act"><button type="button" data-dr="tab:craft">去製作</button></div></div>';
-      mine.forEach(function (it) {
+      mine.forEach(function (it) {var __pi=__P.e(16440);try{
         var row = rowOf(it), n = lv(it), on = eqd.indexOf(it) >= 0, btns = [], req = '';
         if (n < 5) { var nm0 = COST.mir[n] || 0; btns.push(['en:' + it.uid, '強化 +' + (n + 1) + '（' + COST.rate[n] + '%）', cnt(DUST) >= COST.en[n] && cnt(TMIR) >= nm0]); req = reqBtn(cnt(DUST), COST.en[n], '異化星塵') + (nm0 ? '　' + reqBtn(cnt(TMIR), nm0, '時光之鏡') : ''); }
         if (n >= 3) btns.push(['rs:' + it.uid, '重抽套裝', cnt(TMIR) >= COST.reroll]);
         h += K.rowHtml({ key: it.uid, ico: K.invIco(it, on ? 'eq' : 'inv'), name: esc(DB.items[it.id].n) + '　<span style="color:#fde68a">+' + n + '</span>' + (on ? '　<span style="color:#86efac;font-size:13px">裝備中</span>' : ''), color: '#67e8f9', desc: esc(row.slotName) + '・' + esc(row.ch[2]), note: fxText(row, it), req: req, btns: btns }, 'data-dr');
-      });
+      }finally{__P.x(__pi)}});
       var f = fx(), sets = Object.keys(f.setN);
-      if (sets.length || f.ults.length) h += '<div class="ax-h">現在生效</div><div class="ax-sel" style="display:block">' + (sets.length ? '<ul>' + sets.map(function (k) { var s = SETK[k], c = f.setN[k], c9 = f.set9[k] || 0; return '<li><b style="color:#67e8f9">' + esc(s.n) + '</b> ' + c + ' 件' + (c >= 3 ? '・核心「' + esc(s.core.n) + '」' : '') + (c >= 6 ? '・六件' : '') + (c9 >= 9 ? '・九件' : '') + '</li>'; }).join('') + '</ul>' : '') + (f.ults.length ? '<div class="ax-desc" style="margin-top:4px">遺物絕技：' + f.ults.map(function (u) { return esc(u.n); }).join('、') + '</div>' : '') + '</div>';
+      if (sets.length || f.ults.length) h += '<div class="ax-h">現在生效</div><div class="ax-sel" style="display:block">' + (sets.length ? '<ul>' + sets.map(function (k) {var __pi=__P.e(16441);try{ var s = SETK[k], c = f.setN[k], c9 = f.set9[k] || 0; return '<li><b style="color:#67e8f9">' + esc(s.n) + '</b> ' + c + ' 件' + (c >= 3 ? '・核心「' + esc(s.core.n) + '」' : '') + (c >= 6 ? '・六件' : '') + (c9 >= 9 ? '・九件' : '') + '</li>'; }finally{__P.x(__pi)}}).join('') + '</ul>' : '') + (f.ults.length ? '<div class="ax-desc" style="margin-top:4px">遺物絕技：' + f.ults.map(function (u) { return esc(u.n); }).join('、') + '</div>' : '') + '</div>';
     } else if (VIEW.tab === 'craft') {
       var ms = mats();
       h += '<div class="ax-h" style="margin-top:4px">① 選一件至高的支配遺物</div><div class="ax-list">';
       if (!ms.length) h += '<div class="ax-eq ax-where">背包和身上沒有可以用的至高的支配遺物（上鎖的不算）。</div>';
       var nl = supWpnNotLib(); if (nl.length) h += '<div class="ax-eq ax-where">' + nl.length + ' 把至高支配・封的武器還沒解放，先到「次元支配」分頁。</div>';
-      ms.slice(0, 80).forEach(function (x) { var onEq = P() && P().eq && Object.keys(P().eq).some(function (k) { return P().eq[k] === x; }); h += '<div class="ax-eq' + (VIEW.src === x.uid ? ' on' : '') + '" data-dr="src:' + esc(x.uid) + '">' + K.invIco(x, onEq ? 'eq' : 'inv', true) + '<div style="min-width:0"><div>' + K.fullName(x) + '</div><div class="ax-where">' + esc(srcSlot(x)) + (onEq ? '・裝備中' : '') + '</div></div></div>'; });
+      ms.slice(0, 80).forEach(function (x) {var __pi=__P.e(16442);try{ var onEq = P() && P().eq && Object.keys(P().eq).some(function (k) { return P().eq[k] === x; }); h += '<div class="ax-eq' + (VIEW.src === x.uid ? ' on' : '') + '" data-dr="src:' + esc(x.uid) + '">' + K.invIco(x, onEq ? 'eq' : 'inv', true) + '<div style="min-width:0"><div>' + K.fullName(x) + '</div><div class="ax-where">' + esc(srcSlot(x)) + (onEq ? '・裝備中' : '') + '</div></div></div>'; }finally{__P.x(__pi)}});
       if (ms.length > 80) h += '<div class="ax-eq ax-where">還有 ' + (ms.length - 80) + ' 件沒列出（先用掉或上鎖不用的）。</div>';
       h += '</div>';
       var s0 = VIEW.src && mats(VIEW.src);
@@ -772,19 +772,19 @@
         var sl0 = srcSlot(s0);
         h += '<div class="ax-h">已選擇</div><div class="ax-sel">' + K.invIco(s0, 'inv') + '<div style="min-width:0"><div>' + K.fullName(s0) + '</div><div class="ax-where">' + esc(sl0) + '・做完還是這一件，「至高的支配」換成「次元」</div></div></div>';
         h += '<div class="ax-h">② 選一個主題</div>';
-        LIST.filter(function (r) { return mySlot(r).test(sl0); }).forEach(function (r) { h += K.rowHtml({ key: r.id, ico: K.itemIco(r.id), name: '主題：' + esc(r.ch[0]), color: '#67e8f9', desc: esc(r.slotName) + '・' + esc(r.ch[2]), note: fxText(r, null), req: reqBtn(cnt(XCRY), COST.craft, '異化次元結晶'), btns: [['mk:' + s0.uid + ':' + r.id, '製作', cnt(XCRY) >= COST.craft]] }, 'data-dr'); });
+        LIST.filter(function (r) { return mySlot(r).test(sl0); }).forEach(function (r) {var __pi=__P.e(16443);try{ h += K.rowHtml({ key: r.id, ico: K.itemIco(r.id), name: '主題：' + esc(r.ch[0]), color: '#67e8f9', desc: esc(r.slotName) + '・' + esc(r.ch[2]), note: fxText(r, null), req: reqBtn(cnt(XCRY), COST.craft, '異化次元結晶'), btns: [['mk:' + s0.uid + ':' + r.id, '製作', cnt(XCRY) >= COST.craft]] }, 'data-dr'); }finally{__P.x(__pi)}});
       }
     } else if (VIEW.tab === 'sets') {
       h += '<div class="ax-h" style="margin-top:4px">套裝（+3 隨機一種）</div>';
-      SETS.forEach(function (st) { h += K.rowHtml({ key: st.k, name: esc(st.n), color: '#67e8f9', desc: '每件：' + esc(st.piece[0]), note: '3 件・核心「' + esc(st.core.n) + '」：' + esc(st.core.d) + '<br>6 件：' + esc(st.six[0]) + '<br>9 件（都 +5）：' + esc(st.nine[0]), btns: [] }, 'data-dr'); });
-      [['w', '武器'], ['a', '防具'], ['c', '飾品']].forEach(function (c) { h += '<div class="ax-h">遺物絕技・' + c[1] + '（+5 隨機一招）</div>' + ULT[c[0]].map(function (u) { return K.rowHtml({ key: u.k, name: esc(u.n), color: '#f0abfc', desc: esc(u.d), btns: [] }, 'data-dr'); }).join(''); });
+      SETS.forEach(function (st) {var __pi=__P.e(16444);try{ h += K.rowHtml({ key: st.k, name: esc(st.n), color: '#67e8f9', desc: '每件：' + esc(st.piece[0]), note: '3 件・核心「' + esc(st.core.n) + '」：' + esc(st.core.d) + '<br>6 件：' + esc(st.six[0]) + '<br>9 件（都 +5）：' + esc(st.nine[0]), btns: [] }, 'data-dr'); }finally{__P.x(__pi)}});
+      [['w', '武器'], ['a', '防具'], ['c', '飾品']].forEach(function (c) {var __pi=__P.e(16446);try{ h += '<div class="ax-h">遺物絕技・' + c[1] + '（+5 隨機一招）</div>' + ULT[c[0]].map(function (u) {var __pi=__P.e(16445);try{ return K.rowHtml({ key: u.k, name: esc(u.n), color: '#f0abfc', desc: esc(u.d), btns: [] }, 'data-dr'); }finally{__P.x(__pi)}}).join(''); }finally{__P.x(__pi)}});
     } else if (VIEW.tab === 'lib') {
       var w = wpnOf(p), mt = libMats();
       h += '<ul class="ax-note dr-ul"><li><b>解放材料</b>：14 種武器遺物各 1 件（符合該武器種類就可以，強化過、昇華過的也算，會先用強化值最低的；背包裡沒上鎖的才算，不想被用掉請上鎖）；不用龍鑽、金幣，100% 成功；保留強化值、星數、雅典娜的祝福。</li><li><b>次元裂縫裡</b>：次元支配武器效果完整、對裂縫敵人傷害 +30%，並得到雅典娜的祝福（抵銷裂縫傷害懲罰 15%）；沒解放的至高支配・封武器效果打折（造成的傷害 −10%）。</li><li><b>縫天★</b>：異化星塵 ' + LIB.en.join('／') + '，成功率 ' + LIB.rate.join('／') + '%（失敗不降級、不扣材料）；每一顆星打倒怪物恢復 5 點五屬性抗性，★5 侵蝕最低保留 +100。</li></ul>';
       if (!w) h += K.rowHtml({ key: 'lib', name: '沒有裝備武器', color: '#94a3b8', desc: '先裝上「至高支配・封」武器再來。', off: true, btns: [] }, 'data-dr');
       else if (!isSup(w)) h += K.rowHtml({ key: 'lib', ico: K.invIco(w, 'eq'), name: K.fullName(w), desc: '裝備中的這把不是「至高支配・封」，不能解放。', off: true, btns: [] }, 'data-dr');
       else if (!w.dimLib) {
-        h += '<div class="ax-h">解放材料（14 種武器遺物）</div><div class="ax-socks" style="margin-bottom:10px">' + WTYPES.map(function (t) { return '<span class="ax-sock ' + (mt[t] ? 'filled' : '') + '"' + (mt[t] ? ' title="會用掉：' + esc((DB.items[mt[t].id] || {}).n || '') + '"' : '') + '>' + (mt[t] ? '✓ ' : '✗ ') + esc(t) + '</span>'; }).join('') + '</div>';
+        h += '<div class="ax-h">解放材料（14 種武器遺物）</div><div class="ax-socks" style="margin-bottom:10px">' + WTYPES.map(function (t) {var __pi=__P.e(16447);try{ return '<span class="ax-sock ' + (mt[t] ? 'filled' : '') + '"' + (mt[t] ? ' title="會用掉：' + esc((DB.items[mt[t].id] || {}).n || '') + '"' : '') + '>' + (mt[t] ? '✓ ' : '✗ ') + esc(t) + '</span>'; }finally{__P.x(__pi)}}).join('') + '</div>';
         var nOk = WTYPES.filter(function (t) { return mt[t]; }).length;
         h += K.rowHtml({ key: 'lib', ico: K.invIco(w, 'eq'), name: K.fullName(w), color: '#fde047', desc: '至高支配・封 → 次元支配', req: K.reqTxt(nOk, WTYPES.length, '種武器遺物'), btns: [['lib:', '解放', nOk === WTYPES.length]] }, 'data-dr');
       } else {
@@ -797,28 +797,28 @@
       h += '<div class="ax-h">席琳遺骸的裂縫淬鍊</div><div class="ax-note" style="margin-bottom:8px">夢域淬鍊過的遺骸才能做。同一組某一段的件數都裂縫淬鍊過，那一段的夢域效果 ×1.2。</div>';
       var rl = remainsList(); if (!rl.length) h += K.rowHtml({ key: 'nr', name: '沒有夢域淬鍊過的遺骸', color: '#94a3b8', off: true, btns: [] }, 'data-dr');
       var refReq = K.reqTxt(cnt(CRYSTAL), c1.crystal, '次元結晶') + (c1.water ? '　' + K.reqTxt(cnt(WATER), c1.water, '水之記憶') : '') + (c1.sand ? '　' + K.reqTxt(cnt(SAND), c1.sand, '時之沙') : '');
-      rl.forEach(function (x) { h += K.rowHtml({ key: x.it.uid, ico: K.invIco(x.it, x.eq ? 'eq' : 'inv'), name: K.fullName(x.it), color: '#f87171', desc: (x.eq ? '裝備中' : '背包') + (x.it.riftRef ? '・<span style="color:#86efac">已裂縫淬鍊</span>' : ''), req: x.it.riftRef ? '' : refReq, btns: x.it.riftRef ? [] : [['rr:' + x.it.uid, '裂縫淬鍊', cnt(WATER) >= c1.water && cnt(SAND) >= c1.sand && cnt(CRYSTAL) >= c1.crystal]] }, 'data-dr'); });
+      rl.forEach(function (x) {var __pi=__P.e(16448);try{ h += K.rowHtml({ key: x.it.uid, ico: K.invIco(x.it, x.eq ? 'eq' : 'inv'), name: K.fullName(x.it), color: '#f87171', desc: (x.eq ? '裝備中' : '背包') + (x.it.riftRef ? '・<span style="color:#86efac">已裂縫淬鍊</span>' : ''), req: x.it.riftRef ? '' : refReq, btns: x.it.riftRef ? [] : [['rr:' + x.it.uid, '裂縫淬鍊', cnt(WATER) >= c1.water && cnt(SAND) >= c1.sand && cnt(CRYSTAL) >= c1.crystal]] }, 'data-dr'); }finally{__P.x(__pi)}});
     } else if (VIEW.tab === 'phantom') {
       var sg = sigilOf(p);
       h += K.rowHtml({ key: 'ph', ico: sg ? K.invIco(sg.it, 'eq') : '', name: sg ? '聖紋「' + sg.L + '」' + (sg.it.phantom ? '　<span style="color:#86efac;font-size:13px">已是幻聖紋</span>' : '') : '沒有裝備聖紋', color: '#c4b5fd', desc: sg ? '升成幻聖紋「' + PH[sg.L][0] + '」：' + esc(PH[sg.L][1]) : '先在裝備視窗第二頁裝上聖紋。', note: '原本的特效保留，再多一條新效果；只在次元裂縫裡生效。', req: sg && !sg.it.phantom ? K.reqTxt(cnt(MERGE), PHANTOM.merge, '聚合的蔑視塵埃') + '　' + K.reqTxt(cnt(BLOOD), PHANTOM.blood, '血龍鑽') : '', off: !sg, btns: sg && !sg.it.phantom ? [['ph:', '升成幻聖紋', cnt(MERGE) >= PHANTOM.merge && cnt(BLOOD) >= PHANTOM.blood]] : [] }, 'data-dr');
-      h += '<div class="ax-h">各聖紋的幻聖紋效果</div><div class="dr-grid">' + Object.keys(PH).map(function (L) { return '<div class="dr-cell' + (sg && sg.L === L ? ' on' : '') + '"><b>' + L + '</b><span><i>' + esc(PH[L][0]) + '</i>' + esc(PH[L][1]) + '</span></div>'; }).join('') + '</div>';
+      h += '<div class="ax-h">各聖紋的幻聖紋效果</div><div class="dr-grid">' + Object.keys(PH).map(function (L) {var __pi=__P.e(16449);try{ return '<div class="dr-cell' + (sg && sg.L === L ? ' on' : '') + '"><b>' + L + '</b><span><i>' + esc(PH[L][0]) + '</i>' + esc(PH[L][1]) + '</span></div>'; }finally{__P.x(__pi)}}).join('') + '</div>';
     } else if (VIEW.tab === 'horn') {
       var hr = drec(), hl = (hr && hr.hornLv) || 0, hornHave = cnt('afk_anakin_horn') > 0 || !!(p.eq && p.eq.horn);
-      h += '<ul class="ax-note dr-ul"><li>裝在裝備視窗第二頁「聖紋下面、之鱗上面」那一格才生效。</li><li>次元裂縫裡，聖十字之盾（聖十字禁衛軍）擋侵蝕：' + HORN.block.map(function (x, i) { return i ? i + ' 級 ' + x + '%' : '平常 ' + x + '%'; }).join('、') + '。</li><li>還沒有的話：墮光天使 阿納金第 5 形態第一次打倒時給。</li></ul>';
+      h += '<ul class="ax-note dr-ul"><li>裝在裝備視窗第二頁「聖紋下面、之鱗上面」那一格才生效。</li><li>次元裂縫裡，聖十字之盾（聖十字禁衛軍）擋侵蝕：' + HORN.block.map(function (x, i) {var __pi=__P.e(16450);try{ return i ? i + ' 級 ' + x + '%' : '平常 ' + x + '%'; }finally{__P.x(__pi)}}).join('、') + '。</li><li>還沒有的話：墮光天使 阿納金第 5 形態第一次打倒時給。</li></ul>';
       h += K.rowHtml({ key: 'horn', ico: K.itemIco('afk_anakin_horn'), name: '阿納金的號角　' + hl + '／' + HORN.max + ' 級', color: '#fde047', desc: (p.eq && p.eq.horn) ? '裝備中' : cnt('afk_anakin_horn') ? '在背包裡（要裝上才生效）' : '還沒有', req: hl < HORN.max ? K.reqTxt(cnt(LSTONE), HORN.stone, '次元支配強化石') + '　' + K.reqTxt(cnt(BLOOD), HORN.blood, '血龍鑽') : '', off: !hornHave, btns: hl < HORN.max ? [['horn:', '強化', hornHave && cnt(LSTONE) >= HORN.stone && cnt(BLOOD) >= HORN.blood]] : [] }, 'data-dr');
       h += '<div class="ax-h">自選至高昇華支配強化石</div>';
-      h += K.rowHtml({ key: 'pick', ico: K.itemIco('afk_rd_pick'), name: '換成一顆昇華支配強化石', color: '#67e8f9', desc: '持有 ' + cnt('afk_rd_pick') + ' 顆，選要換成哪一種。', btns: STONES.map(function (id) { return ['pk:' + id, ((DB.items[id] || {}).n || id).replace(/^.*強化石/, '強化石'), cnt('afk_rd_pick') > 0, (DB.items[id] || {}).n]; }) }, 'data-dr');
+      h += K.rowHtml({ key: 'pick', ico: K.itemIco('afk_rd_pick'), name: '換成一顆昇華支配強化石', color: '#67e8f9', desc: '持有 ' + cnt('afk_rd_pick') + ' 顆，選要換成哪一種。', btns: STONES.map(function (id) {var __pi=__P.e(16451);try{ return ['pk:' + id, ((DB.items[id] || {}).n || id).replace(/^.*強化石/, '強化石'), cnt('afk_rd_pick') > 0, (DB.items[id] || {}).n]; }finally{__P.x(__pi)}}) }, 'data-dr');
     } else if (VIEW.tab === 'dragon') {
       h += '<div class="ax-note" style="margin-bottom:8px">四龍副本・裂縫的龍會掉「' + esc(DB.items.dimr_dragon_0.n) + '」（10%）與四龍的時空碎片。只在四龍副本裡有效果。</div>';
-      var mineD = inv().concat(equipped(p)).filter(function (x) { return x && DB.items[x.id] && DB.items[x.id].dimDragon != null; });
+      var mineD = inv().concat(equipped(p)).filter(function (x) {var __pi=__P.e(16452);try{ return x && DB.items[x.id] && DB.items[x.id].dimDragon != null; }finally{__P.x(__pi)}});
       h += '<div class="ax-h">我的四龍盟約</div>';
       if (!mineD.length) h += K.rowHtml({ key: 'nd', name: '還沒有', color: '#94a3b8', desc: '去四龍副本・裂縫打龍。', off: true, btns: [] }, 'data-dr');
-      mineD.forEach(function (it) {
+      mineD.forEach(function (it) {var __pi=__P.e(16453);try{
         var d = DB.items[it.id], nx = d.dimDragon < 3 ? DRG_EVO[d.dimDragon + 1] : null;
         h += K.rowHtml({ key: it.uid, ico: K.invIco(it, equipped(p).indexOf(it) >= 0 ? 'eq' : 'inv'), name: esc(d.n), color: '#f0abfc', desc: esc(DRG_FX[d.dimDragon]), req: nx ? K.reqTxt(cnt(MIRROR), nx.mirror, '倒影之鏡') + '　' + K.reqTxt(cnt(FRAG), nx.frag, '時空碎片') : '', note: nx ? '進化成「' + esc(DB.items['dimr_dragon_' + (d.dimDragon + 1)].n) + '」' : '已經是最高階', btns: nx ? [['dv:' + it.uid, '進化', cnt(MIRROR) >= nx.mirror && cnt(FRAG) >= nx.frag]] : [] }, 'data-dr');
-      });
+      }finally{__P.x(__pi)}});
       h += '<div class="ax-h">四階一覽</div>';
-      DRG.forEach(function (x, i) { h += K.rowHtml({ key: 'dg' + i, ico: K.itemIco('dimr_dragon_' + i, true), name: esc(DB.items['dimr_dragon_' + i].n), color: '#f0abfc', desc: esc(DRG_FX[i]), note: i ? '進化材料：倒影之鏡 ×' + DRG_EVO[i].mirror + '、四龍的時空碎片 ×' + DRG_EVO[i].frag : '四龍副本・裂縫的龍 10% 掉落', btns: [] }, 'data-dr'); });
+      DRG.forEach(function (x, i) {var __pi=__P.e(16454);try{ h += K.rowHtml({ key: 'dg' + i, ico: K.itemIco('dimr_dragon_' + i, true), name: esc(DB.items['dimr_dragon_' + i].n), color: '#f0abfc', desc: esc(DRG_FX[i]), note: i ? '進化材料：倒影之鏡 ×' + DRG_EVO[i].mirror + '、四龍的時空碎片 ×' + DRG_EVO[i].frag : '四龍副本・裂縫的龍 10% 掉落', btns: [] }, 'data-dr'); }finally{__P.x(__pi)}});
     } else {
       var sy = COST.synth;
       h += K.rowHtml({ key: 'syn', ico: K.itemIco(DUST), name: '異化星塵', color: '#67e8f9', desc: '破碎星光塵埃 ' + sy.star + '＋血龍鑽 ' + sy.blood + ' → 異化星塵 1', req: reqBtn(cnt(STARDUST), sy.star, '破碎星光塵埃') + '　' + reqBtn(cnt(BLOOD), sy.blood, '血龍鑽'), btns: [['sy:1', '合成 1', cnt(STARDUST) >= sy.star && cnt(BLOOD) >= sy.blood], ['sy:10', '合成 10', cnt(STARDUST) >= sy.star * 10 && cnt(BLOOD) >= sy.blood * 10]] }, 'data-dr');
@@ -827,8 +827,8 @@
       h += K.rowHtml({ key: 'ls', ico: K.itemIco(LSTONE), name: '次元支配強化石', color: '#fde047', desc: '昇華支配強化石 ' + COST.lstone + ' 顆（武器／防具／飾品都算）→ 次元支配強化石 1（阿納金的號角強化要用）', req: reqBtn(stoneCnt(), COST.lstone, '昇華支配強化石'), btns: [['ls:1', '換 1', stoneCnt() >= COST.lstone], ['ls:10', '換 10', stoneCnt() >= COST.lstone * 10]] }, 'data-dr');
     }
     K.repaint(box, h);
-  };
-  var render = function (div) {
+  }finally{__P.x(__pi)}};
+  var render = function (div) {var __pi=__P.e(16456);try{
     if (!div) return; K.css();
     if (!document.getElementById('afk-dimr-css')) { var st = document.createElement('style'); st.id = 'afk-dimr-css'; st.textContent = '#afk-dimr .ax-filter button{cursor:pointer}#afk-dimr .ax-filter button.on{background:#854d0e!important;border-color:#f59e0b!important;color:#fef3c7!important;font-weight:700}#afk-dimr .ax-filter button:not(.on):hover{background:#334155}#afk-dimr .dr-ul{margin:0 0 10px;padding-left:18px}#afk-dimr .dr-ul li{margin:3px 0}#afk-dimr .dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}#afk-dimr .dr-cell{display:flex;gap:8px;align-items:flex-start;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#cbd5e1}#afk-dimr .dr-cell.on{border-color:#a78bfa;background:#2e1065}#afk-dimr .dr-cell b{flex:0 0 1.4em;height:1.4em;border-radius:4px;background:#4c1d95;color:#ede9fe;text-align:center;line-height:1.4em}#afk-dimr .dr-cell i{font-style:normal;color:#c4b5fd;font-weight:700;margin-right:4px}'; document.head.appendChild(st); }
     div.innerHTML = '';
@@ -840,11 +840,11 @@
       else if (k[0] === 'rs') reroll(k[1], 'set'); else if (k[0] === 'dv') evolveDragon(k[1]); else if (k[0] === 'sy') synth(+k[1]); else if (k[0] === 'mg') mergeSynth(+k[1]); else if (k[0] === 'ls') lstoneSwap(+k[1]); else if (k[0] === 'lib') liberate(); else if (k[0] === 'len') libEnhance(); else if (k[0] === 'horn') hornUp(); else if (k[0] === 'pk') pickStone(k[1]); else if (k[0] === 'rr') await riftRefine(k[1]); else if (k[0] === 'soul') soulMem(); else if (k[0] === 'ph') phantomUp();
       paint(div);
     }); }
-  };
+  }finally{__P.x(__pi)}};
   // ── 異化次元結晶：次元裂縫難度的副本頭目 1%（× 隊伍人數，最多 8）（Ping 11-18 19:18）──
   if (typeof W.killMob === 'function') {
     var oKillX = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(16457);try{
       var m = typeof mapState !== 'undefined' && mapState.mobs ? mapState.mobs[idx] : null, was = !!(m && m._dead);
       var r = oKillX.apply(this, arguments);
       try {
@@ -855,22 +855,22 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
   // ── 道具資訊視窗：名稱帶 +N；說明照這一件實際的等級、套裝、遺物絕技寫（Ping 11-18 20:02）──
   // 縫天★（詞綴）：記在那把武器身上，做成次元遺物也保留
-  var seamTxt = function (item) {
+  var seamTxt = function (item) {var __pi=__P.e(16458);try{
     if (!item || !item.dimLib) return '';
     var n = item.dimLibEn || 0;
     return '<div style="margin-top:6px;color:#fde047;font-weight:bold">次元支配　縫天' + ('★'.repeat(n) || '（無星）') + '☆'.repeat(5 - n) + '</div>'
       + '<span style="color:#a5f3fc">次元裂縫裡：對裂縫敵人傷害 +30%、雅典娜的祝福（抵銷裂縫傷害懲罰 15%）</span>'
       + (n ? '<br><span style="color:#a5f3fc">縫天★' + n + '：打倒怪物時取回被侵蝕的抗性 ' + (5 * n) + ' 點</span>' : '')
       + '<br><span style="color:' + (n >= 5 ? '#a5f3fc' : '#64748b') + '">縫天★5：侵蝕最低保留 +100</span>';
-  };
-  var descHook = function () {
+  }finally{__P.x(__pi)}};
+  var descHook = function () {var __pi=__P.e(16461);try{
     var oD = W.buildItemDescHTML; if (typeof oD === 'function' && !oD.__afkDimD) {
-      var f = function (item) {
+      var f = function (item) {var __pi=__P.e(16459);try{
         var row = rowOf(item), d = item && DB.items[item.id];
         if (descHook.busy || !d) return oD.apply(this, arguments);
         if (!row) { var r1; descHook.busy = true; try { r1 = oD.apply(this, arguments); } finally { descHook.busy = false; } return r1 + seamTxt(item); }
@@ -888,23 +888,23 @@
         }
         h += '<div style="margin-top:6px;color:#94a3b8;font-size:12px">在席琳神殿「次元的鍛造師」強化：異化星塵，+3 另要時光之鏡 1、+5 要 5；+3 的套裝可以用時光之鏡重抽。</div>';
         return r + h + seamTxt(item);
-      };
+      }finally{__P.x(__pi)}};
       f.__afkDimD = true; W.buildItemDescHTML = f; try { (0, eval)('buildItemDescHTML = window.buildItemDescHTML'); } catch (e) {}
     }
     var oN = W.getItemFullName; if (typeof oN === 'function' && !oN.__afkDimN) {
-      var g = function (item) { var r = oN.apply(this, arguments); try {
+      var g = function (item) {var __pi=__P.e(16460);try{ var r = oN.apply(this, arguments); try {
         if (item && item.dimV) r = String(r).replace(/至高的支配(【[^】]*】)?/, '<span style="color:#67e8f9">次元</span>');
         else if (item && item.dimLib) r = String(r).replace(/至高的支配/, '<span style="color:#67e8f9">次元支配</span>');
         if (item && rowOf(item)) { var n = lv(item); if (n > 0 && String(r).indexOf('+' + n + '<') < 0) r = r + ' <span style="color:#fde68a">+' + n + '</span>'; }
         if (item && item.dimLib && (item.dimLibEn || 0) > 0) r = r + ' <span style="color:#fde047">縫天' + '★'.repeat(item.dimLibEn) + '</span>';
-      } catch (e) {} return r; };
+      } catch (e) {} return r; }finally{__P.x(__pi)}};
       g.__afkDimN = true; W.getItemFullName = g; try { (0, eval)('getItemFullName = window.getItemFullName'); } catch (e) {}
     }
-  };
-  descHook(); W.addEventListener('load', function () { setTimeout(descHook, 0); setTimeout(descHook, 3000); });
+  }finally{__P.x(__pi)}};
+  descHook(); W.addEventListener('load', function () {var __pi=__P.e(16462);try{ setTimeout(descHook, 0); setTimeout(descHook, 3000); }finally{__P.x(__pi)}});
   K.addNpc('town_sherine', { id: 'npc_afk_dimsmith', n: '次元的鍛造師', title: '次元遺物', type: 'quest', classicHide: true, d: '把遺物丟進裂縫裡重新鍛造的鍛造師。次元遺物的製作、強化、重抽都在這裡。' });
   K.hookNpc('npc_afk_dimsmith', '次元的鍛造師', '次元遺物', render);
 
   W.__afkDimRelic.libMats = libMats;  W.__afkDimRelic.srcSlot = srcSlot; W.__afkDimRelic.mats = mats; W.__afkDimRelic.craft = craft; W.__afkDimRelic.enhance = enhance; W.__afkDimRelic.reroll = reroll; W.__afkDimRelic.synth = synth; W.__afkDimRelic.evolveDragon = evolveDragon; W.__afkDimRelic.B = B; W.__afkDimRelic.build = build; W.__afkDimRelic.COST = COST; W.__afkDimRelic.liberate = liberate; W.__afkDimRelic.libEnhance = libEnhance; W.__afkDimRelic.hornUp = hornUp; W.__afkDimRelic.libMats = libMats;
   try { console.log('[AFK-dimrelic] 已載入：次元遺物 ' + LIST.length + ' 件'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-backnav.js — 手機「返回鍵 / 返回手勢」回首頁
  *
  * 需求:在「角色選擇(載入進度 / 新遊戲)」與「創角」這兩個子畫面,按 Android 返回鍵 /
@@ -21,10 +21,10 @@
  * 掛接:在 index.html </body> 前 <script src="afk-backnav.js">;smoke 以本檔的 hooks OK log 驗它還掛得上。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3885);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('backnav')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
-  function isMobile() {
+  function isMobile() {var __pi=__P.e(3870);try{
     try {
       var sc = window.__mobileScaling;
       if (sc && typeof sc.isMobileDevice === 'function' && sc.isMobileDevice()) return true;
@@ -33,78 +33,78 @@
       || (window.matchMedia && window.matchMedia('(max-width: 768px)').matches)
       || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
       || navigator.standalone === true;
-  }
+  }finally{__P.x(__pi)}}
 
   var SUBS = ['load-select-panel', 'creation-panel'];
   // ⚠ 不能只看自己有沒有 .hidden:loadGame 進遊戲時只把外層 #creation-screen 藏起來、
   //   不會去動 #load-select-panel 自己的 class → 只看 class 會誤判「還在選角畫面」→ 攔截層退不掉,
   //   留在歷史上變孤兒格;登出 reload 後更沒人認領,每輪迴一次就多按一下返回鍵(玩家回報)。
   //   getClientRects 為空 = 自己或任一祖先被藏起來,才是真的看不到。
-  function vis(id) {
+  function vis(id) {var __pi=__P.e(3871);try{
     var e = document.getElementById(id);
     return !!(e && !e.classList.contains('hidden') && e.getClientRects().length);
-  }
-  function subVisible() { for (var i = 0; i < SUBS.length; i++) if (vis(SUBS[i])) return true; return false; }
+  }finally{__P.x(__pi)}}
+  function subVisible() {var __pi=__P.e(3872);try{ for (var i = 0; i < SUBS.length; i++) if (vis(SUBS[i])) return true; return false; }finally{__P.x(__pi)}}
 
   var trap = null;   // 目前押著的攔截層(AFK_NAV 的 handle);null = 沒押
 
-  function pushTrap() {
+  function pushTrap() {var __pi=__P.e(3873);try{
     if (trap || !window.AFK_NAV) return;
     trap = AFK_NAV.push(onBack);
-  }
-  function consumeTrap() {
+  }finally{__P.x(__pi)}}
+  function consumeTrap() {var __pi=__P.e(3874);try{
     if (!trap) return;
     var h = trap; trap = null;
     AFK_NAV.pop(h);
-  }
+  }finally{__P.x(__pi)}}
   // 使用者按了返回鍵 → AFK_NAV 已經把這層摘掉,先清 trap 再退一層畫面,
   //   退完若還在子畫面(創角→角色選擇)由 syncTrap 重新押一格。
-  function onBack() {
+  function onBack() {var __pi=__P.e(3875);try{
     trap = null;
     if (!subVisible()) return;
     routeBack();
     syncTrap();
-  }
+  }finally{__P.x(__pi)}}
 
   // 人在子畫面就恰好押著一格攔截狀態,否則退掉——每次畫面切換後呼叫,history 永遠跟畫面一致
-  function syncTrap() {
+  function syncTrap() {var __pi=__P.e(3876);try{
     if (!isMobile()) return;
     if (subVisible()) pushTrap(); else consumeTrap();
-  }
+  }finally{__P.x(__pi)}}
 
-  function routeBack() {
+  function routeBack() {var __pi=__P.e(3877);try{
     // 依目前所在子畫面呼叫作者原生返回(與畫面上的「返回」鈕同一層邏輯:創角→角色選擇→首頁)
     if (vis('creation-panel') && typeof window.backToMenu === 'function') window.backToMenu();
     else if (vis('load-select-panel') && typeof window.loadBackToMenu === 'function') window.loadBackToMenu();
-  }
+  }finally{__P.x(__pi)}}
 
   // ⚠ 本檔不自己聽 popstate:歷史層統一由 AFK_NAV 管(它會在退到本層下方時呼叫上面的 onBack)。
   //   各自聽 popstate 正是「返回鍵要按好多下」的成因——別人發的 back 也會通知自己,誤判成使用者要離開。
 
   // 包住「進入子畫面」的函式 → 進去後押上攔截狀態(整個子流程只押一個)
-  function wrapEnter(name) {
+  function wrapEnter(name) {var __pi=__P.e(3879);try{
     var orig = window[name];
     if (typeof orig !== 'function' || orig.__afkBack) return;
-    var w = function () {
+    var w = function () {var __pi=__P.e(3878);try{
       var r = orig.apply(this, arguments);
       try { syncTrap(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     w.__afkBack = true; window[name] = w;
-  }
+  }finally{__P.x(__pi)}}
   // 包住「用按鈕退一層 / 進遊戲」的函式 → 同步 history(離開子畫面才 pop;創角→角色選擇仍在子畫面,那格要留著)
-  function wrapLeave(name) {
+  function wrapLeave(name) {var __pi=__P.e(3881);try{
     var orig = window[name];
     if (typeof orig !== 'function' || orig.__afkBack) return;
-    var w = function () {
+    var w = function () {var __pi=__P.e(3880);try{
       var r = orig.apply(this, arguments);
       try { syncTrap(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     w.__afkBack = true; window[name] = w;
-  }
+  }finally{__P.x(__pi)}}
 
-  function install() {
+  function install() {var __pi=__P.e(3882);try{
     if (typeof window.openLoadSelect !== 'function') return false;
     wrapEnter('openLoadSelect');   // 首頁 → 角色選擇
     wrapEnter('showCreation');     // 角色選擇 → 創角
@@ -113,18 +113,18 @@
     wrapLeave('startGame');        // 創角 → 進遊戲
     wrapLeave('loadGame');         // 角色選擇(載入)→ 進遊戲
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ⚠ 「hooks OK」只有在真的包上作者函式後才印:smoke 就是靠這行判定本外掛還活著,無條件印會讓
   //   「上游改了函式名 → 整支安靜停用」照樣測得過(踩過,選角畫面換成 openLoadSelect 後失效沒人發現)。
-  function announce() {
+  function announce() {var __pi=__P.e(3883);try{
     console.log('[AFK-backnav] hooks OK — 手機返回鍵/手勢在「角色選擇/創角」回上層已掛上。');
-  }
+  }finally{__P.x(__pi)}}
   if (install()) announce();
   else {
-    var n = 0, iv = setInterval(function () {
+    var n = 0, iv = setInterval(function () {var __pi=__P.e(3884);try{
       if (install()) { clearInterval(iv); announce(); }
       else if (++n > 40) { clearInterval(iv); console.warn('[AFK-backnav] 找不到 openLoadSelect(上游可能改了選角畫面的函式名/面板 id),返回鍵處理停用。'); }
-    }, 150);
+    }finally{__P.x(__pi)}}, 150);
   }
-})();
+}finally{__P.x(__pi)}})();

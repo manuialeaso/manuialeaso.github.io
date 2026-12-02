@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-expedition.js — 冒險者遠征與刻印石；轉生後的聖物、手環、刻印欄位（玩家 2026-11-02 01:02；外掛開關 expedition，預設開；經典模式不開放）
  *
  *   一、轉生欄位：轉生後（一轉起）裝備視窗第二頁多三格——聖物（魔法娃娃的位置）、手環（戒指左 1 的位置）、刻印（戒指右 1 的位置）。
@@ -18,31 +18,31 @@
  *       每顆只對自己那一場有效（不疊加低階的效果）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11660);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'expedition', name: '冒險者遠征與遠征徽記（轉生欄位）', group: '遊戲內容', seal: true,
     desc: '轉生後開聖物、手環、遠征徽記欄位；打四龍副本、哈汀的時空、闇龍的低語給遠征點數，在遠征隊長升遠征位階、拿遠征徽記（打女神時的減傷、增傷與藥水恢復量）' });
-  var on = function () { return !T || T.enabled('expedition'); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var today = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  var on = function () {var __pi=__P.e(11622);try{ return !T || T.enabled('expedition'); }finally{__P.x(__pi)}};
+  var P = function () {var __pi=__P.e(11623);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(11624);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(11626);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11625);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(11627);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var today = function () {var __pi=__P.e(11628);try{ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }finally{__P.x(__pi)}};
 
   // ── 一、轉生欄位 ──
   var SLOTS = { holy: '聖物', bracelet: '手環', bracelet2: '手環', engrave: '遠征徽記' };
-  var slotOn = function (p) { return !!(p && on() && !p.classicMode && (p.rebirth || 0) > 0); };
+  var slotOn = function (p) {var __pi=__P.e(11629);try{ return !!(p && on() && !p.classicMode && (p.rebirth || 0) > 0); }finally{__P.x(__pi)}};
   W.__afkRebirthSlotOn = slotOn;
   // 聖物格：轉生後，或身上有日輪聖甲蟲（afk-scarab 設 __afkScarabOwns；核心補丁 89）
-  W.__afkHolySlotOn = function (p) { if (!p || p.classicMode) return false; if (slotOn(p)) return true; try { return !!(W.__afkScarabOwns && W.__afkScarabOwns(p)); } catch (e) { return false; } };
+  W.__afkHolySlotOn = function (p) {var __pi=__P.e(11630);try{ if (!p || p.classicMode) return false; if (slotOn(p)) return true; try { return !!(W.__afkScarabOwns && W.__afkScarabOwns(p)); } catch (e) { return false; } }finally{__P.x(__pi)}};
   if (typeof W.equipItem === 'function') {
     var oEq = W.equipItem;
-    W.equipItem = function (item) {
+    W.equipItem = function (item) {var __pi=__P.e(11631);try{
       var p = P(), d = item && DB.items[item.id];
       if (p && d && SLOTS[d.slot] && !d.afkScarab && !slotOn(p)) {   // 日輪聖甲蟲不用轉生（afk-scarab）
         sys('<span class="text-amber-300">「' + esc(d.n) + '」要裝在' + SLOTS[d.slot] + '欄位，轉生後才會開放。</span>'); return; }
       return oEq.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('equipItem = window.equipItem'); } catch (e) {}
   }
   try {
@@ -60,63 +60,63 @@
     { key: 'r4', n: '上位者', cost: 500, stone: 'afk_engrave_4', pot: 20, fight: 'tier3', fightN: '終焉第三階層（席琳伴身）', c: '#fbbf24', debuff: 0.9, dreamOnly: 0.8 }
   ];
   var DMG = 0.05;
-  RANKS.slice(1).forEach(function (r) {
+  RANKS.slice(1).forEach(function (r) {var __pi=__P.e(11632);try{
     if (DB.items[r.stone]) return;
     DB.items[r.stone] = { n: r.n + '的遠征徽記', type: 'acc', slot: 'engrave', req: 'all', safe: 0, p: 0, gachaWeight: 0, noTrade: true, noEnhance: true, noSell: true, c: 'text-violet-300',
       img: 'assets/icons/items/靈魂之球.png', afkEngrave: RANKS.indexOf(r),
       d: '遠征位階「' + r.n + '」的證明。裝在遠征徽記欄位（轉生後才開放）。打' + r.fightN + '時受到的傷害 −5%、造成的傷害 +5%；藥水恢復量 +' + r.pot + '%' + (r.debuff ? '；受到的異常狀態持續時間 −10%' : '') + '。' };
-  });
-  var stoneOf = function (a) { var e = a && a.eq && a.eq.engrave, d = e && DB.items[e.id]; return d && d.afkEngrave ? RANKS[d.afkEngrave] : null; };
-  var fightNow = function () {
+  }finally{__P.x(__pi)}});
+  var stoneOf = function (a) {var __pi=__P.e(11633);try{ var e = a && a.eq && a.eq.engrave, d = e && DB.items[e.id]; return d && d.afkEngrave ? RANKS[d.afkEngrave] : null; }finally{__P.x(__pi)}};
+  var fightNow = function () {var __pi=__P.e(11634);try{
     var s = S(); if (!s._afkFinal) return null;
     var m = s._afkFinalMode || 'first';
     if (m === 'first') return s._afkFinalNovice ? 'novice' : 'first';
     return m;   // tier2／tier3（second＝二轉決戰、solo 不算）
-  };
-  var godSide = function (m) { return !!(m && (m._afkFinal || m._afkApostle)); };
-  var stoneActive = function (a) { var r = stoneOf(a); return !!(r && on() && slotOn(a) && fightNow() === r.fight); };
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return godSide(mob) && stoneActive(ent) ? 1 - DMG : 1; });
+  }finally{__P.x(__pi)}};
+  var godSide = function (m) {var __pi=__P.e(11635);try{ return !!(m && (m._afkFinal || m._afkApostle)); }finally{__P.x(__pi)}};
+  var stoneActive = function (a) {var __pi=__P.e(11636);try{ var r = stoneOf(a); return !!(r && on() && slotOn(a) && fightNow() === r.fight); }finally{__P.x(__pi)}};
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(11637);try{ return godSide(mob) && stoneActive(ent) ? 1 - DMG : 1; }finally{__P.x(__pi)}});
   var prevIn = W.__afkIncomingMod;
-  W.__afkIncomingMod = function (t, dmg) { var v = typeof prevIn === 'function' ? prevIn.apply(this, arguments) : dmg; try { if (stoneActive(t)) v = v * (1 - DMG); } catch (e) {} return v; };
+  W.__afkIncomingMod = function (t, dmg) {var __pi=__P.e(11638);try{ var v = typeof prevIn === 'function' ? prevIn.apply(this, arguments) : dmg; try { if (stoneActive(t)) v = v * (1 - DMG); } catch (e) {} return v; }finally{__P.x(__pi)}};
   var hooked = false;
-  var hook = function () {
+  var hook = function () {var __pi=__P.e(11640);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function' || C.damage.__afkEngrave) return; hooked = true;
     var o = C.damage;
-    C.damage = function (actor, target) { var v = o.apply(this, arguments); try { if (v > 0 && godSide(target) && stoneActive(actor)) v = Math.floor(v * (1 + DMG)); } catch (e) {} return v; };
+    C.damage = function (actor, target) {var __pi=__P.e(11639);try{ var v = o.apply(this, arguments); try { if (v > 0 && godSide(target) && stoneActive(actor)) v = Math.floor(v * (1 + DMG)); } catch (e) {} return v; }finally{__P.x(__pi)}};
     C.damage.__afkEngrave = true;
-  };
+  }finally{__P.x(__pi)}};
   hook(); W.addEventListener('load', hook);
   if (typeof W.playerEquipPotionBonusPct === 'function') {
     var oPot = W.playerEquipPotionBonusPct;
-    W.playerEquipPotionBonusPct = function () { var v = oPot.apply(this, arguments); try { var p = P(), r = stoneOf(p); if (r && on() && slotOn(p)) v += r.pot; } catch (e) {} return v; };
+    W.playerEquipPotionBonusPct = function () {var __pi=__P.e(11641);try{ var v = oPot.apply(this, arguments); try { var p = P(), r = stoneOf(p); if (r && on() && slotOn(p)) v += r.pot; } catch (e) {} return v; }finally{__P.x(__pi)}};
     try { (0, eval)('playerEquipPotionBonusPct = window.playerEquipPotionBonusPct'); } catch (e) {}
   }
   // 上位者：異常狀態持續時間 −10%（每 tick 看新上身或被刷新的狀態，跟粹煉之魂同一套做法）
   var DEBUFFS = ['stun', 'freeze', 'stone', 'poison', 'burn', 'scald', 'bleed', 'sleep', 'silence', 'paralyze', 'magicseal', 'armorBreak', 'slowAtk', 'bind',
     'blind', 'weaken', 'disease', 'potionFrost', 'foulWater', 'slow', 'broken', 'confuse', 'panic', 'terror', 'fragile', 'curse', 'decay', 'mrhalf'];
   var lastSt = new WeakMap();
-  var debuffTick = function () {
+  var debuffTick = function () {var __pi=__P.e(11644);try{
     var p = P(); if (!p || p.classicMode || !on()) return;
-    [p].concat(GiranPartyView.combatAllies(p)).forEach(function (a) {
+    [p].concat(GiranPartyView.combatAllies(p)).forEach(function (a) {var __pi=__P.e(11643);try{
       var r = stoneOf(a), st = a && a.statuses; if (!st || !r || !r.debuff || !slotOn(a)) { if (a) lastSt.delete(a); return; }
       var prev = lastSt.get(a) || {}, now = {};
-      DEBUFFS.forEach(function (k) { var v = Number(st[k]) || 0; if (v > 0 && v > (Number(prev[k]) || 0)) { v = Math.max(Number(prev[k]) || 0, Math.max(1, Math.round(v * r.debuff))); st[k] = v; } now[k] = v; });
+      DEBUFFS.forEach(function (k) {var __pi=__P.e(11642);try{ var v = Number(st[k]) || 0; if (v > 0 && v > (Number(prev[k]) || 0)) { v = Math.max(Number(prev[k]) || 0, Math.max(1, Math.round(v * r.debuff))); st[k] = v; } now[k] = v; }finally{__P.x(__pi)}});
       lastSt.set(a, now);
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 二、遠征點數 ──
   var DUNG = { ant_antharas_s7: '侵蝕的安塔瑞斯巢穴', cr_fafurion_d7: '法利昂副本', cr_valakas_d7: '巴拉卡斯副本', cr_lindvior_d7: '林德拜爾副本', afk_hd_hardin: '哈汀的時空', afk_hp_halpas: '闇龍的低語' };
   var BASE = 10, DREAM_X = 1.5, NAMES = null;
-  var byName = function () { if (!NAMES) { NAMES = {}; Object.keys(DUNG).forEach(function (k) { if (DB.mobs[k]) NAMES[DB.mobs[k].n] = k; }); } return NAMES; };
-  var store = function (p) {
+  var byName = function () {var __pi=__P.e(11646);try{ if (!NAMES) { NAMES = {}; Object.keys(DUNG).forEach(function (k) {var __pi=__P.e(11645);try{ if (DB.mobs[k]) NAMES[DB.mobs[k].n] = k; }finally{__P.x(__pi)}}); } return NAMES; }finally{__P.x(__pi)}};
+  var store = function (p) {var __pi=__P.e(11647);try{
     p = p || P(); if (!p) return null;
     if (!p.afkExped || typeof p.afkExped !== 'object') p.afkExped = { pts: 0, rank: 0, day: '', got: {}, total: 0 };
     var x = p.afkExped; if (x.day !== today()) { x.day = today(); x.got = {}; } return x;
-  };
-  var dream = function () { var p = P(); return !!(p && p.sherineDream && p.sherineMad); };
-  var excluded = function () { var s = S(), cur = (typeof mapState !== 'undefined' && mapState && mapState.current) || ''; return !!(s.riftRun || s.dreamStar || cur === 'afk_soul_room' || cur === 'rift_battle'); };
-  var award = function (mobId) {
+  }finally{__P.x(__pi)}};
+  var dream = function () {var __pi=__P.e(11648);try{ var p = P(); return !!(p && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
+  var excluded = function () {var __pi=__P.e(11649);try{ var s = S(), cur = (typeof mapState !== 'undefined' && mapState && mapState.current) || ''; return !!(s.riftRun || s.dreamStar || cur === 'afk_soul_room' || cur === 'rift_battle'); }finally{__P.x(__pi)}};
+  var award = function (mobId) {var __pi=__P.e(11650);try{
     var p = P(); if (!p || p.classicMode || !on() || !DUNG[mobId] || excluded()) return 0;
     var x = store(p); if (x.got[mobId]) return 0;
     var pts;
@@ -125,30 +125,30 @@
     x.got[mobId] = pts; x.pts += pts; x.total = (x.total || 0) + pts;
     sys('<span class="text-violet-300 font-bold">🧭 遠征：打倒' + esc(DUNG[mobId]) + '的最後頭目，遠征點數 +' + pts + '（目前 ' + x.pts + ' 點）。</span>');
     return pts;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(11651);try{
       var m = mapState && mapState.mobs ? mapState.mobs[idx] : null, id = m && (DUNG[m.mobId] ? m.mobId : byName()[m.n]), was = m && !m._dead;
       var r = oKill.apply(this, arguments);
       try { if (was && m._dead && id && DUNG[id]) award(id); } catch (e) { console.warn('[AFK-expedition] award', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var sReady = function (p) {
+  var sReady = function (p) {var __pi=__P.e(11652);try{
     var H = W.__afkHunter; if (!H || !H.isS || !H.isS(p)) return '要先成為 S 級冒險者';
     var h = H.store(p), n = h && h.relics ? Object.keys(h.relics).filter(function (k) { return h.relics[k]; }).length : 0;
     return n >= 3 ? '' : 'S 級的武器、防具、飾品三件遺物還沒換完（' + n + '／3）';
-  };
-  var whyNot = function (p) {
+  }finally{__P.x(__pi)}};
+  var whyNot = function (p) {var __pi=__P.e(11653);try{
     var x = store(p); if (!p || p.classicMode) return '經典模式不開放';
     if (x.rank >= 4) return '已經是最高位階';
     var next = RANKS[x.rank + 1];
     if (x.rank === 0) { var w = sReady(p); if (w) return w; }
     if (x.pts < next.cost) return '遠征點數不夠（' + x.pts + '／' + next.cost + '）';
     return '';
-  };
-  var promote = function () {
+  }finally{__P.x(__pi)}};
+  var promote = function () {var __pi=__P.e(11654);try{
     var p = P(), w = whyNot(p); if (w) { sys('<span class="text-amber-300">遠征隊長：' + esc(w) + '。</span>'); return false; }
     var x = store(p), next = RANKS[x.rank + 1];
     x.pts -= next.cost; x.rank++;
@@ -156,22 +156,22 @@
     sys('<span class="c-legend font-bold">🧭 遠征位階升為「' + next.n + '」！</span><span class="text-violet-300">獲得 ' + esc(DB.items[next.stone].n) + '。</span>');
     try { saveGame(); renderTabs(); } catch (e) {}
     return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 遠征隊長 ──
   var NPC_ID = 'npc_afk_exped', NPC_N = '遠征隊長 托爾';
   try {
     var L = W.__afkLore;
-    ['town_talking', 'town_giran', 'town_aden', 'town_oren'].forEach(function (t) {
+    ['town_talking', 'town_giran', 'town_aden', 'town_oren'].forEach(function (t) {var __pi=__P.e(11655);try{
       var def = { id: NPC_ID, n: NPC_N, title: '冒險者遠征', type: 'quest', classicHide: true, d: '帶領 S 級冒險者遠征各大副本的隊長。替遠征隊員評定位階，頒發遠征徽記。' };
       if (L && L.addNpc) L.addNpc(t, def, '949', null); else if (DB.towns[t]) DB.towns[t].npcs.push(def);
-    });
+    }finally{__P.x(__pi)}});
   } catch (e) {}
-  var render = function (div) {
+  var render = function (div) {var __pi=__P.e(11657);try{
     var p = P(); if (!p || !div) return;
     if (p.classicMode || !on()) { div.innerHTML = '<div class="p-4 text-slate-300">' + NPC_N + '：經典模式不開放。</div>'; return; }
     var x = store(p), cur = RANKS[x.rank], next = RANKS[x.rank + 1], w = whyNot(p);
-    var rows = Object.keys(DUNG).map(function (k) { var g = x.got[k]; return '<tr><td style="padding:3px 8px">' + esc(DUNG[k]) + '</td><td style="padding:3px 8px;color:' + (g ? '#4ade80' : '#94a3b8') + '">' + (g ? '今天已拿 ' + g + ' 點' : '今天還沒拿') + '</td></tr>'; }).join('');
+    var rows = Object.keys(DUNG).map(function (k) {var __pi=__P.e(11656);try{ var g = x.got[k]; return '<tr><td style="padding:3px 8px">' + esc(DUNG[k]) + '</td><td style="padding:3px 8px;color:' + (g ? '#4ade80' : '#94a3b8') + '">' + (g ? '今天已拿 ' + g + ' 點' : '今天還沒拿') + '</td></tr>'; }finally{__P.x(__pi)}}).join('');
     var h = '<div class="p-4 text-slate-300 leading-relaxed" id="afk-exped">'
       + '<div style="font-size:15px;font-weight:bold;color:#e7d2a7">🧭 冒險者遠征</div>'
       + '<div class="mt-1">目前位階：<b style="color:' + (cur.c || '#94a3b8') + '">' + cur.n + '</b>　遠征點數：<b class="text-amber-200">' + x.pts + '</b></div>'
@@ -184,19 +184,19 @@
     h += '<div class="text-xs text-slate-400">遠征徽記裝在裝備視窗第二頁的「遠征徽記」欄位（轉生後才開放），一次只能裝一顆；每顆只對自己那一場女神有效。</div></div>';
     div.innerHTML = h;
     var b = div.querySelector('[data-afk-ex="up"]'); if (b) b.onclick = function () { promote(); render(div); };
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(11658);try{
       var r = oNpc.apply(this, arguments);
       try { if (npcId === NPC_ID) render(document.getElementById('interaction-content')); } catch (e) { console.warn('[AFK-expedition]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var r = oTick.apply(this, arguments); try { debuffTick(); } catch (e) {} return r; };
+    W.tick = function () {var __pi=__P.e(11659);try{ var r = oTick.apply(this, arguments); try { debuffTick(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
   W.__afkExpedition = { RANKS: RANKS, DUNG: DUNG, BASE: BASE, DREAM_X: DREAM_X, DMG: DMG, SLOTS: SLOTS, slotOn: slotOn, store: store, award: award, whyNot: whyNot, promote: promote, stoneOf: stoneOf, stoneActive: stoneActive, fightNow: fightNow, render: render, NPC_ID: NPC_ID };
-})();
+}finally{__P.x(__pi)}})();

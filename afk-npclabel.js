@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-npclabel.js — 村莊 NPC 的名牌不要跑出畫面外
  *
  * 問題(玩家回報·已重現):炎魔謁見所的「炎魔的輔佐官」名字看不到。
@@ -19,7 +19,7 @@
  * 優雅降級:找不到那支核心函式就 console.warn 後安靜停用,不影響遊戲。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6476);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -31,7 +31,7 @@
 
   var PAD = 4;   // 離邊緣留一點縫,不要貼死
 
-  function clamp() {
+  function clamp() {var __pi=__P.e(6467);try{
     var map = document.getElementById('town-npc-map');
     if (!map || map.classList.contains('hidden')) return;
     var mr = map.getBoundingClientRect();
@@ -68,9 +68,9 @@
 
     // ②③ 11-12 起由核心 _resolveTownLabelOverlap 處理（上下左右找空位、不出地圖），這裡只清掉舊版留下的位移
     for (i = 0; i < npcs.length; i++) { l = npcs[i].querySelector('.tn-label'); if (l) l.style.transform = ''; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6475);try{
     if (typeof window._resolveTownLabelOverlap !== 'function') {
       console.warn('[AFK-npclabel] 找不到核心的名牌排版函式，名牌防出界停用（遊戲照常運作）。');
       return;
@@ -78,35 +78,35 @@
     if (window._resolveTownLabelOverlap.__afkNpcLabel) return;
     var orig = window._resolveTownLabelOverlap;
     var burst = [];
-    function clampSoon() {   // 立繪是逐張載入的,版面會再動好幾次 → 補跑幾次直到安定(clamp 是冪等的)
+    function clampSoon() {var __pi=__P.e(6469);try{   // 立繪是逐張載入的,版面會再動好幾次 → 補跑幾次直到安定(clamp 是冪等的)
       burst.forEach(clearTimeout); burst = [];
       try { clamp(); } catch (e) {}   // 純視覺,出錯不影響遊戲
-      [120, 400, 900].forEach(function (ms) {
+      [120, 400, 900].forEach(function (ms) {var __pi=__P.e(6468);try{
         burst.push(setTimeout(function () { try { clamp(); } catch (e) {} }, ms));
-      });
-    }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
     // 11-12：順序改成「先把太高的 NPC 往下挪 → 再讓核心排名牌」，不然核心排好的名牌又被這裡推亂（手機上全部疊在一起）
-    var run = function () { try { clamp(); } catch (e) {} return orig.apply(this, arguments); };
-    clampSoon = function () {
+    var run = function () {var __pi=__P.e(6470);try{ try { clamp(); } catch (e) {} return orig.apply(this, arguments); }finally{__P.x(__pi)}};
+    clampSoon = function () {var __pi=__P.e(6472);try{
       burst.forEach(clearTimeout); burst = [];
-      [120, 400, 900].forEach(function (ms) { burst.push(setTimeout(function () { try { run(); } catch (e) {} }, ms)); });
-    };
-    window._resolveTownLabelOverlap = function () {
+      [120, 400, 900].forEach(function (ms) {var __pi=__P.e(6471);try{ burst.push(setTimeout(function () { try { run(); } catch (e) {} }, ms)); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}};
+    window._resolveTownLabelOverlap = function () {var __pi=__P.e(6473);try{
       var r = run.apply(this, arguments);
       clampSoon();
       return r;
-    };
+    }finally{__P.x(__pi)}};
     window._resolveTownLabelOverlap.__afkNpcLabel = true;
 
     var t = null;
-    window.addEventListener('resize', function () {
+    window.addEventListener('resize', function () {var __pi=__P.e(6474);try{
       clearTimeout(t);
       t = setTimeout(function () { try { run(); } catch (e) {} }, 120);
-    });
+    }finally{__P.x(__pi)}});
 
     console.log('[AFK-npclabel] hooks OK — 村莊 NPC 名牌會夾在畫面內。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

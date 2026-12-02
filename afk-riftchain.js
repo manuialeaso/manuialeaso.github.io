@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-riftchain.js — 時空裂痕連續挑戰（玩家 2026-11-03；外掛開關 riftchain，預設開；經典模式沒有）
  *
  *   時空裂痕入口選 1～10 趟按「連續挑戰」：每一趟結束（倒下、撐滿完全通關）自動領取獎勵，1.5 秒後自動再進下一趟，
@@ -7,27 +7,27 @@
  *   狀態只放在 state（不存檔）：重新整理就停止。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13352);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'riftchain', name: '時空裂痕連續挑戰', group: '遊戲玩法', seal: true,
     desc: '時空裂痕入口可以設定連續挑戰 1～10 趟：每趟結束自動領取獎勵，再自動進下一趟' });
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var on = function () { var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('riftchain'))); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(13338);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(13339);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var on = function () {var __pi=__P.e(13340);try{ var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('riftchain'))); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(13341);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var MAX = 10, ENTRY = 'town_rift';
   var chain = function () { return S()._afkRiftChain || null; };
-  var stop = function (why) {
+  var stop = function (why) {var __pi=__P.e(13342);try{
     var c = chain(); if (!c) return;
     S()._afkRiftChain = null;
     sys('<span class="text-violet-300">時空裂痕連續挑戰結束：完成 ' + c.run + '／' + c.total + ' 趟' + (why ? '（' + why + '）' : '') + '。</span>');
     redraw();
-  };
-  var redraw = function () { try { var c = document.getElementById('interaction-content'); if (c && c.querySelector('#afk-rc-box') && typeof W.renderRiftEntrance === 'function') { c.innerHTML = ''; W.renderRiftEntrance(c); } } catch (e) {} };
-  var claim = function () { var p = P(); if (p && p.riftRewardMs != null && typeof W.claimRiftReward === 'function') { try { W.claimRiftReward(); } catch (e) { console.warn('[AFK-riftchain] claim', e); } } };
-  var enter = function () { try { W.enterRift(); } catch (e) { console.warn('[AFK-riftchain] enter', e); } return !!S().riftRun; };
+  }finally{__P.x(__pi)}};
+  var redraw = function () {var __pi=__P.e(13343);try{ try { var c = document.getElementById('interaction-content'); if (c && c.querySelector('#afk-rc-box') && typeof W.renderRiftEntrance === 'function') { c.innerHTML = ''; W.renderRiftEntrance(c); } } catch (e) {} }finally{__P.x(__pi)}};
+  var claim = function () {var __pi=__P.e(13344);try{ var p = P(); if (p && p.riftRewardMs != null && typeof W.claimRiftReward === 'function') { try { W.claimRiftReward(); } catch (e) { console.warn('[AFK-riftchain] claim', e); } } }finally{__P.x(__pi)}};
+  var enter = function () {var __pi=__P.e(13345);try{ try { W.enterRift(); } catch (e) { console.warn('[AFK-riftchain] enter', e); } return !!S().riftRun; }finally{__P.x(__pi)}};
 
-  W.afkRiftChainStart = function () {
+  W.afkRiftChainStart = function () {var __pi=__P.e(13346);try{
     var p = P(); if (!p || !on()) return;
     if (S().riftRun) { sys('<span class="text-amber-300">你已經在時空裂痕裡。</span>'); return; }
     var sel = document.getElementById('afk-rc-n'), n = Math.max(1, Math.min(MAX, Math.floor(Number(sel && sel.value) || 1)));
@@ -37,24 +37,24 @@
     if (!enter()) { S()._afkRiftChain = null; return; }
     chain().run = 1;
     sys('<span class="text-violet-300 font-bold">時空裂痕連續挑戰開始：第 1／' + n + ' 趟。</span>');
-  };
+  }finally{__P.x(__pi)}};
   W.afkRiftChainStop = function () { stop('你按了停止'); };
 
   // 自己離開＝停止（切換地圖、撤離）；倒下與完全通關會繼續
   if (typeof W.changeMap === 'function') {
     var oCM = W.changeMap;
-    W.changeMap = function (force) {
+    W.changeMap = function (force) {var __pi=__P.e(13347);try{
       try { var c = chain(); if (c && !force && S().riftRun) { var el = document.getElementById('map-select'); if (el && el.value !== mapState.current) c.manual = true; } } catch (e) {}
       return oCM.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('changeMap = window.changeMap'); } catch (e) {}
   }
   if (typeof W.riftEvacuate === 'function') {
     var oEv = W.riftEvacuate;
-    W.riftEvacuate = function () { try { var c = chain(); if (c && S().riftRun) c.manual = true; } catch (e) {} return oEv.apply(this, arguments); };
+    W.riftEvacuate = function () {var __pi=__P.e(13348);try{ try { var c = chain(); if (c && S().riftRun) c.manual = true; } catch (e) {} return oEv.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('riftEvacuate = window.riftEvacuate'); } catch (e) {}
   }
-  var next = function (tries) {
+  var next = function (tries) {var __pi=__P.e(13349);try{
     var c = chain(); if (!c) return;
     var p = P(); if (!p) { S()._afkRiftChain = null; return; }
     if (S().riftRun) return;
@@ -67,10 +67,10 @@
     if (!enter()) { stop('沒辦法再進入，龜裂之核可能不夠了'); return; }
     c.run++;
     sys('<span class="text-violet-300 font-bold">時空裂痕連續挑戰：第 ' + c.run + '／' + c.total + ' 趟。</span>');
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.riftEndRun === 'function') {
     var oEnd = W.riftEndRun;
-    W.riftEndRun = function () {
+    W.riftEndRun = function () {var __pi=__P.e(13350);try{
       var was = !!S().riftRun, ds = !!S().dreamStar;
       var r = oEnd.apply(this, arguments);
       try {
@@ -81,14 +81,14 @@
         }
       } catch (e) { console.warn('[AFK-riftchain] end', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('riftEndRun = window.riftEndRun'); } catch (e) {}
   }
 
   // 入口：趟數＋按鈕
   if (typeof W.renderRiftEntrance === 'function') {
     var oEnt = W.renderRiftEntrance;
-    W.renderRiftEntrance = function (container) {
+    W.renderRiftEntrance = function (container) {var __pi=__P.e(13351);try{
       var r = oEnt.apply(this, arguments);
       try {
         if (!on() || !container || container.querySelector('#afk-rc-box')) return r;
@@ -103,7 +103,7 @@
         btn.insertAdjacentHTML('afterend', h);
       } catch (e) { console.warn('[AFK-riftchain] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkRiftChain = { chain: chain, stop: stop, next: next, MAX: MAX };
-})();
+}finally{__P.x(__pi)}})();

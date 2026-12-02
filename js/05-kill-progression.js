@@ -1,4 +1,4 @@
-let _audit = { start: Date.now(), gold0: 0, exp: 0, kills: 0, scrollWpn: 0, scrollArm: 0, watch: [], watchCnt: {} };
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());let _audit = { start: Date.now(), gold0: 0, exp: 0, kills: 0, scrollWpn: 0, scrollArm: 0, watch: [], watchCnt: {} };
 let _auditView = 'stats';   // 'stats' = 本圖效率統計；'drops' = 本圖掉落物品
 const AUDIT_WATCH_KEY = 'lineage_idle_audit_watch';
 // 11-30 Ping：掉落追蹤改版——取代「強化卷軸掉落」，放在最上面；最多 5 種、可從最近追蹤找回
@@ -7,19 +7,19 @@ const AUDIT_HIST_KEY = 'lineage_idle_audit_hist';
 const AUDIT_MAX = 5, AUDIT_HIST_MAX = 10;
 const AUDIT_TIERS = { s: '銀卡', g: '金卡', w: '白金卡', d: '鑽石卡' };
 let _auditHist = [];
-function auditKeyOf(x) { x = String(x || '').trim(); if (!x) return ''; return /^(tier|id|txt):/.test(x) ? x : 'txt:' + x; }
-function auditLabel(k) {
+function auditKeyOf(x) {var __pi=__P.e(595);try{ x = String(x || '').trim(); if (!x) return ''; return /^(tier|id|txt):/.test(x) ? x : 'txt:' + x; }finally{__P.x(__pi)}}
+function auditLabel(k) {var __pi=__P.e(596);try{
     if (k.startsWith('tier:')) return AUDIT_TIERS[k.slice(5)] || k;
     if (k.startsWith('id:')) { let id = k.slice(3); return (typeof DB !== 'undefined' && DB.items[id] && DB.items[id].n) || id; }
     return '「' + k.slice(4) + '」';
-}
-function auditMatch(k, id, nm) {
+}finally{__P.x(__pi)}}
+function auditMatch(k, id, nm) {var __pi=__P.e(597);try{
     if (k.startsWith('tier:')) return new RegExp('^b?card_' + k.slice(5) + '_').test(id);
     if (k.startsWith('id:')) return id === k.slice(3);
     return !!nm && nm.toLowerCase().includes(k.slice(4).toLowerCase());
-}
-function saveAuditWatch() { try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.stringify(_audit.watch)); localStorage.setItem(AUDIT_HIST_KEY, JSON.stringify(_auditHist)); } catch(e) {} }
-(function loadAuditWatch() {   // 追蹤清單與最近追蹤跨重開保留（計數每段觀測重置）
+}finally{__P.x(__pi)}}
+function saveAuditWatch() {var __pi=__P.e(598);try{ try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.stringify(_audit.watch)); localStorage.setItem(AUDIT_HIST_KEY, JSON.stringify(_auditHist)); } catch(e) {} }finally{__P.x(__pi)}}
+(function loadAuditWatch() {var __pi=__P.e(599);try{   // 追蹤清單與最近追蹤跨重開保留（計數每段觀測重置）
     try {
         let arr = JSON.parse(localStorage.getItem(AUDIT_WATCH_KEY));
         if (Array.isArray(arr)) _audit.watch = arr.filter(x => typeof x === 'string').map(auditKeyOf).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, AUDIT_MAX);
@@ -27,7 +27,7 @@ function saveAuditWatch() { try { localStorage.setItem(AUDIT_WATCH_KEY, JSON.str
         if (Array.isArray(h)) _auditHist = h.filter(x => typeof x === 'string').map(auditKeyOf).filter(Boolean).slice(0, AUDIT_HIST_MAX);
     } catch(e) {}
     _audit.watch.forEach(t => { _audit.watchCnt[t] = 0; });
-})();
+}finally{__P.x(__pi)}})();
 const TROLL_DEFEAT_ENDINGS = [
     '對方悻悻然地下線了。',
     '對方抱頭鼠竄地躲回村。',
@@ -81,25 +81,25 @@ const TROLL_DEFEAT_ENDINGS = [
     '對方決定暫時當個有禮貌的玩家。',
     '對方留下敗者的背影，消失在傳送光裡。'
 ];
-function _killLogEsc(s) {
+function _killLogEsc(s) {var __pi=__P.e(600);try{
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-function _trollDefeatNameHtml(mob) {
+}finally{__P.x(__pi)}}
+function _trollDefeatNameHtml(mob) {var __pi=__P.e(601);try{
     if (typeof pvpNameHtml === 'function') return pvpNameHtml(mob.n, mob._pvpAlignment || 0, 'font-bold');
     return `<span class="font-bold">${_killLogEsc(mob && mob.n)}</span>`;
-}
-function _trollDefeatEnding() {
+}finally{__P.x(__pi)}}
+function _trollDefeatEnding() {var __pi=__P.e(602);try{
     return TROLL_DEFEAT_ENDINGS[Math.floor(Math.random() * TROLL_DEFEAT_ENDINGS.length)] || '對方悻悻然地下線了。';
-}
-function auditReset() {
+}finally{__P.x(__pi)}}
+function auditReset() {var __pi=__P.e(603);try{
     _audit.start = Date.now();
     _audit.gold0 = (typeof player !== 'undefined' && player) ? (player.gold || 0) : 0;
     _audit.exp = 0; _audit.kills = 0;
     _audit.watch.forEach(t => _audit.watchCnt[t] = 0);
     if (typeof _dpsReset === 'function') _dpsReset();   // 🎯 DPS 統計同步歸零（換地圖/重置）
     renderAuditTab();
-}
-function auditTrackKill(mob) {
+}finally{__P.x(__pi)}}
+function auditTrackKill(mob) {var __pi=__P.e(604);try{
     if (!mob || typeof getExpGainMult !== 'function') return;
     // 🪆 必須乘上魔法娃娃 expBonus%（與經驗條實際入帳的 :318-319 同口徑），否則統計頁的「累積經驗／經驗每10分」會系統性低報最多 10%。
     // 📊 v3.6.58 刻意**不乘** getExpGainMult(player.lv)：該倍率在 Lv100 為 0（滿等不入帳），統計頁會整片歸零、
@@ -108,14 +108,14 @@ function auditTrackKill(mob) {
     let g = Math.floor((mob.exp || 0) * (1 + partyExpBonusPct() / 100) * (1 + (typeof dollFieldVal === 'function' ? dollFieldVal('expBonus') : 0) / 100));   // 🤝 v3.7.62 組隊不再拆分經驗；統計記主玩家完整應得值
     if (g > 0) _audit.exp += g;
     _audit.kills++;
-}
-function auditTrackGain(res) {
+}finally{__P.x(__pi)}}
+function auditTrackGain(res) {var __pi=__P.e(606);try{
     if (!res || !res.id || typeof DB === 'undefined' || !DB.items[res.id]) return;
     let nm = DB.items[res.id].n || '';
     let amt = Number(res.cnt) || 1;
-    _audit.watch.forEach(t => { if (auditMatch(t, res.id, nm)) _audit.watchCnt[t] = (_audit.watchCnt[t] || 0) + amt; });
-}
-function auditAddTarget(name) {
+    _audit.watch.forEach(t => {var __pi=__P.e(605);try{ if (auditMatch(t, res.id, nm)) _audit.watchCnt[t] = (_audit.watchCnt[t] || 0) + amt; }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function auditAddTarget(name) {var __pi=__P.e(607);try{
     let k = auditKeyOf(name); if (!k) return;
     if (!_audit.watch.includes(k)) {
         if (_audit.watch.length >= AUDIT_MAX) { try { logSys('<span class="text-amber-300">掉落追蹤最多 ' + AUDIT_MAX + ' 種，請先移除一個</span>'); } catch(e) {} renderAuditTab(); return; }
@@ -123,41 +123,41 @@ function auditAddTarget(name) {
     }
     _auditHist = [k].concat(_auditHist.filter(x => x !== k)).slice(0, AUDIT_HIST_MAX);
     saveAuditWatch(); renderAuditTab();
-}
-function auditRemoveIdx(i) {
+}finally{__P.x(__pi)}}
+function auditRemoveIdx(i) {var __pi=__P.e(608);try{
     let t = _audit.watch[i];
     if (t !== undefined) { _audit.watch.splice(i, 1); delete _audit.watchCnt[t]; saveAuditWatch(); }
     renderAuditTab();
-}
-function auditAddHist(i) { if (_auditHist[i]) auditAddTarget(_auditHist[i]); }
-function auditAddPick() { let el = document.getElementById('audit-pick'); if (el && el.value) auditAddTarget(el.value); }
-function auditAddFromInput() {
+}finally{__P.x(__pi)}}
+function auditAddHist(i) {var __pi=__P.e(609);try{ if (_auditHist[i]) auditAddTarget(_auditHist[i]); }finally{__P.x(__pi)}}
+function auditAddPick() {var __pi=__P.e(610);try{ let el = document.getElementById('audit-pick'); if (el && el.value) auditAddTarget(el.value); }finally{__P.x(__pi)}}
+function auditAddFromInput() {var __pi=__P.e(611);try{
     let inp = document.getElementById('audit-add-input'); if (!inp) return;
     let v = inp.value.trim(); if (!v) return;
     let norm = x => String(x || '').replace(/\s+/g, '');
     let hit = Object.keys(DB.items).find(id => norm(DB.items[id].n) === norm(v));   // 名稱完全相同 → 追蹤那一個物品；否則模糊比對
     inp.value = '';
     auditAddTarget(hit ? 'id:' + hit : 'txt:' + v);
-}
+}finally{__P.x(__pi)}}
 let _auditPickCache = { map: null, html: '' };
-function auditPickOptions() {
+function auditPickOptions() {var __pi=__P.e(615);try{
     let key = typeof mapState !== 'undefined' ? mapState.current : '';
     if (_auditPickCache.map === key) return _auditPickCache.html;
     let esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     let html = '<optgroup label="卡片（不分怪物）">' + Object.keys(AUDIT_TIERS).map(t => `<option value="tier:${t}">${AUDIT_TIERS[t]}</option>`).join('') + '</optgroup>';
     let pool = (typeof DB !== 'undefined' && DB.maps && DB.maps[key]) || [];
     let items = [], cards = [];
-    pool.forEach(mid => {
+    pool.forEach(mid => {var __pi=__P.e(614);try{
         let mob = DB.mobs[mid]; if (!mob) return;
-        (typeof _auditMobDrops === 'function' ? _auditMobDrops(mob.n) : []).forEach(id => { if (items.indexOf(id) < 0) items.push(id); });
-        ['s', 'g', 'w', 'd'].forEach(t => ['card_', 'bcard_'].forEach(pre => { let id = pre + t + '_' + mob.n; if (DB.items[id] && cards.indexOf(id) < 0) cards.push(id); }));
-    });
+        (typeof _auditMobDrops === 'function' ? _auditMobDrops(mob.n) : []).forEach(id => {var __pi=__P.e(612);try{ if (items.indexOf(id) < 0) items.push(id); }finally{__P.x(__pi)}});
+        ['s', 'g', 'w', 'd'].forEach(t => ['card_', 'bcard_'].forEach(pre => {var __pi=__P.e(613);try{ let id = pre + t + '_' + mob.n; if (DB.items[id] && cards.indexOf(id) < 0) cards.push(id); }finally{__P.x(__pi)}}));
+    }finally{__P.x(__pi)}});
     if (items.length) html += '<optgroup label="本圖掉落">' + items.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
     if (cards.length) html += '<optgroup label="本圖怪物卡片（單獨顯示）">' + cards.map(id => `<option value="id:${esc(id)}">${esc(DB.items[id].n)}</option>`).join('') + '</optgroup>';
     _auditPickCache = { map: key, html: html };
     return html;
-}
-function renderAuditTab() {
+}finally{__P.x(__pi)}}
+function renderAuditTab() {var __pi=__P.e(619);try{
     let el = document.getElementById('tab-audit');
     if (!el || el.classList.contains('hidden')) return;
     if (_auditView === 'drops') { renderAuditDrops(el); return; }   // 🔧 本圖掉落物品檢視
@@ -174,34 +174,34 @@ function renderAuditTab() {
     const levelCap = typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100;
     let expNote = player && (player.lv || 1) >= levelCap ? '<span class="text-slate-500">（滿等·參考值）</span>' : '';
     let _esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    let watchHtml = _audit.watch.length ? _audit.watch.map((t, i) => {
+    let watchHtml = _audit.watch.length ? _audit.watch.map((t, i) => {var __pi=__P.e(616);try{
         let c = _audit.watchCnt[t] || 0;
         return `<div class="flex justify-between items-center bg-slate-900/60 rounded px-2 py-1"><span>🎯 ${_esc(auditLabel(t))}：<b class="${c>0?'text-green-400':'text-slate-300'}">${c.toLocaleString()}</b> 個</span><button onclick="auditRemoveIdx(${i})" class="btn px-2 py-0.5 text-xs bg-rose-900 border-rose-700 text-rose-200">移除</button></div>`;
-    }).join('') : '<div class="text-slate-500 text-xs">尚未追蹤任何掉落，從下方選單選擇或輸入名稱。</div>';
+    }finally{__P.x(__pi)}}).join('') : '<div class="text-slate-500 text-xs">尚未追蹤任何掉落，從下方選單選擇或輸入名稱。</div>';
     let histHtml = _auditHist.filter(k => !_audit.watch.includes(k)).length ? '<div class="flex flex-wrap items-center gap-1 text-xs"><span class="text-slate-500">最近追蹤：</span>' + _auditHist.map((k, i) => _audit.watch.includes(k) ? '' : `<button onclick="auditAddHist(${i})" class="btn px-2 py-0.5 text-xs bg-slate-700 border-slate-500 text-slate-200">${_esc(auditLabel(k))}</button>`).join('') + '</div>' : '';
     // 🎯 DPS 統計：玩家／每個傭兵／召喚／夥伴（本圖累積傷害÷觀測秒數），水平長條圖
     let _dpsSecs = Math.max(0.001, (Date.now() - _audit.start) / 1000);
     let _dpsRows = [{ name: '玩家', dps: (_dps.player || 0) / _dpsSecs, color: '#38bdf8' }];   // 玩家＝天藍
     if (typeof player !== 'undefined' && player && Array.isArray(player.allies)) {
-        player.allies.forEach(a => {
+        player.allies.forEach(a => {var __pi=__P.e(617);try{
             if (!a) return;
             let k = a._slot != null ? String(a._slot) : (a._allyName || '');
             let rec = _dps.allies[k];
             let nm = a._allyName || (typeof allyName === 'function' ? allyName(a) : '傭兵');
             _dpsRows.push({ name: '傭兵·' + nm, dps: (rec ? rec.dmg : 0) / _dpsSecs, color: '#fbbf24' });   // 每個傭兵一條（琥珀）
-        });
+        }finally{__P.x(__pi)}});
     }
     if ((_dps.summon || 0) > 0) _dpsRows.push({ name: '召喚', dps: _dps.summon / _dpsSecs, color: '#c084fc' });   // 召喚＝紫（有輸出才顯示）
     if ((_dps.pet || 0) > 0) _dpsRows.push({ name: '夥伴', dps: _dps.pet / _dpsSecs, color: '#4ade80' });        // 夥伴＝綠（有輸出才顯示）
     let _dpsMax = Math.max(1, ..._dpsRows.map(r => r.dps));
-    let _dpsHtml = _dpsRows.map(r => {
+    let _dpsHtml = _dpsRows.map(r => {var __pi=__P.e(618);try{
         let pct = Math.max(2, Math.round(r.dps / _dpsMax * 100));
         return `<div class="flex items-center gap-2">`
             + `<span class="shrink-0 text-slate-300 text-xs" style="width:88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${r.name}">${r.name}</span>`
             + `<div class="flex-1 bg-slate-900 rounded h-4 overflow-hidden"><div style="width:${pct}%;height:100%;background:${r.color};transition:width .3s;"></div></div>`
             + `<span class="shrink-0 font-bold text-right text-xs" style="width:60px;color:${r.color};">${Math.round(r.dps).toLocaleString()}</span>`
             + `</div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     el.innerHTML = `
     <div class="flex flex-col gap-3 text-sm">
         <div class="flex items-center justify-between">
@@ -236,13 +236,13 @@ function renderAuditTab() {
             <div class="flex flex-col gap-1.5">${_dpsHtml}</div>
         </div>
     </div>`;
-}
+}finally{__P.x(__pi)}}
 // 🔧 統計分頁：本圖效率統計 ⇄ 本圖掉落物品 切換
-function toggleAuditView() { _auditView = (_auditView === 'stats') ? 'drops' : 'stats'; try { renderAuditTab(); } catch(e) {} }
+function toggleAuditView() {var __pi=__P.e(620);try{ _auditView = (_auditView === 'stats') ? 'drops' : 'stats'; try { renderAuditTab(); } catch(e) {} }finally{__P.x(__pi)}}
 // 彙整某怪物的掉落物 ID（合併一般/黑暗武器/黑暗水晶三表，去重；不顯示機率）
-function _auditMobDrops(mobName) {
+function _auditMobDrops(mobName) {var __pi=__P.e(623);try{
     let ids = [];
-    let push = (tbl) => { if (tbl && tbl[mobName]) tbl[mobName].forEach(e => { let id = Array.isArray(e) ? e[0] : e; if (id && DB.items[id] && ids.indexOf(id) === -1 && !trialDropBlocked(id)) ids.push(id); }); };   // 🔒 非本職試煉兌換道具不顯示
+    let push = (tbl) => {var __pi=__P.e(622);try{ if (tbl && tbl[mobName]) tbl[mobName].forEach(e => {var __pi=__P.e(621);try{ let id = Array.isArray(e) ? e[0] : e; if (id && DB.items[id] && ids.indexOf(id) === -1 && !trialDropBlocked(id)) ids.push(id); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};   // 🔒 非本職試煉兌換道具不顯示
     if (typeof MOB_DROPS !== 'undefined') push(MOB_DROPS);
     if (typeof DARK_WEAPON_DROPS !== 'undefined') push(DARK_WEAPON_DROPS);
     if (typeof DARK_CRYSTAL_DROPS !== 'undefined') push(DARK_CRYSTAL_DROPS);
@@ -250,8 +250,8 @@ function _auditMobDrops(mobName) {
     if (typeof WARRIOR_DROPS !== 'undefined') push(WARRIOR_DROPS);   // ⚔️ 戰士技能印記掉落表（全職可掉）
     if (typeof MEM_DROPS !== 'undefined') push(MEM_DROPS);   // 🔮 記憶水晶掉落表（全職可掉）
     return ids;
-}
-function renderAuditDrops(el) {
+}finally{__P.x(__pi)}}
+function renderAuditDrops(el) {var __pi=__P.e(626);try{
     let pool = (typeof DB !== 'undefined' && DB.maps && typeof mapState !== 'undefined') ? (DB.maps[mapState.current] || null) : null;
     let body;
     if (!pool || !pool.length) {
@@ -259,12 +259,12 @@ function renderAuditDrops(el) {
     } else {
         // 🔧 依怪物等級由低到高排序（同級維持原出現順序）
         let sorted = pool.slice().sort((a, b) => ((DB.mobs[a] && DB.mobs[a].lv) || 0) - ((DB.mobs[b] && DB.mobs[b].lv) || 0));
-        body = sorted.map(mid => {
+        body = sorted.map(mid => {var __pi=__P.e(625);try{
             let mob = DB.mobs[mid]; if (!mob) return '';
             let drops = _auditMobDrops(mob.n);
             // 🦊 v3.5.4 變身鏈頭目（玉藻→九尾→殺生石）：後續階不在出怪池無自己的列→掉落物併入鏈根（玉藻）顯示（實際掉落也確實由打倒最終階獲得）
             let _seen = { [mid]: 1 }, _t = mob.transformTo;
-            while (_t && DB.mobs[_t] && !_seen[_t]) { _seen[_t] = 1; _auditMobDrops(DB.mobs[_t].n).forEach(id => { if (drops.indexOf(id) === -1) drops.push(id); }); _t = DB.mobs[_t].transformTo; }
+            while (_t && DB.mobs[_t] && !_seen[_t]) { _seen[_t] = 1; _auditMobDrops(DB.mobs[_t].n).forEach(id => {var __pi=__P.e(624);try{ if (drops.indexOf(id) === -1) drops.push(id); }finally{__P.x(__pi)}}); _t = DB.mobs[_t].transformTo; }
             let dropHtml = drops.length
                 ? drops.map(id => `<span class="${getItemColor({ id })}">${DB.items[id].n}</span>`).join('、')
                 : '<span class="text-slate-500">（無掉落物）</span>';
@@ -273,7 +273,7 @@ function renderAuditDrops(el) {
                 <div class="font-bold ${_nameCls} mb-1">${mob.boss ? '👑 ' : ''}${mob.n} <span class="text-slate-500 text-xs">Lv.${mob.lv}</span></div>
                 <div class="text-xs leading-relaxed">${dropHtml}</div>
             </div>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
     }
     el.innerHTML = `<div class="flex flex-col gap-3 text-sm">
         <div class="flex items-center justify-between">
@@ -283,8 +283,8 @@ function renderAuditDrops(el) {
         <div class="text-slate-400 text-xs">目前地圖出沒的怪物與其掉落物品（不含機率）。</div>
         ${body}
     </div>`;
-}
-setInterval(() => { try { renderAuditTab(); } catch(e) {} }, 2000);   // 開著統計分頁時每 2 秒刷新即時數字
+}finally{__P.x(__pi)}}
+setInterval(() => {var __pi=__P.e(627);try{ try { renderAuditTab(); } catch(e) {} }finally{__P.x(__pi)}}, 2000);   // 開著統計分頁時每 2 秒刷新即時數字
 // 🔧 架構#2：死亡兩段式清算 ——
 // killMob() 只負責「標記死亡＋發放獎勵/掉落」；原格清空與目標重鎖延後到 settleDeadMobs()（v2.7.47 起不再遞補壓實）。
 // tick 內的擊殺由 gameLoop 在 tick 結束後統一清算；手動操作（點技能/道具）觸發的擊殺立即清算。
@@ -295,12 +295,12 @@ setInterval(() => { try { renderAuditTab(); } catch(e) {} }, 2000);   // 開著�
 function classicDropMult() { return 1; }
 function trialItemDropMult(id) { return 1; }
 // 🤝 v3.7.62 有效隊伍人數＝主玩家＋未倒地傭兵，最高 8 人。寵物各拿完整經驗，但不佔掉落／金幣倍率名額。
-function partyActiveMemberCount() { return Math.min(8, 1 + GiranPartyView.combatAllies().filter(a => a && !a._downed).length); }
+function partyActiveMemberCount() {var __pi=__P.e(628);try{ return Math.min(8, 1 + GiranPartyView.combatAllies().filter(a => a && !a._downed).length); }finally{__P.x(__pi)}}
 function partyExpShareCount() { return partyActiveMemberCount(); }   // 相容 native-preview／舊外部呼叫；不再作為除數
 function partyRewardMult() { return partyActiveMemberCount(); }
-function partyDropRate(rate) { return Math.min(1, Math.max(0, Number(rate) || 0) * partyRewardMult()); }
+function partyDropRate(rate) {var __pi=__P.e(629);try{ return Math.min(1, Math.max(0, Number(rate) || 0) * partyRewardMult()); }finally{__P.x(__pi)}}
 // 任務道具的主玩家與隊員分流：隊員保留個別試煉進度，但所有實體道具都立即交給隊長背包。
-function grantPartyTrialQuestDrop(itemId, cnt) {
+function grantPartyTrialQuestDrop(itemId, cnt) {var __pi=__P.e(630);try{
     cnt = Math.max(1, Math.floor(Number(cnt) || 1));
     let mainActive = typeof trialItemActive !== 'function' || trialItemActive(itemId);
     let main = false;
@@ -311,8 +311,8 @@ function grantPartyTrialQuestDrop(itemId, cnt) {
     let capped = DB.items[itemId] && DB.items[itemId].maxHold;
     let allies = (!mainActive || !capped) && typeof allyQueueTrialQuestItem === 'function' ? allyQueueTrialQuestItem(itemId, cnt) : [];
     return { main: main, allies: allies || [] };
-}
-function grantPartyStageQuestDrop(itemId, mainActive, cnt) {
+}finally{__P.x(__pi)}}
+function grantPartyStageQuestDrop(itemId, mainActive, cnt) {var __pi=__P.e(631);try{
     cnt = Math.max(1, Math.floor(Number(cnt) || 1));
     let main = false;
     if (mainActive) {
@@ -322,24 +322,24 @@ function grantPartyStageQuestDrop(itemId, mainActive, cnt) {
     let capped = DB.items[itemId] && DB.items[itemId].maxHold;
     let allies = (!mainActive || !capped) && typeof allyQueueStageQuestItem === 'function' ? allyQueueStageQuestItem(itemId, cnt) : [];
     return { main: main, allies: allies || [] };
-}
-function partyQuestDropSubject(result) {
+}finally{__P.x(__pi)}}
+function partyQuestDropSubject(result) {var __pi=__P.e(632);try{
     let names = (result && result.allies) || [];
     if (result && result.main) return names.length ? `你與隊員 ${names.join('、')}` : '你';
     return names.length ? `隊長（隊員 ${names.join('、')}）` : '你';
-}
+}finally{__P.x(__pi)}}
 // 🤝 組隊經驗加成保留：每名未倒地隊友使每位存活成員取得的完整怪物經驗再增加（王族隊長 8%／非王族 4%）。
-function partyExpBonusPct() {
+function partyExpBonusPct() {var __pi=__P.e(633);try{
     let _mates = GiranPartyView.combatAllies().filter(a => a && !a._downed).length;
     if (_mates <= 0) return 0;
     return _mates * ((player && player.cls === 'royal') ? 8 : 4);   // 👑 王族隊長每隊友 +8%；其餘職業每隊友 +4%（減半）
-}
+}finally{__P.x(__pi)}}
 // ===== 🌅 三段變身頭目（依《日出之國.md》·玉藻→九尾→殺生石）=====
 //  怪物欄位 transformTo（下一階 mob id）＋transformHpPct（HP 門檻·預設 0.5）。兩個觸發點：
 //  ① js/03 tick：HP 低於門檻即變身；② killMob 頂端攔截：被一擊打到 0 也「不會死亡而是強制變身」（在 vfxKill/經驗/金幣/掉落/擊殺特效之前 return → 中間階段完全不發獎勵）。
 //  原槽位換成下一階滿血新物件：uid 新發（動畫引擎視為新怪 → 無 _animSpawned 自動播 spawn 登場動畫）、_born/_bornMs 沿用（保留最早出生鎖敵優先序）、
 //  targetIdx 是槽位索引 → 鎖敵自然轉移到新階段；respawn 讀 DB.maps 池（只放第一階）→ 擊殺最終階後重生必回第一階。
-function doMobTransform(idx) {
+function doMobTransform(idx) {var __pi=__P.e(634);try{
     let mob = mapState.mobs[idx];
     if (!mob || mob._dead || !mob.transformTo) return;
     let base = DB.mobs[mob.transformTo];
@@ -355,10 +355,10 @@ function doMobTransform(idx) {
         : `<span class="${getMobColor(mob.lv)}">${mob.n}</span> 的身軀迸發妖力——變身為 <span class="${getMobColor(next.lv)} font-bold">${next.n}</span>！`, 'enemy');   // 🐉 v3.7.59 transformLogText＝前一階自訂變身訊息（完整述句·不接次階名：安塔「受到黑龍之力更深的侵蝕而狂暴」／狂怒「陷入瘋狂，完全失去理智」）；未設者維持通用文
     if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(next, mob.transformFxText ? { sub: '◈　頭 目 變 身　◈', name: mob.transformFxText } : null); } catch (e) {} }   // 🌅 v3.4.95 變身名條自訂文字（前一階 transformFxText：玉藻「妖狐展現真面目」／九尾「妖狐露出真身」）
     renderMobs(); updateUI();
-}
+}finally{__P.x(__pi)}}
 // 💰 一般怪金幣統一曲線：M=20+3L+0.06L²，區間=M×[0.65,1.35]；hard 非頭目×1.25。
 // 頭目保留各自已設定的金額；未設定者才回退同級曲線。席琳／恩賜倍率由旗標補回，避免 0/0 資料漏吃倍率。
-function monsterGoldRange(mob) {
+function monsterGoldRange(mob) {var __pi=__P.e(635);try{
     let lv = Math.max(1, Number(mob && mob.lv) || 1);
     let mean = 20 + 3 * lv + 0.06 * lv * lv;
     let diffMult = (mob && mob.hard && !mob.boss) ? 1.25 : 1;
@@ -377,8 +377,8 @@ function monsterGoldRange(mob) {
         if (mob?._twisted) { gMin *= TwistedSpace.X.gold; gMax *= TwistedSpace.X.gold; }
     }
     return { min: Math.max(1, gMin), max: Math.max(Math.max(1, gMin), gMax) };
-}
-function killMob(idx) {
+}finally{__P.x(__pi)}}
+function killMob(idx) {var __pi=__P.e(649);try{
     let mob = mapState.mobs[idx];
     if (!mob || mob._dead) return;        // 冪等保護：同一隻怪只結算一次獎勵
     if (mob._justTransformedTick != null && state.ticks - mob._justTransformedTick <= 5 && mob.curHp > 0) return;   // 🌅 審查修：同一擊內的過時二次 killMob（on-hit 特效先殺→主判定又用舊 target.curHp 呼叫同槽位）→剛變身的滿血新階段不吃這種幽靈擊殺（真死亡 curHp<=0 不受影響）
@@ -443,7 +443,7 @@ function killMob(idx) {
     if (typeof petsGainExp === 'function') petsGainExp(_petExpGain);
     // 🤝 協力傭兵各得完整份額（以自身等級計 getExpGainMult·滿等歸0·不減其他人）。
     if (mob.exp) {
-        GiranPartyView.combatAllies().forEach(a => {
+        GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(636);try{
             if (!a || a._downed) return;
             let _gain = (typeof window.__afkExpCarry === 'function' && typeof window.__afkExpShare === 'function') ? window.__afkExpCarry(a, _expEach * getExpGainMult(a.lv || 1) * window.__afkExpShare(a)) : Math.floor(_expEach * getExpGainMult(a.lv || 1) * (typeof window.__afkExpShare === 'function' ? window.__afkExpShare(a) : 1));   /* 🔌 加掛版補丁:經典組隊經驗小數累積 */   /* 🔌 加掛版補丁:經典原版經驗死亡掉落 */
             if(a.d?.giranBookXp)_gain=Math.floor(_gain*(100+a.d.giranBookXp)/100);
@@ -454,7 +454,7 @@ function killMob(idx) {
             while ((a.lv || 1) < (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100) && a.exp >= getExpReq(a.lv)) {   /* 🔌 加掛版補丁 */ a.exp -= getExpReq(a.lv); a.lv++; if (a.lv >= 50) a.bonus = (a.bonus || 0) + 1; _up++; }   // 比照 checkLvUp 升級曲線
             if ((a.lv || 1) >= (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100)) a.exp = 0;   /* 🔌 加掛版補丁 */
             if (_up > 0) { try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); } catch (e) {} logCombat(`<span class="text-yellow-300 font-bold">協力傭兵 ${a._allyName} 升級了！目前 Lv.${a.lv}</span>`, 'mercenary'); try { renderSquadPanel(); } catch (e) {} }
-        });
+        }finally{__P.x(__pi)}});
     }
     let _goldDropRate = mob.boss ? 1 : ((typeof window.__afkGoldRate === 'function') ? window.__afkGoldRate(mob) : 0.7);   /* 🔌 加掛版補丁:經典原版經驗死亡掉落 */   // 💰 一般怪 70%；頭目 100%
     if (!_kbNoReward && !mob.noGold && Math.random() < _goldDropRate) {
@@ -474,26 +474,26 @@ function killMob(idx) {
     if (typeof petCaptureOnKill === 'function') petCaptureOnKill(mob);
     // 🗡️ 吉爾塔斯之劍：任意擊殺後 10 秒內依主玩家邪惡值取得額外傷害（滿邪惡 +10；傷害端＝js/03 getPhysicalDmg／js/06 傭兵普攻）
     if (player.eq && player.eq.wpn && player.eq.wpn.id === 'wpn_giltas_sword') player._giltasFuryUntil = state.ticks + 100;
-    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed && a.eq && a.eq.wpn && a.eq.wpn.id === 'wpn_giltas_sword') a._giltasFuryUntil = state.ticks + 100; });
+    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(637);try{ if (a && !a._downed && a.eq && a.eq.wpn && a.eq.wpn.id === 'wpn_giltas_sword') a._giltasFuryUntil = state.ticks + 100; }finally{__P.x(__pi)}});
     // 🏺 v3.5.27 食屍鬼的啃食面容：擊殺敵人時恢復 30 HP（玩家與傭兵各自看自己的頭盔·比照吉爾塔斯之劍擊殺掛點）
     if (player.eq && player.eq.helm && (DB.items[player.eq.helm.id] || {}).killHealHp && !player.dead && player.hp > 0) {let hd=DB.items[player.eq.helm.id];if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.procHeal(player,hd.killHealHp,hd.relicBase||player.eq.helm.id);else player.hp=Math.min(player.mhp,player.hp+hd.killHealHp);} /* relic-defense:legacy-helm-kill-player */
-    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed && a.eq && a.eq.helm && (DB.items[a.eq.helm.id] || {}).killHealHp) {let hd=DB.items[a.eq.helm.id];if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.procHeal(a,hd.killHealHp,hd.relicBase||a.eq.helm.id);else a.curHp=Math.min(a.mhp||1,(a.curHp||0)+hd.killHealHp);} /* relic-defense:legacy-helm-kill-ally */ });
+    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(638);try{ if (a && !a._downed && a.eq && a.eq.helm && (DB.items[a.eq.helm.id] || {}).killHealHp) {let hd=DB.items[a.eq.helm.id];if(window.AFK_RELIC_RUNTIME)window.AFK_RELIC_RUNTIME.procHeal(a,hd.killHealHp,hd.relicBase||a.eq.helm.id);else a.curHp=Math.min(a.mhp||1,(a.curHp||0)+hd.killHealHp);} /* relic-defense:legacy-helm-kill-ally */ }finally{__P.x(__pi)}});
     // 🪄 吉爾塔斯魔杖：任意擊殺後 10 秒內依主玩家邪惡值取得額外魔法點數（滿邪惡 +20）；再次擊殺刷新時間。
     let _giltasWandTriggered = [];
     if (player.eq && player.eq.wpn && player.eq.wpn.id === 'wpn_giltas_wand') { let _gwB = (typeof pvpEvilBonus === 'function' ? pvpEvilBonus(20) : 0); let _gwSame = player._giltasWandFuryUntil > state.ticks && player._giltasWandBonus === _gwB; player._giltasWandFuryUntil = state.ticks + 100; player._giltasWandBonus = _gwB; if (!_gwSame) _giltasWandTriggered.push(player); }   // 🔌 加掛版補丁:buff 還在且加成值沒變→這次重算不會改變任何衍生值,略過(離線結算的最大熱點)
-    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed && a.eq && a.eq.wpn && a.eq.wpn.id === 'wpn_giltas_wand') { let _gwP = player, _gwB = 0; player = a;   try { _gwB = (typeof pvpEvilBonus === 'function' ? pvpEvilBonus(20) : 0); } finally { player = _gwP; } let _gwSame = a._giltasWandFuryUntil > state.ticks && a._giltasWandBonus === _gwB; a._giltasWandFuryUntil = state.ticks + 100; a._giltasWandBonus = _gwB; if (!_gwSame) _giltasWandTriggered.push(a); }/* 🔌 加掛版補丁:同上(傭兵路徑更貴——_allyLevelRecompute 內部還會再叫一次玩家的 calcStats);算加成值前先把 player 換成這名傭兵,因為 pvpEvilBonus 讀的是全域 player */ });
+    if (player.allies && player.allies.length) GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(639);try{ if (a && !a._downed && a.eq && a.eq.wpn && a.eq.wpn.id === 'wpn_giltas_wand') { let _gwP = player, _gwB = 0; player = a;   try { _gwB = (typeof pvpEvilBonus === 'function' ? pvpEvilBonus(20) : 0); } finally { player = _gwP; } let _gwSame = a._giltasWandFuryUntil > state.ticks && a._giltasWandBonus === _gwB; a._giltasWandFuryUntil = state.ticks + 100; a._giltasWandBonus = _gwB; if (!_gwSame) _giltasWandTriggered.push(a); }/* 🔌 加掛版補丁:同上(傭兵路徑更貴——_allyLevelRecompute 內部還會再叫一次玩家的 calcStats);算加成值前先把 player 換成這名傭兵,因為 pvpEvilBonus 讀的是全域 player */ }finally{__P.x(__pi)}});
     if (_giltasWandTriggered.includes(player)) calcStats();
-    _giltasWandTriggered.forEach(a => { if (a !== player && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); });
+    _giltasWandTriggered.forEach(a => {var __pi=__P.e(640);try{ if (a !== player && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); }finally{__P.x(__pi)}});
 
     // === 🔧 卡瑞：擊殺後扣除四樣任務道具各一個 ===
     if (window.TwistedSpace?.here()) {
         TwistedSpace.killRewards(mob);
     } else {
     if (mob.n === '卡瑞') {
-        ['item_dragon_claw', 'item_lizard_horn', 'item_crystal_ball', 'item_orc_amulet'].forEach(q => {
+        ['item_dragon_claw', 'item_lizard_horn', 'item_crystal_ball', 'item_orc_amulet'].forEach(q => {var __pi=__P.e(641);try{
             let st = player.inv.find(i => i.id === q && i.cnt > 0);
             if (st) st.cnt--;
-        });
+        }finally{__P.x(__pi)}});
         player.inv = player.inv.filter(i => i.cnt == null || i.cnt > 0);   // ⚠️ null-safe：cnt 未定義的舊存檔物品不得被當成 0 而靜默刪除
         logSys('<span class="text-amber-300 font-bold">封印之物失去了力量：</span><span class="text-amber-200">飛龍的爪子、蜥蜴的角、水晶球、妖魔戰士護身符 各消耗了 1 個。</span>');
     }
@@ -559,7 +559,7 @@ function killMob(idx) {
     if (mob._dream && typeof window.__afkDreamDropBase === 'function') _dropBase = window.__afkDreamDropBase();   /* 🔌 加掛版補丁:夢域鏡掉寶倍率 */
     let _dropMult = _dropBase * classicDropMult() * partyRewardMult();   // 席琳／恩賜／模式倍率後再乘有效隊伍人數（最高 ×8）
     let _afkDropBag = (typeof window.__afkDropCap === 'function') ? [] : null; /* 🔌 加掛版補丁:掉落種類上限 */
-    dropList.forEach(entry => {
+    dropList.forEach(entry => {var __pi=__P.e(642);try{
         let itemId = entry[0];
         let ratePct = entry[1];               // 機率(%)
         if(!DB.items[itemId]) return;          // 該物品不存在於資料庫則略過
@@ -569,7 +569,7 @@ function killMob(idx) {
         let _relicX2 = !DB.items[itemId].relic ? 1 : (typeof window.__afkRelicDropMult === 'function' ? window.__afkRelicDropMult() : ((typeof mainPlayerHasEquippedEffect === 'function' && mainPlayerHasEquippedEffect('relicDropX2')) ? 2 : 1));   /* 🔌 加掛版補丁:兔腳可戴兩個 */   // 幸運暴走兔腳只讀主操作玩家裝備
         { let _rr = (typeof window.__afkRiftDrop === 'function') ? window.__afkRiftDrop(itemId, ratePct, mob) : null; if (_rr != null) { if (_rr > 0 && Math.random() < _rr / 100) { if (_afkDropBag) _afkDropBag.push([itemId, _rr / 100, ratePct]); else gainItem(itemId, 1); } return; } } /* 🔌 加掛版補丁:時空裂痕掉落 */
         { let _pp = partyDropRate((ratePct * _dropBase * _clMult * _relicX2) / 100); if(Math.random() < _pp) { if (_afkDropBag) _afkDropBag.push([itemId, _pp, ratePct]); else gainItem(itemId, 1); } }
-    });
+    }finally{__P.x(__pi)}});
     if (_afkDropBag) { try { window.__afkDropCap(_afkDropBag, mob); } catch (e) { _afkDropBag.forEach(x => gainItem(x[0], 1)); } }
 
     // === 🔧 萬能藥稀有掉落：等級 40 以上、非血盟。一般敵人 0.01%；頭目 1%（排除夢幻之島頭目），擊殺後隨機掉落 6 種萬能藥之一 ===
@@ -611,23 +611,23 @@ function killMob(idx) {
     }
     // === 🔧 黑暗妖精武器掉落 ===
     { let _dwd = (dedicatedDropName && typeof DARK_WEAPON_DROPS !== 'undefined') ? DARK_WEAPON_DROPS[dedicatedDropName] : null;
-      if (_dwd && !_kbNoReward) _dwd.forEach(e => { if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }); }
+      if (_dwd && !_kbNoReward) _dwd.forEach(e => {var __pi=__P.e(643);try{ if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }finally{__P.x(__pi)}}); }
     // === 🔧 三階黑暗精靈水晶掉落 ===
     { let _dcd = (dedicatedDropName && typeof DARK_CRYSTAL_DROPS !== 'undefined') ? DARK_CRYSTAL_DROPS[dedicatedDropName] : null;
-      if (_dcd && !_kbNoReward) _dcd.forEach(e => { if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }); }
+      if (_dcd && !_kbNoReward) _dcd.forEach(e => {var __pi=__P.e(644);try{ if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }finally{__P.x(__pi)}}); }
     // === 🐉 龍騎士掉落（任務道具／書板／鎖鏈劍）：僅龍騎士主玩家擊殺時判定 ===
     { let _drd = (dedicatedDropName && typeof DRAGON_DROPS !== 'undefined') ? DRAGON_DROPS[dedicatedDropName] : null;   // 🐉 龍騎士掉落表改為全職可掉（書板/鎖鏈劍·就算不能裝備也掉）；妖魔搜索文件等試煉道具由 trialDropBlocked 限定 dragon＋接取制
-      if (_drd && !_kbNoReward) _drd.forEach(e => { if (!DB.items[e[0]] || trialDropBlocked(e[0])) return;
+      if (_drd && !_kbNoReward) _drd.forEach(e => {var __pi=__P.e(645);try{ if (!DB.items[e[0]] || trialDropBlocked(e[0])) return;
           if (typeof trialForced100 === 'function' && trialForced100(e[0])) { grantPartyTrialQuestDrop(e[0], 1); return; }   // 🔥 v3.0.78 接取制試煉道具：100% 掉落
-          if (Math.random() < (e[1] * _dropBase * partyRewardMult() * trialItemDropMult(e[0])) / 100) gainItem(e[0], 1); }); }   // 🐉 龍騎士試煉道具（trialItemDropMult 恆 1）
+          if (Math.random() < (e[1] * _dropBase * partyRewardMult() * trialItemDropMult(e[0])) / 100) gainItem(e[0], 1); }finally{__P.x(__pi)}}); }   // 🐉 龍騎士試煉道具（trialItemDropMult 恆 1）
     // === ⚔️ 戰士技能印記掉落（全職可掉·僅戰士可學）===
     { let _wrd = (dedicatedDropName && typeof WARRIOR_DROPS !== 'undefined') ? WARRIOR_DROPS[dedicatedDropName] : null;
-      if (_wrd && !_kbNoReward) _wrd.forEach(e => { if (!DB.items[e[0]] || trialDropBlocked(e[0])) return;   // 🔥 v3.0.78 戰士試煉道具（若列於此表）同樣吃接取制閘門
+      if (_wrd && !_kbNoReward) _wrd.forEach(e => {var __pi=__P.e(646);try{ if (!DB.items[e[0]] || trialDropBlocked(e[0])) return;   // 🔥 v3.0.78 戰士試煉道具（若列於此表）同樣吃接取制閘門
           if (typeof trialForced100 === 'function' && trialForced100(e[0])) { grantPartyTrialQuestDrop(e[0], 1); return; }
-          if (Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }); }
+          if (Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }finally{__P.x(__pi)}}); }
     // 🔮 記憶水晶掉落（幻術士法術書·全職可掉，獨立 roll·與 MOB_DROPS 並存）
     { let _memd = (dedicatedDropName && typeof MEM_DROPS !== 'undefined') ? MEM_DROPS[dedicatedDropName] : null;
-      if (_memd && !_kbNoReward) _memd.forEach(e => { if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }); }
+      if (_memd && !_kbNoReward) _memd.forEach(e => {var __pi=__P.e(647);try{ if (DB.items[e[0]] && Math.random() < (e[1] * _dropMult) / 100) gainItem(e[0], 1); }finally{__P.x(__pi)}}); }
     // 🎴 卡片掉落（血盟標籤以外·一般＝經典機率·不乘 classicDropMult·一律進背包不自動賣）
     if (!_kbNoReward && typeof rollCardDrops === 'function') rollCardDrops(mob);   // 🗝️ 軍王之室小怪零產出（小怪固定 5 秒無限重生＝卡片無限刷）
 
@@ -635,11 +635,11 @@ function killMob(idx) {
     // 粗糙的米索莉塊 / 元素石各 2%，學會「世界樹的呼喚」則各 3%；精靈玉維持 20% / 30%
     if (!_kbNoReward && AREA_BONUS_MAPS.includes(mapState.current)) {   // 🗝️ 軍王之室小怪零產出
         let hasWorldTree = player.skills.includes('sk_elf_worldtree');
-        AREA_BONUS_ITEMS.forEach(itemId => {
+        AREA_BONUS_ITEMS.forEach(itemId => {var __pi=__P.e(648);try{
             let baseRate = (itemId === 'new_item_195') ? (hasWorldTree ? 0.30 : 0.20) : (hasWorldTree ? 0.03 : 0.02);
             let bonusRate = baseRate * _dropMult;   // 🔮 席琳的世界×3
             if(DB.items[itemId] && Math.random() < Math.min(1, bonusRate)) gainItem(itemId, 1);
-        });
+        }finally{__P.x(__pi)}});
     }
 
     // === 🔮 席琳結晶：席琳的世界限定掉落（固定機率，不吃掉落倍率）===
@@ -680,11 +680,11 @@ function killMob(idx) {
     // ⚠️ v3.5.94 必須放在 _kbVictory/_prideAdvance/_oblivionAdvance 三旗標設定「之後」：settleDeadMobs 正是這三個旗標的消費者，
     //    先呼叫的話手動擊殺頭目的傳送/進樓/上島會被延後一個 tick 到 gameLoop 才處理，與上一行「手動操作則立即清算」的承諾不符。
     if (!state.inTick) settleDeadMobs();
-}
+}finally{__P.x(__pi)}}
 
 // 🔧 架構#2：統一清算所有已標記死亡的怪。⚠️v2.7.47 取消輸送帶遞補（用戶要求）：死亡怪原格清空、存活怪不移動位置（固定站位）；
 //    空格交回 tick 出怪迴圈依格序(0→4)重排程新怪。目標死亡→-1，由 getTarget 依 [0,1,2,3,4] 自動鎖定下一個活著的位置。
-function settleDeadMobs() {
+function settleDeadMobs() {var __pi=__P.e(650);try{
     if (window._allyCalcDirty) { window._allyCalcDirty = false; try { calcStats(); } catch (e) {} }   // ⚡ 11-12：tick 裡傭兵重算後延到這裡才重算玩家一次（見 _allyLevelRecompute）
     let changed = false;
     // 🆕 v2.7.47 取消死亡遞補（輸送帶壓實）：怪物死亡→原格清空(null)、存活怪維持原位不移動；空格交回出怪迴圈依格序(0→4)重新排程新怪。
@@ -734,9 +734,9 @@ function settleDeadMobs() {
         let _an = state._antAdvance; state._antAdvance = false;
         antharasOnBossKill(_an);
     }
-}
+}finally{__P.x(__pi)}}
 // 🔧 魔獸軍王之室：擊敗巴蘭卡後的傳送（目的地同「回村/回城」按鈕：攻城獲勝→獲勝城池城堡，否則→上一個待過的安全區·無紀錄回起始村）
-function kbVictoryTeleport() {
+function kbVictoryTeleport() {var __pi=__P.e(651);try{
     logSys('<span class="text-amber-300 font-bold">⚔ 你擊敗了軍王！封印之力消散，將你送回了安全之地。</span>');
     let _kingRegion = (typeof mapRegionOf === 'function') ? mapRegionOf(mapState.current) : null;   // 🗝️ 傳送前先取得軍王之室所屬地區
     setMapSelectors(siegeVictoryActive() ? victoryCityCfg().castle : getLastTown());   // 🏘️ v3.0.94 與「回村」按鈕一致：回上一個待過的安全區
@@ -746,9 +746,9 @@ function kbVictoryTeleport() {
     if (!player.lastMapByCat) player.lastMapByCat = {};
     if (_kingRegion) delete player.lastMapByCat[_kingRegion];
     saveGame();        // 傳送後存檔，使重新載入時人物位於村莊（而非已清空的BOSS房）
-}
+}finally{__P.x(__pi)}}
 // 🔧 軍王之室：等待 5 秒後消耗 1 把「軍王的鑰匙」，從頭重生中央軍王與兩側小怪；沒鑰匙則保險傳送回村/回城
-function kbRoomRespawn() {
+function kbRoomRespawn() {var __pi=__P.e(652);try{
     let _kr = KING_ROOMS[mapState.current];
     if (!_kr) { state._kbRespawnAt = null; return; }
     let _keyId = _kr.key || 'item_king_key';
@@ -763,12 +763,12 @@ function kbRoomRespawn() {
     mapState.targetIdx = -1;
     logSys(`<span class="text-amber-300 font-bold">你消耗了 1 把 ${_keyNm}，${_kr.dual ? '兩位神祇' : '軍王'}再度甦醒！</span>`);
     if (!state.ff) { renderTabs(true); renderMobs(); updateUI(); saveGame(); }   // 🔧 補跑期間不逐次刷新/存檔，跑完由 gameLoop 統一處理（避免大量 localStorage 寫入）
-}
+}finally{__P.x(__pi)}}
 
 // ======================= 🗼 傲慢之塔：攀登 / 排名 =======================
 // 排名/攀登狀態存於 state（非存檔；重載一律回城，避免重載刷分）
 // 傳送禁用：排名模式一律禁止；11F+ 樓層區間需持有對應支配符（dom）。2~10 攀登/farming 不限制。
-function prideTeleportBlocked() {
+function prideTeleportBlocked() {var __pi=__P.e(653);try{
     if (state.riftRun) return true;   // 🌀 時空裂痕：禁止傳送（單一戰場，避免洗怪/逃頭目刷時間）
     if (state.prideRanked) return true;
     let cur = mapState.current;
@@ -777,9 +777,9 @@ function prideTeleportBlocked() {
         if (m) { let tier = parseInt(m[1]); if (tier >= 11 && !prideHasTalisman(tier, ['dom'])) return true; }
     }
     return false;
-}
+}finally{__P.x(__pi)}}
 // 進入指定攀登樓層（pride_fN）：複製 changeMap 戰鬥進場流程（補跑期間不操作 DOM）
-function enterPrideFloor(n) {
+function enterPrideFloor(n) {var __pi=__P.e(654);try{
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('pride_f' + n)) return false;
     saveSiegeBossHp();
     mapState.current = 'pride_f' + n;
@@ -806,9 +806,9 @@ function enterPrideFloor(n) {
         syncMapSelectors();
         updateUI();
     }
-}
+}finally{__P.x(__pi)}}
 // 從入口按鈕開始攀登（ranked=排名模式）：自 2F 起
-function startPrideClimb(ranked) {
+function startPrideClimb(ranked) {var __pi=__P.e(655);try{
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('pride_f2')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法進入傲慢之塔。'); return;
@@ -822,9 +822,9 @@ function startPrideClimb(ranked) {
         : '<span class="text-rose-300 font-bold">🗼 你踏入傲慢之塔，開始向上攀登……</span>');
     enterPrideFloor(2);
     saveGame();
-}
+}finally{__P.x(__pi)}}
 // 攀登中擊敗頭目（樓梯／F10 潔尼斯）後：前進樓層或結算
-function prideOnBossKill() {
+function prideOnBossKill() {var __pi=__P.e(656);try{
     let floor = state.prideFloor || 2;
     let isBossFloor = (floor % 10 === 0);   // 10 的倍數樓層擊敗的是該樓頭目；其餘擊敗的是「往上層的樓梯」
     if (isBossFloor) {
@@ -842,20 +842,20 @@ function prideOnBossKill() {
         prideRecord(floor);
         prideEndClimb(`<span class="text-rose-200">你已抵達目前開放樓層的頂端（${floor}F），被送回了傲慢之塔入口。（更高樓層敬請期待後續更新）</span>`);
     }
-}
+}finally{__P.x(__pi)}}
 // 結束攀登：送回傲慢之塔入口
-function prideEndClimb(msg) {
+function prideEndClimb(msg) {var __pi=__P.e(657);try{
     state.prideClimb = false; state.prideRanked = false; state.prideFloor = 0;
     setMapSelectors('town_pride');
     changeMap(true);
     if (msg) logSys(msg);
     saveGame();
-}
+}finally{__P.x(__pi)}}
 
 // ======================= 🏝️ 遺忘之島：旅程 =======================
 // 由海音 NPC 依斯巴搭船開始（費用 10 萬金幣）；先進入「遺忘之島途中(野外)」隨機遭遇，
 // 擊敗傳送門「遺忘之島」後進入「遺忘之島」本島。旅程狀態存於 state.oblivion（不存檔；重載一律回村）。
-function enterOblivionMap(mapKey) {
+function enterOblivionMap(mapKey) {var __pi=__P.e(658);try{
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(mapKey)) return false;
     saveSiegeBossHp();
     mapState.current = mapKey;
@@ -884,9 +884,9 @@ function enterOblivionMap(mapKey) {
         updatePrideFloorIndicator();
         updateUI();
     }
-}
+}finally{__P.x(__pi)}}
 // 由依斯巴搭船：扣 10 萬金幣，進入「遺忘之島途中」
-function startOblivion() {
+function startOblivion() {var __pi=__P.e(659);try{
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('oblivion_travel')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法出發。'); return;
@@ -899,7 +899,7 @@ function startOblivion() {
     enterOblivionMap('oblivion_travel');
     updateUI();
     saveGame();
-}
+}finally{__P.x(__pi)}}
 // ======================= 🐉 侵蝕的安塔瑞斯巢穴（v3.7.57 副本）=======================
 // 由威頓村 NPC 多魯嘉貝爾進入；4 區推進（入口→通道→深處→棲息地），擊敗各區頭目自動深入，
 // 擊敗「被侵蝕的瘋狂安塔瑞斯」通關→自動回威頓村。每個角色每日可通關 1 次；擔任主戰或實際出戰傭兵都會消耗該角色次數（UTC+8 凌晨 12 點重置·失敗/離開不耗次數）。
@@ -908,8 +908,8 @@ const ANTHARAS_AREAS = ['antharas_nest_1', 'antharas_nest_2', 'antharas_nest_3',
 const ANTHARAS_AREA_NAMES = { antharas_nest_1: '侵蝕的安塔瑞斯巢穴入口', antharas_nest_2: '侵蝕的安塔瑞斯巢穴通道', antharas_nest_3: '侵蝕的安塔瑞斯巢穴深處', antharas_lair: '侵蝕的安塔瑞斯棲息地' };
 const ANTHARAS_AREA_BOSS = { antharas_nest_1: 'ant_kama_flame_king', antharas_nest_2: 'ant_kama_nan_king', antharas_nest_3: 'ant_kama_king', antharas_lair: 'ant_antharas_eroded' };
 const ANTHARAS_ROLE_DAY_KEY = 'fb5_antharas_role_clear_day_v2_';
-function antharasDayKey() { return Math.floor((Date.now() + 8 * 3600000) / 86400000); }   // 🕛 UTC+8 日鍵（凌晨 12 點翻日）
-function antharasRoleRef(role, slotN) {
+function antharasDayKey() {var __pi=__P.e(660);try{ return Math.floor((Date.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}}   // 🕛 UTC+8 日鍵（凌晨 12 點翻日）
+function antharasRoleRef(role, slotN) {var __pi=__P.e(661);try{
     if (!role || !role.cls) return null;
     let slot = String(slotN == null ? '' : slotN);
     let seed = String(role.enSeed || '').trim();
@@ -924,42 +924,42 @@ function antharasRoleRef(role, slotN) {
         classicMode: !!role.classicMode,
         savedDay: Math.max(0, Math.floor(Number(role.antharasClearDay) || 0))
     };
-}
-function antharasRoleClearKey(ref) {
+}finally{__P.x(__pi)}}
+function antharasRoleClearKey(ref) {var __pi=__P.e(662);try{
     return ANTHARAS_ROLE_DAY_KEY + (ref.classicMode ? 'classic_' : 'normal_') + encodeURIComponent(ref.identity);
-}
-function antharasRoleClearDay(ref) {
+}finally{__P.x(__pi)}}
+function antharasRoleClearDay(ref) {var __pi=__P.e(663);try{
     if (!ref) return 0;
     let sharedDay = Math.max(0, Math.floor(Number(_lsGet(antharasRoleClearKey(ref))) || 0));
     return Math.max(ref.savedDay, sharedDay);
-}
-function antharasForgetRoleClear(role, slotN) {
+}finally{__P.x(__pi)}}
+function antharasForgetRoleClear(role, slotN) {var __pi=__P.e(664);try{
     let ref = antharasRoleRef(role, slotN);
     if (!ref) return;
     _lsRemove(antharasRoleClearKey(ref));
-}
-function antharasPartyParticipants() {
+}finally{__P.x(__pi)}}
+function antharasPartyParticipants() {var __pi=__P.e(667);try{
     let refs = [], seen = new Set();
-    let add = (role, slotN) => {
+    let add = (role, slotN) => {var __pi=__P.e(665);try{
         let ref = antharasRoleRef(role, slotN);
         if (!ref || seen.has(ref.identity)) return;
         seen.add(ref.identity); refs.push(ref);
-    };
+    }finally{__P.x(__pi)}};
     add(player, currentSlot);
-    GiranPartyView.combatAllies().forEach(a => { if (a && a._slot != null) add(a, a._slot); });
+    GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(666);try{ if (a && a._slot != null) add(a, a._slot); }finally{__P.x(__pi)}});
     return refs;
-}
-function antharasPartyUsedToday() {
+}finally{__P.x(__pi)}}
+function antharasPartyUsedToday() {var __pi=__P.e(668);try{
     let today = antharasDayKey();
     return antharasPartyParticipants().filter(ref => antharasRoleClearDay(ref) === today);
-}
-function antharasClearedToday() {
+}finally{__P.x(__pi)}}
+function antharasClearedToday() {var __pi=__P.e(669);try{
     let ref = antharasRoleRef(player, currentSlot);
     let cleared = antharasRoleClearDay(ref) === antharasDayKey();
     if (cleared && Number(player.antharasClearDay) !== antharasDayKey()) player.antharasClearDay = antharasDayKey();
     return cleared;
-}
-function antharasClaimDailyClear() {
+}finally{__P.x(__pi)}}
+function antharasClaimDailyClear() {var __pi=__P.e(671);try{
     let today = antharasDayKey();
     let refs = antharasPartyParticipants();
     let used = refs.filter(ref => antharasRoleClearDay(ref) === today);
@@ -970,12 +970,12 @@ function antharasClaimDailyClear() {
         let key = antharasRoleClearKey(ref);
         let oldValue = _lsGet(key);
         if (!_lsSet(key, String(today))) {
-            written.reverse().forEach(rec => {
+            written.reverse().forEach(rec => {var __pi=__P.e(670);try{
                 try {
                     if (rec.oldValue == null) _lsRemove(rec.key);
                     else _lsSet(rec.key, rec.oldValue);
                 } catch (e) {}
-            });
+            }finally{__P.x(__pi)}});
             return { ok: false, names: [], storageError: true };
         }
         written.push({ key: key, oldValue: oldValue });
@@ -983,8 +983,8 @@ function antharasClaimDailyClear() {
     refs.forEach(ref => { ref.role.antharasClearDay = today; });
     player.antharasClearDay = today;   // 保留角色欄位，讓匯出與舊版仍能辨識主戰角色的通關日。
     return { ok: true, names: refs.map(ref => ref.name), storageError: false };
-}
-function antharasEnter() {   // NPC 多魯嘉貝爾「進入副本」：守衛＝已在副本/控場中/每日已通關
+}finally{__P.x(__pi)}}
+function antharasEnter() {var __pi=__P.e(672);try{   // NPC 多魯嘉貝爾「進入副本」：守衛＝已在副本/控場中/每日已通關
     if (state.antharas) { logSys('你已身在侵蝕的安塔瑞斯巢穴之中。'); return; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('antharas_nest_1')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
@@ -1000,8 +1000,8 @@ function antharasEnter() {   // NPC 多魯嘉貝爾「進入副本」：守衛�
     enterOblivionMap('antharas_nest_1');
     try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
     updateUI(); saveGame();
-}
-function antharasOnBossKill(bossName) {   // 清算時呼叫：最終階＝通關回村；其餘＝推進下一區
+}finally{__P.x(__pi)}}
+function antharasOnBossKill(bossName) {var __pi=__P.e(673);try{   // 清算時呼叫：最終階＝通關回村；其餘＝推進下一區
     if (!state.antharas) return;
     if (bossName === (window.__afkAntFinal || '被侵蝕的瘋狂安塔瑞斯')) {   /* 🔌 加掛版補丁:安塔瑞斯最終階 */
         state.antharas = 0; state._antAdvance = false;
@@ -1016,7 +1016,7 @@ function antharasOnBossKill(bossName) {   // 清算時呼叫：最終階＝通�
     logSys(`<span class="text-amber-300 font-bold">🐉 頭目倒下，你繼續深入——${ANTHARAS_AREA_NAMES[key]}。</span>`);
     enterOblivionMap(key);
     if (!state.ff) saveGame();
-}
+}finally{__P.x(__pi)}}
 // ---------- 🐉 助戰者系統：由「未雇傭的存檔角色」指定最多 4 位（護衛/抵抗/精準/破壞各 1）·增益僅主玩家（js/02 消費·快照制） ----------
 const ANT_HELPER_ROLES = { guard: '護衛', resist: '抵抗', precision: '精準', destroy: '破壞' };
 const ANT_HELPER_DESC = {
@@ -1025,8 +1025,8 @@ const ANT_HELPER_DESC = {
     precision: '主玩家額外獲得指定傭兵 5% 等級的額外命中（最高 +20）',
     destroy: '主玩家額外獲得指定傭兵 5% 的近距離傷害、遠距離傷害、魔法傷害、額外魔法點數（每項最高 +20）'
 };
-function antharasHelperSlots() { let h = player.antharasHelpers || {}; return Object.keys(h).map(k => h[k] && String(h[k].slot)).filter(Boolean); }
-function _antReadSlotStats(slotN) {   // 輕量讀取存檔位角色能力快照（不建 ally 物件·不動存檔·同模式限定）
+function antharasHelperSlots() {var __pi=__P.e(674);try{ let h = player.antharasHelpers || {}; return Object.keys(h).map(k => h[k] && String(h[k].slot)).filter(Boolean); }finally{__P.x(__pi)}}
+function _antReadSlotStats(slotN) {var __pi=__P.e(675);try{   // 輕量讀取存檔位角色能力快照（不建 ally 物件·不動存檔·同模式限定）
     try {
         let raw = _saveUnwrap(_lzGet('lineage_idle_save_' + String(slotN))).payload;
         if (!raw) return null;
@@ -1037,8 +1037,8 @@ function _antReadSlotStats(slotN) {   // 輕量讀取存檔位角色能力快照
         return { slot: String(slotN), enSeed: p.enSeed || ('legacy|' + (p.name || '') + '|' + p.cls), name: p.name || ('存檔' + slotN), lv: p.lv || 1, mr: d.mr || 0, resEarth: d.resEarth || 0,
                  meleeDmg: d.meleeDmg || 0, rangedDmg: d.rangedDmg || 0, magicDmg: d.magicDmg || 0, sp: (d.intSp || 0) + (d.itemSp || 0) };
     } catch (e) { return null; }
-}
-function antharasHelperAssign(role, slotN) {
+}finally{__P.x(__pi)}}
+function antharasHelperAssign(role, slotN) {var __pi=__P.e(676);try{
     if (!ANT_HELPER_ROLES[role]) return;
     player.antharasHelpers = player.antharasHelpers || {};
     if (player.allies && player.allies.some(a => a && String(a._slot) === String(slotN))) { logSys('<span class="text-red-400">該角色已受僱為傭兵，請先解僱再指定為助戰者。</span>'); return; }
@@ -1049,18 +1049,18 @@ function antharasHelperAssign(role, slotN) {
     logSys(`<span class="text-emerald-300">已指定 ${snap.name}（Lv.${snap.lv}）擔任「${ANT_HELPER_ROLES[role]}」助戰者。</span>`);
     calcStats(); saveGame(); updateUI();
     let _c = document.getElementById('interaction-content'); if (_c) renderDorugaBell(_c);
-}
-function antharasHelperRemove(role) {
+}finally{__P.x(__pi)}}
+function antharasHelperRemove(role) {var __pi=__P.e(677);try{
     if (!player.antharasHelpers || !player.antharasHelpers[role]) return;
     logSys(`已解除「${ANT_HELPER_ROLES[role]}」助戰者 ${player.antharasHelpers[role].name}。`);
     delete player.antharasHelpers[role];
     calcStats(); saveGame(); updateUI();
     let _c = document.getElementById('interaction-content'); if (_c) renderDorugaBell(_c);
-}
-function antharasRefreshHelpers() {   // 每次對話重讀來源存檔；刪角／同位重創(enSeed 改變)即解除
+}finally{__P.x(__pi)}}
+function antharasRefreshHelpers() {var __pi=__P.e(679);try{   // 每次對話重讀來源存檔；刪角／同位重創(enSeed 改變)即解除
     let h = player.antharasHelpers || {};
     let changed = false, removed = [];
-    Object.keys(ANT_HELPER_ROLES).forEach(role => {
+    Object.keys(ANT_HELPER_ROLES).forEach(role => {var __pi=__P.e(678);try{
         let cur = h[role]; if (!cur) return;
         let fresh = _antReadSlotStats(cur.slot);
         if (!fresh || (cur.enSeed && fresh.enSeed && cur.enSeed !== fresh.enSeed)) {
@@ -1068,14 +1068,14 @@ function antharasRefreshHelpers() {   // 每次對話重讀來源存檔；刪角
             delete h[role]; changed = true; return;
         }
         if (JSON.stringify(cur) !== JSON.stringify(fresh)) { h[role] = fresh; changed = true; }
-    });
+    }finally{__P.x(__pi)}});
     if (changed) {
         player.antharasHelpers = h;
         calcStats(); saveGame(); updateUI();
     }
     if (removed.length) logSys(`<span class="text-amber-300">助戰來源角色已刪除或重建，已自動解除：${removed.join('、')}。</span>`);
-}
-function renderDorugaBell(div) {   // 🐉 NPC 多魯嘉貝爾：進入副本＋助戰者設定
+}finally{__P.x(__pi)}}
+function renderDorugaBell(div) {var __pi=__P.e(682);try{   // 🐉 NPC 多魯嘉貝爾：進入副本＋助戰者設定
     antharasRefreshHelpers();
     let usedToday = antharasPartyUsedToday();
     let cleared = usedToday.length > 0;
@@ -1083,12 +1083,12 @@ function renderDorugaBell(div) {   // 🐉 NPC 多魯嘉貝爾：進入副本＋
     let used = antharasHelperSlots();
     let avail = (typeof allySlotList === 'function' ? allySlotList() : []).filter(s => !hired.includes(String(s)) && !used.includes(String(s)) && _antReadSlotStats(s));
     let h = player.antharasHelpers || {};
-    let rows = Object.keys(ANT_HELPER_ROLES).map(role => {
+    let rows = Object.keys(ANT_HELPER_ROLES).map(role => {var __pi=__P.e(681);try{
         let cur = h[role];
         let curTxt = cur ? `<span class="text-emerald-300 font-bold">${cur.name}</span><span class="text-slate-400">（Lv.${cur.lv}·存檔${cur.slot}）</span> <button onclick="antharasHelperRemove('${role}')" class="btn bg-rose-800 hover:bg-rose-700 border-rose-600 text-xs px-2 py-0.5 rounded">解除</button>`
-                         : (avail.length ? avail.map(s => { let st = _antReadSlotStats(s); return `<button onclick="antharasHelperAssign('${role}','${s}')" class="btn bg-slate-700 hover:bg-slate-600 border-slate-500 text-xs px-2 py-0.5 rounded">${st.name} Lv.${st.lv}</button>`; }).join(' ') : '<span class="text-slate-500">（沒有可指定的未雇傭角色）</span>');
+                         : (avail.length ? avail.map(s => {var __pi=__P.e(680);try{ let st = _antReadSlotStats(s); return `<button onclick="antharasHelperAssign('${role}','${s}')" class="btn bg-slate-700 hover:bg-slate-600 border-slate-500 text-xs px-2 py-0.5 rounded">${st.name} Lv.${st.lv}</button>`; }finally{__P.x(__pi)}}).join(' ') : '<span class="text-slate-500">（沒有可指定的未雇傭角色）</span>');
         return `<div class="mb-2"><div class="font-bold text-amber-200">${ANT_HELPER_ROLES[role]}</div><div class="text-xs text-slate-400 mb-1">${ANT_HELPER_DESC[role]}</div><div>${curTxt}</div></div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     div.innerHTML = `
       <div class="text-sm space-y-3">
         <div class="text-slate-300">被侵蝕的龍之巢穴就在村外的地底深處。每個角色每天可擔任主戰或傭兵通關一次；成功時主戰與所有出戰傭兵都會消耗今日次數（UTC+8 凌晨 12 點重置），挑戰失敗不消耗。區內無法選擇地圖，也無法使用傳送術與瞬間移動卷軸。</div>
@@ -1096,9 +1096,9 @@ function renderDorugaBell(div) {   // 🐉 NPC 多魯嘉貝爾：進入副本＋
         <button onclick="antharasEnter()" ${cleared ? 'disabled' : ''} class="btn w-full font-bold py-2 rounded ${cleared ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-amber-700 hover:bg-amber-600 border-amber-500'}">${cleared ? '隊伍有角色今日已通關' : '🐉 進入 侵蝕的安塔瑞斯巢穴'}</button>
         <div class="border-t border-slate-700 pt-2"><div class="font-bold text-amber-300 mb-2">助戰者設定（最多 4 位·未雇傭角色）</div><div class="text-xs text-slate-400 mb-2">每次對話都會依來源角色的最新存檔刷新助戰能力；若角色遭刪除或在同一存檔位重建，將自動解除。助戰限制只套用目前角色的傭兵名單，不影響同模式其他角色。</div>${rows}</div>
       </div>`;
-}
+}finally{__P.x(__pi)}}
 // ---------- 🐉 地龍之魔眼（slot:eye·eyePetrify）：被石化時觸發（js/04 石化分支呼叫） ----------
-function antEyeTryTrigger() {
+function antEyeTryTrigger() {var __pi=__P.e(683);try{
     let e = player.eq && player.eq.eye; if (!e) return false;
     let dd = DB.items[e.id]; if (!dd || !dd.eyePetrify) return false;
     if ((player._eyePetrifyCdUntil || 0) > state.ticks) return false;   // 每 1 小時最多觸發 1 次
@@ -1108,13 +1108,13 @@ function antEyeTryTrigger() {
     logCombat('<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 6px #b45309;">【地龍之魔眼】</span>魔眼睜開，石化瞬間崩解！10 分鐘內免疫石化，額外傷害／額外命中／ER +5。', 'player-special');
     calcStats();
     return true;
-}
+}finally{__P.x(__pi)}}
 // ---------- 🐉 萊利的輔佐官：安塔瑞斯材料→積分（同模式角色共通桶·_lz 存檔類）＋「多魯嘉7世傳家之寶」（10 積分/次·committed RNG） ----------
 const ANT_POINT_VALUES = { mat_antharas_scale: 1, mat_antharas_bone: 2, mat_antharas_claw: 3, mat_antharas_blood: 4, mat_antharas_flesh: 5, mat_antharas_fang: 6, mat_antharas_eye: 7 };
-function _antPointsKey() { return 'lineage_idle_antharas_points' + modeSuffix(!!player.classicMode); }
-function antPointsGet() { return Math.max(0, parseInt(_lzGet(_antPointsKey()) || '0', 10) || 0); }
-function antPointsAdd(n) { let v = antPointsGet() + Math.floor(n); _lzSet(_antPointsKey(), String(Math.max(0, v))); return v; }
-function antPointsExchange(itemId) {   // 兌換身上全部該材料
+function _antPointsKey() {var __pi=__P.e(684);try{ return 'lineage_idle_antharas_points' + modeSuffix(!!player.classicMode); }finally{__P.x(__pi)}}
+function antPointsGet() {var __pi=__P.e(685);try{ return Math.max(0, parseInt(_lzGet(_antPointsKey()) || '0', 10) || 0); }finally{__P.x(__pi)}}
+function antPointsAdd(n) {var __pi=__P.e(686);try{ let v = antPointsGet() + Math.floor(n); _lzSet(_antPointsKey(), String(Math.max(0, v))); return v; }finally{__P.x(__pi)}}
+function antPointsExchange(itemId) {var __pi=__P.e(687);try{   // 兌換身上全部該材料
     let per = ANT_POINT_VALUES[itemId]; if (!per) return;
     let inst = player.inv.find(i => i.id === itemId && (i.cnt || 0) > 0);
     if (!inst) { logSys('<span class="text-red-400">身上沒有這種材料。</span>'); return; }
@@ -1124,7 +1124,7 @@ function antPointsExchange(itemId) {   // 兌換身上全部該材料
     logSys(`<span class="text-emerald-300">兌換 ${DB.items[itemId].n} ×${cnt} → 積分 +${per * cnt}（目前 ${total} 分）。</span>`);
     saveGame(); updateUI(); renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderRileyAide(_c);
-}
+}finally{__P.x(__pi)}}
 // 傳家之寶獎池（機率%·總和100）：裝備類 10% 機率附加祝福
 const ANT_HEIRLOOM_POOL = [
     ['gold_1m', 20],
@@ -1135,7 +1135,7 @@ const ANT_HEIRLOOM_POOL = [
     ['armguard_archer', 3], ['armguard_fighter', 3],
     ['rng_sage', 0.5], ['acc_thebes_horus', 0.5], ['acc_thebes_anubis', 0.5], ['blt_thebes_osiris', 0.5]
 ];
-function antHeirloomOpen() {
+function antHeirloomOpen() {var __pi=__P.e(688);try{
     if (antPointsGet() < 10) { logSys('<span class="text-red-400">積分不足（開啟一次需 10 積分）。</span>'); return; }
     _lzSet(_antPointsKey(), String(antPointsGet() - 10));
     player.antHeirSeq = (player.antHeirSeq || 0) + 1;   // 🔒 committed RNG：序號入存檔·SL 不可重抽
@@ -1156,12 +1156,12 @@ function antHeirloomOpen() {
     }
     saveGame(); updateUI(); renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderRileyAide(_c);
-}
-function renderRileyAide(div) {
-    let rows = Object.keys(ANT_POINT_VALUES).map(id => {
+}finally{__P.x(__pi)}}
+function renderRileyAide(div) {var __pi=__P.e(690);try{
+    let rows = Object.keys(ANT_POINT_VALUES).map(id => {var __pi=__P.e(689);try{
         let have = player.inv.filter(i => i.id === id).reduce((s, i) => s + (i.cnt || 0), 0);
         return `<div class="flex items-center justify-between mb-1"><span>${DB.items[id].n} <span class="text-slate-400 text-xs">+${ANT_POINT_VALUES[id]}分/個·持有 ${have}</span></span><button onclick="antPointsExchange('${id}')" ${have ? '' : 'disabled'} class="btn text-xs px-2 py-0.5 rounded ${have ? 'bg-slate-700 hover:bg-slate-600 border-slate-500' : 'bg-slate-800 border-slate-700 opacity-50 cursor-not-allowed'}">兌換全部</button></div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     let pts = antPointsGet();
     div.innerHTML = `
       <div class="text-sm space-y-3">
@@ -1170,16 +1170,16 @@ function renderRileyAide(div) {
         <button onclick="antHeirloomOpen()" ${pts >= 10 ? '' : 'disabled'} class="btn w-full font-bold py-2 rounded ${pts >= 10 ? 'bg-purple-700 hover:bg-purple-600 border-purple-500' : 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed'}">📦 開啟 多魯嘉7世傳家之寶（10 積分）</button>
         <div class="text-xs text-slate-400">依機率獲得金幣、四靈戒指、各式名武具、古代龍鱗盔甲、古代臂甲，稀有時甚至有賢者之戒與底比斯遺產；若是裝備，有一成機率附加祝福。</div>
       </div>`;
-}
+}finally{__P.x(__pi)}}
 // 擊敗傳送門「遺忘之島」後：進入遺忘之島本島
-function oblivionOnPortalKill() {
+function oblivionOnPortalKill() {var __pi=__P.e(691);try{
     state.oblivion = 'island';
     logSys('<span class="text-cyan-300 font-bold">🏝️ 迷霧散去，你發現了遺忘之島！</span>');
     enterOblivionMap('oblivion_island');
     if (!state.ff) saveGame();
-}
+}finally{__P.x(__pi)}}
 // 依斯巴：港口搭船 UI
-function renderIsbaTravel(el) {
+function renderIsbaTravel(el) {var __pi=__P.e(692);try{
     el.innerHTML = `
         <div class="flex flex-col gap-3 p-1">
             <div class="text-slate-300 text-sm leading-relaxed">依斯巴：要搭船前往遺忘之島嗎？那是一座被迷霧籠罩的孤島……航程中無法選擇地圖，也無法使用傳送。</div>
@@ -1188,10 +1188,10 @@ function renderIsbaTravel(el) {
                 <button class="btn bg-cyan-700 hover:bg-cyan-600 border-cyan-500 py-2 px-4 font-bold shrink-0" onclick="startOblivion()">⛵ 前往遺忘之島</button>
             </div>
         </div>`;
-}
+}finally{__P.x(__pi)}}
 // 紀錄結算：更新本次紀錄與最高紀錄（更高樓層優先；同樓層比時間短）
 //   席琳的世界 與 一般 兩種狀態各自獨立計算（席琳期間中途無法切換，故以結算當下的狀態歸類）
-function prideRecord(floor) {
+function prideRecord(floor) {var __pi=__P.e(693);try{
     let key = sherineWorldActive() ? 'prideRankSherine' : 'prideRank';
     if (!player[key]) player[key] = { best: null, last: null, isNew: false };
     let r = player[key];
@@ -1204,15 +1204,15 @@ function prideRecord(floor) {
     } else {
         r.isNew = false;
     }
-}
+}finally{__P.x(__pi)}}
 
 // ======================= 🌀 時空裂痕（Spacetime Rift）=======================
 // 單一戰場、時間制：停留越久 → 抽怪等級範圍越高、頭目越多。狀態存於 state（非存檔，重載回村）。
 // 進入消耗 1 顆 龜裂之核(mat_crack_core)；離開以「停留時間」記入排名並產生待領獎勵（潘朵拉權重抽 1 件）。
 const RIFT_DRAGONS = ['antaras', 'fafurion', 'valakas', 'lindvior'];           // 四大龍：30 分後才入池、場上至多 1 隻
 const RIFT_DRAGON_NAMES = ['安塔瑞斯', '法利昂', '巴拉卡斯', '林德拜爾'];
-function riftCoreCount() { return player.inv.reduce((s, i) => s + (i.id === 'mat_crack_core' ? (i.cnt || 1) : 0), 0); }
-function enterRift() {
+function riftCoreCount() {var __pi=__P.e(694);try{ return player.inv.reduce((s, i) => s + (i.id === 'mat_crack_core' ? (i.cnt || 1) : 0), 0); }finally{__P.x(__pi)}}
+function enterRift() {var __pi=__P.e(695);try{
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('rift_battle')) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法進入時空裂痕。'); return;
@@ -1227,8 +1227,8 @@ function enterRift() {
     state.riftBossDue = Date.now() + 300000;   // 首隻強制頭目在 5 分鐘
     enterRiftMap();
     saveGame();
-}
-function enterRiftMap() {   // 仿 enterPrideFloor 的戰鬥進場（不走 changeMap，避免清掉 riftRun）
+}finally{__P.x(__pi)}}
+function enterRiftMap() {var __pi=__P.e(696);try{   // 仿 enterPrideFloor 的戰鬥進場（不走 changeMap，避免清掉 riftRun）
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('rift_battle')) return false;
     saveSiegeBossHp();
     mapState.current = 'rift_battle';
@@ -1255,16 +1255,16 @@ function enterRiftMap() {   // 仿 enterPrideFloor 的戰鬥進場（不走 chan
         syncMapSelectors();
         updateUI();
     }
-}
-function riftEndRun() {   // 離開裂痕：記排名 + 產生待領獎勵
+}finally{__P.x(__pi)}}
+function riftEndRun() {var __pi=__P.e(697);try{   // 離開裂痕：記排名 + 產生待領獎勵
     if (!state.riftRun) return;
     let stayMs = Math.max(0, Date.now() - (state.riftStartMs || Date.now()));
     riftRecord(stayMs);
     player.riftRewardMs = stayMs;
     state.riftRun = false; state.riftStartMs = 0; state.riftBossDue = 0;
     logSys(`<span class="font-bold" style="color:#c4b5fd;">🌀 你離開了時空裂痕，本次停留 ${fmtPrideTime(stayMs)}。請至時空裂痕入口「領取獎勵」。</span>`);
-}
-function riftEvacuate() {   // 🌀 主動撤離：與戰死等價（照樣記停留時間＋產生待領獎勵），只是不死、回到入口
+}finally{__P.x(__pi)}}
+function riftEvacuate() {var __pi=__P.e(698);try{   // 🌀 主動撤離：與戰死等價（照樣記停留時間＋產生待領獎勵），只是不死、回到入口
     if (!state.riftRun) return;
     if (player.statuses && (player.statuses.stone > 0 || player.statuses.paralyze > 0 || player.statuses.freeze > 0 || player.statuses.stun > 0 || player.statuses.sleep > 0)) {
         logSys('你目前無法行動（石化／麻痺／冰凍／暈眩），無法撤離。'); return;
@@ -1273,15 +1273,15 @@ function riftEvacuate() {   // 🌀 主動撤離：與戰死等價（照樣記�
     setMapSelectors('town_rift');
     changeMap(true);         // 回入口安全區：補滿 HP/MP、清狀態、渲染領獎按鈕
     saveGame();
-}
-function riftRecord(ms) {
+}finally{__P.x(__pi)}}
+function riftRecord(ms) {var __pi=__P.e(699);try{
     let key = sherineWorldActive() ? 'riftRankSherine' : 'riftRank';
     if (!player[key]) player[key] = { best: null, last: null, isNew: false };
     let r = player[key];
     r.last = { ms: ms };
     if (!r.best || ms > r.best.ms) { r.best = { ms: ms }; r.isNew = true; } else { r.isNew = false; }
-}
-function claimRiftReward() {
+}finally{__P.x(__pi)}}
+function claimRiftReward() {var __pi=__P.e(700);try{
     if (player.riftRewardMs == null) { logSys('<span class="text-slate-400">目前沒有可領取的時空裂痕獎勵。</span>'); return; }
     let stayMin = Math.floor(player.riftRewardMs / 60000);
     let itemId = drawRiftReward(stayMin);
@@ -1300,8 +1300,8 @@ function claimRiftReward() {
     let _c = document.getElementById('interaction-content');
     if (_c) { _c.innerHTML = ''; renderRiftEntrance(_c); }
     updateUI();
-}
-function drawRiftReward(stayMin) {   // 潘朵拉權重抽 1 件：<30分排除權重1物品；≥30分納入、權重=max(1,分鐘-30)；非權重1物品不額外×2
+}finally{__P.x(__pi)}}
+function drawRiftReward(stayMin) {var __pi=__P.e(701);try{   // 潘朵拉權重抽 1 件：<30分排除權重1物品；≥30分納入、權重=max(1,分鐘-30)；非權重1物品不額外×2
     let includeW1 = stayMin >= 30;
     let w1w = includeW1 ? Math.max(1, stayMin - 30) : 0;   // 30分→1、1小時(60分)→30
     let total = 0, pool = [];
@@ -1317,16 +1317,16 @@ function drawRiftReward(stayMin) {   // 潘朵拉權重抽 1 件：<30分排除�
     let rand = lootRng('rift') * total, acc = 0;   // 🎲 committed RNG（防 SL 重抽裂痕停留領取獎勵）
     for (let it of pool) { acc += it.w; if (rand <= acc) return it.id; }
     return pool[pool.length - 1].id;
-}
+}finally{__P.x(__pi)}}
 // 時空裂痕出怪：依停留時間動態抽「等級範圍內」怪物（沿用既有怪定義，故經驗/掉落正常）
 // 🌀 時空裂痕難度遞增：停留滿 30 分後，每多 1 整分鐘，怪物「攻擊力與技能傷害」+20%（線性·僅 rift_battle 內生效；30分=×1、31分=×1.2、60分=×7）
-function riftDamageMult() {
+function riftDamageMult() {var __pi=__P.e(702);try{
     if (!state.riftRun) return 1;
     let minutes = Math.floor((Date.now() - (state.riftStartMs || Date.now())) / 60000);
     return 1 + 0.2 * Math.max(0, minutes - 30);
-}
+}finally{__P.x(__pi)}}
 // 🔮 席琳的世界：怪物強化＋恩賜（spawnMob 與 spawnRiftMob 共用單一事實來源；時空裂痕也吃席琳世界）
-function applySherineBuff(idx) {
+function applySherineBuff(idx) {var __pi=__P.e(703);try{
     let _m = mapState.mobs[idx];
     if (!_m) return;
     // 攻城區與血盟敵人除外，其餘怪物強化＋報酬翻倍
@@ -1346,10 +1346,10 @@ function applySherineBuff(idx) {
         _m._sherine = true;   // 一般攻擊傷害×[2/3]、技能最終傷害×[2/3]、掉落×[3/5]、掉落附帶席琳詞綴／套裝效果
         if (_mad) _m._sherineMad = true;   // 🔮 瘋狂旗標：供傷害/掉落/結晶/套裝效果倍率分流
     }
-}
+}finally{__P.x(__pi)}}
 // 🔮 席琳的恩賜：席琳的世界中每次刷新 1% 機率讓場上一隻怪獲得恩賜（血盟除外）
 //  一般席琳＝原版：每 3 分鐘最多一次、場上同時僅一隻、頭目(王)不被祝福；🔥 瘋狂席琳：無 3 分鐘冷卻、無「同時一隻」限制、頭目(王)亦可被祝福
-function applySherineGrace(idx) {
+function applySherineGrace(idx) {var __pi=__P.e(704);try{
     let _mad = sherineMadActive();   // 🔥 瘋狂席琳：無冷卻、無「同時一隻」、含頭目；一般席琳維持原版三限制
     if (sherineWorldActive() && !isSiegeArea(mapState.current)
         && mapState.mobs[idx] && mapState.mobs[idx].race !== '血盟'
@@ -1368,8 +1368,8 @@ function applySherineGrace(idx) {
             logSys(`<span class="grace-badge font-bold">✦ 席琳的恩賜降臨！</span><span class="c-sherine font-bold">${g.n}</span><span class="text-red-300"> 獲得了席琳的力量……擊敗它以奪取豐厚的報酬！</span>`);
         }
     }
-}
-function spawnRiftMob(idx) {
+}finally{__P.x(__pi)}}
+function spawnRiftMob(idx) {var __pi=__P.e(705);try{
     let elapsedSec = (Date.now() - (state.riftStartMs || Date.now())) / 1000;
     let inc = Math.floor(elapsedSec / 30);                 // 每 30 秒範圍 +1
     let minLv = Math.min(40, 1 + inc);                     // 最低封頂 40
@@ -1392,10 +1392,10 @@ function spawnRiftMob(idx) {
     applySherineGrace(idx);   // 🔮 席琳的恩賜（1% 機率）
     if (base.boss && typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(mapState.mobs[idx]); } catch (e) {} }   // 🐉 v3.4.95 時空裂痕頭目也播出場特效（函式內部吃 _vfxMute → 補跑不播）
     if (!state.ff) renderMobs();
-}
+}finally{__P.x(__pi)}}
 // 🌅 變身鏈「非第一階」id 集合（transformTo 的目標·載入時建一次）：裂痕動態抽怪排除用
-const _TRANSFORM_STAGE_IDS = (() => { const s = new Set(); for (const k in DB.mobs) { const t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) s.add(t); } return s; })();
-function pickRiftMob(boss, minLv, maxLv, elapsedSec) {
+const _TRANSFORM_STAGE_IDS = (() => {var __pi=__P.e(706);try{ const s = new Set(); for (const k in DB.mobs) { const t = DB.mobs[k] && DB.mobs[k].transformTo; if (t) s.add(t); } return s; }finally{__P.x(__pi)}})();
+function pickRiftMob(boss, minLv, maxLv, elapsedSec) {var __pi=__P.e(707);try{
     let dragonOnField = mapState.mobs.some(m => m && RIFT_DRAGON_NAMES.includes(m.n));
     let pool = [];
     for (let id in DB.mobs) {
@@ -1413,9 +1413,9 @@ function pickRiftMob(boss, minLv, maxLv, elapsedSec) {
     }
     if (!pool.length) return null;
     return pool[Math.floor(Math.random() * pool.length)];
-}
-function renderRiftEntrance(container) {
-    let rankBlock = (r, sherine) => {
+}finally{__P.x(__pi)}}
+function renderRiftEntrance(container) {var __pi=__P.e(709);try{
+    let rankBlock = (r, sherine) => {var __pi=__P.e(708);try{
         r = r || { best: null, last: null, isNew: false };
         let lastTxt = r.last ? `停留時間 ${fmtPrideTime(r.last.ms)}` : '尚無紀錄';
         let bestTxt = r.best ? `停留時間 ${fmtPrideTime(r.best.ms)}` : '尚無紀錄';
@@ -1428,7 +1428,7 @@ function renderRiftEntrance(container) {
             <div class="${bodyCls}">本次紀錄　${lastTxt}</div>
             <div class="${bodyCls}">最高紀錄　${bestTxt}${newBadge}</div>
         </div>`;
-    };
+    }finally{__P.x(__pi)}};
     let cores = riftCoreCount();
     let pending = (player.riftRewardMs != null);
     let box = document.createElement('div');
@@ -1440,9 +1440,9 @@ function renderRiftEntrance(container) {
         ${player.classicMode ? '' : rankBlock(player.riftRankSherine, true)}
         <div class="text-slate-500 text-xs">進入需消耗 <span class="text-amber-300">1 顆 龜裂之核</span>（目前持有 ${cores}）。停留越久排名越前、獎勵越好；裂痕內無法傳送，離開後須先領取上次獎勵才能再次進入。${player.classicMode ? '' : '一般與席琳的世界排名各自獨立。'}</div>`;
     container.appendChild(box);
-}
+}finally{__P.x(__pi)}}
 
-function checkLvUp() {
+function checkLvUp() {var __pi=__P.e(710);try{
     let up = false;
     while(player.lv < (typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100) && player.exp >= getExpReq(player.lv)) {   /* 🔌 加掛版補丁:轉生等級上限 150 */
         player.exp -= getExpReq(player.lv);   // 達到「升下一等所需經驗」即扣除該需求並升一級（非累積）
@@ -1457,13 +1457,13 @@ function checkLvUp() {
         try { vfxLevelUp(); } catch(e){}   // ✨ VFX：升級慶祝
         try { playSfx('levelup'); } catch(e){}   // 🔊 音效：升級
     }
-}
+}finally{__P.x(__pi)}}
 
 // 🌑 v3.4.16 吉爾塔斯 HP 保留（統一收口·用戶：戰鬥中「離開」也適用）：離開 受詛咒的黑暗妖精聖地 的所有路徑
 //    （回村/戰敗復活/切換地圖→changeMap js/11、瞬移→doTeleport js/02）皆呼叫本函式（內自帶地圖 gate·各路徑一次觸發不重複）。
 //    吉爾塔斯存活「且已受傷」＋身上有 完整的召喚球 → 消耗 1 顆、記錄 player.giltasKeep={hp}（js/03 spawnMob 還原·一次性）＋系統提示；
 //    沒有球 → 清除殘留紀錄（重進＝全新吉爾塔斯）；滿血未傷 → 不消耗（保留滿血＝重生等效·省球）。
-function giltasKeepOnLeave() {
+function giltasKeepOnLeave() {var __pi=__P.e(711);try{
     if (!mapState || mapState.current !== 'cursed_dark_elf_sanctuary') return;
     let _gb = mapState.mobs && mapState.mobs.find(m => m && m.n === '吉爾塔斯' && m.curHp > 0);
     let _oi = player.inv.findIndex(i => i.id === 'item_summonorb_full' && (i.cnt || 1) >= 1);
@@ -1476,13 +1476,13 @@ function giltasKeepOnLeave() {
     } else if (player.giltasKeep) {
         player.giltasKeep = null;   // 沒有完整的召喚球（或吉爾塔斯滿血）：清除殘留紀錄（重新進入＝全新吉爾塔斯）
     }
-}
-function reviveTownDestination() {
+}finally{__P.x(__pi)}}
+function reviveTownDestination() {var __pi=__P.e(712);try{
     const death=player.giranDeath;
     const savedTown=death&&death.map===mapState.current?death.home:null;
     return window.GiranGates?.homeDestination(savedTown||mapState.current)||getHomeTown();
-}
-function revive() {
+}finally{__P.x(__pi)}}
+function revive() {var __pi=__P.e(714);try{
     if(!player.dead || document.body.classList.contains('giran-guest'))return;
     const target=reviveTownDestination();
     player.dead = false;
@@ -1490,7 +1490,7 @@ function revive() {
     player.statuses = { stun: 0, freeze: 0, stone: 0, poison: 0, poisonDmg: 0, poisonTick: 0, burn: 0, burnDmg: 0, burnTick: 0, scald: 0, scaldDmg: 0, scaldTick: 0, bleed: 0, bleedDmg: 0, bleedTick: 0, sleep: 0, silence: 0, paralyze: 0, magicseal: 0 };  // 復活清除所有異常(含中毒/灼燒/燙傷)，避免復活後立即被持續傷害再次擊殺
     player.summon = null; player.charmed = null; player.manualCd = {}; player.hots = {}; player.buffs.sk_charm = 0;   // 🔧 v3.5.94 移除零讀取的舊制孤兒欄位 hot(單數)；團隊 HoT 休眠機制狀態一律存 hots(複數 dict)
     if (player.allies && player.allies.length) logSys('<span class="text-emerald-300">回城復活，協力傭兵仍在你身邊。</span>');   // 🔧 玩家死亡/復活不再解散傭兵，只有在傭兵公會選「解散」才會解除
-    player.skills.forEach(s => { if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; });   // 清除召喚 buff，避免復活後召喚消失卻長時間不自動重新召喚
+    player.skills.forEach(s => {var __pi=__P.e(713);try{ if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; }finally{__P.x(__pi)}});   // 清除召喚 buff，避免復活後召喚消失卻長時間不自動重新召喚
     document.getElementById('btn-revive').classList.add('hidden');
     { let ip = document.getElementById('btn-revive-inplace'); if(ip) ip.classList.add('hidden'); }
     
@@ -1510,10 +1510,10 @@ function revive() {
     
     logSys(`<span class="text-green-300">一股神聖的力量將你的靈魂自虛空中召回，你在村莊甦醒了...</span>`);
     saveGame();   // 城鎮復活成功後自動存檔：固化死亡懲罰（傭兵解散、召喚清除等），避免重載又把狀態帶回
-}
+}finally{__P.x(__pi)}}
 
 // 原地復活：返生術(消耗MP，無冷卻) 優先；否則用復活卷軸(消耗1張，設定15秒冷卻)。效果相同：恢復1~200 HP、不恢復MP、留在原地。
-function reviveInPlace() {
+function reviveInPlace() {var __pi=__P.e(716);try{
     if(!player.dead || document.body.classList.contains('giran-guest')) return;
     if((player.reviveScrollCd || 0) > 0) return;   // 冷卻中：返生術與復活卷軸都不可用
     let rk = DB.skills.sk_resurrection;
@@ -1536,7 +1536,7 @@ function reviveInPlace() {
     player.statuses = { stun: 0, freeze: 0, stone: 0, poison: 0, poisonDmg: 0, poisonTick: 0, burn: 0, burnDmg: 0, burnTick: 0, scald: 0, scaldDmg: 0, scaldTick: 0, bleed: 0, bleedDmg: 0, bleedTick: 0, sleep: 0, silence: 0, paralyze: 0, magicseal: 0 };  // 復活清除所有異常(含中毒/灼燒/燙傷)，避免死亡迴圈
     player.hp = Math.min(player.mhp, roll(1, 200));   // 返生術/復活卷軸相同：1~200 隨機 HP、不恢復 MP
     player.summon = null; player.charmed = null; player.manualCd = {}; player.hots = {}; player.buffs.sk_charm = 0;   // 🔧 v3.5.94 移除零讀取的舊制孤兒欄位 hot(單數)；團隊 HoT 休眠機制狀態一律存 hots(複數 dict)
-    player.skills.forEach(s => { if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; });   // 清除召喚 buff，避免復活後召喚消失卻長時間不自動重新召喚
+    player.skills.forEach(s => {var __pi=__P.e(715);try{ if(DB.skills[s] && DB.skills[s].summon) player.buffs[s] = 0; }finally{__P.x(__pi)}});   // 清除召喚 buff，避免復活後召喚消失卻長時間不自動重新召喚
     document.getElementById('btn-revive').classList.add('hidden');
     { let ip = document.getElementById('btn-revive-inplace'); if(ip) ip.classList.add('hidden'); }
     calcStats(); updateUI();
@@ -1545,10 +1545,10 @@ function reviveInPlace() {
     const revived=player;
     // Dream and scroll rules update HP, MP and usage counters around this call.
     queueMicrotask(()=>{if(player===revived)saveGame();});
-}
+}finally{__P.x(__pi)}}
 
 // 依條件決定是否顯示「原地復活」按鈕：未在冷卻中，且(學會返生術且MP足夠 或 持有復活卷軸)
-function updateReviveInPlaceBtn() {
+function updateReviveInPlaceBtn() {var __pi=__P.e(717);try{
     let btn = document.getElementById('btn-revive-inplace');
     if(!btn) return;
     let onCd = (player.reviveScrollCd || 0) > 0;
@@ -1558,6 +1558,6 @@ function updateReviveInPlaceBtn() {
     let hasScroll = player.inv.some(i => i.id === 'scroll_revive' && (i.cnt==null||i.cnt>0));
     if(player.dead && !onCd && (hasRez || hasScroll)) btn.classList.remove('hidden');
     else btn.classList.add('hidden');
-}
+}finally{__P.x(__pi)}}
 
 // ===================== 異常狀態 / 召喚物 / 手動技能 引擎 =====================

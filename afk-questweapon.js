@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-questweapon.js — 新手任務與任務武器（玩家 2026-11-02 01:02；外掛開關 questweapon，預設開；經典模式不開放）
  *
  *   說話之島的「新手指導員 莉娜」：
@@ -9,16 +9,16 @@
  *   兩把都是「等級超過就不能裝備」：Lv41／Lv61 以上裝不上去，已經裝著的會自動卸下。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11621);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'questweapon', name: '新手任務與任務武器（說話之島 莉娜）', group: '遊戲內容', seal: true,
     desc: '說話之島的新手指導員：Lv50 以下接新手任務，交回 Lv40 以下用的 +7 職業武器；完成 30 級職業試煉或用 5 枚狩獵徽章換 Lv60 以下用的 +7 職業武器；都不能強化、每個角色各一把' });
   if (T && !T.enabled('questweapon')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(11592);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(11593);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var esc = function (x) {var __pi=__P.e(11595);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11594);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(11596);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var NPC_ID = 'npc_afk_novice', NPC_N = '新手指導員 莉娜', TOWN = 'town_talking';
   var KILLS = 30, ACCEPT_MAX = 50, EN = 7, BADGE_COST = 5;
   var CLS_N = { royal: '王族', knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', warrior: '戰士', dragon: '龍騎士' };
@@ -32,7 +32,7 @@
     60: { pre: '試煉的', st: { hit: 4, dmgBonus: 4 }, cast: { mdmg: 4, magicHit: 3 }, c: 'text-sky-300' }
   };
   var idOf = function (cap, cls) { return 'afk_qw' + cap + '_' + cls; };
-  var mk = function (cap, cls) {
+  var mk = function (cap, cls) {var __pi=__P.e(11599);try{
     var b = BASE[cls], s = b && DB.items[b[0]], id = idOf(cap, cls); if (!s || DB.items[id]) return;
     var t = TIER[cap], d = JSON.parse(JSON.stringify(s));
     // Renaming a quest reward must keep its source weapon icon.
@@ -40,46 +40,46 @@
     ['legend', 'relic', 'procSkill', 'procRate', 'procRateBase', 'procRatePerEn', 'spellProc', 'gachaWeight', 'set'].forEach(function (k) { delete d[k]; });
     Object.assign(d, { n: t.pre + b[1], req: cls, safe: 0, p: 1000, gachaWeight: 0, noTrade: true, noEnhance: true, ttmiMaxLevel: cap, afkQuestWpn: cap, c: t.c,
       d: CLS_N[cls] + '專用。' + (cap === 40 ? '說話之島新手任務的獎勵' : '完成 30 級職業試煉（或用狩獵徽章換）的獎勵') + '，拿到時就是 +' + EN + '，不能強化；Lv' + cap + ' 以下才能裝備（等級超過會自動卸下）。每個角色只能拿一把。' });
-    Object.keys(t.st).forEach(function (k) { d[k] = (Number(d[k]) || 0) + t.st[k]; });
-    if (cls === 'mage' || cls === 'illusion') Object.keys(t.cast).forEach(function (k) { d[k] = (Number(d[k]) || 0) + t.cast[k]; });
+    Object.keys(t.st).forEach(function (k) {var __pi=__P.e(11597);try{ d[k] = (Number(d[k]) || 0) + t.st[k]; }finally{__P.x(__pi)}});
+    if (cls === 'mage' || cls === 'illusion') Object.keys(t.cast).forEach(function (k) {var __pi=__P.e(11598);try{ d[k] = (Number(d[k]) || 0) + t.cast[k]; }finally{__P.x(__pi)}});
     DB.items[id] = d;
     try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[b[0]] && !WEAPON_TAGS[id]) WEAPON_TAGS[id] = WEAPON_TAGS[b[0]].slice ? WEAPON_TAGS[b[0]].slice() : WEAPON_TAGS[b[0]]; } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   Object.keys(BASE).forEach(function (c) { mk(40, c); mk(60, c); });
 
-  var store = function (p) { p = p || P(); if (!p) return null; if (!p.afkNovQ || typeof p.afkNovQ !== 'object') p.afkNovQ = { st: 0, kills: 0, w40: false, w60: false }; return p.afkNovQ; };
-  var trial30 = function (p) {
+  var store = function (p) {var __pi=__P.e(11600);try{ p = p || P(); if (!p) return null; if (!p.afkNovQ || typeof p.afkNovQ !== 'object') p.afkNovQ = { st: 0, kills: 0, w40: false, w60: false }; return p.afkNovQ; }finally{__P.x(__pi)}};
+  var trial30 = function (p) {var __pi=__P.e(11602);try{
     var role = QC(p);
     // The original Dark Elf trials keep their historical keys after the two NPCs exchanged levels.
-    return [role + '15', role + '30', role + '45'].some(function (key) {
+    return [role + '15', role + '30', role + '45'].some(function (key) {var __pi=__P.e(11601);try{
       var quest = TRIAL_Q[key];
       return quest && quest.lv === 30 && p.trialQ && p.trialQ[key] === 2;
-    });
-  };
-  var give = function (p, cap) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var give = function (p, cap) {var __pi=__P.e(11603);try{
     var id = idOf(cap, QC(p)); if (!DB.items[id]) return false;
     var it = gainItem(id, 1, true, true); var got = (p.inv || []).filter(function (x) { return x && x.id === id; }).pop();
     if (got) got.en = EN;
     return !!(it || got);
-  };
+  }finally{__P.x(__pi)}};
   // 玩家 11-11：Lv50 以下、身上（背包或裝備）沒有這把見習武器，就能再接一次
-  var has40 = function (p) { var id = idOf(40, QC(p)), eq = p.eq || {}; return (p.inv || []).some(function (x) { return x && x.id === id; }) || Object.keys(eq).some(function (k) { return eq[k] && eq[k].id === id; }); };
-  var again = function (p, q) { return q.st === 2 && (p.lv || 1) <= ACCEPT_MAX && !has40(p); };
-  var accept = function () {
+  var has40 = function (p) {var __pi=__P.e(11604);try{ var id = idOf(40, QC(p)), eq = p.eq || {}; return (p.inv || []).some(function (x) { return x && x.id === id; }) || Object.keys(eq).some(function (k) { return eq[k] && eq[k].id === id; }); }finally{__P.x(__pi)}};
+  var again = function (p, q) {var __pi=__P.e(11605);try{ return q.st === 2 && (p.lv || 1) <= ACCEPT_MAX && !has40(p); }finally{__P.x(__pi)}};
+  var accept = function () {var __pi=__P.e(11606);try{
     var p = P(), q = store(p); if (!p || p.classicMode) return false;
     if (again(p, q)) q.st = 0;
     if (q.st) return false;
     if ((p.lv || 1) > ACCEPT_MAX) { sys('<span class="text-amber-300">' + NPC_N + '：這是給剛出發的冒險者的任務，Lv' + ACCEPT_MAX + ' 以下才能接。</span>'); return false; }
     q.st = 1; q.kills = 0; sys('<span class="text-amber-300 font-bold">' + NPC_N + '：</span>去外面打倒 ' + KILLS + ' 隻怪物，再回來找我。'); try { saveGame(); } catch (e) {} return true;
-  };
-  var complete = function () {
+  }finally{__P.x(__pi)}};
+  var complete = function () {var __pi=__P.e(11607);try{
     var p = P(), q = store(p); if (!p || q.st !== 1 || q.kills < KILLS) return false;
     if (!give(p, 40)) return false;
     q.st = 2; q.w40 = true;
     sys('<span class="c-legend font-bold">' + NPC_N + '：新手任務完成！</span><span class="text-amber-200">你獲得了 ' + esc(DB.items[idOf(40, QC(p))].n) + ' +' + EN + '。</span>');
     try { saveGame(); renderTabs(); } catch (e) {} return true;
-  };
-  var claim60 = function (how) {
+  }finally{__P.x(__pi)}};
+  var claim60 = function (how) {var __pi=__P.e(11608);try{
     var p = P(), q = store(p); if (!p || p.classicMode || q.w60) return false;
     if (how === 'trial') { if (!trial30(p)) { sys('還沒有完成 30 級職業試煉。'); return false; } }
     else {
@@ -91,49 +91,49 @@
     q.w60 = true;
     sys('<span class="c-legend font-bold">' + NPC_N + '：</span><span class="text-amber-200">你獲得了 ' + esc(DB.items[idOf(60, QC(p))].n) + ' +' + EN + '。</span>');
     try { saveGame(); renderTabs(); } catch (e) {} return true;
-  };
+  }finally{__P.x(__pi)}};
   // 30 級職業試煉交付時直接發（還沒拿過的話）
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
+    W.trialQComplete = function (key) {var __pi=__P.e(11609);try{
       var p = P(), before = p && p.trialQ ? p.trialQ[key] : 0, r = oDone.apply(this, arguments);
       try { var c = typeof TRIAL_Q !== 'undefined' && TRIAL_Q[key]; if (p && c && c.lv === 30 && !c.afkSaga && before === 1 && p.trialQ[key] === 2 && !p.classicMode && !store(p).w60) claim60('trial'); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('trialQComplete = window.trialQComplete'); } catch (e) {}
   }
   // 擊殺計數
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(11610);try{
       var m = mapState && mapState.mobs ? mapState.mobs[idx] : null, was = m && !m._dead, r = oKill.apply(this, arguments);
       try { var p = P(), q = p && p.afkNovQ; if (q && q.st === 1 && was && m._dead && m.race !== '建築' && q.kills < KILLS) { q.kills++; if (q.kills === KILLS) sys('<span class="text-emerald-300">新手任務：已經打倒 ' + KILLS + ' 隻怪物，回說話之島找' + NPC_N + '。</span>'); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 等級超過：不能裝、裝著的卸下
-  var tooHigh = function (p, d) { return !!(d && d.afkQuestWpn && (p.lv || 1) > d.afkQuestWpn); };
+  var tooHigh = function (p, d) {var __pi=__P.e(11611);try{ return !!(d && d.afkQuestWpn && (p.lv || 1) > d.afkQuestWpn); }finally{__P.x(__pi)}};
   if (typeof W.equipItem === 'function') {
     var oEq = W.equipItem;
-    W.equipItem = function (item) {
+    W.equipItem = function (item) {var __pi=__P.e(11612);try{
       var p = P(), d = item && DB.items[item.id];
       if (p && tooHigh(p, d)) { sys('<span class="text-amber-300">「' + esc(d.n) + '」限 Lv' + d.afkQuestWpn + ' 以下才能裝備。</span>'); return; }
       return oEq.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('equipItem = window.equipItem'); } catch (e) {}
   }
   var lastCheck = 0;
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(11614);try{
       var r = oTick.apply(this, arguments);
       try {
         var t = (typeof state !== 'undefined' && state.ticks) || 0; if (t - lastCheck < 50 && t >= lastCheck) return r; lastCheck = t;
         var p = P(); if (!p || !p.eq) return r;
-        ['wpn', 'offwpn'].forEach(function (k) { var e = p.eq[k], d = e && DB.items[e.id]; if (tooHigh(p, d) && typeof unequipItem === 'function') { unequipItem(k); sys('<span class="text-amber-300">等級超過 Lv' + d.afkQuestWpn + '，「' + esc(d.n) + '」已經卸下。</span>'); } });
+        ['wpn', 'offwpn'].forEach(function (k) {var __pi=__P.e(11613);try{ var e = p.eq[k], d = e && DB.items[e.id]; if (tooHigh(p, d) && typeof unequipItem === 'function') { unequipItem(k); sys('<span class="text-amber-300">等級超過 Lv' + d.afkQuestWpn + '，「' + esc(d.n) + '」已經卸下。</span>'); } }finally{__P.x(__pi)}});
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
@@ -143,11 +143,11 @@
     var def = { id: NPC_ID, n: NPC_N, title: '新手任務', type: 'quest', classicHide: true, d: '在說話之島照顧剛出發的冒險者。發新手任務，也替完成職業試煉的人準備任務武器。' };
     if (L && L.addNpc) L.addNpc(TOWN, def, null, null); else if (DB.towns[TOWN]) DB.towns[TOWN].npcs.push(def);
   } catch (e) {}
-  var render = function (div) {
+  var render = function (div) {var __pi=__P.e(11619);try{
     var p = P(); if (!p || !div) return;
     var q = store(p), w40 = DB.items[idOf(40, QC(p))], w60 = DB.items[idOf(60, QC(p))], H = W.__afkHunter, badges = H && H.store ? (H.store(p).badges || 0) : 0;
-    var box = function (title, body) { return '<div style="margin:10px 0;padding:10px 12px;border:1px solid #6b4e36;border-radius:6px;background:rgba(40,39,48,.6)"><div style="font-weight:bold;color:#e7d2a7;margin-bottom:6px">' + title + '</div>' + body + '</div>'; };
-    var btn = function (act, label, ok) { return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-nq="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; };
+    var box = function (title, body) {var __pi=__P.e(11615);try{ return '<div style="margin:10px 0;padding:10px 12px;border:1px solid #6b4e36;border-radius:6px;background:rgba(40,39,48,.6)"><div style="font-weight:bold;color:#e7d2a7;margin-bottom:6px">' + title + '</div>' + body + '</div>'; }finally{__P.x(__pi)}};
+    var btn = function (act, label, ok) {var __pi=__P.e(11616);try{ return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-nq="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; }finally{__P.x(__pi)}};
     if (p.classicMode) { div.innerHTML = '<div class="p-4 text-slate-300">' + NPC_N + '：經典模式不開放。</div>'; return; }
     var h = '<div class="p-4 text-slate-300 leading-relaxed" id="afk-novq">';
     var s1 = '獎勵：<b class="text-emerald-300">' + esc(w40 ? w40.n : '') + ' +' + EN + '</b>（Lv40 以下用、不能強化）。';
@@ -161,15 +161,15 @@
     else s2 += '<div class="mt-2" style="display:flex;gap:8px;flex-wrap:wrap">' + btn('trial', '完成 30 級職業試煉的獎勵', trial30(p)) + btn('badge', '用 ' + BADGE_COST + ' 枚狩獵徽章換（有 ' + badges + ' 枚）', badges >= BADGE_COST) + '</div>';
     h += box('⚔️ 任務武器', s2) + '</div>';
     div.innerHTML = h;
-    div.querySelectorAll('[data-afk-nq]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-afk-nq'); if (a === 'accept') accept(); else if (a === 'done') complete(); else claim60(a); render(div); }; });
-  };
+    div.querySelectorAll('[data-afk-nq]').forEach(function (b) {var __pi=__P.e(11618);try{ b.onclick = function () {var __pi=__P.e(11617);try{ var a = b.getAttribute('data-afk-nq'); if (a === 'accept') accept(); else if (a === 'done') complete(); else claim60(a); render(div); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(11620);try{
       var r = oNpc.apply(this, arguments);
       try { if (npcId === NPC_ID) render(document.getElementById('interaction-content')); } catch (e) { console.warn('[AFK-questweapon]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkQuestWeapon = { NPC_ID: NPC_ID, KILLS: KILLS, ACCEPT_MAX: ACCEPT_MAX, EN: EN, BADGE_COST: BADGE_COST, idOf: idOf, store: store, accept: accept, complete: complete, claim60: claim60, render: render };
-})();
+}finally{__P.x(__pi)}})();

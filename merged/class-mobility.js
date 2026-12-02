@@ -1,7 +1,7 @@
-'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
 // 11-30 Ping：位移技能（測試版）。只有玩家本人；替換各流派的一招。
 // 自由走動：有位移效果；舊版次元（固定站位）：用換算效果。傷害沿用被替換那一招。
-(function(W){
+(function(W){var __pi=__P.e(18107);try{
  const C=W.LineageClassCore,CC=W.LineageClassCombat;if(!C||!CC||CC.__mobility)return;
  const N=v=>Number(v)||0,now=()=>performance.now()/1000;
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
@@ -64,17 +64,17 @@
  const CLS={'騎士':'knight','王族':'royal','妖精':'elf','法師':'mage','黑暗妖精':'dark','戰士':'warrior','龍騎士':'dragon','幻術士':'illusion'};
  const pureHit=s=>s.type==='法術'&&s.plan.ops.length&&s.plan.ops.every(o=>o.kind==='hit'||o.kind==='require')&&s.plan.ops.some(o=>o.kind==='hit');
  // 挑要替換的兩招
- function pick(t){
+ function pick(t){var __pi=__P.e(18086);try{
   const list=t.skills;if(t.requiresFusionTransfer){
    const a=list.find(s=>s.stage===1&&s.type==='法術'&&/擊$/.test(s.name)&&pureHit(s)&&!s.plan.ops.some(o=>o.kind==='require'));
    const b=list.find(s=>/合源突襲$/.test(s.name));return [a,b];}
   const free=list.filter(s=>pureHit(s)&&!s.plan.ops.some(o=>o.kind==='require'));
   const a=free.find(s=>s.stage===1)||free[0]||null;
   const b=free.filter(s=>s!==a).sort((x,y)=>y.stage-x.stage)[0]||null;return [a,b];
- }
+ }finally{__P.x(__pi)}}
  const MOB=new Map(),report=[];
  // 11-30 Ping：先只開給測試裝置（帶測試口令），一般玩家看到的還是原本的招
- function apply(){if(MOB.size)return;
+ function apply(){var __pi=__P.e(18087);try{if(MOB.size)return;
  for(const t of C.D.trees){
   const key=t.base||CLS[t.cls];const d=DEF[key];if(!d)continue;
   const [sa,sb]=pick(t);
@@ -92,41 +92,41 @@
  }
  requestAnimationFrame(tick);
  try{W.LineageClassUI?.refresh?.();}catch(e){}
- }
+ }finally{__P.x(__pi)}}
  apply();   // 12-02 Ping：正式推出給所有玩家
  // ---------- 自由走動位置工具 ----------
  const G=()=>W.GiranCombat,F=()=>G()?.field;
- function freeMode(){try{const g=G();return !!(g&&g.inWorld()&&g.field?.ready?.());}catch(e){return false;}}
+ function freeMode(){var __pi=__P.e(18088);try{try{const g=G();return !!(g&&g.inWorld()&&g.field?.ready?.());}catch(e){return false;}}finally{__P.x(__pi)}}
  let floorRef=null,floorSet=null;
- function floor(f){if(floorRef!==f.board.floor){floorRef=f.board.floor;floorSet=new Set(floorRef.map(([x,y])=>x*131072+y));}return floorSet;}
- function standable(f,actor,x,y){return floor(f).has(x*131072+y)&&!f.board.occupied(actor,x,y);}
- function stepOk(f,actor,x,y,h){const w=f.terrain.world,[dx,dy]=DIRS[h],nx=x+dx,ny=y+dy;return w.canStep(x,y,h)&&w.canStep(nx,ny,(h+4)%8)&&!f.board.occupied(actor,nx,ny);}
- function place(f,actor,x,y,face){actor.x=actor.fx=x;actor.y=actor.fy=y;actor.step=null;actor.path=[];actor.progress=0;actor.goalX=actor.goalY=undefined;if(face>=0)actor.heading=face;}
- function seeable(f,a,b){try{return W.GiranGeometry?W.GiranGeometry.visible(f.terrain.world,a,b,false):true;}catch(e){return true;}}
+ function floor(f){var __pi=__P.e(18089);try{if(floorRef!==f.board.floor){floorRef=f.board.floor;floorSet=new Set(floorRef.map(([x,y])=>x*131072+y));}return floorSet;}finally{__P.x(__pi)}}
+ function standable(f,actor,x,y){var __pi=__P.e(18090);try{return floor(f).has(x*131072+y)&&!f.board.occupied(actor,x,y);}finally{__P.x(__pi)}}
+ function stepOk(f,actor,x,y,h){var __pi=__P.e(18091);try{const w=f.terrain.world,[dx,dy]=DIRS[h],nx=x+dx,ny=y+dy;return w.canStep(x,y,h)&&w.canStep(nx,ny,(h+4)%8)&&!f.board.occupied(actor,nx,ny);}finally{__P.x(__pi)}}
+ function place(f,actor,x,y,face){var __pi=__P.e(18092);try{actor.x=actor.fx=x;actor.y=actor.fy=y;actor.step=null;actor.path=[];actor.progress=0;actor.goalX=actor.goalY=undefined;if(face>=0)actor.heading=face;}finally{__P.x(__pi)}}
+ function seeable(f,a,b){var __pi=__P.e(18093);try{try{return W.GiranGeometry?W.GiranGeometry.visible(f.terrain.world,a,b,false):true;}catch(e){return true;}}finally{__P.x(__pi)}}
  // 從 actor 朝 (tx,ty) 一格一格走，最多 n 格，停在距離 stop 的地方
- function slide(f,actor,tx,ty,n,stop){let x=actor.x,y=actor.y,k=0;while(k<n&&Math.max(Math.abs(tx-x),Math.abs(ty-y))>stop){const h=hd(tx-x,ty-y);if(h<0||!stepOk(f,actor,x,y,h))break;x+=DIRS[h][0];y+=DIRS[h][1];k++;}return [x,y,k];}
- function leaderMove(f,x,y,face){const L=f.leader;if(!L)return false;try{f.cancel?.();}catch(e){}place(f,L,x,y,face);try{player._faceD=face;}catch(e){}return true;}
- function bestCell(f,actor,from,n,score){let best=null,bs=-1e9;for(const [x,y] of f.board.floor){if(Math.max(Math.abs(x-from.x),Math.abs(y-from.y))>n)continue;if(!standable(f,actor,x,y))continue;const s=score(x,y);if(s>bs){bs=s;best=[x,y];}}return best;}
- const tip=m=>{try{if(typeof logSys==='function')logSys('<span class="text-amber-300">'+m+'</span>');}catch(e){}};
+ function slide(f,actor,tx,ty,n,stop){var __pi=__P.e(18094);try{let x=actor.x,y=actor.y,k=0;while(k<n&&Math.max(Math.abs(tx-x),Math.abs(ty-y))>stop){const h=hd(tx-x,ty-y);if(h<0||!stepOk(f,actor,x,y,h))break;x+=DIRS[h][0];y+=DIRS[h][1];k++;}return [x,y,k];}finally{__P.x(__pi)}}
+ function leaderMove(f,x,y,face){var __pi=__P.e(18095);try{const L=f.leader;if(!L)return false;try{f.cancel?.();}catch(e){}place(f,L,x,y,face);try{player._faceD=face;}catch(e){}return true;}finally{__P.x(__pi)}}
+ function bestCell(f,actor,from,n,score){var __pi=__P.e(18096);try{let best=null,bs=-1e9;for(const [x,y] of f.board.floor){if(Math.max(Math.abs(x-from.x),Math.abs(y-from.y))>n)continue;if(!standable(f,actor,x,y))continue;const s=score(x,y);if(s>bs){bs=s;best=[x,y];}}return best;}finally{__P.x(__pi)}}
+ const tip=m=>{var __pi=__P.e(18097);try{try{if(typeof logSys==='function')logSys('<span class="text-amber-300">'+m+'</span>');}catch(e){}}finally{__P.x(__pi)}};
  // ---------- 減速（只影響自由走動的移動） ----------
  const slowed=new Map();   // actor -> {until,ratio,prog,step}
  const zones=[];
- function slowActor(a,ratio,sec){if(!a)return;const z=slowed.get(a);slowed.set(a,{until:Math.max(z?.until||0,now()+sec),ratio:Math.max(z&&z.until>now()?z.ratio:0,ratio),prog:a.progress,step:a.step});}
- function tick(){
+ function slowActor(a,ratio,sec){var __pi=__P.e(18098);try{if(!a)return;const z=slowed.get(a);slowed.set(a,{until:Math.max(z?.until||0,now()+sec),ratio:Math.max(z&&z.until>now()?z.ratio:0,ratio),prog:a.progress,step:a.step});}finally{__P.x(__pi)}}
+ function tick(){var __pi=__P.e(18099);try{
   const t=now();
   for(const z of zones.slice()){if(t>z.until){zones.splice(zones.indexOf(z),1);continue;}const f=F();if(!f||f!==z.field)continue;for(const m of mapState.mobs||[]){if(!m||m.curHp<=0||m._dead)continue;const a=G().point(m);if(a&&Math.max(Math.abs(a.x-z.x),Math.abs(a.y-z.y))<=1)slowActor(a,z.ratio,.6);}}
   for(const [a,z] of slowed){if(t>z.until){slowed.delete(a);continue;}
    if(a.step&&a.step===z.step&&a.progress>z.prog&&a.progress<1){const d=a.progress-z.prog;a.progress-=d*z.ratio;const tr=a.progress-.035*Math.sin(4*Math.PI*a.progress);a.fx=a.x+(a.step[0]-a.x)*tr;a.fy=a.y+(a.step[1]-a.y)*tr;}
    z.prog=a.progress;z.step=a.step;}
   requestAnimationFrame(tick);
- }
+ }finally{__P.x(__pi)}}
  // 衝刺（號令衝鋒）：自由走動的移動速度暫時加成
  let sprintUntil=0,sprintPct=0;
  // 自由走動的移動速度函式在本檔之後才載入，所以第一次用到時才包
- function wrapSpeed(){const base=W.GiranMoveSpeed;if(typeof base!=='function'||base.__sprint)return;const w=function(who){const v=base.apply(this,arguments);if(now()<sprintUntil&&who&&(who===player||player?.allies?.includes(who)))return Math.min(150,v+sprintPct);return v;};w.__sprint=true;W.GiranMoveSpeed=w;}
+ function wrapSpeed(){var __pi=__P.e(18101);try{const base=W.GiranMoveSpeed;if(typeof base!=='function'||base.__sprint)return;const w=function(who){var __pi=__P.e(18100);try{const v=base.apply(this,arguments);if(now()<sprintUntil&&who&&(who===player||player?.allies?.includes(who)))return Math.min(150,v+sprintPct);return v;}finally{__P.x(__pi)}};w.__sprint=true;W.GiranMoveSpeed=w;}finally{__P.x(__pi)}}
  W.addEventListener('load',()=>setTimeout(wrapSpeed,0));
  // ---------- 位移動作（在施放之前做，讓近戰距離成立） ----------
- function before(def,t){
+ function before(def,t){var __pi=__P.e(18102);try{
   const f=F(),L=f?.leader;if(!L||!t)return '';const tp=G().point(t);if(!tp)return '';
   const d=dist(L,tp);
   if(def.act==='dash'){if(d>def.range)return '目標超出 '+def.range+' 格';if(d>1){let [x,y]=slide(f,L,tp.x,tp.y,def.range,1);if(Math.max(Math.abs(tp.x-x),Math.abs(tp.y-y))>1){const c=bestCell(f,L,tp,1,(cx,cy)=>-dist({x:cx,y:cy},L)+(seeable(f,{x:cx,y:cy},tp)?0:-50));if(c)[x,y]=c;}leaderMove(f,x,y,hd(tp.x-x,tp.y-y));}}
@@ -136,8 +136,8 @@
    if(c)leaderMove(f,c[0],c[1],hd(tp.x-c[0],tp.y-c[1]));}
   if(def.act==='pull'&&!t.boss&&d>1){if(d>def.range)return '目標超出 '+def.range+' 格';const [x,y]=slide(f,tp,L.x,L.y,def.range,1);place(f,tp,x,y,hd(L.x-x,L.y-y));}
   return '';
- }
- function after(def,t){
+ }finally{__P.x(__pi)}}
+ function after(def,t){var __pi=__P.e(18103);try{
   const f=F(),L=f?.leader;if(!L)return;const tp=t&&G().point(t);
   if(def.act==='push'||def.push){if(tp&&!t.boss&&t.curHp>0){const h=hd(tp.x-L.x,tp.y-L.y);if(h>=0){let x=tp.x,y=tp.y;for(let k=0;k<(def.push||3);k++){if(!stepOk(f,tp,x,y,h))break;x+=DIRS[h][0];y+=DIRS[h][1];}place(f,tp,x,y,(h+4)%8);}}}
   if(def.act==='leap'){const from=tp||L;const c=bestCell(f,L,L,def.leap,(x,y)=>dist({x,y},from)*10-Math.abs(dist({x,y},L)-def.leap)*3);if(c)leaderMove(f,c[0],c[1],tp?hd(tp.x-c[0],tp.y-c[1]):-1);}
@@ -145,10 +145,10 @@
   if(def.act==='aura'){for(const m of mapState.mobs||[]){if(!m||m.curHp<=0||m._dead)continue;const a=G().point(m);if(a&&dist(a,L)<=def.radius)slowActor(a,def.slow,def.slowSec);}}
   if(def.act==='snare'&&tp&&t.curHp>0)slowActor(tp,def.slow,def.slowSec);
   if(def.act==='zone'&&tp)zones.push({field:f,x:tp.x,y:tp.y,ratio:def.slow,until:now()+def.zoneSec});
- }
- function current(){try{const g=G();if(W.GiranRoam?.manual?.())return GiranRoam.locked();const m=mapState.mobs[mapState.targetIdx];return m&&m.curHp>0&&!m._dead?m:null;}catch(e){return null;}}
+ }finally{__P.x(__pi)}}
+ function current(){var __pi=__P.e(18104);try{try{const g=G();if(W.GiranRoam?.manual?.())return GiranRoam.locked();const m=mapState.mobs[mapState.targetIdx];return m&&m.curHp>0&&!m._dead?m:null;}catch(e){return null;}}finally{__P.x(__pi)}}
  const orig=CC.cast;
- CC.cast=function(id,target,selected,p){
+ CC.cast=function(id,target,selected,p){var __pi=__P.e(18105);try{
   const m=MOB.get(id);if(!m||p&&p!==player)return orig.apply(this,arguments);
   const s=C.skills.get(id);
   if(!freeMode()){s.plan=m.stand;return orig.call(this,id,target,selected);}
@@ -162,7 +162,7 @@
   try{r=orig.call(this,id,t,selected);}finally{s.plan=m.stand;}
   if(r&&r.ok)try{after(m.def,t);}catch(e){console.warn(e);}
   return r;
- };
- const oldCast=W.castSkill;W.castSkill=function(id){if(MOB.has(id))return CC.cast(id).ok;return oldCast.apply(this,arguments);};
+ }finally{__P.x(__pi)}};
+ const oldCast=W.castSkill;W.castSkill=function(id){var __pi=__P.e(18106);try{if(MOB.has(id))return CC.cast(id).ok;return oldCast.apply(this,arguments);}finally{__P.x(__pi)}};
  CC.__mobility={report,MOB,freeMode};
-})(window);
+}finally{__P.x(__pi)}})(window);

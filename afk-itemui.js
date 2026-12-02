@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-itemui.js — 物品資訊窗點外面就關＋特殊物品固定淡光（玩家 2026-10-27：參考舒適版的兩個小改善）
  *
  * ① 點空白關閉：物品資訊窗（#item-modal，含右邊的比較窗）開著時，點到窗外任何地方就關掉。
@@ -9,7 +9,7 @@
  *    這層固定淡光還在，一眼就分得出來，也幾乎不耗效能。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9897);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) {
     T.register({ id: 'clickaway', name: '點窗外關閉物品資訊', desc: '物品資訊／比較窗開著時，點窗外任何地方就關掉', group: '遊戲介面' });
@@ -20,18 +20,18 @@
   // ── ① 點空白關閉 ──
   // 這些地方裡面的點擊不關資訊窗：資訊窗本身、確認／提示對話框、各種浮窗（id 以 -modal／-overlay 結尾或 role=dialog）
   var KEEP = '#item-modal, [role="dialog"], [aria-modal="true"], [id$="-modal"], [id$="-overlay"], .afk-ui-confirm, .afk-ca-overlay, #rp-modal, #afk-hb-modal';
-  var visible = function (el) { return !!(el && !el.classList.contains('hidden') && el.getClientRects().length); };   // fixed 定位的 offsetParent 是 null，改看有沒有畫在畫面上
-  document.addEventListener('pointerdown', function (e) {
+  var visible = function (el) {var __pi=__P.e(9890);try{ return !!(el && !el.classList.contains('hidden') && el.getClientRects().length); }finally{__P.x(__pi)}};   // fixed 定位的 offsetParent 是 null，改看有沒有畫在畫面上
+  document.addEventListener('pointerdown', function (e) {var __pi=__P.e(9891);try{
     if (!on('clickaway')) return;
     var m = document.getElementById('item-modal'); if (!visible(m)) return;
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest(KEEP)) return;
     if (e.button !== undefined && e.button !== 0) return;   // 只認左鍵／觸控
     try { if (typeof W.closeModal === 'function') W.closeModal(); else m.classList.add('hidden'); } catch (err) {}
-  }, true);
+  }finally{__P.x(__pi)}}, true);
 
   // ── ② 固定淡光：直接畫在圖示 <img> 的背景（透明處透出），任何顯示圖示的地方都適用 ──
-  var g = function (c, a) { return 'radial-gradient(circle at 50% 55%,rgba(' + c + ',' + a + ') 0%,rgba(' + c + ',' + (a * 0.4).toFixed(2) + ') 42%,transparent 72%)'; };
+  var g = function (c, a) {var __pi=__P.e(9892);try{ return 'radial-gradient(circle at 50% 55%,rgba(' + c + ',' + a + ') 0%,rgba(' + c + ',' + (a * 0.4).toFixed(2) + ') 42%,transparent 72%)'; }finally{__P.x(__pi)}};
   var RULES = [
     ['relic-glow', g('76,201,240', 0.42)],
     ['legend-glow', g('245,180,60', 0.42)],
@@ -45,14 +45,14 @@
     ['tri-glow', 'radial-gradient(circle at 35% 45%,rgba(250,215,90,.32),transparent 55%),radial-gradient(circle at 65% 45%,rgba(170,110,240,.32),transparent 55%),radial-gradient(circle at 50% 70%,rgba(76,201,240,.28),transparent 60%)'],
     ['sherine-glow-icon', g('110,231,140', 0.38)]
   ];
-  var css = RULES.map(function (r) { return 'body.afk-static-glow img.' + r[0] + '{background-image:' + r[1] + ';border-radius:4px}'; });
-  [['fr', '239,90,60'], ['wa', '70,150,240'], ['wi', '90,210,140'], ['ea', '214,160,80']].forEach(function (x) {
+  var css = RULES.map(function (r) {var __pi=__P.e(9893);try{ return 'body.afk-static-glow img.' + r[0] + '{background-image:' + r[1] + ';border-radius:4px}'; }finally{__P.x(__pi)}});
+  [['fr', '239,90,60'], ['wa', '70,150,240'], ['wi', '90,210,140'], ['ea', '214,160,80']].forEach(function (x) {var __pi=__P.e(9894);try{
     for (var t = 1; t <= 5; t++) css.push('body.afk-static-glow img.attr-glow-' + x[0] + t + '{background-image:' + g(x[1], (0.18 + t * 0.05).toFixed(2)) + ';border-radius:4px}');
-  });
+  }finally{__P.x(__pi)}});
   var st = document.createElement('style'); st.id = 'afk-itemui-css'; st.textContent = css.join('\n');
   var root = document.head || document.documentElement; if (root && root.appendChild) root.appendChild(st);
-  var sync = function () { try { if (document.body) document.body.classList.toggle('afk-static-glow', on('staticglow')); } catch (e) {} };
+  var sync = function () {var __pi=__P.e(9895);try{ try { if (document.body) document.body.classList.toggle('afk-static-glow', on('staticglow')); } catch (e) {} }finally{__P.x(__pi)}};
   if (document.body) sync(); else if (document.addEventListener) document.addEventListener('DOMContentLoaded', sync);
-  if (T && typeof T.set === 'function') { var oSet = T.set; T.set = function () { var r = oSet.apply(this, arguments); sync(); return r; }; }
+  if (T && typeof T.set === 'function') { var oSet = T.set; T.set = function () {var __pi=__P.e(9896);try{ var r = oSet.apply(this, arguments); sync(); return r; }finally{__P.x(__pi)}}; }
   W.AFK_ITEMUI = { sync: sync };
-})();
+}finally{__P.x(__pi)}})();

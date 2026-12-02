@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mapbar.js — 手機「冒險地圖」標題列壓成兩排（純 CSS，不動任何 DOM 與行為）
  *
  * 上游手機版把這列排成三排（實測 390px 寬：標題 28px + 控制 124px ＝ 176px）：
@@ -17,14 +17,14 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-mapbar.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3917);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('mapbar')) return;   // 🎚️ 外掛開關:關掉就回上游三排
 
   // 與 css/style.css 手機版面那條完全一致(改一邊要改兩邊,不一致會出現「桌機被壓」或「手機沒壓到」)
   var MOBILE_MQ = '(max-width: 768px), (max-height: 520px) and (pointer: coarse)';
   var HDR = '#map-view-panel > .panel-header';
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(3915);try{
     if (document.getElementById('afk-mapbar-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-mapbar-style';
@@ -46,17 +46,17 @@
       '}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(3916);try{
     if (!document.querySelector(HDR)) {
       console.warn('[AFK-mapbar] 找不到冒險地圖標題列（上游可能改了結構），壓排停用。');
       return;
     }
     injectCSS();
     console.log('[AFK-mapbar] hooks OK — 手機冒險地圖標題列已壓成兩排。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

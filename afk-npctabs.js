@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-npctabs.js — 多功能 NPC 分頁（玩家 2026-11-01 02:31：「有些 NPC 有多重功能，把每個功能切成分頁。
  *   例如甘特有王的劇情、又有主線劇情、又有職業劇情，分開頁面點選比較好區別」；外掛開關 npctabs，預設開）
  *
@@ -12,16 +12,16 @@
  *   不改任何功能本身，只是藏起來／顯示出來。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12312);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'npctabs', name: 'NPC 多功能分頁', group: '遊戲介面', seal: true,
     desc: '同一個 NPC 有好幾種功能（試煉、劇情、職業劇情、挑戰、合成…）時分成分頁，一次只看一種' });
   if (T && !T.enabled('npctabs')) return;
 
-  var loreName = function (el) {
+  var loreName = function (el) {var __pi=__P.e(12296);try{
     var t = el.querySelector('.alq-title'), s = String((t && t.textContent) || '').replace(/^\s*📜\s*/, '').replace(/^劇情/, '').replace(/[「」]/g, '').trim();
     return s || '劇情';
-  };
+  }finally{__P.x(__pi)}};
   // [選擇器, 鍵, 標籤（字串或函式）]
   var RULES = [
     ['.afk-saga-sec', 'saga', '職業劇情'],
@@ -43,7 +43,7 @@
   var TYPE_LABEL = { quest: '任務', craft: '製作', shop: '商店', relicsmith: '遺物', warehouse: '倉庫' };
   var current = { npc: null, type: null }, chosen = Object.create(null);
 
-  var classify = function (el) {
+  var classify = function (el) {var __pi=__P.e(12297);try{
     if (!el || el.nodeType !== 1 || el.id === 'afk-npctabs') return null;
     if (/-intro$/.test(el.id || '') || (el.classList.contains('afk-ax') && !el.id && el.querySelector && !el.querySelector('button,.alq'))) return { pin: true };
     for (var i = 0; i < RULES.length; i++) {
@@ -54,15 +54,15 @@
       }
     }
     return null;
-  };
-  var coreLabel = function (els) {
+  }finally{__P.x(__pi)}};
+  var coreLabel = function (els) {var __pi=__P.e(12298);try{
     var txt = els.map(function (e) { return e.textContent || ''; }).join(' ').slice(0, 200);
     if (/試煉/.test(txt)) return '試煉';
     return TYPE_LABEL[current.type] || '主要功能';
-  };
+  }finally{__P.x(__pi)}};
 
   var CSS_ID = 'afk-npctabs-css';
-  var css = function () {
+  var css = function () {var __pi=__P.e(12299);try{
     if (document.getElementById(CSS_ID)) return;
     var st = document.createElement('style'); st.id = CSS_ID;
     var B = '#interaction-content #afk-npctabs button.nt';   // 遊戲的按鈕樣式選擇器比較強，提高權重並加 !important
@@ -74,64 +74,64 @@
       + B + '.on{background:linear-gradient(180deg,#8a5f32,#4a3220)!important;border-color:#e0ad62!important;color:#fff4d6!important;box-shadow:0 0 0 1px #e0ad62 inset,0 0 10px rgba(224,173,98,.45)!important}'
       + '@media (max-width:640px){' + B + '{padding:6px 10px!important;font-size:14px!important}}';
     document.head.appendChild(st);
-  };
+  }finally{__P.x(__pi)}};
 
   var applying = false, obs = null, box = null;
-  var show = function (el, on) {
+  var show = function (el, on) {var __pi=__P.e(12300);try{
     if (on) { if (el.getAttribute('data-afk-nthid')) { el.style.display = el.getAttribute('data-afk-ntdisp') === '-' ? '' : el.getAttribute('data-afk-ntdisp'); el.removeAttribute('data-afk-nthid'); el.removeAttribute('data-afk-ntdisp'); } }
     else if (!el.getAttribute('data-afk-nthid')) { el.setAttribute('data-afk-ntdisp', el.style.display || '-'); el.setAttribute('data-afk-nthid', '1'); el.style.display = 'none'; }
-  };
-  var apply = function () {
+  }finally{__P.x(__pi)}};
+  var apply = function () {var __pi=__P.e(12308);try{
     var c = box || document.getElementById('interaction-content'); if (!c) return;
     applying = true; if (obs) obs.disconnect();
     try {
       var old = c.querySelector(':scope > #afk-npctabs'); if (old) old.remove();
       var kids = Array.prototype.slice.call(c.children), core = [], tabs = [], firstNonPin = null;
-      kids.forEach(function (el) {
+      kids.forEach(function (el) {var __pi=__P.e(12301);try{
         var k = classify(el);
         if (k && k.pin) return;
         if (!firstNonPin) firstNonPin = el;
         if (k) tabs.push({ key: k.key, label: k.label, els: [el] });
         else core.push(el);
-      });
-      var coreHas = core.some(function (e) { return (e.textContent || '').trim() || e.querySelector('img,button,input'); });
+      }finally{__P.x(__pi)}});
+      var coreHas = core.some(function (e) {var __pi=__P.e(12302);try{ return (e.textContent || '').trim() || e.querySelector('img,button,input'); }finally{__P.x(__pi)}});
       if (coreHas) tabs.unshift({ key: 'core', label: coreLabel(core), els: core });
       else { var pk = PRIMARY[current.type], pi = -1; tabs.forEach(function (t, i) { if (pi < 0 && t.key === pk) pi = i; }); if (pi > 0) tabs.unshift(tabs.splice(pi, 1)[0]); }
       if (tabs.length < 2) { kids.forEach(function (el) { show(el, true); }); return; }
       css();
-      var want = chosen[current.npc] && tabs.some(function (t) { return t.key === chosen[current.npc]; }) ? chosen[current.npc] : tabs[0].key;
-      tabs.forEach(function (t) { t.els.forEach(function (el) { show(el, t.key === want); }); });
+      var want = chosen[current.npc] && tabs.some(function (t) {var __pi=__P.e(12303);try{ return t.key === chosen[current.npc]; }finally{__P.x(__pi)}}) ? chosen[current.npc] : tabs[0].key;
+      tabs.forEach(function (t) {var __pi=__P.e(12304);try{ t.els.forEach(function (el) { show(el, t.key === want); }); }finally{__P.x(__pi)}});
       var bar = document.createElement('div'); bar.id = 'afk-npctabs';
-      bar.innerHTML = tabs.map(function (t) { return '<button type="button" class="nt' + (t.key === want ? ' on' : '') + '" data-nt="' + String(t.key).replace(/"/g, '&quot;') + '">' + String(t.label).replace(/[&<>]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]; }) + '</button>'; }).join('');
-      bar.addEventListener('click', function (ev) {
+      bar.innerHTML = tabs.map(function (t) {var __pi=__P.e(12306);try{ return '<button type="button" class="nt' + (t.key === want ? ' on' : '') + '" data-nt="' + String(t.key).replace(/"/g, '&quot;') + '">' + String(t.label).replace(/[&<>]/g, function (x) {var __pi=__P.e(12305);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]; }finally{__P.x(__pi)}}) + '</button>'; }finally{__P.x(__pi)}}).join('');
+      bar.addEventListener('click', function (ev) {var __pi=__P.e(12307);try{
         var b = ev.target.closest('[data-nt]'); if (!b) return;
         chosen[current.npc] = b.getAttribute('data-nt');
         apply();
         try { c.scrollTop = 0; } catch (e) {}
-      });
+      }finally{__P.x(__pi)}});
       c.insertBefore(bar, firstNonPin || c.firstChild);
     } catch (e) { console.warn('[AFK-npctabs]', e); }
     finally { applying = false; if (obs) obs.observe(c, { childList: true }); }
-  };
+  }finally{__P.x(__pi)}};
   var queued = false;
-  var schedule = function () { if (queued || applying) return; queued = true; Promise.resolve().then(function () { queued = false; apply(); }); };
+  var schedule = function () {var __pi=__P.e(12309);try{ if (queued || applying) return; queued = true; Promise.resolve().then(function () { queued = false; apply(); }); }finally{__P.x(__pi)}};
 
-  var init = function () {
+  var init = function () {var __pi=__P.e(12310);try{
     box = document.getElementById('interaction-content'); if (!box || typeof MutationObserver === 'undefined') return;
     obs = new MutationObserver(function () { if (!applying) schedule(); });
     obs.observe(box, { childList: true });
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId, townId) {
+    W.interactNPC = function (npcId, townId) {var __pi=__P.e(12311);try{
       current.npc = npcId;
       try { var t = DB.towns[townId || (typeof mapState !== 'undefined' && mapState.current)]; var n = t && (t.npcs || []).find(function (x) { return x.id === npcId; }); current.type = n ? n.type : null; } catch (e) { current.type = null; }
       var r = oNpc.apply(this, arguments);
       schedule();
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('interactNPC = window.interactNPC'); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   W.__afkNpcTabs = { apply: apply, chosen: chosen, current: current, RULES: RULES };
-})();
+}finally{__P.x(__pi)}})();

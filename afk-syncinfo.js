@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-syncinfo.js — 首頁顯示「原作者 + 加掛版版本號」
  *
  * 本專案自 2026-07 起獨立維護、不再跟進原作者版本;首頁(#main-menu)保留
@@ -10,23 +10,23 @@
  * 掛接:在 index.html 的 </body> 前加一行 <script src="afk-syncinfo.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7032);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('skin')) return;   // 🎚️ 外掛開關:與 afk-skin 共用「首頁外掛入口/資訊」一顆開關(都是純首頁視覺)
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(7027);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
+  }finally{__P.x(__pi)}}
 
   // 最後更新時間顯示：優先用 version.json 的 buildAt(完整「YYYY-MM-DD HH:MM」台灣時間)；
   //   舊版 version.json 無 buildAt 時退回 build(「MMDD-HHMM」)格式化成「MM/DD HH:MM」(無年份)。
-  function fmtUpdTime(buildAt, build) {
+  function fmtUpdTime(buildAt, build) {var __pi=__P.e(7028);try{
     if (buildAt && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(buildAt)) return buildAt;
     var m = /^(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(build || '');
     return m ? (m[1] + '/' + m[2] + ' ' + m[3] + ':' + m[4]) : '';
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(7029);try{
     if (document.getElementById('afk-syncinfo-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-syncinfo-style';
@@ -40,9 +40,9 @@
       '.afk-si-name{font-weight:bold;background:linear-gradient(90deg,#f472b6,#fb923c,#fde047,#34d399,#22d3ee,#a78bfa,#f472b6);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:afk-si-flow 6s linear infinite;}' +
       '@keyframes afk-si-flow{to{background-position:220% 0;}}';
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(7031);try{
     var menu = document.getElementById('main-menu');
     if (!menu) { console.warn('[AFK-syncinfo] 找不到 #main-menu,原作者/最後同步資訊不顯示。'); return; }
     if (document.getElementById('afk-syncinfo')) return;
@@ -75,13 +75,13 @@
     if (!/^https?:$/.test(location.protocol)) return;
     fetch('version.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
+      .then(function (j) {var __pi=__P.e(7030);try{
         if (!j) return;
         var t = fmtUpdTime(j.upstreamAt || j.buildAt, j.build);
         if (t) { updEl.innerHTML = '最後同步原版 ' + t; updRow.style.display = ''; }
-      })
+      }finally{__P.x(__pi)}})
       .catch(function () { /* 讀不到就只顯示版本 */ });
-  }
+  }finally{__P.x(__pi)}}
 
   ready(init);
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-fishing.js — 🐟 海音深海獵場（捕魚機；玩家 2026-11-05；外掛開關 fishing，預設開；經典模式沒有）
  *
  *   遊戲廳裡的一台捕魚機。用遊戲裡現有的天堂水中怪物圖當魚（assets/anim/<怪物名>/idle_n、death_n）。
@@ -15,18 +15,18 @@
  *   效能：canvas 一張畫完、最多 100 條魚／你的子彈 60 顆＋NPC 子彈 40 顆、30 幀；視窗關掉、縮小、切到別的畫面就停。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13232);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'fishing', name: '海音深海獵場（捕魚機）', group: '遊戲內容', def: true, seal: true,
     desc: '遊戲廳裡的捕魚機：用金幣、龍之鑽石或血龍鑽射天堂的水中怪物，有特殊武器、Boss（法利昂、幽靈船長、海賊王德雷克）與 JP 轉盤' });
   var on = function () { return !T || T.enabled('fishing'); };
   var NAME = '海音深海獵場';
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(13143);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var el = function (id) { return document.getElementById(id); };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var fmt = function (n) { return Number(n || 0).toLocaleString(); };
-  var fmtS = function (n) { n = Number(n || 0); if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '億'; if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '萬'; return n.toLocaleString(); };
-  var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  var esc = function (x) {var __pi=__P.e(13145);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(13144);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var fmt = function (n) {var __pi=__P.e(13146);try{ return Number(n || 0).toLocaleString(); }finally{__P.x(__pi)}};
+  var fmtS = function (n) {var __pi=__P.e(13147);try{ n = Number(n || 0); if (n >= 1e8) return (Math.floor(n / 1e7) / 10) + '億'; if (n >= 1e4) return (Math.floor(n / 1e3) / 10) + '萬'; return n.toLocaleString(); }finally{__P.x(__pi)}};
+  var LS = function (k, v) {var __pi=__P.e(13148);try{ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }finally{__P.x(__pi)}};
   var G = function () { return W.__afkGameHall; };
 
   // ════════════════ 數值 ════════════════
@@ -62,22 +62,22 @@
     { id: 'drake', n: '沉沒的海賊王 德雷克', img: '沉沒的海賊王 德雷克', fr: 12, df: 12, m: [25, 50], sz: 160, sp: 20, boss: 480, glow: '#34d399' },
     { id: 'fafu', n: '水龍 法利昂', img: '法利昂', fr: 16, df: 27, m: [40, 60], sz: 250, sp: 16, boss: 900, glow: '#38bdf8', jp: true }
   ];
-  var FBY = {}; FISH.forEach(function (f) { FBY[f.id] = f; f.avg = (f.m[0] + f.m[1]) / 2; });
+  var FBY = {}; FISH.forEach(function (f) {var __pi=__P.e(13149);try{ FBY[f.id] = f; f.avg = (f.m[0] + f.m[1]) / 2; }finally{__P.x(__pi)}});
   var NORMAL = FISH.filter(function (f) { return !f.boss; }), NW = NORMAL.reduce(function (a, f) { return a + f.w; }, 0);
   var LASER_N = 6, DRILL_N = 8, BOMB_R = 110, BOLT_MAX = 8;
 
   // ════════════════ 圖 ════════════════
   var imgCache = {};
-  function frameUrl(f, kind, i) { return 'assets/anim/' + encodeURIComponent(f.img) + '/' + (f.sub || '') + kind + '_' + i + (i === 0 ? '.png' : '.webp'); }
-  function getImg(url) {
+  function frameUrl(f, kind, i) {var __pi=__P.e(13150);try{ return 'assets/anim/' + encodeURIComponent(f.img) + '/' + (f.sub || '') + kind + '_' + i + (i === 0 ? '.png' : '.webp'); }finally{__P.x(__pi)}}
+  function getImg(url) {var __pi=__P.e(13151);try{
     var o = imgCache[url]; if (o) return o;
     o = imgCache[url] = { im: new Image(), ok: false, bb: null };
     o.im.onload = function () { o.ok = true; }; o.im.src = url;
     return o;
-  }
+  }finally{__P.x(__pi)}}
   // 不透明像素的範圍（讓不同怪物在畫面上大小一致）；file:// 讀不到就用整張圖
   var bbCache = {};
-  function bbox(f) {
+  function bbox(f) {var __pi=__P.e(13152);try{
     var k = f.img + (f.sub || ''); if (bbCache[k]) return bbCache[k];
     var o = getImg(frameUrl(f, 'idle', 0)); if (!o.ok) return null;
     var w = o.im.naturalWidth, h = o.im.naturalHeight, b = { x: 0, y: 0, w: w, h: h };
@@ -88,45 +88,45 @@
       if (x1 > x0 && y1 > y0) b = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     } catch (e) {}
     return (bbCache[k] = b);
-  }
+  }finally{__P.x(__pi)}}
   var tintCache = {};
-  function tinted(f, o, key) {
+  function tinted(f, o, key) {var __pi=__P.e(13153);try{
     if (!f.tint) return o.im;
     var t = tintCache[key]; if (t) return t;
     var c = document.createElement('canvas'); c.width = o.im.naturalWidth; c.height = o.im.naturalHeight;
     var x = c.getContext('2d'); x.drawImage(o.im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = f.tint; x.fillRect(0, 0, c.width, c.height);
     return (tintCache[key] = c);
-  }
-  function preload() { FISH.forEach(function (f) { for (var i = 0; i < f.fr; i++) getImg(frameUrl(f, 'idle', i)); }); }
+  }finally{__P.x(__pi)}}
+  function preload() {var __pi=__P.e(13155);try{ FISH.forEach(function (f) {var __pi=__P.e(13154);try{ for (var i = 0; i < f.fr; i++) getImg(frameUrl(f, 'idle', i)); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
   // ════════════════ 狀態 ════════════════
   var VW = 800, VH = 500;
   var st = null;
-  function newState() {
-    return { fish: [], bullets: [], fx: [], npc: [{ x: 110, top: 0, n: '阿德' }, { x: 255, top: 0, n: '茉莉' }, { x: 545, top: 0, n: '老彼得' }, { x: 690, top: 0, n: '小翠' }, { x: 110, top: 1, n: '海音漁夫 卡洛' }, { x: 300, top: 1, n: '漁家女 蓮' }, { x: 500, top: 1, n: '老船長 葛雷' }, { x: 690, top: 1, n: '學徒 小奇' }].map(function (n) { n.ang = n.top ? Math.PI / 2 : -Math.PI / 2; n.cd = Math.random() * 1500; return n; }), t: 0, nextSpawn: 0, nextWave: 60000,
+  function newState() {var __pi=__P.e(13157);try{
+    return { fish: [], bullets: [], fx: [], npc: [{ x: 110, top: 0, n: '阿德' }, { x: 255, top: 0, n: '茉莉' }, { x: 545, top: 0, n: '老彼得' }, { x: 690, top: 0, n: '小翠' }, { x: 110, top: 1, n: '海音漁夫 卡洛' }, { x: 300, top: 1, n: '漁家女 蓮' }, { x: 500, top: 1, n: '老船長 葛雷' }, { x: 690, top: 1, n: '學徒 小奇' }].map(function (n) {var __pi=__P.e(13156);try{ n.ang = n.top ? Math.PI / 2 : -Math.PI / 2; n.cd = Math.random() * 1500; return n; }finally{__P.x(__pi)}}), t: 0, nextSpawn: 0, nextWave: 60000,
       boss: { ghost: 120000, drake: 300000, fafu: 600000 }, aim: -Math.PI / 2, firing: false, lastShot: 0, auto: false, lock: null, lockMode: false,
       lv: 0, cur: 'gold', won: 0, spent: 0, uid: 1, wheel: null, weapon: null, msg: '', dirty: 0 };
-  }
-  function hall() { var g = G(); return g && g.hallData ? g.hallData() : null; }
-  function balance(cur) { var g = G(); return g ? g.balance(cur) : 0; }
+  }finally{__P.x(__pi)}}
+  function hall() {var __pi=__P.e(13158);try{ var g = G(); return g && g.hallData ? g.hallData() : null; }finally{__P.x(__pi)}}
+  function balance(cur) {var __pi=__P.e(13159);try{ var g = G(); return g ? g.balance(cur) : 0; }finally{__P.x(__pi)}}
   function bet() { return LEVELS[st.cur][st.lv]; }
-  function jpGet(cur) {
+  function jpGet(cur) {var __pi=__P.e(13160);try{
     if (cur === 'dia') { var v = Number(LS('afk_fish_jp_dia')); return v > 0 ? v : JP_SEED.dia * 100; }
     var d = hall(); if (!d) return JP_SEED[cur] * 100; d.fjp = d.fjp || {}; return d.fjp[cur] > 0 ? d.fjp[cur] : JP_SEED[cur] * 100;
-  }
-  function jpSet(cur, v) { if (cur === 'dia') LS('afk_fish_jp_dia', String(Math.floor(v))); else { var d = hall(); if (d) { d.fjp = d.fjp || {}; d.fjp[cur] = Math.floor(v); } } }
-  function weapons() { var d = hall(); if (!d) return []; if (!Array.isArray(d.fishW)) d.fishW = []; return d.fishW; }
+  }finally{__P.x(__pi)}}
+  function jpSet(cur, v) {var __pi=__P.e(13161);try{ if (cur === 'dia') LS('afk_fish_jp_dia', String(Math.floor(v))); else { var d = hall(); if (d) { d.fjp = d.fjp || {}; d.fjp[cur] = Math.floor(v); } } }finally{__P.x(__pi)}}
+  function weapons() {var __pi=__P.e(13162);try{ var d = hall(); if (!d) return []; if (!Array.isArray(d.fishW)) d.fishW = []; return d.fishW; }finally{__P.x(__pi)}}
   var saveT = 0;
-  function markSave(now) { st.dirty = 1; if (!saveT) saveT = setTimeout(flushSave, 2000); if (now) flushSave(); }
-  function flushSave() { if (saveT) { clearTimeout(saveT); saveT = 0; } if (st && st.dirty) { st.dirty = 0; var g = G(); if (g) g.safeSave(); } }
-  function pay(cur, amount100, multX) {   // 入帳（1/100 單位，零頭累積）
+  function markSave(now) {var __pi=__P.e(13163);try{ st.dirty = 1; if (!saveT) saveT = setTimeout(flushSave, 2000); if (now) flushSave(); }finally{__P.x(__pi)}}
+  function flushSave() {var __pi=__P.e(13164);try{ if (saveT) { clearTimeout(saveT); saveT = 0; } if (st && st.dirty) { st.dirty = 0; var g = G(); if (g) g.safeSave(); } }finally{__P.x(__pi)}}
+  function pay(cur, amount100, multX) {var __pi=__P.e(13165);try{   // 入帳（1/100 單位，零頭累積）
     var g = G(); if (!g) return 0;
     var got = g.settle('fish', cur, 0, amount100, multX, { noRound: true, noSave: true });
     return got;
-  }
+  }finally{__P.x(__pi)}}
 
   // ════════════════ 魚的生成與移動 ════════════════
-  function spawnFish(def, opts) {
+  function spawnFish(def, opts) {var __pi=__P.e(13166);try{
     if (st.fish.length >= MAX_FISH && !def.boss) return null;
     opts = opts || {};
     var sp = def.sp * (0.85 + Math.random() * 0.3), f;
@@ -143,11 +143,11 @@
         ph: Math.random() * 6, fi: Math.random() * def.fr, dead: 0, disp: def.m[0] };
     }
     st.fish.push(f); return f;
-  }
+  }finally{__P.x(__pi)}}
   // 目標魚量：平常 65、魚潮時 ×1.2～1.5；再乘上效能係數（電腦跑不動時自動少放一點魚）
-  function cap() { return Math.round(FISH_TARGET * (st.wave ? st.wave.k : 1) * (st.perf || 1)); }
-  function pickNormal() { var r = Math.random() * NW; for (var i = 0; i < NORMAL.length; i++) { r -= NORMAL[i].w; if (r < 0) return NORMAL[i]; } return NORMAL[0]; }
-  function spawnTick(dt) {
+  function cap() {var __pi=__P.e(13167);try{ return Math.round(FISH_TARGET * (st.wave ? st.wave.k : 1) * (st.perf || 1)); }finally{__P.x(__pi)}}
+  function pickNormal() {var __pi=__P.e(13168);try{ var r = Math.random() * NW; for (var i = 0; i < NORMAL.length; i++) { r -= NORMAL[i].w; if (r < 0) return NORMAL[i]; } return NORMAL[0]; }finally{__P.x(__pi)}}
+  function spawnTick(dt) {var __pi=__P.e(13170);try{
     st.nextSpawn -= dt;
     if (st.nextSpawn <= 0) {
       var live = st.fish.filter(function (f) { return !f.dead; }).length;
@@ -166,7 +166,7 @@
       var lf = Math.random() < 0.5, extra = Math.round(FISH_TARGET * (st.wave.k - 1));
       for (var k = 0; k < extra; k++) { var w = spawnFish(NORMAL[k % 4], { fromLeft: lf, y: 50 + (k % 8) * 42 }); if (w) w.x += (lf ? -1 : 1) * Math.floor(k / 8) * 70; }
     }
-    ['ghost', 'drake', 'fafu'].forEach(function (id) {
+    ['ghost', 'drake', 'fafu'].forEach(function (id) {var __pi=__P.e(13169);try{
       st.boss[id] -= dt;
       if (st.boss[id] <= 0) {
         var def = FBY[id]; st.boss[id] = def.boss * 1000 * (0.85 + Math.random() * 0.3);
@@ -174,29 +174,29 @@
         spawnFish(def, { y: 60 + Math.random() * (VH - 320) });
         st.banner = { t: (id === 'fafu' ? '⚠️ 警報！' : '👑 ') + def.n + ' 出現了！', life: 2800, big: id === 'fafu' };
       }
-    });
-  }
-  function moveFish(dt) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function moveFish(dt) {var __pi=__P.e(13173);try{
     var s = dt / 1000;
-    st.fish.forEach(function (f) {
+    st.fish.forEach(function (f) {var __pi=__P.e(13171);try{
       if (f.dead) { f.dead += dt; return; }
       f.ph += s * 1.6;
       if (f.vert) { f.x += (f.vx + Math.sin(f.ph) * 14) * s; f.y += f.vy * s; if (f.x < 30) f.vx = Math.abs(f.vx); if (f.x > VW - 30) f.vx = -Math.abs(f.vx); }
       else { f.x += f.vx * s; f.y += (f.vy + Math.sin(f.ph) * 14) * s; if (f.y < 30) f.vy = Math.abs(f.vy); if (f.y > VH - 70) f.vy = -Math.abs(f.vy); }
       f.fi = (f.fi + s * 10) % f.d.fr;
       if (f.d.boss && Math.random() < 0.08) f.disp = f.d.m[0] + Math.floor(Math.random() * (f.d.m[1] - f.d.m[0] + 1) / 5) * 5;
-    });
-    st.fish = st.fish.filter(function (f) {
+    }finally{__P.x(__pi)}});
+    st.fish = st.fish.filter(function (f) {var __pi=__P.e(13172);try{
       if (f.dead) return f.dead < 900;
       if (f.vert) return f.y > -f.d.sz * 1.2 && f.y < VH + f.d.sz * 1.2;
       return f.x > -f.d.sz * 1.5 && f.x < VW + f.d.sz * 1.5;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   function hitR(f) { return f.d.sz * 0.36; }
 
   // ════════════════ 子彈與判定 ════════════════
   var CANNON = { x: VW / 2, y: VH - 18 };
-  function fire(now) {
+  function fire(now) {var __pi=__P.e(13174);try{
     var g = G(); if (!g || st.wheel) return false;
     if (st.bullets.filter(function (x) { return x.own; }).length >= MAX_BULLETS) return false;
     var b = bet(), cur = st.cur;
@@ -213,39 +213,39 @@
     st.bullets.push({ x: CANNON.x + Math.cos(ang) * 30, y: CANNON.y + Math.sin(ang) * 30, vx: Math.cos(ang) * BULLET_SPEED, vy: Math.sin(ang) * BULLET_SPEED, b: b, cur: cur, lv: st.lv, born: now, lock: st.lock, own: true });
     st.lastShot = now; markSave(false);
     return true;
-  }
-  function lockFish() { var u = st.lock; if (!u) return null; for (var i = 0; i < st.fish.length; i++) { var f = st.fish[i]; if (f.uid === u) return alive(f) ? f : null; } return null; }
+  }finally{__P.x(__pi)}}
+  function lockFish() {var __pi=__P.e(13175);try{ var u = st.lock; if (!u) return null; for (var i = 0; i < st.fish.length; i++) { var f = st.fish[i]; if (f.uid === u) return alive(f) ? f : null; } return null; }finally{__P.x(__pi)}}
   // 鎖定的魚沒了：先找同一種最近的，沒有就找畫面上倍數最高的
-  function retarget() {
+  function retarget() {var __pi=__P.e(13177);try{
     var old = st.lockKind, cand = st.fish.filter(function (f) { return alive(f) && f.y < VH - 60; });
     var same = cand.filter(function (f) { return f.d.id === old; });
     var pool = same.length ? same : cand; if (!pool.length) { st.lock = null; return; }
-    pool.sort(function (a, b) { return same.length ? Math.hypot(a.x - CANNON.x, a.y - CANNON.y) - Math.hypot(b.x - CANNON.x, b.y - CANNON.y) : (b.d.avg - a.d.avg); });
+    pool.sort(function (a, b) {var __pi=__P.e(13176);try{ return same.length ? Math.hypot(a.x - CANNON.x, a.y - CANNON.y) - Math.hypot(b.x - CANNON.x, b.y - CANNON.y) : (b.d.avg - a.d.avg); }finally{__P.x(__pi)}});
     st.lock = pool[0].uid; st.lockKind = pool[0].d.id;
-  }
-  function lockBest() {
+  }finally{__P.x(__pi)}}
+  function lockBest() {var __pi=__P.e(13178);try{
     var cand = st.fish.filter(function (f) { return alive(f) && f.y < VH - 60; }); if (!cand.length) return;
     cand.sort(function (a, b) { return b.d.avg - a.d.avg; });
     st.lockMode = true; st.lock = cand[0].uid; st.lockKind = cand[0].d.id; st.auto = true; st.msg = '鎖定畫面上最大的「' + cand[0].d.n + '」。'; hud();
-  }
+  }finally{__P.x(__pi)}}
   // 特殊魚的「效果期望值」（以注額為單位）：捕獲率＝R0 ÷（倍數＋期望值），長期返還率不變
-  function specialE(f) {
+  function specialE(f) {var __pi=__P.e(13179);try{
     var sp = f.d.sp2; if (!sp) return 0;
     if (sp === 'bolt') return targetsBolt(f).length * R0;
     if (sp === 'bomb') return targetsBomb(f).length * R0;
     if (sp === 'laser') return LASER_N * R0;
     if (sp === 'drill') return DRILL_N * R0;
     return 0;
-  }
-  function alive(f, ex) { return !f.dead && f !== ex && f.x > 0 && f.x < VW && f.y > 0 && f.y < VH; }
-  function targetsBolt(f) {   // 全場數量最多的一種一般魚
-    var cnt = {}; st.fish.forEach(function (x) { if (alive(x, f) && !x.d.boss && !x.d.sp2) cnt[x.d.id] = (cnt[x.d.id] || 0) + 1; });
+  }finally{__P.x(__pi)}}
+  function alive(f, ex) {var __pi=__P.e(13180);try{ return !f.dead && f !== ex && f.x > 0 && f.x < VW && f.y > 0 && f.y < VH; }finally{__P.x(__pi)}}
+  function targetsBolt(f) {var __pi=__P.e(13183);try{   // 全場數量最多的一種一般魚
+    var cnt = {}; st.fish.forEach(function (x) {var __pi=__P.e(13181);try{ if (alive(x, f) && !x.d.boss && !x.d.sp2) cnt[x.d.id] = (cnt[x.d.id] || 0) + 1; }finally{__P.x(__pi)}});
     var best = null; for (var k in cnt) if (!best || cnt[k] > cnt[best]) best = k;
-    return best ? st.fish.filter(function (x) { return alive(x, f) && x.d.id === best; }).slice(0, BOLT_MAX) : [];
-  }
-  function targetsBomb(f) { return st.fish.filter(function (x) { return alive(x, f) && !x.d.sp2 && Math.hypot(x.x - f.x, x.y - f.y) < BOMB_R; }); }
+    return best ? st.fish.filter(function (x) {var __pi=__P.e(13182);try{ return alive(x, f) && x.d.id === best; }finally{__P.x(__pi)}}).slice(0, BOLT_MAX) : [];
+  }finally{__P.x(__pi)}}
+  function targetsBomb(f) {var __pi=__P.e(13185);try{ return st.fish.filter(function (x) {var __pi=__P.e(13184);try{ return alive(x, f) && !x.d.sp2 && Math.hypot(x.x - f.x, x.y - f.y) < BOMB_R; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
   // 一次判定：回傳贏了幾 /100
-  function trial(f, b, cur, src) {
+  function trial(f, b, cur, src) {var __pi=__P.e(13186);try{
     var d = f.d, p, mult;
     if (d.boss) { p = R0 / d.avg; mult = d.m[0] + Math.floor(Math.random() * (d.m[1] - d.m[0] + 1)); }
     else if (d.sp2) { p = R0 / (d.m[0] + specialE(f)); mult = d.m[0]; }
@@ -254,8 +254,8 @@
     if (rr >= p) { st.fx.push({ k: 'net', x: f.x, y: f.y, r: 26, life: 300, c: BULLET_LOOK[src.lv || 0][0] }); return 0; }
     capture(f, b, cur, mult, src);
     return mult;
-  }
-  function capture(f, b, cur, mult, src) {
+  }finally{__P.x(__pi)}}
+  function capture(f, b, cur, mult, src) {var __pi=__P.e(13187);try{
     f.dead = 1;
     var got = pay(cur, mult * b * 100, mult);
     st.won += got;
@@ -267,10 +267,10 @@
     else if (sp === 'bomb') { var tb = targetsBomb(f); st.fx.push({ k: 'boom', x: f.x, y: f.y, r: BOMB_R, life: 600 }); tb.forEach(function (t) { trial(t, b, cur, src); }); st.banner = { t: '💣 爆炸！' + tb.length + ' 隻一起判定', life: 1800 }; }
     else if (sp === 'laser' || sp === 'drill') { weapons().push({ k: sp, b: b, cur: cur, lv: src.lv || 0 }); markSave(true); st.banner = { t: (sp === 'laser' ? '🔫 拿到雷射砲！' : '🌀 拿到鑽頭砲！') + '（下方按鈕發射）', life: 2200 }; hud(); }
     if (f.d.jp) startWheel(cur);
-  }
-  function amtTxt(cur, n) { return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' 顆'); }
+  }finally{__P.x(__pi)}}
+  function amtTxt(cur, n) {var __pi=__P.e(13188);try{ return CURS[cur] + ' ' + fmt(n) + (cur === 'gold' ? '' : ' 顆'); }finally{__P.x(__pi)}}
   // JP 轉盤
-  function startWheel(cur) {
+  function startWheel(cur) {var __pi=__P.e(13189);try{
     var tot = WHEEL.reduce(function (a, x) { return a + x[2]; }, 0), r = G().rng() * tot, k = 0;
     for (; k < WHEEL.length; k++) { r -= WHEEL[k][2]; if (r < 0) break; }
     if (k >= WHEEL.length) k = 0;
@@ -280,19 +280,19 @@
     var got = pay(cur, take, 0); st.won += got; markSave(true);
     st.wheel = { k: k, got: got, cur: cur, t: 0, spin: 2600 };
     if (k === 3) { try { var p = P(); if (typeof W.logWorld === 'function') W.logWorld('<span class="wc-answer">🐟【遊戲廳】<b style="color:#fde047">' + esc((p && p.name) || '冒險者') + '</b> 在' + NAME + '打倒水龍法利昂，轉出<b style="color:#ef4444">超級 JP</b>：' + esc(amtTxt(cur, got)) + '！</span>'); } catch (e) {} }
-  }
+  }finally{__P.x(__pi)}}
   // 特殊砲
-  function fireWeapon(i, angIn) {
+  function fireWeapon(i, angIn) {var __pi=__P.e(13193);try{
     var ws = weapons(), w = ws[i]; if (!w || st.weapon || st.wheel) return;
     ws.splice(i, 1); markSave(true); st.aimW = null;
     var ang = angIn != null ? angIn : st.aim;
     if (w.k === 'laser') {
-      var hit = st.fish.filter(function (f) { return alive(f); }).map(function (f) {
+      var hit = st.fish.filter(function (f) { return alive(f); }).map(function (f) {var __pi=__P.e(13190);try{
         var dx = f.x - CANNON.x, dy = f.y - CANNON.y, along = dx * Math.cos(ang) + dy * Math.sin(ang), perp = Math.abs(-dx * Math.sin(ang) + dy * Math.cos(ang));
         return { f: f, along: along, perp: perp };
-      }).filter(function (o) { return o.along > 0 && o.perp < hitR(o.f) + 14; }).sort(function (a, b) { return a.along - b.along; });
+      }finally{__P.x(__pi)}}).filter(function (o) {var __pi=__P.e(13191);try{ return o.along > 0 && o.perp < hitR(o.f) + 14; }finally{__P.x(__pi)}}).sort(function (a, b) { return a.along - b.along; });
       var n = 0;
-      hit.forEach(function (o) { if (n < LASER_N) { n++; trial(o.f, w.b, w.cur, w); } });
+      hit.forEach(function (o) {var __pi=__P.e(13192);try{ if (n < LASER_N) { n++; trial(o.f, w.b, w.cur, w); } }finally{__P.x(__pi)}});
       var rest = st.fish.filter(function (f) { return alive(f); });
       while (n < LASER_N && rest.length) { var t = rest[Math.floor(Math.random() * rest.length)]; n++; trial(t, w.b, w.cur, w); rest = rest.filter(function (x) { return alive(x); }); }   // 線上不夠 8 隻：餘下的判定給畫面上隨機的魚
       st.fx.push({ k: 'laser', ang: ang, life: 700 });
@@ -302,11 +302,11 @@
       st.banner = { t: '🌀 鑽頭砲！', life: 1200 };
     }
     hud();
-  }
-  function stepBullets(dt, now) {
+  }finally{__P.x(__pi)}}
+  function stepBullets(dt, now) {var __pi=__P.e(13197);try{
     var s = dt / 1000;
-    st.bullets = st.bullets.filter(function (bl) {
-      if (bl.lock) { var tf = st.fish.filter(function (f) { return f.uid === bl.lock && !f.dead; })[0]; if (tf) { var a = Math.atan2(tf.y - bl.y, tf.x - bl.x); bl.vx = Math.cos(a) * BULLET_SPEED; bl.vy = Math.sin(a) * BULLET_SPEED; } else bl.lock = null; }
+    st.bullets = st.bullets.filter(function (bl) {var __pi=__P.e(13195);try{
+      if (bl.lock) { var tf = st.fish.filter(function (f) {var __pi=__P.e(13194);try{ return f.uid === bl.lock && !f.dead; }finally{__P.x(__pi)}})[0]; if (tf) { var a = Math.atan2(tf.y - bl.y, tf.x - bl.x); bl.vx = Math.cos(a) * BULLET_SPEED; bl.vy = Math.sin(a) * BULLET_SPEED; } else bl.lock = null; }
       bl.x += bl.vx * s; bl.y += bl.vy * s;
       if (bl.x < 4) { bl.x = 4; bl.vx = Math.abs(bl.vx); } if (bl.x > VW - 4) { bl.x = VW - 4; bl.vx = -Math.abs(bl.vx); }
       if (bl.y < 4) { bl.y = 4; bl.vy = Math.abs(bl.vy); } if (bl.y > VH - 4) { bl.y = VH - 4; bl.vy = -Math.abs(bl.vy); }
@@ -325,7 +325,7 @@
         return false;
       }
       return true;
-    });
+    }finally{__P.x(__pi)}});
     var wp = st.weapon;
     if (wp) {
       wp.t += dt; wp.x += wp.vx * s; wp.y += wp.vy * s;
@@ -342,18 +342,18 @@
       }
     }
     // NPC 漁夫：純熱鬧
-    st.npc.forEach(function (n) {
+    st.npc.forEach(function (n) {var __pi=__P.e(13196);try{
       n.cd -= dt; if (n.cd > 0) return; n.cd = 700 + Math.random() * 1100;
       if (st.bullets.length - st.bullets.filter(function (x) { return x.own; }).length >= MAX_NPC_BULLETS) return;
       var small = st.fish.filter(function (f) { return alive(f) && f.d.m[0] <= 5; }); if (!small.length) return;
       var cy = n.top ? 18 : VH - 18, t = small[Math.floor(Math.random() * small.length)], a = Math.atan2(t.y - cy, t.x - n.x); n.ang = a;
       st.bullets.push({ x: n.x + Math.cos(a) * 24, y: cy + Math.sin(a) * 24, vx: Math.cos(a) * BULLET_SPEED, vy: Math.sin(a) * BULLET_SPEED, born: now, own: false, lv: 0 });
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // ════════════════ 畫 ════════════════
   var cv = null, ctx = null, raf = 0, lastT = 0, acc = 0;
-  function drawFish(f, now) {
+  function drawFish(f, now) {var __pi=__P.e(13198);try{
     var d = f.d, b = bbox(d); if (!b) return;
     var kind = f.dead ? 'death' : 'idle', i = f.dead ? Math.min(d.df - 1, Math.floor(f.dead / 900 * d.df)) : Math.floor(f.fi);
     var o = getImg(frameUrl(d, kind, i)); if (!o.ok) { o = getImg(frameUrl(d, 'idle', 0)); if (!o.ok) return; }
@@ -372,8 +372,8 @@
       ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText(lab, f.x, f.y - d.sz * 0.55); ctx.fillStyle = d.boss ? '#fde047' : '#fff'; ctx.fillText(lab, f.x, f.y - d.sz * 0.55);
     }
     if (st.lock === f.uid && !f.dead) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(f.x, f.y, hitR(f) + 8, 0, 6.29); ctx.stroke(); ctx.beginPath(); ctx.moveTo(f.x - hitR(f) - 14, f.y); ctx.lineTo(f.x + hitR(f) + 14, f.y); ctx.moveTo(f.x, f.y - hitR(f) - 14); ctx.lineTo(f.x, f.y + hitR(f) + 14); ctx.stroke(); }
-  }
-  function draw(now) {
+  }finally{__P.x(__pi)}}
+  function draw(now) {var __pi=__P.e(13205);try{
     var g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#0e4f7a'); g.addColorStop(0.6, '#08304f'); g.addColorStop(1, '#041a2c');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
     ctx.globalAlpha = 0.07; ctx.fillStyle = '#bae6fd';   // 光束
@@ -382,29 +382,29 @@
     ctx.fillStyle = '#c2a36b'; ctx.beginPath(); ctx.moveTo(0, VH); for (var sx = 0; sx <= VW; sx += 40) ctx.lineTo(sx, VH - 22 - Math.sin(sx / 70) * 8); ctx.lineTo(VW, VH); ctx.fill();
     st.fish.forEach(function (f) { if (f.d.boss) drawFish(f, now); });
     st.fish.forEach(function (f) { if (!f.d.boss) drawFish(f, now); });
-    st.bullets.forEach(function (bl) { var L = BULLET_LOOK[bl.lv || 0]; ctx.fillStyle = bl.own ? L[0] : '#94a3b8'; ctx.shadowColor = L[0]; ctx.shadowBlur = bl.own ? 8 : 0; ctx.beginPath(); ctx.arc(bl.x, bl.y, bl.own ? L[1] : 3, 0, 6.29); ctx.fill(); });
+    st.bullets.forEach(function (bl) {var __pi=__P.e(13199);try{ var L = BULLET_LOOK[bl.lv || 0]; ctx.fillStyle = bl.own ? L[0] : '#94a3b8'; ctx.shadowColor = L[0]; ctx.shadowBlur = bl.own ? 8 : 0; ctx.beginPath(); ctx.arc(bl.x, bl.y, bl.own ? L[1] : 3, 0, 6.29); ctx.fill(); }finally{__P.x(__pi)}});
     ctx.shadowBlur = 0;
     if (st.weapon) { var wp = st.weapon; ctx.save(); ctx.translate(wp.x, wp.y); ctx.rotate(now / 80); ctx.fillStyle = '#22d3ee'; ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 16; ctx.beginPath(); for (var q = 0; q < 6; q++) { var a = q * Math.PI / 3; ctx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18); ctx.lineTo(Math.cos(a + 0.5) * 7, Math.sin(a + 0.5) * 7); } ctx.fill(); ctx.restore(); ctx.shadowBlur = 0; }
     // 特效
-    st.fx = st.fx.filter(function (e) {
+    st.fx = st.fx.filter(function (e) {var __pi=__P.e(13201);try{
       e.age = (e.age || 0) + 33; var t = e.age / e.life; if (t >= 1) return false;
       if (e.k === 'net') { ctx.strokeStyle = e.c; ctx.globalAlpha = 1 - t; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * (0.6 + t * 0.6), 0, 6.29); ctx.stroke(); for (var a = 0; a < 6; a++) { ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(a) * e.r * (0.6 + t * 0.6), e.y + Math.sin(a) * e.r * (0.6 + t * 0.6)); ctx.stroke(); } }
       else if (e.k === 'coin') { ctx.globalAlpha = 1 - t * t; ctx.font = 'bold ' + (e.big ? 22 : 15) + 'px Arial,sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText(e.t, e.x, e.y - t * 40); ctx.fillStyle = e.npc ? '#cbd5e1' : '#fde047'; ctx.fillText(e.t, e.x, e.y - t * 40); }
       else if (e.k === 'boom') { ctx.globalAlpha = (1 - t) * 0.7; var rg = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * (0.4 + t)); rg.addColorStop(0, '#fff7ae'); rg.addColorStop(0.5, '#f97316'); rg.addColorStop(1, 'rgba(239,68,68,0)'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * (0.4 + t), 0, 6.29); ctx.fill(); }
-      else if (e.k === 'bolt') { ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 3; ctx.shadowColor = '#60a5fa'; ctx.shadowBlur = 12; e.ts.forEach(function (p) { ctx.beginPath(); ctx.moveTo(e.x, e.y); var mx = (e.x + p[0]) / 2 + (Math.random() - 0.5) * 40, my = (e.y + p[1]) / 2 + (Math.random() - 0.5) * 40; ctx.lineTo(mx, my); ctx.lineTo(p[0], p[1]); ctx.stroke(); }); ctx.shadowBlur = 0; }
+      else if (e.k === 'bolt') { ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 3; ctx.shadowColor = '#60a5fa'; ctx.shadowBlur = 12; e.ts.forEach(function (p) {var __pi=__P.e(13200);try{ ctx.beginPath(); ctx.moveTo(e.x, e.y); var mx = (e.x + p[0]) / 2 + (Math.random() - 0.5) * 40, my = (e.y + p[1]) / 2 + (Math.random() - 0.5) * 40; ctx.lineTo(mx, my); ctx.lineTo(p[0], p[1]); ctx.stroke(); }finally{__P.x(__pi)}}); ctx.shadowBlur = 0; }
       else if (e.k === 'laser') { ctx.globalAlpha = 1 - t; ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 10 * (1 - t) + 2; ctx.shadowColor = '#a855f7'; ctx.shadowBlur = 20; ctx.beginPath(); ctx.moveTo(CANNON.x, CANNON.y); ctx.lineTo(CANNON.x + Math.cos(e.ang) * 1200, CANNON.y + Math.sin(e.ang) * 1200); ctx.stroke(); ctx.shadowBlur = 0; }
       ctx.globalAlpha = 1; return true;
-    });
+    }finally{__P.x(__pi)}});
     // 砲台
-    var drawCannon = function (x, ang, lv, me, top) { ctx.save(); ctx.translate(x, top ? 18 : VH - 18); ctx.fillStyle = me ? '#1e293b' : '#334155'; ctx.beginPath(); if (top) ctx.arc(0, 0, 18, 0, Math.PI); else ctx.arc(0, 0, me ? 26 : 18, Math.PI, 0); ctx.fill(); ctx.rotate(ang + Math.PI / 2); ctx.fillStyle = me ? BULLET_LOOK[lv][0] : '#64748b'; ctx.fillRect(-(me ? 7 + lv : 5), -(me ? 44 : 30), (me ? 14 + lv * 2 : 10), me ? 40 : 26); ctx.restore(); };
-    st.npc.forEach(function (n) { drawCannon(n.x, n.ang, 0, false, n.top); });
+    var drawCannon = function (x, ang, lv, me, top) {var __pi=__P.e(13202);try{ ctx.save(); ctx.translate(x, top ? 18 : VH - 18); ctx.fillStyle = me ? '#1e293b' : '#334155'; ctx.beginPath(); if (top) ctx.arc(0, 0, 18, 0, Math.PI); else ctx.arc(0, 0, me ? 26 : 18, Math.PI, 0); ctx.fill(); ctx.rotate(ang + Math.PI / 2); ctx.fillStyle = me ? BULLET_LOOK[lv][0] : '#64748b'; ctx.fillRect(-(me ? 7 + lv : 5), -(me ? 44 : 30), (me ? 14 + lv * 2 : 10), me ? 40 : 26); ctx.restore(); }finally{__P.x(__pi)}};
+    st.npc.forEach(function (n) {var __pi=__P.e(13203);try{ drawCannon(n.x, n.ang, 0, false, n.top); }finally{__P.x(__pi)}});
     var lf = st.lock ? lockFish() : null;
     if (lf) { ctx.save(); ctx.strokeStyle = 'rgba(239,68,68,.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(CANNON.x, CANNON.y); ctx.lineTo(lf.x, lf.y); ctx.stroke(); ctx.restore(); }
     if (st.aimW != null) { var aw = weapons()[st.aimW]; ctx.save(); ctx.strokeStyle = aw && aw.k === 'laser' ? 'rgba(216,180,254,.9)' : 'rgba(103,232,249,.9)'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(CANNON.x, CANNON.y); ctx.lineTo(CANNON.x + Math.cos(st.aim) * 900, CANNON.y + Math.sin(st.aim) * 900); ctx.stroke(); ctx.restore();
       ctx.textAlign = 'center'; ctx.font = 'bold 18px Arial,"Microsoft JhengHei",sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#000'; var tt = (aw && aw.k === 'laser' ? '🔫 雷射砲' : '🌀 鑽頭砲') + '：點畫面選方向發射'; ctx.strokeText(tt, VW / 2, VH - 70); ctx.fillStyle = '#fde68a'; ctx.fillText(tt, VW / 2, VH - 70); }
     drawCannon(CANNON.x, st.aim, st.lv, true);
     ctx.font = 'bold 12px Arial,"Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#cbd5e1';
-    st.npc.forEach(function (n) { ctx.fillText(n.n, n.x, n.top ? 46 : VH - 2); });
+    st.npc.forEach(function (n) {var __pi=__P.e(13204);try{ ctx.fillText(n.n, n.x, n.top ? 46 : VH - 2); }finally{__P.x(__pi)}});
     ctx.fillStyle = '#fde68a'; ctx.fillText(fmtS(bet()) + (st.cur === 'gold' ? '' : ' 顆') + '／發', CANNON.x, VH - 2);
     // JP 與橫幅
     ctx.textAlign = 'left'; ctx.font = 'bold 14px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fca5a5'; ctx.fillText('JP ' + fmt(Math.floor(jpGet(st.cur) / 100)), 10, 20);
@@ -414,8 +414,8 @@
       else { ctx.textAlign = 'center'; ctx.font = 'bold ' + (st.banner.big ? 30 : 22) + 'px Arial,"Microsoft JhengHei",sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.strokeText(st.banner.t, VW / 2, 70); ctx.fillStyle = st.banner.big ? '#f87171' : '#fde047'; ctx.fillText(st.banner.t, VW / 2, 70); }
     }
     if (st.wheel) drawWheel();
-  }
-  function drawWheel() {
+  }finally{__P.x(__pi)}}
+  function drawWheel() {var __pi=__P.e(13206);try{
     var w = st.wheel; w.t += 33;
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, VW, VH);
     var cx = VW / 2, cy = VH / 2 - 10, R = 130, n = WHEEL.length, cols = ['#2563eb', '#16a34a', '#f59e0b', '#dc2626'];
@@ -426,8 +426,8 @@
     ctx.textAlign = 'center'; ctx.font = 'bold 22px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fde047'; ctx.fillText('🐉 法利昂 JP 轉盤', cx, 40);
     if (prog >= 1) { ctx.font = 'bold 26px Arial,"Microsoft JhengHei",sans-serif'; ctx.fillStyle = w.k === 3 ? '#f87171' : '#fff'; ctx.fillText(WHEEL[w.k][0] + '！' + amtTxt(w.cur, w.got), cx, cy + R + 44); }
     if (w.t > w.spin + 2600) { st.wheel = null; hud(); }
-  }
-  function loop(now) {
+  }finally{__P.x(__pi)}}
+  function loop(now) {var __pi=__P.e(13207);try{
     raf = 0;
     if (!visible()) { lastT = 0; return; }
     raf = requestAnimationFrame(loop);
@@ -443,24 +443,24 @@
     draw(now);
     perfGuard(performance.now() - t0, now);
     if (now - (st.hudT || 0) > 500) { st.hudT = now; hudBal(); }
-  }
+  }finally{__P.x(__pi)}}
   // 效能保護：每格的運算＋繪圖平均超過 20ms（掉到 30 幀以下）就把魚量係數往下調，順了再慢慢加回來；也會先關掉發光
-  function perfGuard(ms, now) {
+  function perfGuard(ms, now) {var __pi=__P.e(13208);try{
     st.pAvg = st.pAvg == null ? ms : st.pAvg * 0.9 + ms * 0.1;
     if (now - (st.pT || 0) < 2000) return; st.pT = now;
     if (!st.perf) st.perf = 1;
     if (st.pAvg > 20) { st.lowFx = true; st.perf = Math.max(0.55, st.perf - 0.1); }
     else if (st.pAvg < 11) { st.perf = Math.min(1, st.perf + 0.05); if (st.perf >= 1) st.lowFx = false; }
-  }
-  function visible() {
+  }finally{__P.x(__pi)}}
+  function visible() {var __pi=__P.e(13209);try{
     var w = el('afk-fish-win'); if (!w || w.style.display === 'none' || document.hidden) return false;
     var b = document.body; if (b.classList.contains('m-mobile') && !b.classList.contains('m-unified') && (!b.classList.contains('mview-center') || b.classList.contains('mlog-open'))) return false;
     return true;
-  }
-  function kick() { if (!raf && visible()) { lastT = 0; raf = requestAnimationFrame(loop); } }
+  }finally{__P.x(__pi)}}
+  function kick() {var __pi=__P.e(13210);try{ if (!raf && visible()) { lastT = 0; raf = requestAnimationFrame(loop); } }finally{__P.x(__pi)}}
 
   // ════════════════ 視窗 ════════════════
-  function css() {
+  function css() {var __pi=__P.e(13211);try{
     if (el('afk-fish-css')) return;
     var s = document.createElement('style'); s.id = 'afk-fish-css';
     s.textContent = '.fh-win{position:fixed;z-index:76;left:50%;transform:translateX(-50%);top:calc(var(--orig-bar-h,0px) + 6px);width:min(98vw,820px);max-height:calc(100dvh - var(--orig-bar-h,0px) - var(--m-nav-h,0px) - 12px);overflow-y:auto;'
@@ -472,8 +472,8 @@
       + '.fh-bar button.on{border-color:#facc15;background:#3a2f0c;color:#fde68a}.fh-bar button[disabled]{opacity:.4}.fh-bar .lv{display:flex;align-items:center;gap:4px;font-weight:900;color:#fde68a}'
       + '.fh-bar .sp{flex:1}.fh-msg{padding:0 8px 6px;color:#fde68a;font-size:12px;min-height:16px}.fh-w{background:#3b0764!important;border-color:#c084fc!important}';
     document.head.appendChild(s);
-  }
-  function win() {
+  }finally{__P.x(__pi)}}
+  function win() {var __pi=__P.e(13217);try{
     css();
     var w = el('afk-fish-win');
     if (!w) {
@@ -482,51 +482,51 @@
         + '<canvas class="fh-cv" id="afk-fish-cv" width="800" height="500"></canvas><div class="fh-bar" id="afk-fish-bar"></div><div class="fh-msg" id="afk-fish-msg"></div>';
       document.body.appendChild(w);
       cv = el('afk-fish-cv'); ctx = cv.getContext('2d');
-      var pt = function (e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; };
-      cv.addEventListener('pointerdown', function (e) {
+      var pt = function (e) {var __pi=__P.e(13212);try{ var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; }finally{__P.x(__pi)}};
+      cv.addEventListener('pointerdown', function (e) {var __pi=__P.e(13214);try{
         var p = pt(e); st.aim = Math.min(-0.08, Math.max(-Math.PI + 0.08, Math.atan2(p.y - CANNON.y, p.x - CANNON.x)));
         if (st.aimW != null) { fireWeapon(st.aimW, st.aim); return; }   // 特殊砲：點哪裡就往哪裡打
         if (st.lockMode) {   // 鎖定：點到哪隻（或最靠近點的那隻，80 範圍內）就鎖哪隻，並自動開火
-          var best = null, bd = 1e9; st.fish.forEach(function (f) { if (!alive(f)) return; var d = Math.hypot(f.x - p.x, f.y - p.y) - hitR(f); if (d < 80 && d < bd) { bd = d; best = f; } });
+          var best = null, bd = 1e9; st.fish.forEach(function (f) {var __pi=__P.e(13213);try{ if (!alive(f)) return; var d = Math.hypot(f.x - p.x, f.y - p.y) - hitR(f); if (d < 80 && d < bd) { bd = d; best = f; } }finally{__P.x(__pi)}});
           if (best) { st.lock = best.uid; st.lockKind = best.d.id; st.auto = true; st.msg = '鎖定「' + best.d.n + '」，子彈會追著打；牠沒了會自動換下一隻。'; hud(); }
           return;
         }
         st.firing = true; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
         if (performance.now() - st.lastShot >= FIRE_MS) fire(performance.now());
-      });
-      cv.addEventListener('pointermove', function (e) { var p = pt(e); if (st.firing || st.aimW != null || e.pointerType === 'mouse') st.aim = Math.min(-0.08, Math.max(-Math.PI + 0.08, Math.atan2(p.y - CANNON.y, p.x - CANNON.x))); });
+      }finally{__P.x(__pi)}});
+      cv.addEventListener('pointermove', function (e) {var __pi=__P.e(13215);try{ var p = pt(e); if (st.firing || st.aimW != null || e.pointerType === 'mouse') st.aim = Math.min(-0.08, Math.max(-Math.PI + 0.08, Math.atan2(p.y - CANNON.y, p.x - CANNON.x))); }finally{__P.x(__pi)}});
       var up = function () { st.firing = false; };
       cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
       w.addEventListener('click', onClick);
       drag(w);
       if (typeof MutationObserver === 'function') new MutationObserver(function () { kick(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      document.addEventListener('visibilitychange', function () { if (document.hidden) flushSave(); else kick(); });
+      document.addEventListener('visibilitychange', function () {var __pi=__P.e(13216);try{ if (document.hidden) flushSave(); else kick(); }finally{__P.x(__pi)}});
     }
     return w;
-  }
-  function drag(w) {
+  }finally{__P.x(__pi)}}
+  function drag(w) {var __pi=__P.e(13222);try{
     var d = null;
-    w.addEventListener('pointerdown', function (e) { if (!e.target.closest('.fh-head') || e.target.closest('button')) return; var r = w.getBoundingClientRect(); d = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top }; try { w.setPointerCapture(e.pointerId); } catch (er) {} });
-    w.addEventListener('pointermove', function (e) { if (!d || d.id !== e.pointerId) return; var x = Math.max(0, Math.min(innerWidth - w.offsetWidth, e.clientX - d.dx)), y = Math.max(0, Math.min(innerHeight - 60, e.clientY - d.dy)); w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.transform = 'none'; });
-    var end = function (e) { if (!d || d.id !== e.pointerId) return; d = null; LS('afk_fish_pos', JSON.stringify({ l: parseInt(w.style.left, 10), t: parseInt(w.style.top, 10) })); };
+    w.addEventListener('pointerdown', function (e) {var __pi=__P.e(13218);try{ if (!e.target.closest('.fh-head') || e.target.closest('button')) return; var r = w.getBoundingClientRect(); d = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top }; try { w.setPointerCapture(e.pointerId); } catch (er) {} }finally{__P.x(__pi)}});
+    w.addEventListener('pointermove', function (e) {var __pi=__P.e(13219);try{ if (!d || d.id !== e.pointerId) return; var x = Math.max(0, Math.min(innerWidth - w.offsetWidth, e.clientX - d.dx)), y = Math.max(0, Math.min(innerHeight - 60, e.clientY - d.dy)); w.style.left = x + 'px'; w.style.top = y + 'px'; w.style.transform = 'none'; }finally{__P.x(__pi)}});
+    var end = function (e) {var __pi=__P.e(13220);try{ if (!d || d.id !== e.pointerId) return; d = null; LS('afk_fish_pos', JSON.stringify({ l: parseInt(w.style.left, 10), t: parseInt(w.style.top, 10) })); }finally{__P.x(__pi)}};
     w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
-    w.addEventListener('dblclick', function (e) { if (!e.target.closest('.fh-head') || e.target.closest('button')) return; try { localStorage.removeItem('afk_fish_pos'); } catch (er) {} w.style.left = w.style.top = w.style.transform = ''; });
-  }
-  function hudBal() { var b = el('afk-fish-bal'); if (b) b.textContent = ICON[st.cur] + ' ' + fmtS(balance(st.cur)); }
-  function hud() {
+    w.addEventListener('dblclick', function (e) {var __pi=__P.e(13221);try{ if (!e.target.closest('.fh-head') || e.target.closest('button')) return; try { localStorage.removeItem('afk_fish_pos'); } catch (er) {} w.style.left = w.style.top = w.style.transform = ''; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function hudBal() {var __pi=__P.e(13223);try{ var b = el('afk-fish-bal'); if (b) b.textContent = ICON[st.cur] + ' ' + fmtS(balance(st.cur)); }finally{__P.x(__pi)}}
+  function hud() {var __pi=__P.e(13226);try{
     var bar = el('afk-fish-bar'); if (!bar) return;
     var g = G(), ws = weapons(), h = '';
-    h += ['gold', 'dia', 'blood'].map(function (c) { var ok = g && g.curReady(c); return '<button type="button" data-fh="cur:' + c + '"' + (st.cur === c ? ' class="on"' : '') + (ok ? '' : ' disabled') + '>' + ICON[c] + ' ' + CURS[c] + '</button>'; }).join('');
+    h += ['gold', 'dia', 'blood'].map(function (c) {var __pi=__P.e(13224);try{ var ok = g && g.curReady(c); return '<button type="button" data-fh="cur:' + c + '"' + (st.cur === c ? ' class="on"' : '') + (ok ? '' : ' disabled') + '>' + ICON[c] + ' ' + CURS[c] + '</button>'; }finally{__P.x(__pi)}}).join('');
     h += '<span class="lv"><button type="button" data-fh="lv-" aria-label="降低砲台等級">－</button>Lv' + (st.lv + 1) + '・' + fmtS(bet()) + '<button type="button" data-fh="lv+" aria-label="提高砲台等級">＋</button></span>';
     h += '<button type="button" data-fh="auto"' + (st.auto ? ' class="on"' : '') + '>' + (st.auto ? '⏸ 停止自動' : '▶ 自動射擊') + '</button>';
     h += '<button type="button" data-fh="lock"' + (st.lockMode ? ' class="on"' : '') + '>🎯 鎖定' + (st.lockMode ? '（點魚換目標・再按關閉）' : '') + '</button>';
     h += '<button type="button" data-fh="lockbest">👑 鎖最大隻</button>';
-    ws.forEach(function (w, i) { h += '<button type="button" class="fh-w' + (st.aimW === i ? ' on' : '') + '" data-fh="wp:' + i + '"' + (st.weapon || st.wheel ? ' disabled' : '') + '>' + (st.aimW === i ? '✖ 取消瞄準' : (w.k === 'laser' ? '🔫 雷射砲' : '🌀 鑽頭砲')) + '（' + fmtS(w.b) + (w.cur === 'gold' ? '' : '顆') + '）</button>'; });
+    ws.forEach(function (w, i) {var __pi=__P.e(13225);try{ h += '<button type="button" class="fh-w' + (st.aimW === i ? ' on' : '') + '" data-fh="wp:' + i + '"' + (st.weapon || st.wheel ? ' disabled' : '') + '>' + (st.aimW === i ? '✖ 取消瞄準' : (w.k === 'laser' ? '🔫 雷射砲' : '🌀 鑽頭砲')) + '（' + fmtS(w.b) + (w.cur === 'gold' ? '' : '顆') + '）</button>'; }finally{__P.x(__pi)}});
     h += '<span class="sp"></span><span id="afk-fish-bal" style="align-self:center;font-weight:800;color:#fde68a"></span>';
     bar.innerHTML = h; hudBal();
     var m = el('afk-fish-msg'); if (m) m.textContent = st.msg || '每發 ' + amtTxt(st.cur, bet()) + '；倍數越高越難抓。抓到水龍法利昂會轉 JP 轉盤。';
-  }
-  function onClick(e) {
+  }finally{__P.x(__pi)}}
+  function onClick(e) {var __pi=__P.e(13227);try{
     var t = e.target.closest('[data-fh]'); if (!t || t.disabled) return;
     var a = t.getAttribute('data-fh'), p = a.split(':');
     if (a === 'close') return close();
@@ -537,8 +537,8 @@
     if (a === 'lock') { st.lockMode = !st.lockMode; if (!st.lockMode) { st.lock = null; st.auto = false; st.msg = ''; } else st.msg = '點一隻魚鎖定（點空白處附近也會抓最近的那隻）。'; return hud(); }
     if (a === 'lockbest') return lockBest();
     if (p[0] === 'wp') { var wi = Number(p[1]); st.aimW = st.aimW === wi ? null : wi; st.msg = st.aimW != null ? '移動滑鼠／手指瞄準，點畫面發射。' : ''; return hud(); }
-  }
-  function open() {
+  }finally{__P.x(__pi)}}
+  function open() {var __pi=__P.e(13228);try{
     var p = P(); if (!p || p.classicMode || !on() || !G()) return false;
     try { if (document.body.classList.contains('m-mobile') && W.__afkm && typeof W.__afkm.setView === 'function') W.__afkm.setView('center'); } catch (e) {}
     if (!st) { st = newState(); var c = LS('afk_fish_cur'); if (c && CURS[c] && G().curReady(c)) st.cur = c; }
@@ -550,17 +550,17 @@
     if (!st.fish.length) for (var k = 0; k < 50; k++) { var f = spawnFish(pickNormal()); if (f) { f.x = 60 + Math.random() * (VW - 120); f.y = 60 + Math.random() * (VH - 140); } }   // 一打開畫面就有魚
     hud(); kick();
     return true;
-  }
-  function close() { var w = el('afk-fish-win'); if (w) w.style.display = 'none'; if (st) { st.firing = false; st.auto = false; } flushSave(); }
+  }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(13229);try{ var w = el('afk-fish-win'); if (w) w.style.display = 'none'; if (st) { st.firing = false; st.auto = false; } flushSave(); }finally{__P.x(__pi)}}
 
   W.__afkFish = { on: on, open: open, close: close, NAME: NAME, FISH: FISH, LEVELS: LEVELS, R0: R0, JP_RATE: JP_RATE, WHEEL: WHEEL, JP_SEED: JP_SEED, LASER_N: LASER_N, DRILL_N: DRILL_N,
-    _st: function () { return st; }, _trial: function (id, b, cur) { var f = { d: FBY[id], x: 400, y: 200, uid: -1 }; return trial(f, b, cur || 'gold', { lv: 0 }); } };
+    _st: function () { return st; }, _trial: function (id, b, cur) {var __pi=__P.e(13230);try{ var f = { d: FBY[id], x: 400, y: 200, uid: -1 }; return trial(f, b, cur || 'gold', { lv: 0 }); }finally{__P.x(__pi)}} };
   if (!on()) return;
   if (typeof W.loadGame === 'function' && !W.loadGame._afkFish) {
     var oLoad = W.loadGame;
-    W.loadGame = function () { try { close(); st = null; } catch (e) {} return oLoad.apply(this, arguments); };
+    W.loadGame = function () {var __pi=__P.e(13231);try{ try { close(); st = null; } catch (e) {} return oLoad.apply(this, arguments); }finally{__P.x(__pi)}};
     W.loadGame._afkFish = true;
   }
   W.addEventListener('pagehide', function () { try { flushSave(); } catch (e) {} });
   console.log('[AFK-fishing] 已啟用：' + NAME);
-})();
+}finally{__P.x(__pi)}})();

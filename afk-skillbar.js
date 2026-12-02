@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-skillbar.js — 手機戰鬥畫面下方的「主動技能」快捷列
  *
  * 上游把手動施放的技能（傳送術／能量感測／迷魅術／絕對屏障）只放在背包→技能分頁的技能書裡。
@@ -30,7 +30,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-skillbar.js">；DOM 掛點 #m-skillbar。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6672);try{
 
   // 先登錄再問開關：關掉時本檔提早 return，但面板仍列得出這一項（玩家才有辦法開回來）
   if (window.AFK_TOGGLES) {
@@ -51,15 +51,15 @@
   var btns = {};   // skId → { el, cd, mp }
 
   // 平板缺口：我方已套手機殼(單欄+底部導覽)，但上游那條窄 media query 不成立 → CSS 不會生效，改用 body class 補
-  function tabletGap() {
+  function tabletGap() {var __pi=__P.e(6657);try{
     try {
       if (!document.body.classList.contains('m-mobile')) return false;
       if (!mq) mq = matchMedia(MOBILE_MQ);
       return !mq.matches;
     } catch (e) { return false; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(6658);try{
     if (document.getElementById('afk-skillbar-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-skillbar-style';
@@ -84,20 +84,20 @@
       '.mskb-btn.is-cd .mskb-cd{display:flex;}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function applyTab() {
+  function applyTab() {var __pi=__P.e(6659);try{
     var tab = tabletGap();
     if (document.body.classList.contains('afk-skillbar-tab') !== tab) document.body.classList.toggle('afk-skillbar-tab', tab);
-  }
+  }finally{__P.x(__pi)}}
 
-  function inBattle() {
+  function inBattle() {var __pi=__P.e(6660);try{
     var bv = document.getElementById('battle-view');
     return !!(bv && !bv.classList.contains('hidden'));
-  }
+  }finally{__P.x(__pi)}}
 
   /** 已學會的手動技能 id（依 tier 由小到大；上游新增 type:'manual' 會自動吃到） */
-  function manualIds() {
+  function manualIds() {var __pi=__P.e(6662);try{
     if (typeof DB === 'undefined' || !DB.skills) return [];
     if (typeof player === 'undefined' || !player || !player.skills) return [];
     var out = [];
@@ -105,27 +105,27 @@
       var sk = DB.skills[id];
       if (sk && sk.type === 'manual' && player.skills.indexOf(id) !== -1) out.push(id);
     }
-    out.sort(function (a, b) { return (+DB.skills[a].tier || 0) - (+DB.skills[b].tier || 0); });
+    out.sort(function (a, b) {var __pi=__P.e(6661);try{ return (+DB.skills[a].tier || 0) - (+DB.skills[b].tier || 0); }finally{__P.x(__pi)}});
     return out;
-  }
+  }finally{__P.x(__pi)}}
 
   /** 這支技能現在要花多少 MP（走核心的 getMpCost，含各種減免；算不出來就用基礎值） */
-  function mpCost(sk) {
+  function mpCost(sk) {var __pi=__P.e(6663);try{
     try { return player.d && player.d.getMpCost ? player.d.getMpCost(sk.mp || 0, sk.tier) : (sk.mp || 0); }
     catch (e) { return sk.mp || 0; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function rebuild(ids) {
+  function rebuild(ids) {var __pi=__P.e(6666);try{
     host.innerHTML = '';
     btns = {};
-    ids.forEach(function (id) {
+    ids.forEach(function (id) {var __pi=__P.e(6665);try{
       var sk = DB.skills[id];
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mskb-btn tip-host';
       b.setAttribute('data-tip-skill', id);   // 長按看說明（afk-touchtip 借核心資料框；那支關掉也只是沒說明）
       b.setAttribute('aria-label', sk.n);
-      b.onclick = function () { try { manualCast(id); } catch (e) {} };
+      b.onclick = function () {var __pi=__P.e(6664);try{ try { manualCast(id); } catch (e) {} }finally{__P.x(__pi)}};
 
       var ico = document.createElement('span');
       ico.className = 'mskb-ico';
@@ -140,10 +140,10 @@
       b.appendChild(ico);
       host.appendChild(b);
       btns[id] = { el: b, cd: cd };
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function sync() {
+  function sync() {var __pi=__P.e(6669);try{
     if (!host) return;
     applyTab();
     var ids = inBattle() ? manualIds() : [];
@@ -158,17 +158,17 @@
     var barrier = false;
     try { barrier = typeof inAbsBarrier === 'function' && inAbsBarrier(); } catch (e) {}
     var sig = barrier ? 'B' : '-', st = [];
-    ids.forEach(function (id) {
+    ids.forEach(function (id) {var __pi=__P.e(6667);try{
       var sk = DB.skills[id];
       var cdSec = Math.ceil(Math.max(0, (player.manualCd && player.manualCd[id]) || 0) / TICKS_PER_SEC);
       var cost = mpCost(sk);
       st.push({ id: id, cdSec: cdSec, cost: cost, noMp: player.mp < cost });
       sig += '|' + id + ':' + cdSec + ':' + cost + ':' + (player.mp < cost ? 1 : 0);
-    });
+    }finally{__P.x(__pi)}});
     if (sig === lastSig) return;
     lastSig = sig;
 
-    st.forEach(function (s) {
+    st.forEach(function (s) {var __pi=__P.e(6668);try{
       var b = btns[s.id];
       if (!b) return;
       var off = barrier || s.cdSec > 0 || s.noMp;
@@ -177,10 +177,10 @@
       b.el.setAttribute('aria-disabled', off ? 'true' : 'false');
       var cdTxt = s.cdSec > 0 ? String(s.cdSec) : '';
       if (b.cd.textContent !== cdTxt) b.cd.textContent = cdTxt;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6671);try{
     var bv = document.getElementById('battle-view');
     if (!bv || !bv.parentNode || typeof window.renderStatusEffects !== 'function' || typeof window.manualCast !== 'function') {
       console.warn('[AFK-skillbar] 找不到 #battle-view / renderStatusEffects / manualCast（上游可能改了結構），主動技能列停用。');
@@ -197,15 +197,15 @@
     addEventListener('orientationchange', applyTab);
 
     var orig = window.renderStatusEffects;
-    window.renderStatusEffects = function () {
+    window.renderStatusEffects = function () {var __pi=__P.e(6670);try{
       var r = orig.apply(this, arguments);
       if (typeof state !== 'undefined' && state.ff) return r;   // 離線補跑期間不動畫面
       try { sync(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-skillbar] hooks OK — 手機戰鬥框下方已加上主動技能列。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

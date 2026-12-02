@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-explog.js — 經驗日誌（Ping 11-17 22:39：先做給我看，再決定上線）
  *
  *   戰鬥日誌／系統日誌旁邊多一個「經驗日誌」分頁：每打倒一隻怪記一行
@@ -7,32 +7,32 @@
  *   外掛開關 explog（設定裡可以關掉，關掉就整個分頁不出現）。打太快（快轉／補跑）也照記不漏，先排隊再一次寫進畫面，最多留 200 行。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19732);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'explog', name: '經驗日誌分頁', group: '介面', desc: '戰鬥日誌、系統日誌旁邊多一個「經驗日誌」分頁：每次打倒怪物顯示得到多少經驗、離下次升級還差多少' });
   if (T && !T.enabled('explog')) return;
   var MAX = 200;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var N = function (v) { v = Number(v); return isFinite(v) ? v : 0; };
+  var P = function () {var __pi=__P.e(19714);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var N = function (v) {var __pi=__P.e(19715);try{ v = Number(v); return isFinite(v) ? v : 0; }finally{__P.x(__pi)}};
   // 11-21 效能：toLocaleString 很慢（補跑每隻怪都會叫），改成自己加千分位（結果一樣）
-  var fmt = function (n) { return String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var cap = function (p) { try { return typeof W.__afkLvCap === 'function' ? W.__afkLvCap(p) : 100; } catch (e) { return 100; } };
-  var req = function (lv) { try { return typeof getExpReq === 'function' ? Number(getExpReq(lv)) || 0 : 0; } catch (e) { return 0; } };
+  var fmt = function (n) {var __pi=__P.e(19716);try{ return String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(19718);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19717);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var cap = function (p) {var __pi=__P.e(19719);try{ try { return typeof W.__afkLvCap === 'function' ? W.__afkLvCap(p) : 100; } catch (e) { return 100; } }finally{__P.x(__pi)}};
+  var req = function (lv) {var __pi=__P.e(19720);try{ try { return typeof getExpReq === 'function' ? Number(getExpReq(lv)) || 0 : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
   var on = false;   // 目前是否在經驗分頁
   // 巔峰（一轉 Lv100 以後另外累積的經驗）
-  var pcost = function (p, lv) { try { var C = W.LineageGrowthCore; return C.xpCost(Number(p.rebirth) || 0, req(100), lv); } catch (e) { return 0; } };
-  var par = function (p) {
+  var pcost = function (p, lv) {var __pi=__P.e(19721);try{ try { var C = W.LineageGrowthCore; return C.xpCost(Number(p.rebirth) || 0, req(100), lv); } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var par = function (p) {var __pi=__P.e(19722);try{
     try {
       var G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return null;
       var g = G.read(p); if (!g || !g.paragon) return null;
       var lv = Number(g.paragon.level) || 0, mx = lv >= C.PMAX;
       return { lv: lv, xp: Number(g.paragon.xp) || 0, cost: mx ? 0 : pcost(p, lv + 1), max: mx };
     } catch (e) { return null; }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 畫面：分頁按鈕＋日誌框 ──
-  var mount = function () {
+  var mount = function () {var __pi=__P.e(19723);try{
     if (document.getElementById('logtab-btn-exp')) return true;
     var bs = document.getElementById('logtab-btn-sys'), sl = document.getElementById('sys-log');
     if (!bs || !sl) return false;
@@ -44,31 +44,31 @@
     box.id = 'exp-log'; box.className = 'hidden flex-1 p-4 overflow-y-auto log-bg rounded-b-xl shadow-inner text-base';
     sl.parentNode.insertBefore(box, sl.nextSibling);
     return true;
-  };
-  var show = function (yes) {
+  }finally{__P.x(__pi)}};
+  var show = function (yes) {var __pi=__P.e(19726);try{
     if (!mount()) return;
     on = !!yes;
     var box = document.getElementById('exp-log'), b = document.getElementById('logtab-btn-exp');
     if (on) {
       try { W.switchLogTab('combat'); } catch (e) {}
       on = true;
-      ['combat-log', 'sys-log', 'combat-log-unlock', 'sys-log-unlock'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.add('hidden'); });
+      ['combat-log', 'sys-log', 'combat-log-unlock', 'sys-log-unlock'].forEach(function (id) {var __pi=__P.e(19724);try{ var e = document.getElementById(id); if (e) e.classList.add('hidden'); }finally{__P.x(__pi)}});
       var pills = document.getElementById('combat-filter-pills'); if (pills) pills.classList.add('hidden');
-      ['logtab-btn-combat', 'logtab-btn-sys'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.remove('logtab-on'); });
+      ['logtab-btn-combat', 'logtab-btn-sys'].forEach(function (id) {var __pi=__P.e(19725);try{ var e = document.getElementById(id); if (e) e.classList.remove('logtab-on'); }finally{__P.x(__pi)}});
       box.classList.remove('hidden'); b.classList.add('logtab-on'); document.body.classList.add('afk-explog-on');
       box.scrollTop = box.scrollHeight;
     } else {
       box.classList.add('hidden'); b.classList.remove('logtab-on'); document.body.classList.remove('afk-explog-on');
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.switchLogTab === 'function') {
     var oSw = W.switchLogTab;
-    W.switchLogTab = function () { if (on) { on = false; var box = document.getElementById('exp-log'), b = document.getElementById('logtab-btn-exp'); if (box) box.classList.add('hidden'); if (b) b.classList.remove('logtab-on'); document.body.classList.remove('afk-explog-on'); } return oSw.apply(this, arguments); };
+    W.switchLogTab = function () {var __pi=__P.e(19727);try{ if (on) { on = false; var box = document.getElementById('exp-log'), b = document.getElementById('logtab-btn-exp'); if (box) box.classList.add('hidden'); if (b) b.classList.remove('logtab-on'); document.body.classList.remove('afk-explog-on'); } return oSw.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('switchLogTab = window.switchLogTab'); } catch (e) {}
   }
   // 11-18（Ping）：打太快時不能漏——補跑／前景跟不上（state.ff）也照記，先放佇列，下一個空檔一次寫進畫面（只留最後 MAX 行）
   var Q = [], flushT = 0;
-  var flush = function () {
+  var flush = function () {var __pi=__P.e(19728);try{
     flushT = 0;
     if (!Q.length || !mount()) { if (Q.length) flushT = setTimeout(flush, 1000); return; }
     var box = document.getElementById('exp-log');
@@ -78,18 +78,18 @@
     box.insertAdjacentHTML('beforeend', list.join(''));
     while (box.children.length > MAX) box.removeChild(box.firstChild);
     if (atBottom) box.scrollTop = box.scrollHeight;
-  };
-  var add = function (html) {
+  }finally{__P.x(__pi)}};
+  var add = function (html) {var __pi=__P.e(19729);try{
     var row = '<div class="log-entry text-slate-100">' + html + '</div>';
     Q.push(W.GiranJournal ? W.GiranJournal.markup('exp-log',row) : row);
     if (Q.length > MAX * 2) Q.splice(0, Q.length - MAX);
     if (!flushT) flushT = setTimeout(flush, 120);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 記錄：包 killMob，比對打倒前後的等級與經驗 ──
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(19730);try{
       var p = P(), m = null, wasDead = false, lv0 = 0, ex0 = 0, pg0 = par(p);
       try { m = mapState.mobs[idx]; wasDead = m && m._dead; if (p) { lv0 = Number(p.lv) || 1; ex0 = Number(p.exp) || 0; } } catch (e) {}
       var r = oKill.apply(this, arguments);
@@ -121,11 +121,11 @@
         if (pg0 && pg1 && pg1.lv > pg0.lv) add('<span class="text-fuchsia-300 font-bold">巔峰升級了！目前 P' + pg1.lv + '。</span>');
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
   try { var cs = document.createElement('style'); cs.textContent = 'body.afk-explog-on #lm-log-options,body.afk-explog-on #lm-log-empty{display:none!important}'; document.head.appendChild(cs); } catch (e) {}   // 手機：經驗分頁不顯示戰鬥訊息篩選
-  var tryMount = function () { if (!mount()) setTimeout(tryMount, 1000); };
+  var tryMount = function () {var __pi=__P.e(19731);try{ if (!mount()) setTimeout(tryMount, 1000); }finally{__P.x(__pi)}};
   tryMount();
   W.__afkExpLog = { show: show, add: add };
-})();
+}finally{__P.x(__pi)}})();

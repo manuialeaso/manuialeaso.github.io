@@ -1,20 +1,20 @@
-'use strict';
-window.GiranPartyEffects=(()=>{
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+window.GiranPartyEffects=(()=>{var __pi=__P.e(20211);try{
   const owners=new WeakMap(),last=new WeakMap();
   const living=p=>p&&!p.dead&&!p._downed;
-  function foods(who){
-    const selected=new Map(),take=p=>{
+  function foods(who){var __pi=__P.e(20197);try{
+    const selected=new Map(),take=p=>{var __pi=__P.e(20196);try{
       if(!p)return;
       for(const id of Object.keys(p.ttmiFoods||{})){
         const time=p.buffs?.['ttmi_food:'+id]||0;
         if(time>0&&DB.items[id]?.ttmiBuffFamily==='food')selected.set(id,Math.max(time,selected.get(id)||0));
       }
-    };
+    }finally{__P.x(__pi)}};
     take(who);const leader=owners.get(who);
     if(leader&&living(who))take(leader);
     return selected;
-  }
-  function sync(leader){
+  }finally{__P.x(__pi)}}
+  function sync(leader){var __pi=__P.e(20198);try{
     if(!leader?.cls||typeof _recomputingAlly!=='undefined'&&_recomputingAlly)return;
     const merchant=window.GiranMagicMerchant;
     const ids=[...foods(leader).keys(),...(merchant?.allKeys||[]).filter(k=>merchant.seconds(leader,k)>0)].sort().join('|');
@@ -26,23 +26,23 @@ window.GiranPartyEffects=(()=>{
       last.set(a,status);if(old===undefined&&!ids)continue;
       if(living(a))_allyLevelRecompute(a);
     }
-  }
+  }finally{__P.x(__pi)}}
   const inheritedIllusions=new Set(['sk_illu_ogre','sk_illu_golem','sk_illu_lich','sk_illu_avatar']);
-  function companions(){
+  function companions(){var __pi=__P.e(20200);try{
     const out=[],seen=new Set();
-    function take(unit,kind,owner){
+    function take(unit,kind,owner){var __pi=__P.e(20199);try{
       if(!unit||seen.has(unit.uid)||!living(unit)||unit.hp<=0||!living(owner))return;
       seen.add(unit.uid);
       out.push({unit,kind,owner,name:unit.n||unit.form});
-    }
+    }finally{__P.x(__pi)}}
     for(const p of petsOutList())take(p,'寵物',player);
     for(const s of summonRenderList()){
       const owner=window.AFK_RELIC_COMPANIONS?.ownerOf(s)||player.allies?.find(a=>a.summon===s)||player;
       take(s,'召喚物',owner);
     }
     return out;
-  }
-  function companionBenefit(id,entry){
+  }finally{__P.x(__pi)}}
+  function companionBenefit(id,entry){var __pi=__P.e(20201);try{
     const {unit,owner,kind}=entry,skill=DB.skills[id],d=skill.d||{};
     const spirit=unit.skId==='sk_elf_summon'||unit.skId==='sk_elf_summon2';
     if(d.ac)return {active:true,label:'AC −'+d.ac};
@@ -61,14 +61,14 @@ window.GiranPartyEffects=(()=>{
     if(d.extraDmg&&(!spirit||id==='sk_royal_burnweapon'))effects.push('普攻傷害 +'+d.extraDmg);
     if(skill.dmgTakenReduce)effects.push('承傷 −'+skill.dmgTakenReduce+'%');
     return {active:effects.length>0,label:effects.join('、')};
-  }
-  function current(){
+  }finally{__P.x(__pi)}}
+  function current(){var __pi=__P.e(20204);try{
     const team=[player,...GiranPartyView.combatAllies().filter(Boolean)],rows=new Map();
-    const add=(k,name,kind,who,seconds,by)=>{
+    const add=(k,name,kind,who,seconds,by)=>{var __pi=__P.e(20202);try{
       if(!rows.has(k))rows.set(k,{id:k,name,kind,members:new Map()});
       const members=rows.get(k).members;
       if((members.get(who)?.seconds||0)<seconds)members.set(who,{seconds,by});
-    };
+    }finally{__P.x(__pi)}};
     const auras=typeof TEAM_AURA_SKILLS==='undefined'?[]:TEAM_AURA_SKILLS;
     for(const p of team.filter(living)){
       if(p!==player)owners.set(p,player);
@@ -112,7 +112,7 @@ window.GiranPartyEffects=(()=>{
           if(skill.plan.ops.some(op=>classes.acceptsAura(who,op)))add(skill.id,skill.name,row.kind,who,seconds,owner.name);
         }
         for(const e of roster){
-          const applies=skill.plan.ops.some(op=>{
+          const applies=skill.plan.ops.some(op=>{var __pi=__P.e(20203);try{
             if(!classes.acceptsAura(e.unit,op)||op.key==='healingIn'&&e.unit._noHeal||op.key==='control'&&e.kind==='召喚物')return false;
             if(op.key==='damage'||op.key==='hit'){
               if(op.filter==='ranged')return false;
@@ -121,7 +121,7 @@ window.GiranPartyEffects=(()=>{
                 :['sk_elf_summon','sk_elf_summon2'].includes(e.unit.skId)||!!_sumTierOf(e.unit.form)?.mob.proc?.some(proc=>proc.ele&&proc.ele!=='none');
             }
             return true;
-          });
+          }finally{__P.x(__pi)}});
           if((row.companions.get(e.unit)?.seconds||0)>=seconds)continue;
           row.companions.set(e.unit,{active:applies,label:applies?label:skill.plan.ops.every(op=>op.summonsOnly)?'限召喚物':'此夥伴沒有適用的招式或狀態',by:owner.name,seconds});
         }
@@ -139,14 +139,14 @@ window.GiranPartyEffects=(()=>{
       rows.get(id).companions=new Map();
     }
     return {team,companions:roster,rows:[...rows.values()]};
-  }
-  function coverage(row,roster){
-    return ['寵物','召喚物'].map(kind=>{
+  }finally{__P.x(__pi)}}
+  function coverage(row,roster){var __pi=__P.e(20206);try{
+    return ['寵物','召喚物'].map(kind=>{var __pi=__P.e(20205);try{
       const units=roster.filter(e=>e.kind===kind);
       return units.length?kind+' '+units.filter(e=>row.companions.get(e.unit)?.active).length+'/'+units.length:'';
-    }).filter(Boolean).join('・');
-  }
-  function markIcons(bar){
+    }finally{__P.x(__pi)}}).filter(Boolean).join('・');
+  }finally{__P.x(__pi)}}
+  function markIcons(bar){var __pi=__P.e(20207);try{
     if(!bar?.childElementCount)return;
     const {team,companions:roster,rows}=current(),lookup=new Map();
     for(const r of rows){lookup.set(r.name,r);if(typeof STATUS_ICON_SKILLS!=='undefined'&&STATUS_ICON_SKILLS[r.id])lookup.set(STATUS_ICON_SKILLS[r.id],r);}
@@ -165,9 +165,9 @@ window.GiranPartyEffects=(()=>{
       if(el.dataset.scope!==scope)el.dataset.scope=scope;
       if(el.getAttribute('aria-description')!==description)el.setAttribute('aria-description',description);
     }
-  }
-  const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;};
-  function paint(list,member=null){
+  }finally{__P.x(__pi)}}
+  const make=(tag,cls,text)=>{var __pi=__P.e(20208);try{const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;}finally{__P.x(__pi)}};
+  function paint(list,member=null){var __pi=__P.e(20210);try{
     if(!list)return;
     const all=current(),team=member?[member]:all.team,roster=member?all.companions.filter(c=>c.owner===member):all.companions;
     const rows=member?all.rows.filter(r=>r.members.has(member)||roster.some(c=>r.companions.get(c.unit)?.active)):all.rows,existing=new Map([...list.querySelectorAll('details')].map(el=>[el.dataset.effect,el]));
@@ -183,7 +183,7 @@ window.GiranPartyEffects=(()=>{
       existing.delete(row.id);
       const extra=row.companions.size?coverage(row,roster):'';
       box.firstChild.lastChild.textContent=[(member?(row.members.has(member)?'本人受益':'夥伴受益'):row.members.size+' / '+team.length+' 人'),extra].filter(Boolean).join('・');
-      if(!box.open&&!box.querySelector('.ga-effect-row'))box.ontoggle=()=>{if(box.open&&box.isConnected)paint(list,member);};
+      if(!box.open&&!box.querySelector('.ga-effect-row'))box.ontoggle=()=>{var __pi=__P.e(20209);try{if(box.open&&box.isConnected)paint(list,member);}finally{__P.x(__pi)}};
       if(!box.open)continue;
       for(let i=0;i<team.length;i++){
         const who=team[i],rec=row.members.get(who);
@@ -215,6 +215,6 @@ window.GiranPartyEffects=(()=>{
       while(box.children.length>pos)box.lastChild.remove();
     }
     for(const box of existing.values())box.remove();
-  }
+  }finally{__P.x(__pi)}}
   return {attach:(ally,head)=>owners.set(ally,head),leaderOf:p=>owners.get(p),sync,foods,current,paint,markIcons};
-})();
+}finally{__P.x(__pi)}})();

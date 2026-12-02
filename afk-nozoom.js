@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-nozoom.js — 手機取消「連點兩下放大」（雙擊縮放）
  *
  * 手機瀏覽器預設把「快速點兩下」當成放大手勢。遊戲裡有大量需要連點的按鈕
@@ -22,20 +22,20 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-nozoom.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3967);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('nozoom')) return;   // 🎚️ 外掛開關:關掉就回瀏覽器預設(雙擊會放大)
 
   var TOUCH_MQ = '(pointer: coarse)';   // 只問「主要輸入是手指嗎」,不問畫面寬窄
 
-  function init() {
+  function init() {var __pi=__P.e(3966);try{
     if (document.getElementById('afk-nozoom-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-nozoom-style';
     s.textContent = '@media ' + TOUCH_MQ + '{body,body *{touch-action:manipulation;}}';
     (document.head || document.documentElement).appendChild(s);
     console.log('[AFK-nozoom] hooks OK — 手機已取消雙擊放大（兩指捏合縮放保留）。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

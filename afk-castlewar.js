@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-castlewar.js — 血盟城堡擴張與統一天下（玩家 2026-10-21 指定）
  *
  * 城堡
@@ -36,19 +36,19 @@
  * 需要核心補丁 27（新城走舊制攻城、宣戰強制敵對 NPC 的掛點）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6293);try{
   var T = window.AFK_TOGGLES;
   // ── 新手 PVP 保護（玩家 2026-11-03：新角色一直被拖進 PVP）：不在 castlewar 開關底下，七城關掉也照樣保護 ──
   //   未轉生且 Lv50 以下：不會遇到 NPC 血盟單方面宣戰的敵對玩家（核心 npcInitiated 那 1%）、也不會被七城宣戰／強制宣戰刷敵對玩家。
   //   經典模式照原版。玩家自己宣戰（核心強制開 PVP）不受影響。
   if (T && T.register) T.register({ id: 'newbiepvp', name: '新手 PVP 保護', group: '遊戲玩法', def: true,
     desc: '未轉生、50 級以下的角色不會被 NPC 血盟的宣戰拖進 PVP（不會遇到敵對血盟的玩家）' });
-  var newbieOn = function () { return !T || T.enabled('newbiepvp'); };
-  var newbie = function (p) { return !!p && !p.classicMode && newbieOn() && !(Number(p.rebirth) > 0) && (Number(p.lv) || 1) < 50; };
+  var newbieOn = function () {var __pi=__P.e(6137);try{ return !T || T.enabled('newbiepvp'); }finally{__P.x(__pi)}};
+  var newbie = function (p) {var __pi=__P.e(6138);try{ return !!p && !p.classicMode && newbieOn() && !(Number(p.rebirth) > 0) && (Number(p.lv) || 1) < 50; }finally{__P.x(__pi)}};
   window.__afkPvpNewbie = newbie;
   if (typeof window.npcClanEncounterProfile === 'function') {
     var oEnc = window.npcClanEncounterProfile;
-    window.npcClanEncounterProfile = function (p) {
+    window.npcClanEncounterProfile = function (p) {var __pi=__P.e(6139);try{
       var r = oEnc.apply(this, arguments);
       try {
         var who = p || (typeof player !== 'undefined' ? player : null);
@@ -58,15 +58,15 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('npcClanEncounterProfile = window.npcClanEncounterProfile'); } catch (e) {}
   }
   if (T && !T.enabled('castlewar')) return;
   if (typeof SIEGE_CITY === 'undefined' || typeof CLAN_CASTLE_NAMES === 'undefined' || typeof window.clanSetCastle !== 'function') { console.warn('[AFK-castlewar] 找不到攻城／血盟系統，略過'); return; }
 
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(6140);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(6141);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(6142);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 四座新城 ──
   var NEW = {
@@ -78,9 +78,9 @@
   var ALL_CITIES = ['kent', 'windwood', 'heine', 'giran', 'orc_fortress', 'dwarf_castle', 'aden'];
   var GATE_TPL = { kent: 'siege_gate_kent', windwood: 'siege_gate_ww', heine: 'siege_gate_heine' };
   var TOWER_TPL = { kent: 'siege_tower_kent', windwood: 'siege_tower_ww', heine: 'siege_tower_heine' };
-  var pickTpl = function (map, key) { var ids = (DB.maps[SIEGE_CITY[key][map]] || []); return ids[0]; };
+  var pickTpl = function (map, key) {var __pi=__P.e(6143);try{ var ids = (DB.maps[SIEGE_CITY[key][map]] || []); return ids[0]; }finally{__P.x(__pi)}};
   try {
-    Object.keys(NEW).forEach(function (key) {
+    Object.keys(NEW).forEach(function (key) {var __pi=__P.e(6144);try{
       var C = NEW[key], tpl = SIEGE_CITY[C.tpl];
       var outer = key + '_outer', inner = key + '_inner', castle = 'town_' + key + '_castle';
       var gate = C.short + '城門', tower = C.short + '守護塔';
@@ -113,28 +113,28 @@
       if (TRK[key] && DB.towns[castle] && !DB.towns[castle].npcs.some(function (x) { return x.id === 'npc_track_' + key; }))
         DB.towns[castle].npcs.push({ id: 'npc_track_' + key, n: TRK[key][0], title: '魔物追蹤', type: 'exchange', d: TRK[key][1] });
       try { if (typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED['npc_track_' + key]) NPC_SPR_FIXED['npc_track_' + key] = '1049'; } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     // 動畫：城門／守護塔沿用樣板城的動畫
-    var get = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    var get = function (n) {var __pi=__P.e(6145);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
     var names = get('MOB_ANIM_NAMES');
-    Object.keys(NEW).forEach(function (key) {
-      [['siege_gate_', 'outer'], ['siege_tower_', 'inner']].forEach(function (pr) {
+    Object.keys(NEW).forEach(function (key) {var __pi=__P.e(6147);try{
+      [['siege_gate_', 'outer'], ['siege_tower_', 'inner']].forEach(function (pr) {var __pi=__P.e(6146);try{
         var mine = DB.mobs[pr[0] + key], src = DB.mobs[pickTpl(pr[1], NEW[key].tpl)];
         if (!mine || !src) return;
         if (!mine.img && src.img) mine.img = src.img;
         if (names && names.has && names.has(src.n) && typeof MOB_ANIM_ALIAS !== 'undefined') { MOB_ANIM_ALIAS[mine.n] = MOB_ANIM_ALIAS[src.n] || src.n; names.add(mine.n); }
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     // 攻城選單：四座新城開放，走舊制流程
     window.__afkLegacyCastles = new Set(Object.keys(NEW));
-    if (window.SiegeV2 && Array.isArray(SiegeV2.castles)) SiegeV2.castles.forEach(function (c) { if (NEW[c.id]) { c.enabled = true; c.legacy = true; } });
+    if (window.SiegeV2 && Array.isArray(SiegeV2.castles)) SiegeV2.castles.forEach(function (c) {var __pi=__P.e(6148);try{ if (NEW[c.id]) { c.enabled = true; c.legacy = true; } }finally{__P.x(__pi)}});
   } catch (e) { console.warn('[AFK-castlewar] 新城建立失敗', e); }
 
   // ── 共用資料（同模式所有角色共用；存在 localStorage）──
   var KEY = 'afk_castlewar_v1';
-  var modeKey = function () { try { return (typeof clanModeKey === 'function') ? clanModeKey(P()) : (P() && P().classicMode ? 'classic' : 'normal'); } catch (e) { return 'normal'; } };
-  var readAll = function () { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
-  var data = function () {
+  var modeKey = function () {var __pi=__P.e(6149);try{ try { return (typeof clanModeKey === 'function') ? clanModeKey(P()) : (P() && P().classicMode ? 'classic' : 'normal'); } catch (e) { return 'normal'; } }finally{__P.x(__pi)}};
+  var readAll = function () {var __pi=__P.e(6150);try{ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }finally{__P.x(__pi)}};
+  var data = function () {var __pi=__P.e(6151);try{
     var all = readAll(), k = modeKey(), d = all[k] || {};
     d.castles = Array.isArray(d.castles) ? d.castles.filter(function (c) { return ALL_CITIES.indexOf(c) >= 0; }) : [];
     d.kills = Math.max(0, Math.floor(Number(d.kills) || 0));
@@ -145,20 +145,20 @@
     d.allWarDone = !!d.allWarDone || d.surrendered;
     d.lossDay = d.lossDay || '';
     return d;
-  };
-  var save = function (d) { try { var all = readAll(); all[modeKey()] = d; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var save = function (d) {var __pi=__P.e(6152);try{ try { var all = readAll(); all[modeKey()] = d; localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }finally{__P.x(__pi)}};
   // 已持有城堡＝我們的清單 ＋ 遊戲記錄的主城
-  var held = function () {
+  var held = function () {var __pi=__P.e(6153);try{
     var d = data(), main = null;
     try { main = (typeof clanGetCastleCity === 'function') ? clanGetCastleCity(P()) : null; } catch (e) {}
     if (main && d.castles.indexOf(main) < 0) { d.castles.push(main); save(d); }
     return d.castles.slice();
-  };
+  }finally{__P.x(__pi)}};
   var unified = function () { return held().length >= 7; };
 
   // 攻城獲勝：加進清單（不放棄原本的城）
   var oSet = window.clanSetCastle;
-  window.clanSetCastle = function (city) {
+  window.clanSetCastle = function (city) {var __pi=__P.e(6154);try{
     var r = oSet.apply(this, arguments);
     try {
       if (r && r.ok) {
@@ -174,84 +174,84 @@
       }
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   // 已持有的城不能再打
   if (typeof window.startSiege === 'function') {
     var oStart = window.startSiege;
-    window.startSiege = function (faction, city) {
+    window.startSiege = function (faction, city) {var __pi=__P.e(6155);try{
       try { if (city && held().indexOf(city) >= 0) { alert('你的血盟已經持有' + (SIEGE_CITY[city] ? SIEGE_CITY[city].name : '這座城') + '。'); return; } } catch (e) {}
       return oStart.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 城堡（安全區）放進所屬地區的地圖清單：持有的每一座都看得到
   var REGION_OF = { kent: 'kent', windwood: 'windwood', heine: 'heine', giran: 'giran', aden: 'aden', orc_fortress: 'burningwillow', dwarf_castle: 'witon' }   // 妖魔堡在燃柳地區、侏儒城在威頓地區;
   if (typeof window.mapRegionOf === 'function') {
     var oRegion = window.mapRegionOf;
-    window.mapRegionOf = function (v) { var r = oRegion.apply(this, arguments); return (r === 'orc_fortress' || r === 'dwarf_castle') ? REGION_OF[r] : r; };
+    window.mapRegionOf = function (v) {var __pi=__P.e(6156);try{ var r = oRegion.apply(this, arguments); return (r === 'orc_fortress' || r === 'dwarf_castle') ? REGION_OF[r] : r; }finally{__P.x(__pi)}};
   }
   if (typeof window.regionMapList === 'function') {
     var oList = window.regionMapList;
-    window.regionMapList = function (rk) {
+    window.regionMapList = function (rk) {var __pi=__P.e(6158);try{
       var out = oList.apply(this, arguments);
       try {
         if (rk === 'siege' || !P()) return out;
-        held().forEach(function (c) {
+        held().forEach(function (c) {var __pi=__P.e(6157);try{
           var cfg = SIEGE_CITY[c]; if (!cfg || REGION_OF[c] !== rk) return;
           if (!out.some(function (m) { return m && m.v === cfg.castle; })) out = [{ v: cfg.castle, t: cfg.castleName }].concat(out);
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) {}
       return out;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 11-02 02:56（玩家：擁有七座城堡會失去風木城地監）：核心只在「主城」（最後打下的那座）是風木城時才列出風木地監，
   //   風木城之後又打下別的城，地監就從選單消失，人在裡面也會被送回村。改成持有風木城就看得到、待得住。
   if (typeof window.regionMapList === 'function') {
     var oL2 = window.regionMapList;
-    window.regionMapList = function (rk) {
+    window.regionMapList = function (rk) {var __pi=__P.e(6161);try{
       var out = oL2.apply(this, arguments);
       try {
-        if (rk === 'windwood' && P() && held().indexOf('windwood') >= 0 && !out.some(function (m) { return m && m.v === 'windwood_dungeon'; })) {
-          var at = out.findIndex(function (m) { return m && m.v === 'town_windwood_castle'; });
+        if (rk === 'windwood' && P() && held().indexOf('windwood') >= 0 && !out.some(function (m) {var __pi=__P.e(6159);try{ return m && m.v === 'windwood_dungeon'; }finally{__P.x(__pi)}})) {
+          var at = out.findIndex(function (m) {var __pi=__P.e(6160);try{ return m && m.v === 'town_windwood_castle'; }finally{__P.x(__pi)}});
           out = out.slice(); out.splice(at + 1, 0, { v: 'windwood_dungeon', t: '風木地監', c: '#34d399' });
         }
       } catch (e) {}
       return out;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.siegeTick === 'function' && SIEGE_CITY.windwood) {
     var oST = window.siegeTick;
-    window.siegeTick = function () {
+    window.siegeTick = function () {var __pi=__P.e(6162);try{
       var keep = false; try { keep = mapState.current === 'windwood_dungeon' && held().indexOf('windwood') >= 0 && typeof window.victoryCityCfg === 'function'; } catch (e) {}
       if (!keep) return oST.apply(this, arguments);
       var o = window.victoryCityCfg; window.victoryCityCfg = function () { return SIEGE_CITY.windwood; };
       try { (0, eval)('victoryCityCfg = window.victoryCityCfg'); } catch (e) {}
       try { return oST.apply(this, arguments); } finally { window.victoryCityCfg = o; try { (0, eval)('victoryCityCfg = window.victoryCityCfg'); } catch (e) {} }
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('siegeTick = window.siegeTick'); } catch (e) {}
   }
   if (typeof window.getLastTown === 'function') {
     var oLast = window.getLastTown;
-    window.getLastTown = function () {
-      try { var t = P() && P().lastTownVisited, h = held(); if (t && h.some(function (c) { return SIEGE_CITY[c] && SIEGE_CITY[c].castle === t; })) return t; } catch (e) {}
+    window.getLastTown = function () {var __pi=__P.e(6164);try{
+      try { var t = P() && P().lastTownVisited, h = held(); if (t && h.some(function (c) {var __pi=__P.e(6163);try{ return SIEGE_CITY[c] && SIEGE_CITY[c].castle === t; }finally{__P.x(__pi)}})) return t; } catch (e) {}
       return oLast.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 沒持有的城堡、空白地圖：送回村莊（玩家 2026-10-30 00:34 攻城回報）──
   //   地圖選單只列出持有的城堡；要去一座已經失去的城（例如離線跨午夜被打下、最後停留的村莊還是那座城）時，
   //   核心 changeMap 讀到的目的地是空字串，角色就卡在「沒有名字、沒有怪」的空白地圖。這裡在換圖前把目的地換成家鄉村莊，
   //   每秒也檢查一次：人在失去的城堡或空白地圖上（不在攻城中）就送回村莊。
-  var castleTownOf = function (v) { for (var i = 0; i < ALL_CITIES.length; i++) { var c = SIEGE_CITY[ALL_CITIES[i]]; if (c && c.castle === v) return ALL_CITIES[i]; } return null; };
-  var homeSafe = function (from) {
+  var castleTownOf = function (v) {var __pi=__P.e(6165);try{ for (var i = 0; i < ALL_CITIES.length; i++) { var c = SIEGE_CITY[ALL_CITIES[i]]; if (c && c.castle === v) return ALL_CITIES[i]; } return null; }finally{__P.x(__pi)}};
+  var homeSafe = function (from) {var __pi=__P.e(6166);try{
     var t = null; try { t = window.GiranGates?.unownedCastleVillage(from) || getHomeTown(); } catch (e) {}
     var c = castleTownOf(t); if (!t || (c && held().indexOf(c) < 0)) t = (typeof player !== 'undefined' && player && player.cls && typeof CLASS_HOME !== 'undefined' && CLASS_HOME[player.cls]) || 'town_talking';
     return t;
-  };
-  var badTarget = function (v) { if (!v) return true; var c = castleTownOf(v); return !!(c && held().indexOf(c) < 0); };
+  }finally{__P.x(__pi)}};
+  var badTarget = function (v) {var __pi=__P.e(6167);try{ if (!v) return true; var c = castleTownOf(v); return !!(c && held().indexOf(c) < 0); }finally{__P.x(__pi)}};
   if (typeof window.changeMap === 'function') {
     var oChange = window.changeMap;
-    window.changeMap = function () {
+    window.changeMap = function () {var __pi=__P.e(6168);try{
       try {
         var sel = document.getElementById('map-select'), v = sel ? sel.value : '';
         if (P() && badTarget(v) && typeof setMapSelectors === 'function') {
@@ -260,9 +260,9 @@
         }
       } catch (e) {}
       return oChange.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
-  var watchLost = function () {
+  var watchLost = function () {var __pi=__P.e(6169);try{
     try {
       var p = P(); if (!p || typeof mapState === 'undefined' || (p.siege && p.siege.active)) return;
       var cur = mapState.current, c = castleTownOf(cur);
@@ -272,13 +272,13 @@
         setMapSelectors(home); changeMap(true); try { updateUI(); saveGame(); } catch (e) {}
       }
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   setInterval(watchLost, 1000);
   window.__afkCastleTownOf = castleTownOf; window.__afkCastleWatch = watchLost;
 
   // ── 宣戰 ──
-  var peace = function () { try { return typeof window.__afkClanPeace === 'function' && window.__afkClanPeace(); } catch (e) { return false; } };   // afk-siege2：放棄城堡後的和平期
-  var warTarget = function (d) {
+  var peace = function () {var __pi=__P.e(6170);try{ try { return typeof window.__afkClanPeace === 'function' && window.__afkClanPeace(); } catch (e) { return false; } }finally{__P.x(__pi)}};   // afk-siege2：放棄城堡後的和平期
+  var warTarget = function (d) {var __pi=__P.e(6171);try{
     if (peace()) return 0;
     var n = held().length;
     // 女神嘆息信徒 京「消除宣戰」（afk-redguard，玩家 2026-11-06）：消除時的城數不變就維持停戰；城數一變就失效
@@ -287,39 +287,39 @@
     if (n <= 1) return 0;
     if (n >= 7) return d.allWarDone ? 0 : Infinity;   // 一萬人事件只有第一次統一會發生
     return (n - 1) * 2;
-  };
-  var syncWar = function (force) {
+  }finally{__P.x(__pi)}};
+  var syncWar = function (force) {var __pi=__P.e(6176);try{
     var p = P(); if (!p || typeof _clanWithLock !== 'function' || !(typeof clanGetModeInfo === 'function' && clanGetModeInfo(p))) return;
     if (newbie(p)) return;   // 新手保護：不替新手角色拉宣戰
     var d = data(), want = warTarget(d), mode = modeKey();
     try { if (typeof npcClanEnsureWorld === 'function') npcClanEnsureWorld(p); } catch (e) {}
-    var res = _clanWithLock(function (st) {
+    var res = _clanWithLock(function (st) {var __pi=__P.e(6175);try{
       var w = st.npcWorlds && st.npcWorlds[mode]; if (!w || !Array.isArray(w.clans)) return { commit: false };
       var clans = w.clans.filter(Boolean);
-      var keep = d.warIds.filter(function (id) { return clans.some(function (c) { return c.id === id; }); });
-      var pool = clans.filter(function (c) { return keep.indexOf(c.id) < 0; }).sort(function (a, b) { return (b.hatred || 0) - (a.hatred || 0) || String(a.id).localeCompare(String(b.id)); });
+      var keep = d.warIds.filter(function (id) {var __pi=__P.e(6172);try{ return clans.some(function (c) { return c.id === id; }); }finally{__P.x(__pi)}});
+      var pool = clans.filter(function (c) { return keep.indexOf(c.id) < 0; }).sort(function (a, b) {var __pi=__P.e(6173);try{ return (b.hatred || 0) - (a.hatred || 0) || String(a.id).localeCompare(String(b.id)); }finally{__P.x(__pi)}});
       var target = want === Infinity ? clans.length : Math.min(clans.length, want);
       while (keep.length > target) keep.pop();
       while (keep.length < target && pool.length) keep.push(pool.shift().id);
       var changed = false;
-      clans.forEach(function (c) {
+      clans.forEach(function (c) {var __pi=__P.e(6174);try{
         var on = keep.indexOf(c.id) >= 0;
         if (on && !c.hostile) { c.hostile = true; c.known = true; changed = true; }
         if (!on && c.hostile && d.warIds.indexOf(c.id) >= 0) { c.hostile = false; changed = true; }
-      });
+      }finally{__P.x(__pi)}});
       d.warIds = keep;
       return changed ? {} : { commit: false };
-    });
+    }finally{__P.x(__pi)}});
     save(d);
     // 2026-11-03：不再強制打開 PVP（原本宣戰中每 100 tick 就把 pvpOn 改回 true）；PVP 開關照玩家自己的設定
     return res;
-  };
+  }finally{__P.x(__pi)}};
   var warSet = function () { return new Set(data().warIds); };
-  var isWarMob = function (m, ws) { return !!(m && m.trollPlayer && m._npcClanId && (ws || warSet()).has(m._npcClanId)); };
+  var isWarMob = function (m, ws) {var __pi=__P.e(6177);try{ return !!(m && m.trollPlayer && m._npcClanId && (ws || warSet()).has(m._npcClanId)); }finally{__P.x(__pi)}};
   // 殺敵對血盟的人不會變紅
   if (typeof window.npcClanKillIgnoresAlignment === 'function') {
     var oIgn = window.npcClanKillIgnoresAlignment;
-    window.npcClanKillIgnoresAlignment = function (mob) { if (isWarMob(mob) || isForcedMob(mob)) return true; return oIgn.apply(this, arguments); };
+    window.npcClanKillIgnoresAlignment = function (mob) {var __pi=__P.e(6178);try{ if (isWarMob(mob) || isForcedMob(mob)) return true; return oIgn.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 強度階段 ──
@@ -328,12 +328,12 @@
     [6000, 0.85, 0.20, '遺物 +15・減傷 20%'], [5000, 0.85, 0.10, '遺物 +15・減傷 10%'], [4000, 0.85, 0, '遺物 +15'],
     [3000, 0.75, 0, '遺物 +10'], [2000, 0.65, 0, '遺物 +5'], [1000, 0.55, 0, '遺物 +0'], [100, 0.40, 0, '全身 +3']
   ];
-  var tierOf = function (k) { for (var i = 0; i < TIERS.length; i++) if (k >= TIERS[i][0]) return TIERS[i]; return null; };
-  var groupSize = function (k) { return k >= 1500 ? 3 : (k >= 500 ? 2 : 1); };
+  var tierOf = function (k) {var __pi=__P.e(6179);try{ for (var i = 0; i < TIERS.length; i++) if (k >= TIERS[i][0]) return TIERS[i]; return null; }finally{__P.x(__pi)}};
+  var groupSize = function (k) {var __pi=__P.e(6180);try{ return k >= 1500 ? 3 : (k >= 500 ? 2 : 1); }finally{__P.x(__pi)}};
   // 玩家 2026-10-26：敵對血盟改用「面板」當基準——不看變身卡冊、怪物卡冊、變身收集冊，也不吃變身效果，
   //   只看你脫掉變身、拿掉卡冊後的面板 ×2（HP、一般攻擊傷害、命中、AC、魔防都 ×2），再乘強度階段比例
   var panelCache = null;
-  var panelOf = function () {
+  var panelOf = function () {var __pi=__P.e(6181);try{
     var p = P(); if (!p) return null;
     var now = (S().ticks || 0);
     if (panelCache && panelCache.p === p && now - panelCache.t < 300) return panelCache.v;
@@ -352,8 +352,8 @@
     } catch (e) { player = save; v = null; }
     panelCache = { p: p, t: now, v: v };
     return v;
-  };
-  var shadowScale = function (m, k) {
+  }finally{__P.x(__pi)}};
+  var shadowScale = function (m, k) {var __pi=__P.e(6182);try{
     var t = tierOf(k), p = P(); if (!t || !p || !p.d) return;
     var r = t[1], dr = t[2], d = p.d, pn = panelOf();
     var hit = pn ? pn.hit * 2 : Math.max(10, ((Number(d.meleeDmg) || 0) + 20) * 2);
@@ -367,10 +367,10 @@
     m.hit = Math.round((pn ? pn.acc * 2 : Math.max(Number(d.meleeHit) || 0, Number(d.rangedHit) || 0)) * r);
     try { var iv = (typeof playerAttackIntervalTicks === 'function') ? playerAttackIntervalTicks() / 10 : 1; m.atkSpd = Math.max(0.5, iv); } catch (e) {}
     m._afkShadow = t[3];
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 場上強制敵對 NPC ──
-  var huntMap = function () {
+  var huntMap = function () {var __pi=__P.e(6183);try{
     var ms = (typeof mapState !== 'undefined') ? mapState : null; if (!ms || !ms.current) return false;
     var c = String(ms.current);
     if (c.indexOf('town_') === 0 || c === 'rift_battle' || c.indexOf('siege') === 0) return false;
@@ -378,36 +378,36 @@
     if (typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[c]) return false;
     try { if (window.__afkDreamStar && window.__afkDreamStar.on()) return false; } catch (e) {}
     return true;
-  };
-  var live = function (m) { return m && !m._dead && m.curHp > 0; };
-  var dream = function () { var p = P(); return !!(p && p.sherineDream && p.sherineMad); };
+  }finally{__P.x(__pi)}};
+  var live = function (m) {var __pi=__P.e(6184);try{ return m && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}};
+  var dream = function () {var __pi=__P.e(6185);try{ var p = P(); return !!(p && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
   var call = null;   // 呼朋引伴：{ map, need, filled }
-  window.__afkHostileCall = function () { return forceNext > 0 || !!(call && typeof mapState !== 'undefined' && call.map === mapState.current && !call.filled); };
-  var hostilesOnField = function (ws) { return mapState.mobs.filter(function (m) { return live(m) && isWarMob(m, ws); }).length; };
+  window.__afkHostileCall = function () {var __pi=__P.e(6186);try{ return forceNext > 0 || !!(call && typeof mapState !== 'undefined' && call.map === mapState.current && !call.filled); }finally{__P.x(__pi)}};
+  var hostilesOnField = function (ws) {var __pi=__P.e(6187);try{ return mapState.mobs.filter(function (m) { return live(m) && isWarMob(m, ws); }).length; }finally{__P.x(__pi)}};
   // 離線結算／背景補跑：照「掛機期間遭遇玩家對戰」開關（offlinechase，預設關）——關著就不出敵對血盟的人
   //   （玩家 2026-11-01 19:16：持有 5 座城被宣戰，補跑時場上幾乎都是敵對玩家，離線 15 分鐘要補跑 10 分鐘；
   //    玩家型 NPC 打得久、強弱差很多，快速結算取樣不穩、退回逐 tick 全模擬，跟 NPC 血盟群戰同一個原因）
-  var offQuiet = function () {
+  var offQuiet = function () {var __pi=__P.e(6188);try{
     try { return !!(typeof window.__afkOfflineNow === 'function' && window.__afkOfflineNow() && !(T && T.enabled('offlinechase'))); } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   // 七城宣戰／強制宣戰的敵對玩家只找「開著 PVP、不是新手」的角色（2026-11-03）
-  var pvpTarget = function () { var p = P(); return !!(p && p.pvpOn && !newbie(p)); };
-  var need = function () {
+  var pvpTarget = function () {var __pi=__P.e(6189);try{ var p = P(); return !!(p && p.pvpOn && !newbie(p)); }finally{__P.x(__pi)}};
+  var need = function () {var __pi=__P.e(6190);try{
     var d = data(); if (!d.warIds.length || !huntMap() || offQuiet() || !pvpTarget()) return 0;
     if (window.__afkHostileCall()) return call.need;
     return groupSize(d.kills);
-  };
-  window.__afkWantHostile = function (idx) {
+  }finally{__P.x(__pi)}};
+  window.__afkWantHostile = function (idx) {var __pi=__P.e(6191);try{
     try { if (!pvpTarget()) return false; if (forceNext > 0) return true; var n = need(); if (!n) return false; return hostilesOnField() < n; } catch (e) { return false; }
-  };
-  var forcedOpponent = function () {
+  }finally{__P.x(__pi)}};
+  var forcedOpponent = function () {var __pi=__P.e(6192);try{
     var f = forced(); if (!f) return null;
     var onF = mapState.mobs.filter(Boolean).map(function (m) { return m.n; });
     var sp = pvpCreateRandomOpponent(onF, { warEncounter: true, encounterClanIds: [f.clanId], enemyClanChance: 1 });
     if (!sp || !sp.clanId) return null;
     return { mobId: trollPickClassMob(sp.avatar), spawn: sp };
-  };
-  window.__afkForceTroll = function (idx, mobId) {
+  }finally{__P.x(__pi)}};
+  window.__afkForceTroll = function (idx, mobId) {var __pi=__P.e(6193);try{
     try {
       if (!pvpTarget()) { forceNext = 0; return null; }
       if (forceNext > 0) { forceNext--; return forcedOpponent(); }
@@ -420,10 +420,10 @@
       if (!sp || !sp.clanId) return null;
       return { mobId: trollPickClassMob(sp.avatar), spawn: sp };
     } catch (e) { return null; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.spawnMob === 'function') {
     var oSpawn = window.spawnMob;
-    window.spawnMob = function (idx) {
+    window.spawnMob = function (idx) {var __pi=__P.e(6195);try{
       var r = oSpawn.apply(this, arguments);
       try {
         var m = mapState.mobs[idx];
@@ -431,7 +431,7 @@
         // 傳送控制戒指找來的王：強制宣戰中必定再來 2 名敵對玩家
         if (m && m.boss && mapState._afkWarRing && !mapState._afkWarRingDone && forced() && huntMap()) {
           mapState._afkWarRingDone = true;
-          setTimeout(function () {
+          setTimeout(function () {var __pi=__P.e(6194);try{
             try {
               var slots = (typeof backSlotsActive === 'function' && backSlotsActive()) ? 5 : 3, made = 0;
               for (var i = 0; i < slots && made < 2; i++) { var x = mapState.mobs[i]; if (x && live(x) && (x.boss || x.trollPlayer)) continue; forceNext = 1; mapState.mobs[i] = null; spawnMob(i); if (mapState.mobs[i] && mapState.mobs[i].trollPlayer) made++; }
@@ -439,7 +439,7 @@
               if (made) sys('<span class="text-red-400 font-bold">王的咆哮引來了「' + (forced() || {}).name + '」的 ' + made + ' 名成員。</span>');
               if (!S().ff && typeof renderMobs === 'function') renderMobs();
             } catch (e) { forceNext = 0; }
-          }, 0);
+          }finally{__P.x(__pi)}}, 0);
         }
         if (m && !m._afkWarDone && isWarMob(m)) {
           m._afkWarDone = true;
@@ -455,9 +455,9 @@
         if (call && call.map === mapState.current && !call.filled && hostilesOnField() >= call.need) call.filled = true;
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var fillCall = function () {
+  var fillCall = function () {var __pi=__P.e(6196);try{
     try {
       if (!window.__afkHostileCall()) return;
       var ws = warSet(), slots = (typeof backSlotsActive === 'function' && backSlotsActive()) ? 5 : 3;
@@ -470,12 +470,12 @@
       call.filled = true;
       if (!S().ff && typeof renderMobs === 'function') renderMobs();
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 強制宣戰（玩家 2026-10-26）──
   var FW_EVERY = 8 * 3600000, FW_DUR = 4 * 3600000, FW_RATE = 0.30, FW_MEET = 0.05;
-  var forced = function () { var f = data().forced; return f && f.until > Date.now() ? f : null; };
-  var forcedTick = function () {
+  var forced = function () {var __pi=__P.e(6197);try{ var f = data().forced; return f && f.until > Date.now() ? f : null; }finally{__P.x(__pi)}};
+  var forcedTick = function () {var __pi=__P.e(6200);try{
     var p = P(); if (!p) return;
     var d = data(), now = Date.now(), changed = false;
     // 玩家 11-07：沒有血盟不會被宣戰；之前因為這個漏洞被宣戰的，直接解除、回到和平
@@ -483,7 +483,7 @@
       var ids = (d.warIds || []).slice();
       if (d.forced || ids.length) {
         if (ids.length && typeof _clanWithLock === 'function') {
-          try { _clanWithLock(function (st) { var w = st.npcWorlds && st.npcWorlds[modeKey()]; var ch = false; (w && w.clans || []).forEach(function (c) { if (c && c.hostile && ids.indexOf(c.id) >= 0) { c.hostile = false; ch = true; } }); return ch ? {} : { commit: false }; }); } catch (e) {}
+          try { _clanWithLock(function (st) {var __pi=__P.e(6199);try{ var w = st.npcWorlds && st.npcWorlds[modeKey()]; var ch = false; (w && w.clans || []).forEach(function (c) {var __pi=__P.e(6198);try{ if (c && c.hostile && ids.indexOf(c.id) >= 0) { c.hostile = false; ch = true; } }finally{__P.x(__pi)}}); return ch ? {} : { commit: false }; }finally{__P.x(__pi)}}); } catch (e) {}
         }
         sys('<span class="text-emerald-300 font-bold">🕊 你沒有加入血盟，敵對血盟的宣戰已經解除，回到和平。</span>');
         d.forced = null; d.warIds = []; changed = true;
@@ -508,16 +508,16 @@
       }
     }
     if (changed) save(d);
-  };
+  }finally{__P.x(__pi)}};
   var forceNext = 0;
-  var avgOfMap = function () {
+  var avgOfMap = function () {var __pi=__P.e(6202);try{
     var ids = (DB.maps && DB.maps[mapState.current]) || [], n = 0, a = { lv: 0, hp: 0, hit: 0, ac: 0, mr: 0, atk: 0 };
-    ids.forEach(function (id) { var m = DB.mobs[id]; if (!m || m.boss || m.trollPlayer) return; n++; a.lv += Number(m.lv) || 1; a.hp += Number(m.hp) || 1; a.hit += Number(m.hit) || 0; a.ac += Number(m.ac) || 0; a.mr += Number(m.mr) || 0; var dd = m.dmg || [1, 1]; a.atk += (Number(dd[0]) || 1) * ((Number(dd[1]) || 1) + 1) / 2 + (Number(m.db) || 0); });
+    ids.forEach(function (id) {var __pi=__P.e(6201);try{ var m = DB.mobs[id]; if (!m || m.boss || m.trollPlayer) return; n++; a.lv += Number(m.lv) || 1; a.hp += Number(m.hp) || 1; a.hit += Number(m.hit) || 0; a.ac += Number(m.ac) || 0; a.mr += Number(m.mr) || 0; var dd = m.dmg || [1, 1]; a.atk += (Number(dd[0]) || 1) * ((Number(dd[1]) || 1) + 1) / 2 + (Number(m.db) || 0); }finally{__P.x(__pi)}});
     if (!n) return { lv: (P() && P().lv) || 1, hp: 1000, hit: 20, ac: 0, mr: 0, atk: 20 };
     Object.keys(a).forEach(function (k) { a[k] /= n; });
     return a;
-  };
-  var forcedScale = function (m) {
+  }finally{__P.x(__pi)}};
+  var forcedScale = function (m) {var __pi=__P.e(6203);try{
     var a = avgOfMap(), pn = panelOf() || { hp: 0, hit: 0, ac: 0, mr: 0, acc: 0 };
     m.lv = Math.max(1, Math.round(a.lv));
     m.hp = m.curHp = Math.max(1, Math.round(a.hp + pn.hp * 0.3));
@@ -525,17 +525,17 @@
     m.dmg = [1, Math.max(1, Math.round(e * 0.4))]; m.db = Math.max(0, Math.round(e * 0.8));
     m.ac = Math.round(a.ac + pn.ac * 0.3); m.mr = Math.round(a.mr + pn.mr * 0.3); m.hit = Math.round(a.hit + pn.acc * 0.3);
     m._afkForcedWar = true; m._afkShadow = '強制宣戰';
-  };
-  var isForcedMob = function (m) { var f = forced(); return !!(f && m && m.trollPlayer && m._npcClanId === f.clanId); };
+  }finally{__P.x(__pi)}};
+  var isForcedMob = function (m) {var __pi=__P.e(6204);try{ var f = forced(); return !!(f && m && m.trollPlayer && m._npcClanId === f.clanId); }finally{__P.x(__pi)}};
   if (typeof window.doTeleport === 'function') {
     var oTpW = window.doTeleport;
-    window.doTeleport = function (forceBoss) { var r = oTpW.apply(this, arguments); try { mapState._afkWarRing = !!forceBoss; mapState._afkWarRingDone = false; } catch (e) {} return r; };
+    window.doTeleport = function (forceBoss) {var __pi=__P.e(6205);try{ var r = oTpW.apply(this, arguments); try { mapState._afkWarRing = !!forceBoss; mapState._afkWarRingDone = false; } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
 
   // ── 擊殺：累計、投降；統一期間不掉落（席琳夢域鏡照常掉遺物）──
   if (typeof window.killMob === 'function') {
     var oKill = window.killMob;
-    window.killMob = function (idx) {
+    window.killMob = function (idx) {var __pi=__P.e(6206);try{
       var m = mapState.mobs[idx], war = m && !m._dead && isWarMob(m);
       var r = oKill.apply(this, arguments);
       try {
@@ -551,12 +551,12 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 死亡：連續擊殺歸零（強度階段與投降進度都從頭算）
   if (typeof window.killPlayer === 'function') {
     var oKP = window.killPlayer;
-    window.killPlayer = function () {
+    window.killPlayer = function () {var __pi=__P.e(6207);try{
       var p = P(), was = !!(p && p.dead);
       var r = oKP.apply(this, arguments);
       try {
@@ -566,21 +566,21 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   var noDrop = function (mob) { return unified() && isWarMob(mob); };
   if (typeof window.pledgeBonusDrop === 'function') {
     var oPB = window.pledgeBonusDrop;
-    window.pledgeBonusDrop = function (mob) { if (noDrop(mob)) return null; return oPB.apply(this, arguments); };
+    window.pledgeBonusDrop = function (mob) {var __pi=__P.e(6208);try{ if (noDrop(mob)) return null; return oPB.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (typeof window.playerNpcRelicDrop === 'function') {
     var oPR = window.playerNpcRelicDrop;
-    window.playerNpcRelicDrop = function (mob) { if (noDrop(mob) && !dream()) return; return oPR.apply(this, arguments); };
+    window.playerNpcRelicDrop = function (mob) {var __pi=__P.e(6209);try{ if (noDrop(mob) && !dream()) return; return oPR.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 每小時收成 ──
   var INCOME_MAX_H = 168;
-  var payIncome = function () {
+  var payIncome = function () {var __pi=__P.e(6210);try{
     if (window.LineageClanRewards) return window.LineageClanRewards.income();
     var p = P(); if (!p) return;
     var d = data(), n = held().length, now = Date.now();
@@ -598,10 +598,10 @@
     d.lastPay += hrs * 3600000; save(d);
     sys('<span class="text-yellow-300 font-bold">城堡的管家呈上了 ' + hrs + ' 小時的收成（' + n + ' 座城）：</span>' + [gold ? gold.toLocaleString() + ' 金幣' : '', dia ? dia + ' 龍之鑽石' : '', cry ? cry + ' 席琳結晶' : ''].filter(Boolean).join('、'));
     try { updateUI(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   var oTick = window.tick;
-  window.tick = function () {
+  window.tick = function () {var __pi=__P.e(6211);try{
     var t0 = S().ticks;
     try { return oTick.apply(this, arguments); }
     finally {
@@ -610,72 +610,72 @@
       if (t !== t0 && t % 10 === 0) { try { watchLose(); } catch (e) {} }
       if (call && (typeof mapState === 'undefined' || call.map !== mapState.current)) call = null;
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // 進遊戲時馬上結算離線期間的收成（不用等第一個 10 秒）
   if (typeof window.loadGame === 'function') {
     var oLoadInc = window.loadGame;
-    window.loadGame = function () {
+    window.loadGame = function () {var __pi=__P.e(6213);try{
       var r = oLoadInc.apply(this, arguments), loaded = P();
       try {
-        setTimeout(function () {
+        setTimeout(function () {var __pi=__P.e(6212);try{
           // A fast role switch/new-character flow must not give the previous
           // role's pending login settlement to the newly active character.
           var game = document.getElementById('game-screen');
           if (!loaded || P() !== loaded || !game || game.classList.contains('hidden')) return;
           try { repairMain(); } catch (e) {}
           try { payIncome(); } catch (e) {}
-        }, 1500);
+        }finally{__P.x(__pi)}}, 1500);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { loadGame = window.loadGame; } catch (e) {}
   }
 
   // ── 戰敗冷卻（玩家 2026-10-30 20:43）：攻城打輸後 30 分鐘內，帳號裡所有角色（16 格）都不能宣戰 ──
   var LOSE_KEY = 'afk_siege_lose_until', LOSE_MS = 30 * 60 * 1000, lastLoseEnd = 0;
-  var loseUntil = function () { try { return Number(localStorage.getItem(LOSE_KEY)) || 0; } catch (e) { return 0; } };
-  var loseLeft = function () { return Math.max(0, loseUntil() - Date.now()); };
-  var loseText = function () { var m = Math.ceil(loseLeft() / 60000); return '戰敗後 30 分鐘內，帳號裡所有角色都不能宣戰（還要 ' + m + ' 分鐘）。'; };
-  var watchLose = function () {   // 舊制攻城（endSiege）與肯特新制（SiegeV2.finish）都會把結果寫進 player.siege
+  var loseUntil = function () {var __pi=__P.e(6214);try{ try { return Number(localStorage.getItem(LOSE_KEY)) || 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var loseLeft = function () {var __pi=__P.e(6215);try{ return Math.max(0, loseUntil() - Date.now()); }finally{__P.x(__pi)}};
+  var loseText = function () {var __pi=__P.e(6216);try{ var m = Math.ceil(loseLeft() / 60000); return '戰敗後 30 分鐘內，帳號裡所有角色都不能宣戰（還要 ' + m + ' 分鐘）。'; }finally{__P.x(__pi)}};
+  var watchLose = function () {var __pi=__P.e(6217);try{   // 舊制攻城（endSiege）與肯特新制（SiegeV2.finish）都會把結果寫進 player.siege
     var p = P(), sg = p && p.siege; if (!sg || sg.active || sg.result !== 'lose') return;
     var end = Number(sg.endTime) || 0; if (!end || end === lastLoseEnd || Date.now() - end > 5000) { lastLoseEnd = end || lastLoseEnd; return; }
     lastLoseEnd = end;
     try { localStorage.setItem(LOSE_KEY, String(end + LOSE_MS)); } catch (e) {}
     sys('<span class="text-red-300 font-bold">攻城戰敗。</span><span class="text-slate-300">30 分鐘內，帳號裡所有角色都不能宣戰。</span>');
-  };
-  var lockGuard = function (fn, msgOnly) {
-    return function () {
+  }finally{__P.x(__pi)}};
+  var lockGuard = function (fn, msgOnly) {var __pi=__P.e(6219);try{
+    return function () {var __pi=__P.e(6218);try{
       if (loseLeft() > 0) { sys('<span class="text-amber-300">' + loseText() + '</span>'); try { if (typeof showToast === 'function') showToast(loseText()); } catch (e) {} return; }
       return fn.apply(this, arguments);
-    };
-  };
-  ['startSiege', 'siegeV2BeginKent'].forEach(function (nm) { if (typeof window[nm] === 'function') window[nm] = lockGuard(window[nm]); });
-  if (typeof window.endSiege === 'function') { var oEndS = window.endSiege; window.endSiege = function () { var r = oEndS.apply(this, arguments); try { watchLose(); } catch (e) {} return r; }; }
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
+  ['startSiege', 'siegeV2BeginKent'].forEach(function (nm) {var __pi=__P.e(6220);try{ if (typeof window[nm] === 'function') window[nm] = lockGuard(window[nm]); }finally{__P.x(__pi)}});
+  if (typeof window.endSiege === 'function') { var oEndS = window.endSiege; window.endSiege = function () {var __pi=__P.e(6221);try{ var r = oEndS.apply(this, arguments); try { watchLose(); } catch (e) {} return r; }finally{__P.x(__pi)}}; }
   window.__afkSiegeLose = { left: loseLeft, text: loseText, KEY: LOSE_KEY, MS: LOSE_MS, watch: watchLose };
 
   // ── 介面：攻城選單上方顯示城堡與宣戰狀態 ──
-  var panel = function () {
+  var panel = function () {var __pi=__P.e(6223);try{
     var d = data(), h = held(), n = h.length, t = tierOf(d.kills);
     var inc = n >= 7 ? '每小時 100 龍鑽＋1,000 萬金幣＋100 席琳結晶' : (n >= 5 ? '每小時 500 萬金幣＋100 龍鑽' : (n >= 3 ? '每小時 500 萬金幣' : '3 座以上才有收成'));
     var war = (n >= 7 && d.allWarDone) ? '天下太平，沒有血盟敢宣戰' : (d.warIds.length ? d.warIds.length + ' 個血盟對你宣戰' : (n <= 1 ? '只有 1 座城，沒人對你宣戰' : '—'));
     return '<div class="bg-slate-900/70 border border-amber-700/60 rounded p-3 text-sm text-slate-200 leading-relaxed">' +
       '<div class="afk-lore">「城牆會倒，旗幟會換；唯有統一天下的名字，會被刻進亞丁的歷史。」</div><div class="font-bold text-amber-200 mb-1">🏰 持有城堡 ' + n + '／7' + (n >= 7 ? '（' + unifyTitle() + '）' : '') + '</div>' +
-      '<div>' + (h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('、') || '尚未持有') + '</div>' +
+      '<div>' + (h.map(function (c) {var __pi=__P.e(6222);try{ return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }finally{__P.x(__pi)}}).join('、') || '尚未持有') + '</div>' +
       '<div class="mt-1">收成：' + inc + '</div>' +
       (loseLeft() > 0 ? '<div class="mt-1 text-red-300">⛔ ' + loseText() + '</div>' : '') +
       '<div>宣戰：' + war + '</div>' +
       (forced() ? '<div class="text-red-300">強制宣戰：「' + forced().name + '」（剩 ' + Math.max(1, Math.ceil((forced().until - Date.now()) / 60000)) + ' 分鐘；狩獵 5% 遇敵、傳送戒指找王必定 2 名）</div>' : '<div class="text-slate-400 text-xs">每 8 小時有 30% 機率被隨機一個血盟強制宣戰 4 小時。</div>') +
       '<div>攻城難度：多 ' + ((n >= 1 ? 1 : 0) + (n >= 3 ? 1 : 0) + (n >= 5 ? 1 : 0)) + ' 波守軍（每波 5 名；1 座城起門口、3 座起進內城、5 座起搶塔）；守軍傷害、命中 +' + (n * 10) + '%、受傷 −' + Math.min(70, n * 10) + '%。' + ((typeof window.__afkSiege2On === 'function' && window.__afkSiege2On()) ? '每週每週五 20:00～21:00 會有血盟來攻你的城（守城戰，可以在血盟頁關掉）。' : '離線掛機期間每跨過一次午夜（台灣時間 00:00）有 5% 機率失去一座城。') + '</div>' +
       '<div>已擊殺敵對血盟 ' + d.kills.toLocaleString() + ' 名（目前強度：' + (t ? t[3] : '一般') + '；一次 ' + groupSize(d.kills) + ' 人）' + (n >= 7 && !d.allWarDone ? '・連續擊殺 10,000 名後全體投降（死亡歸零；只有第一次統一會發生）' : '') + '</div></div>';
-  };
+  }finally{__P.x(__pi)}};
   // ── 沒被你打下的城：由 NPC 血盟持有（玩家 2026-10-28：一開始城堡沒被攻打時也要顯示是哪個 NPC 血盟的）──
   //   核心只在你第一次攻城勝利後才分配肯特／風木／海音的持有者，其他四座城沒有；這裡補上：
   //   每座不是你的城，依目前存在的 NPC 血盟隨機指定一個持有者並記下來（血盟消失或你打下來就重新指定）。
   //   攻城畫面「守城血盟」就顯示它，攻城時也由它守城（核心原本的守城規則）。
   var worldCache = { at: 0, w: null };   // 攻城畫面 7 顆城堡各查一次守城血盟 → 同一秒內共用一次讀取（每次讀都要 parse 整份血盟資料，慢手機吃力）
-  var worldNow = function (p) { var t = Date.now(); if (t - worldCache.at > 1000) { worldCache.at = t; try { worldCache.w = npcClanGetWorld(p || P()); } catch (e) { worldCache.w = null; } } return worldCache.w; };
-  var npcOwnerOf = function (city, p) {
+  var worldNow = function (p) {var __pi=__P.e(6224);try{ var t = Date.now(); if (t - worldCache.at > 1000) { worldCache.at = t; try { worldCache.w = npcClanGetWorld(p || P()); } catch (e) { worldCache.w = null; } } return worldCache.w; }finally{__P.x(__pi)}};
+  var npcOwnerOf = function (city, p) {var __pi=__P.e(6225);try{
     var w = worldNow(p);
     var clans = (w && w.clans || []).filter(Boolean); if (!clans.length) return null;
     if (held().indexOf(city) >= 0) return null;
@@ -687,20 +687,20 @@
     var pick = pool[Math.floor(Math.random() * pool.length)];
     own[city] = pick.id; save(d);
     return pick;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.npcClanCastleDefender === 'function') {
     var oDef = window.npcClanCastleDefender;
-    window.npcClanCastleDefender = function (city, p) {
+    window.npcClanCastleDefender = function (city, p) {var __pi=__P.e(6226);try{
       try { if (held().indexOf(city) >= 0) return null; } catch (e) {}   // 你持有的城沒有 NPC 守城血盟
       var r = oDef.apply(this, arguments);
       if (r) return r;
       try { return npcOwnerOf(city, p); } catch (e) { return null; }
-    };
+    }finally{__P.x(__pi)}};
   }
   window.__afkCastleNpcOwner = npcOwnerOf;
   if (typeof window.openSiegeSelect === 'function') {
     var oSel = window.openSiegeSelect;
-    window.openSiegeSelect = function (faction, targetEl) {
+    window.openSiegeSelect = function (faction, targetEl) {var __pi=__P.e(6228);try{
       var r = oSel.apply(this, arguments);
       try {
         var el = targetEl || document.getElementById('interaction-content');
@@ -708,42 +708,42 @@
         if (grid) {
           var box = document.createElement('div'); box.innerHTML = panel(); grid.parentNode.insertBefore(box.firstChild, grid);
           var h = held();
-          grid.querySelectorAll('[data-castle]').forEach(function (b) {
+          grid.querySelectorAll('[data-castle]').forEach(function (b) {var __pi=__P.e(6227);try{
             var c = b.getAttribute('data-castle');
             if (h.indexOf(c) >= 0) { b.disabled = true; b.removeAttribute('onclick'); b.classList.remove('is-open'); b.classList.add('is-locked'); var st = b.querySelector('.siege-castle-status'); if (st) st.textContent = '目前持有'; }
-          });
+          }finally{__P.x(__pi)}});
           var note = el.querySelector('.border-t.border-slate-700'); if (note) note.textContent = '七座城都可以宣戰，最多持有 7 座；離線掛機期間每跨過一次午夜有 5% 機率失去一座（在線上不會）。持有越多城，攻城越難。3 座以上每小時有收成；持有 2 座以上會有血盟對你宣戰。';
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 新城堡的魔物追蹤 NPC：用核心奧貝勒的追蹤畫面
   //   11-16：原本用 div.innerHTML 換名字 → 搜尋欄（afk-trackfind）的事件被洗掉，打字沒反應；
   //   改成只換文字節點，而且每次重畫（選地圖、選魔物）都換，名字不會跳回奧貝勒
   var trkNm = '';
-  var renameText = function (div) {
+  var renameText = function (div) {var __pi=__P.e(6229);try{
     if (!trkNm || !div || !document.createTreeWalker) return;
     var w = document.createTreeWalker(div, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) if (n.nodeValue.indexOf('奧貝勒') >= 0) n.nodeValue = n.nodeValue.replace(/奧貝勒/g, trkNm);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.renderObelNPC === 'function') {
     var oRO = window.renderObelNPC;
-    window.renderObelNPC = function (div) { var r = oRO.apply(this, arguments); try { renameText(div); } catch (e) {} return r; };
+    window.renderObelNPC = function (div) {var __pi=__P.e(6230);try{ var r = oRO.apply(this, arguments); try { renameText(div); } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   if (typeof window.interactNPC === 'function') {
     var oNpcTrk = window.interactNPC;
-    window.interactNPC = function (npcId) {
+    window.interactNPC = function (npcId) {var __pi=__P.e(6233);try{
       trkNm = '';
-      try { if (/^npc_track_/.test(String(npcId))) Object.keys(DB.towns).some(function (t) { return (DB.towns[t].npcs || []).some(function (x) { if (x.id === npcId) { trkNm = x.n; return true; } return false; }); }); } catch (e) {}
+      try { if (/^npc_track_/.test(String(npcId))) Object.keys(DB.towns).some(function (t) {var __pi=__P.e(6232);try{ return (DB.towns[t].npcs || []).some(function (x) {var __pi=__P.e(6231);try{ if (x.id === npcId) { trkNm = x.n; return true; } return false; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); } catch (e) {}
       var r = oNpcTrk.apply(this, arguments);
       try { if (/^npc_track_/.test(String(npcId)) && typeof renderObelNPC === 'function') { var div = document.getElementById('interaction-content'); if (div) renderObelNPC(div); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── 統一天下的稱號：還沒全部投降＝「統一天下 肅清反賊中」，全部投降＝「統一天下」──
-  var unifyTitle = function () { if (!unified()) return ''; return data().allWarDone ? '統一天下' : '統一天下 肅清反賊中'; };
+  var unifyTitle = function () {var __pi=__P.e(6234);try{ if (!unified()) return ''; return data().allWarDone ? '統一天下' : '統一天下 肅清反賊中'; }finally{__P.x(__pi)}};
 
   // ── 血盟等級上限 20（每級 +1 全屬性、+5 四屬性抗性，從 Lv.1 算起），血盟 Buff 乘上持有城堡數 ──
   var CLAN_MAX = 20;
@@ -752,39 +752,39 @@
     while (CLAN_LEVEL_COSTS.length < CLAN_MAX - 1) CLAN_LEVEL_COSTS.push(EXTRA_COST[CLAN_LEVEL_COSTS.length - 9] || 1000000);
     while (CLAN_BUFF_BY_LEVEL.length <= CLAN_MAX) CLAN_BUFF_BY_LEVEL.push(Object.assign({}, CLAN_BUFF_BY_LEVEL[10]));
   } catch (e) {}
-  window.clanLevelInfo = function (xp) {
+  window.clanLevelInfo = function (xp) {var __pi=__P.e(6235);try{
     xp = Math.max(0, Math.floor(Number(xp) || 0));
     var level = 1, spent = 0;
     for (var i = 0; i < CLAN_MAX - 1; i++) { if (xp - spent < CLAN_LEVEL_COSTS[i]) break; spent += CLAN_LEVEL_COSTS[i]; level++; }
     return { level: level, current: Math.max(0, xp - spent), next: level >= CLAN_MAX ? 0 : CLAN_LEVEL_COSTS[level - 1], total: xp };
-  };
+  }finally{__P.x(__pi)}};
   var cache = { at: -1e9, lv: 1, k: 1 };
-  var fresh = function () {   // 重算很頻繁：一秒內只讀一次存檔
+  var fresh = function () {var __pi=__P.e(6236);try{   // 重算很頻繁：一秒內只讀一次存檔
     var now = Date.now(); if (now - cache.at < 1000) return cache;
     cache.at = now;
     try { var st = _clanReadState(); cache.lv = st ? window.clanLevelInfo(st.xp).level : 1; } catch (e) { cache.lv = 1; }
     try { cache.k = Math.max(1, held().length); } catch (e) { cache.k = 1; }
     return cache;
-  };
+  }finally{__P.x(__pi)}};
   var BUFF_KEYS = ['hp', 'mp', 'extraDmg', 'extraHit', 'mr', 'magicDmg', 'hpR', 'mpR', 'ac'];
-  var scaleBuff = function (b) {
+  var scaleBuff = function (b) {var __pi=__P.e(6238);try{
     if (!b) return b;
     var c = fresh(), o = Object.assign({}, b), n = Math.max(1, c.lv);   // 從 Lv.1 起每級 +1 全屬性、+5 四屬性抗性
-    BUFF_KEYS.forEach(function (key) { if (typeof o[key] === 'number') o[key] *= c.k; });
+    BUFF_KEYS.forEach(function (key) {var __pi=__P.e(6237);try{ if (typeof o[key] === 'number') o[key] *= c.k; }finally{__P.x(__pi)}});
     o.allStat = n; o.res4 = n * 5; o.castleMult = c.k;
     return o;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.getClanBuffStats === 'function') {
     var oCB = window.getClanBuffStats;
-    window.getClanBuffStats = function (p) { var b = oCB.apply(this, arguments); return b ? scaleBuff(b) : b; };
+    window.getClanBuffStats = function (p) {var __pi=__P.e(6239);try{ var b = oCB.apply(this, arguments); return b ? scaleBuff(b) : b; }finally{__P.x(__pi)}};
   }
   // 11-20 Ping：傭兵也吃隊長的血盟 Buff（隊長開著就有，不另外扣傭兵的貢獻；傭兵自己那個角色有開的話用自己的）
   //   load 後包在最外層（lzcache、trackinfo 也包了這支）；隊長的結果在一般重算時記下，傭兵重算時沒有自己的就借隊長的。
   //   隊長的 Buff 開／關、等級或城堡數變了 → 傭兵重算一次。
-  var mercClan = function () {
+  var mercClan = function () {var __pi=__P.e(6243);try{
     var o = window.getClanBuffStats; if (typeof o !== 'function' || o.__afkMercClan) return;
     var lead = null, leadKey = 'null', pend = false;
-    var f = function (p) {
+    var f = function (p) {var __pi=__P.e(6242);try{
       var r = o.apply(this, arguments), ally = false;
       try { ally = typeof _recomputingAlly !== 'undefined' && !!_recomputingAlly; } catch (e) {}
       if (ally) return r || (lead ? Object.assign({}, lead) : r);
@@ -796,20 +796,20 @@
             leadKey = k;
             if (!pend && Array.isArray(player.allies) && player.allies.length) {
               pend = true;
-              setTimeout(function () { pend = false; try { (player.allies || []).forEach(function (a) { if (a && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); }); } catch (e) {} }, 0);
+              setTimeout(function () {var __pi=__P.e(6241);try{ pend = false; try { (player.allies || []).forEach(function (a) {var __pi=__P.e(6240);try{ if (a && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); }finally{__P.x(__pi)}}); } catch (e) {} }finally{__P.x(__pi)}}, 0);
             }
           }
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkMercClan = true; Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
     window.getClanBuffStats = f;
-  };
+  }finally{__P.x(__pi)}};
   window.addEventListener('load', function () { setTimeout(mercClan, 120); });
   // 全屬性要在「屬性換算戰鬥數值」之前加進去：掛在 __afkAttrBoost（核心夾上限前呼叫）
   var oBoost = window.__afkAttrBoost;
-  window.__afkAttrBoost = function (p, d) {
+  window.__afkAttrBoost = function (p, d) {var __pi=__P.e(6244);try{
     try {
       var b = (typeof window.getClanBuffStats === 'function') ? window.getClanBuffStats(p) : null;
       if (b && (b.allStat || b.res4)) {
@@ -818,76 +818,76 @@
       }
     } catch (e) {}
     if (typeof oBoost === 'function') return oBoost.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window._clanBuffText === 'function') {
     var oBT = window._clanBuffText;
-    window._clanBuffText = function (buff) {
+    window._clanBuffText = function (buff) {var __pi=__P.e(6245);try{
       if (!buff) return oBT.apply(this, arguments);
       var b = buff.castleMult ? buff : scaleBuff(buff), t = oBT.call(this, b);
       if (b.allStat) t += '、全屬性 +' + b.allStat + '、火水風地抗性 +' + b.res4;
       if (b.castleMult > 1) t += '<div class="text-xs text-amber-300 mt-1">🏰 持有 ' + b.castleMult + ' 座城堡：Buff 數值 ×' + b.castleMult + '</div>';
       return t;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.renderClanTab === 'function') {
     var oCT = window.renderClanTab;
-    window.renderClanTab = function () {
+    window.renderClanTab = function () {var __pi=__P.e(6249);try{
       var r = oCT.apply(this, arguments);
       try {
         var div = document.getElementById('tab-clan'); if (!div) return r;
         var st = _clanReadState(), li = st ? window.clanLevelInfo(st.xp) : null;
-        if (li) div.querySelectorAll('.text-cyan-200.font-bold').forEach(function (el) {
+        if (li) div.querySelectorAll('.text-cyan-200.font-bold').forEach(function (el) {var __pi=__P.e(6246);try{
           if (!/^血盟 Lv\./.test(el.textContent)) return;
           el.textContent = '血盟 Lv.' + li.level + '／' + CLAN_MAX;
           var x = el.nextElementSibling; if (x) x.textContent = '經驗 ' + (li.level >= CLAN_MAX ? st.xp.toLocaleString() + '（最高等級）' : li.current.toLocaleString() + ' / ' + li.next.toLocaleString());
-        });
+        }finally{__P.x(__pi)}});
         var title = unifyTitle(), h = held();
-        div.querySelectorAll('.text-sm.text-slate-400.mt-1').forEach(function (el) {
+        div.querySelectorAll('.text-sm.text-slate-400.mt-1').forEach(function (el) {var __pi=__P.e(6248);try{
           if (el.textContent.indexOf('城堡：') < 0) return;
           // 這格很窄，只放 2～3 個字：1 座顯示城名、多座顯示「N城」、七座「統一」；完整城名與稱號放在滑鼠提示
-          var names = h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; });
+          var names = h.map(function (c) {var __pi=__P.e(6247);try{ return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }finally{__P.x(__pi)}});
           var short = !h.length ? '' : (title ? '統一' : (h.length === 1 ? names[0] : h.length + '城'));
           var tip = h.length ? ('血盟持有 ' + h.length + ' 座城堡' + (title ? '（' + title + '）' : '') + '：' + names.join('、')) : '';
           var txt = short ? '<span class="' + (title ? 'text-yellow-300 font-bold' : 'text-amber-200 font-bold') + '" style="white-space:nowrap" title="' + tip + '">' + short + '</span>' : '';
           if (txt) el.innerHTML = el.innerHTML.replace(/城堡：[\s\S]*$/, '城堡：' + txt);
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 回城選城堡（玩家 2026-10-23）：持有多座時在血盟分頁選回城要回哪一座 ──
-  var homeCity = function () {
+  var homeCity = function () {var __pi=__P.e(6250);try{
     var h = held(), d = data(); if (!h.length) return null;
     if (d.home && h.indexOf(d.home) >= 0) return d.home;
     var main = null; try { main = castleOwnerCity(); } catch (e) {}
     return main && h.indexOf(main) >= 0 ? main : h[0];
-  };
-  var setHome = function (city) {
+  }finally{__P.x(__pi)}};
+  var setHome = function (city) {var __pi=__P.e(6251);try{
     var d = data(); if (held().indexOf(city) < 0) return false;
     d.home = city; save(d); titleCache.at = -1e9;
     sys('<span class="text-amber-200">地圖選單的自選城堡已設為' + (SIEGE_CITY[city] ? SIEGE_CITY[city].castleName : city) + '。</span>');
     return true;
-  };
+  }finally{__P.x(__pi)}};
   // 徽章只放得下 2～3 字：王族「N城主」、其他「N城」，七座「統一」；完整城名放在滑鼠提示
   var badgeCache = { at: -1e9, n: 0 };   // 每個 tick 都會問：一秒內只讀一次
-  window.__afkCastleBadge = function () {
+  window.__afkCastleBadge = function () {var __pi=__P.e(6252);try{
     var p = P(); if (!p) return ''; var now = Date.now();
     if (now - badgeCache.at > 1000) { badgeCache.at = now; try { badgeCache.n = held().length; } catch (e) { badgeCache.n = 0; } }
     var n = badgeCache.n; if (!n) return '';
     if (n >= 7) return '統一';
     return n + '城' + (p.cls === 'royal' ? '主' : '');
-  };
+  }finally{__P.x(__pi)}};
   var titleCache = { at: -1e9, t: '' };
-  window.__afkCastleBadgeTitle = function () {
+  window.__afkCastleBadgeTitle = function () {var __pi=__P.e(6253);try{
     var now = Date.now(); if (now - titleCache.at < 1000) return titleCache.t;
     titleCache.at = now; titleCache.t = badgeTitle(); return titleCache.t;
-  };
-  var badgeTitle = function () {
+  }finally{__P.x(__pi)}};
+  var badgeTitle = function () {var __pi=__P.e(6255);try{
     var h = held(); if (!h.length) return '';
-    var names = h.map(function (c) { return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }).join('、'), hc = homeCity();
+    var names = h.map(function (c) {var __pi=__P.e(6254);try{ return SIEGE_CITY[c] ? SIEGE_CITY[c].name : c; }finally{__P.x(__pi)}}).join('、'), hc = homeCity();
     return '血盟持有 ' + h.length + ' 座城堡' + (h.length >= 7 ? '（' + unifyTitle() + '）' : '') + '：' + names + '。自選城堡：' + (SIEGE_CITY[hc] ? SIEGE_CITY[hc].castleName : '') + '。全商店 8 折、開放城堡';
-  };
+  }finally{__P.x(__pi)}};
 
 
   // ════ 2026-10-25：攻城難度、每日失城、PVP 保護 ════
@@ -898,37 +898,37 @@
   //   持有 3 座以上：進去多一波（進內城先擊退 5 名，守護塔才現身）
   //   持有 5 座以上：搶塔多一波（守護塔出現後再擊退 5 名護塔守軍，塔才打得下來）
   var WAVE_SIZE = 5, SIEGE_STEP = 0.10, LOSS_RATE = 0.05, OFFLINE_GAP = 5 * 60000;   // 失城：5%，只在離線期間跨過的午夜判定（玩家 2026-10-28）
-  var siegeHeld = function () { try { return held().length; } catch (e) { return 0; } };
-  var wavePlan = function (n) { n = n == null ? siegeHeld() : n; return { gate: n >= 1 ? WAVE_SIZE : 0, enter: n >= 3 ? WAVE_SIZE : 0, tower: n >= 5 ? WAVE_SIZE : 0 }; };
-  var waveNeed = function () { var w = wavePlan(); return w.gate + w.enter + w.tower; };
-  var curSiege = function () { var p = P(); return p && p.siege && p.siege.active ? p.siege : null; };
-  var areaNow = function () { try { var s = curSiege(), c = s && SIEGE_CITY[s.city]; if (!c || !mapState) return null; return mapState.current === c.outer ? 'outer' : mapState.current === c.inner ? 'inner' : null; } catch (e) { return null; } };
+  var siegeHeld = function () {var __pi=__P.e(6256);try{ try { return held().length; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var wavePlan = function (n) {var __pi=__P.e(6257);try{ n = n == null ? siegeHeld() : n; return { gate: n >= 1 ? WAVE_SIZE : 0, enter: n >= 3 ? WAVE_SIZE : 0, tower: n >= 5 ? WAVE_SIZE : 0 }; }finally{__P.x(__pi)}};
+  var waveNeed = function () {var __pi=__P.e(6258);try{ var w = wavePlan(); return w.gate + w.enter + w.tower; }finally{__P.x(__pi)}};
+  var curSiege = function () {var __pi=__P.e(6259);try{ var p = P(); return p && p.siege && p.siege.active ? p.siege : null; }finally{__P.x(__pi)}};
+  var areaNow = function () {var __pi=__P.e(6260);try{ try { var s = curSiege(), c = s && SIEGE_CITY[s.city]; if (!c || !mapState) return null; return mapState.current === c.outer ? 'outer' : mapState.current === c.inner ? 'inner' : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
   var outerNow = function () { return areaNow() === 'outer'; };
-  var sieged = function () { try { return typeof isSiegeArea === 'function' && isSiegeArea(mapState.current); } catch (e) { return false; } };
-  var isBuilding = function (m) { return !!(m && m.siegeEnemy && m.boss && (m.race === '建築' || m.noAttack)); };   // 城門／守護塔
-  var towerUp = function () { try { return (mapState.mobs || []).some(function (m) { return m && !m._dead && isBuilding(m); }); } catch (e) { return false; } };
-  var stageOf = function (s) {   // 目前要累積的那一波（null＝沒有待擊退的守軍）
+  var sieged = function () {var __pi=__P.e(6261);try{ try { return typeof isSiegeArea === 'function' && isSiegeArea(mapState.current); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var isBuilding = function (m) {var __pi=__P.e(6262);try{ return !!(m && m.siegeEnemy && m.boss && (m.race === '建築' || m.noAttack)); }finally{__P.x(__pi)}};   // 城門／守護塔
+  var towerUp = function () {var __pi=__P.e(6264);try{ try { return (mapState.mobs || []).some(function (m) {var __pi=__P.e(6263);try{ return m && !m._dead && isBuilding(m); }finally{__P.x(__pi)}}); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var stageOf = function (s) {var __pi=__P.e(6265);try{   // 目前要累積的那一波（null＝沒有待擊退的守軍）
     var a = areaNow(); if (!s || !s._afkWave) return null;
     var w = s._afkWave;
     if (a === 'outer' && !s.gateKilled && w.gateKills < w.gate) return 'gate';
     if (a === 'inner' && !towerUp() && w.enterKills < w.enter) return 'enter';
     if (a === 'inner' && towerUp() && w.towerKills < w.tower) return 'tower';
     return null;
-  };
+  }finally{__P.x(__pi)}};
   var STAGE_N = { gate: '門口', enter: '內城入口', tower: '守護塔前' };
   if (typeof window.startSiege === 'function') {
     var oStart2 = window.startSiege;
-    window.startSiege = function (faction, city) {
+    window.startSiege = function (faction, city) {var __pi=__P.e(6266);try{
       var r = oStart2.apply(this, arguments);
       try { var s = curSiege(); if (s && !s._afkWave) { var w = wavePlan(); s._afkWave = { gate: w.gate, enter: w.enter, tower: w.tower, gateKills: 0, enterKills: 0, towerKills: 0 }; s._afkNeed = waveNeed(); s._afkKills = 0; s._afkMult = 1 + SIEGE_STEP * siegeHeld();
         var waves = (w.gate ? 1 : 0) + (w.enter ? 1 : 0) + (w.tower ? 1 : 0);
         if (waves) sys('<span class="text-red-300 font-bold">你的血盟已持有 ' + siegeHeld() + ' 座城，各方勢力聯手守城：多 ' + waves + ' 波守軍（每波 ' + WAVE_SIZE + ' 名：' + [w.gate ? '門口' : '', w.enter ? '進內城' : '', w.tower ? '搶塔' : ''].filter(Boolean).join('、') + '，打完才回到原本的城門／守護塔出現規則）；守軍傷害、命中 +' + Math.round(SIEGE_STEP * siegeHeld() * 100) + '%、受到的傷害 −' + Math.min(70, Math.round(SIEGE_STEP * siegeHeld() * 100)) + '%。</span>'); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.spawnMob === 'function') {
     var oSpawnS = window.spawnMob;
-    window.spawnMob = function (idx) {
+    window.spawnMob = function (idx) {var __pi=__P.e(6267);try{
       var s = curSiege(), st = stageOf(s), block = st === 'gate' || st === 'enter';   // 門口／內城入口那一波沒打完：城門、守護塔先不出現
       if (block) { try { mapState.suppressSiegeBoss = true; mapState.forceBoss = false; } catch (e) {} }
       var r = oSpawnS.apply(this, arguments);
@@ -948,7 +948,7 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── 攻城守軍改看你的面板（玩家 2026-10-31 14:11：手機實測外門、內城各 4 秒就打完）──
   //   原本守軍跟城門／守護塔只看你的等級（HP 約 10～15×等級、城門 300×等級、守護塔 500×等級），後期一碰就倒。
@@ -958,10 +958,10 @@
   //   持有城數的 +10%／座、多波守軍照舊疊在上面。
   var SIEGE_PANEL = { r: 1.5, gate: 600, tower: 800 };
   //   人數：HP 再乘「隊伍人數÷8」（你＋傭兵；一人 ×0.125、8 人 ×1、16 人 ×2；守軍、城門、守護塔都一樣），一個人打不會被卡死
-  var partyF = function () { var p = P(); var n = 1 + ((p && p.allies) || []).filter(function (a) { return a && !a._downed; }).length; return Math.max(0.125, Math.min(2, n / 8)); };
+  var partyF = function () {var __pi=__P.e(6268);try{ var p = P(); var n = 1 + ((p && p.allies) || []).filter(function (a) { return a && !a._downed; }).length; return Math.max(0.125, Math.min(2, n / 8)); }finally{__P.x(__pi)}};
   if (typeof window.applySiegeEnemyScaling === 'function') {
     var oSiegeScale = window.applySiegeEnemyScaling;
-    window.applySiegeEnemyScaling = function (mob) {
+    window.applySiegeEnemyScaling = function (mob) {var __pi=__P.e(6269);try{
       var r = oSiegeScale.apply(this, arguments);
       try {
         var p = P(), pn = panelOf(); if (!mob || !p || !pn || p.classicMode) return r;
@@ -972,11 +972,11 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('applySiegeEnemyScaling = window.applySiegeEnemyScaling'); } catch (e) {}
   }
   // 守軍（含扮成玩家的守軍）：生出來當下換成面板基準，之後才疊持有城數的 +10%／座（見上面的 spawnMob）
-  var siegeDefenderScale = function (mob) {
+  var siegeDefenderScale = function (mob) {var __pi=__P.e(6270);try{
     var p = P(), pn = panelOf(); if (!mob || !p || !pn || p.classicMode || isBuilding(mob) || mob.race === '建築') return;
     var rr = SIEGE_PANEL.r, e = Math.max(1, Math.round(pn.hit * 2 * rr));
     mob.hp = mob.curHp = Math.max(mob.hp || 1, Math.round(pn.hp * 2 * rr * partyF()));
@@ -985,26 +985,26 @@
     mob.mr = Math.max(Number(mob.mr) || 0, Math.round(pn.mr * 2 * rr));
     mob.hit = Math.max(Number(mob.hit) || 0, Math.round(pn.acc * 2 * rr));
     mob._afkSiegePanel = true;
-  };
+  }finally{__P.x(__pi)}};
   window.__afkSiegePanel = SIEGE_PANEL;
 
   // 搶塔那一波沒打完時，守護塔不是目標：自動改打護塔守軍（不然會一直打 1 HP 的塔）
-  var shiftOffTower = function () {
+  var shiftOffTower = function () {var __pi=__P.e(6272);try{
     try {
       var cur = mapState.mobs[mapState.targetIdx];
       if (!cur || !isBuilding(cur) || stageOf(curSiege()) !== 'tower') return;
       var j = -1, born = Infinity;
-      mapState.mobs.forEach(function (m, i) { if (m && !m._dead && m.curHp > 0 && !isBuilding(m) && (m._born || 0) < born) { born = m._born || 0; j = i; } });
+      mapState.mobs.forEach(function (m, i) {var __pi=__P.e(6271);try{ if (m && !m._dead && m.curHp > 0 && !isBuilding(m) && (m._born || 0) < born) { born = m._born || 0; j = i; } }finally{__P.x(__pi)}});
       if (j >= 0) mapState.targetIdx = j;
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.getTarget === 'function') {
     var oTgt = window.getTarget;
-    window.getTarget = function () { shiftOffTower(); var t = oTgt.apply(this, arguments); if (t && isBuilding(t) && stageOf(curSiege()) === 'tower') { shiftOffTower(); t = oTgt.apply(this, arguments); } return t; };
+    window.getTarget = function () {var __pi=__P.e(6273);try{ shiftOffTower(); var t = oTgt.apply(this, arguments); if (t && isBuilding(t) && stageOf(curSiege()) === 'tower') { shiftOffTower(); t = oTgt.apply(this, arguments); } return t; }finally{__P.x(__pi)}};
   }
   if (typeof window.killMob === 'function') {
     var oKillS = window.killMob;
-    window.killMob = function (idx) {
+    window.killMob = function (idx) {var __pi=__P.e(6274);try{
       var m = mapState.mobs[idx], s = curSiege(), st = stageOf(s);
       // 搶塔那一波還沒打完：守護塔撐著 1 HP 不倒
       if (st === 'tower' && m && !m._dead && isBuilding(m)) {
@@ -1026,27 +1026,27 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 每天 00:00（UTC+8）隨機失去一座城
-  var dayKey = function (t) { var d = new Date((t || Date.now()) + 8 * 3600000); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
-  var dayNum = function (t) { return Math.floor(((t || Date.now()) + 8 * 3600000) / 86400000); };
-  var loseCastle = function (city) {
+  var dayKey = function (t) {var __pi=__P.e(6275);try{ var d = new Date((t || Date.now()) + 8 * 3600000); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); }finally{__P.x(__pi)}};
+  var dayNum = function (t) {var __pi=__P.e(6276);try{ return Math.floor(((t || Date.now()) + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var loseCastle = function (city) {var __pi=__P.e(6278);try{
     var p = P(), d = data(), was = d.castles.length;
     if (d.npcOwners) delete d.npcOwners[city];   // 失去的城：之後重新指定攻下它的 NPC 血盟
     d.castles = d.castles.filter(function (c) { return c !== city; });
     var main = null; try { main = clanGetCastleCity(p); } catch (e) {}
     if (main === city) {
       var next = d.castles.length ? d.castles[d.castles.length - 1] : null;
-      try { _clanWithLock(function (st) { var info = st.modes[modeKey()]; if (!info) return { commit: false }; info.castle = next; return {}; }); } catch (e) {}
+      try { _clanWithLock(function (st) {var __pi=__P.e(6277);try{ var info = st.modes[modeKey()]; if (!info) return { commit: false }; info.castle = next; return {}; }finally{__P.x(__pi)}}); } catch (e) {}
       try { rememberCastleOwnerCity(next); } catch (e) {}
     }
     if (was >= 7 && d.everUnified && !d.allWarDone) { d.allWarDone = true; sys('<span class="text-slate-300">天下不再歸一，肅清反賊的一萬人之戰隨之落幕——這段歷史不會再重演。</span>'); }
     save(d);
     try { if (typeof window.castleGuardsOnCastleLost === 'function') window.castleGuardsOnCastleLost(city); } catch (e) {}
     sys('<span class="text-red-400 font-bold">🏴 夜半時分，' + (SIEGE_CITY[city] ? SIEGE_CITY[city].name : city) + '的城門被敵軍攻破——你的血盟失去了這座城。</span>');
-  };
-  var dailyLoss = function () {
+  }finally{__P.x(__pi)}};
+  var dailyLoss = function () {var __pi=__P.e(6280);try{
     var p = P(); if (!p || !(typeof clanGetModeInfo === 'function' && clanGetModeInfo(p))) return;
     var d = data(), today = dayNum(), now = Date.now(), seen = Number(d.seenAt) || 0;
     // 玩家 2026-10-28：只有離線掛機（關掉網頁、或畫面停住超過 5 分鐘）期間跨過的午夜才判定；自己在線上跨過午夜不會失城
@@ -1064,13 +1064,13 @@
     try { syncWar(true); badgeCache.at = -1e9; titleCache.at = -1e9; updateUI(); } catch (e) {}
     // 存檔延到瀏覽器有空時（手機上整份存檔壓縮要 1 秒，不要卡在戰鬥 tick 裡）；換了角色／存檔位就不存
     var slot0 = currentSlot, p0 = player;
-    var later = function () { try { if (currentSlot === slot0 && player === p0 && player && player.cls) saveGame(); } catch (e) {} };
+    var later = function () {var __pi=__P.e(6279);try{ try { if (currentSlot === slot0 && player === p0 && player && player.cls) saveGame(); } catch (e) {} }finally{__P.x(__pi)}};
     try { if (typeof requestIdleCallback === 'function') requestIdleCallback(later, { timeout: 5000 }); else setTimeout(later, 0); } catch (e) { later(); }
-  };
+  }finally{__P.x(__pi)}};
   // 主城修復（玩家 2026-11-02 21:02：反王肯恩「篡位者的懸賞」一次都沒遇過）：
   //   七城清單裡有城、血盟卻沒記主城時，遊戲把你當成「沒有城」——商店 8 折、城主的世界事件、攻城獲勝的城鎮都不算。
   //   這時把回城選的那座（沒選就清單第一座）補回成血盟的主城。
-  var repairMain = function () {
+  var repairMain = function () {var __pi=__P.e(6281);try{
     var p = P(); if (!p || p.classicMode || typeof clanGetModeInfo !== 'function') return false;
     var info = clanGetModeInfo(p); if (!info || info.castle) return false;
     var d = data(); if (!d.castles || !d.castles.length) return false;
@@ -1078,27 +1078,27 @@
     var r = null; try { r = window.clanSetCastle(c); } catch (e) {}
     if (r && r.ok) { try { rememberCastleOwnerCity(c); } catch (e) {} try { castleOwnerCity(true); } catch (e) {} titleCache.at = -1e9; badgeCache.at = -1e9; return true; }
     return false;
-  };
+  }finally{__P.x(__pi)}};
   var oTick2 = window.tick;
-  window.tick = function () {
+  window.tick = function () {var __pi=__P.e(6282);try{
     var t0 = S().ticks;
     try { return oTick2.apply(this, arguments); }
     finally { var t = S().ticks; if (t !== t0 && t % 100 === 50) { try { dailyLoss(); } catch (e) {} try { repairMain(); } catch (e) {} } }
-  };
+  }finally{__P.x(__pi)}};
   // PVP 死亡噴裝：統一中或曾經統一 → 昇華支配 +5 遺物（含至高的支配）不會噴
-  var asc5 = function (it) { try { var m = /~a(\d)/.exec(String(it && it.id || '')); return !!(m && +m[1] >= 5); } catch (e) { return false; } };
+  var asc5 = function (it) {var __pi=__P.e(6283);try{ try { var m = /~a(\d)/.exec(String(it && it.id || '')); return !!(m && +m[1] >= 5); } catch (e) { return false; } }finally{__P.x(__pi)}};
   if (typeof window.pvpChaoticDeathItemLoss === 'function') {
     var oLoss = window.pvpChaoticDeathItemLoss;
-    window.pvpChaoticDeathItemLoss = function () {
+    window.pvpChaoticDeathItemLoss = function () {var __pi=__P.e(6286);try{
       var p = P(), guard = []; 
       try {
         if (p && (unified() || data().everUnified)) {
-          Object.keys(p.eq || {}).forEach(function (k) { var it = p.eq[k]; if (it && asc5(it) && !it.lock) { it.lock = true; guard.push(it); } });
-          (p.inv || []).forEach(function (it) { if (it && asc5(it) && !it.lock) { it.lock = true; guard.push(it); } });
+          Object.keys(p.eq || {}).forEach(function (k) {var __pi=__P.e(6284);try{ var it = p.eq[k]; if (it && asc5(it) && !it.lock) { it.lock = true; guard.push(it); } }finally{__P.x(__pi)}});
+          (p.inv || []).forEach(function (it) {var __pi=__P.e(6285);try{ if (it && asc5(it) && !it.lock) { it.lock = true; guard.push(it); } }finally{__P.x(__pi)}});
         }
         return oLoss.apply(this, arguments);
       } finally { guard.forEach(function (it) { delete it.lock; }); }
-    };
+    }finally{__P.x(__pi)}};
   }
   window.__afkSiegeRules = { waveNeed: waveNeed, wavePlan: wavePlan, stageOf: stageOf, dailyLoss: dailyLoss, loseCastle: loseCastle, dayNum: dayNum, asc5: asc5 };
 
@@ -1106,34 +1106,34 @@
   var TERR = { kent: ['kent', 'silverknight', 'gludin', 'talkingisland'], windwood: ['windwood', 'fairyforest'], heine: ['heine'], giran: ['giran'],
     orc_fortress: ['burningwillow'], dwarf_castle: ['witon'], aden: ['aden', 'oren'] };
   var TERR_RATE = 0.8;
-  var terrCity = function (town) {
+  var terrCity = function (town) {var __pi=__P.e(6287);try{
     var reg = null; try { reg = typeof mapRegionOf === 'function' ? mapRegionOf(town || (mapState && mapState.current)) : null; } catch (e) {}
     if (!reg) return null; var h = held();
     for (var c in TERR) if (h.indexOf(c) >= 0 && TERR[c].indexOf(reg) >= 0) return c;
     return null;
-  };
-  var discountable = function (d) {
+  }finally{__P.x(__pi)}};
+  var discountable = function (d) {var __pi=__P.e(6288);try{
     if (!d) return false; var n = String(d.n || '');
     if (d.type === 'pot' || d.type === 'scroll' || /卷軸|捲軸/.test(n)) return true;
     return d.ttmiBuffFamily === 'food' || /料理|餅乾|麵包|蛋糕|湯|肉|魚|水果|果汁/.test(n) && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc';
-  };
+  }finally{__P.x(__pi)}};
   var priceCtx = null;
   if (typeof window.shopPrice === 'function') {
     var oSP = window.shopPrice;
-    window.shopPrice = function (base) {
+    window.shopPrice = function (base) {var __pi=__P.e(6289);try{
       var v = oSP.apply(this, arguments);
       try { if (priceCtx && discountable(priceCtx) && terrCity()) v = Math.floor(v * TERR_RATE); } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.buyItem === 'function') {
     var oBuyT = window.buyItem;
-    window.buyItem = function (id) { var sv = priceCtx; priceCtx = DB.items[id] || null; try { return oBuyT.apply(this, arguments); } finally { priceCtx = sv; } };
+    window.buyItem = function (id) {var __pi=__P.e(6290);try{ var sv = priceCtx; priceCtx = DB.items[id] || null; try { return oBuyT.apply(this, arguments); } finally { priceCtx = sv; } }finally{__P.x(__pi)}};
   }
   if (typeof window.renderShopItems === 'function' && typeof window.getIconUrl === 'function') {
     var oRSI = window.renderShopItems, oIcon = window.getIconUrl, rendering = false;
-    window.getIconUrl = function (d) { if (rendering) priceCtx = d || null; return oIcon.apply(this, arguments); };   // 商店清單逐項：先取圖示、再算價格 → 借這一步知道正在算哪件
-    window.renderShopItems = function () {
+    window.getIconUrl = function (d) {var __pi=__P.e(6291);try{ if (rendering) priceCtx = d || null; return oIcon.apply(this, arguments); }finally{__P.x(__pi)}};   // 商店清單逐項：先取圖示、再算價格 → 借這一步知道正在算哪件
+    window.renderShopItems = function () {var __pi=__P.e(6292);try{
       rendering = true; var sv = priceCtx;
       try { var r = oRSI.apply(this, arguments); } finally { rendering = false; priceCtx = sv; }
       try {
@@ -1141,9 +1141,9 @@
         if (c && list && !list.querySelector('.afk-terr-note')) { var n = document.createElement('div'); n.className = 'afk-terr-note text-amber-300 text-sm mb-2'; n.textContent = '🏰 這裡是你持有的' + (SIEGE_CITY[c] ? SIEGE_CITY[c].name : c) + '領地：藥水、卷軸、食物再打 8 折（已算進價格）。'; list.insertBefore(n, list.firstChild); }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   window.__afkCastleWar = { repairMain: repairMain, forced: forced, forcedTick: forcedTick, forcedScale: forcedScale, homeCity: homeCity, setHome: setHome, unifyTitle: unifyTitle, held: held, data: data, save: save, syncWar: syncWar, tierOf: tierOf, groupSize: groupSize, payIncome: payIncome, shadowScale: shadowScale, NEW: NEW, need: need, unified: unified,
     _setCall: function (c) { call = c; }, fillCall: fillCall };
   console.log('[AFK-castlewar] 已啟用：七城攻城、城堡收成、宣戰與統一天下');
-})();
+}finally{__P.x(__pi)}})();

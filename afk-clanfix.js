@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-clanfix.js — 血盟資料讀不出來時自動救回（玩家 2026-11-02 22:15 回報手機出現「血盟資料無法讀取。」）
  *
  *   血盟資料（fb5_clan_state_v1）是所有角色共用的一份大字串（含 NPC 血盟名冊，可能好幾百 KB）。
@@ -11,21 +11,21 @@
  *   不改任何血盟規則。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12263);try{
   var W = window;
   if (typeof W._clanReadStateResult !== 'function' || typeof W._clanWriteState !== 'function' || typeof W._clanDefaultState !== 'function') return;
   var KEY = (typeof CLAN_STATE_KEY === 'string' && CLAN_STATE_KEY) ? CLAN_STATE_KEY : 'fb5_clan_state_v1', BAK = 'fb5_clan_core_bak';
-  var lsGet = function (k) { try { return typeof _lsGet === 'function' ? _lsGet(k) : localStorage.getItem(k); } catch (e) { return null; } };
-  var lsSet = function (k, v) { try { if (typeof _lsSet === 'function') return _lsSet(k, v); localStorage.setItem(k, v); return true; } catch (e) { return false; } };
-  var payloadOf = function () {
+  var lsGet = function (k) {var __pi=__P.e(12254);try{ try { return typeof _lsGet === 'function' ? _lsGet(k) : localStorage.getItem(k); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var lsSet = function (k, v) {var __pi=__P.e(12255);try{ try { if (typeof _lsSet === 'function') return _lsSet(k, v); localStorage.setItem(k, v); return true; } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var payloadOf = function () {var __pi=__P.e(12256);try{
     var raw = lsGet(KEY); if (raw == null) return { raw: null, text: null };
     var text = raw;
     try { if (raw.slice(0, 4) === 'LZ1:') text = LZString.decompressFromUTF16(raw.slice(4)); } catch (e) { text = null; }
     if (typeof text === 'string' && typeof _saveUnwrap === 'function') { try { var u = _saveUnwrap(text); if (u && u.payload != null) text = u.payload; } catch (e) {} }
     return { raw: raw, text: typeof text === 'string' ? text : null };
-  };
+  }finally{__P.x(__pi)}};
   // 從（可能被截斷的）JSON 文字裡把某個欄位的物件挖出來
-  var dig = function (text, field) {
+  var dig = function (text, field) {var __pi=__P.e(12257);try{
     var i = text.indexOf('"' + field + '":'); if (i < 0) return undefined;
     var j = i + field.length + 3; while (j < text.length && /\s/.test(text[j])) j++;
     if (text[j] !== '{') { var m = /^-?\d+(\.\d+)?/.exec(text.slice(j)); return m ? Number(m[0]) : undefined; }
@@ -36,16 +36,16 @@
       if (c === '"') inStr = true; else if (c === '{') depth++; else if (c === '}') { depth--; if (depth === 0) { try { return JSON.parse(text.slice(j, k + 1)); } catch (e) { return undefined; } } }
     }
     return undefined;
-  };
-  var readBak = function () { try { var s = lsGet(BAK); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+  }finally{__P.x(__pi)}};
+  var readBak = function () {var __pi=__P.e(12258);try{ try { var s = lsGet(BAK); return s ? JSON.parse(s) : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
   var lastBak = 0, lastBakStr = '';
-  var backup = function (st) {
+  var backup = function (st) {var __pi=__P.e(12259);try{
     if (!st || Date.now() - lastBak < 60000) return;
     lastBak = Date.now();
     try { var s = JSON.stringify({ xp: st.xp || 0, modes: st.modes || {}, members: st.members || {}, at: Date.now() }); if (s !== lastBakStr && (st.modes && (st.modes.normal || st.modes.classic))) { lsSet(BAK, s); lastBakStr = s; } } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   var tried = false;
-  var salvage = function () {
+  var salvage = function () {var __pi=__P.e(12261);try{
     var pl = payloadOf(), got = null, src = '';
     if (pl.text) {
       var modes = dig(pl.text, 'modes'), members = dig(pl.text, 'members'), xp = dig(pl.text, 'xp');
@@ -58,11 +58,11 @@
     var ok = false; try { ok = _clanWriteState(st) !== false; } catch (e) { ok = false; }
     if (!ok) return null;
     W.__afkClanFix.last = { at: Date.now(), src: src };
-    setTimeout(function () { try { if (typeof logSys === 'function') logSys('<span class="text-amber-300">血盟資料讀取失敗，已從' + (src === 'backup' ? '備份' : '原本的資料') + '救回你的血盟；其他 NPC 血盟名冊重新產生。</span>'); } catch (e) {} }, 0);
+    setTimeout(function () {var __pi=__P.e(12260);try{ try { if (typeof logSys === 'function') logSys('<span class="text-amber-300">血盟資料讀取失敗，已從' + (src === 'backup' ? '備份' : '原本的資料') + '救回你的血盟；其他 NPC 血盟名冊重新產生。</span>'); } catch (e) {} }finally{__P.x(__pi)}}, 0);
     return true;
-  };
+  }finally{__P.x(__pi)}};
   var o = W._clanReadStateResult;
-  W._clanReadStateResult = function () {
+  W._clanReadStateResult = function () {var __pi=__P.e(12262);try{
     var r = o.apply(this, arguments);
     try {
       if (r && r.ok) {
@@ -77,7 +77,7 @@
       }
     } catch (e) { console.warn('[AFK-clanfix]', e); }
     return r;
-  };
+  }finally{__P.x(__pi)}};
   try { (0, eval)('_clanReadStateResult = window._clanReadStateResult'); } catch (e) {}
   W.__afkClanFix = { dig: dig, salvage: salvage, backup: backup, payloadOf: payloadOf, BAK: BAK, last: null };
-})();
+}finally{__P.x(__pi)}})();

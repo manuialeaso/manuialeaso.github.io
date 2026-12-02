@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-trackinfo.js — 狀態欄補充（魔物追蹤時間／龍裔／血盟 Buff／生效中套裝／找王／迴避王）
  *
  * 一支外掛、一個開關，補的都是同一件事：**明明生效中、玩家卻在畫面上看不到的東西**，
@@ -36,16 +36,16 @@
  *   載入順序要排在 afk-battlebuffs 之前（手機戰鬥框下方的鏡射才含這幾格）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6507);try{
 
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('trackinfo'); }
+  function on() {var __pi=__P.e(6492);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('trackinfo'); }finally{__P.x(__pi)}}
 
   // ⚠ player/state/mapState/DB/BUFF_NAMES 在核心是 let/const/function 宣告＝不掛在 window 上
   //   （window.player 永遠 undefined，寫成 window.player && … 會整支安靜失效）。
   //   外掛是普通 <script>，直接用識別字就讀得到同一個全域繫結。
 
   // ── 🔍 魔物追蹤（回傳 null＝沒有追蹤／資料不全，呼叫端直接不顯示）───────
-  function buildSpan() {
+  function buildSpan() {var __pi=__P.e(6493);try{
     var tr = (typeof player !== 'undefined') && player.tracking;
     if (!tr || !tr.until || !(tr.until > Date.now())) return null;
 
@@ -61,28 +61,28 @@
     span.title = here ? '追蹤中：這張圖該怪的出現率提高' : '追蹤的地圖不是這裡（要到「' + mapName + '」才生效）';
     span.textContent = '🔍 追蹤:' + mobName + ' ' + (h > 0 ? h + '時' : '') + m + '分';
     return span;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 血盟 Buff：包住核心的查詢函式，只記結果 ──────────────────────────
   var _clanOn = null;   // null＝還沒觀察到（第一次顯示時補問一次）
-  function hookClanBuff() {
+  function hookClanBuff() {var __pi=__P.e(6495);try{
     if (typeof getClanBuffStats !== 'function') return;
     var orig = getClanBuffStats;
-    window.getClanBuffStats = function (p) {
+    window.getClanBuffStats = function (p) {var __pi=__P.e(6494);try{
       var r = orig.apply(this, arguments);
       // 傭兵重算也會呼叫（p＝該傭兵）→ 只認玩家自己那次
       if (p == null || (typeof player !== 'undefined' && p === player)) _clanOn = !!r;
       return r;
-    };
-  }
-  function clanActive() {
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}}
+  function clanActive() {var __pi=__P.e(6496);try{
     if (_clanOn === null) { try { _clanOn = !!getClanBuffStats(); } catch (e) { _clanOn = false; } }
     return _clanOn;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 套裝：門檻取自核心原始碼，名稱取自 DB.sets ──────────────────────
   var _thr = null;
-  function thresholds() {
+  function thresholds() {var __pi=__P.e(6497);try{
     if (_thr) return _thr;
     _thr = {};
     try {
@@ -91,7 +91,7 @@
     } catch (e) {}
     if (!Object.keys(_thr).length) console.warn('[AFK-trackinfo] 讀不到核心的套裝件數門檻（上游可能改了 recomputeStats 的寫法），狀態欄不顯示套裝。');
     return _thr;
-  }
+  }finally{__P.x(__pi)}}
   // 套裝代碼 → 中文名：DB.sets 反查（舊 14 組），名字只掛在各件裝備 set 欄位上的較新幾組補在這裡
   //   （同 afk-wiki 的 EQ_SET_CN_EXTRA；上游再新增而這裡沒補時退回第一件裝備的名字，不會露英文代碼）
   var SET_CN_EXTRA = {
@@ -99,7 +99,7 @@
     bluepirate: '藍海賊套裝', emperor: '真．冥皇套裝', priest: '遺物・司祭苦行套裝'
   };
   var _cn = null;
-  function setName(code) {
+  function setName(code) {var __pi=__P.e(6498);try{
     if (!_cn) {
       _cn = {};
       try {
@@ -113,10 +113,10 @@
     if (_cn[code]) return _cn[code];
     try { for (var id in DB.items) if (DB.items[id].set === code) return '套裝：' + DB.items[id].n; } catch (e3) {}
     return code;
-  }
+  }finally{__P.x(__pi)}}
   // 換裝才會變 → 每秒重算一次就夠（狀態欄每 0.1 秒重畫一次，不必跟著掃裝備欄）
   var _sets = [], _setsAt = 0;
-  function activeSets() {
+  function activeSets() {var __pi=__P.e(6499);try{
     var now = Date.now();
     if (now - _setsAt < 1000) return _sets;
     _setsAt = now;
@@ -131,10 +131,10 @@
     }
     for (var s in cnt) if (thr[s] && cnt[s] >= thr[s]) _sets.push(setName(s));
     return _sets;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 龍裔／血盟／套裝這三格（追蹤那格自己是 DOM，另外接在最後）──────────
-  function buffRows() {
+  function buffRows() {var __pi=__P.e(6501);try{
     var out = [];
     if (typeof player === 'undefined' || !player || !player.cls) return out;
     if (player.buffs && (player.buffs.sk_set_dragonscion || 0) > 0) {
@@ -144,7 +144,7 @@
     var s = activeSets();
     for (var i = 0; i < s.length; i++) out.push({ t: s[i], c: 'text-amber-400' });   // 琥珀金＝裝備分頁套裝欄位的框光同色
     // 11-20：其他外掛要顯示在狀態列的格子（例：afk-riftrules 的「臨終詛咒 ×層數」）—— 每個函式回傳 {t,c,ti} 或 null
-    try { (window.__afkStatusExtra || []).forEach(function (f) { var r = f(); if (r && r.t) out.push(r); }); } catch (e) {}
+    try { (window.__afkStatusExtra || []).forEach(function (f) {var __pi=__P.e(6500);try{ var r = f(); if (r && r.t) out.push(r); }finally{__P.x(__pi)}}); } catch (e) {}
 
     // ── 找王／迴避王 ────────────────────────────────────────────
     // 這兩個都設定在別的面板裡，戰鬥中完全看不出「現在到底有沒有在作用」；更麻煩的是它們會互相影響：
@@ -172,10 +172,10 @@
       });
     }
     return out;
-  }
+  }finally{__P.x(__pi)}}
 
   // 轉生標籤：緊接在「狀態: 」後面、排在所有增益前（玩家 2026-10-30 13:18）
-  function addRebirth(el, tag) {
+  function addRebirth(el, tag) {var __pi=__P.e(6502);try{
     if (!tag) return;
     var head = el.firstChild;
     if (!head || head.nodeType !== 3 || !/^狀態:/.test(head.nodeValue)) { el.insertBefore(tag, el.firstChild); return; }
@@ -185,13 +185,13 @@
     el.insertBefore(tag, after);
     var sepTxt = rest ? ' / ' + rest : (after && !(after.nodeType === 1 && after.tagName === 'DIV') ? ' / ' : '');
     if (sepTxt) el.insertBefore(document.createTextNode(sepTxt), tag.nextSibling);
-  }
+  }finally{__P.x(__pi)}}
 
-  function append() {
+  function append() {var __pi=__P.e(6504);try{
     var el = (window.__afkBuffTextTarget || document.getElementById('dt-buffs'));
     if (!el || el.querySelector('.afk-statusadd')) return;   // 沒有面板／本輪已補過就不做
 
-    var spans = buffRows().map(function (r) {
+    var spans = buffRows().map(function (r) {var __pi=__P.e(6503);try{
       var sp = document.createElement('span');
       sp.className = 'afk-statusadd font-bold ' + r.c;
       sp.textContent = r.t;
@@ -200,7 +200,7 @@
       //   grep 過 css/tailwind-built.css **沒有**這條 → 寫了會安靜不生效。
       if (r.strike) sp.style.textDecoration = 'line-through';
       return sp;
-    });
+    }finally{__P.x(__pi)}});
     var track = buildSpan(); if (track) spans.push(track);   // 🔍 追蹤固定排最後（時間類，不是身上的增益）
     // 玩家 2026-10-30 13:18：是否轉生、幾轉，放在狀態列最前面（經典模式沒有轉生，不顯示）
     var rebirthTag = null;
@@ -240,24 +240,24 @@
       el.insertBefore(spans[i], abnormal || null);
     }
     addRebirth(el, rebirthTag);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6506);try{
     if (typeof window.renderStatusEffects !== 'function') {
       console.warn('[AFK-trackinfo] 找不到 renderStatusEffects（上游可能改名），狀態欄補充停用。');
       return;
     }
     hookClanBuff();
     var orig = window.renderStatusEffects;
-    window.renderStatusEffects = function () {
+    window.renderStatusEffects = function () {var __pi=__P.e(6505);try{
       var r = orig.apply(this, arguments);
       if (typeof state !== 'undefined' && state.ff) return r;   // 離線補跑期間不動畫面（原函式同樣早退）
       if (on()) { try { append(); } catch (e) {} }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-trackinfo] hooks OK — 狀態欄補上魔物追蹤時間／龍裔／血盟 Buff／生效中套裝／找王／迴避王。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

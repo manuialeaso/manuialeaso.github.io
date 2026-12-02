@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-ancdrop.js — 遠古系裝備的來源與傳承
  *   來源①金卡怪掉落　②（已停用）「該分類收集滿」後的非擊殺取得　③製作／精煉把本體的詞綴帶到成品
  *   ⚠ 2026-10-28 玩家指定：遠古系只能打怪取得 → 來源② 關閉（NON_KILL_OK＝false），製作／試煉面板的「✦遠古」標記一併不顯示。
@@ -43,7 +43,7 @@
  * ⚠️ 同步上游時要看一眼：若上游哪天自己恢復遠古掉落，會與本外掛疊加。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(4806);try{
 
     // 階級權重（總和 100）。true＝基礎「遠古」，其餘為 js/08 ancName 認得的變體 key。
     var TIER_WEIGHTS = [[true, 25], ['eternal', 25], ['immortal', 25], ['primordial', 25]];
@@ -59,31 +59,31 @@
     }
     if (window.rollAffixesNew.__afkAncDrop) { console.log('[AFK-ancdrop] hooks OK'); return; }   // 冪等：重複載入不疊包
 
-    function enabled() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('ancdrop'); }
+    function enabled() {var __pi=__P.e(4784);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('ancdrop'); }finally{__P.x(__pi)}}
 
-    function pickTier(r) {
+    function pickTier(r) {var __pi=__P.e(4785);try{
         var acc = 0, total = 0, i;
         for (i = 0; i < TIER_WEIGHTS.length; i++) total += TIER_WEIGHTS[i][1];
         var x = r * total;
         for (i = 0; i < TIER_WEIGHTS.length; i++) { acc += TIER_WEIGHTS[i][1]; if (x < acc) return TIER_WEIGHTS[i][0]; }
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
     // 這次掉落的來源怪是否已開金卡（不是擊殺掉落＝商店/製作/兌換時，_lootMobInfo 為 null）
-    function goldCardMob() {
+    function goldCardMob() {var __pi=__P.e(4786);try{
         var mi = (typeof _lootMobInfo !== 'undefined') ? _lootMobInfo : null;
         if (!mi || !mi.n || typeof cardDexTier !== 'function') return null;
         var nm = (typeof CARD_DROP_ALIAS !== 'undefined' && CARD_DROP_ALIAS[mi.n]) || mi.n;
         return cardDexTier(nm) >= 3 ? mi : null;
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 來源②：非擊殺取得，且該物品自己的分類已全收集 ──────────────────
     // ⚠️ EQUIP_ITEM_CAT / equipCatComplete 在核心是 const/function 宣告＝不在 window 上，用裸名讀
-    function catDone(id) {
+    function catDone(id) {var __pi=__P.e(4787);try{
         if (!id || typeof EQUIP_ITEM_CAT === 'undefined' || typeof equipCatComplete !== 'function') return false;
         var ck = EQUIP_ITEM_CAT[id];
         try { return !!ck && equipCatComplete(ck); } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
     var _gainId = null;   // gainItem 執行期間＝正在產生的物品 id
 
     // 「是不是打怪掉的」問核心的掉落來源上下文：擊殺期間 _lootMobInfo 有值，且 killMob 的 finally
@@ -94,19 +94,19 @@
     //   哪天它被加回來，這裡要一起重驗（否則離線掉落會被當成非擊殺、繞過金卡條件）——
     //   docs/offline.md 的「js/27 加回來要重測」清單裡有列。
     var NON_KILL_OK = false;   // 遠古系只能打怪取得（玩家 2026-10-28）
-    function nonKillAncOk() {
+    function nonKillAncOk() {var __pi=__P.e(4788);try{
         if (!NON_KILL_OK) return false;
         if (typeof _lootMobInfo !== 'undefined' && _lootMobInfo) return false;
         return catDone(_gainId);
-    }
+    }finally{__P.x(__pi)}}
 
     if (typeof window.gainItem === 'function' && !window.gainItem.__afkAncDrop) {
         var _origGain = window.gainItem;
-        window.gainItem = function (id) {
+        window.gainItem = function (id) {var __pi=__P.e(4789);try{
             var prev = _gainId;
             _gainId = id;
             try { return _origGain.apply(this, arguments); } finally { _gainId = prev; }
-        };
+        }finally{__P.x(__pi)}};
         window.gainItem.__afkAncDrop = true;
     }
 
@@ -133,13 +133,13 @@
     var _watch = null;   // 本次製作要盯的「本體」id 清單；null＝不在製作中
     var _carry = [];     // 這次實際吃掉的本體身上的遠古系詞綴（依消耗順序）
 
-    function isGear(id) {
+    function isGear(id) {var __pi=__P.e(4790);try{
         if (typeof DB === 'undefined' || !DB.items) return false;
         var d = DB.items[id];
         return !!d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc');
-    }
+    }finally{__P.x(__pi)}}
     // 該 id 目前在背包＋倉庫的所有堆疊：uid → { cnt, anc }
-    function snapStacks(id) {
+    function snapStacks(id) {var __pi=__P.e(4791);try{
         var m = {}, i, it;
         try {
             var inv = (typeof player !== 'undefined' && player && player.inv) || [];
@@ -152,13 +152,13 @@
             for (i = 0; i < wi.length; i++) { it = wi[i]; if (it && it.id === id && it.uid != null) m['w:' + it.uid] = { cnt: it.cnt || 1, anc: it.anc || false }; }
         } catch (e) {}
         return m;
-    }
+    }finally{__P.x(__pi)}}
     // 認「實際被吃掉的是哪幾件」用 diff，**刻意不複製核心那套白板/低強化優先的挑選排序**
     //   （js/14:1025 與 whConsumeId 各一份，權重含 en/anc/bless/attr/seteff）——照抄等於多一份
     //   會跟上游走鐘的規則；diff 則是上游怎麼挑、我們就怎麼認。
     if (typeof window.consumeMaterialById === 'function' && !window.consumeMaterialById.__afkAncDrop) {
         var _origConsume = window.consumeMaterialById;
-        window.consumeMaterialById = function (id) {
+        window.consumeMaterialById = function (id) {var __pi=__P.e(4792);try{
             if (!_watch || !enabled() || _watch.indexOf(id) < 0) return _origConsume.apply(this, arguments);
             var before = snapStacks(id);
             var ret = _origConsume.apply(this, arguments);
@@ -172,11 +172,11 @@
                 }
             } catch (e) {}
             return ret;
-        };
+        }finally{__P.x(__pi)}};
         window.consumeMaterialById.__afkAncDrop = true;
     }
     // 展開配方樹收集「這次可能被吃掉的本體」。⚠️ RECIPE_BY_RESULT 是核心 let 宣告＝不在 window 上，用裸名讀
-    function collectWatch(rc, out, depth) {
+    function collectWatch(rc, out, depth) {var __pi=__P.e(4793);try{
         if (!rc || !rc.req || depth > 24) return;   // depth 上限比照 js/14 ensureMaterial，兼防配方成環
         for (var i = 0; i < rc.req.length; i++) {
             var q = rc.req[i];
@@ -185,10 +185,10 @@
             var sub = (typeof RECIPE_BY_RESULT !== 'undefined' && RECIPE_BY_RESULT) ? RECIPE_BY_RESULT[q.id] : null;
             if (sub) collectWatch(sub, out, depth + 1);   // 這個材料自己也是做出來的 → ensureMaterial 會往下吃
         }
-    }
+    }finally{__P.x(__pi)}}
     if (typeof window.doCraft === 'function' && !window.doCraft.__afkAncDrop) {
         var _origCraft = window.doCraft;
-        window.doCraft = function (npcId, recipeIdx) {
+        window.doCraft = function (npcId, recipeIdx) {var __pi=__P.e(4794);try{
             if (!enabled() || typeof CRAFT_RECIPES === 'undefined') return _origCraft.apply(this, arguments);
             var prevW = _watch, prevC = _carry;
             try {
@@ -199,12 +199,12 @@
                 _watch = ids; _carry = [];
                 return _origCraft.apply(this, arguments);
             } finally { _watch = prevW; _carry = prevC; }
-        };
+        }finally{__P.x(__pi)}};
         window.doCraft.__afkAncDrop = true;
     }
 
     var _origRoll = window.rollAffixesNew;
-    window.rollAffixesNew = function (baseChance) {
+    window.rollAffixesNew = function (baseChance) {var __pi=__P.e(4795);try{
         var r = _origRoll.apply(this, arguments);
         try {
             // 來源③ 傳承優先：材料本體帶什麼、成品就是什麼。
@@ -223,13 +223,13 @@
             }
         } catch (e) { /* 任何意外都當作沒這功能：掉落絕不可因此壞掉 */ }
         return r;
-    };
+    }finally{__P.x(__pi)}};
     window.rollAffixesNew.__afkAncDrop = true;
 
     // 收集冊頁首補一句——玩家正是在這裡決定「卡片要用在哪隻怪」，不講他不會知道金卡多了這個用途。
     if (typeof window.renderCardBook === 'function') {
         var _origBook = window.renderCardBook;
-        window.renderCardBook = function () {
+        window.renderCardBook = function () {var __pi=__P.e(4796);try{
             var ret = _origBook.apply(this, arguments);
             if (enabled()) {
                 try {
@@ -242,13 +242,13 @@
                 } catch (e) { /* 說明沒插上不影響功能本體 */ }
             }
             return ret;
-        };
+        }finally{__P.x(__pi)}};
     }
 
     // 裝備收集冊：玩家在這裡決定「要不要把這一類收滿」，不講他不會知道收滿還有這個用途。
     if (typeof window.renderEquipBook === 'function') {
         var _origEqBook = window.renderEquipBook;
-        window.renderEquipBook = function () {
+        window.renderEquipBook = function () {var __pi=__P.e(4797);try{
             var ret = _origEqBook.apply(this, arguments);
             if (enabled()) {
                 try {
@@ -262,13 +262,13 @@
                 } catch (e) { /* 說明沒插上不影響功能本體 */ }
             }
             return ret;
-        };
+        }finally{__P.x(__pi)}};
     }
 
     // 製作面板：在「已收集滿」的配方旁標一下，玩家才知道這條做下去可能出遠古（craftActionHtml 是五個製作 NPC 共用的那一段）
     if (typeof window.craftActionHtml === 'function' && !window.craftActionHtml.__afkAncDrop) {
         var _origAct = window.craftActionHtml;
-        window.craftActionHtml = function (npcId, idx) {
+        window.craftActionHtml = function (npcId, idx) {var __pi=__P.e(4798);try{
             var html = _origAct.apply(this, arguments);
             try {
                 if (!enabled() || !NON_KILL_OK) return html;
@@ -280,7 +280,7 @@
                 }
             } catch (e) { /* 標記沒加上不影響製作本體 */ }
             return html;
-        };
+        }finally{__P.x(__pi)}};
         window.craftActionHtml.__afkAncDrop = true;
     }
 
@@ -290,43 +290,43 @@
     //   錨不到就原樣返回（上游改寫法＝標記自己消失，面板照常用），與製作面板那個標記同一種失效方式。
     var ANC_TAG = '<span class="c-ancient text-xs font-bold" title="這個分類已收集完成，兌換到的有機會帶遠古系詞綴">✦遠古</span>';
     var _trialIds = null;
-    function trialRewardIds() {   // 三個面板共用一份：多帶幾個不相干的 id 無害（是靠名字比對到才標）
+    function trialRewardIds() {var __pi=__P.e(4799);try{   // 三個面板共用一份：多帶幾個不相干的 id 無害（是靠名字比對到才標）
         if (_trialIds) return _trialIds;
         var out = [];
         try { for (var k in TRIAL_Q) (TRIAL_Q[k].rewards || []).forEach(function (id) { out.push(id); }); } catch (e) {}
         try { for (var c in TRIAL_50_CFG) (TRIAL_50_CFG[c].rewards || []).forEach(function (r) { out.push(r.id || r); }); } catch (e) {}
         return (_trialIds = out);
-    }
-    function markTrialRewards(html) {
+    }finally{__P.x(__pi)}}
+    function markTrialRewards(html) {var __pi=__P.e(4802);try{
         if (!enabled() || !NON_KILL_OK || typeof html !== 'string' || !html) return html;
         try {
             var names = {}, any = false;
-            trialRewardIds().forEach(function (id) {
+            trialRewardIds().forEach(function (id) {var __pi=__P.e(4800);try{
                 var d = DB.items[id];
                 if (d && d.n && !names[d.n] && catDone(id)) { names[d.n] = 1; any = true; }
-            });
+            }finally{__P.x(__pi)}});
             if (!any) return html;
             for (var nm in names) {
                 var b = '<b class="text-sky-300">' + nm + '</b>';
                 if (html.indexOf(b) >= 0) html = html.split(b).join(b + ANC_TAG);
             }
-            html = html.replace(/(獎勵：)([^<]+)(<\/div>)/g, function (m, head, list, tail) {
+            html = html.replace(/(獎勵：)([^<]+)(<\/div>)/g, function (m, head, list, tail) {var __pi=__P.e(4801);try{
                 return head + list.split('、').map(function (s) { return names[s] ? s + ANC_TAG : s; }).join('、') + tail;
-            });
+            }finally{__P.x(__pi)}});
         } catch (e) { /* 標記沒加上不影響面板 */ }
         return html;
-    }
-    ['trialQHTML', 'build50TrialHTML'].forEach(function (fn) {
+    }finally{__P.x(__pi)}}
+    ['trialQHTML', 'build50TrialHTML'].forEach(function (fn) {var __pi=__P.e(4804);try{
         if (typeof window[fn] !== 'function' || window[fn].__afkAncDrop) return;
         var o = window[fn];
-        window[fn] = function () { return markTrialRewards(o.apply(this, arguments)); };
+        window[fn] = function () {var __pi=__P.e(4803);try{ return markTrialRewards(o.apply(this, arguments)); }finally{__P.x(__pi)}};
         window[fn].__afkAncDrop = true;
-    });
+    }finally{__P.x(__pi)}});
     // 傭兵專屬任務面板是直接寫 div.innerHTML、不回傳字串 → 跑完再就地改寫。
     // 面板上的按鈕全是 inline onclick，重寫 innerHTML 不會弄丟事件。
     if (typeof window.renderAllyQuestManager === 'function' && !window.renderAllyQuestManager.__afkAncDrop) {
         var _origAllyQ = window.renderAllyQuestManager;
-        window.renderAllyQuestManager = function (div) {
+        window.renderAllyQuestManager = function (div) {var __pi=__P.e(4805);try{
             var ret = _origAllyQ.apply(this, arguments);
             try {
                 if (div && div.innerHTML) {
@@ -335,9 +335,9 @@
                 }
             } catch (e) { /* 同上 */ }
             return ret;
-        };
+        }finally{__P.x(__pi)}};
         window.renderAllyQuestManager.__afkAncDrop = true;
     }
 
     console.log('[AFK-ancdrop] hooks OK — 金卡怪掉落可帶遠古系詞綴（只能打怪取得）。');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-// ========== 🧰 道具收集冊（概念同裝備收集冊：獲得即登錄、依物品類型分類、只列「有獲得管道」的道具）==========
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ========== 🧰 道具收集冊（概念同裝備收集冊：獲得即登錄、依物品類型分類、只列「有獲得管道」的道具）==========
 //   ・由「收藏」面板（道具欄右上角按鈕）→「道具」開啟；資料存 player.miscDex（itemId->true·永久只增不減·共用桶 MISCDEX_KEY）。
 //   ・登錄點：gainItem → registerMiscObtained（js/08）。分類：藥水/卷軸/技能書/材料/其他（miscCatKey）。
 //   ・排除：裝備(wpn/arm/acc·歸裝備冊)、怪物卡片(card_*/eff:card·歸怪物冊)；以及「無任何獲得管道」的道具(OBTAINABLE_MISC 過濾)。
@@ -27,7 +27,7 @@ const MISC_BOOK_EXCLUDED = {
 //   ⚠️ v3.5.87 起本函式已無「收集冊本體」的排除分支：item_card_book / item_equip_book 的 DB.items 定義已刪除，
 //      呼叫端遍歷 DB.items 時根本不會走到它們。日後若把 item_card_book 重新加回 DB 定義（例如做成活動道具），
 //      它會跑進道具收集冊分母，需自行補排除（加進上方 MISC_BOOK_EXCLUDED 最省事）。
-function miscCatKey(id, d) {
+function miscCatKey(id, d) {var __pi=__P.e(2060);try{
     if (!d) return null;
     if (MISC_BOOK_EXCLUDED[id]) return null;
     var t = d.type;
@@ -38,19 +38,19 @@ function miscCatKey(id, d) {
     if (t === 'skillbk' || id.indexOf('bk_') === 0 || id.indexOf('mem_') === 0) return 'skillbk';
     if (t === 'etc' || id.indexOf('mat_') === 0 || id.indexOf('new_item_') === 0) return 'mat';
     return 'special';                                                     // 蠟燭/萬能藥/靈魂之球/娃娃袋/任務道具…
-}
+}finally{__P.x(__pi)}}
 
 // ---- 「有獲得管道」集合（建一次）：潘朵拉(gachaWeight>0)∪掉落表∪商店∪製作成品/材料∪地區加成；另由 registerMiscObtained 動態補登「曾獲得但靜態未列」者 ----
-const OBTAINABLE_MISC = (function buildObtainableMisc() {
+const OBTAINABLE_MISC = (function buildObtainableMisc() {var __pi=__P.e(2064);try{
     var S = {};
-    function add(id) { if (id && id !== 'gold' && DB.items[id]) S[id] = true; }
+    function add(id) {var __pi=__P.e(2061);try{ if (id && id !== 'gold' && DB.items[id]) S[id] = true; }finally{__P.x(__pi)}}
     // (a) 潘朵拉抽獎池
     for (var id in DB.items) { var d = DB.items[id]; if (d && (d.gachaWeight || 0) > 0) S[id] = true; }
     // (b) 怪物掉落表（含黑暗/龍/戰士/記憶等附加表·typeof 守衛跳過不存在者）
-    function addTable(tbl) {
+    function addTable(tbl) {var __pi=__P.e(2062);try{
         if (!tbl || typeof tbl !== 'object') return;
         for (var mob in tbl) { var arr = tbl[mob]; if (!Array.isArray(arr)) continue; arr.forEach(function (e) { add(Array.isArray(e) ? e[0] : e); }); }
-    }
+    }finally{__P.x(__pi)}}
     if (typeof MOB_DROPS !== 'undefined') addTable(MOB_DROPS);
     if (typeof DARK_WEAPON_DROPS !== 'undefined') addTable(DARK_WEAPON_DROPS);
     if (typeof DARK_CRYSTAL_DROPS !== 'undefined') addTable(DARK_CRYSTAL_DROPS);
@@ -63,7 +63,7 @@ const OBTAINABLE_MISC = (function buildObtainableMisc() {
     try {
         if (typeof CRAFT_RECIPES === 'object' && CRAFT_RECIPES) for (var cn in CRAFT_RECIPES) {
             var recs = CRAFT_RECIPES[cn]; if (!Array.isArray(recs)) continue;
-            recs.forEach(function (r) { if (!r) return; add(r.result); if (Array.isArray(r.req)) r.req.forEach(function (m) { if (m) add(m.id); }); });
+            recs.forEach(function (r) {var __pi=__P.e(2063);try{ if (!r) return; add(r.result); if (Array.isArray(r.req)) r.req.forEach(function (m) { if (m) add(m.id); }); }finally{__P.x(__pi)}});
         }
     } catch (e) {}
     // (e) 地區獵殺加成道具（const 在 js/01 為閉包內·此處內聯）
@@ -74,13 +74,13 @@ const OBTAINABLE_MISC = (function buildObtainableMisc() {
     //     否則只靠 registerMiscObtained 動態補登（僅在記憶體）→重載後不在靜態索引，收集冊計數靜默退回
     ['doll_bag', 'doll_box_high'].forEach(add);
     return S;
-})();
+}finally{__P.x(__pi)}})();
 function miscObtainable(id) { return !!OBTAINABLE_MISC[id]; }
 
 // ---- 建立索引：類別 → [itemId,...]（依價格排序）、itemId → 類別。僅收「可分類 ∧ 有獲得管道」者 ----
 const MISC_CAT_ITEMS = {};   // catKey -> [itemId,...]
 const MISC_ITEM_CAT = {};    // itemId -> catKey
-(function buildMiscIndex() {
+(function buildMiscIndex() {var __pi=__P.e(2066);try{
     MISC_CATEGORIES.forEach(function (c) { MISC_CAT_ITEMS[c.key] = []; });
     for (var id in DB.items) {
         var d = DB.items[id]; if (!d) continue;
@@ -89,14 +89,14 @@ const MISC_ITEM_CAT = {};    // itemId -> catKey
         MISC_CAT_ITEMS[ck].push(id); MISC_ITEM_CAT[id] = ck;
     }
     for (var k in MISC_CAT_ITEMS) {
-        MISC_CAT_ITEMS[k].sort(function (a, b) { return ((DB.items[a].p || 0) - (DB.items[b].p || 0)) || ((DB.items[a].n || '') < (DB.items[b].n || '') ? -1 : 1); });
+        MISC_CAT_ITEMS[k].sort(function (a, b) {var __pi=__P.e(2065);try{ return ((DB.items[a].p || 0) - (DB.items[b].p || 0)) || ((DB.items[a].n || '') < (DB.items[b].n || '') ? -1 : 1); }finally{__P.x(__pi)}});
     }
-})();
+}finally{__P.x(__pi)}})();
 
 // ---- dex 助手（player.miscDex: itemId -> true）----
-function miscDexHas(id) { return !!(player && player.miscDex && player.miscDex[id]); }
-function miscCatCount(ck) { var arr = (MISC_CAT_ITEMS[ck] || []).filter(function(id) { return !DB.items[id]?.lmDropOptional; }); return { got: arr.filter(miscDexHas).length, total: arr.length }; }
-function miscCatComplete(ck) { var cc = miscCatCount(ck); return cc.total > 0 && cc.got >= cc.total; }
+function miscDexHas(id) {var __pi=__P.e(2067);try{ return !!(player && player.miscDex && player.miscDex[id]); }finally{__P.x(__pi)}}
+function miscCatCount(ck) {var __pi=__P.e(2069);try{ var arr = (MISC_CAT_ITEMS[ck] || []).filter(function(id) {var __pi=__P.e(2068);try{ return !DB.items[id]?.lmDropOptional; }finally{__P.x(__pi)}}); return { got: arr.filter(miscDexHas).length, total: arr.length }; }finally{__P.x(__pi)}}
+function miscCatComplete(ck) {var __pi=__P.e(2070);try{ var cc = miscCatCount(ck); return cc.total > 0 && cc.got >= cc.total; }finally{__P.x(__pi)}}
 
 // ---- 全收集加成（道具收藏完成能力）：藥水/卷軸→負重+10·技能書→MP自然恢復+3·材料→藥水恢復+3%·其他→藥水恢復+2% ----
 const MISC_CAT_BONUS = {
@@ -107,7 +107,7 @@ const MISC_CAT_BONUS = {
     special: { stat: 'potion', val: 2,  label: '藥水恢復量 +2%' }
 };
 // recomputeStats 鉤子（js/02 呼叫·仿 equipCollectionBonus）：weight→d._miscWeightBonus(負重段)、mpR→d.mpR、potion→p._miscPotionBonus(js/08 藥水恢復%)。傭兵換身重算時借隊長 miscDex 亦生效。
-function miscCollectionBonus(p, d) {
+function miscCollectionBonus(p, d) {var __pi=__P.e(2071);try{
     if (d) d._miscWeightBonus = 0;
     if (p) p._miscPotionBonus = 0;
     if (!p || !p.miscDex) return;
@@ -118,7 +118,7 @@ function miscCollectionBonus(p, d) {
         else if (b.stat === 'mpR') d.mpR += b.val;
         else if (b.stat === 'potion') p._miscPotionBonus += b.val;
     }
-}
+}finally{__P.x(__pi)}}
 
 // ---- 無法獲得但仍有用途的卷軸 → 預設「圖鑑已開通」(計入收集·讓卷軸類仍可完成) ----
 //   new_item_uncurse 既有持有者仍可用、無新來源所以全模式開通；祝福的施法卷軸 scroll_*_b 仍可由伊賽馬利兌換→只在經典開通。
@@ -126,51 +126,51 @@ function miscCollectionBonus(p, d) {
 //   🏛️v3.0.83 傳統模式已取消：經典+傳統的強化卷軸自動開通分支移除（施法卷軸已恢復全模式可取得）。
 const MISC_SCROLL_UNCURSE = ['new_item_uncurse'];
 const MISC_SCROLL_BLESSED = ['scroll_weapon_b', 'scroll_armor_b'];
-function _miscModeAutoComplete() {
+function _miscModeAutoComplete() {var __pi=__P.e(2073);try{
     if (!player) return;
     if (!player.miscDex) player.miscDex = {};
     var marks = [].concat(MISC_SCROLL_UNCURSE);                                                    // 全模式：解除詛咒卷軸（來源已移除但仍有用途）
     if (player.classicMode) marks = marks.concat(MISC_SCROLL_BLESSED);                             // 經典：祝福的施法卷軸（經典不掉施法卷軸→無從兌換）
     var changed = false;
-    marks.forEach(function (id) { if (DB.items[id] && MISC_ITEM_CAT[id] && !player.miscDex[id]) { player.miscDex[id] = true; changed = true; } });
+    marks.forEach(function (id) {var __pi=__P.e(2072);try{ if (DB.items[id] && MISC_ITEM_CAT[id] && !player.miscDex[id]) { player.miscDex[id] = true; changed = true; } }finally{__P.x(__pi)}});
     if (changed && typeof saveMiscDex === 'function') saveMiscDex();
-}
+}finally{__P.x(__pi)}}
 
 // ---- gainItem 呼叫：獲得任何「可分類道具」即登錄；曾獲得但靜態未列(任務/兌換給予)→動態補進索引，確保收集冊看得到 ----
-function registerMiscObtained(id) {
+function registerMiscObtained(id) {var __pi=__P.e(2074);try{
     if (!player) return;
     var d = DB.items[id]; if (!d) return;
     var ck = miscCatKey(id, d); if (!ck) return;
     if (!player.miscDex) player.miscDex = {};
     if (!MISC_ITEM_CAT[id]) { if (!MISC_CAT_ITEMS[ck]) MISC_CAT_ITEMS[ck] = []; MISC_CAT_ITEMS[ck].push(id); MISC_ITEM_CAT[id] = ck; }   // 動態補登
     if (!player.miscDex[id]) { player.miscDex[id] = true; if (typeof saveMiscDex === 'function') saveMiscDex(); }
-}
+}finally{__P.x(__pi)}}
 
 // ---- 創角/讀檔保底：把現有背包道具補登錄（舊存檔遷移）----
-function ensureMiscDex(warehouse) {
+function ensureMiscDex(warehouse) {var __pi=__P.e(2077);try{
     if (!player || !Array.isArray(player.inv)) return;
     if (!player.miscDex) player.miscDex = {};
     var changed = false;
-    var reg = function (i) {
+    var reg = function (i) {var __pi=__P.e(2075);try{
         if (!i || !i.id) return;
         var d = DB.items[i.id]; if (!d) return;
         var ck = miscCatKey(i.id, d); if (!ck) return;
         if (!MISC_ITEM_CAT[i.id]) { if (!MISC_CAT_ITEMS[ck]) MISC_CAT_ITEMS[ck] = []; MISC_CAT_ITEMS[ck].push(i.id); MISC_ITEM_CAT[i.id] = ck; }
         if (!player.miscDex[i.id]) { player.miscDex[i.id] = true; changed = true; }
-    };
+    }finally{__P.x(__pi)}};
     player.inv.forEach(reg);
     /* 🔌 加掛版補丁（11-12）：曾經登錄過、但靜態索引沒列的道具（動態補登的）重新整理後也要補回索引，否則收集冊看不到 */
-    Object.keys(player.miscDex).forEach(function (id) { if (player.miscDex[id] && !MISC_ITEM_CAT[id]) reg({ id: id }); });
+    Object.keys(player.miscDex).forEach(function (id) {var __pi=__P.e(2076);try{ if (player.miscDex[id] && !MISC_ITEM_CAT[id]) reg({ id: id }); }finally{__P.x(__pi)}});
     // 🏛️ v3.0.61 倉庫庫存也補登錄（唯讀當前模式倉庫桶·同 ensureEquipBook）：收集冊上線前入倉的道具從未經 gainItem 登錄→讀檔時一併點亮
     try { var _w = warehouse || (typeof loadWarehouse === 'function' ? loadWarehouse() : null); if (_w && Array.isArray(_w.items)) _w.items.forEach(reg); } catch (e) {}
     if (changed && typeof saveMiscDex === 'function') saveMiscDex();
     _miscModeAutoComplete();   // 🔒 經典：無法獲得的卷軸預設已收集
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🧰 道具收集冊 全螢幕書頁 UI =====
 let _miscBookOpen = false;
 let _miscBookCat = MISC_CATEGORIES[0].key;
-function openMiscBook() {
+function openMiscBook() {var __pi=__P.e(2078);try{
     if (!player) return;
     if (!player.miscDex) player.miscDex = {};
     if (typeof mergeSharedIntoPlayer === 'function' && mergeSharedIntoPlayer('misc') && typeof calcStats === 'function') calcStats();   // 🔄 多開兜底：開書前併入其他分頁的道具進度；⚠️ MISC_CAT_BONUS 有加成（負重+10／MP恢復+3／藥水恢復%），合併後要重算（比照 js/15 openCardBook）
@@ -179,21 +179,21 @@ function openMiscBook() {
     var el = document.getElementById('misc-book'); if (!el) return;
     el.classList.remove('hidden');
     renderMiscBook();
-}
-function closeMiscBook() { _miscBookOpen = false; var el = document.getElementById('misc-book'); if (el) el.classList.add('hidden'); }
-function miscBookTab(key) { _miscBookCat = key; renderMiscBook(); }
-function miscBookBackdrop(ev) { if (ev && ev.target && ev.target.id === 'misc-book') closeMiscBook(); }
+}finally{__P.x(__pi)}}
+function closeMiscBook() {var __pi=__P.e(2079);try{ _miscBookOpen = false; var el = document.getElementById('misc-book'); if (el) el.classList.add('hidden'); }finally{__P.x(__pi)}}
+function miscBookTab(key) {var __pi=__P.e(2080);try{ _miscBookCat = key; renderMiscBook(); }finally{__P.x(__pi)}}
+function miscBookBackdrop(ev) {var __pi=__P.e(2081);try{ if (ev && ev.target && ev.target.id === 'misc-book') closeMiscBook(); }finally{__P.x(__pi)}}
 
-function renderMiscBook() {
+function renderMiscBook() {var __pi=__P.e(2085);try{
     var host = document.getElementById('misc-book-body'); if (!host) return;
     var tabHost = document.getElementById('misc-book-tabs');
     if (tabHost) {
-        tabHost.innerHTML = MISC_CATEGORIES.filter(function (c) { return (MISC_CAT_ITEMS[c.key] || []).length > 0; }).map(function (c) {
+        tabHost.innerHTML = MISC_CATEGORIES.filter(function (c) {var __pi=__P.e(2082);try{ return (MISC_CAT_ITEMS[c.key] || []).length > 0; }finally{__P.x(__pi)}}).map(function (c) {var __pi=__P.e(2083);try{
             var cc = miscCatCount(c.key);
             var active = (c.key === _miscBookCat);
             var done = cc.total > 0 && cc.got >= cc.total;
             return '<button onclick="miscBookTab(\'' + c.key + '\')" class="btn px-2.5 py-1 text-xs font-bold whitespace-nowrap ' + (active ? 'bg-amber-800 border-amber-500 text-amber-100' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700') + '">' + c.name + '<span class="ml-1 text-[10px] ' + (done ? 'text-emerald-400' : 'text-slate-400') + '">' + cc.got + '/' + cc.total + '</span></button>';
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
     }
     var cat = MISC_CATEGORIES.find(function (c) { return c.key === _miscBookCat; }) || MISC_CATEGORIES[0];
     var ids = MISC_CAT_ITEMS[cat.key] || [];
@@ -205,7 +205,7 @@ function renderMiscBook() {
         '<div class="text-xl font-bold text-amber-200">' + cat.name + '<span class="text-sm text-slate-400 font-normal ml-2">已收集 ' + cc.got + ' / ' + cc.total + '</span></div>' +
         _bonusHtml +
         '</div>';
-    var cells = ids.map(function (id) {
+    var cells = ids.map(function (id) {var __pi=__P.e(2084);try{
         var d = DB.items[id]; var got = miscDexHas(id);
         var imgUrl = (typeof getIconUrl === 'function') ? getIconUrl(d) : (d.img || '');
         var silh = got ? '' : ' card-silhouette';
@@ -219,16 +219,16 @@ function renderMiscBook() {
             '<div class="text-center w-full">' + nameHtml + '</div>' +
             (d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">不計入完成條件</small>' : '') +
             '</div>';
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     host.innerHTML = head + '<div class="lm-book-grid flex flex-wrap gap-2 justify-center">' + (cells || '<div class="text-slate-500 p-8">此類別暫無可收集的道具。</div>') + '</div>';
-}
+}finally{__P.x(__pi)}}
 
 // ===== 📦 收藏面板（裝備 / 道具 / 怪物 三大入口）=====
-function openCollectionPanel() { var el = document.getElementById('collection-panel'); if (el) el.classList.remove('hidden'); }
-function closeCollectionPanel() { var el = document.getElementById('collection-panel'); if (el) el.classList.add('hidden'); }
-function collectionPanelBackdrop(ev) { if (ev && ev.target && ev.target.id === 'collection-panel') closeCollectionPanel(); }
+function openCollectionPanel() {var __pi=__P.e(2086);try{ var el = document.getElementById('collection-panel'); if (el) el.classList.remove('hidden'); }finally{__P.x(__pi)}}
+function closeCollectionPanel() {var __pi=__P.e(2087);try{ var el = document.getElementById('collection-panel'); if (el) el.classList.add('hidden'); }finally{__P.x(__pi)}}
+function collectionPanelBackdrop(ev) {var __pi=__P.e(2088);try{ if (ev && ev.target && ev.target.id === 'collection-panel') closeCollectionPanel(); }finally{__P.x(__pi)}}
 // Keep the parent surface in the phone history so Back returns to the collection hub.
-function leaveCollectionPanelForBook() { if (!document.body.classList.contains('m-unified')) closeCollectionPanel(); }
-function collectionOpenEquip() { leaveCollectionPanelForBook(); if (typeof openEquipBook === 'function') openEquipBook(); }
-function collectionOpenMisc() { leaveCollectionPanelForBook(); openMiscBook(); }
-function collectionOpenCard() { leaveCollectionPanelForBook(); if (typeof openCardBook === 'function') openCardBook(); }
+function leaveCollectionPanelForBook() {var __pi=__P.e(2089);try{ if (!document.body.classList.contains('m-unified')) closeCollectionPanel(); }finally{__P.x(__pi)}}
+function collectionOpenEquip() {var __pi=__P.e(2090);try{ leaveCollectionPanelForBook(); if (typeof openEquipBook === 'function') openEquipBook(); }finally{__P.x(__pi)}}
+function collectionOpenMisc() {var __pi=__P.e(2091);try{ leaveCollectionPanelForBook(); openMiscBook(); }finally{__P.x(__pi)}}
+function collectionOpenCard() {var __pi=__P.e(2092);try{ leaveCollectionPanelForBook(); if (typeof openCardBook === 'function') openCardBook(); }finally{__P.x(__pi)}}

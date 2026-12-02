@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-notice.js — 首頁公告卡（通用框架；目前沒有公告 → 整支安靜停用）
  *
  * 要發新公告：把下面的 NOTICE 從 null 改成一組設定即可（title / html / 連結），
@@ -13,7 +13,7 @@
  * 掛接：index.html </body> 前 <script src="afk-notice.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4300);try{
 
   // ── 公告設定：沒有公告時保持 null ────────────────────────────
   // 範例（2026-07 的「更新去留投票」就是這樣設的，要發新公告照抄改字即可）：
@@ -39,7 +39,7 @@
     if (!AFK_TOGGLES.enabled('notice')) return;
   }
 
-  function ensureCard() {
+  function ensureCard() {var __pi=__P.e(4298);try{
     if (document.getElementById('afk-notice')) return;
     // 左側標題區(桌機=左框、手機=最上)；上游若移除該 id 才退回按鈕欄頂部
     var host = document.getElementById('main-menu') || document.getElementById('login-title-layer');   // 2026-10-28：放標題區會把標題撐高、壓到左欄外掛入口 → 改放按鈕欄頂部
@@ -59,19 +59,19 @@
     el.innerHTML = html;
     if (host.id === 'main-menu' && host.firstChild) host.insertBefore(el, host.firstChild); else host.appendChild(el);
     var go = el.querySelector('#afk-notice-go'); if (go) go.addEventListener('click', NOTICE.action);
-  }
+  }finally{__P.x(__pi)}}
 
   // 只在首頁可見時插卡；每次回到首頁確保還在（比照 afk-quotawarn 的可見性守衛）
   //   可見性沿用 #main-menu(進遊戲後會被切 .hidden)；卡片本體則掛在標題區。
   var _wasVisible = false;
-  function tick() {
+  function tick() {var __pi=__P.e(4299);try{
     var menu = document.getElementById('main-menu');
     var visible = !!menu && !menu.classList.contains('hidden');
     if (visible && !_wasVisible) ensureCard();
     _wasVisible = visible;
-  }
+  }finally{__P.x(__pi)}}
   tick();
   setInterval(tick, 1000);
 
   console.log('[AFK-notice] hooks OK — 首頁公告卡已啟用。');
-})();
+}finally{__P.x(__pi)}})();

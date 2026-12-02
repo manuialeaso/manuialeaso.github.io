@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-skin.js — 首頁外掛入口收納（純視覺、不動遊戲邏輯）
  *
  * 只動首頁 #creation-screen / #main-menu 的外觀,不碰存檔/遊戲函式:
@@ -18,7 +18,7 @@
  * 掛接:在 </body> 前 <script src="afk-skin.js?v=..."></script>(排在其他 afk-* 之後)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7047);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('skin')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   // 外掛入口的「顯示順序」(別支外掛都 append 到 #main-menu;本檔依此序重排,桌機再整塊搬進 #afk-plugin-panel)。
@@ -29,13 +29,13 @@
   //    → 在手機上關掉「手機版面」就會被判成桌機，入口整塊被搬進桌機那塊絕對定位的 #afk-plugin-panel；
   //      那塊的座標是照桌機 4:3 舞台算的，手機幾何下會跑到奇怪的位置甚至看不到（同類問題回報過）。
   //    afk-mobile 在時以它為準（它另有 UA/實測判斷），不在時用同一組規則自己判。
-  function isMobileNow() {
+  function isMobileNow() {var __pi=__P.e(7034);try{
     if (document.body.classList.contains('m-mobile')) return true;
     try {
       if (window.__afkm && typeof window.__afkm.isMobile === 'boolean') return window.__afkm.isMobile;
       return (window.matchMedia && matchMedia('(pointer:coarse)').matches) || (window.innerWidth || 9999) <= 820;
     } catch (e) { return false; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- CSS ----------------------------------------------------------------
   var CSS = [
@@ -128,14 +128,14 @@
   // 📢 公告跑馬燈文字
   var MARQUEE_TEXT = '伺服器永久開放，但不再跟進原作者版本';
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(7035);try{
     if (document.getElementById('afk-skin-css')) return;
     var s = document.createElement('style'); s.id = 'afk-skin-css'; s.textContent = CSS;
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 右上副標 -----------------------------------------------------------
-  function ensureBadge() {
+  function ensureBadge() {var __pi=__P.e(7036);try{
     var cs = document.getElementById('creation-screen'); if (!cs) return;
     if (document.querySelector('#login-version[data-giran-release]') || document.getElementById('afk-brand-badge')) return;
     // 錨定在「標題區(h1+副標 的容器)」的右下角=使用者示意圖框的位置(副標右側、標題下方、分隔線上方)。
@@ -145,13 +145,13 @@
     var b = document.createElement('div'); b.id = 'afk-brand-badge';
     b.innerHTML = '<span class="afk-brand-inner"><span class="afk-cloud"></span><span class="afk-brand-text">加掛版</span></span>';
     header.appendChild(b);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 公告跑馬燈(首頁按鈕上方) ------------------------------------------
   //   v3.0.40 作者登入頁改成藝術舞台(標題被包進 #login-art-stage>#login-title-layer),
   //   舊錨點「h1 父層是 #creation-screen 直接子層」不再成立、跑馬燈整個不插入(玩家回報消失)。
   //   改插在 #main-menu 第一個子層:視覺位置同樣在標題之下、按鈕之上,且不依賴作者標題結構。
-  function ensureMarquee() {
+  function ensureMarquee() {var __pi=__P.e(7037);try{
     if (document.getElementById('afk-marquee')) return;
     var menu = document.getElementById('main-menu'); if (!menu) return;
     var mq = document.createElement('div'); mq.id = 'afk-marquee';
@@ -164,33 +164,33 @@
     }
     mq.appendChild(track);
     menu.insertBefore(mq, menu.firstChild);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 共用:把入口依 FRAME_ORDER 排進 host --------------------------------
   //   已經排好就完全不動 → appendChild 不空轉,MutationObserver 不迴圈。
   var _busy = false;
-  function entries() {
+  function entries() {var __pi=__P.e(7039);try{
     var els = [];
-    FRAME_ORDER.forEach(function (s) { var el = document.querySelector(s); if (el) els.push(el); });
+    FRAME_ORDER.forEach(function (s) {var __pi=__P.e(7038);try{ var el = document.querySelector(s); if (el) els.push(el); }finally{__P.x(__pi)}});
     return els;
-  }
-  function orderInto(host, els) {
+  }finally{__P.x(__pi)}}
+  function orderInto(host, els) {var __pi=__P.e(7040);try{
     var ok = true;
     for (var i = 0; i < els.length; i++) {
       if (els[i].parentElement !== host) { ok = false; break; }
       if (i && !(els[i - 1].compareDocumentPosition(els[i]) & Node.DOCUMENT_POSITION_FOLLOWING)) { ok = false; break; }
     }
     if (!ok) els.forEach(function (el) { host.appendChild(el); });
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 手機:入口直接排在 #main-menu(與原版按鈕同樣式)---------------------
-  function ensureInline(menu) {
+  function ensureInline(menu) {var __pi=__P.e(7041);try{
     var els = entries();
     if (els.length) orderInto(menu, els);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 桌機:入口整塊排在左欄版本號上方(#afk-plugin-panel)-----------------
-  function ensurePanel(menu) {
+  function ensurePanel(menu) {var __pi=__P.e(7042);try{
     var stage = document.getElementById('login-art-stage');
     if (!stage) { ensureInline(menu); return; }   // 上游換版面 → 退回排在選單裡,入口至少不消失
     var els = entries();
@@ -202,17 +202,17 @@
       stage.appendChild(panel);   // 一定排在 #main-menu 之後 → CSS 的 `#main-menu.hidden ~ #afk-plugin-panel` 才成立
     }
     orderInto(panel, els);
-  }
+  }finally{__P.x(__pi)}}
 
   // 切回手機:入口還原成 #main-menu 直接子、拆掉 panel
-  function teardownPanel(menu) {
+  function teardownPanel(menu) {var __pi=__P.e(7043);try{
     var panel = document.getElementById('afk-plugin-panel');
     if (!panel) return;
     while (panel.firstChild) menu.appendChild(panel.firstChild);
     panel.remove();
-  }
+  }finally{__P.x(__pi)}}
 
-  function apply() {
+  function apply() {var __pi=__P.e(7044);try{
     if (_busy) return; _busy = true;
     try {
       injectCss();   // 🚫 「加掛版」雲朵徽章與公告跑馬燈已移除(使用者要求)——只留外掛入口擺放
@@ -223,10 +223,10 @@
       }
     } catch (e) { /* 視覺外掛,出錯不影響遊戲 */ }
     _busy = false;
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 啟動:套用 + 觀察(其他外掛 append 是非同步的)----------------------
-  function start() {
+  function start() {var __pi=__P.e(7046);try{
     apply();
     var menu = document.getElementById('main-menu');
     if (menu && window.MutationObserver) {
@@ -234,11 +234,11 @@
       obs.observe(menu, { childList: true });
     }
     // 後援:外掛可能延遲 append,前幾秒多試幾次
-    var n = 0, iv = setInterval(function () { apply(); if (++n > 20) clearInterval(iv); }, 300);
-  }
+    var n = 0, iv = setInterval(function () {var __pi=__P.e(7045);try{ apply(); if (++n > 20) clearInterval(iv); }finally{__P.x(__pi)}}, 300);
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
   console.log('[AFK-skin] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

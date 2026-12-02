@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-affix-plus.js — 詞綴擴充（玩家 2026-10-26 指定）
  *
  * 原有：屬性（四屬性五階＋屬性魔法星數）、遠古系（遠古／永恆／不朽／太初）、祝福／詛咒
@@ -22,16 +22,16 @@
  *   抗性一樣受 afk-resist 的總上限（四屬性與無屬性都是 800；滿抗轉物理開著時 1000）限制。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(8934);try{
   if (typeof DB === 'undefined' || typeof window.recomputeStats !== 'function' || typeof window.getItemFullName !== 'function') { console.warn('[AFK-affix-plus] 缺少核心函式，略過'); return; }
   var W = window, T = W.AFK_TOGGLES;
   // 玩家 2026-10-28：改成外掛開關（預設開）。關掉＝祝福／遠古沒有階段、不限打怪、沒有龍紋師與新詞綴效果（物品定義保留，存檔裡的東西不會消失）
   if (T && T.register) T.register({ id: 'affixplus', name: '祝福／遠古三階與龍紋師', desc: '祝福與遠古系各分三階（打到時 5% 第二階、1% 第三階）、祝福／遠古只能打怪產生；燃柳村龍紋師艾格尼絲賦予不屈者意志、龍的印記／傷痕、神樹者的讚禮、闇龍的抵抗者與祝福賦予卷軸', group: '遊戲玩法' });
   var ON = !T || T.enabled('affixplus');
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var P = function () {var __pi=__P.e(8792);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(8794);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(8793);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var sys = function (h) { try { logSys(h); } catch (e) {} };
-  var cnt = function (it) { return it && it.cnt == null ? 1 : Math.max(0, Math.floor(Number(it && it.cnt) || 0)); };
+  var cnt = function (it) {var __pi=__P.e(8795);try{ return it && it.cnt == null ? 1 : Math.max(0, Math.floor(Number(it && it.cnt) || 0)); }finally{__P.x(__pi)}};
 
   // ── 定義 ──
   var BLESS = { 2: { n: '昇華的祝福', c: '#fbbf24' }, 3: { n: '至高的祝福', c: '#fde047' } };
@@ -42,8 +42,8 @@
     arm: { ancient: [['傷害減免', 2]], eternal: [['防禦(AC)', -2]], immortal: [['迴避(ER)', 2]], primordial: [['魔防(MR)', 4]] },
     acc: { ancient: [['傷害減免', 1], ['魔防(MR)', 1]], eternal: [['額外傷害', 1], ['防禦(AC)', -1]], immortal: [['額外傷害', 1], ['額外命中', 1]], primordial: [['魔防(MR)', 2], ['額外魔法點數', 2]] }
   };
-  var ancTxt = function (slot, v, L) { return ((ANC_ST[slot] || {})[v] || []).map(function (x) { var n = x[1] * L; return x[0] + (n < 0 ? '' : '+') + n; }).join('，'); };
-  var ancCls = function (a) { try { return typeof ancColorClass === 'function' ? ancColorClass(a) : 'c-ancient'; } catch (e) { return 'c-ancient'; } };
+  var ancTxt = function (slot, v, L) {var __pi=__P.e(8797);try{ return ((ANC_ST[slot] || {})[v] || []).map(function (x) {var __pi=__P.e(8796);try{ var n = x[1] * L; return x[0] + (n < 0 ? '' : '+') + n; }finally{__P.x(__pi)}}).join('，'); }finally{__P.x(__pi)}};
+  var ancCls = function (a) {var __pi=__P.e(8798);try{ try { return typeof ancColorClass === 'function' ? ancColorClass(a) : 'c-ancient'; } catch (e) { return 'c-ancient'; } }finally{__P.x(__pi)}};
   var WILL = {
     royal: { n: '不屈者意志(王族)', s: '不屈・王族', d: 'AC −3、魔防 +5、額外命中 +2、HP 自然恢復 +5', lore: '「王冠可以被奪走，王者的背影不會。」——被反王肯恩奪去王座、仍舉起旗幟的亞丁王子', st: { ac: -3, mr: 5, extraHit: 2, hpR: 5 } },
     knight: { n: '不屈者意志(騎士)', s: '不屈・騎士', d: '近距離傷害 +3、AC −2、傷害減免 +2', lore: '「斷了的劍還能握，斷了的誓言就什麼都不剩。」——肯特城最後一名守城騎士', st: { meleeDmg: 3, ac: -2, dr: 2 } },
@@ -65,7 +65,7 @@
   var RES_KEYS = Object.keys(RES);
   var SHARD = 'afk_dmark_shard', STONE = 'afk_dmark_stone', DRES = 'afk_dres_shard';
   var PARTS = ['heart', 'claw', 'eye', 'fang', 'flesh', 'bone', 'blood', 'scale'];
-  var partIds = function (e) { return PARTS.map(function (x) { return 'mat_' + DRAGON[e].key + '_' + x; }); };
+  var partIds = function (e) {var __pi=__P.e(8800);try{ return PARTS.map(function (x) {var __pi=__P.e(8799);try{ return 'mat_' + DRAGON[e].key + '_' + x; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var COST = { stone: 20, mark: 1, scar: 1, star: 20, starMax: 3, starPct: 5, tree: 5, dres: 100, will: 1, asc: 5, supreme: 10, supremeShard: 5, hidden: 100 };
   W.__afkAffixPlus = { on: ON, BLESS: BLESS, ANC_T: ANC_T, WILL: WILL, DRAGON: DRAGON, COST: COST, ancTxt: ancTxt };
 
@@ -80,49 +80,49 @@
   var BSCR = { wpn: { src: 'scroll_weapon_b', n: '武器', img: 'assets/icons/items/祝福的 對武器施法的卷軸.png' }, arm: { src: 'scroll_armor_b', n: '防具', img: 'assets/icons/items/祝福的 對盔甲施法的卷軸.png' } };
   var BCOST = { 1: 100, 2: 500, 3: 800 }, BTIER = { 1: '一階', 2: '二階', 3: '三階' }, BNAME = { 1: '祝福的', 2: '昇華的祝福', 3: '至高的祝福' };
   var bsId = function (k, lv) { return 'afk_bless_' + k + '_' + lv; };
-  ['wpn', 'arm'].forEach(function (k) {
-    [1, 2, 3].forEach(function (lv) {
+  ['wpn', 'arm'].forEach(function (k) {var __pi=__P.e(8802);try{
+    [1, 2, 3].forEach(function (lv) {var __pi=__P.e(8801);try{
       ITEMS[bsId(k, lv)] = { n: BSCR[k].n + '祝福賦予卷軸（' + BTIER[lv] + '）', c: lv === 3 ? 'text-yellow-200' : lv === 2 ? 'text-amber-300' : 'text-yellow-400', img: BSCR[k].img,
         d: '龍紋師艾格尼絲把 ' + BCOST[lv] + ' 張「祝福的 對' + (k === 'wpn' ? '武器' : '盔甲') + '施法的卷軸」重新抄寫成的卷軸。交給她，可以讓一件' + BSCR[k].n + '帶上「' + BNAME[lv] + '」（祝福效果 ×' + lv + '）；只能往上升。' };
-    });
-  });
-  Object.keys(ITEMS).forEach(function (id) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
+  Object.keys(ITEMS).forEach(function (id) {var __pi=__P.e(8803);try{
     if (DB.items[id]) return;
     var x = ITEMS[id];
     DB.items[id] = { n: x.n, type: 'etc', p: 0, c: x.c, img: x.img, noUse: true, gachaWeight: 0, d: x.d };
     try { if (typeof miscCatKey === 'function' && typeof MISC_CAT_ITEMS !== 'undefined') { var k = miscCatKey(id, DB.items[id]); if (k && MISC_CAT_ITEMS[k] && !MISC_ITEM_CAT[id]) { MISC_CAT_ITEMS[k].push(id); MISC_ITEM_CAT[id] = k; if (typeof OBTAINABLE_MISC !== 'undefined') OBTAINABLE_MISC[id] = true; } } } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 判斷 ──
-  var isAccSlot = function (d) { return d && (d.type === 'acc' || d.slot === 'ring' || d.slot === 'amulet' || d.slot === 'belt' || d.slot === 'ear'); };
-  var isEquip = function (d) { return !!d && !d.gmOnly && ((d.type === 'wpn' && !d.isArrow) || ((d.type === 'arm' || d.type === 'acc') && d.slot !== 'petwpn' && d.slot !== 'petarm' && d.slot !== 'doll')); };
+  var isAccSlot = function (d) {var __pi=__P.e(8804);try{ return d && (d.type === 'acc' || d.slot === 'ring' || d.slot === 'amulet' || d.slot === 'belt' || d.slot === 'ear'); }finally{__P.x(__pi)}};
+  var isEquip = function (d) {var __pi=__P.e(8805);try{ return !!d && !d.gmOnly && ((d.type === 'wpn' && !d.isArrow) || ((d.type === 'arm' || d.type === 'acc') && d.slot !== 'petwpn' && d.slot !== 'petarm' && d.slot !== 'doll')); }finally{__P.x(__pi)}};
   var KIND = {
-    weapon: function (d) { return isEquip(d) && d.type === 'wpn'; },
-    scar: function (d) { return isEquip(d) && (d.slot === 'shield' || d.slot === 'armor'); },
-    armor: function (d) { return isEquip(d) && d.type === 'arm'; },
+    weapon: function (d) {var __pi=__P.e(8806);try{ return isEquip(d) && d.type === 'wpn'; }finally{__P.x(__pi)}},
+    scar: function (d) {var __pi=__P.e(8807);try{ return isEquip(d) && (d.slot === 'shield' || d.slot === 'armor'); }finally{__P.x(__pi)}},
+    armor: function (d) {var __pi=__P.e(8808);try{ return isEquip(d) && d.type === 'arm'; }finally{__P.x(__pi)}},
     any: function (d) { return isEquip(d); },
-    blessed: function (d, it) { return isEquip(d) && it && it.bless && it.bless !== 'cursed'; }
+    blessed: function (d, it) {var __pi=__P.e(8809);try{ return isEquip(d) && it && it.bless && it.bless !== 'cursed'; }finally{__P.x(__pi)}}
   };
-  var dragonOf = function (mob) { if (!mob || !mob.n) return null; for (var i = 0; i < ELES.length; i++) if (DRAGON[ELES[i]].re.test(mob.n)) return ELES[i]; return null; };
-  var eqList = function (a) { var e = a && a.eq || {}, out = []; for (var k in e) if (e[k] && e[k].id) out.push([k, e[k]]); return out; };
-  var stars = function (n) { return Math.max(0, Math.min(COST.starMax, Math.floor(Number(n) || 0))); };
-  var markItem = function (a) {   // 左右手只算一把：主手優先
+  var dragonOf = function (mob) {var __pi=__P.e(8810);try{ if (!mob || !mob.n) return null; for (var i = 0; i < ELES.length; i++) if (DRAGON[ELES[i]].re.test(mob.n)) return ELES[i]; return null; }finally{__P.x(__pi)}};
+  var eqList = function (a) {var __pi=__P.e(8811);try{ var e = a && a.eq || {}, out = []; for (var k in e) if (e[k] && e[k].id) out.push([k, e[k]]); return out; }finally{__P.x(__pi)}};
+  var stars = function (n) {var __pi=__P.e(8812);try{ return Math.max(0, Math.min(COST.starMax, Math.floor(Number(n) || 0))); }finally{__P.x(__pi)}};
+  var markItem = function (a) {var __pi=__P.e(8813);try{   // 左右手只算一把：主手優先
     var e = a && a.eq || {};
     if (e.wpn && e.wpn.dmark) return e.wpn;
     if (e.offwpn && e.offwpn.dmark) return e.offwpn;
     return null;
-  };
-  var markOf = function (a) { var it = markItem(a); return it ? it.dmark : null; };
-  var scarItems = function (a) { return eqList(a).filter(function (x) { var d = DB.items[x[1].id]; return d && (d.slot === 'shield' || d.slot === 'armor'); }).map(function (x) { return x[1]; }); };
-  var hasScar = function (a, ele) { return scarItems(a).some(function (it) { return it.dscar && (it.dscar === true || !ele || it.dscar === ele); }); };
-  var scarStar = function (a, ele) { var b = -1; scarItems(a).forEach(function (it) { if (it.dscar && (it.dscar === true || it.dscar === ele)) b = Math.max(b, stars(it.dscarStar)); }); return b; };
-  var scarHidden = function (a) { return scarItems(a).some(function (it) { return it.dscarHidden; }); };
-  var markHidden = function (a) { var e = a && a.eq || {}; return !!((e.wpn && e.wpn.dmarkHidden) || (e.offwpn && e.offwpn.dmarkHidden)); };
-  var sealed = function (p) { return !!(p && p.afkFinal2 && p.afkFinal2.result === 'lose' && !p.afkFinal2.pending); };
-  var willOk = function (p) { return !!p && !sealed(p) && ((p.rebirth > 0) || (p.lv || 1) >= 80); };
+  }finally{__P.x(__pi)}};
+  var markOf = function (a) {var __pi=__P.e(8814);try{ var it = markItem(a); return it ? it.dmark : null; }finally{__P.x(__pi)}};
+  var scarItems = function (a) {var __pi=__P.e(8816);try{ return eqList(a).filter(function (x) {var __pi=__P.e(8815);try{ var d = DB.items[x[1].id]; return d && (d.slot === 'shield' || d.slot === 'armor'); }finally{__P.x(__pi)}}).map(function (x) { return x[1]; }); }finally{__P.x(__pi)}};
+  var hasScar = function (a, ele) {var __pi=__P.e(8818);try{ return scarItems(a).some(function (it) {var __pi=__P.e(8817);try{ return it.dscar && (it.dscar === true || !ele || it.dscar === ele); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var scarStar = function (a, ele) {var __pi=__P.e(8820);try{ var b = -1; scarItems(a).forEach(function (it) {var __pi=__P.e(8819);try{ if (it.dscar && (it.dscar === true || it.dscar === ele)) b = Math.max(b, stars(it.dscarStar)); }finally{__P.x(__pi)}}); return b; }finally{__P.x(__pi)}};
+  var scarHidden = function (a) {var __pi=__P.e(8821);try{ return scarItems(a).some(function (it) { return it.dscarHidden; }); }finally{__P.x(__pi)}};
+  var markHidden = function (a) {var __pi=__P.e(8822);try{ var e = a && a.eq || {}; return !!((e.wpn && e.wpn.dmarkHidden) || (e.offwpn && e.offwpn.dmarkHidden)); }finally{__P.x(__pi)}};
+  var sealed = function (p) {var __pi=__P.e(8823);try{ return !!(p && p.afkFinal2 && p.afkFinal2.result === 'lose' && !p.afkFinal2.pending); }finally{__P.x(__pi)}};
+  var willOk = function (p) {var __pi=__P.e(8824);try{ return !!p && !sealed(p) && ((p.rebirth > 0) || (p.lv || 1) >= 80); }finally{__P.x(__pi)}};
 
   // ── 物品簽章：新詞綴不同就不疊在一起 ──
-  var extraSig = function (it) {
+  var extraSig = function (it) {var __pi=__P.e(8825);try{
     var s = '';
     if (it.blessLv > 1) s += '|BL' + it.blessLv;
     if (it.ancLv > 1) s += '|AL' + it.ancLv;
@@ -134,40 +134,40 @@
     if (it.tree && it.tree.length) s += '|T' + it.tree.join('+');
     if (it.dres) s += '|R';
     return s;
-  };
-  if (typeof W.itemSig === 'function') { var oSig = W.itemSig; W.itemSig = function (it) { return oSig.apply(this, arguments) + (it ? extraSig(it) : ''); }; }
+  }finally{__P.x(__pi)}};
+  if (typeof W.itemSig === 'function') { var oSig = W.itemSig; W.itemSig = function (it) {var __pi=__P.e(8826);try{ return oSig.apply(this, arguments) + (it ? extraSig(it) : ''); }finally{__P.x(__pi)}}; }
 
   // ── 祝福／遠古：只能打怪取得（玩家 2026-10-28）；掉落時各自 5% 第二階、1% 第三階 ──
   //   打怪＝核心擊殺掉落期間（_lootMobInfo 有值，離線結算重放 killMob 也一樣）或血盟／攻城敵人的掉寶（pledgeBonusDrop）。
   //   其他來源（製作、精煉、兌換、任務、黑市、傳家之寶…）不再產生祝福；拿祝福的材料製作，成品照核心規則保留祝福。
   var pledgeDepth = 0;
-  var killLoot = function () { if (pledgeDepth > 0) return true; try { return typeof _lootMobInfo !== 'undefined' && !!_lootMobInfo; } catch (e) { return false; } };
+  var killLoot = function () {var __pi=__P.e(8827);try{ if (pledgeDepth > 0) return true; try { return typeof _lootMobInfo !== 'undefined' && !!_lootMobInfo; } catch (e) { return false; } }finally{__P.x(__pi)}};
   if (ON) W.__afkKillLoot = killLoot;
   if (ON && typeof W.pledgeBonusDrop === 'function') {
     var oPB = W.pledgeBonusDrop;
-    W.pledgeBonusDrop = function () { pledgeDepth++; try { return oPB.apply(this, arguments); } finally { pledgeDepth--; } };
+    W.pledgeBonusDrop = function () {var __pi=__P.e(8828);try{ pledgeDepth++; try { return oPB.apply(this, arguments); } finally { pledgeDepth--; } }finally{__P.x(__pi)}};
   }
   if (ON && typeof W.rollAffixesNew === 'function') {
     var oRoll = W.rollAffixesNew;
-    W.rollAffixesNew = function () {
+    W.rollAffixesNew = function () {var __pi=__P.e(8829);try{
       var r = oRoll.apply(this, arguments);   // 照樣擲（committed RNG 序號不位移），只是非打怪來源不給祝福
       try { if (r && r.bless === true && !killLoot()) r.bless = false; } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 傳家之寶（萊利的輔佐官，用積分換）原本 10% 祝福：屬於兌換，不給
   if (ON && typeof W.antHeirloomOpen === 'function') {
     var oHeir = W.antHeirloomOpen;
-    W.antHeirloomOpen = function () {
+    W.antHeirloomOpen = function () {var __pi=__P.e(8832);try{
       var p = P(), before = {}, self = this, args = arguments, oLog = W.logSys;
       if (p) p.inv.forEach(function (i) { if (i) before[i.uid] = i.bless; });
-      W.logSys = function (h) { if (String(h).indexOf('寶物受到祝福') >= 0) return; return oLog.apply(this, arguments); };
+      W.logSys = function (h) {var __pi=__P.e(8830);try{ if (String(h).indexOf('寶物受到祝福') >= 0) return; return oLog.apply(this, arguments); }finally{__P.x(__pi)}};
       try { return oHeir.apply(self, args); }
-      finally { W.logSys = oLog; try { if (p) p.inv.forEach(function (i) { if (i && i.bless === true && before[i.uid] !== true) i.bless = false; }); } catch (e) {} }
-    };
+      finally { W.logSys = oLog; try { if (p) p.inv.forEach(function (i) {var __pi=__P.e(8831);try{ if (i && i.bless === true && before[i.uid] !== true) i.bless = false; }finally{__P.x(__pi)}}); } catch (e) {} }
+    }finally{__P.x(__pi)}};
   }
   // 升階後的那件（剛拆出來的 1 件、或原地升階的整疊）併進背包裡同簽章的那一疊；規則同核心 invAddOrStack：鎖定只會擴散
-  var mergeSame = function (it) {
+  var mergeSame = function (it) {var __pi=__P.e(8833);try{
     try {
       var inv = player.inv, s = itemSig(it); if (it.gw) return it;
       for (var j = 0; j < inv.length; j++) {
@@ -178,15 +178,15 @@
       }
     } catch (e) {}
     return it;
-  };
+  }finally{__P.x(__pi)}};
   W.__afkMergeSameStack = mergeSame;
-  var rollTier = function () { var x = Math.random(); return x < 0.01 ? 3 : x < 0.06 ? 2 : 0; };
+  var rollTier = function () {var __pi=__P.e(8834);try{ var x = Math.random(); return x < 0.01 ? 3 : x < 0.06 ? 2 : 0; }finally{__P.x(__pi)}};
   var ancKey = function (a) { return a === true ? 'ancient' : a; };
-  var ancBase = function (a) { return ({ eternal: '永恆', immortal: '不朽', primordial: '太初' })[ancKey(a)] || '遠古'; };
-  var ancTierName = function (a, L) { return (ANC_T[L] ? ANC_T[L].p : '') + ancBase(a); };
+  var ancBase = function (a) {var __pi=__P.e(8835);try{ return ({ eternal: '永恆', immortal: '不朽', primordial: '太初' })[ancKey(a)] || '遠古'; }finally{__P.x(__pi)}};
+  var ancTierName = function (a, L) {var __pi=__P.e(8836);try{ return (ANC_T[L] ? ANC_T[L].p : '') + ancBase(a); }finally{__P.x(__pi)}};
   if (ON && typeof W.gainItem === 'function') {
     var oGain = W.gainItem;
-    W.gainItem = function () {
+    W.gainItem = function () {var __pi=__P.e(8837);try{
       var info = oGain.apply(this, arguments);
       try {
         if (info && (info.bless === true || info.anc) && killLoot() && player && player.inv) {
@@ -209,32 +209,32 @@
         }
       } catch (e) {}
       return info;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 能力 ──
-  var blessSlot = function (k, d) { return (k === 'wpn' || k === 'offwpn' || d.type === 'wpn') ? 'wpn' : (isAccSlot(d) ? 'acc' : 'arm'); };
-  var applyItem = function (dd, k, it) {
+  var blessSlot = function (k, d) {var __pi=__P.e(8838);try{ return (k === 'wpn' || k === 'offwpn' || d.type === 'wpn') ? 'wpn' : (isAccSlot(d) ? 'acc' : 'arm'); }finally{__P.x(__pi)}};
+  var applyItem = function (dd, k, it) {var __pi=__P.e(8840);try{
     var d = DB.items[it.id]; if (!d) return;
     if (it.bless === true && it.blessLv > 1 && typeof applyBlessStats === 'function') for (var i = 1; i < Math.min(3, it.blessLv); i++) applyBlessStats(dd, true, blessSlot(k, d));
     if (it.anc && it.ancLv > 1 && typeof applyAncStats === 'function') for (var j = 1; j < Math.min(3, it.ancLv); j++) applyAncStats(dd, it.anc, blessSlot(k, d));
     if (it.will && WILL[it.will] && d.type === 'wpn') { var st = WILL[it.will].st; for (var s in st) dd[s] = (Number(dd[s]) || 0) + st[s]; }
-    if (it.tree && it.tree.length) it.tree.forEach(function (r) { if (RES[r]) dd[r] = (Number(dd[r]) || 0) + 10; });
+    if (it.tree && it.tree.length) it.tree.forEach(function (r) {var __pi=__P.e(8839);try{ if (RES[r]) dd[r] = (Number(dd[r]) || 0) + 10; }finally{__P.x(__pi)}});
     if (it.dres && d.type === 'arm') dd.resNone = (Number(dd.resNone) || 0) + 10;
-  };
+  }finally{__P.x(__pi)}};
   var oRe = W.recomputeStats;
-  W.recomputeStats = function () {
+  W.recomputeStats = function () {var __pi=__P.e(8841);try{
     var r = oRe.apply(this, arguments);
     try { var p = typeof player !== 'undefined' ? player : null; if (ON && p && p.d && p.eq) eqList(p).forEach(function (x) { applyItem(p.d, x[0], x[1]); }); } catch (e) { console.warn('[AFK-affix-plus] recompute', e); }
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 龍的印記：對該龍傷害 +50% ──
   var markHooked = false;   // 2026-10-29 修：只包一次——之後 sherine-dream、runefx、caps 再包 C.damage，外層沒有旗標，load 時會再包一層（印記 ×1.5 變成 ×2.25）
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(8843);try{
     var C = W.AFK_CARD_COMBAT; if (markHooked || !C || typeof C.damage !== 'function' || C.damage.__afkMark) return; markHooked = true;
     var oD = C.damage;
-    C.damage = function (actor, target, amount) {
+    C.damage = function (actor, target, amount) {var __pi=__P.e(8842);try{
       var v = oD.apply(this, arguments);
       try {
         if (v > 0 && actor && target) {
@@ -243,21 +243,21 @@
         }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     C.damage.__afkMark = true;
-  };
+  }finally{__P.x(__pi)}};
   if (ON) { hookDamage(); W.addEventListener('load', hookDamage); }
 
   // ── 受到的傷害修正（龍的傷痕；afk-rebirth2 的單人席琳也掛在這裡）──
   //   做法同 afk-arts：攻擊前記下全隊 HP，結算後把該退回的傷害加回去；期間的死亡判定延後到退回之後
   var takenMods = W.__afkTakenMods = W.__afkTakenMods || [];
-  if (ON) takenMods.push(function (ent, mob) { var e = dragonOf(mob); if (!e) return 1; var st = scarStar(ent, e); return (st >= 0 ? 0.5 - COST.starPct / 100 * st : 1) * (scarHidden(ent) ? 0.5 : 1); });
+  if (ON) takenMods.push(function (ent, mob) {var __pi=__P.e(8844);try{ var e = dragonOf(mob); if (!e) return 1; var st = scarStar(ent, e); return (st >= 0 ? 0.5 - COST.starPct / 100 * st : 1) * (scarHidden(ent) ? 0.5 : 1); }finally{__P.x(__pi)}});
   var depth = 0, pendingKill = false;
   var oKill = W.killPlayer;
-  if (typeof oKill === 'function') W.killPlayer = function () { if (depth > 0) { pendingKill = true; return; } return oKill.apply(this, arguments); };
-  var multFor = function (ent, mob, kind) { var m = 1; takenMods.forEach(function (f) { try { var v = Number(f(ent, mob, kind)); if (v >= 0 && isFinite(v)) m *= v; } catch (e) {} }); return m; };
+  if (typeof oKill === 'function') W.killPlayer = function () {var __pi=__P.e(8845);try{ if (depth > 0) { pendingKill = true; return; } return oKill.apply(this, arguments); }finally{__P.x(__pi)}};
+  var multFor = function (ent, mob, kind) {var __pi=__P.e(8847);try{ var m = 1; takenMods.forEach(function (f) {var __pi=__P.e(8846);try{ try { var v = Number(f(ent, mob, kind)); if (v >= 0 && isFinite(v)) m *= v; } catch (e) {} }finally{__P.x(__pi)}}); return m; }finally{__P.x(__pi)}};
   // 核心補丁 46：扣血前的受傷掛點（技藝減傷、最終減傷、龍的傷痕、席琳模式都在這裡一次算完；小數連乘、最後取整）
-  W.__afkTaken = function (ent, dmg, mob, kind) {
+  W.__afkTaken = function (ent, dmg, mob, kind) {var __pi=__P.e(8848);try{
     if (!(dmg > 0)) return dmg;
     if (mob?._twisted) { dmg = W.TwistedSpace.monsterDamage(mob,dmg); try { if (W.TwistedSpace.onHit) W.TwistedSpace.onHit(ent, mob, kind); } catch (e) {} }   // 11-26 Ping：扭亂時空一般怪命中暈眩
     else if (mob && W.TwistedSpace?.gdHere?.()) { try { W.TwistedSpace.onHit(ent, mob, kind); } catch (e) {} }   // 11-30 Ping：GD之子的期待也會被打暈
@@ -265,42 +265,42 @@
     if (typeof W.__afkArtsTaken === 'function') v = W.__afkArtsTaken(ent, dmg, mob, kind, m);   // 百分比減傷合計最多 75%（在技藝那邊一起夾）
     else v = dmg * Math.max(0.25, m);
     return Math.max(0, Math.floor(v));
-  };
-  var wrapTaken = function (name, kind) {
+  }finally{__P.x(__pi)}};
+  var wrapTaken = function (name, kind) {var __pi=__P.e(8852);try{
     if (W.__afkTakenPatched) return;   // 核心有掛點就不用事後補血
     var o = W[name]; if (typeof o !== 'function') return;
-    W[name] = function (mob) {
+    W[name] = function (mob) {var __pi=__P.e(8851);try{
       var p = P();
       if (!p || depth > 0) return o.apply(this, arguments);
       var party = [p].concat(p.allies || []).filter(Boolean);
       var any = party.some(function (e) { return multFor(e, mob, kind) !== 1; });
       if (!any) return o.apply(this, arguments);
-      var snap = party.map(function (e) { return [e, e === p ? p.hp : e.curHp, !!e._downed]; }), r;
+      var snap = party.map(function (e) {var __pi=__P.e(8849);try{ return [e, e === p ? p.hp : e.curHp, !!e._downed]; }finally{__P.x(__pi)}}), r;
       depth++; pendingKill = false;
       try { r = o.apply(this, arguments); }
       finally {
         depth--;
         try {
-          snap.forEach(function (row) {
+          snap.forEach(function (row) {var __pi=__P.e(8850);try{
             var e = row[0], before = row[1] || 0, now = e === p ? p.hp : e.curHp, lost = before - (now || 0);
             if (!(lost > 0)) return;
             var back = Math.floor(lost * (1 - multFor(e, mob, kind)));   // 正數＝退回、負數＝加重
             if (!back) return;
             if (e === p) { p.hp += back; if (p.hp <= 0) pendingKill = true; }
             else { e.curHp += back; if (e.curHp > 0 && e._downed && !row[2]) { e._downed = false; e._reviveCd = 0; } else if (e.curHp <= 0) { e.curHp = 0; if (!e._downed) { e._downed = true; e._reviveCd = 150; } } }
-          });
+          }finally{__P.x(__pi)}});
         } catch (e) {}
         if (pendingKill) { pendingKill = false; if (p.hp <= 0 && !p.dead) { try { W.killPlayer(); } catch (e) {} } }
       }
       return r;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   [['enemyPhysicalAttack', 'phys'], ['enemyAttackAlly', 'phys'], ['applyMobMagic', 'magic'], ['applyMobMagicToAlly', 'magic']].forEach(function (x) { wrapTaken(x[0], x[1]); });
 
   // ── 掉落：闇龍的抵抗者意志傳承碎片（席琳夢域鏡）──
   if (ON && typeof W.killMob === 'function') {
     var oKillMob = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(8853);try{
       var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
       var r = oKillMob.apply(this, arguments);
       try {
@@ -314,22 +314,22 @@
         }
       } catch (e) { console.warn('[AFK-affix-plus] drop', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 名稱與說明 ──
-  var tags = function (it) {
+  var tags = function (it) {var __pi=__P.e(8855);try{
     var t = [];
     if (it.will && WILL[it.will]) t.push('<span style="color:#fca5a5;">〔' + WILL[it.will].s + '〕</span>');
-    var sv = function (n) { n = stars(n); return n ? '★'.repeat(n) : ''; };
+    var sv = function (n) {var __pi=__P.e(8854);try{ n = stars(n); return n ? '★'.repeat(n) : ''; }finally{__P.x(__pi)}};
     if (it.dmark && DRAGON[it.dmark]) t.push('<span style="color:' + DRAGON[it.dmark].c + ';">〔' + DRAGON[it.dmark].n + '印記' + sv(it.dmarkStar) + '〕</span>');
     if (it.dscar) t.push('<span style="color:' + (DRAGON[it.dscar] ? DRAGON[it.dscar].c : '#e2e8f0') + ';">〔' + (DRAGON[it.dscar] ? DRAGON[it.dscar].n : '龍') + '傷痕' + sv(it.dscarStar) + '〕</span>');
     if (it.tree && it.tree.length) t.push('<span style="color:#86efac;">〔神樹・' + it.tree.map(function (k) { return RES[k]; }).join('') + '〕</span>');
     if (it.dres) t.push('<span style="color:#c4b5fd;">〔闇龍抵抗〕</span>');
     return t.join('');
-  };
+  }finally{__P.x(__pi)}};
   var oName = W.getItemFullName;
-  W.getItemFullName = function (item) {
+  W.getItemFullName = function (item) {var __pi=__P.e(8856);try{
     var h = oName.apply(this, arguments);
     try {
       if (!item || !ON) return h;
@@ -338,10 +338,10 @@
       var t = tags(item); if (t) h += ' ' + t;
     } catch (e) {}
     return h;
-  };
+  }finally{__P.x(__pi)}};
   if (ON && typeof W.buildItemDescHTML === 'function') {
     var oDesc = W.buildItemDescHTML;
-    W.buildItemDescHTML = function (item) {
+    W.buildItemDescHTML = function (item) {var __pi=__P.e(8857);try{
       var h = oDesc.apply(this, arguments);
       try {
         var d = item && DB.items[item.id]; if (!d) return h;
@@ -366,48 +366,48 @@
         if (add.length) h += '<br>' + add.join('<br>');
       } catch (e) {}
       return h;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 材料扣除 ──
-  var have = function (id) { var p = P(); return p ? p.inv.reduce(function (n, it) { return n + (it && it.id === id && !it.lock ? cnt(it) : 0); }, 0) : 0; };
-  var takeId = function (id, n) {
+  var have = function (id) {var __pi=__P.e(8859);try{ var p = P(); return p ? p.inv.reduce(function (n, it) {var __pi=__P.e(8858);try{ return n + (it && it.id === id && !it.lock ? cnt(it) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var takeId = function (id, n) {var __pi=__P.e(8861);try{
     var p = P(); if (have(id) < n) return false;
-    p.inv.forEach(function (it) { if (n > 0 && it && it.id === id && !it.lock) { var q = Math.min(n, cnt(it)); it.cnt = cnt(it) - q; n -= q; } });
+    p.inv.forEach(function (it) {var __pi=__P.e(8860);try{ if (n > 0 && it && it.id === id && !it.lock) { var q = Math.min(n, cnt(it)); it.cnt = cnt(it) - q; n -= q; } }finally{__P.x(__pi)}});
     p.inv = p.inv.filter(function (it) { return cnt(it) > 0; });
     try { if (typeof resetCatchupGainItemIndex === 'function') resetCatchupGainItemIndex(); } catch (e) {}
     return true;
-  };
-  var diaCards = function () {
+  }finally{__P.x(__pi)}};
+  var diaCards = function () {var __pi=__P.e(8863);try{
     var p = P(), A = W.AFK_CARD_ASCENSION; if (!p) return [];
-    return p.inv.filter(function (it) { var d = it && DB.items[it.id]; return d && d.eff === 'card' && d.cardTier === 5 && !it.lock && cnt(it) > 0 && (!A || !A.diamondOwned || A.diamondOwned(d.cardMob, p)); });
-  };
-  var diaHave = function () { return diaCards().reduce(function (n, it) { return n + cnt(it); }, 0); };
-  var takeDia = function (n) {
+    return p.inv.filter(function (it) {var __pi=__P.e(8862);try{ var d = it && DB.items[it.id]; return d && d.eff === 'card' && d.cardTier === 5 && !it.lock && cnt(it) > 0 && (!A || !A.diamondOwned || A.diamondOwned(d.cardMob, p)); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var diaHave = function () {var __pi=__P.e(8864);try{ return diaCards().reduce(function (n, it) { return n + cnt(it); }, 0); }finally{__P.x(__pi)}};
+  var takeDia = function (n) {var __pi=__P.e(8866);try{
     var pool = diaCards(); if (pool.reduce(function (v, it) { return v + cnt(it); }, 0) < n) return false;
-    pool.forEach(function (it) { var q = Math.min(n, cnt(it)); if (q) { it.cnt = cnt(it) - q; n -= q; } });
+    pool.forEach(function (it) {var __pi=__P.e(8865);try{ var q = Math.min(n, cnt(it)); if (q) { it.cnt = cnt(it) - q; n -= q; } }finally{__P.x(__pi)}});
     var p = P(); p.inv = p.inv.filter(function (it) { return cnt(it) > 0; });
     try { if (typeof resetCatchupGainItemIndex === 'function') resetCatchupGainItemIndex(); } catch (e) {}
     return true;
-  };
-  var fates = function () { var p = P(); return p ? p.inv.filter(function (it) { return it && /^afk_fate_/.test(it.id) && !it.lock && cnt(it) > 0; }) : []; };
+  }finally{__P.x(__pi)}};
+  var fates = function () {var __pi=__P.e(8868);try{ var p = P(); return p ? p.inv.filter(function (it) {var __pi=__P.e(8867);try{ return it && /^afk_fate_/.test(it.id) && !it.lock && cnt(it) > 0; }finally{__P.x(__pi)}}) : []; }finally{__P.x(__pi)}};
   // 11-25 Ping：不屈的命運也讀倉庫（倉庫上鎖的不算）；賦予時背包沒有就從倉庫拿 1 顆（afk-matwh 的倉庫交易流程）
   var FATE_IDS = ['royal', 'knight', 'elf', 'mage', 'dark', 'dragon', 'illusion', 'warrior'].map(function (c) { return 'afk_fate_' + c; });
-  var MW = function () { var m = W.__afkMatWh; return m && m.on && m.on() ? m : null; };
-  var fateWh = function () { var m = MW(); return m ? FATE_IDS.reduce(function (n, id) { return n + (m.wh(id) || 0); }, 0) : 0; };
-  var fateTotal = function () { return fates().reduce(function (n, it) { return n + cnt(it); }, 0) + fateWh(); };
-  var fatePull = function () { var m = MW(); if (!m) return false; for (var i = 0; i < FATE_IDS.length; i++) if ((m.wh(FATE_IDS[i]) || 0) > 0 && m.pull(FATE_IDS[i], 1, 0)) { m.flush(); return true; } return false; };
+  var MW = function () {var __pi=__P.e(8869);try{ var m = W.__afkMatWh; return m && m.on && m.on() ? m : null; }finally{__P.x(__pi)}};
+  var fateWh = function () {var __pi=__P.e(8870);try{ var m = MW(); return m ? FATE_IDS.reduce(function (n, id) { return n + (m.wh(id) || 0); }, 0) : 0; }finally{__P.x(__pi)}};
+  var fateTotal = function () {var __pi=__P.e(8871);try{ return fates().reduce(function (n, it) { return n + cnt(it); }, 0) + fateWh(); }finally{__P.x(__pi)}};
+  var fatePull = function () {var __pi=__P.e(8872);try{ var m = MW(); if (!m) return false; for (var i = 0; i < FATE_IDS.length; i++) if ((m.wh(FATE_IDS[i]) || 0) > 0 && m.pull(FATE_IDS[i], 1, 0)) { m.flush(); return true; } return false; }finally{__P.x(__pi)}};
 
   // ── 選裝備 ──
   var SLOT_N = { wpn: '主手', offwpn: '副手', shield: '盾牌', armor: '盔甲', helm: '頭盔', cloak: '斗篷', tshirt: 'T恤', gloves: '手套', boots: '長靴', shin: '脛甲', amulet: '項鍊', belt: '腰帶', ring1: '戒指1', ring2: '戒指2', ring3: '戒指3', ring4: '戒指4', ear1: '耳環1', ear2: '耳環2' };
-  var candidates = function (kind) {
+  var candidates = function (kind) {var __pi=__P.e(8875);try{
     var p = P(), out = [], f = KIND[kind]; if (!p || !f) return out;
-    eqList(p).forEach(function (x) { var d = DB.items[x[1].id]; if (f(d, x[1])) out.push({ ref: 'eq:' + x[0], it: x[1], d: d, where: '裝備中' + (SLOT_N[x[0]] ? '・' + SLOT_N[x[0]] : '') }); });
-    p.inv.forEach(function (it) { var d = it && DB.items[it.id]; if (f(d, it) && !it.lock) out.push({ ref: 'inv:' + it.uid, it: it, d: d, where: '背包' }); });
+    eqList(p).forEach(function (x) {var __pi=__P.e(8873);try{ var d = DB.items[x[1].id]; if (f(d, x[1])) out.push({ ref: 'eq:' + x[0], it: x[1], d: d, where: '裝備中' + (SLOT_N[x[0]] ? '・' + SLOT_N[x[0]] : '') }); }finally{__P.x(__pi)}});
+    p.inv.forEach(function (it) {var __pi=__P.e(8874);try{ var d = it && DB.items[it.id]; if (f(d, it) && !it.lock) out.push({ ref: 'inv:' + it.uid, it: it, d: d, where: '背包' }); }finally{__P.x(__pi)}});
     return out;
-  };
+  }finally{__P.x(__pi)}};
   var lastRef = '', lastMsg = '';
-  var resolveRef = function (ref) {
+  var resolveRef = function (ref) {var __pi=__P.e(8876);try{
     var p = P(); if (!p || !ref) return null;
     if (ref.indexOf('eq:') === 0) { var k = ref.slice(3); lastRef = ref; return p.eq[k] ? { it: p.eq[k], slot: k } : null; }
     var u = ref.slice(4), it = p.inv.find(function (x) { return x && x.uid === u; });
@@ -415,30 +415,30 @@
     if (cnt(it) > 1) { it.cnt = cnt(it) - 1; var one = Object.assign({}, it, { uid: uid(), cnt: 1 }); p.inv.push(one); it = one; }
     lastRef = 'inv:' + it.uid;
     return { it: it, slot: null };
-  };
-  var plain = function (it) { var d = DB.items[it.id]; return ((it.en > 0) ? '+' + it.en + ' ' : '') + (d ? d.n : it.id); };
-  var done = function (msg) { lastMsg = msg; sys(msg); try { calcStats(); } catch (e) {} try { if (typeof renderTabs === 'function') renderTabs(true); saveGame(); updateUI(); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var plain = function (it) {var __pi=__P.e(8877);try{ var d = DB.items[it.id]; return ((it.en > 0) ? '+' + it.en + ' ' : '') + (d ? d.n : it.id); }finally{__P.x(__pi)}};
+  var done = function (msg) {var __pi=__P.e(8878);try{ lastMsg = msg; sys(msg); try { calcStats(); } catch (e) {} try { if (typeof renderTabs === 'function') renderTabs(true); saveGame(); updateUI(); } catch (e) {} }finally{__P.x(__pi)}};
   // 給其他外掛加項目用（目前沒有人用；原本的蝕刻已搬到 afk-runes 的符文師佐爾頓）：W.__afkAxExtra 回傳一列服務；按鈕 data-ax＝'ext:<名稱>:<參數>'，由 W.__afkAxAct[名稱](選取, 參數, AXH, 讀欄位) 處理
   var AXH = { resolveRef: function (r) { return resolveRef(r); }, done: function (m) { return done(m); }, icoTag: function (u, t, sm) { return icoTag(u, t, sm); }, reqTxt: function (h, n, w) { return reqTxt(h, n, w); }, esc: function (v) { return esc(v); } };
 
   // ── 操作 ──
   var ACT = {
-    exchange: function (all) {
-      var sets = ELES.map(function (e) { return { e: e, n: Math.min.apply(Math, partIds(e).map(have)) }; });
+    exchange: function (all) {var __pi=__P.e(8881);try{
+      var sets = ELES.map(function (e) {var __pi=__P.e(8879);try{ return { e: e, n: Math.min.apply(Math, partIds(e).map(have)) }; }finally{__P.x(__pi)}});
       var total = sets.reduce(function (n, x) { return n + x.n; }, 0);
       if (total < 1) return '需要同一條龍的心、爪、眼、牙、肉、骨、血、鱗各 1 個。';
       var got = 0;
-      sets.forEach(function (x) { var k = all ? x.n : Math.min(x.n, 1 - got); if (k > 0) { partIds(x.e).forEach(function (id) { takeId(id, k); }); got += k; } });
+      sets.forEach(function (x) {var __pi=__P.e(8880);try{ var k = all ? x.n : Math.min(x.n, 1 - got); if (k > 0) { partIds(x.e).forEach(function (id) { takeId(id, k); }); got += k; } }finally{__P.x(__pi)}});
       gainItem(SHARD, got, true);
       done('<span class="text-yellow-300 font-bold">八樣龍的遺骸在艾格尼絲手中化成 ' + got + ' 個龍印碎片。</span>'); return null;
-    },
-    stone: function (all) {
+    }finally{__P.x(__pi)}},
+    stone: function (all) {var __pi=__P.e(8882);try{
       var n = Math.floor(have(SHARD) / COST.stone); if (!all) n = Math.min(n, 1);
       if (n < 1) return '需要 ' + COST.stone + ' 個龍印碎片。';
       takeId(SHARD, n * COST.stone); gainItem(STONE, n, true);
       done('<span class="text-amber-200 font-bold">' + (n * COST.stone) + ' 個龍印碎片壓成了 ' + n + ' 顆龍的印記石。</span>'); return null;
-    },
-    mark: function (ref) {
+    }finally{__P.x(__pi)}},
+    mark: function (ref) {var __pi=__P.e(8883);try{
       if (have(STONE) < COST.mark) return '需要 1 顆龍的印記石。';
       var DC = window.__afkDiaCost, dm = DC && DC.check(DC.COST.dmark); if (dm) return '賦予要' + DC.txt(DC.COST.dmark) + '：' + dm + '。';   // 2026-11-03：每次 龍鑽 500＋金幣
       var p = P(), probe = ref && ref.indexOf('eq:') === 0 ? ref.slice(3) : null;
@@ -451,8 +451,8 @@
       var msg = '<span class="font-bold" style="color:' + DRAGON[ele].c + ';">「' + esc(plain(x.it)) + '」刻上了' + DRAGON[ele].n + '的印記：對' + DRAGON[ele].dn + '傷害 +50%。</span>';
       if (x.it.dmarkN > COST.hidden && !x.it.dmarkHidden) { x.it.dmarkHidden = true; msg += '<span class="font-bold" style="color:#f472b6;">印記被刻了太多次，四條龍的執念滲進了刀身——副本頭目傷害 +50%。</span>'; }
       done(msg); return null;
-    },
-    scar: function (ref) {
+    }finally{__P.x(__pi)}},
+    scar: function (ref) {var __pi=__P.e(8884);try{
       if (have(STONE) < COST.scar) return '需要 1 顆龍的印記石。';
       var DC = window.__afkDiaCost, dm = DC && DC.check(DC.COST.dmark); if (dm) return '賦予要' + DC.txt(DC.COST.dmark) + '：' + dm + '。';   // 2026-11-03：每次 龍鑽 500＋金幣
       var x = resolveRef(ref); if (!x) return '找不到這件裝備。';
@@ -462,9 +462,9 @@
       var msg = '<span class="font-bold" style="color:' + DRAGON[ele].c + ';">「' + esc(plain(x.it)) + '」留下了' + DRAGON[ele].n + '的傷痕：受到' + DRAGON[ele].dn + '的傷害 −50%。</span>';
       if (x.it.dscarN > COST.hidden && !x.it.dscarHidden) { x.it.dscarHidden = true; msg += '<span class="font-bold" style="color:#f472b6;">傷痕疊了太多層，這件防具記住了四條龍的爪痕——受到四龍的傷害再 −50%。</span>'; }
       done(msg); return null;
-    },
-    star: function (ref, kind) {
-      var p = P(), x0 = ref && ref.indexOf('eq:') === 0 ? p.eq[ref.slice(3)] : p.inv.find(function (z) { return z && z.uid === String(ref || '').slice(4); });
+    }finally{__P.x(__pi)}},
+    star: function (ref, kind) {var __pi=__P.e(8886);try{
+      var p = P(), x0 = ref && ref.indexOf('eq:') === 0 ? p.eq[ref.slice(3)] : p.inv.find(function (z) {var __pi=__P.e(8885);try{ return z && z.uid === String(ref || '').slice(4); }finally{__P.x(__pi)}});
       var key = kind === 'scar' ? 'dscar' : 'dmark', sk = key + 'Star', nm = kind === 'scar' ? '龍的傷痕' : '龍的印記';
       if (!x0 || !x0[key]) return '這件裝備還沒有' + nm + '。';
       if (stars(x0[sk]) >= COST.starMax) return nm + '已經是 ' + COST.starMax + ' 星。';
@@ -472,23 +472,23 @@
       var x = resolveRef(ref); if (!x) return '找不到這件裝備。';
       takeId(STONE, COST.star); x.it[sk] = stars(x.it[sk]) + 1;
       done('<span class="font-bold text-amber-200">「' + esc(plain(x.it)) + '」的' + nm + '升到 ' + x.it[sk] + ' 星（效果 ' + (kind === 'scar' ? '−' : '+') + (50 + COST.starPct * x.it[sk]) + '%）。</span>'); return null;
-    },
-    tree: function (ref) {
+    }finally{__P.x(__pi)}},
+    tree: function (ref) {var __pi=__P.e(8887);try{
       if (diaHave() < COST.tree) return '需要 ' + COST.tree + ' 張怪物鑽石卡（已登錄鑽石卡的怪物卡、未上鎖）。';
       var x = resolveRef(ref); if (!x) return '找不到這件裝備。';
       takeDia(COST.tree);
       var pool = RES_KEYS.slice(), a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0], b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
       x.it.tree = [a, b];
       done('<span class="font-bold" style="color:#86efac;">神樹的葉子落在「' + esc(plain(x.it)) + '」上：' + RES[a] + '、' + RES[b] + '屬性抗性各 +10。</span>'); return null;
-    },
-    dres: function (ref) {
+    }finally{__P.x(__pi)}},
+    dres: function (ref) {var __pi=__P.e(8888);try{
       if (have(DRES) < COST.dres) return '需要 ' + COST.dres + ' 個闇龍的抵抗者意志傳承碎片。';
       var x = resolveRef(ref); if (!x) return '找不到這件防具。';
       if (x.it.dres) return '這件已經有闇龍的抵抗者了。';
       takeId(DRES, COST.dres); x.it.dres = true;
       done('<span class="font-bold" style="color:#c4b5fd;">一百個抵抗者的意志沉進「' + esc(plain(x.it)) + '」：無屬性抗性 +10。</span>'); return null;
-    },
-    will: function (ref, kind) {
+    }finally{__P.x(__pi)}},
+    will: function (ref, kind) {var __pi=__P.e(8889);try{
       var p = P();
       if (!WILL[kind]) return '請選擇意志。';
       if (!willOk(p)) return sealed(p) ? '封印輪迴光環封住了你的意志，無法賦予。' : '需要已經轉生，或能進入席琳夢域鏡（Lv80）。';
@@ -497,15 +497,15 @@
       var it = f[0]; it.cnt = cnt(it) - 1; p.inv = p.inv.filter(function (z) { return cnt(z) > 0; });
       x.it.will = kind;
       done('<span class="font-bold" style="color:#fca5a5;">不屈的命運碎裂，「' + esc(plain(x.it)) + '」承接了' + WILL[kind].n + '：' + WILL[kind].d + '。</span>'); return null;
-    },
-    blessEx: function (k, lv) {
+    }finally{__P.x(__pi)}},
+    blessEx: function (k, lv) {var __pi=__P.e(8890);try{
       var c = BSCR[k], need = BCOST[lv]; if (!c || !need) return '請選擇卷軸。';
       if (have(c.src) < need) return '需要 ' + need + ' 張「' + DB.items[c.src].n + '」（未上鎖、放在背包）。';
       takeId(c.src, need); gainItem(bsId(k, lv), 1, true, true);
       done('<span class="font-bold" style="color:#fde68a;">' + need + ' 張祝福的卷軸在艾格尼絲筆下合成一張「' + DB.items[bsId(k, lv)].n + '」。</span>'); return null;
-    },
-    bless: function (ref, lv) {
-      var p = P(), x0 = ref && ref.indexOf('eq:') === 0 ? p.eq[ref.slice(3)] : p.inv.find(function (z) { return z && z.uid === String(ref || '').slice(4); });
+    }finally{__P.x(__pi)}},
+    bless: function (ref, lv) {var __pi=__P.e(8892);try{
+      var p = P(), x0 = ref && ref.indexOf('eq:') === 0 ? p.eq[ref.slice(3)] : p.inv.find(function (z) {var __pi=__P.e(8891);try{ return z && z.uid === String(ref || '').slice(4); }finally{__P.x(__pi)}});
       var d = x0 && DB.items[x0.id]; if (!d) return '先選一件裝備。';
       var k = d.type === 'wpn' ? 'wpn' : (d.type === 'arm' && !isAccSlot(d) ? 'arm' : null);
       if (!k || !KIND.any(d)) return '飾品不能用卷軸賦予祝福（只能打怪取得）。';
@@ -517,7 +517,7 @@
       takeId(bsId(k, lv), 1);
       x.it.bless = true; if (lv > 1) x.it.blessLv = lv; else delete x.it.blessLv;
       done('<span class="font-bold" style="color:' + (BLESS[lv] ? BLESS[lv].c : '#facc15') + ';">祝福的光落在「' + esc(plain(x.it)) + '」上——' + BNAME[lv] + '（祝福效果 ×' + lv + '）。</span>'); return null;
-    }
+    }finally{__P.x(__pi)}}
   };
   W.__afkAffixPlus.act = ACT;
   W.__afkAffixPlus.blessScroll = { id: bsId, cost: BCOST, src: BSCR };
@@ -534,7 +534,7 @@
     }
   } catch (e) {}
   var ICON = { shard: DB.items[SHARD] && DB.items[SHARD].img, stone: DB.items[STONE] && DB.items[STONE].img, dres: DB.items[DRES] && DB.items[DRES].img, dia: 'assets/icons/items/鑽石卡.png', tree: 'assets/icons/items/精靈水晶(世界樹的呼喚).png', fate: 'assets/icons/items/不屈的命運.png' };
-  var css = function () {
+  var css = function () {var __pi=__P.e(8893);try{
     if (W.__afkNpcKit) return W.__afkNpcKit.css();
     if (document.getElementById('afk-ax-css')) return;
     var s = document.createElement('style'); s.id = 'afk-ax-css';
@@ -569,35 +569,35 @@
       + '.afk-ax .ax-err{color:#fca5a5;font-size:13px;min-height:1.2em;margin:4px 0}'
       + '.afk-ax .ax-msg{color:#86efac;font-size:13px;min-height:1.2em;margin:4px 0}';
     document.head.appendChild(s);
-  };
-  var iconUrl = function (d) { try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d && d.img) || ''; } catch (e) { return (d && d.img) || ''; } };
-  var icoTag = function (url, tip, sm) { return '<div class="ax-ico' + (sm ? ' sm' : '') + (tip ? ' tip-host' : '') + '"' + (tip || '') + '><img src="' + esc(url || '') + '" alt="" onerror="this.style.visibility=\'hidden\'"></div>'; };
-  var itemIco = function (id, sm) { var d = DB.items[id]; return icoTag(iconUrl(d), ' data-tip-id="' + esc(id) + '"', sm); };
-  var eqIco = function (x) { return icoTag(iconUrl(x.d), ' data-tip-uid="' + esc(x.it.uid) + '" data-tip-src="' + (x.ref.indexOf('eq:') === 0 ? 'eq' : 'inv') + '"'); };
-  var fullName = function (it) { try { return '<span class="' + esc(typeof getItemColor === 'function' ? getItemColor(it) : '') + ' font-bold">' + getItemFullName(it) + '</span>'; } catch (e) { return esc(plain(it)); } };
-  var feeTxt = function () { var DC = window.__afkDiaCost; if (!DC) return ''; var d = DC.COST.dmark, h = DC.have(), ok = h.dia >= d && h.gold >= DC.goldOf(d); return '<span class="ax-req"><span class="' + (ok ? 'ok' : 'no') + '">💎 ' + d.toLocaleString() + '＋金幣 ' + DC.goldOf(d).toLocaleString() + '</span></span>'; };
-  var feeOk = function () { var DC = window.__afkDiaCost; return !DC || !DC.check(DC.COST.dmark); };
-  var reqTxt = function (have, need, label) { return '<span class="ax-req"><span class="' + (have >= need ? 'ok' : 'no') + '">' + have.toLocaleString() + '</span>/' + need.toLocaleString() + ' ' + label + '</span>'; };
+  }finally{__P.x(__pi)}};
+  var iconUrl = function (d) {var __pi=__P.e(8894);try{ try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d && d.img) || ''; } catch (e) { return (d && d.img) || ''; } }finally{__P.x(__pi)}};
+  var icoTag = function (url, tip, sm) {var __pi=__P.e(8895);try{ return '<div class="ax-ico' + (sm ? ' sm' : '') + (tip ? ' tip-host' : '') + '"' + (tip || '') + '><img src="' + esc(url || '') + '" alt="" onerror="this.style.visibility=\'hidden\'"></div>'; }finally{__P.x(__pi)}};
+  var itemIco = function (id, sm) {var __pi=__P.e(8896);try{ var d = DB.items[id]; return icoTag(iconUrl(d), ' data-tip-id="' + esc(id) + '"', sm); }finally{__P.x(__pi)}};
+  var eqIco = function (x) {var __pi=__P.e(8897);try{ return icoTag(iconUrl(x.d), ' data-tip-uid="' + esc(x.it.uid) + '" data-tip-src="' + (x.ref.indexOf('eq:') === 0 ? 'eq' : 'inv') + '"'); }finally{__P.x(__pi)}};
+  var fullName = function (it) {var __pi=__P.e(8898);try{ try { return '<span class="' + esc(typeof getItemColor === 'function' ? getItemColor(it) : '') + ' font-bold">' + getItemFullName(it) + '</span>'; } catch (e) { return esc(plain(it)); } }finally{__P.x(__pi)}};
+  var feeTxt = function () {var __pi=__P.e(8899);try{ var DC = window.__afkDiaCost; if (!DC) return ''; var d = DC.COST.dmark, h = DC.have(), ok = h.dia >= d && h.gold >= DC.goldOf(d); return '<span class="ax-req"><span class="' + (ok ? 'ok' : 'no') + '">💎 ' + d.toLocaleString() + '＋金幣 ' + DC.goldOf(d).toLocaleString() + '</span></span>'; }finally{__P.x(__pi)}};
+  var feeOk = function () {var __pi=__P.e(8900);try{ var DC = window.__afkDiaCost; return !DC || !DC.check(DC.COST.dmark); }finally{__P.x(__pi)}};
+  var reqTxt = function (have, need, label) {var __pi=__P.e(8901);try{ return '<span class="ax-req"><span class="' + (have >= need ? 'ok' : 'no') + '">' + have.toLocaleString() + '</span>/' + need.toLocaleString() + ' ' + label + '</span>'; }finally{__P.x(__pi)}};
   var SLOT_KIND = { all: '全部', weapon: '武器', armor: '防具', acc: '飾品' };
   var ui = { filter: 'all', sel: '', err: '', msg: '', q: '', more: 0 };
   var PAGE = 60;
-  var listAll = function () {
+  var listAll = function () {var __pi=__P.e(8903);try{
     var c = candidates('any');
     if (ui.filter === 'weapon') c = c.filter(function (x) { return x.d.type === 'wpn'; });
     else if (ui.filter === 'armor') c = c.filter(function (x) { return x.d.type === 'arm'; });
     else if (ui.filter === 'acc') c = c.filter(function (x) { return isAccSlot(x.d); });
     var q = String(ui.q || '').trim();
-    if (q) c = c.filter(function (x) { var t = ''; try { t = getItemFullName(x.it).replace(/<[^>]+>/g, ''); } catch (e) { t = plain(x.it); } return t.indexOf(q) >= 0; });
+    if (q) c = c.filter(function (x) {var __pi=__P.e(8902);try{ var t = ''; try { t = getItemFullName(x.it).replace(/<[^>]+>/g, ''); } catch (e) { t = plain(x.it); } return t.indexOf(q) >= 0; }finally{__P.x(__pi)}});
     return c;
-  };
-  var selOf = function () {
+  }finally{__P.x(__pi)}};
+  var selOf = function () {var __pi=__P.e(8904);try{
     var p = P(); if (!p || !ui.sel) return null;
     var c = candidates('any');
     for (var i = 0; i < c.length; i++) if (c[i].ref === ui.sel) return c[i];
     return null;
-  };
+  }finally{__P.x(__pi)}};
   // 選中的裝備目前有哪些詞綴（含效果）
-  var affixLines = function (it, d) {
+  var affixLines = function (it, d) {var __pi=__P.e(8906);try{
     var L = [], k = d.type === 'wpn' ? 'wpn' : (isAccSlot(d) ? 'acc' : 'arm');
     if (it.bless === true) { var bl = it.blessLv > 1 ? it.blessLv : 1; L.push('<span style="color:' + (BLESS[bl] ? BLESS[bl].c : '#facc15') + ';">' + (BLESS[bl] ? BLESS[bl].n : '祝福的') + '（×' + bl + '）</span>'); }
     else if (it.bless === 'cursed') L.push('<span class="c-cursed">詛咒的</span>');
@@ -607,22 +607,22 @@
     if (it.dscar) L.push('<span style="color:' + (DRAGON[it.dscar] ? DRAGON[it.dscar].c : '#e2e8f0') + ';">龍的傷痕（' + (DRAGON[it.dscar] ? DRAGON[it.dscar].n : '四龍') + (stars(it.dscarStar) ? '・' + stars(it.dscarStar) + ' 星' : '') + '）：受到的傷害 −' + (50 + COST.starPct * stars(it.dscarStar)) + '%</span>');
     if (it.tree && it.tree.length) L.push('<span style="color:#86efac;">神樹者的讚禮：' + it.tree.map(function (r) { return RES[r] + '抗 +10'; }).join('、') + '</span>');
     if (it.dres) L.push('<span style="color:#c4b5fd;">闇龍的抵抗者：無屬性抗性 +10</span>');
-    (W.__afkAxLines || []).forEach(function (f) { try { var r = f(it, d); if (r) L.push(r); } catch (e) {} });
+    (W.__afkAxLines || []).forEach(function (f) {var __pi=__P.e(8905);try{ try { var r = f(it, d); if (r) L.push(r); } catch (e) {} }finally{__P.x(__pi)}});
     return L;
-  };
+  }finally{__P.x(__pi)}};
   // 每一項賦予：圖示、名稱、效果、材料（持有／需要）、這件能不能做
-  var services = function (p, x) {
+  var services = function (p, x) {var __pi=__P.e(8919);try{
     var sh = have(SHARD), st = have(STONE), dc = diaHave(), dr = have(DRES), fc = fateTotal();
     var d = x && x.d, it = x && x.it;
     var isW = !!(d && KIND.weapon(d)), isScar = !!(d && KIND.scar(d)), isArm = !!(d && KIND.armor(d)), any = !!(d && KIND.any(d));
     var noSel = '先在上面選一件裝備';
-    var setN = ELES.map(function (e) { return { e: e, n: Math.min.apply(Math, partIds(e).map(have)) }; });
+    var setN = ELES.map(function (e) {var __pi=__P.e(8907);try{ return { e: e, n: Math.min.apply(Math, partIds(e).map(have)) }; }finally{__P.x(__pi)}});
     var sets = setN.reduce(function (n, z) { return n + z.n; }, 0);
-    var otherMark = function () { if (!x || x.ref.indexOf('eq:') !== 0) return ''; var k = x.ref.slice(3); if (k === 'wpn' && p.eq.offwpn && p.eq.offwpn.dmark) return '副手已經有龍的印記（左右手只能有一把）'; if (k === 'offwpn' && p.eq.wpn && p.eq.wpn.dmark) return '主手已經有龍的印記（左右手只能有一把）'; return ''; };
+    var otherMark = function () {var __pi=__P.e(8908);try{ if (!x || x.ref.indexOf('eq:') !== 0) return ''; var k = x.ref.slice(3); if (k === 'wpn' && p.eq.offwpn && p.eq.offwpn.dmark) return '副手已經有龍的印記（左右手只能有一把）'; if (k === 'offwpn' && p.eq.wpn && p.eq.wpn.dmark) return '主手已經有龍的印記（左右手只能有一把）'; return ''; }finally{__P.x(__pi)}};
     return [
       { key: 'exchange', ico: icoTag(ICON.shard, ' data-tip-id="' + SHARD + '"'), name: '龍印碎片', color: '#fde047',
         desc: '同一條龍的心、爪、眼、牙、肉、骨、血、鱗各 1 個湊成一套，換 1 個龍印碎片（四大龍副本掉落）。',
-        note: '可湊成的整套：' + setN.map(function (z) { return '<span style="color:' + DRAGON[z.e].c + ';">' + DRAGON[z.e].dn + ' ' + z.n + '</span>'; }).join('、'),
+        note: '可湊成的整套：' + setN.map(function (z) {var __pi=__P.e(8909);try{ return '<span style="color:' + DRAGON[z.e].c + ';">' + DRAGON[z.e].dn + ' ' + z.n + '</span>'; }finally{__P.x(__pi)}}).join('、'),
         req: reqTxt(sets, 1, '套龍的材料'), btns: [['exchange', '換 1 個', sets >= 1], ['exchangeAll', '全部換', sets >= 1]] },
       { key: 'stone', ico: icoTag(ICON.stone, ' data-tip-id="' + STONE + '"'), name: '龍的印記石', color: '#fde68a',
         desc: COST.stone + ' 個龍印碎片壓成 1 顆。刻印記、留傷痕、升星都用它。',
@@ -647,13 +647,13 @@
         req: reqTxt(dr, COST.dres, '闇龍的抵抗者意志傳承碎片'), why: !x ? noSel : !isArm ? '只能賦予防具（不含飾品）' : it.dres ? '這件已經有了' : '', btns: [['dres', '傳承意志', dr >= COST.dres]] },
       { key: 'blessExW', ico: icoTag(BSCR.wpn.img, ' data-tip-id="' + BSCR.wpn.src + '"'), name: '武器祝福賦予卷軸', color: '#fde047',
         desc: '用「祝福的 對武器施法的卷軸」兌換：一階 ' + BCOST[1] + ' 張、二階 ' + BCOST[2] + ' 張、三階 ' + BCOST[3] + ' 張。',
-        note: '持有：' + [1, 2, 3].map(function (l) { return BTIER[l] + ' ' + have(bsId('wpn', l)); }).join('、'),
-        req: reqTxt(have(BSCR.wpn.src), BCOST[1], '祝福的 對武器施法的卷軸'), btns: [1, 2, 3].map(function (l) { return ['blessEx:wpn:' + l, '換' + BTIER[l], have(BSCR.wpn.src) >= BCOST[l]]; }) },
+        note: '持有：' + [1, 2, 3].map(function (l) {var __pi=__P.e(8910);try{ return BTIER[l] + ' ' + have(bsId('wpn', l)); }finally{__P.x(__pi)}}).join('、'),
+        req: reqTxt(have(BSCR.wpn.src), BCOST[1], '祝福的 對武器施法的卷軸'), btns: [1, 2, 3].map(function (l) {var __pi=__P.e(8911);try{ return ['blessEx:wpn:' + l, '換' + BTIER[l], have(BSCR.wpn.src) >= BCOST[l]]; }finally{__P.x(__pi)}}) },
       { key: 'blessExA', ico: icoTag(BSCR.arm.img, ' data-tip-id="' + BSCR.arm.src + '"'), name: '防具祝福賦予卷軸', color: '#fde047',
         desc: '用「祝福的 對盔甲施法的卷軸」兌換：一階 ' + BCOST[1] + ' 張、二階 ' + BCOST[2] + ' 張、三階 ' + BCOST[3] + ' 張。',
-        note: '持有：' + [1, 2, 3].map(function (l) { return BTIER[l] + ' ' + have(bsId('arm', l)); }).join('、'),
-        req: reqTxt(have(BSCR.arm.src), BCOST[1], '祝福的 對盔甲施法的卷軸'), btns: [1, 2, 3].map(function (l) { return ['blessEx:arm:' + l, '換' + BTIER[l], have(BSCR.arm.src) >= BCOST[l]]; }) },
-      (function () {
+        note: '持有：' + [1, 2, 3].map(function (l) {var __pi=__P.e(8912);try{ return BTIER[l] + ' ' + have(bsId('arm', l)); }finally{__P.x(__pi)}}).join('、'),
+        req: reqTxt(have(BSCR.arm.src), BCOST[1], '祝福的 對盔甲施法的卷軸'), btns: [1, 2, 3].map(function (l) {var __pi=__P.e(8913);try{ return ['blessEx:arm:' + l, '換' + BTIER[l], have(BSCR.arm.src) >= BCOST[l]]; }finally{__P.x(__pi)}}) },
+      (function () {var __pi=__P.e(8915);try{
         var bk = d ? (d.type === 'wpn' ? 'wpn' : (d.type === 'arm' && !isAccSlot(d) ? 'arm' : null)) : null;
         var cur = it && it.bless === true ? (it.blessLv > 1 ? it.blessLv : 1) : 0;
         var hv = function (l) { return bk ? have(bsId(bk, l)) : 0; };
@@ -662,36 +662,36 @@
           note: bk ? '你有' + BSCR[bk].n + '卷軸：' + [1, 2, 3].map(function (l) { return BTIER[l] + ' ' + hv(l); }).join('、') : '',
           req: bk ? reqTxt(hv(1) + hv(2) + hv(3), 1, BSCR[bk].n + '祝福賦予卷軸') : '<span class="ax-req">需要祝福賦予卷軸</span>',
           why: !x ? noSel : !bk ? '飾品不能用卷軸賦予祝福（只能打怪取得）' : it.bless === 'cursed' ? '詛咒的裝備要先到象牙塔找碧恩解除詛咒' : cur >= 3 ? '已經是至高的祝福' : '',
-          btns: [1, 2, 3].map(function (l) { return ['bless:' + l, '用' + BTIER[l], hv(l) >= 1 && l > cur]; }) };
-      })(),
+          btns: [1, 2, 3].map(function (l) {var __pi=__P.e(8914);try{ return ['bless:' + l, '用' + BTIER[l], hv(l) >= 1 && l > cur]; }finally{__P.x(__pi)}}) };
+      }finally{__P.x(__pi)}})(),
       { key: 'will', ico: icoTag(ICON.fate), name: '不屈者意志（武器）', color: '#fca5a5',
         desc: '八職業八種，可選任一種；再次賦予會換掉舊的。限一轉以上、或能進入席琳夢域鏡（Lv80）的角色。',
-        note: Object.keys(WILL).map(function (k) { return '<span style="color:#fca5a5;">' + WILL[k].s + '</span>：' + WILL[k].d; }).join('<br>'),
+        note: Object.keys(WILL).map(function (k) {var __pi=__P.e(8916);try{ return '<span style="color:#fca5a5;">' + WILL[k].s + '</span>：' + WILL[k].d; }finally{__P.x(__pi)}}).join('<br>'),
         req: reqTxt(fc, COST.will, '不屈的命運（任何職業）'), why: !willOk(p) ? (sealed(p) ? '封印輪迴光環封住了你的意志' : '需要已經轉生，或能進入席琳夢域鏡（Lv80）') : !x ? noSel : !isW ? '只能賦予武器' : '',
-        pick: '<select id="afk-ax-will-kind" aria-label="選擇意志">' + Object.keys(WILL).map(function (k) { return '<option value="' + k + '"' + (k === (it && it.will) || (!(it && it.will) && k === p.cls) ? ' selected' : '') + '>' + WILL[k].s + '</option>'; }).join('') + '</select>',
+        pick: '<select id="afk-ax-will-kind" aria-label="選擇意志">' + Object.keys(WILL).map(function (k) {var __pi=__P.e(8917);try{ return '<option value="' + k + '"' + (k === (it && it.will) || (!(it && it.will) && k === p.cls) ? ' selected' : '') + '>' + WILL[k].s + '</option>'; }finally{__P.x(__pi)}}).join('') + '</select>',
         btns: [['will', '賦予意志', fc >= COST.will]] }
-    ].concat((W.__afkAxExtra || []).map(function (f) { try { return f(p, x, AXH); } catch (e) { return null; } }).filter(Boolean));
-  };
+    ].concat((W.__afkAxExtra || []).map(function (f) {var __pi=__P.e(8918);try{ try { return f(p, x, AXH); } catch (e) { return null; } }finally{__P.x(__pi)}}).filter(Boolean));
+  }finally{__P.x(__pi)}};
   var NEED_ITEM = { mark: 1, markStar: 1, scar: 1, scarStar: 1, tree: 1, dres: 1, will: 1, blessApply: 1 };
-  var renderPanel = function (box) {
+  var renderPanel = function (box) {var __pi=__P.e(8925);try{
     var p = P(); if (!box || !p) return;
     var x = selOf(); if (!x) ui.sel = '';
     var mats = [[SHARD, have(SHARD)], [STONE, have(STONE)], [DRES, have(DRES)]];
     var h = '<p class="ax-lore">「龍留下的每一道痕跡都還記得牠們的力量。把裝備交給我，我替你把它刻進去。」——龍紋師 ' + NPC_N + '</p>'
       + '<div class="ax-mats">'
-      + mats.map(function (m) { return '<div class="ax-mat">' + itemIco(m[0], true) + '<span>' + esc(DB.items[m[0]].n) + ' <b>' + m[1].toLocaleString() + '</b></span></div>'; }).join('')
+      + mats.map(function (m) {var __pi=__P.e(8920);try{ return '<div class="ax-mat">' + itemIco(m[0], true) + '<span>' + esc(DB.items[m[0]].n) + ' <b>' + m[1].toLocaleString() + '</b></span></div>'; }finally{__P.x(__pi)}}).join('')
       + '<div class="ax-mat">' + icoTag(ICON.dia, '', true) + '<span>怪物鑽石卡 <b>' + diaHave().toLocaleString() + '</b></span></div>'
       + '<div class="ax-mat">' + icoTag(ICON.fate, '', true) + '<span>不屈的命運 <b>' + fateTotal().toLocaleString() + '</b></span></div>'
       + '</div>'
       + '<div class="ax-h">① 選擇裝備</div>'
-      + '<div class="ax-filter">' + Object.keys(SLOT_KIND).map(function (k) { return '<button type="button" data-axf="' + k + '"' + (ui.filter === k ? ' class="on"' : '') + '>' + SLOT_KIND[k] + '</button>'; }).join('')
+      + '<div class="ax-filter">' + Object.keys(SLOT_KIND).map(function (k) {var __pi=__P.e(8921);try{ return '<button type="button" data-axf="' + k + '"' + (ui.filter === k ? ' class="on"' : '') + '>' + SLOT_KIND[k] + '</button>'; }finally{__P.x(__pi)}}).join('')
       + '<input id="afk-ax-q" type="search" placeholder="搜尋裝備名稱" aria-label="搜尋裝備名稱" value="' + esc(ui.q) + '" style="flex:1 1 140px;min-width:120px;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:6px;padding:4px 8px;font-size:13px"></div>';
     var all = listAll(), lim = PAGE * (1 + ui.more), list = all.slice(0, lim);
-    h += '<div class="ax-list">' + (list.length ? list.map(function (c) {
+    h += '<div class="ax-list">' + (list.length ? list.map(function (c) {var __pi=__P.e(8922);try{
       var tags = affixLines(c.it, c.d).length;
       return '<div class="ax-eq' + (c.ref === ui.sel ? ' on' : '') + '" data-axsel="' + esc(c.ref) + '">' + eqIco(c)
         + '<div style="min-width:0"><div>' + fullName(c.it) + '</div><div class="ax-where">' + esc(c.where) + (tags ? '　・已有 ' + tags + ' 種詞綴' : '') + '</div></div></div>';
-    }).join('') + (all.length > lim ? '<div class="ax-eq ax-where" data-axmore="1" style="justify-content:center;color:#fde68a">還有 ' + (all.length - lim).toLocaleString() + ' 件，點這裡多顯示 ' + PAGE + ' 件，或用搜尋縮小範圍</div>' : '') : '<div class="ax-eq ax-where">沒有符合的裝備（上鎖的物品不會列出）。</div>') + '</div>';
+    }finally{__P.x(__pi)}}).join('') + (all.length > lim ? '<div class="ax-eq ax-where" data-axmore="1" style="justify-content:center;color:#fde68a">還有 ' + (all.length - lim).toLocaleString() + ' 件，點這裡多顯示 ' + PAGE + ' 件，或用搜尋縮小範圍</div>' : '') : '<div class="ax-eq ax-where">沒有符合的裝備（上鎖的物品不會列出）。</div>') + '</div>';
     if (x) {
       var L = affixLines(x.it, x.d);
       h += '<div class="ax-h">已選擇</div><div class="ax-sel">' + eqIco(x) + '<div style="min-width:0"><div>' + fullName(x.it) + '</div><div class="ax-where">' + esc(x.where) + '</div>'
@@ -699,27 +699,27 @@
     }
     h += '<div class="ax-err" id="afk-ax-err">' + esc(ui.err) + '</div><div class="ax-msg">' + ui.msg + '</div>';
     h += '<div class="ax-h">② 賦予與升級</div>';
-    services(p, x).forEach(function (s) {
+    services(p, x).forEach(function (s) {var __pi=__P.e(8924);try{
       var blocked = !!s.why;
       h += '<div class="ax-row' + (blocked && NEED_ITEM[s.key] ? ' off' : '') + '"><div class="ax-main">' + s.ico
         + '<div style="min-width:0"><div class="ax-name" style="color:' + s.color + ';">' + s.name + '</div>'
         + '<div class="ax-desc">' + s.desc + '</div>'
         + (s.note ? '<div class="ax-note">' + s.note + '</div>' : '')
         + '<div>' + s.req + (s.why ? '　<span class="no" style="font-size:12px">' + esc(s.why) + '</span>' : '') + '</div></div></div>'
-        + '<div class="ax-act">' + (s.pick || '') + s.btns.map(function (b) { return '<button type="button" data-ax="' + b[0] + '"' + (b[2] && !blocked ? '' : ' disabled') + '>' + b[1] + '</button>'; }).join('') + '</div></div>';
-    });
+        + '<div class="ax-act">' + (s.pick || '') + s.btns.map(function (b) {var __pi=__P.e(8923);try{ return '<button type="button" data-ax="' + b[0] + '"' + (b[2] && !blocked ? '' : ' disabled') + '>' + b[1] + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div></div>';
+    }finally{__P.x(__pi)}});
     h += '<div class="ax-note">賦予成功率都是 100%。武器、防具的祝福可以用祝福賦予卷軸在這裡賦予；飾品的祝福只能打怪取得。遠古系的三個階段（原名／' + ANC_T[2].p + '／' + ANC_T[3].p + '）只能打怪取得（席琳夢域鏡中萊利的輔佐官換到的裝備也必帶遠古系），不能在這裡升級。</div>';
     var top = box.scrollTop, lst = box.querySelector('.ax-list'), lt = lst ? lst.scrollTop : 0;
     box.innerHTML = h;
     box.scrollTop = top; var nl = box.querySelector('.ax-list'); if (nl) nl.scrollTop = lt;
-  };
-  var bindPanel = function (host) {
-    host.addEventListener('click', function (ev) {
+  }finally{__P.x(__pi)}};
+  var bindPanel = function (host) {var __pi=__P.e(8928);try{
+    host.addEventListener('click', function (ev) {var __pi=__P.e(8927);try{
       var f = ev.target.closest('[data-axf]'); if (f) { ui.filter = f.dataset.axf; ui.err = ''; ui.more = 0; renderPanel(host); return; }
       if (ev.target.closest('[data-axmore]')) { ui.more++; renderPanel(host); return; }
       var s = ev.target.closest('[data-axsel]'); if (s) { ui.sel = s.dataset.axsel; ui.err = ''; ui.msg = ''; renderPanel(host); return; }
       var b = ev.target.closest('button[data-ax]'); if (!b || b.disabled) return;
-      var a = b.dataset.ax, err = null, v = function (id) { var el = host.querySelector('#' + id); return el ? el.value : ''; };
+      var a = b.dataset.ax, err = null, v = function (id) {var __pi=__P.e(8926);try{ var el = host.querySelector('#' + id); return el ? el.value : ''; }finally{__P.x(__pi)}};
       var before = ui.sel; lastRef = ''; lastMsg = '';
       if (a === 'exchange' || a === 'exchangeAll') err = ACT.exchange(a === 'exchangeAll');
       else if (a === 'stone' || a === 'stoneAll') err = ACT.stone(a === 'stoneAll');
@@ -737,57 +737,57 @@
       // 背包裡一疊拿出一件來賦予時 uid 會變：改成指向剛處理的那件
       if (!err && lastRef) ui.sel = lastRef;
       renderPanel(host);
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   var qTimer = 0;
-  var bindSearch = function (host) {
-    host.addEventListener('input', function (ev) {
+  var bindSearch = function (host) {var __pi=__P.e(8931);try{
+    host.addEventListener('input', function (ev) {var __pi=__P.e(8930);try{
       if (!ev.target || ev.target.id !== 'afk-ax-q') return;
       ui.q = ev.target.value; ui.more = 0; clearTimeout(qTimer);
-      qTimer = setTimeout(function () { renderPanel(host); var q = host.querySelector('#afk-ax-q'); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} } }, 250);
-    });
-  };
-  var embed = function (div) {
+      qTimer = setTimeout(function () {var __pi=__P.e(8929);try{ renderPanel(host); var q = host.querySelector('#afk-ax-q'); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} } }finally{__P.x(__pi)}}, 250);
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var embed = function (div) {var __pi=__P.e(8932);try{
     if (!div) return; css();
     var host = document.createElement('div'); host.className = 'afk-ax'; host.id = 'afk-ax-embed';
     div.innerHTML = ''; div.appendChild(host);
     ui.err = ''; ui.msg = '';
     renderPanel(host); bindPanel(host); bindSearch(host);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(8933);try{
       if (npcId === NPC_ID && typeof W.openTownFloatWindow === 'function') {
         try { W.openTownFloatWindow(NPC_N, '龍紋賦予', function (div) { embed(div); }); return; } catch (e) { console.warn('[AFK-affix-plus] npc', e); }
       }
       var r = oNpc.apply(this, arguments);
       if (npcId === NPC_ID) { try { embed(document.getElementById('interaction-content')); } catch (e) { console.warn('[AFK-affix-plus] npc', e); } }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkAffixPlus.render = renderPanel;
   W.__afkAffixPlus.ancTierName = ancTierName;
   W.__afkAffixPlus.ui = ui;
   W.__afkAffixPlus.NPC_ID = NPC_ID;
   console.log('[AFK-affix-plus] 已啟用：祝福／遠古三階（只能打怪取得）、龍紋師艾格尼絲：不屈者意志、龍的印記／傷痕、神樹者的讚禮、闇龍的抵抗者');
-})();
+}finally{__P.x(__pi)}})();
 
 /* ── 寵物裝備穿脫保留全部欄位（Ping 11-18 15:56：覺醒的／創世的寵物裝，裝上再拔下來變回遠古）──
  *   核心 _petGearPack（js/22-pets.js）只抄 id／uid／en／bless／anc／attr／lock，遠古系階段 ancLv、遺物詞綴、印記等都被丟掉。
  *   改成除了數量（cnt）以外全部照抄。 */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(8938);try{
   var W = window;
-  var fix = function () {
+  var fix = function () {var __pi=__P.e(8937);try{
     if (typeof W._petGearPack !== 'function' || W._petGearPack.__afkFull) return;
-    var f = function (it) {
+    var f = function (it) {var __pi=__P.e(8936);try{
       var o = {};
-      Object.keys(it || {}).forEach(function (k) { if (k === 'cnt') return; var v = it[k]; if (v === undefined || v === null || v === false) return; o[k] = v; });
+      Object.keys(it || {}).forEach(function (k) {var __pi=__P.e(8935);try{ if (k === 'cnt') return; var v = it[k]; if (v === undefined || v === null || v === false) return; o[k] = v; }finally{__P.x(__pi)}});
       o.id = it.id; o.uid = it.uid; o.en = it.en || 0;
       return o;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkFull = true; W._petGearPack = f;
     try { (0, eval)('_petGearPack = window._petGearPack'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   fix(); W.addEventListener('load', fix);
-})();
+}finally{__P.x(__pi)}})();

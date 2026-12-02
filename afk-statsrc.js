@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-statsrc.js — 六大屬性的來源明細（Ping 11-18 15:13）
  *
  *   能力分頁點力量／敏捷／體質／智力／精神／魅力，原本的「下一個能力門檻」視窗裡多一塊「點數從哪裡來」：
@@ -8,41 +8,41 @@
  *   外掛開關 statsrc。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19853);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'statsrc', name: '屬性來源明細', group: '介面', desc: '能力分頁點六大屬性的數字，列出點數從哪裡來' });
   if (T && !T.enabled('statsrc')) return;
   var K6 = ['str', 'dex', 'con', 'int', 'wis', 'cha'], NM = { str: '力量', dex: '敏捷', con: '體質', int: '智力', wis: '精神', cha: '魅力' };
-  var N = function (v) { v = Number(v); return isFinite(v) ? v : 0; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var cp = function (d) { var o = {}; K6.forEach(function (k) { o[k] = N(d[k]); }); return o; };
+  var N = function (v) {var __pi=__P.e(19835);try{ v = Number(v); return isFinite(v) ? v : 0; }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(19837);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19836);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var cp = function (d) {var __pi=__P.e(19838);try{ var o = {}; K6.forEach(function (k) { o[k] = N(d[k]); }); return o; }finally{__P.x(__pi)}};
 
   // 記錄：換算前（pre）、外掛加完（post）
-  var hook = function () {
+  var hook = function () {var __pi=__P.e(19840);try{
     var o = W.__afkAttrBoost;
     if (o && o.__afkSrc) return;
-    var f = function (p, d) {
+    var f = function (p, d) {var __pi=__P.e(19839);try{
       var pre = d ? cp(d) : null, r;
       try { r = typeof o === 'function' ? o.apply(this, arguments) : undefined; }
       finally { try { if (p && d && pre) Object.defineProperty(p, '_afkStatSrc', { value: { pre: pre, post: cp(d) }, writable: true, configurable: true, enumerable: false });   /* 不進存檔 */ } catch (e) {} }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkSrc = true; W.__afkAttrBoost = f;
-  };
+  }finally{__P.x(__pi)}};
   hook();
-  W.addEventListener('load', function () { hook(); setTimeout(hook, 3000); setTimeout(hook, 8000); });
+  W.addEventListener('load', function () {var __pi=__P.e(19841);try{ hook(); setTimeout(hook, 3000); setTimeout(hook, 8000); }finally{__P.x(__pi)}});
 
-  var rows = function (p, k) {
+  var rows = function (p, k) {var __pi=__P.e(19844);try{
     var out = [], b = N(p.base && p.base[k]), a = N(p.alloc && p.alloc[k]), pn = N(p.panacea && p.panacea[k]);
     var eq = 0, eqList = [];
-    Object.keys(p.eq || {}).forEach(function (s) {
+    Object.keys(p.eq || {}).forEach(function (s) {var __pi=__P.e(19842);try{
       var it = p.eq[s], dd = it && DB.items[it.id]; if (!dd) return;
       var v = N(dd[k]);
       if (k === 'str' && dd.swordStr && s !== 'wpn' && p.eq.wpn) { try { var tg = getWeaponTags(p.eq.wpn.id); if (tg.indexOf('單手劍') >= 0 || tg.indexOf('雙手劍') >= 0) v += N(dd.swordStr); } catch (e) {} }
       if (v) { eq += v; eqList.push((dd.n || it.id) + ' ' + (v > 0 ? '+' : '') + v); }
-    });
+    }finally{__P.x(__pi)}});
     var bf = 0, bfList = [];
-    Object.keys(p.buffs || {}).forEach(function (s) { var sk = DB.skills && DB.skills[s]; if (N(p.buffs[s]) > 0 && sk && sk.d && N(sk.d[k])) { bf += N(sk.d[k]); bfList.push((sk.n || s) + ' +' + N(sk.d[k])); } });
+    Object.keys(p.buffs || {}).forEach(function (s) {var __pi=__P.e(19843);try{ var sk = DB.skills && DB.skills[s]; if (N(p.buffs[s]) > 0 && sk && sk.d && N(sk.d[k])) { bf += N(sk.d[k]); bfList.push((sk.n || s) + ' +' + N(sk.d[k])); } }finally{__P.x(__pi)}});
     var tot = typeof W.__afkStatTotal === 'function' ? N(W.__afkStatTotal(k)) : N(p.d && p.d[k]);
     var src = p._afkStatSrc, pre = src ? src.pre[k] : null, post = src ? src.post[k] : null;
     out.push(['創角基礎', b, '']);
@@ -56,28 +56,28 @@
       if (tot !== post) out.push(['之後才加的', tot - post, '四大軍王、白鳥套裝的魅力、席琳夢域的魅力等']);
     } else out.push(['其他', tot - b - a - pn - eq - bf, '']);
     return { rows: out, total: tot };
-  };
-  var html = function (k) {
+  }finally{__P.x(__pi)}};
+  var html = function (k) {var __pi=__P.e(19846);try{
     var p = (typeof player !== 'undefined' && player && player.cls) ? player : null; if (!p || !p.d || !NM[k]) return '';
     var r = rows(p, k);
     var h = '<div class="afk-ss"><b class="afk-ss-t">點數從哪裡來</b><table>';
-    r.rows.forEach(function (x) {
+    r.rows.forEach(function (x) {var __pi=__P.e(19845);try{
       if (!x[1] && x[0] !== '創角基礎' && x[0] !== '配點') return;
       h += '<tr><td>' + esc(x[0]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</td><td class="' + (x[1] < 0 ? 'neg' : '') + '">' + (x[1] > 0 ? '+' : '') + x[1] + '</td></tr>';
-    });
+    }finally{__P.x(__pi)}});
     h += '<tr class="sum"><td>合計</td><td>' + r.total + '</td></tr></table>';
     if (N(p.bonus) > 0) h += '<p class="afk-ss-n">還有 ' + N(p.bonus) + ' 點升級點數沒分配。</p>';
     return h + '</div>';
-  };
+  }finally{__P.x(__pi)}};
   // 掛在原本的「下一個能力門檻」視窗裡（點六大屬性就會開那個視窗）
   var lastStat = null;
-  document.addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {var __pi=__P.e(19848);try{
     var el = e.target && e.target.closest && e.target.closest('#tab-stats .ability-primary-control');
     if (!el) return;
-    lastStat = K6.filter(function (k) { return el.classList.contains('ability-primary-' + k); })[0] || null;
-  }, true);
-  document.addEventListener('keydown', function (e) { var el = e.target && e.target.closest && e.target.closest('#tab-stats .ability-primary-control'); if (el) lastStat = K6.filter(function (k) { return el.classList.contains('ability-primary-' + k); })[0] || null; }, true);
-  var inject = function () {
+    lastStat = K6.filter(function (k) {var __pi=__P.e(19847);try{ return el.classList.contains('ability-primary-' + k); }finally{__P.x(__pi)}})[0] || null;
+  }finally{__P.x(__pi)}}, true);
+  document.addEventListener('keydown', function (e) {var __pi=__P.e(19850);try{ var el = e.target && e.target.closest && e.target.closest('#tab-stats .ability-primary-control'); if (el) lastStat = K6.filter(function (k) {var __pi=__P.e(19849);try{ return el.classList.contains('ability-primary-' + k); }finally{__P.x(__pi)}})[0] || null; }finally{__P.x(__pi)}}, true);
+  var inject = function () {var __pi=__P.e(19851);try{
     var m = document.getElementById('attribute-help'); if (!m || m.querySelector('.afk-ss')) return;
     var k = lastStat;
     if (!k) { var t = (m.querySelector('h2') || {}).textContent || ''; k = K6.filter(function (x) { return t.indexOf(NM[x]) === 0; })[0]; }
@@ -85,8 +85,8 @@
     var first = body.querySelector('p');
     var box = document.createElement('div'); box.innerHTML = html(k);
     if (first && first.nextSibling) body.insertBefore(box.firstChild, first.nextSibling); else body.appendChild(box.firstChild);
-  };
-  if (typeof MutationObserver === 'function') new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { inject(); break; } }).observe(document.body || document.documentElement, { childList: true });
+  }finally{__P.x(__pi)}};
+  if (typeof MutationObserver === 'function') new MutationObserver(function (ms) {var __pi=__P.e(19852);try{ for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { inject(); break; } }finally{__P.x(__pi)}}).observe(document.body || document.documentElement, { childList: true });
   var css = document.createElement('style');
   css.textContent = '#attribute-help .afk-ss{border:1px solid #766846;background:#151b22;padding:8px 10px;margin:0 0 12px}'
     + '#attribute-help .afk-ss-t{color:#dcc58e;margin-bottom:4px}#attribute-help .afk-ss table{width:100%;border-collapse:collapse}'
@@ -96,4 +96,4 @@
     + '#attribute-help .afk-ss-n{margin:6px 0 0;font-size:12px;color:#93c5fd}';
   (document.head || document.documentElement).appendChild(css);
   W.__afkStatSrc = { rows: rows, html: html };
-})();
+}finally{__P.x(__pi)}})();

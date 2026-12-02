@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-rift2.js — 時空裂痕重做（玩家 2026-10-29 晚，設計稿 docs/runes-design.md 第三版）
  *
  * 一、時間改用遊戲時間（所有模式）：原本用電腦時鐘，分頁在背景補跑時一整批都算「現在」，
@@ -24,40 +24,40 @@
  *   另一隻同時在場的頭目只吃到濺射、暴走一直疊 → 團滅）。暴走抑制劑（afk-riftsupply）用 calm() 把暴走層數歸零。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11081);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'rift2', name: '時空裂痕重做（席琳三模式）', group: '遊戲玩法',
     desc: '時空裂痕改用遊戲時間；席琳三模式一趟 60 分鐘、越後面越難（頭目 60 秒沒倒會暴走、第 25／45 分鐘四龍降臨、50 分鐘起全場扣血），掉哀石系列與失去光芒的符文石，撐滿 60 分鐘給瘴骸·破材料' });
   var ON = !T || T.enabled('rift2');
   var RD = W.__afkRuneData;
   if (typeof W.enterRift !== 'function' || typeof W.spawnRiftMob !== 'function' || !RD) { console.warn('[AFK-rift2] 找不到時空裂痕，略過'); return; }
-  var S = function () { return typeof state !== 'undefined' ? state : {}; };
+  var S = function () {var __pi=__P.e(10995);try{ return typeof state !== 'undefined' ? state : {}; }finally{__P.x(__pi)}};
   // ── 變身鏈後段不單獨進裂痕池（2026-11-03 fixD，修 bug；不跟 rift2 開關）──
   //   核心 _TRANSFORM_STAGE_IDS（js/05）在核心載入時就算好，外掛後來加的變身階段（afk-corrupt 的 cr_*_d2～d7、安塔瑞斯 s4～s7…）不在裡面
   //   → 最終階（例：深淵的時空巴拉卡斯）會直接在裂痕出場。這裡把所有 transformTo 的目標補進去；
   //   名字含四大龍的變身鏈：第一階補進 RIFT_DRAGONS（30 分鐘後才入池、場上最多 1 隻），整條的名字補進 RIFT_DRAGON_NAMES（任何一階在場都算「有龍」）。
   var DRAGON_RE = /安塔瑞斯|法利昂|巴拉卡斯|林德拜爾/;
-  var fixStages = function () {
+  var fixStages = function () {var __pi=__P.e(11000);try{
     try {
       if (typeof DB === 'undefined' || !DB.mobs) return;
-      var g = function (n) { try { return (0, eval)('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
+      var g = function (n) {var __pi=__P.e(10996);try{ try { return (0, eval)('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } }finally{__P.x(__pi)}};
       var set = g('_TRANSFORM_STAGE_IDS'), ids = g('RIFT_DRAGONS'), names = g('RIFT_DRAGON_NAMES');
       var tgt = {};
-      Object.keys(DB.mobs).forEach(function (id) { var t = DB.mobs[id] && DB.mobs[id].transformTo; if (t) tgt[t] = 1; });
+      Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(10997);try{ var t = DB.mobs[id] && DB.mobs[id].transformTo; if (t) tgt[t] = 1; }finally{__P.x(__pi)}});
       if (set && set.add) Object.keys(tgt).forEach(function (id) { set.add(id); });
       if (!ids || !names) return;
-      Object.keys(DB.mobs).forEach(function (id) {
+      Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(10999);try{
         var m = DB.mobs[id]; if (!m || tgt[id] || !m.transformTo) return;
         var chain = [], cur = id, guard = 0;
         while (cur && DB.mobs[cur] && guard++ < 20) { chain.push(DB.mobs[cur].n); cur = DB.mobs[cur].transformTo; }
         if (!chain.some(function (n) { return DRAGON_RE.test(n || ''); })) return;
         if (ids.indexOf(id) < 0) ids.push(id);
-        chain.forEach(function (n) { if (n && names.indexOf(n) < 0) names.push(n); });
-      });
+        chain.forEach(function (n) {var __pi=__P.e(10998);try{ if (n && names.indexOf(n) < 0) names.push(n); }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     } catch (e) { console.warn('[AFK-rift2] stages', e); }
-  };
+  }finally{__P.x(__pi)}};
   fixStages(); W.addEventListener('load', fixStages);
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(11001);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   // ── 副本／專屬頭目不進席琳三模式的裂痕池（玩家 2026-11-04：例 異界祭壇的半身／真‧吉爾塔斯）──
   //   判準（一條規則，不列名單）：頭目必須出現在至少一張「一般狩獵地圖」的出怪表裡才可以進池。
   //   一般狩獵地圖＝地圖選單的 野外／地監／傲慢之塔／海賊島／時空裂痕領域 分類＋風木地監（城堡）＋象牙塔隱藏區域＋遺忘之島，
@@ -67,30 +67,30 @@
   //   例外：核心的四大龍（安塔瑞斯／法利昂／巴拉卡斯／林德拜爾）本來就是裂痕設計的一部分，照舊 lvFull 分鐘後入池。
   var CORE_DRAGONS = ['antaras', 'fafurion', 'valakas', 'lindvior'];
   var banCache = null;
-  var g0 = function (n) { try { return (0, eval)('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } };
-  var openMap = function (id, cat) {
+  var g0 = function (n) {var __pi=__P.e(11002);try{ try { return (0, eval)('typeof ' + n + ' !== "undefined" ? ' + n + ' : null'); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var openMap = function (id, cat) {var __pi=__P.e(11003);try{
     if (!id || /^afk_|^dom_tower|^town_/.test(id) || id === 'rift_battle' || id === 'training' || id === 'dream_island') return false;
     var PB = g0('PURE_BOSS_MAPS') || [], KR = g0('KING_ROOMS') || {}, AA = g0('ANTHARAS_AREA_BOSS') || {};
     if (PB.indexOf(id) >= 0 || KR[id] || AA[id] || (W.__afkNoOfflineMaps || []).indexOf(id) >= 0) return false;
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(id)) return false; } catch (e) {}
     return !!cat[id];
-  };
-  var riftBan = function () {
+  }finally{__P.x(__pi)}};
+  var riftBan = function () {var __pi=__P.e(11007);try{
     if (banCache) return banCache;
     var ban = {}, ok = {}, cat = {};
     try {
       var MC = g0('MAP_CATEGORIES') || {};
-      ['wild', 'dungeon', 'tower', 'pirate_island', 'rift'].forEach(function (c) { (MC[c] || []).forEach(function (m) { if (m && m.v) cat[m.v] = 1; }); });
+      ['wild', 'dungeon', 'tower', 'pirate_island', 'rift'].forEach(function (c) {var __pi=__P.e(11004);try{ (MC[c] || []).forEach(function (m) { if (m && m.v) cat[m.v] = 1; }); }finally{__P.x(__pi)}});
       (g0('CASTLE_EXTRA') || []).forEach(function (id) { cat[id] = 1; });
       var HP = g0('HIDDEN_AREA_PARENT') || {}; Object.keys(HP).forEach(function (k) { cat[HP[k]] = 1; });
       cat.oblivion_island = 1;
-      Object.keys(DB.maps || {}).forEach(function (mid) { if (openMap(mid, cat)) (DB.maps[mid] || []).forEach(function (id) { ok[id] = 1; }); });
-      Object.keys(DB.mobs).forEach(function (id) { var m = DB.mobs[id]; if (m && m.boss && !ok[id] && CORE_DRAGONS.indexOf(id) < 0) ban[id] = 1; });
+      Object.keys(DB.maps || {}).forEach(function (mid) {var __pi=__P.e(11005);try{ if (openMap(mid, cat)) (DB.maps[mid] || []).forEach(function (id) { ok[id] = 1; }); }finally{__P.x(__pi)}});
+      Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(11006);try{ var m = DB.mobs[id]; if (m && m.boss && !ok[id] && CORE_DRAGONS.indexOf(id) < 0) ban[id] = 1; }finally{__P.x(__pi)}});
     } catch (e) { console.warn('[AFK-rift2] ban', e); }
     if (document.readyState === 'complete') banCache = ban;   // 外掛的地圖與頭目都載完才固定下來
     return ban;
-  };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(11009);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(11008);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // GD之子的期待照舊用 80 分鐘制的曲線（11-18 席琳三模式改 60 分鐘制，GD 不動）
   var TUNE_GD = {
@@ -146,44 +146,44 @@
     healFrom: 10, healEvery: 10, healStep: 0.1, healMax: 0.8,   // 治療降低（吸血不受影響）
     dmgFrom: 20, dmgEvery: 20, dmgStep: 0.1, dmgMax: 0.8         // 傷害降低
   };
-  var gdOn = function () { return !!(ON && S().riftRun && S()._r2Mode === 'gd' && mapState && mapState.current === 'rift_battle'); };
+  var gdOn = function () {var __pi=__P.e(11010);try{ return !!(ON && S().riftRun && S()._r2Mode === 'gd' && mapState && mapState.current === 'rift_battle'); }finally{__P.x(__pi)}};
   // 能進次元裂縫的角色（跟次元裂縫同一條件）：GD 套次元裂縫規則、掉落 ×10；其他角色維持正常難度與掉落率（Ping 11-12 17:13）
-  var gdElite = function () { try { var D = W.__afkDimRift, p = P(); return !!(D && D.canOpen && p && D.canOpen(p) === ''); } catch (e) { return false; } };
-  var gdStep = function (m, from, every, step, max) { return m < from ? 0 : Math.min(max, step * (1 + Math.floor((m - from) / every))); };
-  var relicDay = function () { return Math.floor((Date.now() + 8 * 3600000) / 86400000); };
-  var relicUsed = function (p) { var r = p && p.afkRift2RelicDay; return r && r.d === relicDay() ? (Number(r.n) || 0) : 0; };
-  var earlyUsed = function (p) { var r = p && p.afkRift2EarlyDay; return r && r.d === relicDay() ? (Number(r.n) || 0) : 0; };
-  var segTxt = function (mode) {
+  var gdElite = function () {var __pi=__P.e(11011);try{ try { var D = W.__afkDimRift, p = P(); return !!(D && D.canOpen && p && D.canOpen(p) === ''); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var gdStep = function (m, from, every, step, max) {var __pi=__P.e(11012);try{ return m < from ? 0 : Math.min(max, step * (1 + Math.floor((m - from) / every))); }finally{__P.x(__pi)}};
+  var relicDay = function () {var __pi=__P.e(11013);try{ return Math.floor((Date.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var relicUsed = function (p) {var __pi=__P.e(11014);try{ var r = p && p.afkRift2RelicDay; return r && r.d === relicDay() ? (Number(r.n) || 0) : 0; }finally{__P.x(__pi)}};
+  var earlyUsed = function (p) {var __pi=__P.e(11015);try{ var r = p && p.afkRift2EarlyDay; return r && r.d === relicDay() ? (Number(r.n) || 0) : 0; }finally{__P.x(__pi)}};
+  var segTxt = function (mode) {var __pi=__P.e(11017);try{
     var sg = SEG[mode]; if (!sg) return '失去光芒的符文石（階段一）';
     var nm = { box1: '失去光芒的符文石（階段一）', box2: '失去光芒的符文石（階段二）', box3: '失去光芒的符文石（階段三）', fate: '瘴骸·破材料（隨機一種）' };
     var out = [], from = 0;
-    sg.forEach(function (x, i) { out.push((i === sg.length - 1 ? from + ' 分以上或完全通關' : from + '～' + x[0] + ' 分') + '：' + nm[x[1]]); from = x[0]; });
+    sg.forEach(function (x, i) {var __pi=__P.e(11016);try{ out.push((i === sg.length - 1 ? from + ' 分以上或完全通關' : from + '～' + x[0] + ' 分') + '：' + nm[x[1]]); from = x[0]; }finally{__P.x(__pi)}});
     var lv = RELIC.lv[mode];
     var ev = EARLY.lv[mode];
     return out.join('；') + (ev != null ? '；未滿 ' + RELIC.min + ' 分鐘（撤離或戰死）改給隨機遺物 +' + ev + '（飾品、王者遺物、次元遺物等不會出現；每個角色每天最多 ' + EARLY.day + ' 件，瘋狂與夢域鏡合計；超過照舊給階段一）' : '') + (lv ? '；撐過 ' + RELIC.min + ' 分鐘另給隨機遺物 +' + lv + '（飾品、王者遺物、次元遺物等不會出現；每個角色每天最多 ' + RELIC.day + ' 件，瘋狂與夢域鏡合計；超過改給失去光芒的符文石（階段一））' : '');
-  };
+  }finally{__P.x(__pi)}};
   // 裂痕裡每秒最多一次（玩家 2026-11-03 23:39）：小怪死亡代價、王的死亡詛咒、屍爆…同一秒好幾隻倒下只算一次。席琳三模式的裂痕才作用；其他地方一律放行。
   var onceAt = {};
-  W.__afkRiftOnce = function (key) {
+  W.__afkRiftOnce = function (key) {var __pi=__P.e(11018);try{
     if (!rule()) return true;
     var t = S().ticks || 0, last = onceAt[key];
     if (last != null && t >= last && t - last < 10) return false;
     onceAt[key] = t; return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 模式與時間 ──
-  var modeNow = function () { var p = P(); if (!p || p.classicMode) return 'plain'; if (p.sherineMad && p.sherineDream) return 'dream'; if (p.sherineMad) return 'mad'; if (p.sherineWorld) return 'sherine'; return 'plain'; };
-  var inRift = function () { return !!(S().riftRun && !S().dreamStar && mapState && mapState.current === 'rift_battle'); };   // 暗夢星迴不套用（2026-10-31：原本 HP ×0.15、時空暴走也套進去）
-  var rule = function () { return ON && inRift() && S()._r2Mode && S()._r2Mode !== 'plain'; };
-  var minutes = function () { var s = S(); return s._r2Start == null ? 0 : Math.max(0, ((s.ticks || 0) - s._r2Start) / 600); };
-  var sync = function () {
+  var modeNow = function () {var __pi=__P.e(11019);try{ var p = P(); if (!p || p.classicMode) return 'plain'; if (p.sherineMad && p.sherineDream) return 'dream'; if (p.sherineMad) return 'mad'; if (p.sherineWorld) return 'sherine'; return 'plain'; }finally{__P.x(__pi)}};
+  var inRift = function () {var __pi=__P.e(11020);try{ return !!(S().riftRun && !S().dreamStar && mapState && mapState.current === 'rift_battle'); }finally{__P.x(__pi)}};   // 暗夢星迴不套用（2026-10-31：原本 HP ×0.15、時空暴走也套進去）
+  var rule = function () {var __pi=__P.e(11021);try{ return ON && inRift() && S()._r2Mode && S()._r2Mode !== 'plain'; }finally{__P.x(__pi)}};
+  var minutes = function () {var __pi=__P.e(11022);try{ var s = S(); return s._r2Start == null ? 0 : Math.max(0, ((s.ticks || 0) - s._r2Start) / 600); }finally{__P.x(__pi)}};
+  var sync = function () {var __pi=__P.e(11023);try{
     var s = S(); if (!s.riftRun || s._r2Start == null) return;
     var now = Date.now();
     s.riftStartMs = now - ((s.ticks || 0) - s._r2Start) * 100;
     if (s._r2BossDue != null) s.riftBossDue = now + (s._r2BossDue - (s.ticks || 0)) * 100;
-  };
+  }finally{__P.x(__pi)}};
   var oEnter = W.enterRift;
-  W.enterRift = function () {
+  W.enterRift = function () {var __pi=__P.e(11024);try{
     try {
       var p0 = P();
       if (ON && p0 && !S().dreamStar && modeNow() === 'dream' && !(Number(p0.rebirth) >= 1)) {   // 暗夢星迴也走 enterRift，不擋
@@ -193,14 +193,14 @@
     var r = oEnter.apply(this, arguments);
     afterEnter(false);
     return r;
-  };
-  var afterEnter = function (gd) {
+  }finally{__P.x(__pi)}};
+  var afterEnter = function (gd) {var __pi=__P.e(11025);try{
     var s = S();
     if (s.riftRun) { s._riftRunKey = s.riftStartMs; s._r2Start = s.ticks || 0; s._r2BossDue = s._r2Start + 3000; s._r2World = modeNow(); s._r2Mode = gd ? 'gd' : modeNow(); s._r2Clear = false; s._r2Wall = 0; s._r2DwN = 0; s._r2Dq = null; s._r2Legend = false; s._r2GdRes = 0; s._r2GdElite = !!(gd && gdElite()); sync();
       if (gd) { try { logSys('<span class="font-bold" style="color:#f0abfc;">🌀 GD之子的期待：裂痕從第 ' + GD.from + ' 分鐘的強度開始，而且不會停下來。只會出現頭目；撐得越久，掉落越好。</span>'); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} } }
-  };
+  }finally{__P.x(__pi)}};
   // GD之子的期待的入口：沒有進場條件、不用龜裂之核；上一趟的獎勵還沒領也能進（離場時原封不動放回去）
-  W.afkGdEnter = function () {
+  W.afkGdEnter = function () {var __pi=__P.e(11026);try{
     if (!ON) return;
     var p = P(), s = S(); if (!p || s.riftRun) return;
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked('rift_battle')) return;
@@ -213,21 +213,21 @@
     enterRiftMap();
     afterEnter(true);
     try { saveGame(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   var oSpawn = W.spawnRiftMob;
   // 核心抽一隻、抽到副本專屬頭目就重抽（拒絕取樣＝在允許的頭目裡一樣平均）
-  var pickOk = function (boss, minLv, maxLv, ks) {
+  var pickOk = function (boss, minLv, maxLv, ks) {var __pi=__P.e(11027);try{
     var ban = riftBan();
     for (var k = 0; k < 40; k++) { var id = pickRiftMob(boss, minLv, maxLv, ks); if (!id) return null; if (!ban[id]) return id; }
     return null;
-  };
+  }finally{__P.x(__pi)}};
   // 四大龍難度牆（11-18 Ping）：第 25、45 分鐘各來一輪，四條龍依序出場（場上一次一條，前一條倒下才換下一條）
   var DRAGON_NM = { antaras: '安塔瑞斯', fafurion: '法利昂', lindvior: '林德拜爾', valakas: '巴拉卡斯' };
-  var dragonAlive = function () {
+  var dragonAlive = function () {var __pi=__P.e(11029);try{
     var names = g0('RIFT_DRAGON_NAMES') || [];
-    return (mapState.mobs || []).some(function (x) { return x && !x._dead && x.curHp > 0 && (CORE_DRAGONS.indexOf(x.mobId || x.id) >= 0 || names.indexOf(x.n) >= 0 || /安塔瑞斯|法利昂|巴拉卡斯|林德拜爾/.test(x.n || '')); });
-  };
-  var dragonWall = function (idx, m) {
+    return (mapState.mobs || []).some(function (x) {var __pi=__P.e(11028);try{ return x && !x._dead && x.curHp > 0 && (CORE_DRAGONS.indexOf(x.mobId || x.id) >= 0 || names.indexOf(x.n) >= 0 || /安塔瑞斯|法利昂|巴拉卡斯|林德拜爾/.test(x.n || '')); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var dragonWall = function (idx, m) {var __pi=__P.e(11030);try{
     var s = S(), W2 = TUNE.dragonWaves || [];
     var n = Number(s._r2DwN) || 0;
     if (n < W2.length && m >= W2[n]) {
@@ -244,9 +244,9 @@
     if (typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(mapState.mobs[idx]); } catch (e) {} }
     if (!s.ff && typeof renderMobs === 'function') renderMobs();
     return true;
-  };
+  }finally{__P.x(__pi)}};
   // 席琳三模式的出怪（照核心 spawnRiftMob，只換時間軸；暗夢星迴不經過這裡——rule() 已排除）
-  var spawnMine = function (idx) {
+  var spawnMine = function (idx) {var __pi=__P.e(11031);try{
     var s = S(), t = s.ticks || 0, m = minutes(), gd = s._r2Mode === 'gd';
     var ks = gd ? (m + GD.from) * 60 * (30 / TUNE_GD.lvFull) : m * 60 * (30 / TUNE.lvFull);   // 換算成核心時間軸的秒數：lvFull 分鐘 ↔ 核心的 30 分鐘
     var inc = Math.floor(ks / 30), minLv = Math.min(40, 1 + inc), maxLv = Math.min(100, 40 + inc);
@@ -266,30 +266,30 @@
     applySherineGrace(idx);
     if (base.boss && typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(mapState.mobs[idx]); } catch (e) {} }
     if (!s.ff && typeof renderMobs === 'function') renderMobs();
-  };
+  }finally{__P.x(__pi)}};
   // 怪物攻擊力（席琳三模式）：TUNE.dmgCurve 分段直線，取代核心「30 分起每分鐘 +20%」
-  var dmgMult = function (m, gd) {
+  var dmgMult = function (m, gd) {var __pi=__P.e(11032);try{
     var c = (gd ? TUNE_GD : TUNE).dmgCurve || []; if (!c.length) return 1;
     if (m <= c[0][0]) return c[0][1];
     for (var i = 1; i < c.length; i++) if (m <= c[i][0]) { var a = c[i - 1], b = c[i]; return a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]); }
     var y = c[c.length - 2], z = c[c.length - 1]; return z[1] + (z[1] - y[1]) / (z[0] - y[0]) * (m - z[0]);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.riftDamageMult === 'function') {
     var oRDM = W.riftDamageMult;
-    W.riftDamageMult = function () { try { if (rule()) { var g = S()._r2Mode === 'gd'; return dmgMult(minutes() + (g ? GD.from : 0), g); } } catch (e) {} return oRDM.apply(this, arguments); };
+    W.riftDamageMult = function () {var __pi=__P.e(11033);try{ try { if (rule()) { var g = S()._r2Mode === 'gd'; return dmgMult(minutes() + (g ? GD.from : 0), g); } } catch (e) {} return oRDM.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('riftDamageMult = window.riftDamageMult'); } catch (e) {}
   }
-  W.spawnRiftMob = function (idx) {
+  W.spawnRiftMob = function (idx) {var __pi=__P.e(11034);try{
     sync();
     try { if (rule() && typeof pickRiftMob === 'function') { spawnMine(idx); sync(); return; } } catch (e) { console.warn('[AFK-rift2] spawn', e); }
     var s = S(), due0 = s.riftBossDue;
     var r = oSpawn.apply(this, arguments);
     if (s.riftBossDue !== due0 && s._r2Start != null) s._r2BossDue = (s.ticks || 0) + Math.round((s.riftBossDue - Date.now()) / 100);
     return r;
-  };
+  }finally{__P.x(__pi)}};
   // 停留時間也用遊戲時間（riftEndRun 讀 Date.now()−riftStartMs）
   var oEnd = W.riftEndRun;
-  W.riftEndRun = function () {
+  W.riftEndRun = function () {var __pi=__P.e(11035);try{
     var s = S(), p = P();
     if (!s.riftRun) return oEnd.apply(this, arguments);
     sync();
@@ -303,28 +303,28 @@
     s._r2Start = null; s._r2BossDue = null;
     try { if (p) delete p.afkRiftLive; } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 斷線保底結算（Ping 11-18 10:26 選方案一）──
   //   裂痕裡每次存檔都把「撐了幾分鐘、模式、有沒有完全通關」記進 player.afkRiftLive；
   //   頁面被關掉、手機背景清掉、斷線，下次開遊戲時照記錄的時間自動結算（跟撤離一樣：照樣記排名、發獎勵、60 分鐘任務也算）。
   //   暗夢星迴（試煉頭目）不是比時間的，斷線就只清掉記錄。裂痕裡每 60 秒多存一次檔，最多少算一分鐘。
-  var liveOf = function () {
+  var liveOf = function () {var __pi=__P.e(11036);try{
     var s = S(); if (!s.riftRun || s.dreamStar) return null;
     sync();
     return { v: 1, mode: s._r2Mode || 'plain', min: minutes(), clear: !!s._r2Clear, ms: Math.max(0, Date.now() - (s.riftStartMs || Date.now())), t: Date.now() };
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.saveGame === 'function' && !W.saveGame.__afkRiftLive) {
     var oSave = W.saveGame;
-    W.saveGame = function () {
+    W.saveGame = function () {var __pi=__P.e(11037);try{
       try { var p = P(), lv = liveOf(); if (p && lv) p.afkRiftLive = lv; } catch (e) {}   // 清掉只在正常離開（riftEndRun）或斷線結算時
       return oSave.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     W.saveGame.__afkRiftLive = true;
     try { (0, eval)('saveGame = window.saveGame'); } catch (e) {}
   }
-  setInterval(function () { try { if (S().riftRun && !S().dreamStar && typeof W.saveGame === 'function') W.saveGame(); } catch (e) {} }, 60000);
-  var resume = function () {
+  setInterval(function () {var __pi=__P.e(11038);try{ try { if (S().riftRun && !S().dreamStar && typeof W.saveGame === 'function') W.saveGame(); } catch (e) {} }finally{__P.x(__pi)}}, 60000);
+  var resume = function () {var __pi=__P.e(11039);try{
     var p = P(), s = S(); if (!p || !p.afkRiftLive || s.riftRun) return;
     var lv = p.afkRiftLive; delete p.afkRiftLive;
     if (!lv || typeof lv !== 'object' || !(lv.min >= 0)) return;
@@ -339,38 +339,38 @@
       try { setMapSelectors('town_rift'); changeMap(true); } catch (e) {}
       if (typeof W.saveGame === 'function') W.saveGame();
     } catch (e) { console.warn('[AFK-rift2] resume', e); s.riftRun = false; s._r2Start = null; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.loadGame === 'function') {
     var oLoadR = W.loadGame;
-    W.loadGame = function () { var r = oLoadR.apply(this, arguments); setTimeout(resume, 1500); return r; };
+    W.loadGame = function () {var __pi=__P.e(11040);try{ var r = oLoadR.apply(this, arguments); setTimeout(resume, 1500); return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   W.addEventListener('load', function () { setTimeout(resume, 4000); });
   W.__afkRiftResume = resume;
 
   // ── 難度 ──
-  var hpMult = function (mode, m, gd) { var TT = gd ? TUNE_GD : TUNE, rate = (TT.hpRate || {})[mode] || 0, base = (TT.hpBase || {})[mode] || 1; return base * (m > TT.hpFrom ? Math.exp(rate * (m - TT.hpFrom)) : 1); };
-  var members = function () { var out = []; if (!player.dead) out.push(player); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }); return out; };
+  var hpMult = function (mode, m, gd) {var __pi=__P.e(11041);try{ var TT = gd ? TUNE_GD : TUNE, rate = (TT.hpRate || {})[mode] || 0, base = (TT.hpBase || {})[mode] || 1; return base * (m > TT.hpFrom ? Math.exp(rate * (m - TT.hpFrom)) : 1); }finally{__P.x(__pi)}};
+  var members = function () {var __pi=__P.e(11043);try{ var out = []; if (!player.dead) out.push(player); GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(11042);try{ if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }finally{__P.x(__pi)}}); return out; }finally{__P.x(__pi)}};
   // ── 12-01 Ping：傭兵在裂痕裡的存活 ──
-  var allyInv = function (a) { return !!(a && a._r2Inv && (S().ticks || 0) < a._r2Inv); };
+  var allyInv = function (a) {var __pi=__P.e(11044);try{ return !!(a && a._r2Inv && (S().ticks || 0) < a._r2Inv); }finally{__P.x(__pi)}};
   W.__afkRiftAllyInv = allyInv;
   // 無敵期間任何來源都扣不了 HP（侵蝕扣血、鮮血皇帝、擊殺反噬等都直接改 curHp，不走受傷流程）；時間到自動拆掉
-  var shield = function (a) {
+  var shield = function (a) {var __pi=__P.e(11046);try{
     var v = a.curHp;
     try {
       Object.defineProperty(a, 'curHp', { configurable: true, enumerable: true,
         get: function () { return v; },
-        set: function (n) {
+        set: function (n) {var __pi=__P.e(11045);try{
           if (allyInv(a)) { if (n < v) return; v = n; return; }
           delete a.curHp; a.curHp = n;
-        } });
+        }finally{__P.x(__pi)}} });
     } catch (e) {}
-  };
-  var guardAlly = function () {
+  }finally{__P.x(__pi)}};
+  var guardAlly = function () {var __pi=__P.e(11050);try{
     var R = W.AFK_RELIC_RUNTIME;
     if (R && typeof R.incoming === 'function' && !R.incoming.__r2Ally) {
       var oInc = R.incoming;
-      R.incoming = function (actor, amount, attacker) {
+      R.incoming = function (actor, amount, attacker) {var __pi=__P.e(11047);try{
         var d = oInc.apply(this, arguments);
         try {
           if (actor && actor !== player && actor._allyName != null && inRift()) {
@@ -380,44 +380,44 @@
           }
         } catch (e) {}
         return d;
-      };
+      }finally{__P.x(__pi)}};
       R.incoming.__r2Ally = true;
     }
     if (typeof W._reviveAllyDone === 'function' && !W._reviveAllyDone.__r2Ally) {
       var oRev = W._reviveAllyDone;
-      W._reviveAllyDone = function (ally, via) {
+      W._reviveAllyDone = function (ally, via) {var __pi=__P.e(11049);try{
         if (!inRift()) return oRev.apply(this, arguments);
         var oLog = W.logSys, r;
-        if (typeof oLog === 'function') W.logSys = function (h) { return oLog.call(this, String(h).replace('（HP 50%）', '（滿血、3 秒無敵）')); };
+        if (typeof oLog === 'function') W.logSys = function (h) {var __pi=__P.e(11048);try{ return oLog.call(this, String(h).replace('（HP 50%）', '（滿血、3 秒無敵）')); }finally{__P.x(__pi)}};
         try { r = oRev.apply(this, arguments); } finally { if (typeof oLog === 'function') W.logSys = oLog; }
         if (ally && !ally._downed) { ally._r2Inv = 0; ally.curHp = ally.mhp || ally.curHp; ally._r2Inv = (S().ticks || 0) + (TUNE.reviveInv || 30); shield(ally); }
         return r;
-      };
+      }finally{__P.x(__pi)}};
       W._reviveAllyDone.__r2Ally = true;
       try { (0, eval)('_reviveAllyDone = window._reviveAllyDone'); } catch (e) {}
     }
-  };
+  }finally{__P.x(__pi)}};
   guardAlly(); W.addEventListener('load', function () { setTimeout(guardAlly, 3000); });
-  var hurtAll = function (pct, why) {
+  var hurtAll = function (pct, why) {var __pi=__P.e(11052);try{
     var dead = false;
-    members().forEach(function (t) {
+    members().forEach(function (t) {var __pi=__P.e(11051);try{
       if (dead) return;
       if (t !== player && allyInv(t)) return;
       var dmg = Math.max(1, Math.floor((t.mhp || 1) * pct));
       if (typeof W.__afkTrueCut === 'function') dmg = W.__afkTrueCut(t, dmg);   // 符文「骸」
       if (t === player) { player.hp -= dmg; if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); dead = true; } }
       else { t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; } }
-    });
+    }finally{__P.x(__pi)}});
     return dead;
-  };
+  }finally{__P.x(__pi)}};
   // 頭目暴走：出場 sec 秒（兩隻以上 90 秒）還沒倒 → 每秒全隊最大 HP enragePct，每 enrageEvery 秒再 +enrageStep。
   //   暴走抑制劑（afk-riftsupply，玩家 2026-11-03）：把「再 +」的層數歸零——從使用那一刻重新起算（x._r2.calm），仍是 enragePct 起跳。
-  var liveBosses = function () { return (mapState.mobs || []).filter(function (x) { return x && x.boss && !x._dead && x.curHp > 0 && x._r2; }); };
-  var enrageNow = function () {
+  var liveBosses = function () {var __pi=__P.e(11054);try{ return (mapState.mobs || []).filter(function (x) {var __pi=__P.e(11053);try{ return x && x.boss && !x._dead && x.curHp > 0 && x._r2; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var enrageNow = function () {var __pi=__P.e(11056);try{
     var t = S().ticks || 0, worst = 0, who = null, stacks = 0;
     var bosses = liveBosses();
     var sec = bosses.length >= 2 ? TUNE.enrageMulti : TUNE.enrageSec;   // 玩家 2026-10-29：同時好幾隻王在場時放寬到 90 秒
-    bosses.forEach(function (x) {
+    bosses.forEach(function (x) {var __pi=__P.e(11055);try{
       var age = (t - x._r2.born) / 10;
       if (age >= sec) {
         var from = Math.max(sec, x._r2.calm != null ? (x._r2.calm - x._r2.born) / 10 : 0);
@@ -426,19 +426,19 @@
         if (TUNE.erodeFrom && age >= TUNE.erodeFrom) e += (TUNE.erodeStep || 0) * (1 + Math.floor((age - TUNE.erodeFrom) / TUNE.enrageEvery));
         if (e > worst) { worst = e; who = x; stacks = k; }
       }
-    });
+    }finally{__P.x(__pi)}});
     return { pct: worst, who: who, stacks: stacks };
-  };
-  var calm = function () {
+  }finally{__P.x(__pi)}};
+  var calm = function () {var __pi=__P.e(11057);try{
     if (!rule()) return 0;
     var t = S().ticks || 0, n = 0;
     liveBosses().forEach(function (x) { x._r2.calm = t; n++; });
     lastLog.enrage = null;
     return n;
-  };
-  var logC = function (h) { try { if (!S().ff) logCombat(h, 'enemy'); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var logC = function (h) {var __pi=__P.e(11058);try{ try { if (!S().ff) logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
   var lastLog = {};
-  var step = function () {
+  var step = function () {var __pi=__P.e(11060);try{
     var s = S(); if (!rule()) return;
     var m = minutes(), mode = s._r2Mode, t = s.ticks || 0, gd = mode === 'gd';
     if (gd) { mode = s._r2World && s._r2World !== 'plain' ? s._r2World : 'sherine'; m += GD.from; }   // GD：曲線從 60 分鐘起、沒有通關
@@ -453,11 +453,11 @@
     }
     // 新出場的怪：HP 隨時間成長（含變身後的下一階）
     var k = hpMult(mode, m, gd);
-    (mapState.mobs || []).forEach(function (x) {
+    (mapState.mobs || []).forEach(function (x) {var __pi=__P.e(11059);try{
       if (!x || x._r2 || x._dead) return;
       x._r2 = { born: t };
       if (k !== 1) { x.hp = Math.max(1, Math.floor(x.hp * k)); x.curHp = Math.max(1, Math.floor((x.curHp || x.hp) * k)); if (x.curHp > x.hp) x.curHp = x.hp; }
-    });
+    }finally{__P.x(__pi)}});
     if (t % 10) return;
     // 頭目暴走
     var en = enrageNow(), worst = en.pct, who = en.who;
@@ -472,15 +472,15 @@
       if (s._r2Wall !== Math.floor(m)) { s._r2Wall = Math.floor(m); logC('<span class="font-bold" style="color:#c084fc;">【裂痕崩塌】</span>時空正在崩落，全隊每秒失去最大 HP ' + (Math.round(w * 1000) / 10) + '%。'); }
       if (hurtAll(w, '裂痕崩塌')) return;
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(11061);try{
       sync();
       var r = oTick.apply(this, arguments);
       try { step(); } catch (e) { console.warn('[AFK-rift2] tick', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 目標（玩家 2026-11-03 回報「深淵的時空巴拉卡斯打不動」）──
@@ -488,10 +488,10 @@
   //   同時在場的另一隻頭目（例：直接出場的深淵的時空巴拉卡斯）就只吃得到濺射與持續傷害，加上夢域頭目每秒回 0.1%，幾乎不掉血，
   //   但牠的暴走計時一直在走（變身的那隻每一階重新計時）→ 時空暴走越疊越高、團滅。
   //   修正：席琳三模式的裂痕裡，場上有頭目時一律鎖定「最早出場（暴走計時最久）」的那隻頭目。
-  var oldestBoss = function () { var b = null; liveBosses().forEach(function (x) { if (!b || x._r2.born < b._r2.born) b = x; }); return b; };
+  var oldestBoss = function () {var __pi=__P.e(11063);try{ var b = null; liveBosses().forEach(function (x) {var __pi=__P.e(11062);try{ if (!b || x._r2.born < b._r2.born) b = x; }finally{__P.x(__pi)}}); return b; }finally{__P.x(__pi)}};
   if (typeof W.getTarget === 'function') {
     var oGT = W.getTarget;
-    W.getTarget = function () {
+    W.getTarget = function () {var __pi=__P.e(11064);try{
       var t = oGT.apply(this, arguments);
       try {
         if (rule()) {
@@ -500,12 +500,12 @@
         }
       } catch (e) {}
       return t;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('getTarget = window.getTarget'); } catch (e) {}
   }
 
   // ── 掉落 ──
-  W.__afkRiftDrop = function (itemId, pct, mob) {
+  W.__afkRiftDrop = function (itemId, pct, mob) {var __pi=__P.e(11065);try{
     if (!rule()) return null;
     var d = DB.items[itemId], gd = S()._r2Mode === 'gd', x = gd && S()._r2GdElite ? GD.dropX : 1;   // GD之子的期待：能進次元裂縫的角色再 ×10（Ping 11-12 17:13；其他角色維持正常掉落率）
     var q = (d && d.relic ? pct * DROP.relicX : pct) * x;
@@ -514,14 +514,14 @@
       return 0;
     }
     return q;   // 不吃任何加倍；遺物 ×10
-  };
-  ['partyDropRate', '__afkRelicDropMult'].forEach(function (fn) {
+  }finally{__P.x(__pi)}};
+  ['partyDropRate', '__afkRelicDropMult'].forEach(function (fn) {var __pi=__P.e(11067);try{
     if (typeof W[fn] !== 'function') return;
     var o = W[fn];
-    W[fn] = function (x) { if (rule()) return fn === 'partyDropRate' ? x : 1; return o.apply(this, arguments); };
-  });
+    W[fn] = function (x) {var __pi=__P.e(11066);try{ if (rule()) return fn === 'partyDropRate' ? x : 1; return o.apply(this, arguments); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   // GD：掉到遺物的當下判定強化值
-  var gdRelic = function (itemId, mob) {
+  var gdRelic = function (itemId, mob) {var __pi=__P.e(11068);try{
     var R = W.__afkRelicPlus, r = Math.random(), n = r < GD.p10 ? 10 : (r < GD.p10 + GD.p5 ? 5 : 0), id = itemId;
     try { if (DB.items[itemId] && DB.items[itemId].type === 'acc') n = 0; } catch (e) {}   // 11-20 Ping：飾品不吃裂痕給的強化值
     if (n && R && R.makeId) {
@@ -531,16 +531,16 @@
     }
     gainItem(id, 1, true, true);
     try { logSys('<span class="text-amber-300 font-bold">✦ 極稀有！' + esc(mob && mob.n || '頭目') + ' 留下了 ' + DB.items[id].n + '。</span>'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // GD：隨機一顆可以升星的符文，指定星數
-  var gdRune = function (star) {
-    var pool = (RD.list || []).filter(function (r) { return RD.starOk(r) && DB.items[RD.starId(r.id, star)]; });
+  var gdRune = function (star) {var __pi=__P.e(11070);try{
+    var pool = (RD.list || []).filter(function (r) {var __pi=__P.e(11069);try{ return RD.starOk(r) && DB.items[RD.starId(r.id, star)]; }finally{__P.x(__pi)}});
     if (!pool.length) return null;
     return RD.starId(pool[Math.floor(Math.random() * pool.length)].id, star);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(11073);try{
       var m = mapState.mobs ? mapState.mobs[idx] : null, on = rule(), mode = S()._r2Mode, mm = minutes(), gd = mode === 'gd';
       if (gd) { mode = S()._r2World && S()._r2World !== 'plain' ? S()._r2World : 'sherine'; mm += GD.from; }
       var r = oKill.apply(this, arguments);
@@ -559,29 +559,29 @@
           for (var bi = 0; bi < (gd ? GD.rollN : 1); bi++)   // GD：符文石箱每隻頭目判定 2 次、機率 ×10
             if (m.boss && stage && Math.random() < DROP.box * (gd && S()._r2GdElite ? GD.dropX : 1)) { gainItem(RD.BOX[stage], 1, true, true); try { logSys('<span class="text-amber-300 font-bold">✦ 極稀有！' + esc(m.n) + ' 留下了 ' + DB.items[RD.BOX[stage]].n + '。</span>'); } catch (e) {} }
           if (gd && m.boss) {   // GD：2★／3★ 符文石、次元符文石
-            var gx = [[GD.s2, function () { return gdRune(2); }], [GD.s3, function () { return gdRune(3); }], [GD.dim, function () { return DB.items.afk_rune_dim ? 'afk_rune_dim' : null; }]];
-            gx.forEach(function (g) { if (Math.random() < g[0]) { var gid = g[1](); if (gid && DB.items[gid]) { gainItem(gid, 1, true, true); try { logSys('<span class="font-bold" style="color:#f0abfc;">✦ 傳說！' + esc(m.n) + ' 的殘影裡掉出了 ' + DB.items[gid].n + '。</span>'); } catch (e) {} } } });
+            var gx = [[GD.s2, function () { return gdRune(2); }], [GD.s3, function () { return gdRune(3); }], [GD.dim, function () {var __pi=__P.e(11071);try{ return DB.items.afk_rune_dim ? 'afk_rune_dim' : null; }finally{__P.x(__pi)}}]];
+            gx.forEach(function (g) {var __pi=__P.e(11072);try{ if (Math.random() < g[0]) { var gid = g[1](); if (gid && DB.items[gid]) { gainItem(gid, 1, true, true); try { logSys('<span class="font-bold" style="color:#f0abfc;">✦ 傳說！' + esc(m.n) + ' 的殘影裡掉出了 ' + DB.items[gid].n + '。</span>'); } catch (e) {} } } }finally{__P.x(__pi)}});
           }
         }
       } catch (e) { console.warn('[AFK-rift2] drop', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 結算 ──
-  var randomRelic = function (lv) {
+  var randomRelic = function (lv) {var __pi=__P.e(11075);try{
     var R = W.__afkRelicPlus; if (!R) return null;
-    var pool = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && !/~/.test(id) && !d.noRiftRelic && (!d.bossRelicKey || d.relicFill) && d.type !== 'acc' && R.kindOk && R.kindOk(d); });   /* 11-20 Ping：飾品不在裂痕結算獎勵裡 */   // 11-19 Ping：補齊遺物 150 件也進結算池   // 只抽原版遺物：王者遺物（bossRelicKey）與之後新做的遺物（noRiftRelic）不放進結算（Ping 11-15）
+    var pool = Object.keys(DB.items).filter(function (id) {var __pi=__P.e(11074);try{ var d = DB.items[id]; return d && !/~/.test(id) && !d.noRiftRelic && (!d.bossRelicKey || d.relicFill) && d.type !== 'acc' && R.kindOk && R.kindOk(d); }finally{__P.x(__pi)}});   /* 11-20 Ping：飾品不在裂痕結算獎勵裡 */   // 11-19 Ping：補齊遺物 150 件也進結算池   // 只抽原版遺物：王者遺物（bossRelicKey）與之後新做的遺物（noRiftRelic）不放進結算（Ping 11-15）
     if (!pool.length) return null;
     var base = pool[Math.floor(Math.random() * pool.length)], d = DB.items[base];
     var n = Math.min(lv, d.type === 'acc' ? 10 : 15), fx = null;
     if (n >= R.fxAt(base)) { var ds = R.donorsFor(base); fx = ds.length ? ds[Math.floor(Math.random() * ds.length)] : null; }
     var id = R.makeId(base, n, fx); if (!R.ensure(id)) return null; R.remember(id);
     return id;
-  };
-  var giveFate = function () { var k = ['sherine', 'mad', 'dream'][Math.floor(Math.random() * 3)], c = RD.CLEAR[k]; gainItem(c[0], c[1], true, true); return DB.items[c[0]].n + ' ×' + c[1]; };
-  var reward = function (info) {
-    var got = [], add = function (id, n) { if (!id || !DB.items[id]) return; gainItem(id, n || 1, true, true); got.push('<span class="' + (DB.items[id].c || '') + '">' + DB.items[id].n + '</span>' + ((n || 1) > 1 ? ' ×' + n : '')); };
+  }finally{__P.x(__pi)}};
+  var giveFate = function () {var __pi=__P.e(11076);try{ var k = ['sherine', 'mad', 'dream'][Math.floor(Math.random() * 3)], c = RD.CLEAR[k]; gainItem(c[0], c[1], true, true); return DB.items[c[0]].n + ' ×' + c[1]; }finally{__P.x(__pi)}};
+  var reward = function (info) {var __pi=__P.e(11078);try{
+    var got = [], add = function (id, n) {var __pi=__P.e(11077);try{ if (!id || !DB.items[id]) return; gainItem(id, n || 1, true, true); got.push('<span class="' + (DB.items[id].c || '') + '">' + DB.items[id].n + '</span>' + ((n || 1) > 1 ? ' ×' + n : '')); }finally{__P.x(__pi)}};
     var m = info.min, mode = info.mode, kind = 'box1';
     if (mode === 'mad' || mode === 'dream') { var seg = SEG[mode], k = info.clear ? 1e9 - 1 : m; for (var i = 0; i < seg.length; i++) if (k < seg[i][0]) { kind = seg[i][1]; break; } }
     var early = EARLY.lv[mode] != null && !info.clear && m < RELIC.min, pe = P(), eid = null;
@@ -598,10 +598,10 @@
     }
     if (info.clear && RD.CLEAR[mode]) add(RD.CLEAR[mode][0], RD.CLEAR[mode][1]);
     return got;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.claimRiftReward === 'function') {
     var oClaim = W.claimRiftReward;
-    W.claimRiftReward = function () {
+    W.claimRiftReward = function () {var __pi=__P.e(11079);try{
       var p = P(), info = p && p.afkRift2Reward;
       if (!ON || !info || p.riftRewardMs == null) return oClaim.apply(this, arguments);
       var got = reward(info);
@@ -611,11 +611,11 @@
       try { saveGame(); } catch (e) {}
       var c = document.getElementById('interaction-content'); if (c && typeof W.renderRiftEntrance === 'function') { c.innerHTML = ''; W.renderRiftEntrance(c); }
       try { updateUI(); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.renderRiftEntrance === 'function') {
     var oRender = W.renderRiftEntrance;
-    W.renderRiftEntrance = function (container) {
+    W.renderRiftEntrance = function (container) {var __pi=__P.e(11080);try{
       var r = oRender.apply(this, arguments);
       try {
         if (!ON || !container) return r;
@@ -630,8 +630,8 @@
         (container.firstElementChild || container).appendChild(div);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkRift2 = { segTxt: segTxt, RELIC: RELIC, relicUsed: relicUsed, EARLY: EARLY, earlyUsed: earlyUsed, TUNE: TUNE, DROP: DROP, SEG: SEG, minutes: minutes, modeNow: modeNow, rule: rule, reward: reward, hpMult: hpMult, dmgMult: dmgMult, fixStages: fixStages, riftBan: riftBan, enrage: enrageNow, calm: calm, oldestBoss: oldestBoss };
   console.log('[AFK-rift2] 已啟用：時空裂痕改用遊戲時間' + (ON ? '＋席琳三模式新規則' : ''));
-})();
+}finally{__P.x(__pi)}})();

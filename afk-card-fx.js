@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-card-fx.js — 高階變身的動態特效層（玩家 2026-10-26：「自我特效可以加入」）
  *
  * 不改圖檔，在變身角色身上即時疊 SVG＋CSS 動畫（前層＋後層），每張卡依自己的主題：
@@ -11,30 +11,30 @@
  * 開關：外掛開關「變身光環」；省電模式／背景分頁暫停動畫；「關閉光暈」時隱藏。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(8166);try{
   var W = window, T = W.AFK_TOGGLES;
   var MAP = {"神話・巴列斯": {"t": "mythic", "k": "烈焰", "look": "烈焰・巴列斯"}, "神話・艾莉絲": {"t": "mythic", "k": "暗黑", "look": "暗黑・艾莉絲"}, "神話・吸血鬼": {"t": "mythic", "k": "雷神", "look": "雷神・吸血鬼"}, "神話・炎魔": {"t": "mythic", "k": "冰霜", "look": "冰霜・炎魔"}, "神話・黑暗巡守": {"t": "mythic", "k": "翠玉", "look": "翠玉・黑暗巡守"}, "神話・黑暗法師": {"t": "mythic", "k": "血月", "look": "血月・黑暗法師"}, "神話・黑暗騎士": {"t": "mythic", "k": "黃金", "look": "黃金・黑暗騎士"}, "神話・銀光巡守": {"t": "mythic", "k": "月銀", "look": "月銀・銀光巡守"}, "神話・銀光法師": {"t": "mythic", "k": "烈焰", "look": "烈焰・銀光法師"}, "神話・銀光騎士": {"t": "mythic", "k": "暗黑", "look": "暗黑・銀光騎士"}, "神話・騎士范德": {"t": "mythic", "k": "雷神", "look": "雷神・騎士范德"}, "神話・惡魔": {"t": "mythic", "k": "冰霜", "look": "冰霜・惡魔"}, "神話・黃金巡守": {"t": "mythic", "k": "血月", "look": "血月・黃金巡守"}, "神話・黃金法師": {"t": "mythic", "k": "翠玉", "look": "翠玉・黃金法師"}, "神話・黃金騎士": {"t": "mythic", "k": "月銀", "look": "月銀・黃金騎士"}, "神話・白金巡守": {"t": "mythic", "k": "黃金", "look": "黃金・白金巡守"}, "神話・白金法師": {"t": "mythic", "k": "暗黑", "look": "暗黑・白金法師"}, "神話・白金騎士": {"t": "mythic", "k": "烈焰", "look": "烈焰・白金騎士"}, "神話・死亡": {"t": "mythic", "k": "雷神", "look": "雷神・死亡"}, "神話・反王肯恩": {"t": "mythic", "k": "冰霜", "look": "冰霜・反王肯恩"}, "神話・烈焰的死亡騎士": {"t": "mythic", "k": "翠玉", "look": "翠玉・烈焰的死亡騎士"}, "神話・莉絲安": {"t": "mythic", "k": "血月", "look": "血月・莉絲安"}, "神話・焚焰死亡騎士": {"t": "mythic", "k": "雷神", "look": "雷神・焚焰死亡騎士"}, "神話・黃金死亡騎士": {"t": "mythic", "k": "冰霜", "look": "冰霜・黃金死亡騎士"}, "神話・雷霆死亡騎士": {"t": "mythic", "k": "血月", "look": "血月・雷霆死亡騎士"}, "神話・闇黑死亡騎士": {"t": "mythic", "k": "黃金", "look": "黃金・闇黑死亡騎士"}, "神話・真夏納": {"t": "mythic", "k": "月銀", "look": "月銀・真夏納"}, "神話・伊詩蒂": {"t": "mythic", "k": "烈焰", "look": "烈焰・伊詩蒂"}, "神話・格利特": {"t": "mythic", "k": "暗黑", "look": "暗黑・格利特"}, "神話・特羅斯": {"t": "mythic", "k": "翠玉", "look": "翠玉・特羅斯"}, "神話・喬": {"t": "mythic", "k": "黃金", "look": "黃金・喬"}, "神話・絲莉安": {"t": "mythic", "k": "月銀", "look": "月銀・絲莉安"}, "天上・曙光聖騎": {"t": "celestial", "h": 48}, "天上・月羽神弓": {"t": "celestial", "h": 220}, "天上・熾光聖賢": {"t": "celestial", "h": 32}, "天上・天穹劍聖": {"t": "celestial", "h": 200}, "天上・雷霆天將": {"t": "celestial", "h": 210}, "天上・金輝守護": {"t": "celestial", "h": 45}, "天上・焚天戰神": {"t": "celestial", "h": 12}, "天上・夜幕天刃": {"t": "celestial", "h": 272}, "天上・天律裁決": {"t": "celestial", "h": 52}, "天上・星海魔導": {"t": "celestial", "h": 250}, "天上・雲端劍豪": {"t": "celestial", "h": 178}, "天上・天羽獵星": {"t": "celestial", "h": 125}, "天上・天影忍神": {"t": "celestial", "h": 300}, "天上・天命陰陽": {"t": "celestial", "h": 285}, "天上・曦光射手": {"t": "celestial", "h": 15}, "天上・天籟法師": {"t": "celestial", "h": 330}, "天上・天雷武士": {"t": "celestial", "h": 200}, "天上・天威大名": {"t": "celestial", "h": 0}, "天上・天弓姬武": {"t": "celestial", "h": 340}, "天上・蒼穹拳聖": {"t": "celestial", "h": 195}, "天上・天狼王": {"t": "celestial", "h": 30}, "時空・永劫騎士": {"t": "spacetime", "h": 0}, "時空・裂星獵手": {"t": "spacetime", "h": 212}, "時空・萬象先知": {"t": "spacetime", "h": 280}, "時空・虛空劍帝": {"t": "spacetime", "h": 15}, "時空・逆時雷霆": {"t": "spacetime", "h": 190}, "時空・終焉守門": {"t": "spacetime", "h": 45}, "時空・時砂暴君": {"t": "spacetime", "h": 25}, "時空・輪迴劍鬼": {"t": "spacetime", "h": 262}, "時空・次元裁判": {"t": "spacetime", "h": 55}, "時空・混沌魔尊": {"t": "spacetime", "h": 300}, "時空・時空劍豪": {"t": "spacetime", "h": 220}, "時空・星界弓神": {"t": "spacetime", "h": 185}, "時空・永夜忍皇": {"t": "spacetime", "h": 265}, "時空・時之巫女": {"t": "spacetime", "h": 320}, "白羊座聖衣": {"t": "samsara", "h": 5}, "金牛座聖衣": {"t": "samsara", "h": 120}, "雙子座聖衣": {"t": "samsara", "h": 200}, "巨蟹座聖衣": {"t": "samsara", "h": 185}, "獅子座聖衣": {"t": "samsara", "h": 30}, "處女座聖衣": {"t": "samsara", "h": 300}, "天秤座聖衣": {"t": "samsara", "h": 160}, "天蠍座聖衣": {"t": "samsara", "h": 340}, "射手座聖衣": {"t": "samsara", "h": 15}, "摩羯座聖衣": {"t": "samsara", "h": 260}, "水瓶座聖衣": {"t": "samsara", "h": 195}, "雙魚座聖衣": {"t": "samsara", "h": 220}};
   var NS = 'http://www.w3.org/2000/svg';
-  var hsl = function (h, s, l, a) { return 'hsla(' + h + ',' + s + '%,' + l + '%,' + (a == null ? 1 : a) + ')'; };
+  var hsl = function (h, s, l, a) {var __pi=__P.e(8151);try{ return 'hsla(' + h + ',' + s + '%,' + l + '%,' + (a == null ? 1 : a) + ')'; }finally{__P.x(__pi)}};
   var THEME_HUE = { '烈焰': 22, '暗黑': 275, '雷神': 205, '冰霜': 190, '翠玉': 145, '血月': 355, '黃金': 45, '月銀': 225 };
-  function wings(c1, c2, edge, span, cls) {
+  function wings(c1, c2, edge, span, cls) {var __pi=__P.e(8153);try{
     var out = '';
-    ['L', 'R'].forEach(function (sd) {
+    ['L', 'R'].forEach(function (sd) {var __pi=__P.e(8152);try{
       var sg = sd === 'L' ? -1 : 1, g = '<g class="cf-wing cf-wing-' + sd + (cls ? ' ' + cls : '') + '">';
       for (var f = 0; f < 6; f++) { var ang = -70 + f * 22, len = (42 - f * 3) * span; g += '<path d="M50 52 q' + (sg * len * 0.5) + ' ' + (-len * 0.35 + ang * 0.1) + ' ' + (sg * len) + ' ' + (ang * 0.32) + ' q' + (-sg * 6) + ' 5 ' + (-sg * len) + ' ' + (-ang * 0.32 + 6) + 'Z" fill="' + (f % 2 ? c1 : c2) + '" stroke="' + edge + '" stroke-width=".4"/>'; }
       out += g + '</g>';
-    });
+    }finally{__P.x(__pi)}});
     return out;
-  }
+  }finally{__P.x(__pi)}}
   // viewBox 0 0 100 120：身體約在 x 30~70、腳底 y=108
-  function kit(info) {
+  function kit(info) {var __pi=__P.e(8157);try{
     var t = info.t, k = info.k, h = info.h != null ? info.h : THEME_HUE[k] || 45, back = '', front = '', i;
     if (t === 'mythic') {
       back += wings(hsl(h, 85, 60, 0.45), hsl(h, 90, 75, 0.35), hsl(h, 100, 80, 0.8), 0.8, 'cf-wing-small');
       if (k === '烈焰') {
         back += '<ellipse cx="50" cy="70" rx="30" ry="42" fill="url(#cfg-heat)" class="cf-pulse"/><g style="filter:blur(.5px)">';
         var FL = [[30, 66], [36, 50], [43, 40], [50, 34], [57, 42], [64, 52], [70, 68], [26, 84], [74, 82]];
-        FL.forEach(function (q, j) { var x = q[0], top = q[1], wd = 4 + (j % 3); back += '<path class="cf-flame" style="animation-delay:' + (-j * 0.13) + 's;animation-duration:' + (0.55 + (j % 4) * 0.12) + 's" d="M' + (x - wd) + ' 108 C' + (x - wd - 2) + ' ' + (top + 30) + ' ' + (x - 2) + ' ' + (top + 12) + ' ' + (x + (j % 2 ? 2 : -2)) + ' ' + top + ' C' + (x + 3) + ' ' + (top + 14) + ' ' + (x + wd + 2) + ' ' + (top + 28) + ' ' + (x + wd) + ' 108Z" fill="url(#cfg-fire)"/>'; });
+        FL.forEach(function (q, j) {var __pi=__P.e(8154);try{ var x = q[0], top = q[1], wd = 4 + (j % 3); back += '<path class="cf-flame" style="animation-delay:' + (-j * 0.13) + 's;animation-duration:' + (0.55 + (j % 4) * 0.12) + 's" d="M' + (x - wd) + ' 108 C' + (x - wd - 2) + ' ' + (top + 30) + ' ' + (x - 2) + ' ' + (top + 12) + ' ' + (x + (j % 2 ? 2 : -2)) + ' ' + top + ' C' + (x + 3) + ' ' + (top + 14) + ' ' + (x + wd + 2) + ' ' + (top + 28) + ' ' + (x + wd) + ' 108Z" fill="url(#cfg-fire)"/>'; }finally{__P.x(__pi)}});
         back += '</g>';
         for (i = 0; i < 9; i++) front += '<circle class="cf-rise" style="animation-delay:' + (-i * 0.37) + 's" cx="' + (28 + (i * 37) % 46) + '" cy="104" r="' + (0.9 + (i % 3) * 0.4) + '" fill="#ffd27a"/>';
       } else if (k === '暗黑') {
@@ -44,7 +44,7 @@
       } else if (k === '雷神') {
         back += '<ellipse cx="50" cy="70" rx="30" ry="44" fill="url(#cfg-glow)" class="cf-pulse"/>';
         var bolts = ['M30 20 L38 44 L31 46 L42 74', 'M70 28 L62 52 L69 54 L58 86', 'M24 70 L36 82 L30 86 L40 104', 'M76 66 L64 80 L71 83 L60 102'];
-        bolts.forEach(function (d, j) { front += '<path class="cf-bolt" style="animation-delay:' + (j * 0.31) + 's" d="' + d + '" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="bevel"/>'; });
+        bolts.forEach(function (d, j) {var __pi=__P.e(8155);try{ front += '<path class="cf-bolt" style="animation-delay:' + (j * 0.31) + 's" d="' + d + '" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="bevel"/>'; }finally{__P.x(__pi)}});
       } else if (k === '冰霜') {
         back += '<ellipse cx="50" cy="106" rx="32" ry="7" fill="' + hsl(190, 90, 85, 0.35) + '" class="cf-pulse"/>';
         front += '<g class="cf-orbit">';
@@ -86,11 +86,11 @@
       back += '</g></g><ellipse cx="50" cy="66" rx="34" ry="48" fill="url(#cfg-gold)" class="cf-pulse"/>';
       var pts = [[30, 30], [38, 22], [50, 26], [60, 18], [70, 28]];
       front += '<polyline class="cf-pulse" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="' + zc + '" stroke-width=".5"/>';
-      pts.forEach(function (p, j) { front += '<circle class="cf-twinkle" style="animation-delay:' + (-j * 0.5) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#fffbe6"/>'; });
+      pts.forEach(function (p, j) {var __pi=__P.e(8156);try{ front += '<circle class="cf-twinkle" style="animation-delay:' + (-j * 0.5) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="1.3" fill="#fffbe6"/>'; }finally{__P.x(__pi)}});
     }
     return { back: back, front: front, hue: h };
-  }
-  var DEFS = function (h) {
+  }finally{__P.x(__pi)}}
+  var DEFS = function (h) {var __pi=__P.e(8158);try{
     return '<defs>' +
       '<linearGradient id="cfg-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b91c1c" stop-opacity=".0"/><stop offset=".12" stop-color="#ff4d1a" stop-opacity=".75"/><stop offset=".55" stop-color="#ffa53a" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>' +
       '<radialGradient id="cfg-heat"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".28"/><stop offset="1" stop-color="#ff4d1a" stop-opacity="0"/></radialGradient>' +
@@ -100,7 +100,7 @@
       '<radialGradient id="cfg-gold"><stop offset="0" stop-color="#fde68a" stop-opacity=".22"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>' +
       '<linearGradient id="cfg-pillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbeb" stop-opacity="0"/><stop offset=".5" stop-color="#fffbeb" stop-opacity=".35"/><stop offset="1" stop-color="#fffbeb" stop-opacity="0"/></linearGradient>' +
       '</defs>';
-  };
+  }finally{__P.x(__pi)}};
   var css = document.createElement('style'); css.id = 'afk-card-fx-style';
   css.textContent = [
     '.afk-cfx{position:absolute;pointer-events:none;overflow:visible}',
@@ -127,8 +127,8 @@
     '@media(prefers-reduced-motion:reduce){.afk-cfx *{animation:none!important}}'
   ].join('\n');
   document.head.appendChild(css);
-  function clear(el) { el.querySelectorAll(':scope > .afk-cfx').forEach(function (n) { n.remove(); }); el.removeAttribute('data-cfx'); }
-  W.__afkCardFx = function (el, actor, f, tier, geometry, down) {
+  function clear(el) {var __pi=__P.e(8159);try{ el.querySelectorAll(':scope > .afk-cfx').forEach(function (n) { n.remove(); }); el.removeAttribute('data-cfx'); }finally{__P.x(__pi)}}
+  W.__afkCardFx = function (el, actor, f, tier, geometry, down) {var __pi=__P.e(8162);try{
     if (!el) return;
     if (!tier || tier === 'diamond' || tier === 'mythic' || (T && !T.enabled('card-aura'))) { clear(el); return; }   // 神話只換色，不疊特效（玩家 2026-10-26）
     var info = MAP[f && f.n] || MAP[f && f.n && f.n.replace(/^輪迴・/, '')];
@@ -146,27 +146,27 @@
           + '<g transform="translate(50 106) scale(1 .3)"><g class="cf-spin" style="animation-duration:11s;animation-direction:reverse"><circle r="44" fill="none" stroke="#fbbf24" stroke-width="2.4"/><circle r="40" fill="none" stroke="#fde68a" stroke-width=".8" stroke-dasharray="3 3"/></g></g>' + k.back;
         for (var ci = 0; ci < 10; ci++) k.front += '<circle class="cf-float" style="animation-delay:' + (-ci * 0.45) + 's" cx="' + (22 + (ci * 37) % 56) + '" cy="' + (40 + (ci * 23) % 60) + '" r="' + (ci % 3 ? 1 : 1.6) + '" fill="#fde68a"/>';
       }
-      ['back', 'front'].forEach(function (layer) {
+      ['back', 'front'].forEach(function (layer) {var __pi=__P.e(8160);try{
         if (!k[layer]) return;
         var span = document.createElement('span'); span.className = 'afk-cfx afk-cfx-' + layer; span.setAttribute('aria-hidden', 'true');
         span.innerHTML = '<svg xmlns="' + NS + '" viewBox="0 0 100 120" preserveAspectRatio="none">' + DEFS(k.hue) + k[layer] + '</svg>';
         if (layer === 'back') el.prepend(span); else el.appendChild(span);
-      });
+      }finally{__P.x(__pi)}});
     }
     var cx = geometry.hx != null ? geometry.hx : geometry.left;
-    el.querySelectorAll(':scope > .afk-cfx').forEach(function (s) {
+    el.querySelectorAll(':scope > .afk-cfx').forEach(function (s) {var __pi=__P.e(8161);try{
       s.style.width = w + 'px'; s.style.height = hgt + 'px';
       s.style.left = Math.round(cx - w / 2) + 'px';
       s.style.bottom = Math.round(geometry.bottom - hgt * (12 / 120)) + 'px';
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // 卡片說明加上外觀造型（參照月畔天堂的變身卡設計）
-  var addLook = function () { try {
+  var addLook = function () {var __pi=__P.e(8165);try{ try {
     var A = W.AFK_CARD_ASCENSION;
-    if (A && A.catalog) ['mythic', 'celestial', 'spacetime', 'samsara'].forEach(function (t) { (A.catalog[t] || []).forEach(function (row) { var info = MAP[row.n]; if (info && info.look && row.desc && row.desc.indexOf('外觀造型：') < 0) row.desc += ' 外觀造型：' + info.look + '。'; }); });
-  } catch (e) {} };
+    if (A && A.catalog) ['mythic', 'celestial', 'spacetime', 'samsara'].forEach(function (t) {var __pi=__P.e(8164);try{ (A.catalog[t] || []).forEach(function (row) {var __pi=__P.e(8163);try{ var info = MAP[row.n]; if (info && info.look && row.desc && row.desc.indexOf('外觀造型：') < 0) row.desc += ' 外觀造型：' + info.look + '。'; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+  } catch (e) {} }finally{__P.x(__pi)}};
   addLook(); W.addEventListener('load', addLook);
   W.__afkClothBaked = true;   // 聖衣的星座背翼已畫進圖檔（scripts/forge-style.py bake_wings），不再即時疊一層
   W.__afkCardFxMap = MAP;
   console.log('[AFK-card-fx] 已啟用：高階變身動態特效 ' + Object.keys(MAP).length + ' 種');
-})();
+}finally{__P.x(__pi)}})();

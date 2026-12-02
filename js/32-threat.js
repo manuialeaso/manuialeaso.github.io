@@ -1,4 +1,4 @@
-// ============================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ============================================================
 // js/32-threat.js — 🎯 仇恨制（即時累積制·取代靜態受擊權重）
 //
 //   設計定案見記憶 [[aggro-threat-system-design]]。核心公式（雙軸）：
@@ -23,15 +23,15 @@ const THREAT_HALFLIFE_TICKS = 100;         // 半衰期＝100 tick＝10 秒（10
 const THREAT_MIN = 0.5;                    // 衰減後低於此值即刪除該筆（省記憶＋防浮點殘留）
 
 // ---------- 一、係數 ----------
-function threatClassMult(ent) {
+function threatClassMult(ent) {var __pi=__P.e(3025);try{
     let c = ent && ent.cls;
     if (c === 'knight' || c === 'warrior' || c === 'dragon' || c === 'royal') return 2.0;   // 前排：騎士/戰士/龍騎士/王族
     if (c === 'elf' || c === 'dark') return 1.5;                                            // 妖精/黑暗妖精
     if (c === 'mage' || c === 'illusion') return 1.0;                                       // 施法者
     return 1.0;
-}
+}finally{__P.x(__pi)}}
 // 武器種類 → sourceMult（識別四機制：WEAPON_TAGS 9 近戰標籤＋isBow/isWand/chainsword/qigu 旗標＋矛/武士刀看 w2h＋戰士雙持看 offwpn）
-function weaponSourceMult(ent) {
+function weaponSourceMult(ent) {var __pi=__P.e(3026);try{
     let wRef = (ent && ent.eq && ent.eq.wpn) ? ent.eq.wpn : null;
     if (!wRef) return 1.0;                                              // 空手
     let w = DB.items[wRef.id];
@@ -48,27 +48,27 @@ function weaponSourceMult(ent) {
     if (tags.indexOf('單手劍') !== -1 || tags.indexOf('單手鈍器') !== -1) return 1.5;
     if (tags.indexOf('匕首') !== -1 || tags.indexOf('雙刀') !== -1 || tags.indexOf('鋼爪') !== -1) return 1.0;
     return 1.0;                                                        // 未知 tag → 1.0
-}
+}finally{__P.x(__pi)}}
 // 實體的最終 threatMult。玩家/傭兵＝classMult×sourceMult；寵物/召喚/護衛（無 cls）＝1.0；隱身斗篷(aggroMin)＝0（不累積仇恨）。
-function computeThreatMult(ent) {
+function computeThreatMult(ent) {var __pi=__P.e(3027);try{
     if (!ent) return 1.0;
     if (ent.eq) for (let k in ent.eq) { let e = ent.eq[k]; if (e) { let d = DB.items[e.id]; if (d && d.aggroMin) return 0; } }   // 🫥 隱身斗篷：baseThreat=1(mercAggroWeight)＋threatMult=0
     if (!ent.cls) return 1.0;   // 寵物/召喚/護衛
     return threatClassMult(ent) * weaponSourceMult(ent);
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 二、仇恨鍵（與受害者池的候選身分一致） ----------
-function threatKey(ent) {
+function threatKey(ent) {var __pi=__P.e(3028);try{
     if (!ent) return 'P';
     if (typeof player !== 'undefined' && ent === player) return 'P';
     if (ent._slot != null && ent.cls) return 'A:' + ent._slot;   // 傭兵（存檔槽）
     if (ent.uid != null) return 'U:' + ent.uid;                  // 寵物/召喚/護衛（runtime uid）
     return 'P';                                                  // 迷魅等抽象→歸玩家
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 三、累積 + 惰性衰減 ----------
-function _threatNow() { return (typeof state !== 'undefined' && state) ? (state.ticks || 0) : 0; }
-function _threatDecayMob(m, now) {
+function _threatNow() {var __pi=__P.e(3029);try{ return (typeof state !== 'undefined' && state) ? (state.ticks || 0) : 0; }finally{__P.x(__pi)}}
+function _threatDecayMob(m, now) {var __pi=__P.e(3030);try{
     if (!m || !m._threat) return;
     if (now == null) now = _threatNow();
     let last = m._threatT != null ? m._threatT : now;
@@ -77,29 +77,29 @@ function _threatDecayMob(m, now) {
     let f = Math.pow(0.5, dt / THREAT_HALFLIFE_TICKS);
     for (let k in m._threat) { let v = m._threat[k] * f; if (v < THREAT_MIN) delete m._threat[k]; else m._threat[k] = v; }
     m._threatT = now;
-}
-function _threatAdd(m, key, amt, now) {
+}finally{__P.x(__pi)}}
+function _threatAdd(m, key, amt, now) {var __pi=__P.e(3031);try{
     if (!m || !(amt > 0)) return;
     if (now == null) now = _threatNow();
     if (!m._threat) { m._threat = Object.create(null); m._threatT = now; }
     else _threatDecayMob(m, now);
     m._threat[key] = (m._threat[key] || 0) + amt;
-}
-function threatOf(m, key) {
+}finally{__P.x(__pi)}}
+function threatOf(m, key) {var __pi=__P.e(3032);try{
     if (!THREAT_ENABLED || !m || !m._threat) return 0;
     _threatDecayMob(m);
     return m._threat[key] || 0;
-}
+}finally{__P.x(__pi)}}
 
 // 鐵衛 5/5：一般攻擊命中後，目標鎖定攻擊者 3 秒；到期後回到正常仇恨選敵。
 const IRON_GUARD_TAUNT_TICKS = 30;
-function _ironGuardTauntState(m) {
+function _ironGuardTauntState(m) {var __pi=__P.e(3033);try{
     let taunt = m && m._ironGuardTaunt;
     if (!taunt) return null;
     if ((taunt.until || 0) <= _threatNow()) { delete m._ironGuardTaunt; return null; }
     return taunt;
-}
-function ironGuardTaunt(m, ent) {
+}finally{__P.x(__pi)}}
+function ironGuardTaunt(m, ent) {var __pi=__P.e(3034);try{
     if (!m || m._dead || (m.curHp || 0) <= 0 || !ent) return false;
     let now = _threatNow(), key = threatKey(ent), old = _ironGuardTauntState(m);
     let firstApply = !old || old.key !== key;
@@ -112,18 +112,18 @@ function ironGuardTaunt(m, ent) {
         m._threat[key] = Math.max(Number(m._threat[key]) || 0, highest + THREAT_K);
     }
     return firstApply;
-}
-function ironGuardTauntTarget(m) {
+}finally{__P.x(__pi)}}
+function ironGuardTauntTarget(m) {var __pi=__P.e(3035);try{
     let taunt = _ironGuardTauntState(m);
     if (!taunt || typeof player === 'undefined' || !player) return null;
     if (taunt.key === 'P') return !player.dead && (player.hp || 0) > 0 ? player : null;
     return GiranPartyView.combatAllies().find(a => a && !a._downed && (a.curHp || 0) > 0 && threatKey(a) === taunt.key) || null;
-}
+}finally{__P.x(__pi)}}
 function ironGuardTauntWeakensAttack(m) { return !!_ironGuardTauntState(m); }
 
 // ---------- 四、歸因（快照差分·per-mob） ----------
 // snap＝_dpsSnap() 的同格式陣列（各怪 curHp）。與快照比對·每隻怪的掉血量 × mult 記給 ent。
-function threatCommitDiff(snap, ent) {
+function threatCommitDiff(snap, ent) {var __pi=__P.e(3036);try{
     if (!THREAT_ENABLED || !snap || !ent) return;
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) return;
     let mult;
@@ -140,36 +140,36 @@ function threatCommitDiff(snap, ent) {
         if (m.boss) amt *= 0.5;   // 🐲 BOSS：threatMult 全體減半（更偏隨機·免一坦鎖死全場）
         _threatAdd(m, key, amt, now);
     }
-}
+}finally{__P.x(__pi)}}
 // 包住某實體的一次攻擊（寵物/召喚/護衛）：量測期間對怪掉血→記給該實體。
-function threatWrap(ent, fn) {
+function threatWrap(ent, fn) {var __pi=__P.e(3037);try{
     if (!THREAT_ENABLED || typeof _dpsSnap !== 'function') { fn(); return; }
     let snap = _dpsSnap();
     fn();
     threatCommitDiff(snap, ent);
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 五、治療仇恨（實際回復量 × 0.5·平均分給場上存活怪·不乘 threatMult） ----------
-function threatHeal(caster, actualAmt) {
+function threatHeal(caster, actualAmt) {var __pi=__P.e(3038);try{
     if (!THREAT_ENABLED || !(actualAmt > 0)) return;
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) return;
     let alive = mapState.mobs.filter(m => m && !m._dead && (m.curHp || 0) > 0);
     if (!alive.length) return;
     let key = threatKey(caster), per = (actualAmt * 0.5) / alive.length, now = _threatNow();
     for (let m of alive) _threatAdd(m, key, per, now);
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 六、選敵權重（受害者池呼叫·單一真相） ----------
 // 回傳「怪 m 選擇攻擊 ent 的權重」＝ baseThreat×K + 累積仇恨。base<=0（不在候選）→原樣回傳。
-function victimThreatWeight(m, ent, baseWeight) {
+function victimThreatWeight(m, ent, baseWeight) {var __pi=__P.e(3039);try{
     if (!THREAT_ENABLED || !(baseWeight > 0)) return baseWeight;
     let taunt = _ironGuardTauntState(m);
     if (taunt && taunt.key === threatKey(ent)) return 1000000000;   // 其他選敵管線也必定把嘲諷者視為最高仇恨
     return baseWeight * THREAT_K + threatOf(m, threatKey(ent));
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 七、存檔剝除（runtime 狀態不入檔·語意上仇恨讀檔本該歸零） ----------
-function stripThreatForSave() {
+function stripThreatForSave() {var __pi=__P.e(3040);try{
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) return;
     for (let m of mapState.mobs) { if (m) { if (m._threat) delete m._threat; if (m._threatT != null) delete m._threatT; if (m._ironGuardTaunt) delete m._ironGuardTaunt; } }
-}
+}finally{__P.x(__pi)}}

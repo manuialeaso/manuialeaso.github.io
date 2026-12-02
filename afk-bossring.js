@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-bossring.js — 傳送控制戒指「自動找 BOSS」
  *
  * 上游原生已有：傳送控制戒指(acc_116) + hasTeleportRing() + 手動施放傳送術/用瞬移卷軸「必定遭遇 BOSS」。
@@ -15,7 +15,7 @@
  *   - 沒瞬移卷軸就不動（可搭配「自動購買」或玩家自備）。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6442);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('bossring')) return;   // 🎚️ 外掛開關
     if (typeof useItem !== 'function' || typeof hasTeleportRing !== 'function') {
         try { console.warn('[AFK-bossring] 缺核心 useItem / hasTeleportRing，自動找 BOSS 停用。'); } catch (e) {}
@@ -26,42 +26,42 @@
     //   (主力帶戒指要自動找,練功號沒戒指或在低階圖不想燒卷軸)。寫法比照 afk-autobuy。
     //   舊的全域鍵 afk_bossring_on 當「還沒各自設定過」時的預設,玩家原本關掉的不會突然變回開。
     var LS_OLD = 'afk_bossring_on';
-    function validSlot() { var n = +currentSlot; return Number.isInteger(n) && n >= 1; }
-    function prefKey() { return 'afk_bossring_on_' + currentSlot; }
-    function legacyOn() { try { var v = localStorage.getItem(LS_OLD); return v === null ? true : v === '1'; } catch (e) { return true; } }   // 預設開(保留原本一律自動的行為)
+    function validSlot() {var __pi=__P.e(6421);try{ var n = +currentSlot; return Number.isInteger(n) && n >= 1; }finally{__P.x(__pi)}}
+    function prefKey() {var __pi=__P.e(6422);try{ return 'afk_bossring_on_' + currentSlot; }finally{__P.x(__pi)}}
+    function legacyOn() {var __pi=__P.e(6423);try{ try { var v = localStorage.getItem(LS_OLD); return v === null ? true : v === '1'; } catch (e) { return true; } }finally{__P.x(__pi)}}   // 預設開(保留原本一律自動的行為)
     // 🚀 tick 每秒查,快取避免同步 IO;本檔是唯一寫入者,鍵含存檔位 → 切角色自然分開
     var _cache = {};
-    function isOn() {
+    function isOn() {var __pi=__P.e(6424);try{
         if (!validSlot()) return legacyOn();
         if (currentSlot in _cache) return _cache[currentSlot];
         var v;
         try { var raw = localStorage.getItem(prefKey()); v = (raw === null) ? legacyOn() : (raw === '1'); } catch (e) { v = legacyOn(); }
         _cache[currentSlot] = v;
         return v;
-    }
-    function setOn(v) {
+    }finally{__P.x(__pi)}}
+    function setOn(v) {var __pi=__P.e(6425);try{
         if (!validSlot()) return;
         try { localStorage.setItem(prefKey(), v ? '1' : '0'); _cache[currentSlot] = !!v; } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
     // 進到某角色時把勾選框同步成該存檔位的設定(否則會顯示上一個角色的狀態)
-    function restoreForSlot() {
+    function restoreForSlot() {var __pi=__P.e(6426);try{
         var cb = document.getElementById('set-teleport-boss');
         if (cb) cb.checked = isOn();
-    }
-    ['loadGame', 'startGame'].forEach(function (fn) {
+    }finally{__P.x(__pi)}}
+    ['loadGame', 'startGame'].forEach(function (fn) {var __pi=__P.e(6428);try{
         var orig = window[fn];
         if (typeof orig !== 'function' || orig.__afkBossring) return;
-        var w = function () {
+        var w = function () {var __pi=__P.e(6427);try{
             var r = orig.apply(this, arguments);
             try { restoreForSlot(); } catch (e) {}
             return r;
-        };
+        }finally{__P.x(__pi)}};
         w.__afkBossring = true; window[fn] = w;
-    });
+    }finally{__P.x(__pi)}});
 
     // 遊戲內勾選框：併入 afk-autobuy 的「🔌 外掛」框、放在「自動購買魔法卷軸(魔法屏障)」下方(單一外掛區)。
     // autobuy 框不在(被外掛開關關掉/未注入)時退回舊錨點(#set-auto-buy-pot 下方)。idempotent、定期確保還在。
-    function injectCheckbox() {
+    function injectCheckbox() {var __pi=__P.e(6429);try{
         var existing = document.getElementById('set-teleport-boss');
         if (existing) {
             // 先落在舊錨點、外掛框後來才注入(載入順序不定)→把整列搬進框內魔法屏障下方
@@ -96,12 +96,12 @@
         var cb = lbl.querySelector('#set-teleport-boss');
         cb.checked = isOn();
         cb.addEventListener('change', function () { setOn(cb.checked); });
-    }
-    setInterval(function () { if (!document.hidden) injectCheckbox(); }, 1500);   // 純 DOM 注入檢查,背景分頁跳過(自動找王的 tick 不在此列,照常跑)
+    }finally{__P.x(__pi)}}
+    setInterval(function () {var __pi=__P.e(6430);try{ if (!document.hidden) injectCheckbox(); }finally{__P.x(__pi)}}, 1500);   // 純 DOM 注入檢查,背景分頁跳過(自動找王的 tick 不在此列,照常跑)
     injectCheckbox();
 
-    function anyBoss() { try { return mapState.mobs.some(function (m) { return m && m.boss && !m._dead; }); } catch (e) { return true; } }
-    function excludedMap() {
+    function anyBoss() {var __pi=__P.e(6431);try{ try { return mapState.mobs.some(function (m) { return m && m.boss && !m._dead; }); } catch (e) { return true; } }finally{__P.x(__pi)}}
+    function excludedMap() {var __pi=__P.e(6432);try{
         try {
             var c = (mapState && mapState.current) || '';
             if (!c) return true;
@@ -116,12 +116,12 @@
             if (/^town_/.test(c)) return true;
             return false;
         } catch (e) { return true; }
-    }
+    }finally{__P.x(__pi)}}
     // 這張圖的怪物池有沒有可召的 BOSS:沒有的話 forceBoss 會被一般格白白消耗,外掛看「場上沒王」
     // 又再瞬移 → 無限迴圈狂燒卷軸(踩過)。無 BOSS 池的圖一律不動作。
-    function mapHasBossPool() {
-        try { return (DB.maps[mapState.current] || []).some(function (id) { return DB.mobs[id] && DB.mobs[id].boss; }); } catch (e) { return false; }
-    }
+    function mapHasBossPool() {var __pi=__P.e(6434);try{
+        try { return (DB.maps[mapState.current] || []).some(function (id) {var __pi=__P.e(6433);try{ return DB.mobs[id] && DB.mobs[id].boss; }finally{__P.x(__pi)}}); } catch (e) { return false; }
+    }finally{__P.x(__pi)}}
     // 玩家在「迴避頭目」裡指定了要躲哪幾隻,而且場上就是那一隻 → 這一拍讓開,讓核心照常瞬移逃離。
     //   為什麼要這個:互斥條件不看「正在召喚」而是「這張圖找王功能有效」,所以在有王池的圖上它是**恆真**的
     //   → 找王開著時迴避頭目一次都不會觸發(玩家回報:設了躲黑長者、打飛龍,勾與不勾一樣會遇到)。
@@ -130,7 +130,7 @@
     //   ⚠️ 只在「玩家有指定」時讓開:沒指定＝全部都躲,那時讓開等於把找王功能自己關掉
     //     (剛召來的王下一拍就被瞬移走,卷軸燒光還打不到王)——那正是當初要互斥的原因。
     //   ⚠️ 讀 AFK_BOSSAVOID 前先確認它在:那支可以被玩家關掉,關掉就退回原本的互斥。
-    function avoidWanted() {
+    function avoidWanted() {var __pi=__P.e(6435);try{
         try {
             var A = window.AFK_BOSSAVOID;
             if (!A || typeof A.shouldAvoid !== 'function' || typeof A.picked !== 'function') return false;
@@ -142,21 +142,21 @@
             for (var i = 0; i < mobs.length; i++) if (mobs[i] && mobs[i].boss && A.shouldAvoid(mobs[i])) return true;
         } catch (e) {}
         return false;
-    }
+    }finally{__P.x(__pi)}}
 
     // 「自動找 BOSS 進行中」:核心「迴避頭目(瞬移卷軸)」以此互斥(找BOSS開著就抑制逃離,
     // 否則剛召來的王立刻被逃離瞬移走;比照 main 版核心的 _huntBoss 旗標)。
-    function huntActive() {
+    function huntActive() {var __pi=__P.e(6436);try{
         try { return huntEnabled() && !avoidWanted(); } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
     // 「這張圖的找王功能是有效的」——不含上面那個「這一拍讓開」。狀態欄要顯示的是這個:
     // 用 huntActive 的話,場上一出現要躲的王就會閃掉一格,玩家會以為功能被關掉了。
-    function huntEnabled() {
+    function huntEnabled() {var __pi=__P.e(6437);try{
         try {
             return !window.GiranCombat?.exploring() && isOn() && typeof state !== 'undefined' && state && state.running && !state.ff
                 && hasTeleportRing() && !excludedMap() && mapHasBossPool();
         } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
     window.AFK_BOSSRING = { huntActive: huntActive, huntEnabled: huntEnabled };
 
     var WAIT_SPAWN_TICKS = 100;      // 瞬移後等 BOSS 生成(10 秒),不連續空瞬移
@@ -164,9 +164,9 @@
     // 卷軸總數:用來判斷 useItem 有沒有真的把卷軸用掉。上游對「禁傳送區域」是印一行紅字後 return
     // (不消耗卷軸),外掛看場上還是沒王 → 10 秒後又試一次 → 紅字洗版。這裡不逐一列舉上游的禁區清單
     // (作者一路在加:遺忘之島→傲慢之塔→安塔瑞斯…),改用「有沒有被消耗」這個共通結果來退避。
-    function scrollCount() {
-        try { return player.inv.reduce(function (s, i) { return s + ((i && i.id === 'scroll_teleport') ? (i.cnt || 1) : 0); }, 0); } catch (e) { return -1; }
-    }
+    function scrollCount() {var __pi=__P.e(6439);try{
+        try { return player.inv.reduce(function (s, i) {var __pi=__P.e(6438);try{ return s + ((i && i.id === 'scroll_teleport') ? (i.cnt || 1) : 0); }finally{__P.x(__pi)}}, 0); } catch (e) { return -1; }
+    }finally{__P.x(__pi)}}
 
     var _waitUntil = 0;   // 瞬移後「等 BOSS 生成」期限(比照 main 的 _autoBossHuntUntil);逾時容許重試
     async function tick() {
@@ -182,7 +182,7 @@
             if (excludedMap()) return;                   // 排除地圖
             if (!mapHasBossPool()) return;               // 無 BOSS 池的圖不動作(防無限燒卷軸)
             if (state._manualTpUntil && (state.ticks || 0) < state._manualTpUntil) return;   // 手動瞬移後抑制期
-            var sc = player.inv.find(function (i) { return i && i.id === 'scroll_teleport' && (i.cnt || 1) >= 1; });
+            var sc = player.inv.find(function (i) {var __pi=__P.e(6440);try{ return i && i.id === 'scroll_teleport' && (i.cnt || 1) >= 1; }finally{__P.x(__pi)}});
             if (!sc) {
                 // 缺瞬移卷軸→比照上游「迴避頭目」自動購買一張(勾了功能=同意買;金幣不夠才作罷)
                 try {
@@ -190,7 +190,7 @@
                     if (player.gold >= cost) {
                         player.gold -= cost;
                         gainItem('scroll_teleport', 1, true, true);
-                        sc = player.inv.find(function (i) { return i && i.id === 'scroll_teleport' && (i.cnt || 1) >= 1; });
+                        sc = player.inv.find(function (i) {var __pi=__P.e(6441);try{ return i && i.id === 'scroll_teleport' && (i.cnt || 1) >= 1; }finally{__P.x(__pi)}});
                     }
                 } catch (e) {}
             }
@@ -207,4 +207,4 @@
     setInterval(tick, 1000);
 
     try { console.log('[AFK-bossring] hooks OK — 傳送控制戒指自動找 BOSS 已啟用。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

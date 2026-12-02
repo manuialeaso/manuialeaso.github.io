@@ -1,11 +1,11 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-relicevo.js — 沒有進階特效的遺物：補上 +5／+10／昇華支配／昇華支配 +5 的效果（Ping 11-13 21:36：全部做、數字稍微調強、寵物加強）
  *   設計稿：Projects claude/relic-noevo-plan.md（第二版）。效果引擎、文字、掛點都在 afk-bossrelic.js（addEvo）。
  *   主題：寵物、召喚、治療、減傷、屬性；其餘的武器走「增傷組合」、防具飾品走「補助組合」。本體（+0）不變。
  *   每項效果的數字是 [本體, +5, +10, 昇華支配, 昇華支配 +5]；0＝那一階還沒有。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14702);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'relicevo', name: '遺物進階特效（補齊）', group: '遊戲內容', desc: '原本沒有進階特效的遺物，+5／+10／昇華支配／昇華支配 +5 各加一層效果' });
   if (T && !T.enabled('relicevo')) return;
@@ -17,14 +17,14 @@
   var put = function (k, fx) { MAP[k] = { fx: fx }; };
 
   // ── 一、寵物（馴養）──
-  var PET = function (extra) {
+  var PET = function (extra) {var __pi=__P.e(14693);try{
     return [
       ['petOnly', { p: [0, 15, 20, 30, 40] }], ['petPanel', { p: [0, 10, 15, 20, 30] }],
       ['petTaken', { p: [0, 0, 20, 25, 30] }], ['petHp', { p: [0, 0, 30, 40, 50] }], ['petHeal', { t: [0, 0, 8, 8, 6], p: [0, 0, 2, 3, 4] }],
       ['petBreak', { c: [0, 0, 0, 15, 25], p: [0, 0, 0, 15, 20] }], ['petPoison', { c: [0, 0, 0, 20, 30], p: [0, 0, 0, 2, 3] }],
       ['petCast', { t: [0, 0, 0, 0, 6], p: [0, 0, 0, 0, 40] }], ['petAura', { p: [0, 0, 0, 0, 6] }], ['petRevive', { t: [0, 0, 0, 0, 15], cd: [0, 0, 0, 0, 60] }]
     ].concat(extra || []);
-  };
+  }finally{__P.x(__pi)}};
   var PETX = {
     relic_tamer_petarm: [['petTaken', { p: [0, 10, 10, 10, 10] }], ['petHp', { p: [0, 20, 20, 20, 20] }]],
     relic_imp_fang: [['petPoison', { c: [0, 10, 10, 10, 10], p: [0, 1, 1, 1, 1] }]],
@@ -48,43 +48,43 @@
     relic_beholder_gaze: [['pulse', { name: '凝視', t: [0, 0, 6, 6, 5], p: [0, 0, 30, 40, 60] }]],
     relic_giantant_antenna: [['double', { c: [0, 0, 6, 8, 10] }]]
   };
-  K.sum.forEach(function (k) {
+  K.sum.forEach(function (k) {var __pi=__P.e(14694);try{
     put(k, [['summonDmg', { p: [0, 15, 20, 30, 40] }], ['summon', { name: SNAME[k] || '影子', p: [0, 0, 30, 50, 80] }],
       ['poison', { c: [0, 0, 0, 15, 25], p: [0, 0, 0, 3, 4], k: [0, 0, 0, 3, 5] }], ['teamDmg', { p: [0, 0, 0, 0, 5] }]].concat(SUMX[k] || []));
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 三、治療（再生）──
-  K.heal.forEach(function (k) {
+  K.heal.forEach(function (k) {var __pi=__P.e(14695);try{
     if (K.info[k] === 'mp') put(k, [['mpRegen', { p: [0, 1.5, 2.5, 3, 5] }], ['healRecv', { p: [0, 0, 0, 10, 15] }], ['mpRescue', { th: [0, 0, 0, 0, 30], p: [0, 0, 0, 0, 30], cd: [0, 0, 0, 0, 60] }]]);
     else put(k, [['healRecv', { p: [0, 10, 15, 20, 30] }], ['regen', { p: [0, 1, 2, 2.5, 4] }], ['regenLow', { on: [0, 0, 0, 1, 1] }], ['overShield', { p: [0, 0, 0, 0, 12] }]]);
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 四、減傷（堅守）──
-  K.dr.forEach(function (k) {
+  K.dr.forEach(function (k) {var __pi=__P.e(14696);try{
     put(k, [['stat', { k: 'dr', label: '傷害減免', n: [0, 3, 5, 6, 8] }], [K.info[k] === 'magic' ? 'magicCut' : 'physCut', { p: [0, 0, 6, 8, 10] }],
       ['bigHitCut', { th: 20, p: [0, 0, 0, 35, 40] }], ['lowHpCut', { th: 30, p: [0, 0, 0, 0, 15] }]]);
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 五、屬性（元素）──
-  K.ele.forEach(function (k) {
+  K.ele.forEach(function (k) {var __pi=__P.e(14699);try{
     var els = String(K.info[k]).split(','), fx = [];
     if (els[0] === 'all') fx.push(['stat', { k: 'res4', label: '火、水、風、地屬性抗性各', n: [0, 6, 12, 20, 35] }]);
-    else els.forEach(function (e) { fx.push(['stat', { k: RESK[e], label: EN[e] + '屬性抗性', n: [0, 12, 25, 40, 70] }]); });
-    els.forEach(function (e) {
+    else els.forEach(function (e) {var __pi=__P.e(14697);try{ fx.push(['stat', { k: RESK[e], label: EN[e] + '屬性抗性', n: [0, 12, 25, 40, 70] }]); }finally{__P.x(__pi)}});
+    els.forEach(function (e) {var __pi=__P.e(14698);try{
       fx.push(['eleCut', { e: e, en: EN[e], p: [0, 0, 10, 15, 20] }]);
       fx.push(['eleAbsorb', { e: e, en: EN[e], c: [0, 0, 0, 15, 25], p: [0, 0, 0, 50, 60] }]);
-    });
+    }finally{__P.x(__pi)}});
     put(k, fx);
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 六、其餘：武器＝增傷組合，防具飾品＝補助組合 ──
-  K.wpn.forEach(function (k) {
+  K.wpn.forEach(function (k) {var __pi=__P.e(14700);try{
     put(k, [[K.info[k] === 'magic' ? 'magicDmg' : 'atk', { p: [0, 8, 12, 18, 25] }], ['double', { c: [0, 0, 6, 10, 15] }], ['hunt', { p: [0, 0, 0, 15, 25] }], ['ambush', { p: [0, 0, 0, 0, 100] }]]);
-  });
-  K.arm.forEach(function (k) {
+  }finally{__P.x(__pi)}});
+  K.arm.forEach(function (k) {var __pi=__P.e(14701);try{
     put(k, [['teamDmg', { p: [0, 2, 3, 4, 6] }], ['guard', { p: [0, 0, 3, 4, 6] }], ['regen', { p: [0, 0, 0, 1, 2] }], ['lowHpTeam', { p: [0, 0, 0, 0, 3] }]]);
-  });
+  }finally{__P.x(__pi)}});
 
   B.addEvo(MAP);
   W.__afkRelicEvo = { MAP: MAP, K: K };
-})();
+}finally{__P.x(__pi)}})();

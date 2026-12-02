@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-lineage-skin.js — 新增系統的介面換上遊戲原生的天堂風格（玩家 2026-10-23 指定）
  *
  * 新增的面板（至幻者、卡冊、變身收集冊、奧拉奇里亞、哈瑪大師、夢域、暗夢星迴、裂痕補給、攻城）
@@ -8,7 +8,7 @@
  * 純 CSS 覆寫，不改任何功能；最後載入，所以蓋得過各外掛自己注入的樣式。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11361);try{
   if (document.getElementById('afk-lineage-skin')) return;
   var PANEL = 'linear-gradient(120deg,rgba(255,255,255,.025),transparent 28%,rgba(0,0,0,.07) 70%,rgba(255,255,255,.015)),linear-gradient(180deg,var(--lineage-panel,#302f39) 0%,#2a2933 55%,var(--lineage-panel-deep,#24232b) 100%)';
   var ROW = 'linear-gradient(180deg,#2b2830 0%,#211f26 100%)';
@@ -113,16 +113,16 @@
     '.afk-trans-aura{opacity:.72}.afk-trans-aura .ca-ring{box-shadow:0 0 4px var(--ca-gold),inset 0 0 6px var(--ca-shadow)!important}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'afk-lineage-skin'; st.textContent = css;
-  var put = function () { (document.head || document.documentElement).appendChild(st); };
+  var put = function () {var __pi=__P.e(11359);try{ (document.head || document.documentElement).appendChild(st); }finally{__P.x(__pi)}};
   put();
   // 其他外掛的樣式是在第一次開面板時才插入，插入後把這份移回最後面，確保優先
   try {
-    var mo = new MutationObserver(function (list) {
+    var mo = new MutationObserver(function (list) {var __pi=__P.e(11360);try{
       for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
         var n = list[i].addedNodes[j]; if (n !== st && n.nodeName === 'STYLE') { if (document.head.lastElementChild !== st) document.head.appendChild(st); return; }
       }
-    });
+    }finally{__P.x(__pi)}});
     mo.observe(document.head, { childList: true });
   } catch (e) {}
   console.log('[AFK-lineage-skin] 已啟用：新增系統介面套用天堂原生風格');
-})();
+}finally{__P.x(__pi)}})();

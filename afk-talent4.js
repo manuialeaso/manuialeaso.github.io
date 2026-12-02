@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-talent4.js — 天賦「神聖衣」（Ping 2026-11-14 14:39／14:44 定案；設計稿 Projects claude/paragon5000-design.md v3）
  *
  *   開放：巔峰 1000 等。點數：巔峰 1000 等以後每 3 等 1 點，最多 334 點（2002 等拿滿）。
@@ -11,21 +11,21 @@
  *   20 種融會的內容設計稿沒有寫，這裡先訂（要 Ping 確認）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19334);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'talent4', name: '天賦「神聖衣」', group: '遊戲玩法', desc: '巔峰 1000 等開放的天賦：六系選三系，效果在變身中生效（任何變身卡都算）' });
   if (T && !T.enabled('talent4')) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(19275);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var N = function (x) { return Number(x) || 0; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = function (s) {var __pi=__P.e(19277);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19276);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var G = function () { return W.LineageGrowth; };
   var C = function () { return W.AFK_CARD_COMBAT; };
   var now = function () { return Date.now(); };
   var OPEN_LV = 1000, PER = 3, MAXPTS = 334;   // Ping 11-15 02:15：2000 → 1000 等開放
-  var pLv = function (p) { try { var g = G() && G().read(p); return g && g.paragon ? N(g.paragon.level) : 0; } catch (e) { return 0; } };
-  var opened = function (p) { return !!(p && !p.classicMode && N(p.rebirth) >= 1 && pLv(p) >= OPEN_LV); };
-  var morphed = function (p) { return !!(p && p.buffs && N(p.buffs.poly) > 0 && p.poly); };
-  var rule = function (p) { try { var c = C(), row = c && c.active && c.active(p); return row && c.ruleFor ? c.ruleFor(row, p) : null; } catch (e) { return null; } };
+  var pLv = function (p) {var __pi=__P.e(19278);try{ try { var g = G() && G().read(p); return g && g.paragon ? N(g.paragon.level) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var opened = function (p) {var __pi=__P.e(19279);try{ return !!(p && !p.classicMode && N(p.rebirth) >= 1 && pLv(p) >= OPEN_LV); }finally{__P.x(__pi)}};
+  var morphed = function (p) {var __pi=__P.e(19280);try{ return !!(p && p.buffs && N(p.buffs.poly) > 0 && p.poly); }finally{__P.x(__pi)}};
+  var rule = function (p) {var __pi=__P.e(19281);try{ try { var c = C(), row = c && c.active && c.active(p); return row && c.ruleFor ? c.ruleFor(row, p) : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
 
   // ── 樹的資料 ──
   var SEC = [['A', 5, 2], ['B', 5, 2], ['N1', 5, 5], ['N2', 5, 5], ['N3', 3, 6], ['K', 1, 15]];
@@ -71,16 +71,16 @@
     'starguard+avatar+phantom': ['不壞之身', '受到的傷害 −8%', { dr: 8 }],
     'divine+avatar+phantom': ['神化', '造成的傷害 +8%', { dmg: 8 }]
   };
-  var comboKey = function (o) { return o.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }).join('+'); };
+  var comboKey = function (o) {var __pi=__P.e(19283);try{ return o.slice().sort(function (a, b) {var __pi=__P.e(19282);try{ return ORDER.indexOf(a) - ORDER.indexOf(b); }finally{__P.x(__pi)}}).join('+'); }finally{__P.x(__pi)}};
 
   // ── 規則（同極意、匣之）──
-  var parse = function (id) { var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; };
+  var parse = function (id) {var __pi=__P.e(19284);try{ var m = /^(\w+)\.(A|B|N1|N2|N3|K)\.(\d)$/.exec(id || ''); if (!m || !DIRS[m[1]]) return null; var s = SEC.filter(function (x) { return x[0] === m[2]; })[0]; if (+m[3] < 1 || +m[3] > s[1]) return null; return { d: m[1], s: m[2], i: +m[3], cost: s[2] }; }finally{__P.x(__pi)}};
   var fresh = function () { return { o: [], n: [], j: -1 }; };
-  var data = function (p) { p = p || P(); if (!p) return null; var t = p.afkTal4; if (!t || typeof t !== 'object' || !Array.isArray(t.o) || !Array.isArray(t.n)) t = p.afkTal4 = fresh(); if (t.j == null) t.j = -1; return t; };
-  var complete = function (t, d, s) { var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; };
-  var spent = function (t) { var s = 0; t.n.forEach(function (id) { var x = parse(id); s += x ? x.cost : 0; }); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; };
-  var earned = function (p) { return opened(p) ? Math.max(0, Math.min(MAXPTS, Math.floor((pLv(p) - OPEN_LV) / PER))) : 0; };
-  var canAdd = function (t, id) {
+  var data = function (p) {var __pi=__P.e(19285);try{ p = p || P(); if (!p) return null; var t = p.afkTal4; if (!t || typeof t !== 'object' || !Array.isArray(t.o) || !Array.isArray(t.n)) t = p.afkTal4 = fresh(); if (t.j == null) t.j = -1; return t; }finally{__P.x(__pi)}};
+  var complete = function (t, d, s) {var __pi=__P.e(19286);try{ var n = SEC.filter(function (x) { return x[0] === s; })[0][1]; for (var i = 1; i <= n; i++) if (t.n.indexOf(d + '.' + s + '.' + i) < 0) return false; return true; }finally{__P.x(__pi)}};
+  var spent = function (t) {var __pi=__P.e(19288);try{ var s = 0; t.n.forEach(function (id) {var __pi=__P.e(19287);try{ var x = parse(id); s += x ? x.cost : 0; }finally{__P.x(__pi)}}); for (var k = 0; k <= t.j; k++) s += STAR_COST[k]; return s; }finally{__P.x(__pi)}};
+  var earned = function (p) {var __pi=__P.e(19289);try{ return opened(p) ? Math.max(0, Math.min(MAXPTS, Math.floor((pLv(p) - OPEN_LV) / PER))) : 0; }finally{__P.x(__pi)}};
+  var canAdd = function (t, id) {var __pi=__P.e(19290);try{
     var x = parse(id); if (!x || t.n.indexOf(id) >= 0) return false;
     var pos = t.o.indexOf(x.d);
     if (pos < 0) { if (t.o.length >= 3 || (t.o.length && !complete(t, t.o[t.o.length - 1], 'K'))) return false; }
@@ -88,51 +88,51 @@
     if (x.i > 1 && t.n.indexOf(x.d + '.' + x.s + '.' + (x.i - 1)) < 0) return false;
     var pre = { N1: ['A'], N2: ['B'], N3: ['A', 'B', 'N1', 'N2'], K: ['N3'] }[x.s] || [];
     return pre.every(function (s) { return complete(t, x.d, s); });
-  };
-  var allK = function (t) { return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); };
-  var nodeEff = function (id) { var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; };
+  }finally{__P.x(__pi)}};
+  var allK = function (t) {var __pi=__P.e(19291);try{ return t.o.length === 3 && t.o.every(function (d) { return complete(t, d, 'K'); }); }finally{__P.x(__pi)}};
+  var nodeEff = function (id) {var __pi=__P.e(19292);try{ var x = parse(id); if (!x) return {}; var def = DIRS[x.d][x.s]; if (Array.isArray(def)) return def[x.i - 1] || {}; return def; }finally{__P.x(__pi)}};
   var sig = '', cache = {};
-  var effAll = function (p) {
+  var effAll = function (p) {var __pi=__P.e(19294);try{
     var t = data(p); if (!t || !t.n.length) return {};
     var s = t.n.join(',') + '|' + t.j + '|' + t.o.join(','); if (s === sig) return cache;
-    var e = {}; t.n.forEach(function (id) { var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; });
+    var e = {}; t.n.forEach(function (id) {var __pi=__P.e(19293);try{ var v = nodeEff(id); for (var k in v) e[k] = (e[k] || 0) + v[k]; }finally{__P.x(__pi)}});
     if (t.j >= 0 && allK(t)) { var c = COMBO[comboKey(t.o)]; if (c) { var m = STAR_MULT[t.j] * (typeof window.__afkFusionMult === 'function' ? (Number(window.__afkFusionMult()) || 1) : 1);   /* 12-02 巔峰頂點・萬象 */ for (var k2 in c[2]) e[k2] = (e[k2] || 0) + c[2][k2] * m; } }
     sig = s; cache = e; return e;
-  };
+  }finally{__P.x(__pi)}};
   // 實際生效：開放、你自己、變身中
-  var eff = function (p) { p = p || P(); if (!p || p !== P() || !opened(p) || !morphed(p)) return {}; return effAll(p); };
+  var eff = function (p) {var __pi=__P.e(19295);try{ p = p || P(); if (!p || p !== P() || !opened(p) || !morphed(p)) return {}; return effAll(p); }finally{__P.x(__pi)}};
   var E = function (k, p) { return N(eff(p)[k]); };
 
   // ── 操作 ──
-  var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} };
-  var addNode = function (id) {
+  var save = function () {var __pi=__P.e(19296);try{ try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {} }finally{__P.x(__pi)}};
+  var addNode = function (id) {var __pi=__P.e(19297);try{
     var p = P(), t = data(p); if (!p || !t) throw Error('沒有角色'); if (!opened(p)) throw Error('巔峰 1000 等開放');
     var x = parse(id); if (!x || !canAdd(t, id)) throw Error('還沒滿足前置節點'); if (spent(t) + x.cost > earned(p)) throw Error('神聖衣點數不夠');
     if (t.o.indexOf(x.d) < 0) t.o.push(x.d); t.n.push(id); sig = ''; save();
-  };
-  var starUp = function () { var p = P(), t = data(p); if (!allK(t)) throw Error('三系的核心都點了才能點融會'); if (t.j >= 3) throw Error('融會已經 ★3'); var c = STAR_COST[t.j + 1]; if (spent(t) + c > earned(p)) throw Error('神聖衣點數不夠（需要 ' + c + ' 點）'); t.j++; sig = ''; save(); };
-  var wash = function () { var p = P(), t = data(p); if (!t.n.length && t.j < 0) throw Error('神聖衣還沒有配點'); var g = G(); if (!g) throw Error('目前不能洗點'); return g.transaction('神聖衣洗點', function () { g.spendBlood(g.WASH || 50000); p.afkTal4 = fresh(); sig = ''; }); };
+  }finally{__P.x(__pi)}};
+  var starUp = function () {var __pi=__P.e(19298);try{ var p = P(), t = data(p); if (!allK(t)) throw Error('三系的核心都點了才能點融會'); if (t.j >= 3) throw Error('融會已經 ★3'); var c = STAR_COST[t.j + 1]; if (spent(t) + c > earned(p)) throw Error('神聖衣點數不夠（需要 ' + c + ' 點）'); t.j++; sig = ''; save(); }finally{__P.x(__pi)}};
+  var wash = function () {var __pi=__P.e(19300);try{ var p = P(), t = data(p); if (!t.n.length && t.j < 0) throw Error('神聖衣還沒有配點'); var g = G(); if (!g) throw Error('目前不能洗點'); return g.transaction('神聖衣洗點', function () {var __pi=__P.e(19299);try{ g.spendBlood(g.WASH || 50000); p.afkTal4 = fresh(); sig = ''; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // ── 畫面（跟匣之一樣用星圖；圖示先借匣之的）──
-  var fmtEff = function (e) { return Object.keys(e).map(function (k) { var L = LABEL[k]; if (!L) return ''; return L[0] + ' ' + (L[2] ? '−' : '+') + (Math.round(e[k] * 100) / 100) + L[1]; }).filter(Boolean).join('、'); };
-  var nodeText = function (id) { var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); };
+  var fmtEff = function (e) {var __pi=__P.e(19302);try{ return Object.keys(e).map(function (k) {var __pi=__P.e(19301);try{ var L = LABEL[k]; if (!L) return ''; return L[0] + ' ' + (L[2] ? '−' : '+') + (Math.round(e[k] * 100) / 100) + L[1]; }finally{__P.x(__pi)}}).filter(Boolean).join('、'); }finally{__P.x(__pi)}};
+  var nodeText = function (id) {var __pi=__P.e(19303);try{ var x = parse(id); if (!x) return ''; if (x.s === 'K') return DIRS[x.d].kName + '：' + DIRS[x.d].kText; return fmtEff(nodeEff(id)); }finally{__P.x(__pi)}};
   var view = { dir: 'holyarmor' };
   var T4IMG = { holyarmor: 'armor', holystrike: 'strike', starguard: 'guard', divine: 'might', avatar: 'avatar', phantom: 'phantom' };
-  var ICON = function (d) { return 'assets/ui/growth-v5/tal4/tal4_icon_' + T4IMG[d] + '.webp'; };
-  var BGI = function (d) { return 'assets/ui/growth-v5/tal4/tal4_bg_' + T4IMG[d] + '.webp'; };
-  var xState = function (t, pts, used, op, id) { var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; };
-  var xReason = function (st) { return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; };
-  var xInspect = function (id) {
+  var ICON = function (d) {var __pi=__P.e(19304);try{ return 'assets/ui/growth-v5/tal4/tal4_icon_' + T4IMG[d] + '.webp'; }finally{__P.x(__pi)}};
+  var BGI = function (d) {var __pi=__P.e(19305);try{ return 'assets/ui/growth-v5/tal4/tal4_bg_' + T4IMG[d] + '.webp'; }finally{__P.x(__pi)}};
+  var xState = function (t, pts, used, op, id) {var __pi=__P.e(19306);try{ var x = parse(id); if (!x) return 'locked'; if (t.n.indexOf(id) >= 0) return 'lit'; return op && canAdd(t, id) && used + x.cost <= pts ? 'available' : 'locked'; }finally{__P.x(__pi)}};
+  var xReason = function (st) {var __pi=__P.e(19307);try{ return st === 'lit' ? '已點亮' : st === 'available' ? '可點亮 · 點擊圓點配置' : '需先完成前置節點，或點數不夠；每系完成核心後才能選下一系（最多三系）。'; }finally{__P.x(__pi)}};
+  var xInspect = function (id) {var __pi=__P.e(19308);try{
     var p = P(), t = data(p); if (!p || !t) return ''; var x = parse(id); if (!x) return ''; var D = DIRS[x.d], st = xState(t, earned(p), spent(t), opened(p), id);
     return '<span class="growth-eyebrow">' + D.name + ' · ' + (x.s === 'K' ? '核心' : x.s + ' · ' + x.i) + '</span><div class="growth-insignia" style="--branch:' + D.color + '"><span class="growth-emblem" style="background-image:url(' + ICON(x.d) + ')"></span></div><h3>' + D.name + ' · ' + (x.s === 'K' ? '核心 K' : x.s + ' 節點 ' + x.i) + '</h3><p class="growth-effect">' + esc(nodeText(id)) + '</p><div class="growth-detail-cost"><span>點亮消耗</span><b>' + x.cost + ' 點</b></div><p class="growth-state ' + st + '">' + xReason(st) + '</p><div class="growth-inspect-rule">A／B 每顆 2 點、N1／N2 每顆 5 點<br>N3 每顆 6 點、核心 15 點<br>A → N1 · B → N2<br>四組全滿 → N3 → 核心<br>每系 103 點 · 三系核心後點融會<br>效果在變身中有效（任何變身卡）</div>';
-  };
-  var xTree = function (t, pts, used, op) {
+  }finally{__P.x(__pi)}};
+  var xTree = function (t, pts, used, op) {var __pi=__P.e(19312);try{
     var V = W.LineageGrowthViews; if (!V || !V.constellation) return '';
-    return V.constellation({ cmd: 'ext:t4|', dirs: ORDER.map(function (d) { return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: ICON(d), bg: BGI(d) }; }), dir: view.dir, order: t.o,
-      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) { return xState(t, pts, used, op, id); }, desc: nodeText, inspect: xInspect, selected: view.sel,
-      coreLabel: function (d) { return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; } });
-  };
-  var render = function () {
+    return V.constellation({ cmd: 'ext:t4|', dirs: ORDER.map(function (d) {var __pi=__P.e(19309);try{ return { k: d, name: DIRS[d].name, sub: DIRS[d].sub, color: DIRS[d].color, icon: ICON(d), bg: BGI(d) }; }finally{__P.x(__pi)}}), dir: view.dir, order: t.o,
+      costs: { A: SEC[0][2], B: SEC[1][2], N1: SEC[2][2], N2: SEC[3][2], N3: SEC[4][2], K: SEC[5][2] }, state: function (id) {var __pi=__P.e(19310);try{ return xState(t, pts, used, op, id); }finally{__P.x(__pi)}}, desc: nodeText, inspect: xInspect, selected: view.sel,
+      coreLabel: function (d) {var __pi=__P.e(19311);try{ return DIRS[d].kName + ' · 核心 ' + SEC[5][2] + ' 點'; }finally{__P.x(__pi)}} });
+  }finally{__P.x(__pi)}};
+  var render = function () {var __pi=__P.e(19313);try{
     var p = P(), t = data(p); if (!p || !t) return '';
     var op = opened(p), pts = earned(p), used = spent(t);
     var h = '<div class="growth-heading"><div><span class="growth-eyebrow">HOLY CLOTH</span><h3>神聖衣</h3></div><div class="growth-balance"><b>' + Math.max(0, pts - used) + '</b><span>可用神聖衣點<small>已配置 ' + used + ' / ' + pts + '（最多 ' + MAXPTS + '）</small></span></div></div>';
@@ -144,15 +144,15 @@
     else { h += '<small>' + esc(ck[1]) + '</small><small>倍率：☆ ×1、★1 ×1.2、★2 ×1.5、★3 ×2；目前 ' + (t.j >= 0 ? '×' + STAR_MULT[t.j] : '未點') + '</small>'; var nx = t.j + 1, c2 = allK(t) && nx <= 3 && used + STAR_COST[nx] <= pts; if (nx <= 3) h += '<button type="button" class="growth-primary" data-growth="ext:t4|star|1" ' + (c2 ? '' : 'disabled') + '>' + (nx === 0 ? '點亮融會（3 點）' : '升到 ★' + nx + '（' + STAR_COST[nx] + ' 點）') + '</button>'; }
     h += '</div><div class="growth-bottom"><p class="growth-note">神聖衣的點數來自巔峰 1000 等以後的等級，跟極意、匣之分開配點、分開洗點。</p><div class="growth-actions"><button type="button" class="growth-primary" data-growth="ext:t4|wash|1">洗點（50,000 血龍鑽）</button></div></div>';
     return h;
-  };
-  var click = function (cmd, arg) { if (cmd === 'dir') { view.dir = arg; view.sel = arg + '.A.1'; return; } if (cmd === 'node') { view.sel = arg; var p0 = P(), t0 = data(p0); if (xState(t0, earned(p0), spent(t0), opened(p0), arg) === 'available') addNode(arg); return; } if (cmd === 'star') { starUp(); return; } if (cmd === 'wash') { if (!confirm('花 50,000 血龍鑽洗掉神聖衣目前的全部點數？\n點數會全部退還，讓你重新配一次。')) return; return wash(); } };
+  }finally{__P.x(__pi)}};
+  var click = function (cmd, arg) {var __pi=__P.e(19314);try{ if (cmd === 'dir') { view.dir = arg; view.sel = arg + '.A.1'; return; } if (cmd === 'node') { view.sel = arg; var p0 = P(), t0 = data(p0); if (xState(t0, earned(p0), spent(t0), opened(p0), arg) === 'available') addNode(arg); return; } if (cmd === 'star') { starUp(); return; } if (cmd === 'wash') { if (!confirm('花 50,000 血龍鑽洗掉神聖衣目前的全部點數？\n點數會全部退還，讓你重新配一次。')) return; return wash(); } }finally{__P.x(__pi)}};
   (W.LineageGrowthExtraTabs = W.LineageGrowthExtraTabs || {}).t4 = { name: '神聖衣', order: 3, visible: function () { return opened(P()); }, view: render, click: click, inspect: xInspect };
 
   // ════════ 效果 ════════
   // 六項能力、抗性、爆擊、爆擊傷害、HP、攻速（重算之後加上去，做法同匣之）
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(19317);try{
       var r = oRe.apply(this, arguments);
       try {
         var p = P(); if (!p || !p.d) return r; var e = eff(p); if (!Object.keys(e).length) return r;
@@ -161,38 +161,38 @@
         var res = N(e.res) + N(R.resist) * (N(e.cardBase) + N(e.cRes) + N(e.cDef) + all) / 100;
         var cr = N(e.crit) + N(R.crit) * (N(e.cCrit) + N(e.cAtk) + all) / 100;
         var cd = N(e.critDmg) + N(R.critDamage) * (N(e.cCd) + N(e.cAtk) + all) / 100;
-        if (st) ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) { if (typeof p.d[k] === 'number') p.d[k] += Math.round(st); });
-        if (res) ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + Math.round(res); });
+        if (st) ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) {var __pi=__P.e(19315);try{ if (typeof p.d[k] === 'number') p.d[k] += Math.round(st); }finally{__P.x(__pi)}});
+        if (res) ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) {var __pi=__P.e(19316);try{ p.d[k] = (p.d[k] || 0) + Math.round(res); }finally{__P.x(__pi)}});
         if (cr) ['meleeCrit', 'rangedCrit', 'magicCrit'].forEach(function (k) { p.d[k] = N(p.d[k]) + cr; });
         if (cd) ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'].forEach(function (k) { p.d[k] = N(p.d[k]) + cd; });
         if (e.morphHp) p.mhp = Math.floor(N(p.mhp) * (1 + e.morphHp / 100));
         if (e.atkSpd) p.d.atkSpdPct = N(p.d.atkSpdPct) + e.atkSpd;
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 最終減傷（afk-arts 讀 AFK_CARD_COMBAT.finalDR）
-  var hookFinalDR = function () {
+  var hookFinalDR = function () {var __pi=__P.e(19319);try{
     var c = C(); if (!c || typeof c.finalDR !== 'function' || c.__afkT4) return; var o = c.finalDR;
-    c.finalDR = function (actor) { var v = N(o.apply(this, arguments)); try { if (actor === P()) { var e = eff(actor); if (Object.keys(e).length) { var R = rule(actor) || {}; v += N(e.finalDR) + N(R.finalDR) * (N(e.cFdr) + N(e.cDef) + N(e.cAll)) / 100; } } } catch (er) {} return v; };
+    c.finalDR = function (actor) {var __pi=__P.e(19318);try{ var v = N(o.apply(this, arguments)); try { if (actor === P()) { var e = eff(actor); if (Object.keys(e).length) { var R = rule(actor) || {}; v += N(e.finalDR) + N(R.finalDR) * (N(e.cFdr) + N(e.cDef) + N(e.cAll)) / 100; } } } catch (er) {} return v; }finally{__P.x(__pi)}};
     c.__afkT4 = true;
-  };
+  }finally{__P.x(__pi)}};
   hookFinalDR(); W.addEventListener('load', hookFinalDR);
   // 真實傷害、真實減傷（總上限 30%）
-  var hookPct = function () {
+  var hookPct = function () {var __pi=__P.e(19321);try{
     var g = G(); if (!g || g.__afkT4Pct) return; var o = g.pct;
-    g.pct = function (p, k) { var v = o.apply(this, arguments); try { if ((k === 'trueDamage' || k === 'trueDefense') && p && p === P()) { var add = k === 'trueDamage' ? E('trueDmg', p) : E('trueDef', p); if (add) v = Math.min(30, N(v) + add); } } catch (e) {} return v; };
+    g.pct = function (p, k) {var __pi=__P.e(19320);try{ var v = o.apply(this, arguments); try { if ((k === 'trueDamage' || k === 'trueDefense') && p && p === P()) { var add = k === 'trueDamage' ? E('trueDmg', p) : E('trueDef', p); if (add) v = Math.min(30, N(v) + add); } } catch (e) {} return v; }finally{__P.x(__pi)}};
     g.__afkT4Pct = true;
-  };
+  }finally{__P.x(__pi)}};
   hookPct(); W.addEventListener('load', hookPct);
 
-  var st = function (p) { return p._afkT4s || (p._afkT4s = { guardAt: 0, guardUntil: 0, burstAt: 0, burstUntil: 0, phantomAt: 0, invulnUntil: 0, was: false }); };
-  var finalMob = function (m) { return !!(m && (m._afkFinal || m._afkApostle)); };
+  var st = function (p) {var __pi=__P.e(19322);try{ return p._afkT4s || (p._afkT4s = { guardAt: 0, guardUntil: 0, burstAt: 0, burstUntil: 0, phantomAt: 0, invulnUntil: 0, was: false }); }finally{__P.x(__pi)}};
+  var finalMob = function (m) {var __pi=__P.e(19323);try{ return !!(m && (m._afkFinal || m._afkApostle)); }finally{__P.x(__pi)}};
   // 造成的傷害
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(19325);try{
     var c = C(); if (!c || typeof c.damage !== 'function' || c.__afkT4Dmg) return;
     var o = c.damage;
-    c.damage = function (actor, target, amount, opt) {
+    c.damage = function (actor, target, amount, opt) {var __pi=__P.e(19324);try{
       var r = o.apply(this, arguments);
       try {
         var p = P(); if (!(r > 0) || !p || actor !== p || !target) return r; var e = eff(p); if (!Object.keys(e).length) return r;
@@ -204,14 +204,14 @@
         if (R && N(R.mult) > 1 && amount > 0 && r >= amount * N(R.mult) * .95) r = Math.floor(r * (1 + cm / 100));
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     c.__afkT4Dmg = true;
-  };
+  }finally{__P.x(__pi)}};
   hookDamage(); W.addEventListener('load', hookDamage);
   // 爆擊：對最終頭目的爆擊傷害、聖擊 K
-  var hookEvent = function () {
+  var hookEvent = function () {var __pi=__P.e(19327);try{
     var g = G(); if (!g || g.__afkT4Ev) return; var o = g.event;
-    g.event = function (name, c2) {
+    g.event = function (name, c2) {var __pi=__P.e(19326);try{
       var r = o.apply(this, arguments);
       try {
         var p = P(); if (!p || !c2 || c2.actor !== p) return r; var e = eff(p); if (!Object.keys(e).length) return r; var t = c2.target;
@@ -219,21 +219,21 @@
         if (name === 'afterHit' && t && c2.critical && e.strikeK && Math.random() < .2 && g.secondaryHit && t.curHp > 0 && !t._dead) g.secondaryHit(p, t, N(c2.actualDamage || c2.damage), 'phys');
       } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     g.__afkT4Ev = true;
-  };
+  }finally{__P.x(__pi)}};
   hookEvent(); W.addEventListener('load', hookEvent);
   // 受到的傷害
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(19328);try{
     var p = P(); if (!p || ent !== p) return 1; var e = eff(p); if (!Object.keys(e).length) return 1;
     var cut = N(e.dr); if (mob && mob.boss) cut += N(e.bossDef); if (finalMob(mob)) cut += N(e.finalBossDef);
     return Math.max(0, 1 - cut / 100);
-  });
-  var oCritT4 = W.__afkEnemyCritDef; W.__afkEnemyCritDef = function (ent) { var v = typeof oCritT4 === 'function' ? N(oCritT4(ent)) : 0; try { if (ent === P()) v += E('critDef', ent); } catch (e) {} return v; };
-  var oHvT4 = W.__afkEnemyHeavyDef; W.__afkEnemyHeavyDef = function (ent) { var v = typeof oHvT4 === 'function' ? N(oHvT4(ent)) : 0; try { if (ent === P()) v += E('heavyDef', ent); } catch (e) {} return v; };
-  var hookTaken = function () {
+  }finally{__P.x(__pi)}});
+  var oCritT4 = W.__afkEnemyCritDef; W.__afkEnemyCritDef = function (ent) {var __pi=__P.e(19329);try{ var v = typeof oCritT4 === 'function' ? N(oCritT4(ent)) : 0; try { if (ent === P()) v += E('critDef', ent); } catch (e) {} return v; }finally{__P.x(__pi)}};
+  var oHvT4 = W.__afkEnemyHeavyDef; W.__afkEnemyHeavyDef = function (ent) {var __pi=__P.e(19330);try{ var v = typeof oHvT4 === 'function' ? N(oHvT4(ent)) : 0; try { if (ent === P()) v += E('heavyDef', ent); } catch (e) {} return v; }finally{__P.x(__pi)}};
+  var hookTaken = function () {var __pi=__P.e(19332);try{
     var o = W.__afkTaken; if (typeof o !== 'function' || W.__afkT4Taken) return; W.__afkT4Taken = true;
-    W.__afkTaken = function (ent) {
+    W.__afkTaken = function (ent) {var __pi=__P.e(19331);try{
       var v = o.apply(this, arguments);
       try {
         var p = P(); if (!(v > 0) || ent !== p) return v; var S = st(p);
@@ -245,18 +245,18 @@
         }
       } catch (er) {}
       return v;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookTaken(); W.addEventListener('load', hookTaken);
   // 每 0.5 秒：變身開始（化身 K）、變身結束（幻體 K）
-  setInterval(function () {
+  setInterval(function () {var __pi=__P.e(19333);try{
     try {
       var p = P(); if (!p || p.dead || !opened(p)) return; var S = st(p), m = morphed(p), e = effAll(p);
       if (m && !S.was && e.morphBurst && now() >= S.burstAt) { S.burstAt = now() + 60000; S.burstUntil = now() + 10000; }
       if (!m && S.was && e.phantomK && now() >= S.phantomAt) { S.phantomAt = now() + 90000; S.invulnUntil = now() + 3000; try { logCombat('<span class="font-bold" style="color:#7fe0c4">【幻體】</span>變身解除，3 秒內無敵。', 'heal'); } catch (er) {} }
       if (m !== S.was) { S.was = m; try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (er) {} }
     } catch (er) {}
-  }, 500);
+  }finally{__P.x(__pi)}}, 500);
 
   W.LineageTalent4 = { DIRS: DIRS, COMBO: COMBO, data: data, eff: eff, effAll: effAll, spent: spent, earned: earned, opened: opened, morphed: morphed, canAdd: canAdd, addNode: addNode, starUp: starUp, wash: wash, comboKey: comboKey, nodeText: nodeText, MAXPTS: MAXPTS };
-})();
+}finally{__P.x(__pi)}})();

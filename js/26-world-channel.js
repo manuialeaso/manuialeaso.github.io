@@ -1,16 +1,16 @@
-// ========== 🌐 v3.6.50 世界頻道問答系統 ==========
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ========== 🌐 v3.6.50 世界頻道問答系統 ==========
 //   ・玩家在世界頻道輸入列發問 → 隨機 1~3 名「線上玩家 NPC」回覆：可能認真回答、可能只是路過嘲笑。
 //   ・答案盡量取自真實遊戲資料（DB.maps 出怪等級／DB.items 職業可用裝備／MASTERY_DATA 精通），不寫死攻略文字。
 //   ・NPC 名字可點 → 嘲諷（依性向判定記仇並可能野外追殺）／感謝（好感回覆）／私訊（1 對 1 對話）。
 //   ⚠️ 線上名冊仍是即時資料；最近私訊的 20 位 NPC 與對話摘要會寫進角色存檔，供「社交＞私訊」再次聯絡。
 
-function _wcPick(list) { return (list && list.length) ? list[Math.floor(Math.random() * list.length)] : ''; }
-function _wcEsc(s) {
+function _wcPick(list) {var __pi=__P.e(2684);try{ return (list && list.length) ? list[Math.floor(Math.random() * list.length)] : ''; }finally{__P.x(__pi)}}
+function _wcEsc(s) {var __pi=__P.e(2685);try{
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-function _wcMakeName() {
+}finally{__P.x(__pi)}}
+function _wcMakeName() {var __pi=__P.e(2686);try{
     return (typeof pvpRandomName === 'function') ? pvpRandomName() : ('玩家' + Math.floor(Math.random() * 100000));
-}
+}finally{__P.x(__pi)}}
 
 // ---- NPC 名冊（記憶體·每位有人格、職業與固定性向）----
 const WC_PERSONAS = ['helpful', 'veteran', 'sarcastic', 'newbie', 'trader'];
@@ -25,7 +25,7 @@ let _wcPrivateActiveId = null;               // 目前開啟私訊的 NPC
 let _wcPrivatePendingIds = Object.create(null); // 正在等待模型回覆的 NPC
 const WC_RECENT_CHAT_LIMIT = 60;
 
-function _wcSpawnNpc() {
+function _wcSpawnNpc() {var __pi=__P.e(2687);try{
     let clsKeys = (typeof CLAN_CLASS_NAMES === 'object' && CLAN_CLASS_NAMES) ? Object.keys(CLAN_CLASS_NAMES) : ['knight'];
     let id = 'wc' + (++_wcNpcSeq);
     let alignmentValue = (typeof pvpRandomAlignment === 'function')
@@ -79,43 +79,43 @@ function _wcSpawnNpc() {
         delete _wcNpcs[removeId];
     }
     return id;
-}
-function _wcAlignmentValue(v) {
+}finally{__P.x(__pi)}}
+function _wcAlignmentValue(v) {var __pi=__P.e(2688);try{
     return (typeof pvpClampAlignment === 'function')
         ? pvpClampAlignment(v)
         : Math.max(-32767, Math.min(32767, Math.round(Number(v) || 0)));
-}
-function _wcNameStyle(v) {
+}finally{__P.x(__pi)}}
+function _wcNameStyle(v) {var __pi=__P.e(2689);try{
     v = _wcAlignmentValue(v);
     if (typeof pvpNameStyleByValue === 'function') return pvpNameStyleByValue(v);
     let color = (typeof pvpAlignmentColor === 'function')
         ? pvpAlignmentColor(v)
         : (v >= 1000 ? '#3b82f6' : (v <= -1000 ? '#ff4d4d' : '#ffffff'));
     return `color:${color}!important;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000!important;`;
-}
-function _wcStaticNameHtml(name, alignmentValue) {
+}finally{__P.x(__pi)}}
+function _wcStaticNameHtml(name, alignmentValue) {var __pi=__P.e(2690);try{
     if (typeof pvpNameHtml === 'function') return pvpNameHtml(name, _wcAlignmentValue(alignmentValue), 'wc-player-name');
     return `<span class="wc-player-name" style="${_wcNameStyle(alignmentValue)}">${_wcEsc(name)}</span>`;
-}
-function _wcNameHtml(id) {
+}finally{__P.x(__pi)}}
+function _wcNameHtml(id) {var __pi=__P.e(2691);try{
     let n = _wcNpcs[id];
     if (!n) return '<span class="wc-name">???</span>';
     return `<span class="wc-player-name wc-name" data-wc-npc-id="${id}" style="${_wcNameStyle(n.alignmentValue)}" onclick="worldChannelNpcMenu('${id}', event)" title="點擊：嘲諷、感謝或私訊">${_wcEsc(n.name)}</span>`;
-}
+}finally{__P.x(__pi)}}
 
-function _wcRemoveNpcMessages(id) {
+function _wcRemoveNpcMessages(id) {var __pi=__P.e(2693);try{
     try {
         let el = document.getElementById('world-log');
         if (!el || !id) return;
         let clickNeedle = `worldChannelNpcMenu('${id}'`;
         let dataNeedle = `data-wc-npc-id="${id}"`;
-        Array.from(el.children || []).forEach(row => {
+        Array.from(el.children || []).forEach(row => {var __pi=__P.e(2692);try{
             let html = row && row.innerHTML ? row.innerHTML : '';
             if (html.indexOf(clickNeedle) >= 0 || html.indexOf(dataNeedle) >= 0) row.remove();
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {}
-}
-function _wcTauntChaseChance(npc) {
+}finally{__P.x(__pi)}}
+function _wcTauntChaseChance(npc) {var __pi=__P.e(2694);try{
     let align = _wcAlignmentValue(npc && npc.alignmentValue);
     if (typeof pvpAlignmentKind === 'function') {
         let kind = pvpAlignmentKind(align);
@@ -126,13 +126,13 @@ function _wcTauntChaseChance(npc) {
     if (align <= -1000) return 1;
     if (align >= 1000) return 0.2;
     return 0.5;
-}
-function _wcBlockedNotice() { logWorld('<span class="wc-sys">你已被對方封鎖。</span>'); }
+}finally{__P.x(__pi)}}
+function _wcBlockedNotice() {var __pi=__P.e(2695);try{ logWorld('<span class="wc-sys">你已被對方封鎖。</span>'); }finally{__P.x(__pi)}}
 
 // ================= 📚 依真實遊戲資料產生答案 =================
 // ---- 地圖等級索引：掃 DB.maps 出怪池算「中位等級」，供練功地點推薦 ----
 let _wcMapIndex = null;
-function _wcBuildMapIndex() {
+function _wcBuildMapIndex() {var __pi=__P.e(2696);try{
     if (_wcMapIndex) return _wcMapIndex;
     let nameOf = Object.create(null);
     try {
@@ -151,8 +151,8 @@ function _wcBuildMapIndex() {
     } catch (e) {}
     _wcMapIndex = out;
     return out;
-}
-function _wcSpotsForLevel(lv) {
+}finally{__P.x(__pi)}}
+function _wcSpotsForLevel(lv) {var __pi=__P.e(2697);try{
     // 只推薦地圖選單找得到的（隱藏圖不劇透）；⚠️ 傲慢之塔各樓層要逐層攀爬解鎖，不能當成「直接去掛」的練功點
     let idx = _wcBuildMapIndex().filter(m => m.listed && !/^pride_/.test(m.key));
     // 練功甜蜜點：怪物中位等級落在「玩家等級 −6 ~ +6」；不足就放寬到最接近者
@@ -160,9 +160,9 @@ function _wcSpotsForLevel(lv) {
     if (near.length < 2) near = idx.slice().sort((a, b) => Math.abs(a.lv - lv) - Math.abs(b.lv - lv)).slice(0, 4);
     near.sort((a, b) => Math.abs(a.lv - lv) - Math.abs(b.lv - lv));
     return near.slice(0, 3);
-}
+}finally{__P.x(__pi)}}
 // ---- 職業可用裝備推薦：掃 DB.items 取該職業可裝備、非遺物/非傳說的高價位品 ----
-function _wcGearFor(cls, slotWanted) {
+function _wcGearFor(cls, slotWanted) {var __pi=__P.e(2698);try{
     let out = [];
     try {
         for (let id in DB.items) {
@@ -177,36 +177,36 @@ function _wcGearFor(cls, slotWanted) {
     } catch (e) {}
     out.sort((a, b) => b.p - a.p);
     return out;
-}
-function _wcMasteryNames(cls) {
+}finally{__P.x(__pi)}}
+function _wcMasteryNames(cls) {var __pi=__P.e(2699);try{
     try {
         let m = MASTERY_DATA[cls];
         if (!m) return [];
         let list = m.list || m;
         return Object.keys(list).map(k => (list[k] && list[k].n) || k).filter(Boolean);
     } catch (e) { return []; }
-}
-function _wcClsName(cls) { return (typeof CLAN_CLASS_NAMES === 'object' && CLAN_CLASS_NAMES[cls]) || cls || '你的職業'; }
-function _wcMyLv() { return (typeof player !== 'undefined' && player && player.lv) ? player.lv : 1; }
-function _wcMyCls() { return (typeof player !== 'undefined' && player && player.cls) ? player.cls : 'knight'; }
+}finally{__P.x(__pi)}}
+function _wcClsName(cls) {var __pi=__P.e(2700);try{ return (typeof CLAN_CLASS_NAMES === 'object' && CLAN_CLASS_NAMES[cls]) || cls || '你的職業'; }finally{__P.x(__pi)}}
+function _wcMyLv() {var __pi=__P.e(2701);try{ return (typeof player !== 'undefined' && player && player.lv) ? player.lv : 1; }finally{__P.x(__pi)}}
+function _wcMyCls() {var __pi=__P.e(2702);try{ return (typeof player !== 'undefined' && player && player.cls) ? player.cls : 'knight'; }finally{__P.x(__pi)}}
 // 從問句抓等級數字（「50級去哪練」→50）；沒寫就用玩家目前等級
 // ⚠️ v3.6.61 單位改為必要：原本 (級|等|lv)? 是選配 → 句中第一個數字都被當等級（「我+8了50級去哪練」抓到 8、「玩了3天」抓到 3）。
 //    支援「50級／50等」與「lv50／Lv.50」兩種詞序。
-function _wcLevelFromText(q, fallback) {
+function _wcLevelFromText(q, fallback) {var __pi=__P.e(2703);try{
     let s = String(q);
     let m = s.match(/(\d{1,3})\s*(?:級|等)/) || s.match(/(?:lv|Lv|LV)\s*\.?\s*(\d{1,3})/);
     let v = m ? parseInt(m[1], 10) : NaN;
     return (Number.isFinite(v) && v >= 1 && v <= 120) ? v : fallback;
-}
+}finally{__P.x(__pi)}}
 // 問句是否指名某職業（沒指名就用玩家自己的職業）
 // ⚠️ 必須「長名優先」：「黑暗妖精」含有「妖精」、「龍騎士」含有「騎士」，照物件順序掃會被短名搶走。
-function _wcClassFromText(q) {
+function _wcClassFromText(q) {var __pi=__P.e(2704);try{
     try {
         let keys = Object.keys(CLAN_CLASS_NAMES).sort((a, b) => (CLAN_CLASS_NAMES[b] || '').length - (CLAN_CLASS_NAMES[a] || '').length);
         for (let k of keys) if (q.indexOf(CLAN_CLASS_NAMES[k]) >= 0) return k;
     } catch (e) {}
     return null;
-}
+}finally{__P.x(__pi)}}
 
 // ---- 攻略索引：物品、怪物、地圖、掉落與商店都直接讀現行資料，避免答案跟改版脫節 ----
 let _wcKnowledge = null;
@@ -229,22 +229,22 @@ const WC_ITEM_ALIASES = [
     { words: ['加速術'], name: '魔法書(加速術)' },
     { words: ['解毒'], name: '魔法書(解毒術)' }
 ];
-function _wcBuildKnowledge() {
+function _wcBuildKnowledge() {var __pi=__P.e(2712);try{
     if (_wcKnowledge) return _wcKnowledge;
     let mapNames = Object.create(null), mobMaps = Object.create(null), mapMobs = Object.create(null);
     let itemDrops = Object.create(null), mobDrops = Object.create(null), shopItems = new Set();
     try {
         if (typeof MAP_REGIONS !== 'undefined') MAP_REGIONS.forEach(r => (r.maps || []).forEach(m => { mapNames[m.v] = m.t; }));
-        let addMobMap = function(mobName, mapKey, mapName) {
+        let addMobMap = function(mobName, mapKey, mapName) {var __pi=__P.e(2705);try{
             if (!mobName) return;
             let rows = mobMaps[mobName] = mobMaps[mobName] || [];
             if (!rows.some(row => row.key === mapKey)) rows.push({ key: mapKey, name: mapName });
-        };
+        }finally{__P.x(__pi)}};
         for (let mapKey in DB.maps) {
             let mapName = mapNames[mapKey];
             if (!mapName || !Array.isArray(DB.maps[mapKey])) continue;
             let seen = new Set();
-            DB.maps[mapKey].forEach(mobId => {
+            DB.maps[mapKey].forEach(mobId => {var __pi=__P.e(2706);try{
                 let mob = DB.mobs[mobId];
                 if (!mob || !mob.n) return;
                 if (!seen.has(mob.n)) seen.add(mob.n);
@@ -256,21 +256,21 @@ function _wcBuildKnowledge() {
                     addMobMap(form.n, mapKey, mapName);
                     chainId = form.transformTo;
                 }
-            });
+            }finally{__P.x(__pi)}});
             mapMobs[mapName] = Array.from(seen);
         }
     } catch (e) {}
-    function addDropTable(table) {
+    function addDropTable(table) {var __pi=__P.e(2708);try{
         if (!table) return;
-        Object.keys(table).forEach(mobName => (table[mobName] || []).forEach(entry => {
+        Object.keys(table).forEach(mobName => (table[mobName] || []).forEach(entry => {var __pi=__P.e(2707);try{
             let itemId = Array.isArray(entry) ? entry[0] : entry;
             let rate = Array.isArray(entry) ? Number(entry[1]) : NaN;
             if (!itemId || !DB.items[itemId]) return;
             let row = { itemId: itemId, mob: mobName, rate: Number.isFinite(rate) ? rate : null, maps: mobMaps[mobName] || [] };
             (itemDrops[itemId] = itemDrops[itemId] || []).push(row);
             (mobDrops[mobName] = mobDrops[mobName] || []).push(row);
-        }));
-    }
+        }finally{__P.x(__pi)}}));
+    }finally{__P.x(__pi)}}
     try { if (typeof MOB_DROPS !== 'undefined') addDropTable(MOB_DROPS); } catch (e) {}
     try { if (typeof DARK_WEAPON_DROPS !== 'undefined') addDropTable(DARK_WEAPON_DROPS); } catch (e) {}
     try { if (typeof DRAGON_DROPS !== 'undefined') addDropTable(DRAGON_DROPS); } catch (e) {}
@@ -282,10 +282,10 @@ function _wcBuildKnowledge() {
     } catch (e) {}
     let itemNames = [];
     try {
-        Object.keys(DB.items).forEach(id => {
+        Object.keys(DB.items).forEach(id => {var __pi=__P.e(2709);try{
             let d = DB.items[id];
             if (d && d.n && d.n.length >= 2) itemNames.push({ id: id, name: d.n });
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {}
     itemNames.sort((a, b) => b.name.length - a.name.length);
     let mobNames = Object.keys(mobMaps).concat(Object.keys(mobDrops).filter(n => !mobMaps[n]));
@@ -295,23 +295,23 @@ function _wcBuildKnowledge() {
     let craftBy = Object.create(null);
     try {
         let npcHome = Object.create(null);   // npc id → { n: NPC 名, town: 村莊名 }（⚠️ 安全區資料在 DB.towns，不在 DB.maps）
-        for (let mk in DB.towns) { let tw = DB.towns[mk]; if (tw && Array.isArray(tw.npcs)) tw.npcs.forEach(np => { if (np && np.id && !npcHome[np.id]) npcHome[np.id] = { n: np.n, town: tw.n }; }); }
-        if (typeof CRAFT_RECIPES === 'object' && CRAFT_RECIPES) for (let nk in CRAFT_RECIPES) (CRAFT_RECIPES[nk] || []).forEach(rc => {
+        for (let mk in DB.towns) { let tw = DB.towns[mk]; if (tw && Array.isArray(tw.npcs)) tw.npcs.forEach(np => {var __pi=__P.e(2710);try{ if (np && np.id && !npcHome[np.id]) npcHome[np.id] = { n: np.n, town: tw.n }; }finally{__P.x(__pi)}}); }
+        if (typeof CRAFT_RECIPES === 'object' && CRAFT_RECIPES) for (let nk in CRAFT_RECIPES) (CRAFT_RECIPES[nk] || []).forEach(rc => {var __pi=__P.e(2711);try{
             if (!rc || !rc.result || craftBy[rc.result]) return;
             let home = npcHome[nk];
             craftBy[rc.result] = {
                 npc: home ? home.n : '製作 NPC', town: home ? home.town : '',
                 mats: (rc.req || []).map(p => p.id === 'gold' ? `金幣×${(p.cnt || 0).toLocaleString()}` : `${(DB.items[p.id] || {}).n || p.id}×${p.cnt || 1}`)
             };
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {}
     _wcKnowledge = { itemNames: itemNames, mobNames: mobNames, mapEntries: mapEntries, mobMaps: mobMaps, itemDrops: itemDrops, mobDrops: mobDrops, shopItems: shopItems, craftBy: craftBy };
     return _wcKnowledge;
-}
-function _wcCompactItemText(s) {
+}finally{__P.x(__pi)}}
+function _wcCompactItemText(s) {var __pi=__P.e(2713);try{
     return String(s == null ? '' : s).toLowerCase().replace(/[\s()（）【】「」『』·．。！？!?、，,：:；;／/\\_\-+]/g, '');
-}
-function _wcItemFuzzyNeedle(q) {
+}finally{__P.x(__pi)}}
+function _wcItemFuzzyNeedle(q) {var __pi=__P.e(2714);try{
     let s = String(q == null ? '' : q);
     s = s
         .replace(/有人知道|請問一下|請問|想問一下|想問|問一下|麻煩問一下|麻煩|幫我查一下|幫我查|幫我/g, '')
@@ -325,8 +325,8 @@ function _wcItemFuzzyNeedle(q) {
         .replace(/這個|這件|這本|這把|那個|那件|那本|那把|物品名稱|物品/g, '')
         .replace(/一下|嗎|呢|啊|阿|？|\?/g, '');
     return _wcCompactItemText(s);
-}
-function _wcLongestSharedItemText(a, b) {
+}finally{__P.x(__pi)}}
+function _wcLongestSharedItemText(a, b) {var __pi=__P.e(2715);try{
     if (!a || !b) return 0;
     let shorter = a.length <= b.length ? a : b;
     let longer = a.length <= b.length ? b : a;
@@ -336,8 +336,8 @@ function _wcLongestSharedItemText(a, b) {
         }
     }
     return 0;
-}
-function _wcFindItem(q, allowFuzzy) {
+}finally{__P.x(__pi)}}
+function _wcFindItem(q, allowFuzzy) {var __pi=__P.e(2717);try{
     let k = _wcBuildKnowledge();
     let hit = k.itemNames.find(x => q.indexOf(x.name) >= 0);
     if (hit) return hit;
@@ -350,7 +350,7 @@ function _wcFindItem(q, allowFuzzy) {
     let needle = _wcItemFuzzyNeedle(q);
     if (needle.length < 2 || ['物品', '裝備', '武器', '防具', '飾品', '道具', '材料', '魔法', '技能', '技能書', '魔法書', '水晶'].indexOf(needle) >= 0) return null;
     let best = null;
-    k.itemNames.forEach(x => {
+    k.itemNames.forEach(x => {var __pi=__P.e(2716);try{
         let name = _wcCompactItemText(x.name);
         let shared = _wcLongestSharedItemText(needle, name);
         if (shared < 2) return;
@@ -361,32 +361,32 @@ function _wcFindItem(q, allowFuzzy) {
             || (shared === best.shared && containsWholeNeedle === best.containsWholeNeedle && name.length < best.nameLength)) {
             best = { item: x, shared: shared, containsWholeNeedle: containsWholeNeedle, nameLength: name.length };
         }
-    });
+    }finally{__P.x(__pi)}});
     if (best) return best.item;
     return null;
-}
-function _wcFindMob(q) {
+}finally{__P.x(__pi)}}
+function _wcFindMob(q) {var __pi=__P.e(2718);try{
     let k = _wcBuildKnowledge();
     let name = k.mobNames.find(n => q.indexOf(n) >= 0);
     return name || null;
-}
-function _wcFindMap(q) {
+}finally{__P.x(__pi)}}
+function _wcFindMap(q) {var __pi=__P.e(2719);try{
     return _wcBuildKnowledge().mapEntries.find(m => q.indexOf(m.name) >= 0) || null;
-}
-function _wcDropPlace(row) {
+}finally{__P.x(__pi)}}
+function _wcDropPlace(row) {var __pi=__P.e(2720);try{
     let maps = (row.maps || []).map(m => m.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
     let where = maps.length ? `（${maps.join('／')}）` : '';
     return `${row.mob}${where}`;
-}
-function _wcTrialOwnerText(itemId) {
+}finally{__P.x(__pi)}}
+function _wcTrialOwnerText(itemId) {var __pi=__P.e(2721);try{
     try {
         let owner = TRIAL_ITEM_CLASS[itemId];
         if (!owner) return '';
         let list = Array.isArray(owner) ? owner : [owner];
         return list.map(_wcClsName).join('／');
     } catch (e) { return ''; }
-}
-function _wcTrial50Source(itemId) {
+}finally{__P.x(__pi)}}
+function _wcTrial50Source(itemId) {var __pi=__P.e(2722);try{
     try {
         for (let cls in TRIAL_50_CFG) {
             let cfg = TRIAL_50_CFG[cls];
@@ -398,8 +398,8 @@ function _wcTrial50Source(itemId) {
         }
     } catch (e) {}
     return null;
-}
-function _wcItemSourceAnswers(itemId) {
+}finally{__P.x(__pi)}}
+function _wcItemSourceAnswers(itemId) {var __pi=__P.e(2723);try{
     let d = DB.items[itemId];
     if (!d) return WC_UNKNOWN_LINES;
     // 🐉 v3.7.56 幼龍蛋特例：掉落走 js/05 硬編碼（四大龍各 10%·不在 MOB_DROPS）→ 資料表反查不到，必須硬寫；「頑皮龍怎麼獲得」也會被模糊搜尋帶到這裡，答案順便講孵化。
@@ -447,14 +447,14 @@ function _wcItemSourceAnswers(itemId) {
         `${d.n}目前不在怪物專屬掉落表，也不在一般村莊商店清單；多半要走製作、任務或特殊兌換。`,
         `這件不是叫你隨便找一張圖硬刷的，掉落表沒有直接來源，去查物品說明與製作 NPC。`
     ];
-}
+}finally{__P.x(__pi)}}
 // 🐾 v3.6.63 寵物取得管道索引：型態名 → 來源說明。**三個來源全部從既有表反查**（遺物蛋 RELIC_EGG_PETS／誘捕 PET_LURES／進化 PET_BOOK.evo），
 //    所以日後新增寵物、新增蛋、改誘食都不必回頭改這裡——這也是「新資料自動進 NPC 回答庫」的作法。
 let _wcPetSourceIdx = null;
-function _wcBuildPetSources() {
+function _wcBuildPetSources() {var __pi=__P.e(2725);try{
     if (_wcPetSourceIdx) return _wcPetSourceIdx;
     let idx = Object.create(null), k = _wcBuildKnowledge();
-    let push = (pet, line) => { if (pet && line) (idx[pet] = idx[pet] || []).push(line); };
+    let push = (pet, line) => {var __pi=__P.e(2724);try{ if (pet && line) (idx[pet] = idx[pet] || []).push(line); }finally{__P.x(__pi)}};
     // ① 遺物蛋：eff → 蛋物品 → 蛋的掉落怪（講怪名與地點·不講機率）
     try {
         for (let eff in RELIC_EGG_PETS) {
@@ -483,14 +483,14 @@ function _wcBuildPetSources() {
     push('黃金龍', '任一「一般型態」寵物 Lv30 後改用勝利果實進化（與高等型態二選一）');
     _wcPetSourceIdx = idx;
     return idx;
-}
-function _wcFindPet(q) {   // 長名優先（「高等杜賓狗」含「杜賓狗」）
+}finally{__P.x(__pi)}}
+function _wcFindPet(q) {var __pi=__P.e(2726);try{   // 長名優先（「高等杜賓狗」含「杜賓狗」）
     try {
         let names = Object.keys(PET_BOOK).sort((a, b) => b.length - a.length);
         return names.find(n => q.indexOf(n) >= 0) || null;
     } catch (e) { return null; }
-}
-function _wcPetSourceAnswers(petName) {
+}finally{__P.x(__pi)}}
+function _wcPetSourceAnswers(petName) {var __pi=__P.e(2727);try{
     let src = _wcBuildPetSources()[petName] || [];
     let def = null; try { def = PET_BOOK[petName]; } catch (e) {}
     let noEvo = def && def.evo === null && def.kind === 'spec' ? '這隻不能進化，拿到就是最終型態。' : '';
@@ -499,18 +499,18 @@ function _wcPetSourceAnswers(petName) {
         `${petName}的取得方式：${src.join('；或')}。${noEvo}`,
         `想要${petName}就走這條：${src[0]}。${noEvo}寵物保管有上限，先清一清再去弄。`
     ];
-}
-function _wcShuffle(arr) {   // Fisher-Yates（回新陣列·不動來源）
+}finally{__P.x(__pi)}}
+function _wcShuffle(arr) {var __pi=__P.e(2728);try{   // Fisher-Yates（回新陣列·不動來源）
     let a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
-}
-function _wcMobDropAnswers(mobName) {
+}finally{__P.x(__pi)}}
+function _wcMobDropAnswers(mobName) {var __pi=__P.e(2730);try{
     let rows = (_wcBuildKnowledge().mobDrops[mobName] || []).slice();
     if (!rows.length) return [`${mobName}沒有登記怪物專屬掉落；一般金幣、卡片或區域額外掉落不算在這張表裡。`];
     let seen = new Set(), pool = [], relics = [];
     // 🏺 v3.6.63 遺物獨立成列：遺物掉率極低，混在一般掉落裡排序會沉到末段被截掉→玩家永遠看不到新遺物。
-    rows.forEach(r => {
+    rows.forEach(r => {var __pi=__P.e(2729);try{
         if (seen.has(r.itemId)) return;
         let d = DB.items[r.itemId];
         if (!d) return;
@@ -518,7 +518,7 @@ function _wcMobDropAnswers(mobName) {
         if (d.relic) { relics.push(d.n); return; }
         let trial = _wcTrialOwnerText(r.itemId);
         pool.push(`${d.n}${trial ? '（對應試煉進行中才會掉）' : ''}`);
-    });
+    }finally{__P.x(__pi)}});
     // 🎲 v3.6.64 用戶要求：掉落物**隨機抽幾樣**就好，不必整串報完（同一隻怪每次問到的組合不同，也比較像玩家隨口回答）。
     let parts = _wcShuffle(pool).slice(0, 3 + Math.floor(Math.random() * 2));   // 3~4 樣
     let more = pool.length > parts.length ? '之類的，還有其他雜物' : '';
@@ -529,8 +529,8 @@ function _wcMobDropAnswers(mobName) {
         `打${mobName}可以拿到 ${parts.join('、')}${more}。${relicTxt}`,
         `${mobName}我印象中有 ${parts.join('、')}${more}，詳細的自己開統計的掉落物頁看。${relicTxt}`
     ];
-}
-function _wcMobLocationAnswers(mobName) {
+}finally{__P.x(__pi)}}
+function _wcMobLocationAnswers(mobName) {var __pi=__P.e(2731);try{
     let rows = ((_wcBuildKnowledge().mobMaps || {})[mobName] || []).filter((row, index, all) =>
         row && row.name && all.findIndex(other => other && other.name === row.name) === index);
     if (!rows.length) return [
@@ -544,8 +544,8 @@ function _wcMobLocationAnswers(mobName) {
         `要找${mobName}就去 ${shown.join('、')}${more}。`,
         `${mobName}的出沒地圖是 ${shown.join('、')}${more}。`
     ];
-}
-function _wcMapMobAnswers(map) {
+}finally{__P.x(__pi)}}
+function _wcMapMobAnswers(map) {var __pi=__P.e(2732);try{
     let mobs = (map && map.mobs) || [];
     if (!mobs.length) return [`${map ? map.name : '這張圖'}目前查不到固定怪物池。`];
     let shown = mobs.slice(0, 12);
@@ -553,26 +553,26 @@ function _wcMapMobAnswers(map) {
         `${map.name}會出現 ${shown.join('、')}${mobs.length > shown.length ? ` 等 ${mobs.length} 種怪物` : ''}。`,
         `你問${map.name}？怪物池有 ${shown.join('、')}${mobs.length > shown.length ? '，其他可以在統計掉落頁繼續看' : ''}。`
     ];
-}
-function _wcItemInfoAnswers(itemId) {
+}finally{__P.x(__pi)}}
+function _wcItemInfoAnswers(itemId) {var __pi=__P.e(2733);try{
     let d = DB.items[itemId];
     if (!d) return WC_UNKNOWN_LINES;
     let desc = String(d.d || '').replace(/<[^>]*>/g, '').trim();
     let req = d.req && d.req !== 'all' ? String(d.req).split(',').map(_wcClsName).join('／') : '全職業';
     if (desc) return [`${d.n}：${desc} 可用職業是${req}。`, `${d.n}的物品說明寫的是：${desc}`];
     return [`${d.n}可用職業是${req}；這件沒有額外用途文字，能力以物品資訊面板顯示為準。`];
-}
-function _wcTrialLevelFromText(q) {
+}finally{__P.x(__pi)}}
+function _wcTrialLevelFromText(q) {var __pi=__P.e(2734);try{
     let m = String(q).match(/(?:^|[^\d])(15|30|45|50)\s*(?:級|等|lv|LV)?/);
     return m ? Number(m[1]) : null;
-}
-function _wcTrialReqText(itemId, count) {
+}finally{__P.x(__pi)}}
+function _wcTrialReqText(itemId, count) {var __pi=__P.e(2735);try{
     let d = DB.items[itemId], name = d ? d.n : itemId;
     let rows = (_wcBuildKnowledge().itemDrops[itemId] || []).slice(0, 3);
     let source = rows.length ? `：打 ${rows.map(r => _wcDropPlace(r)).join('、')}` : '';
     return `${name}×${count}${source}`;
-}
-function _wcTrialAnswers(q) {
+}finally{__P.x(__pi)}}
+function _wcTrialAnswers(q) {var __pi=__P.e(2736);try{
     let cls = _wcClassFromText(q) || _wcMyCls();
     let lv = _wcTrialLevelFromText(q);
     let all = [];
@@ -609,7 +609,7 @@ function _wcTrialAnswers(q) {
         `${_wcClsName(cls)}試煉路線是：${route}。告訴我等級或試煉道具名稱，我才能講精確打法。`,
         `試煉一定要先接取。${_wcClsName(cls)}依序是 ${route}，你問清楚幾級，頻道才不會集體通靈。`
     ];
-}
+}finally{__P.x(__pi)}}
 // 🗺️ v3.6.61 「怎麼去」路線表：特殊入口優先（搭船／隱藏圖／消耗品入場），其餘比對 MAP_REGIONS 報下拉選單位置
 const WC_GOTO_SPECIAL = [
     { words: ['遺忘之島'], lines: [
@@ -628,7 +628,7 @@ const WC_GOTO_SPECIAL = [
         '隱藏圖靠傳送術：在相關地區野外掛著傳送術亂飛，飛到就進去了。地圖選單找不到是正常的。'
     ] }
 ];
-function _wcGotoAnswers(q) {
+function _wcGotoAnswers(q) {var __pi=__P.e(2737);try{
     for (let s of WC_GOTO_SPECIAL) if (s.words.some(w => q.indexOf(w) >= 0)) return s.lines;
     try {
         for (let r of MAP_REGIONS) for (let m of (r.maps || [])) if (m.t && q.indexOf(m.t) >= 0) return [
@@ -648,18 +648,18 @@ function _wcGotoAnswers(q) {
         ];
     } catch (e) {}
     return null;
-}
-function _wcDynamicTopic(q) {
+}finally{__P.x(__pi)}}
+function _wcDynamicTopic(q) {var __pi=__P.e(2741);try{
     let compactQuestion = String(q || '').replace(/\s+/g, '');
     if (/(巴仗|巴杖|巴風特魔杖)/.test(compactQuestion) && /(解封|解除封印)/.test(compactQuestion)) {
         return {
             key: 'baphomet-wand-unseal',
-            gen: function () {
+            gen: function () {var __pi=__P.e(2738);try{
                 return [
                     '巴仗要解封就去象牙塔打鬼魂或紅鬼魂，取得靈魂之球後，對失去魔力的巴風特魔杖使用。',
                     '去象牙塔6到8樓打鬼魂或紅鬼魂拿靈魂之球，再對失去魔力的巴風特魔杖使用就能解封。'
                 ];
-            }
+            }finally{__P.x(__pi)}}
         };
     }
     // ⚠️ v3.6.61 「任務怎麼」會把攻城/血盟類任務也拉進職業試煉 → 這些詞出現時不走試煉
@@ -680,12 +680,12 @@ function _wcDynamicTopic(q) {
     let item = exactItem || (!mob ? _wcFindItem(q, sourceAsked) : null);
     let sameMobItemName = !!(exactItem && mob && _wcCompactItemText(exactItem.name) === _wcCompactItemText(mob));
     // ⚠️ 「龍之鑽石」不是背包物品（會被物品「鑽石」substring 誤中）→ 交給 blackmarket 主題
-    if (item && sourceAsked && (!sameMobItemName || mobDropAsked) && !/龍之鑽石|龍鑽/.test(q)) return { key: 'item-source', gen: function () { return _wcItemSourceAnswers(item.id); } };
+    if (item && sourceAsked && (!sameMobItemName || mobDropAsked) && !/龍之鑽石|龍鑽/.test(q)) return { key: 'item-source', gen: function () {var __pi=__P.e(2739);try{ return _wcItemSourceAnswers(item.id); }finally{__P.x(__pi)}} };
     // 🐾 v3.6.63 寵物取得：問句點名某隻寵物 → 講該隻的實際管道（蛋／誘捕／進化），別再回制式寵物說明。
     //    ⚠️ 必須排在 _wcFindMob 之前：多數寵物名同時是怪物名（誘捕來源），否則會被 mob-drop 搶走。
     let petName = _wcFindPet(q);
     if (petName && /怎麼拿|怎麼抓|哪裡抓|去哪抓|哪裡拿|去哪拿|怎麼獲得|如何獲得|怎麼取得|如何取得|怎麼弄|哪來的|怎麼來|抓得到|哪裡有|怎麼養|怎麼孵/.test(q)) {
-        return { key: 'pet-source', gen: function () { return _wcPetSourceAnswers(petName); } };
+        return { key: 'pet-source', gen: function () {var __pi=__P.e(2740);try{ return _wcPetSourceAnswers(petName); }finally{__P.x(__pi)}} };
     }
     if (mob && mobDropAsked) return { key: 'mob-drop', gen: function () { return _wcMobDropAnswers(mob); } };
     let map = _wcFindMap(q);
@@ -693,13 +693,13 @@ function _wcDynamicTopic(q) {
     if (item && /有什麼用|幹嘛的|做什麼|用途|效果|能力|說明|好用嗎/.test(q)) return { key: 'item-info', gen: function () { return _wcItemInfoAnswers(item.id); } };
     if (mob) return { key: 'mob-location', gen: function () { return _wcMobLocationAnswers(mob); } };
     return null;
-}
+}finally{__P.x(__pi)}}
 
 // ---- 主題表：關鍵字 → 答案產生器（回傳字串陣列，隨機取一句）----
 const WC_TOPICS = [
     {
         key: 'spot', kw: ['練功', '練等', '打怪', '升級', '衝等', '哪裡打', '去哪', '刷怪', '練級'],   // ⚠️ v3.6.61 移除「經驗」：傭兵經驗/死亡噴經驗類問題會被它搶走
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2742);try{
             let lv = _wcLevelFromText(q, _wcMyLv());
             let spots = _wcSpotsForLevel(lv);
             if (!spots.length) return ['這等級我也不確定，你自己開地圖選單掃一輪比較快。'];
@@ -709,11 +709,11 @@ const WC_TOPICS = [
                 `${lv} 級推薦 ${names.slice(0, 2).join('、')}，選怪等貼近自己的，經驗跟安全性最平衡。`,
                 `我 ${lv} 級是在 ${names[0]} 練起來的，打不動就往回退一張圖，硬打只是浪費藥水。`
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'class', kw: ['怎麼玩', '玩法', '強嗎', '好玩嗎', '推薦職業', '職業', '選什麼', '哪個職業'],
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2743);try{
             let cls = _wcClassFromText(q) || _wcMyCls();
             let name = _wcClsName(cls);
             let ms = _wcMasteryNames(cls);
@@ -733,11 +733,11 @@ const WC_TOPICS = [
                 `玩 ${name} 就記住：${flavor || '裝備跟精通配好，剩下就是掛機。'}`,
                 `${name} 我練過，${flavor}${ms.length ? `精通我選 ${ms[0]}，不後悔。` : ''}`
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'gear', kw: ['裝備', '武器', '穿什麼', '拿什麼', '推薦裝', '神裝', '防具', '要什麼裝'],
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2744);try{
             let cls = _wcClassFromText(q) || _wcMyCls();
             let name = _wcClsName(cls);
             let w = _wcGearFor(cls, 'wpn').slice(0, 40);
@@ -752,33 +752,33 @@ const WC_TOPICS = [
                 `別急著追神裝，${name} 前期把武器強化衝上去比換裝有感；有閒錢再往 ${pickW ? pickW.n : '高階武器'} 換。`,
                 `我 ${name} 現在用 ${pickW ? pickW.n : '手邊最好的武器'}，${pickA ? `身上 ${pickA.n}` : '防具隨便穿'}，掛機夠了。`
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'money', kw: ['賺錢', '金幣', '賺', '窮', '沒錢', '存錢', '換錢', '不掉錢', '掉錢', '怎麼賺', '賣什麼'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2745);try{
             return [
                 '打怪掉的雜物別丟，開自動販賣設一設，掛一晚上金幣自己進來。',
                 '缺錢就去打你打得動的最高等地圖，怪等越高金幣掉越多，別在低等圖磨。',
                 '潘朵拉黑市的收購單有時候價很甜，順手看一下再決定要不要賣商店。',
                 '想快就去接玩家收購，世界頻道那些叫賣的出價常常比商店高。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'enhance', kw: ['強化', '衝裝', '幾轉', '卷軸', '+6', '+7', '+8', '+9', '衝到', '衝武', '衝防', '安定值', '安定', '衝壞', '爆裝', '失敗'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2746);try{
             return [
                 '衝裝就是天堂經典規則：武器 1/3、防具看目前強化值，安定值以內才安全，超過就是賭。',
                 '別想著 SL 大法，這裡的強化結果是獲得當下就決定好的，讀檔重來也一樣。',
                 '祝福卷軸留給高強化再用，低強化用一般的就好，不然很浪費。',
                 '衝壞了就當作繳學費，我+9 那把也是炸了六隻才出來的。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'affix', kw: ['詞綴', '祝福', '祝福嗎', '有祝福', '祝福裝', '遠古裝', '遠古詞', '屬性武器', '武器屬性', '屬性詞', '碧恩', '賦予屬性', '屬性強化', '上屬性', '洗屬性', '五階屬性', '屬性魔法', '附加魔法', '重抽魔法', '觸發技能'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2747);try{
             return [
                 '現行一般頭目掉落與製作裝備有 10% 機率出現「祝福的」詞綴；席琳頭目 20%，瘋狂席琳頭目 30%，其他管道維持原設定。',
                 '別再照舊攻略 SL 三詞綴了，一般頭目與製作是 10% 祝福，席琳頭目 20%、瘋狂席琳頭目 30%；屬性跟遠古能力要找碧恩。',
@@ -786,21 +786,21 @@ const WC_TOPICS = [
                 '五階屬性武器還能拿同屬性卷軸找碧恩附加或重抽屬性魔法；遺物武器、本身就有非屬性卷觸發技能的武器不能附加。',
                 '古老的劍跟古老的巨劍雖然無法強化，但碧恩照樣能賦予屬性，而且免 +10/+11 門檻、可以直接衝到第五階。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'autocast', kw: ['自動施放', '技能設定', '魔法設定', '攻擊技能下拉', '輔助技能', '狀態技能', '不會放技能', '一直放技能', '怎麼放技能'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2748);try{
             return [
                 '傷害技能放在攻擊技能設定；火牢、冰雪颶風這種持續型是輔助／狀態技能，要在自動化的增益區勾選，不會出現在攻擊技能下拉。',
                 '傭兵會讀來源角色存檔的技能與自動化設定。先切回那隻角色勾好、存檔，換回隊長再進一次安全區就會自動刷新隊員資料。',
                 '技能沒放先檢查四件事：有沒有學、MP或HP夠不夠、自動化有沒有勾、技能是否被分在攻擊／治療／輔助的另一欄。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'pet', kw: ['寵物', '夥伴', '捕捉', '誘捕', '進化', '蜥蜴', '誘食', '寵物蛋', '怎麼孵', '保管', '出戰', '收回', '減傷', '傷害減免', '袋鼠', '高等袋鼠', '魔法娃娃', '娃娃', '娃娃商人', '娃娃合成', '娃娃重組', '全部合成', '全部重組'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2749);try{
             return [
                 '寵物去包武那邊保管，最多 32 隻；誘捕要帶對應的誘食，打到剩殘血才抓得到。',
                 'Lv30 以後拿進化果實可以進化，數值差很多，別急著放生。',
@@ -811,11 +811,11 @@ const WC_TOPICS = [
                 '魔法娃娃商人那邊有合成／重組，也有全部合成／全部重組；鎖定的娃娃不會被動到。',
                 '古魯丁村莊的奧斯丁也能保管寵物，跟亞丁包武是同一批，哪邊開都看得到同樣的寵物。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'merc', kw: ['傭兵', '隊友', '組隊', '幫手', '雇傭', '招募', '能招', '怎麼招', '傭兵公會', '卡住', '技能卡住', '屠宰者', '七個傭兵', '7個傭兵', '外觀', '變身能力'],   // ⚠️ v3.6.61 「召喚」移到獨立 summon 主題
-        gen: function () {
+        gen: function () {var __pi=__P.e(2750);try{
             return [
                 '傭兵在傭兵公會招，記得進隊伍面板把自動維持的技能勾一勾，不然他們只會站著普攻。',
                 '傭兵吃自己的存檔等級跟裝備，換角前先想清楚，來源角色改了會被自動解散。',
@@ -826,11 +826,11 @@ const WC_TOPICS = [
                 '古魯丁村莊也開了傭兵公會，港口那邊就能招人，不用特地跑回海音或歐瑞。',
                 '同一個角色同時只能被一位僱主招募，已經被別人招走的存檔在名單上會標「已受僱於某某」、沒有召喚鈕，要先叫現任僱主解散。'   // 🧑‍🤝‍🧑 v3.7.93 傭兵獨佔
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'mastery', kw: ['精通', '轉職', '技能點', '選哪個精通'],
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2751);try{
             let cls = _wcClassFromText(q) || _wcMyCls();
             let ms = _wcMasteryNames(cls);
             if (!ms.length) return ['精通看你職業，能力面板裡面有四個方向可以選，選了就不能改。'];
@@ -839,22 +839,22 @@ const WC_TOPICS = [
                 `我 ${_wcClsName(cls)} 是選 ${_wcPick(ms)}，掛機流很順；你要是玩法不同就自己斟酌。`,
                 `精通這種東西沒有標準答案，${ms.slice(0, 2).join('跟')} 都有人吹，看你想打單體還是群怪。`
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'trial', kw: ['試煉', '任務', '轉生', '任務怎麼', '接任務'],
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2752);try{
             // ⚠️ v3.6.61 「攻城任務怎麼做」類問題別回職業試煉：改講攻城流程
             if (/攻城|血盟|城堡/.test(q)) return [
                 '攻城從血盟那邊發動，限時內把城門跟守護塔打掉就贏，贏了直接傳進城。',
                 '只有王族能宣戰攻城；其他職業回血盟找自己的王族角色發動就行。'
             ];
             return _wcTrialAnswers(q);
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'relic', kw: ['遺物', '傳說', '稀有', '極品'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2753);try{
             return [
                 '遺物非常稀有，別特地去farm，掛久了自然會遇到。',
                 '想指定拿就去潘朵拉黑市搜索，100 顆龍鑽一次，未知遺物那個選項還保證是你圖鑑沒有的。',
@@ -863,42 +863,42 @@ const WC_TOPICS = [
                 '最近又傳出一批新遺物：迷宮惡魔的瞥視、斬首的巨大鐮刀、十字墓碑盾、古代法師的隨手小抄那些，散在巴風特、西斯、墳墓守護者、遺忘之島跟底比斯的怪身上，機率低到別抱期待。',
                 '新遺物裡有幾件很妙：鎖鏈衣要配輕盔甲才有加成、百變化身要變身才生效、隨手小抄戴著就多一招寒冰尖刺可以自動施放。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'pride', kw: ['傲慢之塔', '傲塔', '支配符', '爬塔', '潔尼斯女王'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2754);try{
             return [
                 '傲慢之塔先從入口一路往上爬；首次擊敗 10 樓的潔尼斯女王後，入口才會開放 2～10 樓直接挑戰。',
                 '11 樓以上要靠攀登、移動卷軸或對應支配符。持有該樓支配符可在樓層內傳送，但排名挑戰會封鎖所有傳送。',
                 '傲塔不是選一樓就空降。先打樓梯或每十樓頭目往上推，支配符是讓該樓傳送與魔物追蹤更方便。',
                 '支配符要找傲慢之塔入口的巴姆特製作，材料打對應樓層的怪收集；做好了那段樓層行動會方便很多。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'rift', kw: ['時空裂痕', '裂痕', '龜裂之核', '裂痕碎片'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2755);try{
             return [
                 '進時空裂痕要 1 顆龜裂之核；去希培利亞找巴特爾，用時空裂痕碎片×100 製作。',
                 '裂痕進去後不能傳送，首隻強制頭目在 5 分鐘後出現；離開依停留時間結算排名與待領獎勵。',
                 '裂痕獎勵要離場後回入口領，領完才能再進。想看到四大龍要撐過 30 分鐘後才會進怪物池。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'sherine', kw: ['席琳世界', '席琳的世界', '席琳模式', '瘋狂席琳', '席琳結晶', '席琳遺骸'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2756);try{
             return [
                 '席琳的世界會強化怪物，也提高一般掉落倍率；瘋狂席琳更兇。席琳結晶則依怪物等級與頭目身分另算，不是固定一個掉率。',
                 '席琳結晶可以去席琳神殿找伊奧，1 顆換 1 件指定部位的席琳遺骸；遺骸詞綴還能找菈克希絲處理。',
                 '開席琳前先確認自己打怪效率，倍率高不代表被怪打趴也划算。普通打得快，常常比瘋狂模式硬撐更有效率。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'clan', kw: ['血盟', '攻城', '城堡', '公會', '盟主', '盟主祝福', '貢獻', '宣戰', '血盟buff', '血盟BUFF', '魔物追蹤', '王族搜索狀', 'NPC血盟', '士氣', '仇恨', '敵盟', '團戰', '敵對', '單方面宣戰', '互宣'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2757);try{
             return [
                 '血盟捐金幣或龍鑽都能加貢獻，貢獻直接變血盟經驗。',
                 '攻城要在時間內把城門跟守護塔打掉，贏了就直接傳送進城。',
@@ -907,11 +907,11 @@ const WC_TOPICS = [
                 'NPC 血盟才有隱藏士氣跟仇恨值；仇恨高會宣戰，玩家王族也能主動宣戰，互宣時整個模式會強制 PVP。',
                 '攻城打有 NPC 血盟守的城，敵軍重生更快，也可能刷出該血盟玩家；團戰會把一般怪清掉改補敵盟玩家。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'stat', kw: ['加點', '屬性', '力量', '敏捷', '體質', '智力', '精神', '魅力', '素質'],
-        gen: function (q) {
+        gen: function (q) {var __pi=__P.e(2758);try{
             let cls = _wcClassFromText(q) || _wcMyCls();
             let hint = ({
                 knight: '力量體質為主，敏捷夠用就好。', mage: '智力優先，精神顧 MP 恢復。',
@@ -924,34 +924,34 @@ const WC_TOPICS = [
                 `${hint}忘記加了可以用回憶蠟燭重置，不用重練。`,
                 `別平均分配，${hint}`
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'poly', kw: ['變身', '變形', '移動速度', '移速', '加速', '攻擊速度', '攻速', '風之疾走', '神聖疾走', '精靈餅乾', '勇敢藥水', '勇水', '綠水', '變卷', '變戒', '切割', '攻速裝', '攻速加成', '速度公式', '新公式', '施法速度', '施速'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2759);try{
             return [
                 '變身會直接覆蓋你的攻速跟走速，有變形控制戒指就可以指定，隨機的很看運氣。',
                 '移動速度只看主玩家。加速、勇敢、行走加速、疾走與裝備移速採相乘；神聖疾走和風之疾走都是速度×1.33，而且彼此互斥。',
                 '風之疾走生效時會取代精靈餅乾的移動速度加成，但餅乾的攻擊速度仍保留；舊存檔若兩種疾走同時殘留，以風之疾走為準。',
                 '攻速、施法速度跟裝備加成都走新的乘算公式；速度太高只會碰到 0.1 秒 tick 上限，不會因為太快卡普攻或技能卡。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'card', kw: ['卡片', '收集冊', '圖鑑', '收藏', '殺生石', '玉藻', '九尾狐', '金卡', '白面金毛九尾狐'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2760);try{
             return [
                 '卡片打怪隨機掉，同地區收滿有加成，值得順手收。',
                 '收集冊在「收藏」面板打開，裝備、道具、卡片、遺物各一本。',
                 '裝備收集冊有全收集加成，某些部位收滿會給永久屬性，別把裝備全賣了。',
                 '殺生石死亡掉卡不是只有一種，玉藻、九尾狐、殺生石三種都有機會出；看到圖沒對上多半是資料或快取還沒更新。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     // ===== v3.6.61 依巴哈玩家實際問法補的六個主題 =====
     {
         key: 'death', kw: ['死掉', '死亡', '死了', '噴經驗', '掉經驗', '扣經驗', '陣亡', '復活', '買回經驗', '贖回', '聖使', '阿卡塔', '一直死', '攻城死亡', '攻城區死亡', '噴裝備', '噴道具', '紅人掉裝'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2761);try{
             return [
                 '一般模式死亡不會噴經驗；經典模式才會扣，被怪打死就回村重整旗鼓。',
                 '經典模式死掉的經驗可以去亞丁找聖使阿卡塔花金幣買回一半，紀錄筆數有限，別拖太久。',
@@ -961,11 +961,11 @@ const WC_TOPICS = [
                 '邪惡狀態噴掉的裝備別放棄：亞丁的聖使阿卡塔會記錄最近遺失的幾件，花龍之鑽石就能指定贖回其中一件，強化值跟詞綴都照原樣回來。',   // 🕊️ v3.6.86 裝備贖回
                 '阿卡塔的裝備贖回一般模式也能用，不用經典；只有「死亡經驗買回」那段才是經典限定。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'pvp', kw: ['PVP', 'pvp', 'Pvp', '性向', '紅人', '紅名', '藍名', '白名', '洗白', '開紅', '正義值', '邪惡值', '噴裝', '復仇', '嗆他', '嘲諷', '封鎖', '追殺', '玩家NPC', '互噴', '垃圾話', '世界頻道', '假玩家', '假玩家名字', '名字顏色'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2762);try{
             return [
                 '殺怪會慢慢累積性向值；殺白名、藍名玩家NPC會扣，扣多了就變紅名。開 PVP 後野外會遇到玩家NPC互打。',
                 '紅名想洗白就乖乖打怪把性向養回來；殺紅名不扣性向。越紅死亡越危險，裝備是真的會消失，想清楚再走這條路。',
@@ -976,7 +976,7 @@ const WC_TOPICS = [
                 '嘲諷玩家 NPC 時，中立 50%、正義 20%、邪惡 100% 會追殺；沒追殺也可能把你封鎖。',
                 '野外、黑市收購、世界頻道這些假玩家名字都走同一個名字池，顏色只看該 NPC 性向。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         // ⚔️ v3.7.5 存檔 PvP 決鬥競技場（js/28）。⚠️關鍵字刻意避開 'PVP'／'紅名' 等 pvp 性向題的詞，
@@ -985,7 +985,7 @@ const WC_TOPICS = [
         //    'strong 嗎' 類問法同理 → 對每種常見問法補一個更長的專用詞，實測確認歸位後才算數。
         key: 'arena', kw: ['決鬥', '競技場', '鬥技場', '對戰名片', '名片', '巴魯特', '單挑', '切磋', '跟朋友打', '玩家對打',
                            '決鬥怎麼玩', '怎麼決鬥', '決鬥系統', '決鬥強嗎', '決鬥好玩嗎', '決鬥推薦', '決鬥獎勵'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2763);try{
             return [
                 '古魯丁村莊那個叫巴魯特的鬥技場管理者，可以幫你產生「對戰名片」——把那串字丟給朋友，他就能挑戰你。',
                 '決鬥要找古魯丁村莊的巴魯特，他會直接把你送進競技場。名片貼上去就開打，不用自己找地圖。',
@@ -998,11 +998,11 @@ const WC_TOPICS = [
                 '對手是法師的話要小心，他不會亂丟小法術——冷卻一好就先挑手上傷害最高的那招往你身上砸，被龍捲風、流星雨開場很痛。',
                 '決鬥場禁藥：進去以後治癒藥水一律喝不了，自動喝、手動點、連寵物都一樣，兩邊同一條規則，所以是真的比裝備跟操作。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'blackmarket', kw: ['黑市', '潘朵拉', '龍鑽', '龍之鑽石', '收購', '鑽收', '金幣收購', '收購NPC', '叫賣NPC', '未知遺物', '搜索遺物', '喊收', '吵死了', '驅離', '出價太低', '低價'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2764);try{
             return [
                 '黑市在潘朵拉那邊，商品會定時輪換，看到想要的別猶豫，晚五分鐘就被掃光了。',
                 '龍之鑽石主要靠村莊裡喊收購的玩家：把他要的東西給他就換龍鑽，物品放倉庫也算數。',
@@ -1012,11 +1012,11 @@ const WC_TOPICS = [
                 '金幣收購 NPC 的出價看物品售價跟突破，紅人有機會開低於基本價；低價你罵他通常很合理。',
                 '安全區收購 NPC 可以直接驅離，但那個安全區的兩小時倒數還是照跑。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'summon', kw: ['召喚', '召喚物', '造屍', '屬性精靈', '召喚術', '召喚控制', '召喚戒指'],   // ⚠️ 「召喚物死掉…」的「死掉」會被 death 主題搶走 → 顯式列 '召喚物' 加權
-        gen: function () {
+        gen: function () {var __pi=__P.e(2765);try{
             return [
                 '召喚術是法師技能，等級越高能召的怪越強；想指定召什麼就戴召喚控制戒指來選。',
                 '造屍術要對擊倒的怪施放，等級高殭屍跟著變強；妖精的屬性精靈則看你當初簽的屬性契約。',
@@ -1024,21 +1024,21 @@ const WC_TOPICS = [
                 '傭兵召的是他自己的，每個法師傭兵各自一組、血條分開算；同一個傭兵召多隻會併成一條血顯示，但攻擊次數還是照隻數跑，不會變成只打一次。',
                 '你自己召多隻是各自獨立的個體，一隻一條血、出手時間也錯開；被打死的只有那一隻，其他照打。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'boss', kw: ['吉爾塔斯', '血壁', '反射', '打不贏', '打不動', '滅團', '頭目', '王怎麼打', '巴風特', '四大龍', '安塔瑞斯', '法利昂', '林德拜爾', '巴拉卡斯', '丹特斯'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2766);try{
             return [
                 '頭目會持續回血，太久沒吃到物理傷害還會回得更兇；輸出不能斷，會污濁之水的先上，能壓他的恢復。',
                 '吉爾塔斯的反射類技能被彈到基本必死，硬拚不如帶完整的召喚球：撤退時消耗一顆保留他的血量，打補給消耗戰磨死他。',
                 '打不動就別硬撐：回頭補強化、換一張打得動的圖，或把傭兵、寵物、召喚全帶上，頭目戰拚的是整隊輸出。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'system', kw: ['刪除角色', '刪角', '匯出', '匯入', '斷線', '登出', '快取', '舊圖', '重新整理', '換角色', '多開', '離線', '備份', '存檔不見', '角色不見', '倉庫', '搜尋', '龍鑽', '龍之鑽石', '寵物還原', '傭兵還原', 'file', 'file://', '記憶體'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2767);try{
             return [
                 '角色管理在登入畫面：要先刪除角色才能創新或匯入，匯出進度也在那邊，記得定期備份。',
                 '版本更新後畫面怪怪的、圖沒換新，就按 Ctrl+Shift+R 硬重載，把快取的舊檔清掉。',
@@ -1049,38 +1049,38 @@ const WC_TOPICS = [
                 '多開很吃記憶體，正常單分頁不該一直膨脹到十幾 GB；遇到那種狀況先硬重載、關插件，再看是不是瀏覽器或快取問題。',
                 '古魯丁村莊現在有倉庫凱倫跟雜貨商人露西，倉庫本來就是四個存檔角色共用的，哪個村存都一樣。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     // ===== v3.6.68 依實際玩家回報的疑問補的三個主題 =====
     {
         key: 'lock', kw: ['鎖定', '上鎖', '解鎖', '誤賣', '誤賣裝備', '被賣掉', '不小心賣', '廢品', '自動販賣', '保護物品', '不想賣', '沒疊在一起', '不會疊', '疊不起來', '分成兩堆'],   // ⚠️ '誤賣裝備' 是為了壓過 gear 的 '裝備'（同長度平手時排前面的主題會贏）
-        gen: function () {
+        gen: function () {var __pi=__P.e(2768);try{
             return [
                 '怕誤賣就在物品視窗按鎖定。鎖定的東西不會被廢品勾選、自動販賣、卡片與娃娃合成、製作扣料吃掉，紅名死亡也不會掉。',
                 '鎖定的物品是刻意獨立一堆的，這樣製作扣材料才不會偷偷把你保護的那件算進去；解鎖之後會自己併回原本那疊，不用手動整理。',
                 '鎖定件存不進倉庫，也不列入快速強化跟快速廢品；要動它就先解鎖。試煉道具被鎖住也交不出去，卡關的話先檢查有沒有上鎖。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'maxlevel', kw: ['滿等', '等級上限', '練滿', '100等', '100級', '經驗歸零', '沒經驗', '不加經驗', '拿不到經驗', '練到頂', '練完了'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2769);try{
             return [
                 '等級上限是 100，到頂之後經驗就不會再往上累積了。',
                 '滿等之後統計面板還是會記經驗，那是「照現在的效率應該拿到多少」的參考值，用來比裝備跟練功地點好不好，不是真的入帳。',
                 '練滿之後目標就換成裝備跟收集：強化、遺物、卡片跟收集冊加成，還有攻城跟頭目，這些才是後期真正的成長。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     },
     {
         key: 'skillmorph', kw: ['爆裂的火球', '燃燒的火球', '火球', '技能變成', '技能不見', '技能消失', '放不出來', '放不出', '不能施放', '施放不了', '技能沒反應'],
-        gen: function () {
+        gen: function () {var __pi=__P.e(2770);try{
             return [
                 '有些裝備會直接改寫你的技能：穿上「烈焰巫師的正式長袍」，燃燒的火球就會變成爆裂的火球，傷害更高、MP 也吃比較多。',
                 '爆裂的火球不是技能書學得到的，是長袍在施法瞬間幫你換的；脫掉長袍就變回原本的燃燒的火球，技能欄本身不會變。',
                 '技能放不出來先看三件事：等級夠不夠、MP 夠不夠、是不是中了沉默或魔法封印。都沒問題的話重新整理一次，通常是版本快取沒更新。'
             ];
-        }
+        }finally{__P.x(__pi)}}
     }
 ];
 
@@ -1402,7 +1402,7 @@ const WC_EXTRA_CHAT_TOPICS = [
         ]
     }
 ];
-function _wcBuildExtraChatLines() {
+function _wcBuildExtraChatLines() {var __pi=__P.e(2771);try{
     let out = [], seen = new Set();
     for (let combo = 0; combo < 100 && out.length < 500; combo++) {
         for (let i = 0; i < WC_EXTRA_CHAT_TOPICS.length && out.length < 500; i++) {
@@ -1415,7 +1415,7 @@ function _wcBuildExtraChatLines() {
         }
     }
     return out;
-}
+}finally{__P.x(__pi)}}
 const WC_EXTRA_CHAT_LINES = _wcBuildExtraChatLines();
 const WC_ALL_CHAT_LINES = WC_CHAT_LINES.concat(WC_EXTRA_CHAT_LINES);
 
@@ -1740,7 +1740,7 @@ const WC_TRASH_TALK_PAIRS = [
 // 🔥 v3.6.74 互嗆對話派送：兩位不同 NPC 一來一往。近期用過的組合先跳過（避免同一場架反覆重播）。
 let _wcRecentTrashIdx = [];
 const WC_TRASH_RECENT_LIMIT = 80;
-function _wcPickTrashPair() {
+function _wcPickTrashPair() {var __pi=__P.e(2772);try{
     let fresh = [];
     for (let i = 0; i < WC_TRASH_TALK_PAIRS.length; i++) {
         if (_wcRecentTrashIdx.indexOf(i) < 0) fresh.push(i);
@@ -1750,8 +1750,8 @@ function _wcPickTrashPair() {
     _wcRecentTrashIdx.push(idx);
     while (_wcRecentTrashIdx.length > WC_TRASH_RECENT_LIMIT) _wcRecentTrashIdx.shift();
     return WC_TRASH_TALK_PAIRS[idx];
-}
-function _wcPostTrashTalk() {
+}finally{__P.x(__pi)}}
+function _wcPostTrashTalk() {var __pi=__P.e(2774);try{
     if (!_wcCanIdleChat()) return;
     let pair = _wcPickTrashPair();
     if (!pair) return;
@@ -1759,19 +1759,19 @@ function _wcPostTrashTalk() {
     for (let guard = 0; guard < 6 && b === a; guard++) b = _wcSpawnNpc();   // 兩邊必須是不同人，否則變成自言自語
     if (b === a) return;                                                     // 名冊真的只剩一人（極端情況）→ 這輪跳過
     logWorld(`<span class="wc-answer wc-idle-chat">${_wcNameHtml(a)}：${_wcEsc(pair[0])}</span>`);
-    setTimeout(function () {
+    setTimeout(function () {var __pi=__P.e(2773);try{
         if (!_wcCanIdleChat()) return;
         logWorld(`<span class="wc-answer wc-idle-chat">${_wcNameHtml(b)}：${_wcEsc(pair[1])}</span>`);
-    }, 900 + Math.floor(Math.random() * 900));
-}
+    }finally{__P.x(__pi)}}, 900 + Math.floor(Math.random() * 900));
+}finally{__P.x(__pi)}}
 
-function _wcRememberChatLine(line) {
+function _wcRememberChatLine(line) {var __pi=__P.e(2775);try{
     if (!line) return '';
     _wcRecentIdleLines.push(line);
     while (_wcRecentIdleLines.length > WC_RECENT_CHAT_LIMIT) _wcRecentIdleLines.shift();
     return line;
-}
-function _wcPickIdleChatLine() {
+}finally{__P.x(__pi)}}
+function _wcPickIdleChatLine() {var __pi=__P.e(2776);try{
     let pool = (Array.isArray(WC_ALL_CHAT_LINES) ? WC_ALL_CHAT_LINES : []).filter(Boolean);
     if (!pool.length) return '';
     let fresh = [];
@@ -1779,17 +1779,17 @@ function _wcPickIdleChatLine() {
         if (_wcRecentIdleLines.indexOf(pool[i]) < 0) fresh.push(pool[i]);
     }
     return _wcRememberChatLine(_wcPick(fresh.length ? fresh : pool));
-}
-function _wcLogOptionalNpcLine(id, npc, kind, question, fallback, className) {
+}finally{__P.x(__pi)}}
+function _wcLogOptionalNpcLine(id, npc, kind, question, fallback, className) {var __pi=__P.e(2779);try{
     fallback = String(fallback || '').trim();
     let nameHtml = _wcNameHtml(id);
     let emitted = false;
-    function emit(text) {
+    function emit(text) {var __pi=__P.e(2777);try{
         if (emitted) return;
         emitted = true;
         let finalText = String(text || '').trim() || fallback;
         logWorld(`<span class="${className}">${nameHtml}：${_wcEsc(finalText)}</span>`);
-    }
+    }finally{__P.x(__pi)}}
     let language = (typeof window !== 'undefined') ? window.idleLineageNpcLanguage : null;
     let enabled = false;
     try {
@@ -1806,17 +1806,17 @@ function _wcLogOptionalNpcLine(id, npc, kind, question, fallback, className) {
             persona: npc && npc.persona ? npc.persona : '',
             question: question || '',
             fallback: fallback
-        }, 9000)).then(function (rewritten) {
+        }, 9000)).then(function (rewritten) {var __pi=__P.e(2778);try{
             emit(rewritten);
-        }).catch(function () {
+        }finally{__P.x(__pi)}}).catch(function () {
             emit(fallback);
         });
     } catch (e) {
         emit(fallback);
     }
-}
+}finally{__P.x(__pi)}}
 
-function syncNpcLanguageSetting() {
+function syncNpcLanguageSetting() {var __pi=__P.e(2780);try{
     let checkbox = document.getElementById('set-npc-language-on');
     let control = document.getElementById('npc-language-setting');
     if (!checkbox) return;
@@ -1838,37 +1838,37 @@ function syncNpcLanguageSetting() {
             ? '僅限 Idle Lineage 安裝版'
             : (!available ? '本機 NPC AI 模型未安裝' : (checkbox.checked ? 'NPC AI 對話已開啟' : 'NPC AI 對話已關閉'));
     }
-}
+}finally{__P.x(__pi)}}
 
-function setNpcLanguageEnabled(enabled) {
+function setNpcLanguageEnabled(enabled) {var __pi=__P.e(2781);try{
     let language = (typeof window !== 'undefined') ? window.idleLineageNpcLanguage : null;
     try {
         if (language && typeof language.setEnabled === 'function')
             language.setEnabled(enabled === true);
     } catch (e) {}
     syncNpcLanguageSetting();
-}
+}finally{__P.x(__pi)}}
 
-function _wcCanIdleChat() {
+function _wcCanIdleChat() {var __pi=__P.e(2782);try{
     if (typeof document === 'undefined') return false;
     let game = document.getElementById('game-screen');
     if (!game || game.classList.contains('hidden')) return false;
     if (typeof player === 'undefined' || !player || !player.cls) return false;
     if (typeof state !== 'undefined' && state && state.ff) return false;
     return typeof logWorld === 'function';
-}
-function _wcPostIdleChat() {
+}finally{__P.x(__pi)}}
+function _wcPostIdleChat() {var __pi=__P.e(2784);try{
     if (!_wcCanIdleChat()) return;
     if (Math.random() < 0.35) { _wcPostTrashTalk(); return; }   // 🔥 v3.6.74 三成機率改成兩人互嗆（其餘維持原本的日常閒聊）
     let count = 1 + Math.floor(Math.random() * 3);
     for (let i = 0; i < count; i++) {
-        setTimeout(function() {
+        setTimeout(function() {var __pi=__P.e(2783);try{
             if (!_wcCanIdleChat()) return;
             let id = _wcSpawnNpc();
             _wcLogOptionalNpcLine(id, _wcNpcs[id], 'chat', '', _wcPickIdleChatLine(), 'wc-answer wc-idle-chat');
-        }, i * (650 + Math.floor(Math.random() * 450)));
+        }finally{__P.x(__pi)}}, i * (650 + Math.floor(Math.random() * 450)));
     }
-}
+}finally{__P.x(__pi)}}
 const WC_UNKNOWN_LINES = [
     '這個我還真不知道，等其他人回你。',
     '沒研究耶，你問問看別人。',
@@ -1907,28 +1907,28 @@ const WC_TONE = {
 };
 
 // ---- 問題分類 ----
-function _wcMatchTopic(q) {
+function _wcMatchTopic(q) {var __pi=__P.e(2786);try{
     let dynamic = _wcDynamicTopic(q);
     if (dynamic) return dynamic;
     let best = null, bestHit = 0;
-    WC_TOPICS.forEach(t => {
+    WC_TOPICS.forEach(t => {var __pi=__P.e(2785);try{
         let hit = t.kw.reduce((n, k) => n + (q.indexOf(k) >= 0 ? k.length : 0), 0);
         if (hit > bestHit) { bestHit = hit; best = t; }
-    });
+    }finally{__P.x(__pi)}});
     return best;
-}
+}finally{__P.x(__pi)}}
 const WC_GAME_CONTEXT_WORDS = [
     '天堂', '遊戲', '角色', '職業', '技能', '魔法', '武器', '防具', '裝備', '道具', '物品', '材料',
     '怪物', '魔物', '頭目', '掉落', '掉寶', '地圖', '練功', '掛機', '等級', '經驗', '金幣', '龍鑽',
     '血盟', '攻城', 'PVP', 'PK', '性向', '傭兵', '寵物', '召喚', '娃娃', '遺物', '變身', '黑市',
     '收購', '製作', '強化', '解封', '巴仗', '巴杖', '魔杖', '靈魂之球'
 ];
-function _wcLooksLikeGameQuestion(q) {
+function _wcLooksLikeGameQuestion(q) {var __pi=__P.e(2787);try{
     let text = String(q || '');
     if (_wcMatchTopic(text)) return true;
     let lower = text.toLowerCase();
     return WC_GAME_CONTEXT_WORDS.some(word => lower.indexOf(String(word).toLowerCase()) >= 0);
-}
+}finally{__P.x(__pi)}}
 
 // 世界頻道群嘲採片段組合判定：允許中間插字、英文大小寫與空白差異，但不讓單一「PK／垃圾」誤觸發。
 const WC_MASS_TAUNT_PATTERNS = [
@@ -1961,15 +1961,15 @@ const WC_MASS_TAUNT_REPLIES = [
 ];
 const WC_MASS_TAUNT_WINDOW_MS = 30 * 60 * 1000;
 const WC_MASS_TAUNT_BATTLE_CHANCE = 0.10;
-function _wcIsMassTaunt(q) {
+function _wcIsMassTaunt(q) {var __pi=__P.e(2789);try{
     q = String(q || '').toLowerCase().replace(/[\s　，。！？!?、,.；;：:「」『』（）()]/g, '');
-    return WC_MASS_TAUNT_PATTERNS.some(pattern => {
+    return WC_MASS_TAUNT_PATTERNS.some(pattern => {var __pi=__P.e(2788);try{
         let allHit = !pattern.all || pattern.all.every(key => q.indexOf(key) >= 0);
         let anyHit = !pattern.any || pattern.any.some(key => q.indexOf(key) >= 0);
         return allHit && anyHit;
-    });
-}
-function _wcMassTauntRosterEntry(raw) {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function _wcMassTauntRosterEntry(raw) {var __pi=__P.e(2790);try{
     if (!raw || !raw.n) return null;
     let avatar = (typeof TROLL_CLASS_BY_AVATAR !== 'undefined' && TROLL_CLASS_BY_AVATAR[raw.avatar]) ? raw.avatar : '男戰士';
     let alignmentValue = (typeof pvpClampAlignment === 'function')
@@ -1987,8 +1987,8 @@ function _wcMassTauntRosterEntry(raw) {
         clanLeader: !!raw.clanLeader,
         until: Math.max(0, Number(raw.until) || 0)
     };
-}
-function _wcMassTauntState() {
+}finally{__P.x(__pi)}}
+function _wcMassTauntState() {var __pi=__P.e(2792);try{
     if (typeof player === 'undefined' || !player || !player.cls) return null;
     let st = player.wcMassTaunt;
     let now = Date.now();
@@ -1997,19 +1997,19 @@ function _wcMassTauntState() {
         return null;
     }
     let seen = new Set();
-    st.roster = st.roster.map(_wcMassTauntRosterEntry).filter(entry => {
+    st.roster = st.roster.map(_wcMassTauntRosterEntry).filter(entry => {var __pi=__P.e(2791);try{
         if (!entry || seen.has(entry.n)) return false;
         seen.add(entry.n);
         return true;
-    }).slice(0, 20);
+    }finally{__P.x(__pi)}}).slice(0, 20);
     if (!st.roster.length) { delete player.wcMassTaunt; return null; }
     return st;
-}
-function wcMassTauntGroupBattleActive() {
+}finally{__P.x(__pi)}}
+function wcMassTauntGroupBattleActive() {var __pi=__P.e(2793);try{
     let battle = typeof mapState !== 'undefined' && mapState ? mapState.wcMassTauntBattle : null;
     return !!(battle && battle.map === mapState.current && Array.isArray(battle.roster));
-}
-function wcMassTauntMaybeStartGroupBattle(encounter) {
+}finally{__P.x(__pi)}}
+function wcMassTauntMaybeStartGroupBattle(encounter) {var __pi=__P.e(2795);try{
     if (!encounter || encounter._wcMassTauntBattle || wcMassTauntGroupBattleActive()) return false;
     if (typeof mapState === 'undefined' || !mapState || !mapState.current || mapState.current.startsWith('town_')) return false;
     if ((typeof isSiegeArea === 'function' && isSiegeArea(mapState.current)) ||
@@ -2020,9 +2020,9 @@ function wcMassTauntMaybeStartGroupBattle(encounter) {
     let st = _wcMassTauntState();
     if (!st || !Array.isArray(player.trollPlayers)) return false;
     let grudges = new Map();
-    player.trollPlayers.forEach(entry => {
+    player.trollPlayers.forEach(entry => {var __pi=__P.e(2794);try{
         if (entry && entry.n && (entry.source === 'worldChannel' || entry.wcGrudge)) grudges.set(entry.n, entry);
-    });
+    }finally{__P.x(__pi)}});
     let roster = st.roster.map(entry => _wcMassTauntRosterEntry(grudges.get(entry.n))).filter(Boolean);
     if (!roster.length) { delete player.wcMassTaunt; return false; }
     if (Math.random() >= WC_MASS_TAUNT_BATTLE_CHANCE) return false;
@@ -2049,8 +2049,8 @@ function wcMassTauntMaybeStartGroupBattle(encounter) {
         logSys('<span class="text-red-400 font-bold">你先前挑釁的玩家們在狩獵區包圍了你！</span>');
     }
     return true;
-}
-function wcMassTauntGroupBattleNextOpponent() {
+}finally{__P.x(__pi)}}
+function wcMassTauntGroupBattleNextOpponent() {var __pi=__P.e(2796);try{
     let battle = wcMassTauntGroupBattleActive() ? mapState.wcMassTauntBattle : null;
     if (!battle) return null;
     while (battle.next < battle.roster.length) {
@@ -2063,8 +2063,8 @@ function wcMassTauntGroupBattleNextOpponent() {
         }
     }
     return null;
-}
-function wcMassTauntGroupBattleFill() {
+}finally{__P.x(__pi)}}
+function wcMassTauntGroupBattleFill() {var __pi=__P.e(2797);try{
     if (!wcMassTauntGroupBattleActive() || mapState._wcMassTauntBattleFilling) return;
     mapState._wcMassTauntBattleFilling = true;
     try {
@@ -2075,8 +2075,8 @@ function wcMassTauntGroupBattleFill() {
     } finally {
         mapState._wcMassTauntBattleFilling = false;
     }
-}
-function wcMassTauntGroupBattleEnd(reason) {
+}finally{__P.x(__pi)}}
+function wcMassTauntGroupBattleEnd(reason) {var __pi=__P.e(2798);try{
     let battle = typeof mapState !== 'undefined' && mapState ? mapState.wcMassTauntBattle : null;
     if (!battle) return;
     mapState.wcMassTauntBattle = null;
@@ -2091,8 +2091,8 @@ function wcMassTauntGroupBattleEnd(reason) {
         if (typeof logSys === 'function') logSys('<span class="text-emerald-300 font-bold">你擊退了前來圍堵的玩家們。</span>');
     }
     if (typeof renderMobs === 'function') renderMobs();
-}
-function wcMassTauntGroupBattleOnKill(mob) {
+}finally{__P.x(__pi)}}
+function wcMassTauntGroupBattleOnKill(mob) {var __pi=__P.e(2799);try{
     if (!mob || !mob._wcMassTauntBattle || !wcMassTauntGroupBattleActive()) return;
     let battle = mapState.wcMassTauntBattle;
     if (!Array.isArray(battle.defeated)) battle.defeated = [];
@@ -2101,11 +2101,11 @@ function wcMassTauntGroupBattleOnKill(mob) {
     battle.defeated.push(battleKey);
     battle.kills = battle.defeated.length;
     if (battle.kills >= battle.total) wcMassTauntGroupBattleEnd('victory');
-}
-function wcMassTauntOnLeaveBattleArea() {
+}finally{__P.x(__pi)}}
+function wcMassTauntOnLeaveBattleArea() {var __pi=__P.e(2800);try{
     if (typeof mapState !== 'undefined' && mapState && mapState.wcMassTauntBattle) wcMassTauntGroupBattleEnd('leave');
-}
-function _wcTriggerMassTaunt() {
+}finally{__P.x(__pi)}}
+function _wcTriggerMassTaunt() {var __pi=__P.e(2801);try{
     let count = 10 + Math.floor(Math.random() * 11);   // 10~20 人
     let replies = WC_MASS_TAUNT_REPLIES.slice();
     for (let i = replies.length - 1; i > 0; i--) {
@@ -2136,10 +2136,10 @@ function _wcTriggerMassTaunt() {
         Object.keys(clanHatred).forEach(clanId => npcClanAdjustHatred(clanId, clanHatred[clanId]));
     }
     if (chaseChanged && typeof saveGame === 'function') saveGame();
-}
+}finally{__P.x(__pi)}}
 
 // ================= 💬 發問主流程 =================
-function worldChannelAsk() {
+function worldChannelAsk() {var __pi=__P.e(2804);try{
     let input = document.getElementById('world-input');
     if (!input) return;
     let q = String(input.value || '').trim();
@@ -2169,8 +2169,8 @@ function worldChannelAsk() {
     for (let i = kinds.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
     for (let i = 0; i < n; i++) {
         let delay = 500 + i * (600 + Math.floor(Math.random() * 900));
-        (function (kind, delay) {
-            setTimeout(function () {
+        (function (kind, delay) {var __pi=__P.e(2803);try{
+            setTimeout(function () {var __pi=__P.e(2802);try{
                 try {
                     let id = _wcSpawnNpc();
                     let npc = _wcNpcs[id];
@@ -2187,13 +2187,13 @@ function worldChannelAsk() {
                         _wcLogOptionalNpcLine(id, npc, 'mock', q, _wcPick(WC_MOCK_LINES), 'wc-mock');
                     }
                 } catch (e) {}
-            }, delay);
-        })(kinds[i], delay);
+            }finally{__P.x(__pi)}}, delay);
+        }finally{__P.x(__pi)}})(kinds[i], delay);
     }
-}
+}finally{__P.x(__pi)}}
 
 // ================= 👆 NPC 名字點擊：嘲諷／感謝 =================
-function worldChannelNpcMenu(id, ev) {
+function worldChannelNpcMenu(id, ev) {var __pi=__P.e(2807);try{
     if (ev) {
         ev.preventDefault();
         ev.stopPropagation();
@@ -2227,15 +2227,15 @@ function worldChannelNpcMenu(id, ev) {
     menu.style.left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y + 8, window.innerHeight - rect.height - 8)) + 'px';
 
-    setTimeout(function() {
+    setTimeout(function() {var __pi=__P.e(2806);try{
         if (_wcMenuOpenId !== id || !document.body.contains(menu)) return;
-        _wcMenuDocHandler = function(e) {
+        _wcMenuDocHandler = function(e) {var __pi=__P.e(2805);try{
             if (!menu.contains(e.target)) worldChannelCloseMenu();
-        };
+        }finally{__P.x(__pi)}};
         document.addEventListener('click', _wcMenuDocHandler);
-    }, 0);
-}
-function worldChannelCloseMenu() {
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
+function worldChannelCloseMenu() {var __pi=__P.e(2808);try{
     let m = document.getElementById('world-channel-npc-menu');
     if (m) m.remove();
     let legacy = document.querySelector('.wc-menu');
@@ -2245,9 +2245,9 @@ function worldChannelCloseMenu() {
         _wcMenuDocHandler = null;
     }
     _wcMenuOpenId = null;
-}
+}finally{__P.x(__pi)}}
 
-function _wcContactFromNpc(npc) {
+function _wcContactFromNpc(npc) {var __pi=__P.e(2809);try{
     if (!npc || !npc.name) return null;
     return {
         n:String(npc.name).trim().slice(0, 24),
@@ -2272,8 +2272,8 @@ function _wcContactFromNpc(npc) {
         privateImpactTimes:(Array.isArray(npc.privateImpactTimes) ? npc.privateImpactTimes : []).slice(-6),
         lastChatAt:Date.now()
     };
-}
-function socialRememberNpc(npc, persist) {
+}finally{__P.x(__pi)}}
+function socialRememberNpc(npc, persist) {var __pi=__P.e(2810);try{
     if (!npc || !npc.name || typeof player === 'undefined' || !player || !player.cls) return;
     if (typeof pvpEnsureState === 'function') pvpEnsureState();
     if (!Array.isArray(player.socialNpcContacts)) player.socialNpcContacts = [];
@@ -2285,14 +2285,14 @@ function socialRememberNpc(npc, persist) {
     player.socialNpcContacts = player.socialNpcContacts.slice(0, 20);
     if (persist !== false && typeof saveGame === 'function') saveGame();
     if (typeof renderPvpTab === 'function') renderPvpTab();
-}
-function socialGetRecentContacts() {
+}finally{__P.x(__pi)}}
+function socialGetRecentContacts() {var __pi=__P.e(2811);try{
     if (typeof pvpEnsureState === 'function') pvpEnsureState();
     return (player && Array.isArray(player.socialNpcContacts) ? player.socialNpcContacts : []).slice(0, 20);
-}
-function _wcKnownNpcCandidates() {
+}finally{__P.x(__pi)}}
+function _wcKnownNpcCandidates() {var __pi=__P.e(2815);try{
     let out = [], seen = Object.create(null);
-    let add = function(raw, recent) {
+    let add = function(raw, recent) {var __pi=__P.e(2813);try{
         if (!raw) return;
         let name = String(raw.n || raw.name || '').trim().slice(0, 24);
         if (!name) return;
@@ -2329,30 +2329,30 @@ function _wcKnownNpcCandidates() {
                 lastChatAt:Math.max(prior.lastChatAt || 0, row.lastChatAt || 0)
             });
             if (!row.clanId && oldClan.clanId) Object.assign(prior, oldClan);
-            Object.keys(oldPrivate).forEach(key => {
+            Object.keys(oldPrivate).forEach(key => {var __pi=__P.e(2812);try{
                 if (row[key] == null && oldPrivate[key] != null) prior[key] = oldPrivate[key];
-            });
+            }finally{__P.x(__pi)}});
         }
-    };
+    }finally{__P.x(__pi)}};
     socialGetRecentContacts().forEach(rec => add(rec, true));
     Object.keys(_wcNpcs).forEach(id => add(_wcNpcs[id], false));
     try { if (typeof npcClanSocialRoster === 'function') npcClanSocialRoster(player).forEach(rec => add(rec, false)); } catch (e) {}
-    ['pvpRevengeList', 'trollPlayers', 'pvpKillWhispers'].forEach(key => {
+    ['pvpRevengeList', 'trollPlayers', 'pvpKillWhispers'].forEach(key => {var __pi=__P.e(2814);try{
         (Array.isArray(player && player[key]) ? player[key] : []).forEach(rec => add(rec, false));
-    });
+    }finally{__P.x(__pi)}});
     return out;
-}
-function socialSearchNpcCandidates(query) {
+}finally{__P.x(__pi)}}
+function socialSearchNpcCandidates(query) {var __pi=__P.e(2817);try{
     let needle = String(query || '').trim().toLowerCase().replace(/\s+/g, '');
     if (needle.length < 2) return [];
     return _wcKnownNpcCandidates().filter(rec => rec.n.toLowerCase().replace(/\s+/g, '').includes(needle))
-        .sort((a, b) => {
+        .sort((a, b) => {var __pi=__P.e(2816);try{
             let ae = a.n.toLowerCase() === needle ? 1 : 0;
             let be = b.n.toLowerCase() === needle ? 1 : 0;
             return be - ae || Number(b.recent) - Number(a.recent) || (b.lastChatAt || 0) - (a.lastChatAt || 0) || a.n.localeCompare(b.n, 'zh-Hant');
-        }).slice(0, 20);
-}
-function _wcHydrateKnownNpc(raw) {
+        }finally{__P.x(__pi)}}).slice(0, 20);
+}finally{__P.x(__pi)}}
+function _wcHydrateKnownNpc(raw) {var __pi=__P.e(2818);try{
     if (!raw || !raw.n) return null;
     let name = String(raw.n).slice(0, 24);
     let existingId = Object.keys(_wcNpcs).find(id => _wcNpcs[id] && _wcNpcs[id].name === name);
@@ -2391,8 +2391,8 @@ function _wcHydrateKnownNpc(raw) {
         if (removeId !== id) delete _wcNpcs[removeId];
     }
     return id;
-}
-function socialOpenPrivateByName(encodedName) {
+}finally{__P.x(__pi)}}
+function socialOpenPrivateByName(encodedName) {var __pi=__P.e(2819);try{
     let name = String(encodedName || '');
     try { name = decodeURIComponent(name); } catch (e) {}
     let raw = _wcKnownNpcCandidates().find(rec => rec.n === name);
@@ -2404,7 +2404,7 @@ function socialOpenPrivateByName(encodedName) {
     if (!id) return false;
     worldChannelPrivateChat(id);
     return true;
-}
+}finally{__P.x(__pi)}}
 
 const WC_PRIVATE_OPENERS = {
     helpful: ['安安，有什麼事？', '密我幹嘛？有問題就問吧。', '我在，怎麼了？'],
@@ -2484,27 +2484,27 @@ const WC_PRIVATE_CHASE_SUFFIXES = [
 ];
 const WC_PRIVATE_BOND_GIFT_CHANCE = 0.10;
 
-function _wcPrivatePush(npc, role, text) {
+function _wcPrivatePush(npc, role, text) {var __pi=__P.e(2820);try{
     if (!npc) return;
     if (!Array.isArray(npc.privateMessages)) npc.privateMessages = [];
     let clean = String(text || '').trim();
     if (!clean) return;
     npc.privateMessages.push({ role:role, text:clean, at:Date.now() });
     while (npc.privateMessages.length > 12) npc.privateMessages.shift();
-}
-function _wcPrivateCountWords(text, words) {
+}finally{__P.x(__pi)}}
+function _wcPrivateCountWords(text, words) {var __pi=__P.e(2822);try{
     let count = 0;
-    (words || []).forEach(word => { if (text.indexOf(word) >= 0) count++; });
+    (words || []).forEach(word => {var __pi=__P.e(2821);try{ if (text.indexOf(word) >= 0) count++; }finally{__P.x(__pi)}});
     return count;
-}
-function _wcPrivateEmotionTone(message) {
+}finally{__P.x(__pi)}}
+function _wcPrivateEmotionTone(message) {var __pi=__P.e(2823);try{
     let normalized = String(message || '').trim().toLowerCase().replace(/\s+/g, '');
     if (!normalized) return 'neutral';
     let positive = _wcPrivateCountWords(normalized, WC_PRIVATE_POSITIVE_WORDS);
     let negative = _wcPrivateCountWords(normalized, WC_PRIVATE_NEGATIVE_WORDS);
     return positive > negative ? 'positive' : (negative > positive ? 'negative' : 'neutral');
-}
-function _wcPrivateGrantGift(npc) {
+}finally{__P.x(__pi)}}
+function _wcPrivateGrantGift(npc) {var __pi=__P.e(2824);try{
     if (!npc || typeof pledgeBonusDrop !== 'function') return null;
     let reward = pledgeBonusDrop({
         n:npc.name,
@@ -2516,8 +2516,8 @@ function _wcPrivateGrantGift(npc) {
     let itemName = String(reward.fullName || ((DB.items[reward.item.id] || {}).n) || '物品');
     _wcPrivatePush(npc, 'npc', `跟你聊得很開心，剛好有個用不到的「${itemName}」，送你吧。`);
     return reward;
-}
-function _wcPrivateApplyEmotion(npc, message) {
+}finally{__P.x(__pi)}}
+function _wcPrivateApplyEmotion(npc, message) {var __pi=__P.e(2825);try{
     let result = { tone:'neutral', delta:0, locked:false, outcome:'', gift:null };
     if (!npc) return result;
     npc.privateEmotion = Math.max(-10, Math.min(10, Math.round(Number(npc.privateEmotion) || 0)));
@@ -2549,29 +2549,29 @@ function _wcPrivateApplyEmotion(npc, message) {
         if (roll < WC_PRIVATE_BOND_GIFT_CHANCE) result.gift = _wcPrivateGrantGift(npc);
     }
     return result;
-}
-function _wcPrivateChaseTone(npc, core) {
+}finally{__P.x(__pi)}}
+function _wcPrivateChaseTone(npc, core) {var __pi=__P.e(2826);try{
     if (!npc || npc.privateEmotionOutcome !== 'chase') return core;
     if (!core) return _wcPick(WC_PRIVATE_CHASE_REPLIES);
     return _wcPick(WC_PRIVATE_CHASE_PREFIXES) + core.replace(/[。！!]+$/, '') + _wcPick(WC_PRIVATE_CHASE_SUFFIXES);
-}
-function _wcPrivateRemoveWorldGrudge(npc) {
+}finally{__P.x(__pi)}}
+function _wcPrivateRemoveWorldGrudge(npc) {var __pi=__P.e(2828);try{
     try {
         if (npc && npc.privateEmotionOutcome === 'chase') return false;
         if (!npc || !Array.isArray(player.trollPlayers)) return false;
         let removed = false;
-        player.trollPlayers = player.trollPlayers.filter(entry => {
+        player.trollPlayers = player.trollPlayers.filter(entry => {var __pi=__P.e(2827);try{
             let match = entry && entry.n === npc.name && (entry.source === 'worldChannel' || entry.wcGrudge);
             if (match) removed = true;
             return !match;
-        });
+        }finally{__P.x(__pi)}});
         if (!removed) return false;
         if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(npc.name);
         if (typeof saveGame === 'function') saveGame();
         return true;
     } catch (e) { return false; }
-}
-function _wcPrivateApplyImpact(npc, message) {
+}finally{__P.x(__pi)}}
+function _wcPrivateApplyImpact(npc, message) {var __pi=__P.e(2829);try{
     let normalized = String(message || '').trim().toLowerCase().replace(/\s+/g, '');
     let result = { mood:'neutral', changed:false, grudgeAdded:false, grudgeReleased:false };
     if (!npc || normalized.length < 2) return result;
@@ -2606,8 +2606,8 @@ function _wcPrivateApplyImpact(npc, message) {
     if (delta < 0 && npc.privateHatred === 0)
         result.grudgeReleased = _wcPrivateRemoveWorldGrudge(npc);
     return result;
-}
-function _wcPrivateContinuationTopic(npc, message) {
+}finally{__P.x(__pi)}}
+function _wcPrivateContinuationTopic(npc, message) {var __pi=__P.e(2830);try{
     let clean = String(message || '').trim();
     if (!/^(直接說|說啊|講啊|快說|請分享|分享一下|繼續|然後呢|詳細點|說清楚|別賣關子)[！!。.]?$/.test(clean))
         return clean;
@@ -2619,8 +2619,8 @@ function _wcPrivateContinuationTopic(npc, message) {
         if (prior && prior !== clean) return prior;
     }
     return clean;
-}
-function _wcPrivateFallback(npc, message, mood) {
+}finally{__P.x(__pi)}}
+function _wcPrivateFallback(npc, message, mood) {var __pi=__P.e(2831);try{
     let topicMessage = _wcPrivateContinuationTopic(npc, message);
     if (/(武器|裝備)/.test(topicMessage) && /(最強|最好|推薦|好用)/.test(topicMessage)) {
         let direct = {
@@ -2647,18 +2647,18 @@ function _wcPrivateFallback(npc, message, mood) {
     let personaReplies = WC_PRIVATE_REPLIES[npc.persona] || WC_PRIVATE_REPLIES.helpful;
     let replyMood = npc.privateEmotionOutcome === 'bond' ? 'friendly' : mood;
     return _wcPick(personaReplies[replyMood] || personaReplies.neutral);
-}
-function _wcPrivatePrompt(npc) {
+}finally{__P.x(__pi)}}
+function _wcPrivatePrompt(npc) {var __pi=__P.e(2833);try{
     let messages = Array.isArray(npc.privateMessages) ? npc.privateMessages : [];
     let contextEnd = messages.length;
     if (contextEnd && messages[contextEnd - 1] && messages[contextEnd - 1].role === 'player')
         contextEnd--;
-    return messages.slice(Math.max(0, contextEnd - 6), contextEnd).filter(entry => entry && entry.role !== 'system').map(entry => {
+    return messages.slice(Math.max(0, contextEnd - 6), contextEnd).filter(entry => entry && entry.role !== 'system').map(entry => {var __pi=__P.e(2832);try{
         let who = entry.role === 'player' ? '玩家' : 'NPC';
         return `${who}：${String(entry.text || '').slice(0, 120)}`;
-    }).join('\n');
-}
-function _wcPrivateRender() {
+    }finally{__P.x(__pi)}}).join('\n');
+}finally{__P.x(__pi)}}
+function _wcPrivateRender() {var __pi=__P.e(2836);try{
     let dialog = document.getElementById('world-channel-private-dialog');
     let npc = _wcNpcs[_wcPrivateActiveId];
     if (!dialog || !npc) return;
@@ -2677,11 +2677,11 @@ function _wcPrivateRender() {
             `<button type="button" class="wc-private-close" title="關閉" aria-label="關閉">×</button>` +
         `</div>` +
         `<div class="wc-private-messages">` +
-            messages.map(entry => {
+            messages.map(entry => {var __pi=__P.e(2834);try{
                 let role = entry.role === 'player' ? 'player' : (entry.role === 'system' ? 'system' : 'npc');
                 let label = role === 'player' ? '你' : (role === 'npc' ? _wcEsc(npc.name) : '');
                 return `<div class="wc-private-message wc-private-${role}">${label ? `<div class="wc-private-speaker">${label}</div>` : ''}<div>${_wcEsc(entry.text)}</div></div>`;
-            }).join('') +
+            }finally{__P.x(__pi)}}).join('') +
             (pending ? `<div class="wc-private-message wc-private-npc wc-private-pending"><div class="wc-private-speaker">${_wcEsc(npc.name)}</div><div>……</div></div>` : '') +
         `</div>` +
         diplomacy +
@@ -2690,17 +2690,17 @@ function _wcPrivateRender() {
             `<button type="submit" ${pending ? 'disabled' : ''}>送出</button>` +
         `</form>`;
     dialog.querySelector('.wc-private-close').addEventListener('click', worldChannelPrivateClose);
-    dialog.querySelector('.wc-private-compose').addEventListener('submit', function(e) {
+    dialog.querySelector('.wc-private-compose').addEventListener('submit', function(e) {var __pi=__P.e(2835);try{
         e.preventDefault();
         let input = this.querySelector('input');
         worldChannelPrivateSend(input && input.value);
-    });
+    }finally{__P.x(__pi)}});
     let messageBox = dialog.querySelector('.wc-private-messages');
     if (messageBox) messageBox.scrollTop = messageBox.scrollHeight;
     let input = dialog.querySelector('.wc-private-compose input');
     if (input && !input.disabled) input.focus();
-}
-function worldChannelPrivateChat(id) {
+}finally{__P.x(__pi)}}
+function worldChannelPrivateChat(id) {var __pi=__P.e(2838);try{
     let npc = _wcNpcs[id];
     worldChannelCloseMenu();
     if (!npc) { logWorld('<span class="wc-sys">這個人已經下線了。</span>'); return; }
@@ -2715,21 +2715,21 @@ function worldChannelPrivateChat(id) {
         overlay.id = 'world-channel-private-overlay';
         overlay.className = 'wc-private-overlay';
         overlay.innerHTML = `<section id="world-channel-private-dialog" class="wc-private-dialog" role="dialog" aria-modal="true"></section>`;
-        overlay.addEventListener('click', function(e) {
+        overlay.addEventListener('click', function(e) {var __pi=__P.e(2837);try{
             if (e.target === overlay) worldChannelPrivateClose();
-        });
+        }finally{__P.x(__pi)}});
         document.body.appendChild(overlay);
     }
     _wcPrivateRender();
-}
-function worldChannelPrivateClose() {
+}finally{__P.x(__pi)}}
+function worldChannelPrivateClose() {var __pi=__P.e(2839);try{
     let npc = _wcNpcs[_wcPrivateActiveId];
     if (npc) socialRememberNpc(npc);
     let overlay = document.getElementById('world-channel-private-overlay');
     if (overlay) overlay.remove();
     _wcPrivateActiveId = null;
-}
-function worldChannelPrivateSend(rawMessage) {
+}finally{__P.x(__pi)}}
+function worldChannelPrivateSend(rawMessage) {var __pi=__P.e(2843);try{
     let id = _wcPrivateActiveId;
     let npc = _wcNpcs[id];
     let message = String(rawMessage || '').trim();
@@ -2777,23 +2777,23 @@ function worldChannelPrivateSend(rawMessage) {
             currentMessage: message,
             grounded: grounded,
             fallback: fallback
-        }, 15000)).then(function(reply) {
+        }, 15000)).then(function(reply) {var __pi=__P.e(2840);try{
             _wcPrivatePush(npc, 'npc', String(reply || '').trim() || fallback);
-        }).catch(function() {
+        }finally{__P.x(__pi)}}).catch(function() {var __pi=__P.e(2841);try{
             _wcPrivatePush(npc, 'npc', fallback);
-        }).finally(function() {
+        }finally{__P.x(__pi)}}).finally(function() {var __pi=__P.e(2842);try{
             delete _wcPrivatePendingIds[id];
             socialRememberNpc(npc);
             if (_wcPrivateActiveId === id) _wcPrivateRender();
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {
         delete _wcPrivatePendingIds[id];
         _wcPrivatePush(npc, 'npc', fallback);
         socialRememberNpc(npc);
         _wcPrivateRender();
     }
-}
-function worldChannelPrivateDiplomacy(action) {
+}finally{__P.x(__pi)}}
+function worldChannelPrivateDiplomacy(action) {var __pi=__P.e(2844);try{
     let id = _wcPrivateActiveId;
     let npc = _wcNpcs[id];
     if (!npc || !npc.clanLeader || !npc.clanId || _wcPrivatePendingIds[id]) return;
@@ -2818,7 +2818,7 @@ function worldChannelPrivateDiplomacy(action) {
     socialRememberNpc(npc);
     if (typeof renderClanTab === 'function') renderClanTab();
     _wcPrivateRender();
-}
+}finally{__P.x(__pi)}}
 
 const WC_TAUNT_OUT = ['你這種等級也敢教人？', '講得好像你很懂一樣。', '嘴巴閉上會比較有幫助。', '你回的這什麼廢話。', '沒料就不要出來丟臉。'];
 const WC_TAUNT_BACK = {
@@ -2837,7 +2837,7 @@ const WC_THANK_BACK = {
     trader: ['免費的建議就這樣，要裝備再找我。', '不客氣，記得來光顧。', '好說。']
 };
 
-function worldChannelTaunt(id) {
+function worldChannelTaunt(id) {var __pi=__P.e(2845);try{
     let npc = _wcNpcs[id];
     worldChannelCloseMenu();
     if (!npc) { logWorld('<span class="wc-sys">這個人已經下線了。</span>'); return; }
@@ -2855,8 +2855,8 @@ function worldChannelTaunt(id) {
         npc.blocked = true;
         _wcBlockedNotice();
     }
-}
-function worldChannelThank(id) {
+}finally{__P.x(__pi)}}
+function worldChannelThank(id) {var __pi=__P.e(2847);try{
     let npc = _wcNpcs[id];
     worldChannelCloseMenu();
     if (!npc) { logWorld('<span class="wc-sys">這個人已經下線了。</span>'); return; }
@@ -2871,20 +2871,20 @@ function worldChannelThank(id) {
     try {
         if (npc.privateEmotionOutcome !== 'chase' && Array.isArray(player.trollPlayers)) {
             let removed = false;
-            player.trollPlayers = player.trollPlayers.filter(t => {
+            player.trollPlayers = player.trollPlayers.filter(t => {var __pi=__P.e(2846);try{
                 let isWorldGrudge = t && t.n === npc.name && (t.source === 'worldChannel' || t.wcGrudge);
                 if (isWorldGrudge) removed = true;
                 return !isWorldGrudge;
-            });
+            }finally{__P.x(__pi)}});
             if (!removed) return;
             if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(npc.name);   // 🔒 v3.6.81 消氣＝判定不會再追殺 → 解除性向值鎖（宣戰凍結者不解）
             logWorld(`<span class="wc-sys">${nameHtml} 好像沒那麼氣了。</span>`);
             if (typeof saveGame === 'function') saveGame();
         }
     } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 // 記仇：寫進白目玩家名單（結構比照 js/24 _startWandererChase：n／avatar／alignmentValue／until）
-function _wcAddGrudge(npc, opts) {
+function _wcAddGrudge(npc, opts) {var __pi=__P.e(2848);try{
     opts = opts || {};
     try {
         if (typeof player === 'undefined' || !player || !player.cls) return false;
@@ -2924,11 +2924,11 @@ function _wcAddGrudge(npc, opts) {
         if (!opts.deferSave && typeof saveGame === 'function') saveGame();
         return true;
     } catch (e) { return false; }
-}
+}finally{__P.x(__pi)}}
 
 // ---- 輸入列：Enter 送出（⚠️ 中文注音組字中的 Enter 是「選字」，必須用 isComposing 擋掉，否則打不出中文）----
-(function initWorldInput() {
-    function bind() {
+(function initWorldInput() {var __pi=__P.e(2851);try{
+    function bind() {var __pi=__P.e(2850);try{
         let el = document.getElementById('world-input');
         if (!el) return;
         if (!el._wcBound) {
@@ -2936,17 +2936,17 @@ function _wcAddGrudge(npc, opts) {
             let composing = false;
             el.addEventListener('compositionstart', function () { composing = true; });
             el.addEventListener('compositionend', function () { composing = false; });
-            el.addEventListener('keydown', function (e) {
+            el.addEventListener('keydown', function (e) {var __pi=__P.e(2849);try{
                 if (e.key !== 'Enter') return;
                 if (composing || e.isComposing || e.keyCode === 229) return;   // 組字中：交給輸入法選字
                 e.preventDefault();
                 worldChannelAsk();
-            });
+            }finally{__P.x(__pi)}});
         }
         if (typeof initWorldLogLock === 'function') initWorldLogLock();
         if (!_wcIdleTimer) _wcIdleTimer = setInterval(_wcPostIdleChat, 60 * 1000);
         if (typeof syncNpcLanguageSetting === 'function') syncNpcLanguageSetting();
-    }
+    }finally{__P.x(__pi)}}
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
     else bind();
-})();
+}finally{__P.x(__pi)}})();

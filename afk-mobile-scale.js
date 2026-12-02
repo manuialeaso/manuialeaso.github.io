@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mobile-scale.js — 手機版介面縮放與順暢度（純 CSS 注入＋一個設定面板，不包任何核心函式）
  *
  * 只在「上游手機幾何」生效：所有規則都包在與 css/style.css 同一條 media query
@@ -79,7 +79,7 @@
  *   afk-mapbar 之後（選擇器已用 #game-screen 前綴拉高特異度，順序前後都蓋得過它們的規則，但排後面最穩）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3965);try{
   var ID = 'mobile-scale';
   if (window.AFK_TOGGLES && AFK_TOGGLES.register) {
     AFK_TOGGLES.register({
@@ -87,7 +87,7 @@
       desc: '手機上字級與按鈕隨螢幕寬度調整，分頁列不被狀態列蓋住；可在設定裡選 90%～120% 與輕量模式'
     });
   }
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled(ID); }
+  function on() {var __pi=__P.e(3918);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled(ID); }finally{__P.x(__pi)}}
 
   // 與 css/style.css 手機版面那條完全一致（afk-mobile / battlehud / mapbar 同一條；改一邊要改全部）
   var MOBILE_MQ = '(max-width: 768px), (max-height: 520px) and (pointer: coarse)';
@@ -96,47 +96,47 @@
   var LS_SCALE = 'afk_ui_scale', LS_LITE = 'afk_ui_lite';
   var SCALES = [0.9, 1, 1.1, 1.2, 1.3, 1.4];   // 2026-10-29 玩家：手機字太小 → 加 130%／140%
   var S = 'var(--afk-ui-scale, 1)';
-  function px(n) { return 'calc(' + n + 'px * ' + S + ')'; }
+  function px(n) {var __pi=__P.e(3919);try{ return 'calc(' + n + 'px * ' + S + ')'; }finally{__P.x(__pi)}}
 
   // ── 設定讀寫 ─────────────────────────────────────────────────────────────
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function getScale() {
+  function lsGet(k) {var __pi=__P.e(3920);try{ try { return localStorage.getItem(k); } catch (e) { return null; } }finally{__P.x(__pi)}}
+  function lsSet(k, v) {var __pi=__P.e(3921);try{ try { localStorage.setItem(k, v); } catch (e) {} }finally{__P.x(__pi)}}
+  function getScale() {var __pi=__P.e(3922);try{
     var v = parseFloat(lsGet(LS_SCALE));
     if (!(v > 0)) return 1;
     return Math.min(1.4, Math.max(0.9, v));
-  }
-  function setScale(v) {
+  }finally{__P.x(__pi)}}
+  function setScale(v) {var __pi=__P.e(3923);try{
     v = Math.min(1.4, Math.max(0.9, Number(v) || 1));
     lsSet(LS_SCALE, String(v));
     applyScale();
-  }
-  function autoLite() {
+  }finally{__P.x(__pi)}}
+  function autoLite() {var __pi=__P.e(3924);try{
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) {}
     var mem = Number(navigator.deviceMemory) || 0, cores = Number(navigator.hardwareConcurrency) || 0;
     return (mem > 0 && mem <= 4) || (cores > 0 && cores <= 4);
-  }
-  function liteOn() {
+  }finally{__P.x(__pi)}}
+  function liteOn() {var __pi=__P.e(3925);try{
     var v = lsGet(LS_LITE);
     if (v === '1') return true;
     if (v === '0') return false;
     return autoLite();
-  }
+  }finally{__P.x(__pi)}}
   // ── 整體畫面縮放（Ping 11-12 19:40：S24+ 畫面擠在一起）─────────────────────
   //   跟上面的「文字與按鈕大小」不同：這裡是把整個畫面（含地圖、戰鬥框、圖片）一起縮小，像把手機螢幕變大。
   //   做法：viewport 的 width 改成「螢幕寬 ÷ 縮放」，瀏覽器自己把整頁縮進螢幕——座標系統一致，不會像 CSS zoom 那樣錯位。
   //   直向寬度最多 760（超過 768 會變成電腦版排版）；橫向高度最多 515（超過 520 一樣會變電腦版）。只在觸控手機生效。
   var LS_VIEW = 'afk_view_scale', VIEWS = [1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7], viewBase = null;
-  function viewOk() { try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600; } catch (e) { return false; } }
-  function getView() { var v = parseFloat(lsGet(LS_VIEW)); if (!(v > 0)) return 1; return Math.min(1, Math.max(0.7, v)); }
+  function viewOk() {var __pi=__P.e(3926);try{ try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600; } catch (e) { return false; } }finally{__P.x(__pi)}}
+  function getView() {var __pi=__P.e(3927);try{ var v = parseFloat(lsGet(LS_VIEW)); if (!(v > 0)) return 1; return Math.min(1, Math.max(0.7, v)); }finally{__P.x(__pi)}}
   // 直向／橫向看「螢幕本身」的方向，不看 innerWidth：viewport 被設成固定寬度後，轉回直向那一刻 innerWidth 還是橫向的寬度，
   //   會被誤判成橫向、整個畫面跑掉要重登（Ping 11-15 14:04）
-  function portrait() {
+  function portrait() {var __pi=__P.e(3928);try{
     try { var t = screen.orientation && screen.orientation.type; if (t) return t.indexOf('portrait') === 0; } catch (e) {}
     try { if (typeof window.orientation === 'number') return window.orientation === 0 || window.orientation === 180; } catch (e) {}
     try { return matchMedia('(orientation: portrait)').matches; } catch (e) { return innerWidth <= innerHeight; }
-  }
-  function applyView() {
+  }finally{__P.x(__pi)}}
+  function applyView() {var __pi=__P.e(3929);try{
     var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
     if (viewBase == null) viewBase = m.getAttribute('content') || 'width=device-width, initial-scale=1.0, viewport-fit=cover';
     var v = getView(), c = viewBase;
@@ -150,31 +150,31 @@
       if (isIOS()) c += ', maximum-scale=' + isc;
     } else if (isIOS() && !/maximum-scale/.test(c)) c += ', maximum-scale=1';
     if (m.getAttribute('content') !== c) m.setAttribute('content', c);
-  }
+  }finally{__P.x(__pi)}}
   // 轉向：先還原成裝置寬度讓瀏覽器重算，再套上縮放；最後補發 resize 讓各介面重新量尺寸
-  function reorient() {
+  function reorient() {var __pi=__P.e(3932);try{
     var m = document.querySelector('meta[name="viewport"]');
     if (m && viewBase != null && viewOk() && getView() < 0.999) m.setAttribute('content', viewBase);
-    setTimeout(function () { applyView(); try { window.scrollTo(0, 0); } catch (e) {} }, 120);
-    setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 450);
-  }
-  function setView(v) { lsSet(LS_VIEW, String(Math.min(1, Math.max(0.7, Number(v) || 1)))); applyView(); }
-  function watchView() {
-    var t = 0, last = null, f = function () { clearTimeout(t); t = setTimeout(function () { var pt = portrait(); if (last !== null && pt !== last) { last = pt; reorient(); return; } last = pt; applyView(); }, 250); };
+    setTimeout(function () {var __pi=__P.e(3930);try{ applyView(); try { window.scrollTo(0, 0); } catch (e) {} }finally{__P.x(__pi)}}, 120);
+    setTimeout(function () {var __pi=__P.e(3931);try{ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }finally{__P.x(__pi)}}, 450);
+  }finally{__P.x(__pi)}}
+  function setView(v) {var __pi=__P.e(3933);try{ lsSet(LS_VIEW, String(Math.min(1, Math.max(0.7, Number(v) || 1)))); applyView(); }finally{__P.x(__pi)}}
+  function watchView() {var __pi=__P.e(3936);try{
+    var t = 0, last = null, f = function () {var __pi=__P.e(3935);try{ clearTimeout(t); t = setTimeout(function () {var __pi=__P.e(3934);try{ var pt = portrait(); if (last !== null && pt !== last) { last = pt; reorient(); return; } last = pt; applyView(); }finally{__P.x(__pi)}}, 250); }finally{__P.x(__pi)}};
     window.addEventListener('orientationchange', f); window.addEventListener('resize', f);
     try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', f); } catch (e) {}
-  }
-  function setLite(onOff) { lsSet(LS_LITE, onOff ? '1' : '0'); applyScale(); }
-  function applyScale() {
+  }finally{__P.x(__pi)}}
+  function setLite(onOff) {var __pi=__P.e(3937);try{ lsSet(LS_LITE, onOff ? '1' : '0'); applyScale(); }finally{__P.x(__pi)}}
+  function applyScale() {var __pi=__P.e(3938);try{
     var root = document.documentElement;
     if (!on() && !document.body?.classList.contains('m-unified')) { root.style.removeProperty('--afk-ui-scale'); if (document.body) document.body.classList.remove('afk-ms-lite'); return; }
     root.style.setProperty('--afk-ui-scale', String(getScale()));
     if (document.body) document.body.classList.toggle('afk-ms-lite', liteOn());
-  }
-  function inMobileGeom() { try { return matchMedia(MOBILE_MQ).matches; } catch (e) { return false; } }
+  }finally{__P.x(__pi)}}
+  function inMobileGeom() {var __pi=__P.e(3939);try{ try { return matchMedia(MOBILE_MQ).matches; } catch (e) { return false; } }finally{__P.x(__pi)}}
 
   // ── CSS ──────────────────────────────────────────────────────────────────
-  function buildCSS() {
+  function buildCSS() {var __pi=__P.e(3940);try{
     var GS = '#game-screen ';   // 前綴拉高特異度：要壓過核心 MQ 與 afk-mapbar/afk-mobile 同特異度的規則，不靠載入順序
     var HDR = GS + '#map-view-panel > .panel-header';
     // 外擴點擊區：元素本身不變大，::after 把可點範圍撐到 ≥40px（給塞在標題列裡、加高會撐胖整列的小丸子）
@@ -264,8 +264,8 @@
       '@media ' + MOBILE_MQ + '{#m-afk-nav-mscale{display:block;}}',
       panelCSS()
     ].join('\n');
-  }
-  function panelCSS() { return [
+  }finally{__P.x(__pi)}}
+  function panelCSS() {var __pi=__P.e(3941);try{ return [
       /* 面板本體 */
       /* 頂端多讓 44px：首頁左上角的「🎚️ 外掛」逃生門 z-index 比任何面板高，不讓開會壓在標題上 */
       '#afk-ms-overlay{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.66);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--orig-bar-h,0px) + 58px) 12px calc(12px + env(safe-area-inset-bottom,0px));}',
@@ -283,30 +283,30 @@
       '#afk-ms-card label small{display:block;font-size:13px;line-height:1.5;color:#94a3b8;margin-top:2px;}',
       '#afk-ms-card .afk-ms-ft{padding:12px 16px;border-top:1px solid #1e293b;text-align:right;}',
       '#afk-ms-close{background:#0ea5e9;border:none;color:#04263a;font-weight:700;border-radius:8px;padding:10px 18px;min-height:40px;cursor:pointer;font-family:inherit;}'
-    ].join('\n'); }
-  function injectPanelCSS() {
+    ].join('\n'); }finally{__P.x(__pi)}}
+  function injectPanelCSS() {var __pi=__P.e(3942);try{
     if(document.getElementById('afk-ms-panel-style'))return;
     var style=document.createElement('style');style.id='afk-ms-panel-style';style.textContent=panelCSS();document.head.appendChild(style);
-  }
-  function injectCSS() {
+  }finally{__P.x(__pi)}}
+  function injectCSS() {var __pi=__P.e(3943);try{
     if (document.getElementById('afk-mobile-scale-style')) return;
     var st = document.createElement('style');
     st.id = 'afk-mobile-scale-style';
     st.textContent = buildCSS();
     (document.head || document.documentElement).appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
   // ── ② 狀態列／地圖列高度量測 → CSS 變數（寫在 #game-screen 上，樣式失效範圍不出遊戲畫面）─────
   //   ResizeObserver 只在尺寸變時回呼；值沒變就不寫（寫自訂屬性＝子樹樣式失效，見 docs/perf-battery.md D4）。
   var _ro = null, _last = {};
-  function setVar(name, v) {
+  function setVar(name, v) {var __pi=__P.e(3944);try{
     var gs = document.getElementById('game-screen'); if (!gs) return;
     v = Math.round(v);
     if (_last[name] === v) return;
     _last[name] = v;
     gs.style.setProperty(name, v + 'px');
-  }
-  function measure() {
+  }finally{__P.x(__pi)}}
+  function measure() {var __pi=__P.e(3945);try{
     if (document.hidden || !on()) return;
     var hud = 0, ids = ['m-status', 'mobile-vitals'], i, e, r;
     for (i = 0; i < ids.length; i++) {
@@ -320,47 +320,47 @@
     if (hdr) { try { r = hdr.getBoundingClientRect(); if (r.height > 0) setVar('--afk-ms-maphdr-h', r.height); } catch (err) {} }
     var bv = document.getElementById('battle-view');
     if (bv) { try { r = bv.getBoundingClientRect(); if (r.width > 0 && r.height > 0) { var k = Math.max(0.45, Math.min(1, Math.max(r.width / 800, r.height / 450) * (window.__afkBvsBoost || 1.2))); k = Math.round(k * 100) / 100; if (_last.bvs !== k) { _last.bvs = k; var gs2 = document.getElementById('game-screen'); if (gs2) gs2.style.setProperty('--afk-bvs', String(k)); } } } catch (err) {} }
-  }
-  function watch() {
+  }finally{__P.x(__pi)}}
+  function watch() {var __pi=__P.e(3947);try{
     if (typeof ResizeObserver !== 'function') { measure(); window.addEventListener('resize', measure); return; }
     if (_ro) return;
     try { _ro = new ResizeObserver(function () { measure(); }); } catch (e) { measure(); return; }
-    ['m-status', 'mobile-vitals'].forEach(function (id) { var e = document.getElementById(id); if (e) _ro.observe(e); });
+    ['m-status', 'mobile-vitals'].forEach(function (id) {var __pi=__P.e(3946);try{ var e = document.getElementById(id); if (e) _ro.observe(e); }finally{__P.x(__pi)}});
     var hdr = document.querySelector('#map-view-panel > .panel-header'); if (hdr) _ro.observe(hdr);
     var bvw = document.getElementById('battle-view'); if (bvw) _ro.observe(bvw);
     measure();
-  }
+  }finally{__P.x(__pi)}}
   // afk-battlehud 的 #m-status 是進遊戲才建的 → 建好後補 observe（#game-screen 顯示時就夠，跟 afk-mobile 同一個觸發點）
-  function watchLate() {
+  function watchLate() {var __pi=__P.e(3949);try{
     var gs = document.getElementById('game-screen');
     if (!gs || typeof MutationObserver === 'undefined') return;
     try {
-      new MutationObserver(function () {
+      new MutationObserver(function () {var __pi=__P.e(3948);try{
         if (gs.classList.contains('hidden')) return;
         var ms = document.getElementById('m-status');
         if (ms && _ro && !ms.__afkMsObs) { ms.__afkMsObs = true; _ro.observe(ms); }
         measure();
-      }).observe(gs, { attributes: true, attributeFilter: ['class'] });
+      }finally{__P.x(__pi)}}).observe(gs, { attributes: true, attributeFilter: ['class'] });
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // ── ⑤ iOS：擋「聚焦 <16px 的 select/input 自動放大」（捏合縮放不受影響；Android 不加） ─────────
-  function isIOS() { var ua = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
+  function isIOS() {var __pi=__P.e(3950);try{ var ua = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }finally{__P.x(__pi)}}
   // 萬一還是放大了：輸入框失焦時把 viewport 重新設一次，Safari 會照 maximum-scale 縮回去
-  if (isIOS()) document.addEventListener('focusout', function (e) {
+  if (isIOS()) document.addEventListener('focusout', function (e) {var __pi=__P.e(3952);try{
     var t = e.target; if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
-    setTimeout(function () { var m = document.querySelector('meta[name="viewport"]'); if (!m) return; var c = m.getAttribute('content') || ''; m.setAttribute('content', c + ' '); setTimeout(function () { m.setAttribute('content', c); }, 30); }, 60);
-  }, true);
-  function iosViewport() {
+    setTimeout(function () {var __pi=__P.e(3951);try{ var m = document.querySelector('meta[name="viewport"]'); if (!m) return; var c = m.getAttribute('content') || ''; m.setAttribute('content', c + ' '); setTimeout(function () { m.setAttribute('content', c); }, 30); }finally{__P.x(__pi)}}, 60);
+  }finally{__P.x(__pi)}}, true);
+  function iosViewport() {var __pi=__P.e(3953);try{
     if (!isIOS()) return;
     var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
     var c = m.getAttribute('content') || '';
     if (/maximum-scale/.test(c)) return;
     m.setAttribute('content', c + (c ? ', ' : '') + 'maximum-scale=1');
-  }
+  }finally{__P.x(__pi)}}
 
   // ── ⑦ 設定面板 ───────────────────────────────────────────────────────────
-  function openPanel() {
+  function openPanel() {var __pi=__P.e(3962);try{
     injectPanelCSS();
     if (document.getElementById('afk-ms-overlay')) return;
     var ov = document.createElement('div'); ov.id = 'afk-ms-overlay';
@@ -372,40 +372,40 @@
       '<div class="afk-ms-hd">📱 介面縮放</div>' +
       '<div class="afk-ms-bd">' +
         '<div class="afk-ms-lbl">文字與按鈕大小</div>' +
-        '<div class="afk-ms-seg">' + SCALES.map(function (v) {
+        '<div class="afk-ms-seg">' + SCALES.map(function (v) {var __pi=__P.e(3954);try{
           return '<button type="button" data-scale="' + v + '"' + (Math.abs(v - cur) < 0.01 ? ' class="on"' : '') + '>' + Math.round(v * 100) + '%</button>';
-        }).join('') + '</div>' +
+        }finally{__P.x(__pi)}}).join('') + '</div>' +
         (viewOk() ? '<div class="afk-ms-lbl">整體畫面大小（地圖、戰鬥畫面、圖片一起縮小，看得到更多東西）</div>' +
-        '<div class="afk-ms-seg afk-ms-view">' + VIEWS.map(function (v) {
+        '<div class="afk-ms-seg afk-ms-view">' + VIEWS.map(function (v) {var __pi=__P.e(3955);try{
           return '<button type="button" data-view="' + v + '"' + (Math.abs(v - getView()) < 0.01 ? ' class="on"' : '') + '>' + Math.round(v * 100) + '%</button>';
-        }).join('') + '</div>' : '') +
+        }finally{__P.x(__pi)}}).join('') + '</div>' : '') +
         '<label><input type="checkbox" id="afk-ms-lite"' + (liteOn() ? ' checked' : '') + '><span><span>輕量模式</span><small>減少陰影與動畫，舊手機較順；光暈與濾鏡在「省電模式」調整</small></span></label>' +
       '</div>' +
       '<div class="afk-ms-ft"><button type="button" id="afk-ms-close">完成</button></div>';
     ov.appendChild(card); document.body.appendChild(ov);
     var prev = document.activeElement, layer = null;
-    function dismiss() { layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (prev && prev.isConnected && prev.focus) prev.focus(); }
-    function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }
+    function dismiss() {var __pi=__P.e(3956);try{ layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (prev && prev.isConnected && prev.focus) prev.focus(); }finally{__P.x(__pi)}}
+    function close() {var __pi=__P.e(3957);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }finally{__P.x(__pi)}}
     if (window.AFK_UI && AFK_UI.openLayer) layer = AFK_UI.openLayer(dismiss);   // 壓一層 → 手機返回鍵/ESC 可關
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     card.querySelector('#afk-ms-close').addEventListener('click', close);
-    card.querySelectorAll('[data-scale]').forEach(function (b) {
-      b.addEventListener('click', function () {
+    card.querySelectorAll('[data-scale]').forEach(function (b) {var __pi=__P.e(3959);try{
+      b.addEventListener('click', function () {var __pi=__P.e(3958);try{
         setScale(b.getAttribute('data-scale'));
         card.querySelectorAll('[data-scale]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      });
-    });
-    card.querySelectorAll('[data-view]').forEach(function (b) {
-      b.addEventListener('click', function () {
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+    card.querySelectorAll('[data-view]').forEach(function (b) {var __pi=__P.e(3961);try{
+      b.addEventListener('click', function () {var __pi=__P.e(3960);try{
         setView(b.getAttribute('data-view'));
         card.querySelectorAll('[data-view]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     card.querySelector('#afk-ms-lite').addEventListener('change', function () { setLite(this.checked); });
     card.querySelector('#afk-ms-close').focus();
-  }
+  }finally{__P.x(__pi)}}
   // 遊戲內入口：設定分頁的「🔌 外掛」列（與 afk-training / afk-junkmgr 同一列；沒人建就自己建）
-  function injectGameEntry() {
+  function injectGameEntry() {var __pi=__P.e(3963);try{
     var panel = document.getElementById('tab-automation');
     if (!panel || document.getElementById('m-afk-nav-mscale')) return;
     var row = document.getElementById('m-afk-navrow');
@@ -424,10 +424,10 @@
     b.textContent = '📱 介面縮放';
     b.addEventListener('click', openPanel);
     row.appendChild(b);
-  }
+  }finally{__P.x(__pi)}}
 
   // ── init ─────────────────────────────────────────────────────────────────
-  function init() {
+  function init() {var __pi=__P.e(3964);try{
     window.AFK_MOBILE_SCALE = { get: getScale, set: setScale, lite: liteOn, setLite: setLite, open: openPanel, measure: measure, refresh: applyScale, view: getView, setView: setView, version: '1.0.1' };
     if (!on()) { try { console.log('[AFK-mobile-scale] 已由外掛開關停用。'); } catch (e) {} return; }
     injectCSS();
@@ -441,10 +441,10 @@
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '📱 介面縮放', onClick: openPanel, visible: inMobileGeom });
     try { console.log('[AFK-mobile-scale] hooks OK — 手機介面縮放 ' + Math.round(getScale() * 100) + '%' + (liteOn() ? '・輕量模式' : '') + '。'); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();
 
 /* ── 量測紀錄（2026-10-27，/root/bench/mobile-scale-test.mjs，SLOT=7 真實隊伍存檔，headless Chromium 1194）──
  *

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-whbatch.js — 倉庫批次存取(勾選 + 全選 + 一次搬完)
  *
  * 解決什麼:
@@ -29,17 +29,17 @@
  * 優雅降級:缺任何核心倉庫函式就 console.warn 後安靜停用,不影響遊戲。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6858);try{
 
     if (window.AFK_TOGGLES) AFK_TOGGLES.register({
         id: 'whbatch', name: '倉庫批次存取', group: '遊戲介面', def: false,
         desc: '倉庫可勾選、全選、一次搬完；開著的時候點清單是勾選，不會直接搬'
     });
     // 讀不到開關中樞 → 不啟用:預設關的偏好不可在讀不到設定時自作主張開啟(同 afk-notip)
-    function on() { try { return !!window.AFK_TOGGLES && AFK_TOGGLES.enabled('whbatch'); } catch (e) { return false; } }
+    function on() {var __pi=__P.e(6811);try{ try { return !!window.AFK_TOGGLES && AFK_TOGGLES.enabled('whbatch'); } catch (e) { return false; } }finally{__P.x(__pi)}}
 
     // const 宣告的核心常數不掛 window(WH_MAX/WH_NO_STORE),只能以裸名取;取不到才用已知值兜底
-    function core(name, fallback) { try { return eval(name); } catch (e) { return fallback; } }   // eslint-disable-line no-eval
+    function core(name, fallback) {var __pi=__P.e(6812);try{ try { return eval(name); } catch (e) { return fallback; } }finally{__P.x(__pi)}}   // eslint-disable-line no-eval
 
     var NEED = ['renderWarehouseNPC', 'loadWarehouse', 'whTxnSnapshot', 'whTxnCommit',
         '_whStackAbsorb', '_whClearJunkState', 'itemSig', 'uid', 'renderTabs', 'updateUI'];
@@ -53,15 +53,15 @@
     var _batch = false;           // 批次模式開關
     var selInv = {}, selWh = {};  // 已勾選的 uid(跨重繪保留;執行後清空)
 
-    function n(o) { var c = 0; for (var k in o) if (o[k]) c++; return c; }
+    function n(o) {var __pi=__P.e(6813);try{ var c = 0; for (var k in o) if (o[k]) c++; return c; }finally{__P.x(__pi)}}
     function clear(o) { for (var k in o) delete o[k]; }
-    function inTown() {
+    function inTown() {var __pi=__P.e(6814);try{
         try { return !!(typeof mapState !== 'undefined' && mapState.current && String(mapState.current).indexOf('town_') === 0); }
         catch (e) { return false; }
-    }
-    function noStore(id) { var L = core('WH_NO_STORE', []); return !!(L && L.indexOf && L.indexOf(id) >= 0); }
-    function whMax() { var v = core('WH_MAX', 20000); return (typeof v === 'number' && v > 0) ? v : 20000; }
-    function say(html) { try { if (typeof logSys === 'function') logSys(html); } catch (e) {} }
+    }finally{__P.x(__pi)}}
+    function noStore(id) {var __pi=__P.e(6815);try{ var L = core('WH_NO_STORE', []); return !!(L && L.indexOf && L.indexOf(id) >= 0); }finally{__P.x(__pi)}}
+    function whMax() {var __pi=__P.e(6816);try{ var v = core('WH_MAX', 20000); return (typeof v === 'number' && v > 0) ? v : 20000; }finally{__P.x(__pi)}}
+    function say(html) {var __pi=__P.e(6817);try{ try { if (typeof logSys === 'function') logSys(html); } catch (e) {} }finally{__P.x(__pi)}}
 
     // ── 搬移中的遮罩 ───────────────────────────────────────────────
     // 搬移本身很便宜(索引化的單趟掃描),貴的是**搬完之後把兩份清單整個重畫**——成本看的是
@@ -70,26 +70,26 @@
     // 重畫倉庫面板 1.22 秒、存檔 0.69 秒、重畫背包分頁 0.19 秒 —— 都是同步的,期間畫面完全不動。
     // 沒有便宜的加速法(要快得重寫核心的清單渲染成虛擬捲動),所以改成「先讓玩家知道在忙」。
     var BUSY_MIN_ROWS = 500;   // 要重畫的總列數;低於此在手機上也 100ms 內做完,跳個遮罩反而是閃一下
-    function rowsAbout() {
+    function rowsAbout() {var __pi=__P.e(6818);try{
         try { return ((player && player.inv) || []).length + ((loadWarehouse() || {}).items || []).length; }
         catch (e) { return 0; }
-    }
-    function busy(work) {
+    }finally{__P.x(__pi)}}
+    function busy(work) {var __pi=__P.e(6821);try{
         if (rowsAbout() < BUSY_MIN_ROWS) { work(); return; }
         var el = document.createElement('div');
         el.id = 'afk-whb-busy';
         el.innerHTML = '<div>搬移中，請稍候…</div>';
         document.body.appendChild(el);
         // rAF 之後再 setTimeout(0):只用其中一個,同步的重活會跟這次插入合併進同一幀 → 遮罩根本沒被畫出來。
-        requestAnimationFrame(function () {
-            setTimeout(function () {
+        requestAnimationFrame(function () {var __pi=__P.e(6820);try{
+            setTimeout(function () {var __pi=__P.e(6819);try{
                 try { work(); } finally { var e = document.getElementById('afk-whb-busy'); if (e) e.remove(); }
-            }, 0);
-        });
-    }
+            }finally{__P.x(__pi)}}, 0);
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
     // ── sig 索引:等價於核心 _whStackFind(同 sig 取最先出現者·gw 永不合併) ──────
-    function buildSigIdx(arr) {
+    function buildSigIdx(arr) {var __pi=__P.e(6822);try{
         var m = {};
         for (var i = 0; i < arr.length; i++) {
             var it = arr[i];
@@ -98,17 +98,17 @@
             if (!(k in m)) m[k] = it;
         }
         return m;
-    }
-    function findStack(idx, it) { return (it && !it.gw) ? (idx[itemSig(it)] || null) : null; }
-    function addStack(idx, it) { if (it && !it.gw) { var k = itemSig(it); if (!(k in idx)) idx[k] = it; } }
-    function uidSet(arr) { var s = {}; for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].uid != null) s[arr[i].uid] = 1; return s; }
+    }finally{__P.x(__pi)}}
+    function findStack(idx, it) {var __pi=__P.e(6823);try{ return (it && !it.gw) ? (idx[itemSig(it)] || null) : null; }finally{__P.x(__pi)}}
+    function addStack(idx, it) {var __pi=__P.e(6824);try{ if (it && !it.gw) { var k = itemSig(it); if (!(k in idx)) idx[k] = it; } }finally{__P.x(__pi)}}
+    function uidSet(arr) {var __pi=__P.e(6825);try{ var s = {}; for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].uid != null) s[arr[i].uid] = 1; return s; }finally{__P.x(__pi)}}
 
     // ── 批次取出:倉庫 → 背包 ─────────────────────────────────────
     // ⚠️ 一律「掃來源陣列、比對勾選集合」,不可用 uid 當索引(uid → 物品):
     //    實測玩家倉庫存在「兩格共用同一個 uid」的既有損壞(4998 格裡 17 組)。uid 索引只留得下最後一格,
     //    另一格會連同數量一起被 filter 掉＝真實遺失(第一版就是這樣少了 35 件)。
     //    畫面上同 uid 的兩列都會一起打勾,語意就是兩格都要搬 → 逐格處理才對得上。
-    function runWithdraw(uids) {
+    function runWithdraw(uids) {var __pi=__P.e(6826);try{
         if (!inTown()) { say('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
         var w = loadWarehouse();
         var snap = whTxnSnapshot();
@@ -141,10 +141,10 @@
         clear(selWh);
         refresh();
         say('<span class="text-amber-300 font-bold">批次取出：已取出 ' + moved + ' 格到背包。</span>');
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 批次存入:背包 → 倉庫 ─────────────────────────────────────
-    function runDeposit(uids) {
+    function runDeposit(uids) {var __pi=__P.e(6827);try{
         if (!inTown()) { say('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
         var w = loadWarehouse();
         var snap = whTxnSnapshot();
@@ -179,16 +179,16 @@
             + (full ? '（倉庫已滿，其餘未存入）' : '')
             + (skipNoStore ? '，' + skipNoStore + ' 項不可存入已略過' : '')
             + (skipLock ? '，' + skipLock + ' 項鎖定或受保護已略過' : '') + '。</span>');
-    }
+    }finally{__P.x(__pi)}}
 
-    function refresh() {
+    function refresh() {var __pi=__P.e(6828);try{
         try { renderTabs(true); } catch (e) {}
         try { updateUI(); } catch (e) {}
         try { renderWarehouseNPC(document.getElementById('interaction-content')); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
     // ── UI ────────────────────────────────────────────────────────
-    function css() {
+    function css() {var __pi=__P.e(6829);try{
         if (document.getElementById('afk-whb-css')) return;
         var s = document.createElement('style'); s.id = 'afk-whb-css';
         s.textContent = [
@@ -214,49 +214,49 @@
             '  color:#cffafe;font-size:15px;font-weight:bold;}'
         ].join('');
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
 
     // 這一列能不能搬(存入側:不可存倉的排除;取出側全部可搬)
-    function rowItem(src, u) {
+    function rowItem(src, u) {var __pi=__P.e(6832);try{
         try {
-            if (src === 'wh') { var w = loadWarehouse(); return (w.items || []).find(function (x) { return x && String(x.uid) === String(u); }) || null; }
-            return ((player && player.inv) || []).find(function (x) { return x && String(x.uid) === String(u); }) || null;
+            if (src === 'wh') { var w = loadWarehouse(); return (w.items || []).find(function (x) {var __pi=__P.e(6830);try{ return x && String(x.uid) === String(u); }finally{__P.x(__pi)}}) || null; }
+            return ((player && player.inv) || []).find(function (x) {var __pi=__P.e(6831);try{ return x && String(x.uid) === String(u); }finally{__P.x(__pi)}}) || null;
         } catch (e) { return null; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function eachRow(host, fn) {
+    function eachRow(host, fn) {var __pi=__P.e(6833);try{
         if (!host) return;
         var rows = host.querySelectorAll('[data-tip-uid]');
         for (var i = 0; i < rows.length; i++) fn(rows[i], rows[i].getAttribute('data-tip-uid'));
-    }
+    }finally{__P.x(__pi)}}
 
-    function paint() {
+    function paint() {var __pi=__P.e(6835);try{
         var pairs = [['wh-inv-list', selInv], ['wh-store-list', selWh]];
         for (var p = 0; p < pairs.length; p++) {
             var host = document.getElementById(pairs[p][0]); if (!host) continue;
             host.classList.toggle('afk-whb-mode', _batch);
             var sel = pairs[p][1];
-            eachRow(host, function (row, u) { row.classList.toggle('afk-whb-on', !!sel[u]); });
+            eachRow(host, function (row, u) {var __pi=__P.e(6834);try{ row.classList.toggle('afk-whb-on', !!sel[u]); }finally{__P.x(__pi)}});
         }
         bars();
-    }
+    }finally{__P.x(__pi)}}
 
     // 存入側:不可存倉的列標成不可選(避免全選勾一堆搬不動的)
-    function markNoStore() {
+    function markNoStore() {var __pi=__P.e(6837);try{
         var host = document.getElementById('wh-inv-list'); if (!host || !_batch) return;
         var inv = (player && player.inv) || [], map = {};
         for (var i = 0; i < inv.length; i++) if (inv[i] && inv[i].uid != null) map[inv[i].uid] = inv[i];
-        eachRow(host, function (row, u) { var it = map[u]; if (it && noStore(it.id)) row.classList.add('afk-whb-no'); });
-    }
+        eachRow(host, function (row, u) {var __pi=__P.e(6836);try{ var it = map[u]; if (it && noStore(it.id)) row.classList.add('afk-whb-no'); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function selectAll(side) {
+    function selectAll(side) {var __pi=__P.e(6839);try{
         var host = document.getElementById(side === 'wh' ? 'wh-store-list' : 'wh-inv-list');
         var sel = side === 'wh' ? selWh : selInv;
-        eachRow(host, function (row, u) { if (!row.classList.contains('afk-whb-no')) sel[u] = 1; });
+        eachRow(host, function (row, u) {var __pi=__P.e(6838);try{ if (!row.classList.contains('afk-whb-no')) sel[u] = 1; }finally{__P.x(__pi)}});
         paint();
-    }
+    }finally{__P.x(__pi)}}
 
-    function bars() {
+    function bars() {var __pi=__P.e(6847);try{
         var defs = [
             { id: 'wh-inv-list', side: 'inv', sel: selInv, act: '存入', cls: 'afk-whb-go' },
             { id: 'wh-store-list', side: 'wh', sel: selWh, act: '取出', cls: 'afk-whb-go' }
@@ -273,36 +273,36 @@
                 list.parentNode.insertBefore(bar, list);
             }
             var listed = 0, selectable = 0;
-            eachRow(list, function (row) { listed++; if (!row.classList.contains('afk-whb-no')) selectable++; });
+            eachRow(list, function (row) {var __pi=__P.e(6840);try{ listed++; if (!row.classList.contains('afk-whb-no')) selectable++; }finally{__P.x(__pi)}});
             var cnt = n(d.sel);
             bar.innerHTML = '';
-            var mk = function (txt, cls, on, dis) {
+            var mk = function (txt, cls, on, dis) {var __pi=__P.e(6841);try{
                 var b = document.createElement('button');
                 b.type = 'button'; b.textContent = txt; if (cls) b.className = cls;
                 b.disabled = !!dis; b.addEventListener('click', on); bar.appendChild(b); return b;
-            };
-            mk('全選此清單 (' + selectable + ')', '', (function (side) { return function () { selectAll(side); }; })(d.side), !selectable);
-            mk('清除', '', (function (sel) { return function () { clear(sel); paint(); }; })(d.sel), !cnt);
+            }finally{__P.x(__pi)}};
+            mk('全選此清單 (' + selectable + ')', '', (function (side) {var __pi=__P.e(6842);try{ return function () { selectAll(side); }; }finally{__P.x(__pi)}})(d.side), !selectable);
+            mk('清除', '', (function (sel) {var __pi=__P.e(6843);try{ return function () { clear(sel); paint(); }; }finally{__P.x(__pi)}})(d.sel), !cnt);
             var lab = document.createElement('span');
             // 面板抬頭寫的是「點倉庫物品＝取出」,批次模式下語意相反 → 沒勾東西時就地講清楚
             lab.innerHTML = cnt ? ('已勾 <span class="afk-whb-cnt">' + cnt + '</span> 格')
                 : '<span style="color:#94a3b8;">點清單＝勾選（不會搬走）</span>';
             bar.appendChild(lab);
-            mk('批次' + d.act + ' ▶', d.cls, (function (side, sel, act) {
-                return function () {
+            mk('批次' + d.act + ' ▶', d.cls, (function (side, sel, act) {var __pi=__P.e(6846);try{
+                return function () {var __pi=__P.e(6845);try{
                     var uids = []; for (var k in sel) if (sel[k]) uids.push(k);
                     if (!uids.length) return;
-                    busy(function () { (side === 'wh' ? runWithdraw : runDeposit)(uids); });
-                };
-            })(d.side, d.sel, d.act), !cnt);
+                    busy(function () {var __pi=__P.e(6844);try{ (side === 'wh' ? runWithdraw : runDeposit)(uids); }finally{__P.x(__pi)}});
+                }finally{__P.x(__pi)}};
+            }finally{__P.x(__pi)}})(d.side, d.sel, d.act), !cnt);
         }
-    }
+    }finally{__P.x(__pi)}}
 
     // 批次模式下:點清單=勾選,不觸發核心的 whDeposit/whWithdraw(inline onclick 要用 capture 才擋得住)
-    function bindList(host) {
+    function bindList(host) {var __pi=__P.e(6849);try{
         if (!host || host.dataset.afkWhb) return;
         host.dataset.afkWhb = '1';   // 容器每次重繪都換新的 → 旗標跟著消失,不會重複綁
-        host.addEventListener('click', function (e) {
+        host.addEventListener('click', function (e) {var __pi=__P.e(6848);try{
             if (!_batch) return;
             var cell = e.target && e.target.closest ? e.target.closest('[data-tip-uid]') : null;
             if (!cell || !host.contains(cell)) return;
@@ -314,10 +314,10 @@
             if (sel[u]) delete sel[u]; else sel[u] = 1;
             cell.classList.toggle('afk-whb-on', !!sel[u]);
             bars();
-        }, true);
-    }
+        }finally{__P.x(__pi)}}, true);
+    }finally{__P.x(__pi)}}
 
-    function injectToggle() {
+    function injectToggle() {var __pi=__P.e(6851);try{
         var anchor = document.querySelector('button[onclick*="sortWarehouse"]');
         if (!anchor || document.getElementById('afk-whb-toggle')) return;
         var b = document.createElement('button');
@@ -328,28 +328,28 @@
         b.title = '批次模式：點清單只勾選不搬移，勾完按「批次存入／取出」一次搬完（整疊）。搬幾百格也只存檔一次，比一件一件點快得多。';
         b.setAttribute('style', 'background: linear-gradient(135deg, #164e63 0%, #0e7490 28%, #0c3f52 52%, #0891b2 76%, #082f3d 100%); color: #cffafe; border-color: #06b6d4;');
         if (_batch) b.classList.add('on');
-        b.addEventListener('click', function () {
+        b.addEventListener('click', function () {var __pi=__P.e(6850);try{
             _batch = !_batch;
             if (!_batch) { clear(selInv); clear(selWh); }
             b.classList.toggle('on', _batch);
             paint(); markNoStore(); bars();
-        });
+        }finally{__P.x(__pi)}});
         anchor.parentNode.insertBefore(b, anchor.nextSibling);
-    }
+    }finally{__P.x(__pi)}}
 
     // 開關關掉(或玩家在面板上關掉)→ 收乾淨注入的 UI,讓倉庫回到原版:點一下就直接搬
-    function teardown() {
+    function teardown() {var __pi=__P.e(6855);try{
         _batch = false; clear(selInv); clear(selWh);
         var t = document.getElementById('afk-whb-toggle'); if (t) t.remove();
-        ['afk-whb-bar-inv', 'afk-whb-bar-wh'].forEach(function (id) { var b = document.getElementById(id); if (b) b.remove(); });
-        ['wh-inv-list', 'wh-store-list'].forEach(function (id) {
+        ['afk-whb-bar-inv', 'afk-whb-bar-wh'].forEach(function (id) {var __pi=__P.e(6852);try{ var b = document.getElementById(id); if (b) b.remove(); }finally{__P.x(__pi)}});
+        ['wh-inv-list', 'wh-store-list'].forEach(function (id) {var __pi=__P.e(6854);try{
             var h = document.getElementById(id); if (!h) return;
             h.classList.remove('afk-whb-mode');
-            eachRow(h, function (row) { row.classList.remove('afk-whb-on'); row.classList.remove('afk-whb-no'); });
-        });
-    }
+            eachRow(h, function (row) {var __pi=__P.e(6853);try{ row.classList.remove('afk-whb-on'); row.classList.remove('afk-whb-no'); }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function afterRender() {
+    function afterRender() {var __pi=__P.e(6856);try{
         if (!document.getElementById('wh-inv-list')) return;   // 倉庫面板不在畫面上
         if (!on()) { teardown(); return; }                     // 🎚️ 關掉＝透明放行原版行為
         css();
@@ -358,15 +358,15 @@
         bindList(document.getElementById('wh-store-list'));
         markNoStore();
         paint();
-    }
+    }finally{__P.x(__pi)}}
 
     var _render = window.renderWarehouseNPC;
-    window.renderWarehouseNPC = function () {
+    window.renderWarehouseNPC = function () {var __pi=__P.e(6857);try{
         var r = _render.apply(this, arguments);
         try { afterRender(); } catch (e) { try { console.warn('[AFK-whbatch] afterRender', e); } catch (e2) {} }
         return r;
-    };
+    }finally{__P.x(__pi)}};
 
     // 已在檔頭 register(必須早於第一次 enabled(),見檔頭說明)
     try { console.log('[AFK-whbatch] hooks OK — 倉庫批次存取已掛上（預設關，於「🎚️ 外掛」開啟）。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

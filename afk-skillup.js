@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-skillup.js — 技能強化（玩家 2026-11-06 18:22 選 B 方案、18:33 同意開工；設計稿 docs/skill-upgrade-design.md B 方案第二版）
  *   外掛開關 skillup（預設開；經典模式沒有）。狀態：測試版，Ping 試玩確認後才上線。
  *
@@ -21,44 +21,44 @@
  *   HP 消耗「降到 0」一律做成 1：龍血 5 件的「HP 消耗技傷害 +20%」看 sk.hpCost 有沒有值，0 會把這個加成弄掉。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14272);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'skillup', name: '技能強化', group: '遊戲內容',
     desc: '席琳神殿「技藝導師 薇爾娜」：用席琳結晶、夢艷結晶、轉生用時空材料強化職業技能（三個階段）' });
   if (T && !T.enabled('skillup')) return;
   if (typeof DB === 'undefined' || !DB.skills) { console.warn('[AFK-skillup] 找不到 DB.skills，略過'); return; }
 
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(14147);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(14148);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var sys = function (h) { try { logSys(h); } catch (e) {} };
 
   // ── 階段 ──
   var PCT = [0, 0.05, 0.10, 0.20];
-  var stageOf = function (a) {
+  var stageOf = function (a) {var __pi=__P.e(14149);try{
     if (!a || a.classicMode) return 0;
     var me = P(); if (me && me.classicMode) return 0;
     var s = Math.floor(Number(a.afkSkillUp) || 0);
     return Math.max(0, Math.min(3, s));
-  };
+  }finally{__P.x(__pi)}};
   var pctOf = function (a) { return PCT[stageOf(a)] || 0; };
 
   // ── 費用 ──
   var SHER = 'sherine_crystal', DREAM = 'afk_dream_crystal';
   var TS = ['afk_ts_contempt_earth', 'afk_ts_contempt_water', 'afk_ts_contempt_wind', 'afk_ts_contempt_fire', 'afk_ts_dark_stardust', 'afk_ts_dream_dust'];
   var COST = [null, [[SHER, 100000]], [[DREAM, 100000]], TS.map(function (id) { return [id, 1000]; })];
-  var nameOf = function (id) { try { return (DB.items[id] && DB.items[id].n) || id; } catch (e) { return id; } };
-  var count = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (s, it) { return s + (it && it.id === id && !it.lock ? Math.max(1, Number(it.cnt) || 1) : 0); }, 0) : 0; };
-  var take = function (id, n) {
+  var nameOf = function (id) {var __pi=__P.e(14150);try{ try { return (DB.items[id] && DB.items[id].n) || id; } catch (e) { return id; } }finally{__P.x(__pi)}};
+  var count = function (id) {var __pi=__P.e(14152);try{ var p = P(); return p ? (p.inv || []).reduce(function (s, it) {var __pi=__P.e(14151);try{ return s + (it && it.id === id && !it.lock ? Math.max(1, Number(it.cnt) || 1) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var take = function (id, n) {var __pi=__P.e(14153);try{
     var p = P(); if (count(id) < n) return false;
     for (var j = p.inv.length - 1; j >= 0 && n > 0; j--) { var it = p.inv[j]; if (!it || it.id !== id || it.lock) continue; var q = Math.min(n, it.cnt || 1); it.cnt = (it.cnt || 1) - q; n -= q; if (it.cnt <= 0) p.inv.splice(j, 1); }
     return true;
-  };
-  var pullWh = function (list) {   // 倉庫裡的材料先搬到背包
-    try { var MW = W.__afkMatWh; if (MW && MW.on && MW.on()) list.forEach(function (x) { var lack = x[1] - count(x[0]); if (lack > 0) { try { MW.pull(x[0], lack); } catch (e) {} } }); } catch (e) {}
-  };
-  var lacks = function (st) { return (COST[st] || []).filter(function (x) { return count(x[0]) < x[1]; }).map(function (x) { return nameOf(x[0]) + '還差 ' + (x[1] - count(x[0])).toLocaleString(); }); };
-  var upgrade = function () {
+  }finally{__P.x(__pi)}};
+  var pullWh = function (list) {var __pi=__P.e(14155);try{   // 倉庫裡的材料先搬到背包
+    try { var MW = W.__afkMatWh; if (MW && MW.on && MW.on()) list.forEach(function (x) {var __pi=__P.e(14154);try{ var lack = x[1] - count(x[0]); if (lack > 0) { try { MW.pull(x[0], lack); } catch (e) {} } }finally{__P.x(__pi)}}); } catch (e) {}
+  }finally{__P.x(__pi)}};
+  var lacks = function (st) {var __pi=__P.e(14157);try{ return (COST[st] || []).filter(function (x) { return count(x[0]) < x[1]; }).map(function (x) {var __pi=__P.e(14156);try{ return nameOf(x[0]) + '還差 ' + (x[1] - count(x[0])).toLocaleString(); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var upgrade = function () {var __pi=__P.e(14158);try{
     var p = P(); if (!p || p.classicMode) return false;
     var st = stageOf(p) + 1; if (st > 3) return false;
     pullWh(COST[st]);
@@ -71,164 +71,164 @@
     try { saveGame(); } catch (e) {}
     try { if (typeof renderTabs === 'function') renderTabs(true); } catch (e) {}
     return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 招牌技能（施放當下讀的數值）──
   //   每一筆：{ 階段: function (sk) → 要暫時換上的欄位 }；階段越高，前面階段的也一起套。
-  var rep = function (arr, n) { var out = []; for (var i = 0; i < n; i++) out.push((arr[i % arr.length] || arr[0]).slice()); return out; };
+  var rep = function (arr, n) {var __pi=__P.e(14159);try{ var out = []; for (var i = 0; i < n; i++) out.push((arr[i % arr.length] || arr[0]).slice()); return out; }finally{__P.x(__pi)}};
   var SIG = {
     // 騎士
-    sk_shock_stun:      { 1: function (sk) { return { skillAddDmg: (sk.skillAddDmg || 0) + 300 }; } },       // +500 真實 → +800
+    sk_shock_stun:      { 1: function (sk) {var __pi=__P.e(14160);try{ return { skillAddDmg: (sk.skillAddDmg || 0) + 300 }; }finally{__P.x(__pi)}} },       // +500 真實 → +800
     sk_counter_barrier: { 1: function (sk) { return { dur: (sk.dur || 64) * 2 }; } },                        // 64 → 128
     // 法師
-    sk_meteor:          { 1: function (sk) { return { multiDmg: rep(sk.multiDmg || [[2, 9]], 15) }; },        // 12 → 15 發
+    sk_meteor:          { 1: function (sk) {var __pi=__P.e(14161);try{ return { multiDmg: rep(sk.multiDmg || [[2, 9]], 15) }; }finally{__P.x(__pi)}},        // 12 → 15 發
                           3: function (sk) { return { mp: 45 }; } },                                          // MP 60 → 45
-    sk_blizzard_storm:  { 1: function (sk) { return { dur: Math.round((sk.dur || 32) * 1.5) }; } },          // 32 → 48
+    sk_blizzard_storm:  { 1: function (sk) {var __pi=__P.e(14162);try{ return { dur: Math.round((sk.dur || 32) * 1.5) }; }finally{__P.x(__pi)}} },          // 32 → 48
     // 妖精
-    sk_elf_triple:      { 1: function (sk) { var dream = false; try { dream = !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) {} return { hits: (sk.hits || 3) + (dream ? 2 : 1) }; } },   // 3 → 4 箭（夢域鏡 10 → 12）
+    sk_elf_triple:      { 1: function (sk) {var __pi=__P.e(14163);try{ var dream = false; try { dream = !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) {} return { hits: (sk.hits || 3) + (dream ? 2 : 1) }; }finally{__P.x(__pi)}} },   // 3 → 4 箭（夢域鏡 10 → 12）
     sk_elf_preciseshot: { 1: function (sk) { return { dur: (sk.dur || 64) * 2 }; } },                        // 64 → 128
     // 龍騎士
-    sk_dragon_slaughter:      { 2: function (sk) { return { hits: (sk.hits || 3) + 1 }; },                    // 3 → 4 刀
+    sk_dragon_slaughter:      { 2: function (sk) {var __pi=__P.e(14164);try{ return { hits: (sk.hits || 3) + 1 }; }finally{__P.x(__pi)}},                    // 3 → 4 刀
                                 3: function () { return { hpCost: 1 }; } },                                   // 16 → 1
-    sk_dragon_deathlightning: { 1: function (sk) { var d = (sk.multiDmg && sk.multiDmg[0]) || [8, 8]; return { multiDmg: [[d[0] + 3, d[1]]] }; },   // 8 顆骰 → 11 顆
+    sk_dragon_deathlightning: { 1: function (sk) {var __pi=__P.e(14165);try{ var d = (sk.multiDmg && sk.multiDmg[0]) || [8, 8]; return { multiDmg: [[d[0] + 3, d[1]]] }; }finally{__P.x(__pi)}},   // 8 顆骰 → 11 顆
                                 2: function () { return { hpCost: 20 }; } },                                  // 35 → 20
-    sk_dragon_bloodlust:      { 2: function (sk) { return { dur: (sk.dur || 300) * 2 }; },                    // 300 → 600
+    sk_dragon_bloodlust:      { 2: function (sk) {var __pi=__P.e(14166);try{ return { dur: (sk.dur || 300) * 2 }; }finally{__P.x(__pi)}},                    // 300 → 600
                                 3: function () { return { hpCost: 1 }; } },                                   // 30 → 1
     // 幻術士
     sk_illu_pain:       { 1: function (sk) { return { dur: (sk.dur || 64) * 2 }; },                          // 64 → 128
                           2: function () { return { hpCost: 1 }; } },                                         // 40 → 1
-    sk_illu_cube_burn:    { 1: function (sk) { return { dur: Math.round((sk.dur || 20) * 1.5) }; } },        // 20 → 30
-    sk_illu_cube_quake:   { 1: function (sk) { return { dur: Math.round((sk.dur || 20) * 1.5) }; } },
-    sk_illu_cube_shock:   { 1: function (sk) { return { dur: Math.round((sk.dur || 20) * 1.5) }; } },
-    sk_illu_cube_harmony: { 1: function (sk) { return { dur: Math.round((sk.dur || 20) * 1.5) }; } },
+    sk_illu_cube_burn:    { 1: function (sk) {var __pi=__P.e(14167);try{ return { dur: Math.round((sk.dur || 20) * 1.5) }; }finally{__P.x(__pi)}} },        // 20 → 30
+    sk_illu_cube_quake:   { 1: function (sk) {var __pi=__P.e(14168);try{ return { dur: Math.round((sk.dur || 20) * 1.5) }; }finally{__P.x(__pi)}} },
+    sk_illu_cube_shock:   { 1: function (sk) {var __pi=__P.e(14169);try{ return { dur: Math.round((sk.dur || 20) * 1.5) }; }finally{__P.x(__pi)}} },
+    sk_illu_cube_harmony: { 1: function (sk) {var __pi=__P.e(14170);try{ return { dur: Math.round((sk.dur || 20) * 1.5) }; }finally{__P.x(__pi)}} },
     // 王族
     sk_royal_precise:   { 1: function (sk) { return { dur: (sk.dur || 16) * 2 }; } }                         // 16 → 32
   };
 
-  var patchFor = function (actor, sk) {
+  var patchFor = function (actor, sk) {var __pi=__P.e(14171);try{
     var id = sk && sk._afkSuId; if (!id || !SIG[id]) return null;
     var st = stageOf(actor); if (!st) return null;
     var out = null;
     for (var s = 1; s <= st; s++) { var f = SIG[id][s]; if (f) { var o = f(sk); out = Object.assign(out || {}, o); } }
     return out;
-  };
-  Object.keys(SIG).forEach(function (id) { if (DB.skills[id]) { try { Object.defineProperty(DB.skills[id], '_afkSuId', { value: id, enumerable: false }); } catch (e) {} } });
+  }finally{__P.x(__pi)}};
+  Object.keys(SIG).forEach(function (id) {var __pi=__P.e(14172);try{ if (DB.skills[id]) { try { Object.defineProperty(DB.skills[id], '_afkSuId', { value: id, enumerable: false }); } catch (e) {} } }finally{__P.x(__pi)}});
 
   // ── 施放情境：誰在放哪一招 ──
   var stack = [];
   var FLAGS = ['darkCrit', 'call', 'counter', 'atk', 'spirit', 'frost', 'cube'];
-  var cur = function () { return stack.length ? stack[stack.length - 1] : null; };
+  var cur = function () {var __pi=__P.e(14173);try{ return stack.length ? stack[stack.length - 1] : null; }finally{__P.x(__pi)}};
   // 暫時換欄位：有的欄位是別的外掛裝的 getter（例：三重矢的 hits），所以存「描述子」、換成一般欄位、用完把描述子裝回去
-  var applyPatch = function (sk, patch) {
+  var applyPatch = function (sk, patch) {var __pi=__P.e(14176);try{
     var saved = [];
-    Object.keys(patch).forEach(function (k) {
+    Object.keys(patch).forEach(function (k) {var __pi=__P.e(14174);try{
       var d = Object.getOwnPropertyDescriptor(sk, k);
       try { Object.defineProperty(sk, k, { value: patch[k], writable: true, configurable: true, enumerable: d ? d.enumerable : true }); saved.push([k, d]); } catch (e) {}
-    });
-    return function () {
+    }finally{__P.x(__pi)}});
+    return function () {var __pi=__P.e(14175);try{
       for (var i = saved.length - 1; i >= 0; i--) {
         var k = saved[i][0], d = saved[i][1];
         try { if (d) Object.defineProperty(sk, k, d); else delete sk[k]; } catch (e) {}
       }
-    };
-  };
-  var withCtx = function (actor, sk, fn, self, args, extra) {
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
+  var withCtx = function (actor, sk, fn, self, args, extra) {var __pi=__P.e(14177);try{
     var patch = sk ? patchFor(actor, sk) : null, undo = patch ? applyPatch(sk, patch) : null;
     var par = cur(), inh = {};
     if (par && par.actor === actor) FLAGS.forEach(function (f) { if (par[f]) inh[f] = par[f]; });   // 同一個人巢狀施放（例：會心一擊、呼喚盟友外層）沿用外層的標記
     stack.push(Object.assign(inh, { actor: actor, sk: sk, pct: true, n: 0 }, extra || {}));
     try { return fn.apply(self, args); }
     finally { stack.pop(); if (undo) undo(); }
-  };
-  var isMember = function (x) { var p = P(); return !!(p && x && (x === p || (p.allies || []).indexOf(x) >= 0)); };
+  }finally{__P.x(__pi)}};
+  var isMember = function (x) {var __pi=__P.e(14178);try{ var p = P(); return !!(p && x && (x === p || (p.allies || []).indexOf(x) >= 0)); }finally{__P.x(__pi)}};
 
   // 玩家施技
   if (typeof W.castSkill === 'function') {
     var oCast = W.castSkill;
-    W.castSkill = function (skId) {
+    W.castSkill = function (skId) {var __pi=__P.e(14179);try{
       var p = P(), sk = DB.skills[skId];
       if (!p || !sk || !stageOf(p)) return oCast.apply(this, arguments);
       var before = (p._afkCallCd || 0), r = withCtx(p, sk, oCast, this, arguments);
       if (r && sk.callAllies && stageOf(p) >= 1 && (p._afkCallCd || 0) > before && (p._afkCallCd || 0) > tk()) p._afkCallCd -= 5;   // 呼喚盟友一：3 → 2.5 秒
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 傭兵施技（第一個參數是傭兵；sk 在第二個參數，沒有的用 null）
-  var wrapAlly = function (name, skArg, extra) {
+  var wrapAlly = function (name, skArg, extra) {var __pi=__P.e(14181);try{
     var o = W[name]; if (typeof o !== 'function' || o._afkSu) return;
-    var f = function (ally) {
+    var f = function (ally) {var __pi=__P.e(14180);try{
       if (!ally || !stageOf(ally)) return o.apply(this, arguments);
       var sk = skArg != null ? arguments[skArg] : null;
       return withCtx(ally, (sk && typeof sk === 'object') ? sk : null, o, this, arguments, extra);
-    };
+    }finally{__P.x(__pi)}};
     f._afkSu = true; W[name] = f;
-  };
+  }finally{__P.x(__pi)}};
   [['allyCastMagic', 1], ['allyCastNonDamage', 1], ['allyCastPhysicalSkill', 1], ['allyCastCrush', 1], ['allyCastFixedStatus', 1],
     ['allyCastSlaughter', 1], ['allyCastMpDmg', 1], ['allyStormTick', 1], ['allyDarkCrit', null], ['allyCubeTick', null, { cube: true }]].forEach(function (x) { wrapAlly(x[0], x[1], x[2]); });
   // 傭兵三重矢：核心固定射 3 箭，一階再補 1 箭
   if (typeof W.allyTripleShot === 'function') {
     var oTri = W.allyTripleShot;
-    W.allyTripleShot = function (ally) {
+    W.allyTripleShot = function (ally) {var __pi=__P.e(14183);try{
       if (!ally || !stageOf(ally)) return oTri.apply(this, arguments);
-      return withCtx(ally, null, function () {
+      return withCtx(ally, null, function () {var __pi=__P.e(14182);try{
         var r = oTri.apply(this, arguments);
         try { var t = getTarget(); if (t && t.curHp > 0 && typeof allyAttackOnce === 'function') allyAttackOnce(ally, 270); } catch (e) {}
         return r;
-      }, this, arguments);
-    };
+      }finally{__P.x(__pi)}}, this, arguments);
+    }finally{__P.x(__pi)}};
   }
   // 傭兵自己維持增益（持續、HP 消耗照他自己的階段）：逐招套數值
   if (typeof W.allyMaintainBuffs === 'function') {
     var oMB = W.allyMaintainBuffs;
-    W.allyMaintainBuffs = function (ally) {
+    W.allyMaintainBuffs = function (ally) {var __pi=__P.e(14185);try{
       if (!ally || !stageOf(ally)) return oMB.apply(this, arguments);
       var undos = [];
       try {
-        (ally.skills || []).forEach(function (sid) {
+        (ally.skills || []).forEach(function (sid) {var __pi=__P.e(14184);try{
           var sk = DB.skills[sid], patch = sk ? patchFor(ally, sk) : null; if (patch) undos.push(applyPatch(sk, patch));
-        });
+        }finally{__P.x(__pi)}});
         return oMB.apply(this, arguments);
       } finally {
         for (var i = undos.length - 1; i >= 0; i--) undos[i]();
       }
-    };
+    }finally{__P.x(__pi)}};
   }
   // 傭兵呼喚盟友冷卻
   if (typeof W.allyRoyalAct === 'function') {
     var oRA = W.allyRoyalAct;
-    W.allyRoyalAct = function (ally) {
+    W.allyRoyalAct = function (ally) {var __pi=__P.e(14186);try{
       var before = ally ? (ally._afkCallCd || 0) : 0, r = oRA.apply(this, arguments);
       try { if (ally && stageOf(ally) >= 1 && (ally._afkCallCd || 0) > before && (ally._afkCallCd || 0) > tk()) ally._afkCallCd -= 5; } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 玩家的持續技能（立方每一跳、冰雪颶風這類增益每一跳）
   if (typeof W.cubeTick === 'function') {
     var oCube = W.cubeTick;
-    W.cubeTick = function () { var p = P(); if (!p || !stageOf(p)) return oCube.apply(this, arguments); return withCtx(p, null, oCube, this, arguments, { cube: true }); };
+    W.cubeTick = function () {var __pi=__P.e(14187);try{ var p = P(); if (!p || !stageOf(p)) return oCube.apply(this, arguments); return withCtx(p, null, oCube, this, arguments, { cube: true }); }finally{__P.x(__pi)}};
   }
   if (typeof W.stormBuffTick === 'function') {
     var oStorm = W.stormBuffTick;
-    W.stormBuffTick = function (sk, noMageBonus) {
+    W.stormBuffTick = function (sk, noMageBonus) {var __pi=__P.e(14188);try{
       var p = P(); if (!p || !stageOf(p) || noMageBonus) return oStorm.apply(this, arguments);   // noMageBonus＝魔女套裝觸發的冰雪暴，不是職業技能
       return withCtx(p, null, oStorm, this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── +%：傷害（以及第二批各種「打出去那一下」的加成，見 dealt）──
   var dmgHooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(14190);try{
     var C = W.AFK_CARD_COMBAT; if (dmgHooked) return true; if (!C || typeof C.damage !== 'function') return false; dmgHooked = true;
     var o = C.damage;
-    var f = function (actor, target, amount, opt) {
+    var f = function (actor, target, amount, opt) {var __pi=__P.e(14189);try{
       try { if (actor && target && !isMember(target) && amount > 0) amount = dealt(actor, target, amount, opt || {}); } catch (e) {}
       return o.call(this, actor, target, amount, opt);
-    };
+    }finally{__P.x(__pi)}};
     f._afkSu = true; C.damage = f; return true;
-  };
+  }finally{__P.x(__pi)}};
   var dmgOk = function () { return dmgHooked; };
   var dealtHooks = [];
-  var dealt = function (actor, target, amount, opt) {
+  var dealt = function (actor, target, amount, opt) {var __pi=__P.e(14191);try{
     var c = cur();
     if (c && actor === c.actor) {
       c.n++;
@@ -238,23 +238,23 @@
     }
     amount = markMult(actor, target, amount);
     return Math.max(1, Math.floor(amount));
-  };
+  }finally{__P.x(__pi)}};
   if (!hookDamage()) { try { document.addEventListener('DOMContentLoaded', hookDamage); } catch (e) {} }
 
   // ── +%：治療 ──
   if (typeof W.rollHealingSpell === 'function') {
     var oHeal = W.rollHealingSpell;
-    W.rollHealingSpell = function (sk, dStats, caster, target) {
+    W.rollHealingSpell = function (sk, dStats, caster, target) {var __pi=__P.e(14192);try{
       var v = oHeal.apply(this, arguments);
       try { var k = pctOf(caster); if (k > 0 && v > 0 && !(sk && sk.fullRestore)) v = Math.floor(v * (1 + k)); } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 面板：增幅防禦、鏡像 ──
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(14193);try{
       var r = oRe.apply(this, arguments);
       try {
         var p = P(), st = stageOf(p); if (!p || !st || !p.d) return r;
@@ -266,15 +266,15 @@
         if (b.sk_illu_mirror > 0) p.d.er = (Number(p.d.er) || 0) + 10;   // 鏡像 +25 → +35
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 隱藏規則連動（不寫進任何說明）──
-  var linkHidden = function () {
+  var linkHidden = function () {var __pi=__P.e(14196);try{
     var H = W.__afkHidden;
     if (typeof W.__afkSpellRoll === 'function' && !W.__afkSpellRoll._afkSu) {
       var oRoll = W.__afkSpellRoll;
-      var f = function (a, t, sk, targets, ally) {
+      var f = function (a, t, sk, targets, ally) {var __pi=__P.e(14194);try{
         var r = oRoll.apply(this, arguments);
         try {
           if (!r || !a) return r;
@@ -283,60 +283,60 @@
           if (st >= 2 && sk && sk._afkSuId === 'sk_meteor' && H && H.SPLASH && Math.abs(r.mult - H.SPLASH) < 1e-9) r.mult = 1;   // 流星雨二：副目標 ×1.0（仍不爆擊）
         } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       f._afkSu = true; W.__afkSpellRoll = f;
     }
     if (typeof W.__afkHiddenAoeCd === 'function' && !W.__afkHiddenAoeCd._afkSu) {
       var oCd = W.__afkHiddenAoeCd;
-      var g = function (sk, a) {
+      var g = function (sk, a) {var __pi=__P.e(14195);try{
         var v = oCd.apply(this, arguments);
         try { var who = a || P(); if (v > 0 && sk && sk._afkSuId === 'sk_meteor' && stageOf(who) >= 3) v = Math.min(v, 20); } catch (e) {}   // 流星雨三：3.5 → 2 秒
         return v;
-      };
+      }finally{__P.x(__pi)}};
       g._afkSu = true; W.__afkHiddenAoeCd = g;
     }
-  };
+  }finally{__P.x(__pi)}};
   linkHidden(); try { document.addEventListener('DOMContentLoaded', linkHidden); } catch (e) {}
 
   // ════════════════ 第二批：要改戰鬥內部算法的招牌效果（11-06 18:50 Ping：繼續做到完成）════════════════
   //   原則：核心檔不動，只包全域函式；核心裡寫死的機率／倍率（狂暴、雙重破壞、勇猛意志）用「施放者是升過級的人時，
   //   先把核心那一段關掉、改由這裡照新數值重擲」的方式做，所以不會跟原本的疊兩次。
-  var EV = function (x) { try { return (0, eval)(x); } catch (e) { return undefined; } };
+  var EV = function (x) {var __pi=__P.e(14197);try{ try { return (0, eval)(x); } catch (e) { return undefined; } }finally{__P.x(__pi)}};
   var rnd = function () { return Math.random(); };
-  var hasSk = function (a, id) { return !!(a && a.skills && a.skills.indexOf(id) >= 0); };
-  var mOf = function (a, id) { try { if (typeof W._afkM === 'function') return !!W._afkM(a, id); } catch (e) {} return !!(a && a.mastery === id); };
-  var tagsOf = function (a) { try { return (a && a.eq && a.eq.wpn && typeof getWeaponTags === 'function') ? getWeaponTags(a.eq.wpn.id) : []; } catch (e) { return []; } };
-  var artOf = function (a) { return a && a.rebirth > 0 ? a.rebirthArt : null; };
-  var party = function () { var p = P(); return p ? [p].concat(GiranPartyView.combatAllies(p)) : []; };
+  var hasSk = function (a, id) {var __pi=__P.e(14198);try{ return !!(a && a.skills && a.skills.indexOf(id) >= 0); }finally{__P.x(__pi)}};
+  var mOf = function (a, id) {var __pi=__P.e(14199);try{ try { if (typeof W._afkM === 'function') return !!W._afkM(a, id); } catch (e) {} return !!(a && a.mastery === id); }finally{__P.x(__pi)}};
+  var tagsOf = function (a) {var __pi=__P.e(14200);try{ try { return (a && a.eq && a.eq.wpn && typeof getWeaponTags === 'function') ? getWeaponTags(a.eq.wpn.id) : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var artOf = function (a) {var __pi=__P.e(14201);try{ return a && a.rebirth > 0 ? a.rebirthArt : null; }finally{__P.x(__pi)}};
+  var party = function () {var __pi=__P.e(14202);try{ var p = P(); return p ? [p].concat(GiranPartyView.combatAllies(p)) : []; }finally{__P.x(__pi)}};
   var PHYS = { melee: 1, ranged: 1, phys: 1 };
 
   // ── 目標身上的印記：暈住的頭目、被凍住、奪命之雷打到的王（全隊打牠都加）──
-  var mark = function (t, key, ticks, k) { if (!t) return; var m = t._afkSuMk || (t._afkSuMk = {}); m[key] = { until: tk() + ticks, k: k }; };
+  var mark = function (t, key, ticks, k) {var __pi=__P.e(14203);try{ if (!t) return; var m = t._afkSuMk || (t._afkSuMk = {}); m[key] = { until: tk() + ticks, k: k }; }finally{__P.x(__pi)}};
   var partyBuff = { until: -1, k: 0 };   // 勇猛意志三：全隊 3 秒傷害 +10%
-  var markMult = function (actor, target, amount) {
+  var markMult = function (actor, target, amount) {var __pi=__P.e(14205);try{
     if (!isMember(actor)) return amount;
     var m = target && target._afkSuMk, t = tk();
-    if (m) Object.keys(m).forEach(function (key) {
+    if (m) Object.keys(m).forEach(function (key) {var __pi=__P.e(14204);try{
       var x = m[key]; if (!x || x.until < t) return;
       if (key === 'frost' && !(target.st && target.st.freeze > 0)) return;
       amount *= 1 + x.k;
-    });
+    }finally{__P.x(__pi)}});
     if (partyBuff.until >= t) amount *= 1 + partyBuff.k;
     return amount;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 一般攻擊：狂暴、雙重破壞、勇猛意志、粉碎對頭目 ──
   var DD_W = ['雙刀', '鋼爪'];
-  var ddChance = function (a) { return 10 + ((a.lv || 1) >= 45 ? Math.floor(((a.lv || 1) - 45) / 5) : 0); };
-  var hide = function (a) {   // 回傳還原函式；只關掉「這個角色有升級、而且會由這裡重擲」的那幾項
+  var ddChance = function (a) {var __pi=__P.e(14206);try{ return 10 + ((a.lv || 1) >= 45 ? Math.floor(((a.lv || 1) - 45) / 5) : 0); }finally{__P.x(__pi)}};
+  var hide = function (a) {var __pi=__P.e(14209);try{   // 回傳還原函式；只關掉「這個角色有升級、而且會由這裡重擲」的那幾項
     var st = stageOf(a), undo = [];
     if (!st) return null;
-    if (hasSk(a, 'sk_warrior_berserk')) { var i = a.skills.indexOf('sk_warrior_berserk'); a.skills.splice(i, 1); undo.push(function () { a.skills.splice(i, 0, 'sk_warrior_berserk'); }); a._afkSuBz = true; }
+    if (hasSk(a, 'sk_warrior_berserk')) { var i = a.skills.indexOf('sk_warrior_berserk'); a.skills.splice(i, 1); undo.push(function () {var __pi=__P.e(14207);try{ a.skills.splice(i, 0, 'sk_warrior_berserk'); }finally{__P.x(__pi)}}); a._afkSuBz = true; }
     if (a.buffs && a.buffs.sk_dark_double > 0) { var v = a.buffs.sk_dark_double; a.buffs.sk_dark_double = 0; undo.push(function () { a.buffs.sk_dark_double = v; }); a._afkSuDd = true; }
     if (a.buffs && a.buffs.sk_royal_bravewill > 0 && artOf(a) !== 'r_sword') { var b = a.buffs.sk_royal_bravewill; a.buffs.sk_royal_bravewill = 0; undo.push(function () { a.buffs.sk_royal_bravewill = b; }); a._afkSuBw = true; }
-    return function () { for (var j = undo.length - 1; j >= 0; j--) undo[j](); };
-  };
-  var rerollAtk = function (a, amount, ranged) {
+    return function () {var __pi=__P.e(14208);try{ for (var j = undo.length - 1; j >= 0; j--) undo[j](); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
+  var rerollAtk = function (a, amount, ranged) {var __pi=__P.e(14210);try{
     var st = stageOf(a), t = tk();
     if (a._afkSuBz && !ranged && rnd() < 0.07) {   // 狂暴一：5% → 7%；二：×2 → ×2.5；三：之後 3 秒攻速 +20%
       amount *= st >= 2 ? 2.5 : 2;
@@ -351,70 +351,70 @@
       if (st >= 3) { partyBuff.until = t + 30; partyBuff.k = 0.10; }
     }
     return amount;
-  };
-  var unflag = function (a) { a._afkSuBz = a._afkSuDd = a._afkSuBw = false; };
+  }finally{__P.x(__pi)}};
+  var unflag = function (a) {var __pi=__P.e(14211);try{ a._afkSuBz = a._afkSuDd = a._afkSuBw = false; }finally{__P.x(__pi)}};
   if (typeof W.playerAttack === 'function') {
     var oPA = W.playerAttack;
-    W.playerAttack = function () {
+    W.playerAttack = function () {var __pi=__P.e(14212);try{
       var p = P(); if (!p || !stageOf(p)) return oPA.apply(this, arguments);
       var undo = hide(p);
       try { return withCtx(p, null, oPA, this, arguments, { pct: false, atk: true }); }
       finally { if (undo) undo(); unflag(p); }
-    };
+    }finally{__P.x(__pi)}};
   }
-  dealtHooks.push(function (c, a, t, amount, opt) {
+  dealtHooks.push(function (c, a, t, amount, opt) {var __pi=__P.e(14213);try{
     if (!c.atk || !PHYS[opt.kind]) return amount;
     amount = rerollAtk(a, amount, opt.kind === 'ranged');
     var st = stageOf(a);
     if (st >= 3 && hasSk(a, 'sk_warrior_crush') && t.boss && opt.kind !== 'ranged') amount += crushBonus(a) * 1.2 * 0.25;   // 粉碎三：對頭目再 ×1.25（加在粉碎那一份上）
     return amount;
-  });
+  }finally{__P.x(__pi)}});
   if (typeof W._allyAtkBuffProcs === 'function') {   // 傭兵一般攻擊的增益判定（狂暴、勇猛意志、雙重破壞都在這裡）
     var oAB = W._allyAtkBuffProcs;
-    W._allyAtkBuffProcs = function (ally, dmg, isRanged) {
+    W._allyAtkBuffProcs = function (ally, dmg, isRanged) {var __pi=__P.e(14214);try{
       if (!ally || !stageOf(ally)) return oAB.apply(this, arguments);
       var undo = hide(ally), r;
       try { r = oAB.apply(this, arguments); r = Math.max(1, Math.floor(rerollAtk(ally, r, !!isRanged))); }
       finally { if (undo) undo(); unflag(ally); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var crushBonus = function (a) { return 2 + Math.max(0, (a.lv || 1) - 44); };
+  var crushBonus = function (a) {var __pi=__P.e(14215);try{ return 2 + Math.max(0, (a.lv || 1) - 44); }finally{__P.x(__pi)}};
 
   // ── 反擊屏障：二 ×2 → ×2.5；三 必定爆擊 ──
   var counterCtx = 0;
-  ['procCounter', 'procIai'].forEach(function (name) {
+  ['procCounter', 'procIai'].forEach(function (name) {var __pi=__P.e(14217);try{
     var o = W[name]; if (typeof o !== 'function') return;
-    W[name] = function () {
+    W[name] = function () {var __pi=__P.e(14216);try{
       var p = P(); if (!p || !stageOf(p)) return o.apply(this, arguments);
       counterCtx++;
       try { return withCtx(p, null, o, this, arguments, { pct: false, counter: true }); } finally { counterCtx--; }
-    };
-  });
-  dealtHooks.push(function (c, a, t, amount) {
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
+  dealtHooks.push(function (c, a, t, amount) {var __pi=__P.e(14218);try{
     if (c.counter && stageOf(a) >= 2 && a.buffs && a.buffs.sk_counter_barrier > 0) amount *= 1.25;
     return amount;
-  });
+  }finally{__P.x(__pi)}});
   var allyReact = 0;
-  ['allyReactCounter', 'allyReactIai'].forEach(function (name) {
+  ['allyReactCounter', 'allyReactIai'].forEach(function (name) {var __pi=__P.e(14220);try{
     var o = W[name]; if (typeof o !== 'function') return;
-    W[name] = function () { allyReact++; try { return o.apply(this, arguments); } finally { allyReact--; } };
-  });
+    W[name] = function () {var __pi=__P.e(14219);try{ allyReact++; try { return o.apply(this, arguments); } finally { allyReact--; } }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   if (typeof W._allyStrikeWithIllu === 'function') {
     var oASI = W._allyStrikeWithIllu;
-    W._allyStrikeWithIllu = function (ally, mob, opts) {
+    W._allyStrikeWithIllu = function (ally, mob, opts) {var __pi=__P.e(14221);try{
       var st = stageOf(ally), bar = !!(ally && ally.buffs && ally.buffs.sk_counter_barrier > 0);
       if (allyReact && st >= 3 && bar) { opts = Object.assign({}, opts || {}, { forceCrit: true }); arguments[2] = opts; }
       var r = oASI.apply(this, arguments);
       try { if (allyReact && st >= 2 && bar && r && r.dmg > 0) r.dmg = Math.max(1, Math.floor(r.dmg * 1.25)); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── getPhysicalDmg：強制爆擊（反擊屏障三、暗隱術二、三重矢三的最後一箭）──
   if (typeof W.getPhysicalDmg === 'function') {
     var oGPD = W.getPhysicalDmg;
-    W.getPhysicalDmg = function () {
+    W.getPhysicalDmg = function () {var __pi=__P.e(14222);try{
       try {
         var p = P(), c = cur(), force = false;
         if (p && c && c.actor === p) {
@@ -426,13 +426,13 @@
         if (force) { var args = Array.prototype.slice.call(arguments); while (args.length < 8) args.push(undefined); args[7] = true; return oGPD.apply(this, args); }
       } catch (e) {}
       return oGPD.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 三重矢二：夢域鏡遞減 −10% → −6%（每支箭）──
   if (typeof W.__afkTripleArrowMult === 'function') {
     var oTAM = W.__afkTripleArrowMult;
-    W.__afkTripleArrowMult = function (actor, opt) {
+    W.__afkTripleArrowMult = function (actor, opt) {var __pi=__P.e(14223);try{
       var v = oTAM.apply(this, arguments);
       try {
         if (stageOf(actor) >= 2 && !(opt && opt.second)) {
@@ -440,29 +440,29 @@
         }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 精準射擊三：期間無視硬皮（玩家一般攻擊與技能）──
   if (typeof W.mobHardSkin === 'function') {
     var oMHS = W.mobHardSkin;
-    W.mobHardSkin = function (m) {
+    W.mobHardSkin = function (m) {var __pi=__P.e(14224);try{
       try { var p = P(), c = cur(); if (p && c && c.actor === p && stageOf(p) >= 3 && p.buffs && p.buffs.sk_elf_preciseshot > 0) return 0; } catch (e) {}
       return oMHS.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 屠宰者一：每層弱點曝光 +10 → +15（每刀）；會心一擊二：倍率上限 ×10 → ×12 ──
-  dealtHooks.push(function (c, a, t, amount) {
+  dealtHooks.push(function (c, a, t, amount) {var __pi=__P.e(14225);try{
     var id = c.sk && c.sk._afkSuId, st = stageOf(a);
     if (id === 'sk_dragon_slaughter' && st >= 1 && (t.weakExpose || 0) > 0) amount += 5 * t.weakExpose;
     if (c.darkCrit && st >= 2) amount *= 1.2;
     return amount;
-  });
+  }finally{__P.x(__pi)}});
   // 會心一擊：一 HP 消耗 50% → 40%；二 ×1.2（上面）；三 MP 只扣一半
   var DCRIT = DB.skills.sk_dark_crit;
   if (DCRIT) { try { Object.defineProperty(DCRIT, '_afkSuId', { value: 'sk_dark_crit', enumerable: false }); } catch (e) {} }
-  var darkCritAround = function (a, fn, self, args) {
+  var darkCritAround = function (a, fn, self, args) {var __pi=__P.e(14226);try{
     var st = stageOf(a), hp0 = a === P() ? a.hp : a.curHp, mp0 = a.mp, mhp = a.mhp || 1;
     var r = withCtx(a, null, fn, self, args, { pct: true, darkCrit: true });
     try {
@@ -471,60 +471,60 @@
       if (st >= 3 && a.mp < mp0) a.mp = Math.floor(mp0 / 2);
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   if (DCRIT && typeof W.castSkill === 'function') {
     var oCast2 = W.castSkill;
-    W.castSkill = function (skId) {
+    W.castSkill = function (skId) {var __pi=__P.e(14227);try{
       var p = P(); if (skId === 'sk_dark_crit' && p && stageOf(p)) return darkCritAround(p, oCast2, this, arguments);
       return oCast2.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.allyDarkCrit === 'function') {
     var oADC = W.allyDarkCrit;
-    W.allyDarkCrit = function (ally) { if (ally && stageOf(ally)) return darkCritAround(ally, oADC, this, arguments); return oADC.apply(this, arguments); };
+    W.allyDarkCrit = function (ally) {var __pi=__P.e(14228);try{ if (ally && stageOf(ally)) return darkCritAround(ally, oADC, this, arguments); return oADC.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 呼喚盟友：二 傭兵補的那一下 ×1.3；三 寵物、召喚物、城堡護衛也補一下 ──
   if (typeof W.allyAttackOnce === 'function') {
     var oAAO = W.allyAttackOnce;
-    W.allyAttackOnce = function (ally) {
+    W.allyAttackOnce = function (ally) {var __pi=__P.e(14229);try{
       var c = cur();
       if (c && c.call && stageOf(c.actor) >= 2 && ally) return withCtx(ally, null, oAAO, this, arguments, { pct: false, mult: 1.3 });
       return oAAO.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
-  var callExtras = function () {
+  var callExtras = function () {var __pi=__P.e(14233);try{
     var t = null; try { t = getTarget(); } catch (e) {} if (!t || !(t.curHp > 0)) return;
     var p = P(); if (!p) return;
-    try { if (typeof petsOutList === 'function' && typeof petAttackOnce === 'function' && typeof petDerive === 'function') petsOutList().forEach(function (pet) { if (!pet || pet._downed) return; var d = petDerive(pet); if (d && t.curHp > 0) petAttackOnce(pet, d, t); }); } catch (e) {}
-    try { if (typeof guardAttackOnce === 'function' && typeof guardDerive === 'function') (p.guardsV2 || []).forEach(function (g) { if (!g || g._downed || t.curHp <= 0) return; var d = guardDerive(g); if (d) guardAttackOnce(g, d, t); }); } catch (e) {}
-    try { if (typeof summonV2AttackOnce === 'function') (p.summonsV2 || []).forEach(function (s) { if (!s || s._downed || t.curHp <= 0) return; var d = EV('typeof _sumDeriveAny === "function" ? _sumDeriveAny : null'); d = d ? d(s) : null; if (d) summonV2AttackOnce(s, d, t); }); } catch (e) {}
+    try { if (typeof petsOutList === 'function' && typeof petAttackOnce === 'function' && typeof petDerive === 'function') petsOutList().forEach(function (pet) {var __pi=__P.e(14230);try{ if (!pet || pet._downed) return; var d = petDerive(pet); if (d && t.curHp > 0) petAttackOnce(pet, d, t); }finally{__P.x(__pi)}}); } catch (e) {}
+    try { if (typeof guardAttackOnce === 'function' && typeof guardDerive === 'function') (p.guardsV2 || []).forEach(function (g) {var __pi=__P.e(14231);try{ if (!g || g._downed || t.curHp <= 0) return; var d = guardDerive(g); if (d) guardAttackOnce(g, d, t); }finally{__P.x(__pi)}}); } catch (e) {}
+    try { if (typeof summonV2AttackOnce === 'function') (p.summonsV2 || []).forEach(function (s) {var __pi=__P.e(14232);try{ if (!s || s._downed || t.curHp <= 0) return; var d = EV('typeof _sumDeriveAny === "function" ? _sumDeriveAny : null'); d = d ? d(s) : null; if (d) summonV2AttackOnce(s, d, t); }finally{__P.x(__pi)}}); } catch (e) {}
     try { var i = mapState.mobs.findIndex(function (m) { return m && m.uid === t.uid; }); if (t.curHp <= 0 && i !== -1) killMob(i); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.castSkill === 'function') {
     var oCast3 = W.castSkill;
-    W.castSkill = function (skId) {
+    W.castSkill = function (skId) {var __pi=__P.e(14234);try{
       var p = P(), sk = DB.skills[skId];
       if (!p || !sk || !sk.callAllies || !stageOf(p)) return oCast3.apply(this, arguments);
       var r = withCtx(p, null, oCast3, this, arguments, { pct: false, call: true });
       if (r && stageOf(p) >= 3) callExtras();
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.allyRoyalAct === 'function') {
     var oRA2 = W.allyRoyalAct;
-    W.allyRoyalAct = function (ally) { if (ally && stageOf(ally) >= 2) return withCtx(ally, null, oRA2, this, arguments, { pct: false, call: true }); return oRA2.apply(this, arguments); };
+    W.allyRoyalAct = function (ally) {var __pi=__P.e(14235);try{ if (ally && stageOf(ally) >= 2) return withCtx(ally, null, oRA2, this, arguments, { pct: false, call: true }); return oRA2.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 精準目標：二 等級 ÷10 → ÷8（沒精通 ÷15 → ÷12）；三 對頭目效果 ×1.5 ──
   if (typeof W.fragileMult === 'function') {
     var oFM = W.fragileMult;
-    W.fragileMult = function (t) {
+    W.fragileMult = function (t) {var __pi=__P.e(14237);try{
       var v = oFM.apply(this, arguments);
       try {
         var p = P(), pp = null;
         if (p && p.buffs && p.buffs.sk_royal_precise > 0) pp = p;
-        else if (p) GiranPartyView.combatAllies(p).some(function (a) { if (a && !a._downed && a.buffs && a.buffs.sk_royal_precise > 0) { pp = a; return true; } return false; });
+        else if (p) GiranPartyView.combatAllies(p).some(function (a) {var __pi=__P.e(14236);try{ if (a && !a._downed && a.buffs && a.buffs.sk_royal_precise > 0) { pp = a; return true; } return false; }finally{__P.x(__pi)}});
         var st = stageOf(pp);
         if (pp && st >= 2) {
           var div = pp.mastery === 'k_royal_pledge' || mOf(pp, 'k_royal_pledge') ? 10 : 15, lv = pp.lv || 1;
@@ -535,14 +535,14 @@
         if (titanFlag.on && titanFlag.t === tk()) { titanFlag.on = false; var a0 = titanFlag.a; if (stageOf(a0) >= 2) v *= 1.3; if (stageOf(a0) >= 3) { var heal = Math.floor((a0.mhp || 0) * 0.01); if (a0 === P()) a0.hp = Math.min(a0.mhp, a0.hp + heal); } }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 泰坦：一 門檻 80% → 90%（沒精通 40% → 50%）；二 反射量 +30%；三 每次反射回 HP 1% ──
   var titanFlag = { on: false, t: -1, a: null };
   if (typeof W.titanThreshold === 'function') {
     var oTT = W.titanThreshold;
-    W.titanThreshold = function () {
+    W.titanThreshold = function () {var __pi=__P.e(14238);try{
       var v = oTT.apply(this, arguments);
       try {
         var p = P();
@@ -552,36 +552,36 @@
         }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 精靈：一 精靈傷害 +20%；二 全體法術 15% → 25%；三 全體法術傷害 +30% ──
   if (typeof W.spiritAttackOnce === 'function') {
     var oSAO = W.spiritAttackOnce;
-    W.spiritAttackOnce = function (s, t, owner) {
+    W.spiritAttackOnce = function (s, t, owner) {var __pi=__P.e(14239);try{
       var o = owner || P(), st = stageOf(o);
       if (!st) return oSAO.apply(this, arguments);
       var K = EV('typeof SPIRIT_KING !== "undefined" ? SPIRIT_KING : null'), p0 = K && K.aoe ? K.aoe.p : null;
       if (K && K.aoe && st >= 2) K.aoe.p = 0.25;
       try { return withCtx(o, null, oSAO, this, arguments, { pct: false, spirit: true }); }
       finally { if (K && K.aoe && p0 != null) K.aoe.p = p0; }
-    };
+    }finally{__P.x(__pi)}};
   }
-  dealtHooks.push(function (c, a, t, amount) {
+  dealtHooks.push(function (c, a, t, amount) {var __pi=__P.e(14240);try{
     if (!c.spirit) return amount;
     var st = stageOf(a);
     amount *= 1.2;
     if (c.n > 1 && st >= 3) amount *= 1.3;   // 第一下是精靈本身，之後是全體法術
     return amount;
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 疼痛的歡愉三：反彈 +30% ──
-  var linkPain = function () {
+  var linkPain = function () {var __pi=__P.e(14242);try{
     if (typeof W.__afkPainRf !== 'function' || W.__afkPainRf._afkSu) return;
     var o = W.__afkPainRf;
-    var f = function (ent) { var v = o.apply(this, arguments); try { if (stageOf(ent) >= 3 && v > 0) v = v * 1.3; } catch (e) {} return v; };
+    var f = function (ent) {var __pi=__P.e(14241);try{ var v = o.apply(this, arguments); try { if (stageOf(ent) >= 3 && v > 0) v = v * 1.3; } catch (e) {} return v; }finally{__P.x(__pi)}};
     f._afkSu = true; W.__afkPainRf = f;
-  };
+  }finally{__P.x(__pi)}};
   linkPain(); try { document.addEventListener('DOMContentLoaded', linkPain); } catch (e) {}
 
   // ── 冰雪颶風：二 每 4 秒 → 3 秒（玩家）；三 冰凍命中 −3 → +3、被凍住的敵人受到的傷害 +15% ──
@@ -590,48 +590,48 @@
     try {
       var baseIv = STORM.stormInterval || 40;
       Object.defineProperty(STORM, 'stormInterval', { configurable: true, enumerable: true,
-        get: function () { var p = P(), c = cur(); if (!c && p && stageOf(p) >= 2 && p.buffs && p.buffs.sk_blizzard_storm > 0) return 30; return baseIv; },
+        get: function () {var __pi=__P.e(14243);try{ var p = P(), c = cur(); if (!c && p && stageOf(p) >= 2 && p.buffs && p.buffs.sk_blizzard_storm > 0) return 30; return baseIv; }finally{__P.x(__pi)}},
         set: function (v) { baseIv = v; } });
     } catch (e) {}
   }
   if (typeof W.stormBuffTick === 'function') {
     var oSBT = W.stormBuffTick;
-    W.stormBuffTick = function (sk) {
+    W.stormBuffTick = function (sk) {var __pi=__P.e(14244);try{
       var p = P();
       if (!(sk === STORM && p && stageOf(p) >= 3)) return oSBT.apply(this, arguments);
       var undo = applyPatch(sk, { freezeHitOff: 3 });
       try { return withCtx(p, null, oSBT, this, arguments, { pct: true, frost: true }); } finally { undo(); }
-    };
+    }finally{__P.x(__pi)}};
   }
-  dealtHooks.push(function (c, a, t, amount) { if (c.frost) mark(t, 'frost', 60, 0.15); return amount; });
+  dealtHooks.push(function (c, a, t, amount) {var __pi=__P.e(14245);try{ if (c.frost) mark(t, 'frost', 60, 0.15); return amount; }finally{__P.x(__pi)}});
 
   // ── 立方：二 四種的觸發間隔各 −1 秒；三 立方的傷害、回復 +30% ──
   var CUBES = ['sk_illu_cube_burn', 'sk_illu_cube_quake', 'sk_illu_cube_shock', 'sk_illu_cube_harmony'];
-  var cubePatch = function (a) {
+  var cubePatch = function (a) {var __pi=__P.e(14248);try{
     var st = stageOf(a), undos = [];
     if (st < 2) return null;
-    CUBES.forEach(function (id) {
+    CUBES.forEach(function (id) {var __pi=__P.e(14246);try{
       var sk = DB.skills[id]; if (!sk || !sk.cube) return;
       var pt = { iv: Math.max(10, (sk.cube.iv || 40) - 10) };
       if (st >= 3 && sk.cube.val) pt.val = Math.round(sk.cube.val * 1.3);
       undos.push(applyPatch(sk.cube, pt));
-    });
-    return function () { for (var i = undos.length - 1; i >= 0; i--) undos[i](); };
-  };
-  ['cubeTick', 'allyCubeTick'].forEach(function (name) {
+    }finally{__P.x(__pi)}});
+    return function () {var __pi=__P.e(14247);try{ for (var i = undos.length - 1; i >= 0; i--) undos[i](); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
+  ['cubeTick', 'allyCubeTick'].forEach(function (name) {var __pi=__P.e(14250);try{
     var o = W[name]; if (typeof o !== 'function') return;
-    W[name] = function () {
+    W[name] = function () {var __pi=__P.e(14249);try{
       var a = name === 'cubeTick' ? P() : arguments[0];
       var undo = a ? cubePatch(a) : null;
       try { return o.apply(this, arguments); } finally { if (undo) undo(); }
-    };
-  });
-  dealtHooks.push(function (c, a, t, amount) { if (c.cube && stageOf(a) >= 3) amount *= 1.3; return amount; });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
+  dealtHooks.push(function (c, a, t, amount) {var __pi=__P.e(14251);try{ if (c.cube && stageOf(a) >= 3) amount *= 1.3; return amount; }finally{__P.x(__pi)}});
 
   // ── 異常狀態：技能施放中的異常 → 持續 +%、失敗時依 +% 再判定一次；衝擊之暈三 8 秒、暈住頭目；奪命之雷三 王的易傷 ──
   if (typeof W.applyMobStatus === 'function') {
     var oAMS = W.applyMobStatus;
-    W.applyMobStatus = function (m, st0, name) {
+    W.applyMobStatus = function (m, st0, name) {var __pi=__P.e(14252);try{
       var c = cur(), a = c && c.actor, s = stageOf(a);
       if (!m || !st0 || !s || !c.pct) return oAMS.apply(this, arguments);
       var k = pctOf(a), stx = Object.assign({}, st0), kind = stx.kind;
@@ -646,7 +646,7 @@
         if (c.sk && c.sk._afkSuId === 'sk_dragon_deathlightning' && s >= 3 && m.boss && !ok) mark(m, 'dlvuln', 60, 0.10);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 衝擊之暈二：敏捷加的暈眩率上限 60% → 70%（轉生騎士的全畫面衝擊之暈，afk-knight-shock 問這裡）
   W.__afkSkillUpStunCap = function (a) { return stageOf(a) >= 2 ? 0.7 : 0.6; };
@@ -655,7 +655,7 @@
   var R = W.AFK_RELIC_RUNTIME;
   if (R && typeof R.incoming === 'function') {
     var oInc = R.incoming;
-    R.incoming = function (actor, amount, attacker, opts) {
+    R.incoming = function (actor, amount, attacker, opts) {var __pi=__P.e(14253);try{
       var v = oInc.apply(this, arguments);
       try {
         var s = stageOf(actor); if (!s || !(v > 0) || !isMember(actor)) return v;
@@ -679,32 +679,32 @@
         }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 迴避之後：暗隱術二 下一擊必定爆擊；鏡像二 20% 反擊 ──
-  (function () {
+  (function () {var __pi=__P.e(14255);try{
     var prev = W.__afkOnEvade;
-    W.__afkOnEvade = function (ent, mob) {
+    W.__afkOnEvade = function (ent, mob) {var __pi=__P.e(14254);try{
       if (typeof prev === 'function') { try { prev.apply(this, arguments); } catch (e) {} }
       try {
         var s = stageOf(ent); if (!s || ent !== P()) return;
         if (s >= 2 && ent.buffs && ent.buffs.sk_dark_stealth > 0) ent._afkSuSure = true;
         if (s >= 2 && ent.buffs && ent.buffs.sk_illu_mirror > 0 && mob && mob.curHp > 0 && rnd() < 0.2 && typeof W.procCounter === 'function') W.procCounter(mob);
       } catch (e) {}
-    };
-  })();
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}})();
 
   // ── 每一刻之後：暗隱術冷卻、魔法屏障、狂暴的攻速結束 ──
   var lastShield = 0;
-  var postTick = function () {
+  var postTick = function () {var __pi=__P.e(14257);try{
     var p = P(); if (!p || p.classicMode) return;
     var t = tk();
-    party().forEach(function (a) {   // 暗隱術：一 冷卻 5 → 4 秒；三 3 秒
+    party().forEach(function (a) {var __pi=__P.e(14256);try{   // 暗隱術：一 冷卻 5 → 4 秒；三 3 秒
       if (!a) return; var s = stageOf(a); if (!s) return;
       var cd = a._darkStealthCd || 0;
       if (cd > t && a._afkSuCdSeen !== cd && cd - t >= 45) { var nc = cd - (s >= 3 ? 20 : 10); a._darkStealthCd = nc; a._afkSuCdSeen = nc; }
-    });
+    }finally{__P.x(__pi)}});
     var s = stageOf(p);
     if (s) {
       var sh = (p.buffs && p.buffs.sk_magic_shield) || 0;
@@ -716,17 +716,17 @@
       if (s >= 3 && sh <= 0 && !(p.magicShieldCd > 0) && hasSk(p, 'sk_magic_shield') && t % 10 === 0 && !String(mapState.current || '').startsWith('town_')) { try { castSkill('sk_magic_shield'); } catch (e) {} }   // 三：自動重新展開
       if (p._afkSuBzUntil && p._afkSuBzUntil <= t) { p._afkSuBzUntil = 0; try { calcStats(); } catch (e) {} }
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var r = oTick.apply(this, arguments); try { postTick(); } catch (e) {} return r; };
+    W.tick = function () {var __pi=__P.e(14258);try{ var r = oTick.apply(this, arguments); try { postTick(); } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
 
   // ── 面板（recomputeStats 之後）：血之渴望、狂暴攻速、粉碎、精準射擊、全部增益的數值 +% ──
   var BUFF_KEYS = ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'extraDmg', 'extraHit', 'magicDmg', 'er', 'mpR', 'dr'];
   if (typeof W.recomputeStats === 'function') {
     var oRe2 = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(14261);try{
       var r = oRe2.apply(this, arguments);
       try {
         var p = P(), s = stageOf(p); if (!p || !s || !p.d) return r;
@@ -735,14 +735,14 @@
         if ((p._afkSuBzUntil || 0) > t && d.aspd) d.aspd = d.aspd / 1.2;          // 狂暴三：3 秒攻速 +20%
         if (hasSk(p, 'sk_warrior_crush')) { var cb = crushBonus(p); d.meleeDmg = (d.meleeDmg || 0) + Math.round(cb * 0.2); if (s >= 2) d.rangedDmg = (d.rangedDmg || 0) + Math.round(cb * 1.2 * 0.5); }   // 粉碎一 ×1.2、二 遠程吃一半
         if (s >= 2 && b.sk_elf_preciseshot > 0) d.rangedCrit = (d.rangedCrit || 0) + 5;   // 精準射擊二
-        if (k > 0) Object.keys(b).forEach(function (sid) {   // 增益數值 +%（只算自己學會的職業技能）
+        if (k > 0) Object.keys(b).forEach(function (sid) {var __pi=__P.e(14260);try{   // 增益數值 +%（只算自己學會的職業技能）
           if (!(b[sid] > 0) || !hasSk(p, sid)) return; var sk = DB.skills[sid]; if (!sk || !sk.d) return;
-          BUFF_KEYS.forEach(function (key) { var v = Number(sk.d[key]) || 0; if (v) d[key] = (Number(d[key]) || 0) + Math.round(v * k); });
+          BUFF_KEYS.forEach(function (key) {var __pi=__P.e(14259);try{ var v = Number(sk.d[key]) || 0; if (v) d[key] = (Number(d[key]) || 0) + Math.round(v * k); }finally{__P.x(__pi)}});
           if (sk.d.ac) d.ac = (Number(d.ac) || 0) - Math.round(sk.d.ac * k);
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── NPC：席琳神殿 技藝導師 薇爾娜 ──
@@ -793,22 +793,22 @@
       ['呼喚盟友：傭兵那一下 ×1.3', '精準目標：效果提高', '勇猛意志：×1.5 → ×1.8'],
       ['呼喚盟友：寵物、召喚物、城堡護衛也一起出手', '精準目標：對頭目 ×1.5', '勇猛意志：觸發時全隊 3 秒傷害 +10%']]
   };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var render = function (box) {
+  var esc = function (s) {var __pi=__P.e(14263);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(14262);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var render = function (box) {var __pi=__P.e(14265);try{
     var p = P(); if (!box || !p) return;
     var st = stageOf(p), h = '<p class="afk-lore">「技藝不會因為輪迴而消失，只會被遺忘。把材料拿來，我幫你想起來。」</p>';
     h += '<p class="note">目前：' + (st ? STAGE_TXT[st].n + '（' + STAGE_TXT[st].all + '）' : '還沒強化') + '。每個角色各自計算，照順序升級，一定成功。傭兵要「重新招募」才會用到新的階段。</p>';
     for (var s = 1; s <= 3; s++) {
       var done = st >= s, next = st + 1 === s, T2 = STAGE_TXT[s];
-      var cost = COST[s].map(function (x) { var have = count(x[0]); return esc(nameOf(x[0])) + ' ×' + x[1].toLocaleString() + (next ? '（背包 ' + have.toLocaleString() + '）' : ''); }).join('、');
+      var cost = COST[s].map(function (x) {var __pi=__P.e(14264);try{ var have = count(x[0]); return esc(nameOf(x[0])) + ' ×' + x[1].toLocaleString() + (next ? '（背包 ' + have.toLocaleString() + '）' : ''); }finally{__P.x(__pi)}}).join('、');
       var sig = (CLS_TXT[p.cls] && CLS_TXT[p.cls][s]) || [];
       h += '<div class="card' + (done ? ' on' : '') + '"><b>' + T2.n + (done ? '（完成）' : '') + '</b><p>' + T2.all + '</p>' +
         (sig.length ? '<p>' + sig.map(function (x) { return '・' + esc(x); }).join('<br>') + '</p>' : '') + '<p class="note">材料：' + cost + '</p>' +
         (next ? '<button type="button" data-su="1">強化</button>' : '') + '</div>';
     }
     box.innerHTML = h;
-  };
-  var css = function () {
+  }finally{__P.x(__pi)}};
+  var css = function () {var __pi=__P.e(14266);try{
     if (document.getElementById('afk-skillup-css')) return;
     var s = document.createElement('style'); s.id = 'afk-skillup-css';
     s.textContent = '.afk-su{color:#e2e8f0;font-size:14px;line-height:1.7}.afk-su p{margin:6px 0}.afk-su .note{color:#cbd5e1}' +
@@ -816,32 +816,32 @@
       '.afk-su .card.on{border-color:#facc15;box-shadow:0 0 8px rgba(161,98,7,.6)}.afk-su .card b{color:#fde68a;font-size:15px}' +
       '.afk-su button{padding:6px 14px;border-radius:6px;background:#6d28d9;color:#fff;border:1px solid #a78bfa;font-size:14px;font-weight:bold}';
     document.head.appendChild(s);
-  };
-  var embed = function (div) {
+  }finally{__P.x(__pi)}};
+  var embed = function (div) {var __pi=__P.e(14269);try{
     if (!div) return; css();
     div.innerHTML = '<div class="afk-su"><div class="box"></div></div>';
     var host = div.querySelector('.afk-su');
-    host.addEventListener('click', function (ev) {
+    host.addEventListener('click', function (ev) {var __pi=__P.e(14268);try{
       var b = ev.target.closest('button'); if (!b || !b.dataset.su) return;
-      var go = function () { upgrade(); render(host.querySelector('.box')); };
+      var go = function () {var __pi=__P.e(14267);try{ upgrade(); render(host.querySelector('.box')); }finally{__P.x(__pi)}};
       var msg = '確定要進行技能強化嗎？材料會直接扣掉，不能還原。';
       if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '技能強化', message: msg, okText: '強化', cancelText: '取消', onOk: go }); else if (confirm(msg)) go();
-    });
+    }finally{__P.x(__pi)}});
     render(host.querySelector('.box'));
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(14270);try{
       var r = oNpc.apply(this, arguments);
       if (npcId === NPC_ID) { try { embed(document.getElementById('interaction-content')); } catch (e) {} }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   var SIG_NOTE = ['召喚強力屬性精靈：只做傷害 +20%（HP 沒加）；三改成「全體法術傷害 +30%」', '立方三：改成「效果 +30%」（立方本來就能同時展開）', '魔法屏障三：改成「自動重新展開」（傭兵沒有屏障的擋招判定）',
     '泰坦三：改成「每次反射回 HP 1%」（子彈的迴避 +50 寫死在核心）', '只有你本人有：冰雪颶風每 3 秒、泰坦門檻與反射、暗隱術迴避後必爆、鏡像反擊、三重矢最後一箭必爆、狂暴攻速、呼喚盟友三（寵物等一起出手）',
     '勇猛意志：修習「血誓王劍」的人維持原本的觸發（技藝那一段另外擲），不換成強化後的數值'];
   W.__afkSkillUp = { CLS_TXT: CLS_TXT, dmgOk: dmgOk, stageOf: stageOf, pctOf: pctOf, upgrade: upgrade, SIG: SIG, SIG_NOTE: SIG_NOTE, COST: COST, patchFor: patchFor, NPC_ID: NPC_ID,
-    _set: function (n) { var p = P(); if (p) { p.afkSkillUp = Math.max(0, Math.min(3, n | 0)); try { calcStats(); } catch (e) {} } } };
+    _set: function (n) {var __pi=__P.e(14271);try{ var p = P(); if (p) { p.afkSkillUp = Math.max(0, Math.min(3, n | 0)); try { calcStats(); } catch (e) {} } }finally{__P.x(__pi)}} };
   console.log('[AFK] 已啟用：技能強化（席琳神殿 技藝導師 薇爾娜）');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,8 +1,8 @@
-(function (root) {
-'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());(function (root) {
+'use strict';var __pi=__P.e(20077);try{
 const directions = [[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
 const distance = (a,b) => Math.max(Math.abs(a.x-b.x), Math.abs(a.y-b.y));
-function visible(world,a,b,projectile) {
+function visible(world,a,b,projectile) {var __pi=__P.e(20074);try{
   if (!world || !a || !b) return false;
   let x=a.x, y=a.y;
   const dx=Math.abs(b.x-x), dy=Math.abs(b.y-y);
@@ -22,13 +22,13 @@ function visible(world,a,b,projectile) {
     x+=hx; y+=hy;
   }
   return true;
-}
-function canHit(world,a,b,reach) {
+}finally{__P.x(__pi)}}
+function canHit(world,a,b,reach) {var __pi=__P.e(20075);try{
   if(!a || !b || !(reach>0))return false;
   const edge=reach<=2?(a.footprint||0)+(b.footprint||0):0;
   return distance(a,b)<=reach+edge && visible(world,a,b,reach>2);
-}
-function chooseSeat(world,board,actor,target,reach,formation) {
+}finally{__P.x(__pi)}}
+function chooseSeat(world,board,actor,target,reach,formation) {var __pi=__P.e(20076);try{
   if (!formation && canHit(world,actor,target,reach)) return [actor.x,actor.y];
   const edge=reach<=2?(actor.footprint||0)+(target.footprint||0):0;
   const blocked=board.blockers?board.blockers(actor):(x,y)=>board.occupied(actor,x,y);
@@ -84,8 +84,8 @@ function chooseSeat(world,board,actor,target,reach,formation) {
     const to=[x,y];actor.seatRoute={to,path:path.reverse()};return to;
   }
   return null;
-}
+}finally{__P.x(__pi)}}
 const api={directions,distance,visible,canHit,chooseSeat};
 if(typeof module==='object' && module.exports)module.exports=api;
 else root.GiranGeometry=api;
-})(globalThis);
+}finally{__P.x(__pi)}})(globalThis);

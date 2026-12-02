@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-nosell.js — 系統專屬道具不能賣（玩家 2026-11-03；外掛開關 nosell，預設開；經典模式不套用）
  *
  *   各系統給的專屬道具（聖紋、手環、密奧之卡、聖物、靈魂石、符文石、席琳遺骸、各系統的專屬材料……）
@@ -16,7 +16,7 @@
  *   不算專屬：遺物（另有遺物整理換龍鑽的賣法）、有售價的外掛裝備（反王、闇龍獵人、冒險者套裝……）、地區霸主的戰利品。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12578);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'nosell', name: '系統專屬道具不能賣', group: '遊戲介面', def: true,
     desc: '聖紋、手環、密奧之卡、聖物、靈魂石、符文石、席琳遺骸和各系統的專屬材料不會被自動賣出，也不能販賣' });
@@ -24,21 +24,21 @@
   var on = function () { return !T || T.enabled('nosell'); };
   // 回憶蠟燭：點下去會直接進配點重置、打不開物品視窗，標成廢品後就取消不了（玩家 2026-11-04 10:16）→ 不能標成廢品，已標的清掉
   try { if (DB.items.candle) DB.items.candle.noJunk = true; } catch (e) {}
-  var clearNoJunk = function () {
+  var clearNoJunk = function () {var __pi=__P.e(12549);try{
     var p = P(); if (!p || !p.inv) return 0; var n = 0;
-    p.inv.forEach(function (i) {
+    p.inv.forEach(function (i) {var __pi=__P.e(12548);try{
       var d = i && DB.items[i.id];
       if (d && d.noJunk && (i.junk || i._ruleJunk)) {
         i.junk = false; i._ruleJunk = false; delete i.junkSince; delete i._autoSellQty; n++;
         try { if (p.junkPrefs && typeof itemSig === 'function') delete p.junkPrefs[itemSig(i)]; } catch (e) {}
       }
-    });
+    }finally{__P.x(__pi)}});
     return n;
-  };
+  }finally{__P.x(__pi)}};
   W.__afkClearNoJunk = clearNoJunk;
   setInterval(function () { try { clearNoJunk(); } catch (e) {} }, 3000);
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var wrapG = function (name, mk) { if (typeof W[name] !== 'function') return false; var o = W[name]; W[name] = mk(o); try { (0, eval)(name + ' = window.' + name); } catch (e) {} return true; };
+  var P = function () {var __pi=__P.e(12550);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var wrapG = function (name, mk) {var __pi=__P.e(12551);try{ if (typeof W[name] !== 'function') return false; var o = W[name]; W[name] = mk(o); try { (0, eval)(name + ' = window.' + name); } catch (e) {} return true; }finally{__P.x(__pi)}};
 
   var SLOTS = { sigil: 1, bracelet: 1, mio: 1, holy: 1, engrave: 1, guard: 1 };
   var PREFIX = ['afk_sigil_', 'afk_brace_', 'afk_mio_', 'afk_scarab', 'afk_engrave_', 'afk_soul_', 'afk_dull_', 'afk_rune_', 'afk_runebox_',
@@ -54,12 +54,12 @@
     item_dantes_letter: 1, item_ancient_book: 1, item_sealed_intel: 1, item_spy_report: 1, item_royal_order: 1,
     // 劇情線的道具（冥皇丹特斯、吉爾塔斯、精通任務、哈汀、哈爾巴斯、紅獅）：都能再打到或再做出來
     item_dk_book: 1, item_giltas_seal: 1, item_summonorb_full: 1, item_mastery_proof: 1, afk_hd_mark: 1, afk_hp_scale: 1, afk_hp_heart: 1, afk_hp_seed: 1, afk_kurt_guard: 1 };   // 11-22 13:55：50 級試煉信件也開放（試煉進行中、身上沒有時打怪會再掉）
-  var isQuest = function (id, d) { var s = String(id); return !!(d && (d.questItem || QX[s] || d.type === 'quest' || /^(quest_|afk_q_|afk_aq_)/.test(s))); };
-  try { Object.keys(QX).forEach(function (id) { var d = DB.items[id]; if (d && typeof d.d === 'string') d.d = d.d.replace(/（無法販售）/g, '').replace(/無法刪除、/g, ''); }); } catch (e) {}
-  var openQuest = function () { var n = 0; Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (isQuest(id, d) && (d.noSell || d.noJunk) && !d.doll) { d.noSell = false; d.noJunk = false; d.afkQuestSell = true; n++; } }); return n; };
-  openQuest(); W.addEventListener('load', function () { openQuest(); setTimeout(openQuest, 3000); setTimeout(openQuest, 10000); });
+  var isQuest = function (id, d) {var __pi=__P.e(12552);try{ var s = String(id); return !!(d && (d.questItem || QX[s] || d.type === 'quest' || /^(quest_|afk_q_|afk_aq_)/.test(s))); }finally{__P.x(__pi)}};
+  try { Object.keys(QX).forEach(function (id) {var __pi=__P.e(12553);try{ var d = DB.items[id]; if (d && typeof d.d === 'string') d.d = d.d.replace(/（無法販售）/g, '').replace(/無法刪除、/g, ''); }finally{__P.x(__pi)}}); } catch (e) {}
+  var openQuest = function () {var __pi=__P.e(12555);try{ var n = 0; Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(12554);try{ var d = DB.items[id]; if (isQuest(id, d) && (d.noSell || d.noJunk) && !d.doll) { d.noSell = false; d.noJunk = false; d.afkQuestSell = true; n++; } }finally{__P.x(__pi)}}); return n; }finally{__P.x(__pi)}};
+  openQuest(); W.addEventListener('load', function () {var __pi=__P.e(12556);try{ openQuest(); setTimeout(openQuest, 3000); setTimeout(openQuest, 10000); }finally{__P.x(__pi)}});
   var cache = {};
-  var classify = function (id) {
+  var classify = function (id) {var __pi=__P.e(12557);try{
     if (cache[id] !== undefined) return cache[id];
     var d = DB.items[id], s = String(id), r = false;
     if (d) {
@@ -70,43 +70,43 @@
     }
     cache[id] = r;
     return r;
-  };
-  var unsellable = function (it) {
+  }finally{__P.x(__pi)}};
+  var unsellable = function (it) {var __pi=__P.e(12558);try{
     var d = it && DB.items[it.id]; if (!d) return false;
     if (isQuest(it.id, d) && !d.doll) { if (d.noSell || d.noJunk) { d.noSell = false; d.noJunk = false; } return false; }
     if (d.noSell) return true;   // 原本就不能賣的
     if (!on()) return false;
     var p = P(); if (p && p.classicMode) return false;
     return classify(it.id);
-  };
+  }finally{__P.x(__pi)}};
   unsellable.classify = classify;
-  unsellable.list = function () { return Object.keys(DB.items).filter(classify); };
+  unsellable.list = function () {var __pi=__P.e(12559);try{ return Object.keys(DB.items).filter(classify); }finally{__P.x(__pi)}};
   W.__afkUnsellable = unsellable;
   var say = function (h) { try { logSys(h); } catch (e) {} };
   var MSG = '<span class="text-amber-300">這是系統給的專屬道具，不能販賣。</span>';
-  var clearJunk = function () {
+  var clearJunk = function () {var __pi=__P.e(12561);try{
     var p = P(); if (!p || !Array.isArray(p.inv)) return 0; var n = 0;
-    p.inv.forEach(function (i) { if (i && (i.junk || i._ruleJunk) && unsellable(i)) { i.junk = false; delete i.junkSince; delete i._autoSellQty; i._ruleJunk = false; n++; } });
+    p.inv.forEach(function (i) {var __pi=__P.e(12560);try{ if (i && (i.junk || i._ruleJunk) && unsellable(i)) { i.junk = false; delete i.junkSince; delete i._autoSellQty; i._ruleJunk = false; n++; } }finally{__P.x(__pi)}});
     return n;
-  };
+  }finally{__P.x(__pi)}};
   W.__afkUnsellable.clearJunk = clearJunk;
 
-  wrapG('sellItem', function (o) { return function (uid) { var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }); if (it && unsellable(it)) { say(MSG); return; } return o.apply(this, arguments); }; });
-  wrapG('autoSellJunk', function (o) { return function () { clearJunk(); return o.apply(this, arguments); }; });
-  wrapG('applyAutoSellRules', function (o) { return function () { var r = o.apply(this, arguments); clearJunk(); return r; }; });
-  wrapG('_autoSellDecision', function (o) { return function (i) { if (i && unsellable(i)) return { sell: false }; return o.apply(this, arguments); }; });
-  wrapG('_qjCanSelect', function (o) { return function (d, i) { if (i && unsellable(i)) return false; return o.apply(this, arguments); }; });
-  wrapG('toggleJunk', function (o) {
-    return function (uid) {
+  wrapG('sellItem', function (o) {var __pi=__P.e(12563);try{ return function (uid) {var __pi=__P.e(12562);try{ var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }); if (it && unsellable(it)) { say(MSG); return; } return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('autoSellJunk', function (o) {var __pi=__P.e(12565);try{ return function () {var __pi=__P.e(12564);try{ clearJunk(); return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('applyAutoSellRules', function (o) {var __pi=__P.e(12567);try{ return function () {var __pi=__P.e(12566);try{ var r = o.apply(this, arguments); clearJunk(); return r; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('_autoSellDecision', function (o) {var __pi=__P.e(12569);try{ return function (i) {var __pi=__P.e(12568);try{ if (i && unsellable(i)) return { sell: false }; return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('_qjCanSelect', function (o) {var __pi=__P.e(12571);try{ return function (d, i) {var __pi=__P.e(12570);try{ if (i && unsellable(i)) return false; return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('toggleJunk', function (o) {var __pi=__P.e(12573);try{
+    return function (uid) {var __pi=__P.e(12572);try{
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; });
       if (it && !it.junk && unsellable(it)) { say(MSG); return; }
       return o.apply(this, arguments);
-    };
-  });
-  wrapG('runQuickJunk', function (o) { return function () { var r = o.apply(this, arguments); clearJunk(); return r; }; });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
+  wrapG('runQuickJunk', function (o) {var __pi=__P.e(12575);try{ return function () {var __pi=__P.e(12574);try{ var r = o.apply(this, arguments); clearJunk(); return r; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
   // 物品視窗：販賣鈕改成「不能販賣」
-  wrapG('openModal', function (o) {
-    return function (item) {
+  wrapG('openModal', function (o) {var __pi=__P.e(12577);try{
+    return function (item) {var __pi=__P.e(12576);try{
       var r = o.apply(this, arguments);
       try {
         if (item && unsellable(item)) {
@@ -115,7 +115,7 @@
         }
       } catch (e) {}
       return r;
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   console.log('[AFK-nosell] 已啟用：系統專屬道具不能賣');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-pettank.js — 寵物被動「頑強抵抗」（玩家 2026-11-05 14:31～15:14 定案；開關 pettank，預設開；經典模式不套用）
  *
  * 規則：
@@ -26,24 +26,24 @@
  * 戰鬥日誌：不逐次印；有承受時最多每 10 秒一行摘要（補跑期間 logCombat 本來就不印）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14103);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'pettank', name: '寵物頑強抵抗', group: '遊戲玩法', seal: true,
     desc: '出戰寵物替隊伍其他人承受怪物傷害的 10%（AC −800、魔防 800 以上：20%，承受的那份先減 200）；寵物 HP 低於 30% 就停止' });
   if (typeof W.petsOutList !== 'function' || typeof W.petDerive !== 'function') { console.warn('[AFK-pettank] 找不到寵物系統，略過'); return; }
   var CFG = { pct: 0.10, pctHi: 0.20, cut: 200, ac: -800, mr: 800, stop: 0.30, logEvery: 100 };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var tk = function () { return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; };
-  var on = function () { var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('pettank'))); };
-  var num = function (v) { v = Number(v); return isFinite(v) ? v : 0; };
-  var mhpOf = function (pt) { return Math.max(1, typeof W.petMhpEff === 'function' ? num(W.petMhpEff(pt)) : num(pt.mhp)); };
+  var P = function () {var __pi=__P.e(14082);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var tk = function () {var __pi=__P.e(14083);try{ return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; }finally{__P.x(__pi)}};
+  var on = function () {var __pi=__P.e(14084);try{ var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('pettank'))); }finally{__P.x(__pi)}};
+  var num = function (v) {var __pi=__P.e(14085);try{ v = Number(v); return isFinite(v) ? v : 0; }finally{__P.x(__pi)}};
+  var mhpOf = function (pt) {var __pi=__P.e(14086);try{ return Math.max(1, typeof W.petMhpEff === 'function' ? num(W.petMhpEff(pt)) : num(pt.mhp)); }finally{__P.x(__pi)}};
   var stats = { moved: 0, taken: 0, hits: 0, downs: 0 };
   var win = { taken: 0, saved: 0, at: 0 };
 
   // ── 承受者：每刻挑一次 ──
   var pickCache = { t: -1, n: -1, v: null };
-  var eligible = function (pt) { return !!(pt && !pt._downed && num(pt.hp) > 0 && num(pt.hp) >= mhpOf(pt) * CFG.stop); };
-  var pick = function () {
+  var eligible = function (pt) {var __pi=__P.e(14087);try{ return !!(pt && !pt._downed && num(pt.hp) > 0 && num(pt.hp) >= mhpOf(pt) * CFG.stop); }finally{__P.x(__pi)}};
+  var pick = function () {var __pi=__P.e(14088);try{
     var t = tk(), outs = W.petsOutList() || [];
     if (pickCache.t === t && pickCache.n === outs.length) {
       var c = pickCache.v;
@@ -59,10 +59,10 @@
     }
     pickCache = { t: t, n: outs.length, v: best };
     return best;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 寵物那一份：照 js/22 寵物受傷的寫法算 ──
-  var petTake = function (c, load, kind, mob) {
+  var petTake = function (c, load, kind, mob) {var __pi=__P.e(14089);try{
     var pt = c.pet, d = c.d, v;
     var mult = (typeof W.teamDmgReduceMult === 'function' ? W.teamDmgReduceMult(true) : 1)
       * (typeof W.petMasteryTakenMult === 'function' ? W.petMasteryTakenMult() : 1)
@@ -82,17 +82,17 @@
     } else v = Math.floor(load);   // 外掛頭目的百分比技能：原本就無視防禦
     if (typeof W.petDevotionGuardOn === 'function' && W.petDevotionGuardOn(pt)) v = 0;
     return Math.max(0, Math.floor(v));
-  };
-  var hitPet = function (c, got) {
+  }finally{__P.x(__pi)}};
+  var hitPet = function (c, got) {var __pi=__P.e(14090);try{
     var pt = c.pet;
     pt.hp = num(pt.hp) - got;
     if (pt.hp <= 0) { stats.downs++; if (typeof W._petDown === 'function') W._petDown(pt, '頑強抵抗'); else { pt.hp = 0; pt._downed = true; pt._reviveCd = 50; } }
     if (typeof W.petMarkDirty === 'function') W.petMarkDirty();
-  };
+  }finally{__P.x(__pi)}};
 
   // 核心：t 這一下的原始傷害 raw → 寵物那一份直接打在承受者身上；回傳被保護者要吃的比例
   var busy = 0;
-  var take = function (t, raw, kind, mob) {
+  var take = function (t, raw, kind, mob) {var __pi=__P.e(14091);try{
     if (busy || !(raw > 0) || !t || !on()) return 1;
     var c = pick(); if (!c || c.pet === t) return 1;
     var pct = c.hi ? CFG.pctHi : CFG.pct, share = raw * pct;
@@ -104,10 +104,10 @@
     stats.moved += share; stats.taken += got; stats.hits++;
     win.saved += share; win.taken += got;
     return 1 - pct;
-  };
+  }finally{__P.x(__pi)}};
 
   // 戰鬥日誌摘要：最多每 10 秒一行
-  var flush = function () {
+  var flush = function () {var __pi=__P.e(14092);try{
     var t = tk();
     if (t - win.at < CFG.logEvery) return;
     win.at = t;
@@ -117,49 +117,49 @@
       try { W.logCombat('<span class="font-bold" style="color:#fbbf24">【頑強抵抗】</span>寵物 ' + nm + ' 這 10 秒替隊伍分擔了 ' + Math.round(win.saved) + ' 點傷害，自己受到 ' + win.taken + ' 點。', 'player-special'); } catch (e) {}
     }
     win.saved = 0; win.taken = 0;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var r = oTick.apply(this, arguments); try { if (win.saved > 0 || tk() - win.at >= CFG.logEvery) flush(); } catch (e) {} return r; };
+    W.tick = function () {var __pi=__P.e(14093);try{ var r = oTick.apply(this, arguments); try { if (win.saved > 0 || tk() - win.at >= CFG.logEvery) flush(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
-  var isParty = function (a) { var p = P(); return !!(p && a && (a === p || (p.allies || []).indexOf(a) >= 0)); };
-  var isMob = function (m) { return !!(m && typeof m === 'object' && m.curHp != null && !isParty(m)); };
+  var isParty = function (a) {var __pi=__P.e(14094);try{ var p = P(); return !!(p && a && (a === p || (p.allies || []).indexOf(a) >= 0)); }finally{__P.x(__pi)}};
+  var isMob = function (m) {var __pi=__P.e(14095);try{ return !!(m && typeof m === 'object' && m.curHp != null && !isParty(m)); }finally{__P.x(__pi)}};
 
   // ── 核心掛點（補丁「頑強抵抗」）：怪物打你、傭兵、寵物、召喚物，減傷前 ──
-  W.__afkPetTankRaw = function (t, raw, mob, kind) {
+  W.__afkPetTankRaw = function (t, raw, mob, kind) {var __pi=__P.e(14096);try{
     try { return isMob(mob) ? take(t, num(raw), kind === 'phys' || kind === 'magic' || kind === 'fixed' ? kind : 'phys', mob) : 1; } catch (e) { return 1; }
-  };
+  }finally{__P.x(__pi)}};
   // ── 外掛頭目的百分比技能（原本就無視防禦）：回傳 t 要吃的量 ──
-  var split = function (t, dmg) {
+  var split = function (t, dmg) {var __pi=__P.e(14097);try{
     if (!(dmg > 0)) return dmg;
     var m = take(t, dmg, 'true', null);
     return m === 1 ? dmg : Math.max(0, Math.floor(dmg * m));
-  };
+  }finally{__P.x(__pi)}};
   // 外掛頭目共用的 boss.hurt（afk-lore-kit）
-  var hookLore = function () {
+  var hookLore = function () {var __pi=__P.e(14099);try{
     var L = W.__afkLore, B = L && L.boss; if (!B || typeof B.hurt !== 'function' || B.hurt.__afkPetTank) return;
     var o = B.hurt;
-    B.hurt = function (t, dmg) {
+    B.hurt = function (t, dmg) {var __pi=__P.e(14098);try{
       if (!(dmg > 0) || !isParty(t)) return o.apply(this, arguments);
       var a = Array.prototype.slice.call(arguments);
       a[1] = split(t, dmg);
       if (!(a[1] > 0)) return 0;
       return o.apply(this, a);
-    };
+    }finally{__P.x(__pi)}};
     B.hurt.__afkPetTank = true;
-  };
+  }finally{__P.x(__pi)}};
   if (document.readyState === 'complete') hookLore(); else W.addEventListener('load', hookLore);
   hookLore();
 
   W.__afkPetTank = {
     CFG: CFG, stats: stats, pick: pick, on: on,
-    split: function (t, dmg) { try { return isParty(t) ? split(t, dmg) : dmg; } catch (e) { return dmg; } },
+    split: function (t, dmg) {var __pi=__P.e(14100);try{ try { return isParty(t) ? split(t, dmg) : dmg; } catch (e) { return dmg; } }finally{__P.x(__pi)}},
     // 反彈類（自己打出去的傷害被彈回來）走共用扣血點時，包在這裡面就不轉移
-    noTank: function (fn) { busy++; try { return fn(); } finally { busy--; } },
+    noTank: function (fn) {var __pi=__P.e(14101);try{ busy++; try { return fn(); } finally { busy--; } }finally{__P.x(__pi)}},
     _petTake: petTake,
-    _reset: function () { pickCache = { t: -1, n: -1, v: null }; stats.moved = stats.taken = stats.hits = stats.downs = 0; win.saved = win.taken = 0; }
+    _reset: function () {var __pi=__P.e(14102);try{ pickCache = { t: -1, n: -1, v: null }; stats.moved = stats.taken = stats.hits = stats.downs = 0; win.saved = win.taken = 0; }finally{__P.x(__pi)}}
   };
   console.log('[AFK-pettank] 已啟用：寵物頑強抵抗');
-})();
+}finally{__P.x(__pi)}})();

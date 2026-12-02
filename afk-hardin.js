@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-hardin.js — 支線「知識與背叛」（Lv20～70）＋哈汀的時空（隊伍副本）＋四色／哈汀之影重做
  *   （玩家 2026-10-29；企劃 docs/lore-expansion-plan.md B2、C2～C5、D）
  *
@@ -32,22 +32,22 @@
  *     哈汀之影：HP 50% 分出影分身（本體 30% HP），影分身倒下前本體不受傷害
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10338);try{
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore, K = W.__afkNpcKit;
   if (T && T.register) T.register({ id: 'lorehardin', name: '支線劇情「知識與背叛」與哈汀的時空', group: '遊戲內容',
     desc: '象牙塔魔法師喬發派的哈汀支線 Lv20～70（7 章，獎勵哈汀的遺產套裝）；隊伍副本「哈汀的時空」；大魔法師歐林；四色、哈汀之影技能重做' });
   if (T && !T.enabled('lorehardin')) return;
   if (!L || !K || typeof DB === 'undefined' || !DB.maps) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10274);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(10275);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(10276);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var IC = function (p) { return 'assets/icons/' + p + '.png'; };
+  var IC = function (p) {var __pi=__P.e(10277);try{ return 'assets/icons/' + p + '.png'; }finally{__P.x(__pi)}};
   var esc = L.esc, sys = L.sys, clog = L.clog, B = L.boss;
-  var dayKey = function () { return Math.floor((Date.now() + 8 * 3600000) / 86400000); };
-  var CRYSTAL = (function () { try { return W.AFK_TTMI_ITEMS.resolve(7102) || null; } catch (e) { return null; } })();
-  var alive = function (m) { return !!(m && !m._dead && m.curHp > 0); };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
+  var dayKey = function () {var __pi=__P.e(10278);try{ return Math.floor((Date.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var CRYSTAL = (function () {var __pi=__P.e(10279);try{ try { return W.AFK_TTMI_ITEMS.resolve(7102) || null; } catch (e) { return null; } }finally{__P.x(__pi)}})();
+  var alive = function (m) {var __pi=__P.e(10280);try{ return !!(m && !m._dead && m.curHp > 0); }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(10281);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
   var NPC_ID = 'npc_afk_joe', NPC_N = '魔法師 喬', TOWN = 'town_ivory_tower';
   var MAP = 'afk_hardin_time', MAP_N = '哈汀的時空－從前的說話之島地底';
 
@@ -64,14 +64,14 @@
     afk_hd_tear: { n: '賽尼斯的淚滴耳環', type: 'acc', slot: 'ear', ac: 2, mr: 10, mhp: 80, mmp: 40, resWater: 10, safe: 5, c: 'text-sky-300', img: IC('accessories/受困幽魂的淚滴'),
       d: '你阻止了那一晚的封印儀式。賽尼斯的眼淚凝成了一對耳環。AC 2、魔防 +10、最大 HP +80、最大 MP +40、水屬性抗性 +10。' }
   };
-  Object.keys(gear).forEach(function (id) { var g = gear[id]; g.c = g.c || 'text-violet-300'; g.p = 60000; g.req = 'all'; if (SET.indexOf(id) >= 0) g.d += SET_TXT; L.addItem(id, g); });
+  Object.keys(gear).forEach(function (id) {var __pi=__P.e(10282);try{ var g = gear[id]; g.c = g.c || 'text-violet-300'; g.p = 60000; g.req = 'all'; if (SET.indexOf(id) >= 0) g.d += SET_TXT; L.addItem(id, g); }finally{__P.x(__pi)}});
   L.defineSet({ name: '哈汀的遺產', ids: SET, tiers: [[2, { mmp: 50, mr: 5 }], [3, { mdmg: 1, extraHit: 2 }], [4, { extraDmg: 2, mhp: 100, mpR: 3 }]] });
   var MARK = 'afk_hd_mark';
   L.addItem(MARK, { n: '哈汀的魔法印記', type: 'etc', noUse: true, c: 'text-fuchsia-300', img: IC('items/冥法軍團印記'),
     d: '從哈汀的時空帶回來的魔法印記，每天第一次通關得到 1 個。可以交給象牙塔的魔法師 喬 交換物品。' });
 
   // ── 新怪物 ──
-  var mk = function (id, def, anim) { return L.addMob(id, Object.assign({ s: 'L', beh: '主動', goldMin: 0, goldMax: 0 }, def), anim); };
+  var mk = function (id, def, anim) {var __pi=__P.e(10283);try{ return L.addMob(id, Object.assign({ s: 'L', beh: '主動', goldMin: 0, goldMax: 0 }, def), anim); }finally{__P.x(__pi)}};
   mk('afk_hd_orin', { n: '大魔法師 歐林', lv: 58, boss: true, race: '法師', e: 'none', hp: 18000, ac: -55, mr: 90, exp: 4000, goldMin: 800, goldMax: 2000,
     atkSpd: 1.8, dmg: [3, 30], db: 40, hit: 65, afkHd: 'orin', mag: { skn: '光箭', cd: 40, chance: 0.5, dmg: [2, 60], db: 80, ele: 'none' } }, '魔法師喬');
   mk('afk_hd_senis', { n: '黑翼賽尼斯', lv: 72, boss: true, race: '人形', e: 'water', hp: 45000, ac: -60, mr: 100, exp: 9000, goldMin: 2000, goldMax: 5000,
@@ -92,27 +92,27 @@
     ['afk_hd_sh_wind', '西瑪之影', '西瑪', 'wind', '極光雷電'],
     ['afk_hd_sh_water', '馬庫爾之影', '馬庫爾', 'water', '冰錐']
   ];
-  SHADOWS.forEach(function (s) {
+  SHADOWS.forEach(function (s) {var __pi=__P.e(10284);try{
     mk(s[0], { n: s[1], lv: 60, race: '幻影', e: s[3], hp: 5000, ac: -40, mr: 80, exp: 1500, atkSpd: 2, dmg: [2, 40], db: 40, hit: 70, afkHdShadow: true,
       mag: { skn: s[4], cd: 50, chance: 0.5, dmg: [2, 80], db: 80, ele: s[3] } }, s[2]);
-  });
+  }finally{__P.x(__pi)}});
   if (DB.mobs.iv_hatin) mk('afk_hd_clone', Object.assign(JSON.parse(JSON.stringify(DB.mobs.iv_hatin)), { n: '哈汀之影的分身', exp: 500, afkHdClone: true }), '哈汀之影');
   try { ['伊娃的淚', '黑魔法領域', '知識的代價'].forEach(function (n) { MOB_PARTY_AOE_SKILLS.add(n); }); } catch (e) {}
   try {
     var TTMI = {}; try { (W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items || []).forEach(function (id) { TTMI[id] = 1; }); } catch (e) {}
-    var cp = function (to, from) { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); };   // 天堂透視鏡道具不複製（它自己依怪名掛掉落）
+    var cp = function (to, from) {var __pi=__P.e(10285);try{ if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); }finally{__P.x(__pi)}};   // 天堂透視鏡道具不複製（它自己依怪名掛掉落）
     cp('黑翼賽尼斯', '賽尼斯(首領)'); cp('失控的巴風特', '巴風特'); cp('大魔法師 哈汀', '哈汀之影'); cp('大魔法師 歐林', '食人妖精王');
   } catch (e) {}
 
   // ── 四色重做：多一招全體魔法 ──
   var FOUR = { sema: ['暴風之刃', 'wind'], batus: ['大地崩裂', 'earth'], casper: ['烈焰風暴', 'fire'], marcus: ['冰霜新星', 'water'] };
-  Object.keys(FOUR).forEach(function (id) {
+  Object.keys(FOUR).forEach(function (id) {var __pi=__P.e(10286);try{
     var m = DB.mobs[id]; if (!m || m.mag2) return;
     m.mag2 = { skn: FOUR[id][0], cd: 150, chance: 0.5, dmg: [2, 60], db: 60, ele: FOUR[id][1] };
     if (id === 'marcus') m.mag2.sec = { type: 'freeze', pbase: 100 };
     try { MOB_PARTY_AOE_SKILLS.add(FOUR[id][0]); } catch (e) {}
-  });
-  var isFour = function (m) { return !!(m && m.race === '四色' && !m.afkHdShadow); };
+  }finally{__P.x(__pi)}});
+  var isFour = function (m) {var __pi=__P.e(10287);try{ return !!(m && m.race === '四色' && !m.afkHdShadow); }finally{__P.x(__pi)}};
 
   // ── 地圖：哈汀的時空 ──
   var POOL = ['iv_reaper', 'iv_shadow', 'iv_spirit', 'iv_baless', 'iv_flameslave', 'iv_imp', 'iv_baphomet', 'iv_wing', 'iv_flameshadow', 'iv_demonshadow'].filter(function (id) { return !!DB.mobs[id]; });
@@ -146,7 +146,7 @@
       { lv: 40, title: '七樓的隱者', map: '古魯丁地監 7 樓', story: '四色追殺的歐林，就躲在古魯丁地監最深處。七樓的魔物身上沾著他的鍊金殘渣——跟著殘渣走，就能找到他。',
         reqs: [{ id: 'afk_q_hd_resid', n: '歐林的鍊金殘渣', img: IC('items/召喚球碎片'), d: '還在發熱的鍊金殘渣，散發著歐林慣用的藥草味。', need: 6, mobs: ['食人妖精', '食人妖精王', '地獄犬', '楊果里恩', '食屍鬼', '史巴托'] }],
         rewards: { all: ['acc_orin_amulet', 'item_olin_diary'] }, first: CRYSTAL ? [[CRYSTAL, 100]] : [],
-        onDone: function () { sys('<span class="text-amber-200">歐林把日記的後半本交給你：「想知道更多，就到七樓來找我——讓我看看你值不值得。」（大魔法師 歐林 每 30 分鐘會在古魯丁地監 7 樓出現一次）</span>'); } },
+        onDone: function () {var __pi=__P.e(10288);try{ sys('<span class="text-amber-200">歐林把日記的後半本交給你：「想知道更多，就到七樓來找我——讓我看看你值不值得。」（大魔法師 歐林 每 30 分鐘會在古魯丁地監 7 樓出現一次）</span>'); }finally{__P.x(__pi)}} },
       { lv: 50, title: '活祭品', map: '傲慢之塔 41～60 樓（賽尼斯）', story: '日記的後半本寫著：召喚失控的那一晚，老師把一名水之精靈推上了祭壇。她叫賽尼斯。她活了下來，從此再也沒有原諒過任何人。',
         reqs: [{ id: 'afk_q_hd_tear', n: '水之精靈的淚', img: IC('accessories/人魚的淚滴'), d: '賽尼斯落下的眼淚，凝成了冰冷的水晶。', need: 3, mobs: ['賽尼斯(首領)'] }],
         rewards: { all: ['afk_hd_robe'] }, first: [['scroll_weapon_b', 2]] },
@@ -158,22 +158,22 @@
         rewards: { all: ['afk_hd_tome'] }, first: [['gold', 500000]].concat(CRYSTAL ? [[CRYSTAL, 200]] : []) }
     ]
   });
-  var chState = function (i) { var p = P(); return p ? trialQStateFor(p, L.keyOf(line, i, QC(p))) : 0; };
+  var chState = function (i) {var __pi=__P.e(10289);try{ var p = P(); return p ? trialQStateFor(p, L.keyOf(line, i, QC(p))) : 0; }finally{__P.x(__pi)}};
 
   // ── 歐林：第 4 章完成後，每 30 分鐘在古魯丁地監 7 樓出現 ──
   var ORIN_MAP = 'zone_12', ORIN_EVERY = 30 * 60 * 1000;
-  var orinOn = function () { return mobs().some(function (m) { return alive(m) && m.afkHd === 'orin'; }); };
+  var orinOn = function () {var __pi=__P.e(10291);try{ return mobs().some(function (m) {var __pi=__P.e(10290);try{ return alive(m) && m.afkHd === 'orin'; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // ── 副本流程 ──
   var run = null, lastMap = null;
-  var partyN = function () { var p = P(); return 1 + ((p && p.allies) || []).filter(function (a) { return a && !a._downed && (a.curHp || 0) > 0; }).length; };
-  var canEnter = function () {
+  var partyN = function () {var __pi=__P.e(10293);try{ var p = P(); return 1 + ((p && p.allies) || []).filter(function (a) {var __pi=__P.e(10292);try{ return a && !a._downed && (a.curHp || 0) > 0; }finally{__P.x(__pi)}}).length; }finally{__P.x(__pi)}};
+  var canEnter = function () {var __pi=__P.e(10294);try{
     var p = P(); if (!p) return '請先進入遊戲。';
     if ((p.lv || 1) < 70) return '需要 Lv70。';
     if (chState(6) < 1) return '先向喬接取第 7 章「哈汀的時空」。';
     return null;
-  };
-  var enter = function () {
+  }finally{__P.x(__pi)}};
+  var enter = function () {var __pi=__P.e(10295);try{
     var p = P(), why = canEnter(); if (why) { sys('<span class="text-amber-300">' + esc(NPC_N) + '：' + esc(why) + '</span>'); return false; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(MAP)) return false;
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
@@ -198,8 +198,8 @@
     try { if (typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
     try { renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     return true;
-  };
-  var startWave = function (w) {
+  }finally{__P.x(__pi)}};
+  var startWave = function (w) {var __pi=__P.e(10296);try{
     run.stage = 'wave'; run.wave = w; run.killed = 0;
     var n = 3 + Math.floor(w / 4), q = [];
     n = W.GiranRoam?.waveSize(n) ?? n;
@@ -207,15 +207,15 @@
     if (w % 4 === 0) q.push(ELITE);
     run.queue = q; run.need = q.length;
     sys('<span style="color:#c084fc">【' + MAP_N.split('－')[0] + '】第 ' + w + '／' + WAVES + ' 波：魔界的裂縫湧出 ' + q.length + ' 隻魔界怪。</span>');
-  };
-  var startBoss = function (stage) {
+  }finally{__P.x(__pi)}};
+  var startBoss = function (stage) {var __pi=__P.e(10297);try{
     run.stage = stage; run.killed = 0; run.need = 1;
     run.queue = [stage === 'hardin' ? 'afk_hd_hardin' : (run.choice === 'stop' ? 'afk_hd_senis' : 'afk_hd_baph')];
     if (stage === 'hardin') sys('<span class="font-bold" style="color:#e879f9">「真是令人失望的學生們。」黑袍的大魔法師從祭壇後走出來——大魔法師 哈汀。</span>');
     else if (run.choice === 'stop') sys('<span class="font-bold" style="color:#38bdf8">你打斷了封印儀式。祭壇上的賽尼斯睜開眼睛，巴風特的魔力把她的翅膀染成了黑色——黑翼賽尼斯！</span>');
     else sys('<span class="font-bold" style="color:#f97316">封印儀式完成了一半，巴風特掙脫了束縛——失控的巴風特！</span>');
-  };
-  var choiceBox = function (show) {
+  }finally{__P.x(__pi)}};
+  var choiceBox = function (show) {var __pi=__P.e(10299);try{
     try {
       var el = document.getElementById('afk-hd-choice');
       if (!show) { if (el) el.remove(); return; }
@@ -226,22 +226,22 @@
         + '<div style="font-size:13px;color:#cbd5e1;margin-bottom:8px">哈汀要把賽尼斯當成活祭品封印巴風特。你要怎麼做？（30 秒內沒選，儀式會自己完成）</div>'
         + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-hdc="stop" style="flex:1 1 200px;padding:8px;border-radius:6px;background:#0c4a6e;border:1px solid #38bdf8;color:#fff;font-weight:700">阻止封印儀式（打黑翼賽尼斯，難；第一次通關多一件耳環）</button>'
         + '<button type="button" data-hdc="ritual" style="flex:1 1 200px;padding:8px;border-radius:6px;background:#7c2d12;border:1px solid #f97316;color:#fff;font-weight:700">讓儀式完成（打失控的巴風特，較簡單）</button></div>';
-      el.addEventListener('click', function (ev) { var b = ev.target.closest('[data-hdc]'); if (b) choose(b.getAttribute('data-hdc')); });
+      el.addEventListener('click', function (ev) {var __pi=__P.e(10298);try{ var b = ev.target.closest('[data-hdc]'); if (b) choose(b.getAttribute('data-hdc')); }finally{__P.x(__pi)}});
       document.body.appendChild(el);
     } catch (e) {}
-  };
-  var choose = function (c) {
+  }finally{__P.x(__pi)}};
+  var choose = function (c) {var __pi=__P.e(10300);try{
     if (!run || run.stage !== 'choice') return false;
     run.choice = c === 'stop' ? 'stop' : 'ritual'; choiceBox(false);
     sys(run.choice === 'stop' ? '<span class="text-sky-300 font-bold">你決定阻止封印儀式。賽尼斯被綁在祭壇上，望著你。</span>' : '<span class="text-orange-300 font-bold">你別過頭，讓儀式繼續進行。</span>');
     startWave(CHOICE_AT + 1);
     return true;
-  };
-  var watchMap = function () {
+  }finally{__P.x(__pi)}};
+  var watchMap = function () {var __pi=__P.e(10301);try{
     var cur = (typeof mapState !== 'undefined') ? mapState.current : null;
     if (cur !== lastMap) { if (lastMap === MAP && run) { run = null; choiceBox(false); try { recomputeStats(); } catch (e) {} } lastMap = cur; }
-  };
-  var victory = function () {
+  }finally{__P.x(__pi)}};
+  var victory = function () {var __pi=__P.e(10303);try{
     var p = P(), got = [];
     run.stage = 'done';
     p.afkHdStats = p.afkHdStats || { clears: 0, stop: 0, ritual: 0 };
@@ -253,16 +253,16 @@
     if (run.choice === 'stop' && !p._afkHdTear) { p._afkHdTear = true; gainItem('afk_hd_tear', 1, true); got.push('<span class="text-sky-300 font-bold">賽尼斯的淚滴耳環</span>'); }
     sys('<span class="text-yellow-300 font-bold">🏆 哈汀的身影碎成了沙，時空的縫隙開始崩塌。</span>' + (got.length ? '你得到了：' + got.join('、') + '。' : '（今天的印記已經領過了）'));
     var t0 = run;
-    setTimeout(function () { try { if (mapState.current === MAP && run === t0) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }, 1500);
-  };
+    setTimeout(function () {var __pi=__P.e(10302);try{ try { if (mapState.current === MAP && run === t0) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }finally{__P.x(__pi)}}, 1500);
+  }finally{__P.x(__pi)}};
 
   // ── 出怪 ──
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10305);try{
       var cur = (typeof mapState !== 'undefined') ? mapState.current : null;
       if (cur === MAP) {
-        var keep = function () { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; };
+        var keep = function () {var __pi=__P.e(10304);try{ if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; }finally{__P.x(__pi)}};
         if (!run || run.stage === 'choice' || run.stage === 'done' || !run.queue.length) return keep();
         if ((run.stage === 'boss' || run.stage === 'hardin') && idx !== 1) return keep();
         var id = run.queue.shift(), b = DB.mobs[id]; if (!b) return keep();
@@ -285,18 +285,18 @@
         }
       } catch (e) { console.warn('[AFK-hardin] orin', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 小工具 ──
   var member = function () { return B.party(); };
-  var maxHpOf = function (t) { return t === P() ? (Number(t.mhp) || 1) : (Number(t.mhp) || Number(t.curHp) || 1); };
-  var freeze = function (mob, t, skn) {
+  var maxHpOf = function (t) {var __pi=__P.e(10306);try{ return t === P() ? (Number(t.mhp) || 1) : (Number(t.mhp) || Number(t.curHp) || 1); }finally{__P.x(__pi)}};
+  var freeze = function (mob, t, skn) {var __pi=__P.e(10307);try{
     var sk = { skn: skn, type: 'freeze', pbase: 200, alwaysHit: true };
     try { if (t === P()) applyMobMagic(mob, sk); else if (typeof applyMobMagicToAlly === 'function') applyMobMagicToAlly(mob, sk, t); } catch (e) {}
-  };
-  var cast = function (mob, sk) { try { castMobMagic(mob, sk); } catch (e) {} };
-  var placeFree = function (id, extra) {
+  }finally{__P.x(__pi)}};
+  var cast = function (mob, sk) {var __pi=__P.e(10308);try{ try { castMobMagic(mob, sk); } catch (e) {} }finally{__P.x(__pi)}};
+  var placeFree = function (id, extra) {var __pi=__P.e(10309);try{
     var ms = mobs(), j = -1, q;
     for (q = 0; q < ms.length; q++) if (!ms[q] || ms[q]._dead) { j = q; break; }
     if (j < 0) for (q = 0; q < ms.length; q++) if (ms[q] && !ms[q].boss && !ms[q].afkHd && !ms[q].afkHdClone && !ms[q].afkHdShadow && ms[q].n !== '哈汀之影') { j = q; break; }
@@ -304,17 +304,17 @@
     var m = B.place(j, DB.mobs[id], Object.assign({ mobId: id }, extra || {}));
     try { if (!S().ff) renderMobs(); } catch (e) {}
     return m;
-  };
-  var cloneOf = function (m) { return m && m.n === '哈汀之影' && !m.afkHdClone && mobs().find(function (x) { return alive(x) && x.afkHdClone && x._hdOwner === m.uid; }); };
-  var shadowsUp = function () { return mobs().some(function (x) { return alive(x) && x.afkHdShadow; }); };
-  var fourAlive = function (except) { return mobs().filter(function (x) { return alive(x) && isFour(x) && x !== except; }); };
+  }finally{__P.x(__pi)}};
+  var cloneOf = function (m) {var __pi=__P.e(10311);try{ return m && m.n === '哈汀之影' && !m.afkHdClone && mobs().find(function (x) {var __pi=__P.e(10310);try{ return alive(x) && x.afkHdClone && x._hdOwner === m.uid; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var shadowsUp = function () {var __pi=__P.e(10312);try{ return mobs().some(function (x) { return alive(x) && x.afkHdShadow; }); }finally{__P.x(__pi)}};
+  var fourAlive = function (except) {var __pi=__P.e(10314);try{ return mobs().filter(function (x) {var __pi=__P.e(10313);try{ return alive(x) && isFour(x) && x !== except; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // ── 每 tick 的技能 ──
   var ELEM = [['火球', 'fire'], ['岩石碎擊', 'earth'], ['風刃', 'wind'], ['冰錐', 'water']];
-  var hdTick = function () {
+  var hdTick = function () {var __pi=__P.e(10325);try{
     var t = tk(), p = P(); if (!p) return;
     if (run && mapState.current === MAP && run.stage === 'choice' && t >= run.choiceAt) choose('ritual');
-    mobs().forEach(function (m, i) {
+    mobs().forEach(function (m, i) {var __pi=__P.e(10323);try{
       if (!alive(m)) return;
       var hf = m.curHp / (m.hp || 1);
       if (m.n === '哈汀之影' && !m.afkHdClone && !m._hdSplit && hf <= 0.5) {
@@ -326,64 +326,64 @@
       if (B.halted(m)) { ['_hdA', '_hdB', '_hdC'].forEach(function (k) { if (m[k]) m[k]++; }); return; }
       if (m._hdA == null) { m._hdA = t + (m.afkHd === 'orin' ? 120 : m.afkHd === 'senis' ? 300 : m.afkHd === 'baph' ? 250 : 450); m._hdB = t + 400; }
       if (m.afkHd === 'orin') {
-        if (t >= m._hdA) { m._hdA = t + 120; clog('<span class="font-bold" style="color:#fde68a">【四元素齊射】</span>歐林依序放出火、地、風、水四道魔法——那是四色的招式。'); ELEM.forEach(function (e) { if (m.curHp > 0) cast(m, { skn: e[0], dmg: [2, 45], db: 60, ele: e[1] }); }); }
+        if (t >= m._hdA) { m._hdA = t + 120; clog('<span class="font-bold" style="color:#fde68a">【四元素齊射】</span>歐林依序放出火、地、風、水四道魔法——那是四色的招式。'); ELEM.forEach(function (e) {var __pi=__P.e(10315);try{ if (m.curHp > 0) cast(m, { skn: e[0], dmg: [2, 45], db: 60, ele: e[1] }); }finally{__P.x(__pi)}}); }
         if (t >= m._hdB) {
           m._hdB = t + 400;
-          var top = member().sort(function (a, b) { return (b === P() ? b.hp : b.curHp) - (a === P() ? a.hp : a.curHp); })[0];
+          var top = member().sort(function (a, b) {var __pi=__P.e(10316);try{ return (b === P() ? b.hp : b.curHp) - (a === P() ? a.hp : a.curHp); }finally{__P.x(__pi)}})[0];
           if (top) { freeze(m, top, '時間停止'); clog('<span class="font-bold" style="color:#93c5fd">【時間停止】</span>歐林讓' + (top === p ? '你' : (top._allyName || '傭兵')) + '的時間停了下來。'); }
         }
-        [0.7, 0.35].forEach(function (th, k) { var f = '_hdW' + k; if (!m[f] && hf <= th) { m[f] = true; m._hdWallUntil = t + 100; clog('<span class="font-bold" style="color:#fbbf24">【鍊金護壁】</span>歐林灑出鍊金藥劑——10 秒內受到的傷害 −50%。'); } });
+        [0.7, 0.35].forEach(function (th, k) {var __pi=__P.e(10317);try{ var f = '_hdW' + k; if (!m[f] && hf <= th) { m[f] = true; m._hdWallUntil = t + 100; clog('<span class="font-bold" style="color:#fbbf24">【鍊金護壁】</span>歐林灑出鍊金藥劑——10 秒內受到的傷害 −50%。'); } }finally{__P.x(__pi)}});
       } else if (m.afkHd === 'senis') {
         if (t >= m._hdA) {
           m._hdA = t + 300;
-          var al = GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && (a.curHp || 0) > 0 && !(a._hdCharm > t); });
+          var al = GiranPartyView.combatAllies(p).filter(function (a) {var __pi=__P.e(10318);try{ return a && !a._downed && (a.curHp || 0) > 0 && !(a._hdCharm > t); }finally{__P.x(__pi)}});
           if (al.length) { var a = al[Math.floor(Math.random() * al.length)]; a._hdCharm = t + 50; a._hdCharmHit = t; clog('<span class="font-bold" style="color:#f0abfc">【魅惑】</span>黑翼賽尼斯看了 ' + esc(a._allyName || '傭兵') + ' 一眼——5 秒內，他會攻擊自己人。'); }
         }
         var lost = Math.min(3, Math.floor((1 - hf) / 0.25));
         if (run && lost > run.curse) { run.curse = lost; try { recomputeStats(); if (p.hp > p.mhp) p.hp = p.mhp; updateUI(); } catch (e) {} clog('<span class="font-bold" style="color:#7dd3fc">【活祭品的詛咒】</span>賽尼斯的詛咒纏上了你：最大 HP −' + (5 * lost) + '%（打完為止）。'); }
         if (!m._hdFly && hf <= 0.3) { m._hdFly = true; m._hdFlyUntil = t + 60; clog('<span class="font-bold" style="color:#a5b4fc">【黑翼】</span>黑翼賽尼斯展翅飛起——6 秒內近戰攻擊打不到她。'); }
       } else if (m.afkHd === 'baph') {
-        if (t >= m._hdA) { m._hdA = t + 250; var got = B.summon('afk_hd_skel', 3, {}); mobs().forEach(function (x) { if (alive(x) && x.mobId === 'afk_hd_skel' && !x._hdScaled) { x._hdScaled = true; x.hp = x.curHp = Math.round(x.hp * (run ? run.scale : 1)); } }); if (got) clog('<span class="font-bold" style="color:#f97316">【惡魔契約】</span>巴風特從地底召喚了 ' + got + ' 隻魔界的骷髏。'); }
+        if (t >= m._hdA) { m._hdA = t + 250; var got = B.summon('afk_hd_skel', 3, {}); mobs().forEach(function (x) {var __pi=__P.e(10319);try{ if (alive(x) && x.mobId === 'afk_hd_skel' && !x._hdScaled) { x._hdScaled = true; x.hp = x.curHp = Math.round(x.hp * (run ? run.scale : 1)); } }finally{__P.x(__pi)}}); if (got) clog('<span class="font-bold" style="color:#f97316">【惡魔契約】</span>巴風特從地底召喚了 ' + got + ' 隻魔界的骷髏。'); }
         if (!m._hdRage && hf <= 0.5) { m._hdRage = true; m.atkSpd = (Number(m.atkSpd) || 1.5) / 1.5; m._baseAtkSpd = m.atkSpd; clog('<span class="font-bold" style="color:#ef4444">【失控】</span>巴風特完全失去了理智——攻擊速度 +50%，受到的傷害 +20%。'); }
       } else if (m.afkHd === 'hardin') {
         if (t >= m._hdA) {
           m._hdA = t + 450;
           clog('<span class="font-bold" style="color:#e879f9">【知識的代價】</span>哈汀翻開禁書：「知識是要付出代價的。」——全隊被封印魔法，並被吸走 10% MP。');
           cast(m, { skn: '知識的代價', type: 'magicseal', pbase: 80, alwaysHit: true });
-          member().forEach(function (x) { if (x === p) p.mp = Math.max(0, (Number(p.mp) || 0) - Math.round((Number(p.mmp) || 0) * 0.1)); else if (x.mp != null) x.mp = Math.max(0, (Number(x.mp) || 0) - Math.round((Number(x.mmp) || 0) * 0.1)); });
+          member().forEach(function (x) {var __pi=__P.e(10320);try{ if (x === p) p.mp = Math.max(0, (Number(p.mp) || 0) - Math.round((Number(p.mmp) || 0) * 0.1)); else if (x.mp != null) x.mp = Math.max(0, (Number(x.mp) || 0) - Math.round((Number(x.mmp) || 0) * 0.1)); }finally{__P.x(__pi)}});
         }
         var steps = [[0.75, ['afk_hd_sh_fire']], [0.5, ['afk_hd_sh_earth', 'afk_hd_sh_wind']], [0.25, ['afk_hd_sh_water']]];
-        steps.forEach(function (s, k) {
+        steps.forEach(function (s, k) {var __pi=__P.e(10322);try{
           var f = '_hdS' + k; if (m[f] || hf > s[0]) return; m[f] = true;
           var names = [];
-          s[1].forEach(function (id) { var x = placeFree(id, { _hdShadowOf: m.uid }); if (x) { x.hp = x.curHp = Math.round(x.hp * (run ? run.scale : 1)); names.push(x.n); } });
+          s[1].forEach(function (id) {var __pi=__P.e(10321);try{ var x = placeFree(id, { _hdShadowOf: m.uid }); if (x) { x.hp = x.curHp = Math.round(x.hp * (run ? run.scale : 1)); names.push(x.n); } }finally{__P.x(__pi)}});
           if (names.length) clog('<span class="font-bold" style="color:#c084fc">【弟子的影子】</span>哈汀召喚了' + names.join('、') + '——影子活著的時候，哈汀受到的傷害 −50%。');
-        });
+        }finally{__P.x(__pi)}});
       }
-    });
+    }finally{__P.x(__pi)}});
     // 魅惑：被魅惑的傭兵每秒打一名自己人
-    GiranPartyView.combatAllies(p).forEach(function (a) {
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10324);try{
       if (!a || !(a._hdCharm > t) || a._downed || t - (a._hdCharmHit || 0) < 10) return;
       a._hdCharmHit = t;
       var vs = member().filter(function (x) { return x !== a; }); if (!vs.length) return;
       var v = vs[Math.floor(Math.random() * vs.length)], d = B.hurt(v, maxHpOf(v) * 0.04);
       clog('<span style="color:#f0abfc">被魅惑的 ' + esc(a._allyName || '傭兵') + ' 攻擊了' + (v === p ? '你' : esc(v._allyName || '傭兵')) + '（' + d + '）</span>');
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(10326);try{
       try { watchMap(); } catch (e) {}
       var t0 = tk(), r = oTick.apply(this, arguments);
       if (tk() !== t0) { try { hdTick(); } catch (e) { console.warn('[AFK-hardin] tick', e); } }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 活祭品的詛咒：只在副本裡，打完為止
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { if (run && run.curse > 0 && mapState.current === MAP) p.mhp = Math.max(1, Math.round((p.mhp || 0) * (1 - 0.05 * run.curse))); });
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(10327);try{ if (run && run.curse > 0 && mapState.current === MAP) p.mhp = Math.max(1, Math.round((p.mhp || 0) * (1 - 0.05 * run.curse))); }finally{__P.x(__pi)}});
 
   // ── 傷害修正 ──
-  var mod = function (actor, target, v, kind) {
+  var mod = function (actor, target, v, kind) {var __pi=__P.e(10328);try{
     var t = tk();
     if (actor && actor._hdCharm > t && target && target.afkHd === 'senis') return 0;
     if (!target) return v;
@@ -394,19 +394,19 @@
     if (target.afkHd === 'baph' && target._hdRage) v *= 1.2;
     if (target.afkHd === 'hardin' && shadowsUp()) v *= 0.5;
     return v;
-  };
+  }finally{__P.x(__pi)}};
   var hooked = false;
-  var hookDmg = function () {
+  var hookDmg = function () {var __pi=__P.e(10330);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return; hooked = true;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) { var v = o.apply(this, arguments); try { if (v > 0) { var w = mod(actor, target, v, opt && opt.kind); if (w !== v) v = Math.floor(w); } } catch (e) {} return v; };
-  };
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(10329);try{ var v = o.apply(this, arguments); try { if (v > 0) { var w = mod(actor, target, v, opt && opt.kind); if (w !== v) v = Math.floor(w); } } catch (e) {} return v; }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookDmg(); W.addEventListener('load', hookDmg);
 
   // ── 擊殺：永生、波數推進、四色狂暴、歐林的獎勵 ──
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(10331);try{
       var m = mobs()[idx];
       if (m && !m._dead && m.afkHd === 'hardin' && !m._hdRevived) {
         m._hdRevived = true; m.curHp = Math.round(m.hp * 0.3);
@@ -443,7 +443,7 @@
         }
       } catch (e) { console.warn('[AFK-hardin] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 魔法師 喬 ──
@@ -454,16 +454,16 @@
     { key: 'tome', id: 'afk_hd_tome', n: 1, cost: 6 },
     { key: 'tear', id: 'afk_hd_tear', n: 1, cost: 6 }
   ].filter(function (x) { return x.id && DB.items[x.id]; });
-  var exchange = function (key) {
+  var exchange = function (key) {var __pi=__P.e(10332);try{
     var x = EXCH.filter(function (e) { return e.key === key; })[0]; if (!x) return '沒有這個選項。';
     if (!K.take(MARK, x.cost)) return DB.items[MARK].n + '不夠（需要 ' + x.cost + '）。';
     gainItem(x.id, x.n, true);
     sys('<span class="text-fuchsia-300">' + esc(NPC_N) + '收下 ' + x.cost + ' 個' + esc(DB.items[MARK].n) + '，交給你 ' + esc(DB.items[x.id].n) + ' ×' + x.n + '。</span>');
     try { renderTabs(true); saveGame(); } catch (e) {}
     return null;
-  };
+  }finally{__P.x(__pi)}};
   var ui = { err: '' };
-  var paintJoe = function (div) {
+  var paintJoe = function (div) {var __pi=__P.e(10334);try{
     var box = div.querySelector('#afk-hd-joe'); if (!box) return;
     var p = P(); if (!p) return;
     var why = canEnter(), st = p.afkHdStats || { clears: 0, stop: 0, ritual: 0 }, today = p._afkHdDay === dayKey();
@@ -473,11 +473,11 @@
       + '<div class="ax-note">通關 ' + st.clears + ' 次（阻止儀式 ' + st.stop + '、讓儀式完成 ' + st.ritual + '）　今天的印記：' + (today ? '<b style="color:#86efac">已領</b>' : '<b style="color:#fde68a">還沒領</b>') + '</div>';
     h += K.rowHtml({ key: 'enter', name: '進入哈汀的時空', color: '#e9d5ff', desc: '需要 Lv70，並接取第 7 章「哈汀的時空」。', why: why || '', btns: [['enter', '進入', !why]] }, 'data-hd');
     h += '<div class="ax-h">用哈汀的魔法印記交換</div>' + K.matBar([MARK]);
-    EXCH.forEach(function (x) { var d = DB.items[x.id]; h += K.rowHtml({ key: x.key, ico: K.itemIco(x.id), name: esc(d.n) + (x.n > 1 ? ' ×' + x.n : ''), color: '#fde68a', req: K.reqTxt(K.have(MARK), x.cost, DB.items[MARK].n), btns: [['x:' + x.key, '交換', K.have(MARK) >= x.cost]] }, 'data-hd'); });
+    EXCH.forEach(function (x) {var __pi=__P.e(10333);try{ var d = DB.items[x.id]; h += K.rowHtml({ key: x.key, ico: K.itemIco(x.id), name: esc(d.n) + (x.n > 1 ? ' ×' + x.n : ''), color: '#fde68a', req: K.reqTxt(K.have(MARK), x.cost, DB.items[MARK].n), btns: [['x:' + x.key, '交換', K.have(MARK) >= x.cost]] }, 'data-hd'); }finally{__P.x(__pi)}});
     if (ui.err) h += '<div class="ax-err">' + esc(ui.err) + '</div>';
     K.repaint(box, h);
-  };
-  var renderJoe = function (div) {
+  }finally{__P.x(__pi)}};
+  var renderJoe = function (div) {var __pi=__P.e(10336);try{
     if (!div) return; K.css(); ui.err = '';
     div.innerHTML = '<div class="afk-ax"><div class="ax-lore">「老師教會我的第一件事，是知識會吃人。」</div></div>';
     L.render(line, div);
@@ -485,18 +485,18 @@
     paintJoe(div);
     if (!div.__afkHdBound) {
       div.__afkHdBound = true;
-      div.addEventListener('click', function (ev) {
+      div.addEventListener('click', function (ev) {var __pi=__P.e(10335);try{
         var b = ev.target.closest('button[data-hd]'); if (!b || b.disabled || !div.querySelector('#afk-hd-joe')) return;
         var a = b.getAttribute('data-hd');
         if (a === 'enter') { enter(); return; }
         if (a.indexOf('x:') === 0) { ui.err = exchange(a.slice(2)) || ''; paintJoe(div); }
-      });
+      }finally{__P.x(__pi)}});
     }
-  };
+  }finally{__P.x(__pi)}};
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '占卜師', type: 'quest',
     d: '哈汀的弟子之一，後來投向特羅斯的占卜師。他想知道當年說話之島地底發生了什麼事——支線「知識與背叛」與隊伍副本「哈汀的時空」。' }, '2767');
   K.hookNpc(NPC_ID, NPC_N, '占卜師', renderJoe);
 
-  W.__afkHardin = { growthRestore:function(q){run=JSON.parse(JSON.stringify(q));lastMap=MAP;}, line: line, MAP: MAP, NPC_ID: NPC_ID, MARK: MARK, SET: SET, EXCH: EXCH, enter: enter, canEnter: canEnter, choose: choose, exchange: exchange,
+  W.__afkHardin = { growthRestore:function(q){var __pi=__P.e(10337);try{run=JSON.parse(JSON.stringify(q));lastMap=MAP;}finally{__P.x(__pi)}}, line: line, MAP: MAP, NPC_ID: NPC_ID, MARK: MARK, SET: SET, EXCH: EXCH, enter: enter, canEnter: canEnter, choose: choose, exchange: exchange,
     run: function () { return run; }, tick: hdTick, mod: mod, protectingClone: cloneOf, startWave: startWave, startBoss: startBoss, partyN: partyN, renderJoe: renderJoe, WAVES: WAVES };
-})();
+}finally{__P.x(__pi)}})();

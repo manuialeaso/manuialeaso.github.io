@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-anyclass.js — 去除裝備的職業與性別限制（預設關）
  *
  * 開啟後:武器/防具/飾品(含遺物)一律不看職業與性別,任何角色都能裝
@@ -28,30 +28,30 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-anyclass.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6720);try{
 
   // ⚠️ 這支預設「關」,所以讀不到 AFK_TOGGLES 時要當**關閉**——不可沿用其他外掛那條
   //    「讀不到就當開啟」(那是給預設開的外掛用的,套在這裡會變成沒有開關就自動改動遊戲規則)。
-  function on() { return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled('anyclass')) || !!(typeof player !== 'undefined' && player && player.rebirth > 0); }   // ♻️ 輪迴轉生的角色一律不限職業（afk-rebirth）
+  function on() {var __pi=__P.e(6710);try{ return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled('anyclass')) || !!(typeof player !== 'undefined' && player && player.rebirth > 0); }finally{__P.x(__pi)}}   // ♻️ 輪迴轉生的角色一律不限職業（afk-rebirth）
 
   // 職業那幾關(js/08):checkCanEquip 執行期間暫時一律放行;不在的就跳過(上游改名不會壞)
   var CLASS_GATES = ['reqAllowsClass', 'darkEquipOk', 'illusionEquipOk', 'dragonEquipOk', 'warriorEquipOk', 'royalEquipOk'];
   function pass() { return true; }
 
-  function init() {
+  function init() {var __pi=__P.e(6713);try{
     if (typeof window.checkCanEquip !== 'function') {
       console.warn('[AFK-anyclass] 找不到核心 checkCanEquip,裝備職業限制解除停用。');
       return;
     }
     var origCheck = window.checkCanEquip;
-    window.checkCanEquip = function (item) {
+    window.checkCanEquip = function (item) {var __pi=__P.e(6712);try{
       if (!on()) return origCheck.apply(this, arguments);
       var saved = [];
-      CLASS_GATES.forEach(function (n) {
+      CLASS_GATES.forEach(function (n) {var __pi=__P.e(6711);try{
         if (typeof window[n] !== 'function') return;
         saved.push([n, window[n]]);
         window[n] = pass;
-      });
+      }finally{__P.x(__pi)}});
       // 性別那關寫死在 checkCanEquip 內,沒有函式可換 → 只好把這一件的 reqAvatar 暫時拿掉
       //    ⚠️ DB 是 `const DB`(js/00),**不會**掛上 window → 只能 `typeof DB` 探,寫 window.DB 一律 undefined
       //       (踩過:寫成 window.DB 時整段安靜不生效,職業解除了、性別那 4 件還是穿不上)
@@ -63,12 +63,12 @@
         saved.forEach(function (kv) { window[kv[0]] = kv[1]; });
         if (avatarReq !== undefined) d.reqAvatar = avatarReq;
       }
-    };
+    }finally{__P.x(__pi)}};
 
     patchTrueShanna();
     patchNecroBook();
     console.log('[AFK-anyclass] hooks OK — 裝備職業/性別限制解除（預設關，於外掛開關面板開啟）。');
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 真夏納變身:跨職業武器也要有攻速/硬直 ────────────────────────────────
   // 核心的真夏納速度表是「逐職業一份」,而每一份只列**那個職業原本能用的武器種類**
@@ -82,14 +82,14 @@
   //   ⚠️ 這會改到平衡(龍騎士拿魔杖 51.4→124),所以跟著 anyclass 這個開關走:關掉就完全是原版。
   //   ⚠️ TRUE_SHANNA_APM / SHANNA_DAGGER_LONG_HITSTUN 都是 `const`,**不在 window 上**(同 DB/player),
   //      一律用 typeof 探,寫 window.X 會安靜失效。
-  function patchTrueShanna() {
+  function patchTrueShanna() {var __pi=__P.e(6715);try{
     if (typeof window.trueShannaSpeedForActor !== 'function' || window.trueShannaSpeedForActor.__afkAnyClass) return;
     if (typeof TRUE_SHANNA_APM === 'undefined') {
       console.warn('[AFK-anyclass] 找不到真夏納速度表，跨職業武器的變身速度維持原版（其餘功能不受影響）。');
       return;
     }
     var origTS = window.trueShannaSpeedForActor;
-    window.trueShannaSpeedForActor = function () {
+    window.trueShannaSpeedForActor = function () {var __pi=__P.e(6714);try{
       var r = origTS.apply(this, arguments);
       if (!on() || !r || r.apm != null) return r;          // 沒開／本來就查得到 → 原樣
       var fam = r.family;
@@ -99,9 +99,9 @@
       r.hitstun = (fam === '匕首' && longStun) ? 2.6 : 2.1;   // 抄 js/02 同一行
       r.wlk = (fam === '單手劍') ? 15 : 16;                   // 抄 js/02 同一行
       return r;
-    };
+    }finally{__P.x(__pi)}};
     window.trueShannaSpeedForActor.__afkAnyClass = true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 死靈之書:跨職業也能喚起骷髏 ──────────────────────────────────────────
   // 核心把「骷髏復生」綁在造屍術(sk_zombie)身上——死靈之書只是把那個技能改寫成擊殺觸發
@@ -120,26 +120,26 @@
   //   ⚠️ 這會改到平衡(王族等職業多了六隻骷髏),所以跟著 anyclass 開關走:關掉就完全是原版。
   var NECRO_GATES = ['_necroKnows', '_necroAutoEnabled'];
 
-  function patchNecroBook() {
+  function patchNecroBook() {var __pi=__P.e(6719);try{
     if (typeof window.necroBookPassiveEnabled !== 'function' || window.necroBookPassiveEnabled.__afkAnyClass) return;
-    var missing = NECRO_GATES.filter(function (n) { return typeof window[n] !== 'function'; });
+    var missing = NECRO_GATES.filter(function (n) {var __pi=__P.e(6716);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length) {
       console.warn('[AFK-anyclass] 找不到核心 ' + missing.join('／') + '，跨職業的骷髏復生停用（其餘功能不受影響）。');
       return;
     }
     var origPassive = window.necroBookPassiveEnabled;
     var origKnows = window._necroKnows;   // 先留原函式參照:下面會暫時把 window._necroKnows 換掉
-    window.necroBookPassiveEnabled = function (owner) {
+    window.necroBookPassiveEnabled = function (owner) {var __pi=__P.e(6718);try{
       var r = origPassive.apply(this, arguments);
       if (r || !on() || origKnows(owner)) return r;   // 本來就成立／沒開／學得會 → 原樣
       var saved = [];
-      NECRO_GATES.forEach(function (n) { saved.push([n, window[n]]); window[n] = pass; });
+      NECRO_GATES.forEach(function (n) {var __pi=__P.e(6717);try{ saved.push([n, window[n]]); window[n] = pass; }finally{__P.x(__pi)}});
       try { return origPassive.apply(this, arguments); }
       finally { saved.forEach(function (kv) { window[kv[0]] = kv[1]; }); }
-    };
+    }finally{__P.x(__pi)}};
     window.necroBookPassiveEnabled.__afkAnyClass = true;
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-analytics.js — 注入 Cloudflare Web Analytics 的 beacon,統計人數 / 開啟次數
  *
  *   用途:GitHub Pages 查不到實際流量(bytes),只能靠「pageview / 訪客數」回推用量,
@@ -17,7 +17,7 @@
  * 掛接:在 index.html </body> 前加一行 <script src="afk-analytics.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7033);try{
   // ⚙️ 不做成開關(使用者要求)——本來就只在正式站台注入、只送 pageview、不用 cookie，自我判斷網域即可。
 
   // Cloudflare 後台 Web Analytics 給的 beacon token(Add a site → 程式碼裡的 data-cf-beacon token)。
@@ -47,4 +47,4 @@
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN }));
   (document.head || document.documentElement).appendChild(s);
   console.log('[AFK-analytics] hooks OK — Cloudflare Web Analytics beacon 已注入。');
-})();
+}finally{__P.x(__pi)}})();

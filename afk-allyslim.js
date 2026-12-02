@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-allyslim.js — 傭兵快照瘦身（把「沒有人讀」的欄位清空，不進存檔）
  *
  * 傭兵是「來源角色的深拷貝快照」，所以隊長的存檔裡，每個傭兵都各帶一份完整的角色資料——
@@ -29,7 +29,7 @@
  *   而且**既有存檔的舊快照也會在下一次存檔時自動瘦身**，不必等傭兵被重建。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3595);try{
 
     if (window.AFK_TOGGLES) AFK_TOGGLES.register({
         id: 'allyslim', name: '傭兵快照瘦身', group: '系統與其他', def: true,
@@ -52,7 +52,7 @@
         'lastMapByCat'      // 各類別最後所在地圖（13 KB）
     ];
 
-    function slimOne(ally) {
+    function slimOne(ally) {var __pi=__P.e(3593);try{
         if (!ally || typeof ally !== 'object') return 0;
         var freed = 0;
         for (var i = 0; i < DEAD.length; i++) {
@@ -62,11 +62,11 @@
             else { var n = Object.keys(v).length; if (n) { freed += n; ally[k] = {}; } }
         }
         return freed;
-    }
+    }finally{__P.x(__pi)}}
 
     var _freedTotal = 0;
     var _origSave = window.saveGame;
-    window.saveGame = function () {
+    window.saveGame = function () {var __pi=__P.e(3594);try{
         if (!window.AFK_TOGGLES || AFK_TOGGLES.enabled('allyslim')) {
             try {
                 var list = (typeof player !== 'undefined' && player && player.allies) || [];
@@ -74,7 +74,7 @@
             } catch (e) { /* 清不動就照原樣存，絕不可因此讓存檔存不進去 */ }
         }
         return _origSave.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     window.saveGame.__afkSlim = true;
 
     window.AFK_ALLYSLIM = {   // 供 afk-diag／問題回報取證（唯讀）
@@ -83,4 +83,4 @@
     };
 
     console.log('[AFK-allyslim] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

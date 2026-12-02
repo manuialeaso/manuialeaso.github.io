@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dup-frames.js — 重複動畫幀改指向同一張圖（玩家 2026-10-30：網站再壓小）
  *
  * 動畫樹裡內容一模一樣的幀，公開版只留一張（清單：afk-dup-frames-data.js，由 scripts/build-dup-frames.py 產生）。
@@ -9,29 +9,29 @@
  *   載入失敗退回 PNG）。開發版（perf）是關的，照讀 PNG。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3132);try{
   var W = window, M = W.AFK_DUP_FRAMES || { F: [], D: {} }, WEBP = !!(W.AFK_WEBP_FRAMES && W.AFK_WEBP_FRAMES.on);
   if (typeof HTMLImageElement === 'undefined') return;
   var F = M.F, D = M.D, fIdx = null, cache = Object.create(null), hits = 0;
-  var folderMap = function (dir) {
+  var folderMap = function (dir) {var __pi=__P.e(3100);try{
     if (!fIdx) { fIdx = Object.create(null); for (var i = 0; i < F.length; i++) fIdx[F[i]] = i; }
     var i2 = fIdx[dir]; if (i2 === undefined) return null;
     var m = cache[i2];
     if (!m) {
       m = cache[i2] = Object.create(null);
-      var s = D[i2]; if (s) s.split(';').forEach(function (e) { var k = e.indexOf('>'); m[e.slice(0, k)] = e.slice(k + 1); });
+      var s = D[i2]; if (s) s.split(';').forEach(function (e) {var __pi=__P.e(3099);try{ var k = e.indexOf('>'); m[e.slice(0, k)] = e.slice(k + 1); }finally{__P.x(__pi)}});
     }
     return m;
-  };
+  }finally{__P.x(__pi)}};
   var RE_TREE = /(?:^|\/)(assets\/(?:anim|classanim|morphanim)\/|art-v3\/frames\/)/;
   // 公開版：動畫樹第 1 格以後的幀改讀 .webp（無損，像素完全相同；scripts/build-webp-frames.py，玩家 2026-10-31 #161）
   var RE_WEBP = /_[1-9]\d*\.png(?=[?#]|$)/;
-  var toWebp = function (v) {
+  var toWebp = function (v) {var __pi=__P.e(3101);try{
     if (!WEBP || typeof v !== 'string' || !RE_WEBP.test(v)) return v;
     var p = v; try { if (v.indexOf('%') >= 0) p = decodeURIComponent(v); } catch (e) {}
     if (!RE_TREE.test(p)) return v;
     return v.replace(RE_WEBP, function (x) { return x.slice(0, -4) + '.webp'; });
-  };
+  }finally{__P.x(__pi)}};
   // ── 動畫幀合成大圖（Ping 11-18 22:49；scripts/build-anim-sheets.py，公開版部署時打開）──
   //   每個動作第 1 格以後的幀合成一張 <資料夾>/<動作>.sheet.webp（無損）。要第 N 格時：大圖已切好 → 給切好的那一格（blob 網址）；
   //   還沒載完 → 先給第 0 格，並記下這張 <img>，切好後自動換上。超過最大格號的照原網址（不存在＝探測幀數時會停下來）。
@@ -39,46 +39,46 @@
   var shIdx = null, shState = Object.create(null);
   var hold = new Map(), cellOwners = new Map(), desired = new WeakMap(), waitForCell = {};
   var canRelease = typeof WeakRef === 'function' && typeof FinalizationRegistry === 'function';
-  var release = canRelease && new FinalizationRegistry(function (entry) {
-    entry.urls.forEach(function (url) { cellOwners.delete(url);URL.revokeObjectURL(url); });
+  var release = canRelease && new FinalizationRegistry(function (entry) {var __pi=__P.e(3103);try{
+    entry.urls.forEach(function (url) {var __pi=__P.e(3102);try{ cellOwners.delete(url);URL.revokeObjectURL(url); }finally{__P.x(__pi)}});
     if (shState[entry.key] === entry.ref) delete shState[entry.key];
-  });
+  }finally{__P.x(__pi)}});
   var workerUrl = new URL('world/sheet-worker.js', document.currentScript.src).href;
   var worker, workerId = 0, jobs = new Map();
-  function splitInWorker(url, group, finish) {
+  function splitInWorker(url, group, finish) {var __pi=__P.e(3106);try{
     if (worker === false || typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function') return false;
     try {
       if (!worker) {
         worker = new Worker(workerUrl);
-        worker.onmessage = function (ev) {
+        worker.onmessage = function (ev) {var __pi=__P.e(3104);try{
           var complete = jobs.get(ev.data.id);
           jobs.delete(ev.data.id);
           if (complete) complete(ev.data.blobs);
-        };
-        worker.onerror = function () {
+        }finally{__P.x(__pi)}};
+        worker.onerror = function () {var __pi=__P.e(3105);try{
           worker.terminate(); worker = false;
           var retry = Array.from(jobs.values()); jobs.clear(); retry.forEach(function (fn) { fn(); });
-        };
+        }finally{__P.x(__pi)}};
       }
       var id=++workerId;
       jobs.set(id, finish); worker.postMessage({id:id,url:new URL(url,document.baseURI).href,group:group});
       return true;
     } catch (_) { jobs.delete(id); return false; }
-  }
-  function sourceURL(value) {
+  }finally{__P.x(__pi)}}
+  function sourceURL(value) {var __pi=__P.e(3107);try{
     if(typeof value!=='string'||!value.startsWith('blob:'))return value;
     var pos=value.indexOf('#giran-frame=');
     if(pos===-1)return value;
     var path=value.slice(pos+13);
     return /^(assets\/(anim|classanim|morphanim)\/|art-v3\/frames\/)/.test(path)?new URL(path,document.baseURI).href:value;
-  }
+  }finally{__P.x(__pi)}}
   W.__afkFrameSource=sourceURL;
-  var shGroup = function (dir, act) {
+  var shGroup = function (dir, act) {var __pi=__P.e(3108);try{
     if (!shIdx) { shIdx = Object.create(null); var D0 = SH.d, G = SH.g; for (var i = 0; i < G.length; i++) shIdx[D0[G[i][0]] + '/' + G[i][1]] = G[i]; }
     return shIdx[dir + '/' + act] || null;
-  };
+  }finally{__P.x(__pi)}};
   var origSet = null;   // 原本的 img.src setter（下面設定）
-  var shLoad = function (key, g, head, enc) {
+  var shLoad = function (key, g, head, enc) {var __pi=__P.e(3118);try{
     var st = canRelease ? shState[key]?.deref() : shState[key];
     if (st) return st;
     st = { cells: [], wait: Object.create(null), ok: false };
@@ -90,55 +90,55 @@
     } else shState[key]=st;
     var dir = key.slice(0, key.lastIndexOf('/')), act = g[1];
     var url = dir + '/' + act + '.sheet.webp'; if (enc) url = url.split('/').map(encodeURIComponent).join('/');
-    var apply = function(failed) {
+    var apply = function(failed) {var __pi=__P.e(3111);try{
       st.ok=!failed;st.bad=failed;
-      st.cells.forEach(function(url){if(url)cellOwners.set(url,shState[key]);});
+      st.cells.forEach(function(url){var __pi=__P.e(3109);try{if(url)cellOwners.set(url,shState[key]);}finally{__P.x(__pi)}});
       for(var n in st.wait) {
         var cu=frameURL(st,g,+n,dir,act);
-        st.wait[n].forEach(function(img){
+        st.wait[n].forEach(function(img){var __pi=__P.e(3110);try{
           var request=desired.get(img);
           if(!request||request.st!==st||request.n!==+n)return;
           desired.delete(img);
           origSet.call(img,cu||toWebp(dupMap(request.url)));
-        });
+        }finally{__P.x(__pi)}});
       }
       st.wait=null;
-    };
-    var onMain = function(){
+    }finally{__P.x(__pi)}};
+    var onMain = function(){var __pi=__P.e(3115);try{
     var im = new Image();
-    im.onload = function () {
+    im.onload = function () {var __pi=__P.e(3114);try{
       var cols = g[3], cw = g[4], ch = g[5], sizes = g[7] || null, nCells = 0, c = g[6], k;
       if (c && c.length) { for (k = 0; k < c.length; k++) if (c[k] + 1 > nCells) nCells = c[k] + 1; } else nCells = g[2];
       var left = nCells;
-      for (k = 0; k < nCells; k++) (function (i) {
+      for (k = 0; k < nCells; k++) (function (i) {var __pi=__P.e(3113);try{
         var w = sizes ? sizes[i][0] : cw, h = sizes ? sizes[i][1] : ch;
         var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
         cv.getContext('2d').drawImage(im, (i % cols) * cw, Math.floor(i / cols) * ch, w, h, 0, 0, w, h);
-        cv.toBlob(function (bl) {
+        cv.toBlob(function (bl) {var __pi=__P.e(3112);try{
           st.cells[i] = bl ? URL.createObjectURL(bl) : '';
           cv.width=cv.height=0;
           if (--left === 0) apply(false);
-        }, 'image/png');
-      })(k);
-    };
+        }finally{__P.x(__pi)}}, 'image/png');
+      }finally{__P.x(__pi)}})(k);
+    }finally{__P.x(__pi)}};
     im.onerror = function () { apply(true); };
     try { if (origSet) origSet.call(im, (head || '') + url); else im.src = (head || '') + url; } catch (e) {}
-    };
-    if(!splitInWorker((head || '') + url,g,function(blobs){
+    }finally{__P.x(__pi)}};
+    if(!splitInWorker((head || '') + url,g,function(blobs){var __pi=__P.e(3117);try{
       if(!blobs){onMain();return;}
-      blobs.forEach(function(bl){st.cells.push(URL.createObjectURL(bl));}); apply(false);
-    }))onMain();
+      blobs.forEach(function(bl){var __pi=__P.e(3116);try{st.cells.push(URL.createObjectURL(bl));}finally{__P.x(__pi)}}); apply(false);
+    }finally{__P.x(__pi)}}))onMain();
     return st;
-  };
-  var cellOf = function (g, n) { var c = g[6]; return c && c.length ? c[n - 1] : n - 1; };
-  function frameURL(st,g,n,dir,act) {
+  }finally{__P.x(__pi)}};
+  var cellOf = function (g, n) {var __pi=__P.e(3119);try{ var c = g[6]; return c && c.length ? c[n - 1] : n - 1; }finally{__P.x(__pi)}};
+  function frameURL(st,g,n,dir,act) {var __pi=__P.e(3120);try{
     var cell=st.cells[cellOf(g,n)];
     return cell?cell+'#giran-frame='+encodeURI(dir+'/'+act+'_'+n+'.png'):'';
-  }
+  }finally{__P.x(__pi)}}
   // These particular sprites are painted by assigning a URL to a visible image. The
   // checked atlas already describes every frame, including duplicate cells. Looking up
   // a pose should not decode a second, invisible image for every frame and direction.
-  W.__afkSheetFrameSources = function (first, count) {
+  W.__afkSheetFrameSources = function (first, count) {var __pi=__P.e(3123);try{
     if (!SH || count < 2) return null;
     var absolute = new URL(first, document.baseURI);
     var rel = decodeURIComponent(absolute.pathname), tree = RE_TREE.exec(rel);
@@ -148,19 +148,19 @@
     var group = shGroup(dir, act);
     if (!group || group[2] !== count - 1 || group[6]?.some(cell => cell < 0)) return null;
     var key = dir + '/' + act, firstURL = absolute.href;
-    return Array.from({length:count}, function (_, n) {
+    return Array.from({length:count}, function (_, n) {var __pi=__P.e(3122);try{
       var url = n ? firstURL.replace(/_0\.png(?=[?#]|$)/, '_' + n + '.png') : firstURL;
       if (!n) return {src:url};
       // The regular src setter loads the sheet on first use. If the sheet is pending it
       // displays frame zero, then installs the desired cell only if this pose still owns the image.
-      return Object.defineProperty({}, 'src', {get:function () {
+      return Object.defineProperty({}, 'src', {get:function () {var __pi=__P.e(3121);try{
         var state = canRelease ? shState[key]?.deref() : shState[key];
         return state?.ok ? frameURL(state, group, n, dir, act) || url : url;
-      }});
-    });
-  };
+      }finally{__P.x(__pi)}}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   var RE_SH = /^(.*)_([1-9]\d*)$/;
-  var sheetMap = function (v, img) {
+  var sheetMap = function (v, img) {var __pi=__P.e(3124);try{
     if (!SH || typeof v !== 'string' || v.indexOf('.png') < 0 || (v.indexOf('anim') < 0 && v.indexOf('art-v3') < 0)) return null;
     var q = '', qi = v.search(/[?#]/), u = v; if (qi >= 0) { q = v.slice(qi); u = v.slice(0, qi); }
     if (!/_[1-9]\d*\.png$/.test(u)) return null;
@@ -182,8 +182,8 @@
     }
     var f0 = dir + '/' + mm[1] + '_0.png'; if (enc) f0 = f0.split('/').map(encodeURIComponent).join('/');
     return (enc ? encodeURI(head) : head) + f0 + q;   // 大圖還沒好：先顯示第 0 格
-  };
-  var map = function (v, img) {
+  }finally{__P.x(__pi)}};
+  var map = function (v, img) {var __pi=__P.e(3125);try{
     if(typeof v==='string'&&v.startsWith('blob:')){
       var mark=v.indexOf('#giran-frame='),ref=mark>=0&&cellOwners.get(v.slice(0,mark));
       var owner=ref&&(canRelease?ref.deref():ref);
@@ -192,8 +192,8 @@
     v=sourceURL(v);
     if(img){desired.delete(img);if(img.__giranSheet)img.__giranSheet=null;}
     var s = sheetMap(v, img); if (s !== null) return s; return toWebp(dupMap(v));
-  };
-  var dupMap = function (v) {
+  }finally{__P.x(__pi)}};
+  var dupMap = function (v) {var __pi=__P.e(3126);try{
     if (typeof v !== 'string' || v.length < 12) return v;
     if (v.indexOf('anim') < 0 && v.indexOf('art-v3') < 0) return v;
     if (!/_[1-9]\d*\.png(?:[?#]|$)/.test(v)) return v;   // 只有「第 1 格以後」的幀可能被合併
@@ -212,7 +212,7 @@
     out += '.png'; hits++;
     if (enc) out = out.split('/').map(encodeURIComponent).join('/');
     return (enc ? encodeURI(head) : head) + out + q;
-  };
+  }finally{__P.x(__pi)}};
   // 1) img.src／new Image().src
   var d = null;
   try {
@@ -220,21 +220,21 @@
     if (d && d.set && d.configurable) Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true, enumerable: d.enumerable, get: d.get,
       // ⚡ 11-12 效能：動畫每格都會重設 src；跟現在一模一樣、而且已經載好的就不再設（瀏覽器每設一次都會重跑一次圖片更新流程）
-      set: function (v) { var nv = map(v, this); if(nv===waitForCell)return; if (typeof nv === 'string' && this.complete && this.naturalWidth > 0 && this.getAttribute('src') === nv) return; d.set.call(this, nv); }
+      set: function (v) {var __pi=__P.e(3127);try{ var nv = map(v, this); if(nv===waitForCell)return; if (typeof nv === 'string' && this.complete && this.naturalWidth > 0 && this.getAttribute('src') === nv) return; d.set.call(this, nv); }finally{__P.x(__pi)}}
     });
   } catch (e) {}
   try { origSet = d && d.set ? d.set : null; } catch (e) {}
   // 2) setAttribute('src', …)
   try {
     var oSA = Element.prototype.setAttribute;
-    Element.prototype.setAttribute = function (n, v) {
+    Element.prototype.setAttribute = function (n, v) {var __pi=__P.e(3128);try{
       if ((n === 'src' || n === 'SRC') && this instanceof HTMLImageElement) {v = map(v, this);if(v===waitForCell)return;}
       return oSA.call(this, n, v);
-    };
+    }finally{__P.x(__pi)}};
   } catch (e) {}
   // 3) 保險：<img> 載入失敗而且是被拿掉的那張 → 改指向留下來的那張
   //    WebP 那張載入失敗（對照表漏了的新幀）→ 退回原本的 PNG，只退一次
-  document.addEventListener('error', function (e) {
+  document.addEventListener('error', function (e) {var __pi=__P.e(3129);try{
     var t = e.target; if (!t || t.tagName !== 'IMG') return;
     var s = t.getAttribute('src');
     if (WEBP && typeof s === 'string' && /_[1-9]\d*\.webp(?=[?#]|$)/.test(s) && !t.__afkPngBack) {
@@ -243,13 +243,13 @@
       return;
     }
     var m2 = map(s); if (m2 && m2 !== s) t.src = m2;
-  }, true);
-  W.__afkAnimSheets = { on: !!SH, state: function () {
+  }finally{__P.x(__pi)}}, true);
+  W.__afkAnimSheets = { on: !!SH, state: function () {var __pi=__P.e(3130);try{
     if(!canRelease)return shState;
     var state=Object.create(null);
     for(var key in shState){var entry=shState[key].deref();if(entry)state[key]=entry;}
     return state;
-  } };
+  }finally{__P.x(__pi)}} };
   W.__afkDupSrc = map; W.__afkWebpOn = function () { return WEBP; };
-  W.__afkDupStats = function () { return { folders: F.length, hits: hits }; };
-})();
+  W.__afkDupStats = function () {var __pi=__P.e(3131);try{ return { folders: F.length, hits: hits }; }finally{__P.x(__pi)}};
+}finally{__P.x(__pi)}})();

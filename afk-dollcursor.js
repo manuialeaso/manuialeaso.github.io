@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dollcursor.js — 關閉魔法娃娃的游標變更（融合版固定啟用）
  *
  * 上游行為:裝備 slot:doll 的魔法娃娃時,`applyDollCursor()`(js/02)會做三件事——
@@ -19,14 +19,14 @@
  * 優雅降級:找不到 `applyDollCursor` 就 console.warn 後安靜停用(遊戲照常運作)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6709);try{
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
     id: 'dollcursor', name: '關閉魔法娃娃游標', group: '系統與其他', def: true,
     desc: '裝魔法娃娃時不要把滑鼠游標換成娃娃圖；手機點下去也不會留一顆光點'
   });
   // 讀不到開關中樞 → 當「關閉」(透明放行原版)。這支是拿掉上游功能的,不確定時不要動它。
-  function on() { try { return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled('dollcursor')); } catch (e) { return false; } }
+  function on() {var __pi=__P.e(6706);try{ try { return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled('dollcursor')); } catch (e) { return false; } }finally{__P.x(__pi)}}
 
   if (typeof window.applyDollCursor !== 'function') {
     try { console.warn('[AFK-dollcursor] 找不到 applyDollCursor，關閉娃娃游標停用。'); } catch (e) {}
@@ -36,19 +36,19 @@
 
   var orig = window.applyDollCursor;
 
-  function clearDollCursor() {
+  function clearDollCursor() {var __pi=__P.e(6707);try{
     try {
       if (document.body.style.cursor) document.body.style.cursor = '';
       if (document.body.classList.contains('has-doll-cursor')) document.body.classList.remove('has-doll-cursor');   // 少了這行,CSS 的全頁 cursor:inherit 會留著
       var g = document.getElementById('doll-cursor-glow');
       if (g && g.classList.contains('active')) g.classList.remove('active');                 // 手機上「點一下留一顆光點」的就是它
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  window.applyDollCursor = function () {
+  window.applyDollCursor = function () {var __pi=__P.e(6708);try{
     if (!on()) return orig.apply(this, arguments);
     clearDollCursor();
-  };
+  }finally{__P.x(__pi)}};
   window.applyDollCursor.__afkNoDoll = true;
 
   // 玩家在遊戲中把開關打開再重新整理時,載入角色的 calcStats 會再經過一次包裝版 → 自然就清掉了;
@@ -59,4 +59,4 @@
   }
 
   try { console.log('[AFK-dollcursor] hooks OK'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-history.js — 首頁「⚙ 設定」選單 → 離線掛機歷史紀錄
  *
  * 把「📜 離線掛機紀錄」註冊成首頁設定選單的一項(選單本身由 afk-storage 渲染)。
@@ -18,13 +18,13 @@
  * 掛接:在 index.html 的 </body> 前加一行 <script src="afk-history.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4340);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('history')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(4301);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
+  }finally{__P.x(__pi)}}
 
   var HIST_RE = /^afk_hist_(\d+)$/;
   var CLS_NAME = { knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', dragon: '龍騎士', warrior: '戰士', royal: '王族' };
@@ -36,45 +36,45 @@
   var fState = { exp: true, gold: true, items: true, kills: true, perf: false };   // perf(結算耗時)＝診斷向,預設關,由工具列開關開啟
 
   var PREFS_KEY = 'afk_hist_prefs';
-  function loadPrefs() {
+  function loadPrefs() {var __pi=__P.e(4303);try{
     try {
       var p = JSON.parse(localStorage.getItem(PREFS_KEY));
       if (!p || typeof p !== 'object') return;
       if (typeof p.slotFilter === 'string') slotFilter = p.slotFilter;   // 存檔已無紀錄時 renderToolbar 會自動回退 'all'
       if (p.sortMode === 'slot' || p.sortMode === 'time') sortMode = p.sortMode;
-      if (p.fState && typeof p.fState === 'object') FIELD_DEFS.forEach(function (f) { if (typeof p.fState[f.k] === 'boolean') fState[f.k] = p.fState[f.k]; });
+      if (p.fState && typeof p.fState === 'object') FIELD_DEFS.forEach(function (f) {var __pi=__P.e(4302);try{ if (typeof p.fState[f.k] === 'boolean') fState[f.k] = p.fState[f.k]; }finally{__P.x(__pi)}});
     } catch (e) {}
-  }
-  function savePrefs() {
+  }finally{__P.x(__pi)}}
+  function savePrefs() {var __pi=__P.e(4304);try{
     try { localStorage.setItem(PREFS_KEY, JSON.stringify({ slotFilter: slotFilter, sortMode: sortMode, fState: fState })); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function fmtNum(n) { try { return (n || 0).toLocaleString(); } catch (e) { return '' + (n || 0); } }
+  function esc(s) {var __pi=__P.e(4306);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4305);try{ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
+  function fmtNum(n) {var __pi=__P.e(4307);try{ try { return (n || 0).toLocaleString(); } catch (e) { return '' + (n || 0); } }finally{__P.x(__pi)}}
 
   // epoch ms → 本地時間「M月D日 HH:mm」(玩家裝置在地時間=他離線/登入的當地時刻)
-  function fmtClock(ms) {
+  function fmtClock(ms) {var __pi=__P.e(4308);try{
     var d = new Date(ms);
     if (isNaN(d.getTime())) return '?';
     var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
     return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hh + ':' + mm;
-  }
+  }finally{__P.x(__pi)}}
   // 時長(ms)→「X 時 Y 分」/「X 分」/「X 秒」
-  function fmtDur(ms) {
+  function fmtDur(ms) {var __pi=__P.e(4309);try{
     var totalMin = Math.floor(ms / 60000);
     if (totalMin < 1) return Math.max(1, Math.round(ms / 1000)) + ' 秒';
     var h = Math.floor(totalMin / 60), m = totalMin % 60;
     if (h <= 0) return m + ' 分';
     return h + ' 時' + (m ? ' ' + m + ' 分' : '');
-  }
+  }finally{__P.x(__pi)}}
   // 平均效率(對齊遊戲「經驗/10分、金幣/10分」);分母用「實際結算時間 settledMs」才不會被 24h 上限/陣亡稀釋
-  function per10(val, settledMs) {
+  function per10(val, settledMs) {var __pi=__P.e(4310);try{
     if (!settledMs || settledMs <= 0) return 0;
     return Math.floor(val / (settledMs / 600000));
-  }
+  }finally{__P.x(__pi)}}
 
   // 掃 localStorage 取得「有離線紀錄」的存檔位(由小到大),每個附 records
-  function collectSlots() {
+  function collectSlots() {var __pi=__P.e(4311);try{
     var slots = [];
     for (var k in localStorage) {
       if (!Object.prototype.hasOwnProperty.call(localStorage, k)) continue;
@@ -87,30 +87,30 @@
     }
     slots.sort(function (a, b) { return (+a.slot) - (+b.slot); });
     return slots;
-  }
+  }finally{__P.x(__pi)}}
 
   // 角色摘要(唯讀讀存檔);回 { name, cls(中文) } 或 null
-  function slotInfo(slot) {
+  function slotInfo(slot) {var __pi=__P.e(4312);try{
     var sum = null;
     try { if (typeof slotSummary === 'function') sum = slotSummary(slot); } catch (e) {}
     if (!sum) return null;
     var cls = sum.cls || ''; if (CLS_NAME[cls]) cls = CLS_NAME[cls];
     return { name: sum.name || '未命名', cls: cls, lv: sum.lv || 1 };
-  }
-  function slotHeadHTML(slot, count) {
+  }finally{__P.x(__pi)}}
+  function slotHeadHTML(slot, count) {var __pi=__P.e(4313);try{
     var info = slotInfo(slot);
     var title = info
       ? '存檔 ' + slot + ' · <span class="m-hist-cname">' + esc(info.name) + '</span> <span class="m-hist-cmeta">' + esc(info.cls) + ' Lv.' + info.lv + '</span>'
       : '存檔 ' + slot;
     return '<div class="m-hist-slot-head">' + title + '<span class="m-hist-count">最近 ' + count + ' 筆</span></div>';
-  }
+  }finally{__P.x(__pi)}}
   // 存檔下拉選項的純文字標籤(option 不放 HTML)
-  function slotOptLabel(slot) {
+  function slotOptLabel(slot) {var __pi=__P.e(4314);try{
     var info = slotInfo(slot);
     return info ? ('存檔 ' + slot + ' · ' + info.name + '（' + info.cls + ' Lv.' + info.lv + '）') : ('存檔 ' + slot);
-  }
+  }finally{__P.x(__pi)}}
 
-  function kindBadge(r) {
+  function kindBadge(r) {var __pi=__P.e(4315);try{
     var kind = r.kind;
     if (kind === 'climb') return '<span class="m-hist-badge bg-sky">攀登</span>';
     if (kind === 'oblivion') return '<span class="m-hist-badge bg-teal">遺忘之島</span>';
@@ -121,18 +121,18 @@
       return '<span class="m-hist-badge bg-amber">' + label + '</span>';
     }
     return '';
-  }
+  }finally{__P.x(__pi)}}
 
   // 依時間排序時,卡片內標出這筆是哪個存檔/角色(依存檔分組時已有區塊標題,不需要)
-  function cardSlotTag(slot) {
+  function cardSlotTag(slot) {var __pi=__P.e(4316);try{
     var info = slotInfo(slot);
     var t = info
       ? '存檔 ' + slot + ' · <span class="m-hist-cname">' + esc(info.name) + '</span> <span class="m-hist-cmeta">' + esc(info.cls) + ' Lv.' + info.lv + '</span>'
       : '存檔 ' + slot;
     return '<div class="m-hist-cardslot">' + t + '</div>';
-  }
+  }finally{__P.x(__pi)}}
 
-  function recordCard(r, slotTagHTML) {
+  function recordCard(r, slotTagHTML) {var __pi=__P.e(4319);try{
     var html = '<div class="m-hist-card">';
     if (slotTagHTML) html += slotTagHTML;   // 時間排序模式:標出來自哪個存檔/角色
     // 時間列(永遠顯示)
@@ -176,34 +176,34 @@
     }
     // 道具(依品階上色)
     if (fState.items && r.items && r.items.length) {
-      var its = r.items.map(function (it) {
+      var its = r.items.map(function (it) {var __pi=__P.e(4317);try{
         return '<span class="m-hist-item ' + esc(it.c || 'text-slate-200') + '">' + esc(it.n) + ' ×' + fmtNum(it.cnt) + '</span>';
-      }).join('');
+      }finally{__P.x(__pi)}}).join('');
       html += '<div class="m-hist-row"><span class="m-hist-rowlbl">道具</span><span class="m-hist-rowval">' + its + '</span></div>';
     }
     // 擊殺:顯示一律「多 → 少」(不管儲存順序,先複製再排序、不動原陣列)
     if (fState.kills && r.kills && r.kills.length) {
-      var ks = r.kills.slice().sort(function (a, b) { return b.cnt - a.cnt; }).map(function (k) {
+      var ks = r.kills.slice().sort(function (a, b) { return b.cnt - a.cnt; }).map(function (k) {var __pi=__P.e(4318);try{
         return '<span class="m-hist-kill">' + esc(k.n) + ' ×' + fmtNum(k.cnt) + '</span>';
-      }).join('');
+      }finally{__P.x(__pi)}}).join('');
       html += '<div class="m-hist-row"><span class="m-hist-rowlbl">擊殺</span><span class="m-hist-rowval">' + ks + '</span></div>';
     }
     if (r.keysUsed > 0) html += '<div class="m-hist-keys">🔑 消耗軍王的鑰匙 ' + r.keysUsed + ' 把</div>';
     html += '</div>';
     return html;
-  }
+  }finally{__P.x(__pi)}}
 
   // 工具列:存檔下拉 + 欄位多選 chips。slotFilter / fState 變動時只重畫清單。
-  function renderToolbar() {
+  function renderToolbar() {var __pi=__P.e(4326);try{
     var tb = document.getElementById('m-hist-toolbar');
     if (!tb) return;
     var slots = collectSlots();
     if (slotFilter !== 'all' && !slots.some(function (s) { return s.slot === slotFilter; })) slotFilter = 'all';   // 選的存檔已無紀錄 → 回全部
     var opts = '<option value="all">全部存檔</option>';
-    slots.forEach(function (s) { opts += '<option value="' + s.slot + '">' + esc(slotOptLabel(s.slot)) + '</option>'; });
-    var chips = FIELD_DEFS.map(function (f) {
+    slots.forEach(function (s) {var __pi=__P.e(4320);try{ opts += '<option value="' + s.slot + '">' + esc(slotOptLabel(s.slot)) + '</option>'; }finally{__P.x(__pi)}});
+    var chips = FIELD_DEFS.map(function (f) {var __pi=__P.e(4321);try{
       return '<span class="m-hist-chip' + (fState[f.k] ? ' on' : '') + '" data-field="' + f.k + '">' + f.label + '</span>';
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     tb.innerHTML =
       '<div class="m-hist-tb-row"><span class="m-hist-tb-lbl">存檔</span>' +
         '<select id="m-hist-slot-sel" class="m-hist-sel">' + opts + '</select></div>' +
@@ -216,25 +216,25 @@
         '<div class="m-hist-chips">' + chips + '</div></div>';
     var sel = tb.querySelector('#m-hist-slot-sel');
     sel.value = slotFilter;
-    sel.addEventListener('change', function () { slotFilter = this.value; savePrefs(); renderList(); });
+    sel.addEventListener('change', function () {var __pi=__P.e(4322);try{ slotFilter = this.value; savePrefs(); renderList(); }finally{__P.x(__pi)}});
     var sortSel = tb.querySelector('#m-hist-sort-sel');
     sortSel.value = sortMode;
-    sortSel.addEventListener('change', function () { sortMode = this.value; savePrefs(); renderList(); });
-    tb.querySelectorAll('.m-hist-chip').forEach(function (c) {
-      c.addEventListener('click', function () {
+    sortSel.addEventListener('change', function () {var __pi=__P.e(4323);try{ sortMode = this.value; savePrefs(); renderList(); }finally{__P.x(__pi)}});
+    tb.querySelectorAll('.m-hist-chip').forEach(function (c) {var __pi=__P.e(4325);try{
+      c.addEventListener('click', function () {var __pi=__P.e(4324);try{
         var k = this.getAttribute('data-field');
         fState[k] = !fState[k];
         this.classList.toggle('on', fState[k]);
         savePrefs();
         renderList();
-      });
-    });
-  }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function renderList() {
+  function renderList() {var __pi=__P.e(4332);try{
     var list = document.getElementById('m-hist-list');
     if (!list) return;
-    var slots = collectSlots().filter(function (s) { return slotFilter === 'all' || s.slot === slotFilter; });
+    var slots = collectSlots().filter(function (s) {var __pi=__P.e(4327);try{ return slotFilter === 'all' || s.slot === slotFilter; }finally{__P.x(__pi)}});
     if (!slots.length) {
       list.innerHTML = '<div class="m-hist-none">目前還沒有任何離線掛機紀錄。<br>離線掛機並重新登入結算後,這裡就會逐筆累積(每個角色保留最近 5 筆)。</div>';
       return;
@@ -242,35 +242,35 @@
     if (sortMode === 'time') {
       // 全部攤平,依「登入(結算)時間」新 → 舊排;跨存檔時每張卡標出來自哪個角色(單一存檔篩選時不必標)
       var flat = [];
-      slots.forEach(function (s) { s.recs.forEach(function (r) { flat.push({ slot: s.slot, r: r }); }); });
-      flat.sort(function (a, b) { return (b.r.loginTs || b.r.closeTs || 0) - (a.r.loginTs || a.r.closeTs || 0); });
+      slots.forEach(function (s) {var __pi=__P.e(4328);try{ s.recs.forEach(function (r) { flat.push({ slot: s.slot, r: r }); }); }finally{__P.x(__pi)}});
+      flat.sort(function (a, b) {var __pi=__P.e(4329);try{ return (b.r.loginTs || b.r.closeTs || 0) - (a.r.loginTs || a.r.closeTs || 0); }finally{__P.x(__pi)}});
       var showTag = (slotFilter === 'all');
       var thtml = '';
-      flat.forEach(function (x) { thtml += recordCard(x.r, showTag ? cardSlotTag(x.slot) : ''); });
+      flat.forEach(function (x) {var __pi=__P.e(4330);try{ thtml += recordCard(x.r, showTag ? cardSlotTag(x.slot) : ''); }finally{__P.x(__pi)}});
       list.innerHTML = thtml;
       return;
     }
     var html = '';
-    slots.forEach(function (s) {
+    slots.forEach(function (s) {var __pi=__P.e(4331);try{
       html += '<div class="m-hist-slot">' + slotHeadHTML(s.slot, s.recs.length);
       s.recs.forEach(function (r) { html += recordCard(r); });
       html += '</div>';
-    });
+    }finally{__P.x(__pi)}});
     list.innerHTML = html;
-  }
+  }finally{__P.x(__pi)}}
 
   var _layer = null;
-  function openModal() {
+  function openModal() {var __pi=__P.e(4333);try{
     var m = document.getElementById('m-hist-modal'); if (!m) return;
     renderToolbar();
     renderList();
     m.classList.add('open');
     _layer = window.AFK_UI ? AFK_UI.openLayer(hideModal) : null;
-  }
-  function hideModal() { var m = document.getElementById('m-hist-modal'); if (m) m.classList.remove('open'); _layer = null; }
-  function closeModal() { if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }
+  }finally{__P.x(__pi)}}
+  function hideModal() {var __pi=__P.e(4334);try{ var m = document.getElementById('m-hist-modal'); if (m) m.classList.remove('open'); _layer = null; }finally{__P.x(__pi)}}
+  function closeModal() {var __pi=__P.e(4335);try{ if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }finally{__P.x(__pi)}}
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(4337);try{
     if (document.getElementById('m-hist-modal')) return;
     var modal = document.createElement('div');
     modal.id = 'm-hist-modal';
@@ -287,10 +287,10 @@
       '</div>';
     document.body.appendChild(modal);
     document.getElementById('m-hist-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  }
+    modal.addEventListener('click', function (e) {var __pi=__P.e(4336);try{ if (e.target === modal) closeModal(); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(4338);try{
     if (document.getElementById('m-hist-style')) return;
     var s = document.createElement('style');
     s.id = 'm-hist-style';
@@ -348,9 +348,9 @@
       '.m-hist-keys{margin-top:7px;font-size:12.5px;color:#fcd34d;}'
     ].join('');
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4339);try{
     var menu = document.getElementById('main-menu');
     if (!menu) { console.warn('[AFK-history] 找不到 #main-menu,離線紀錄停用。'); return; }
     loadPrefs();   // 還原上次的顯示偏好(存檔篩選/排序/欄位)
@@ -360,7 +360,7 @@
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '📜 離線掛機紀錄', onClick: openModal });
     console.log('[AFK-history] hooks OK — 離線掛機紀錄已加入首頁設定選單。');
-  }
+  }finally{__P.x(__pi)}}
 
   ready(init);
-})();
+}finally{__P.x(__pi)}})();

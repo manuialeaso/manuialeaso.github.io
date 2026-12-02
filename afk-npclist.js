@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-npclist.js — 村莊 NPC 條列式(比照裝備/背包條列式)
  *
  * 開啟時把村莊畫面的「地圖站位 NPC」(#town-npc-map)換成一行一 NPC 的列表:
@@ -10,7 +10,7 @@
  * 關掉外掛開關 → 完全回原版地圖站位。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6458);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('npclist')) return;   // 🎚️ 外掛開關
     if (typeof window.renderTownNPCMap !== 'function' || !document.getElementById('town-npc-map')) {
         try { console.warn('[AFK-npclist] 缺核心掛點(renderTownNPCMap/#town-npc-map),村莊 NPC 條列式停用。'); } catch (e) {}
@@ -50,13 +50,13 @@
         new MutationObserver(syncTown).observe(townView, {attributes: true, attributeFilter: ['class']});
     }
 
-    function buildList(townId) {
+    function buildList(townId) {var __pi=__P.e(6455);try{
         var map = document.getElementById('town-npc-map'); if (!map) return;
         var host = document.getElementById('afk-npclist');
         if (!host) { host = document.createElement('div'); host.id = 'afk-npclist'; map.insertAdjacentElement('afterend', host); }
         host.innerHTML = '';
         var npcs = (typeof DB !== 'undefined' && DB.towns && DB.towns[townId] && DB.towns[townId].npcs) || [];   // DB 是 let 全域,不在 window 上
-        map.querySelectorAll('.town-npc').forEach(function (el) {
+        map.querySelectorAll('.town-npc').forEach(function (el) {var __pi=__P.e(6454);try{
             var nameEl = el.querySelector('.tn-name'), titleEl = el.querySelector('.tn-title'), bodyImg = el.querySelector('.tn-body');
             var name = nameEl ? nameEl.textContent : '';
             var data = null;
@@ -85,25 +85,25 @@
             row.appendChild(ico); row.appendChild(main);
             row.addEventListener('click', function () { el.click(); });   // 代理原地圖 NPC 的點擊(interactNPC/浮動入口/玩家收購)
             host.appendChild(row);
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
     // 地圖被我們用 display:none 藏起來,但核心的站立動畫(_townNpcAnimTick)只認 .hidden class →
     // 它會對看不見的 NPC 每秒換 8 次 sprite src(8 隻 NPC＝每秒 64 次),停在村莊就一直跑,純浪費電。
     // 不去搶 .hidden(核心開關 NPC 功能視窗時會自己加減),改成清空動畫清單＝畫面凍在第 0 幀。
     // 反正地圖看不見,凍住沒有任何損失;清單圖示也因此每次都是同一幀。
-    function freezeMapAnim() {
+    function freezeMapAnim() {var __pi=__P.e(6456);try{
         if (typeof _townNpcSprites === 'undefined' || !Array.isArray(_townNpcSprites)) return;
         _townNpcSprites.length = 0;
-    }
+    }finally{__P.x(__pi)}}
 
     var _orig = window.renderTownNPCMap;
-    window.renderTownNPCMap = function (townId) {
+    window.renderTownNPCMap = function (townId) {var __pi=__P.e(6457);try{
         var r = _orig.apply(this, arguments);
         try { buildList(townId); } catch (e) {}
         freezeMapAnim();   // 一定要排在 buildList 之後:清單是從地圖那些 .tn-body 鏡射出來的
         return r;
-    };
+    }finally{__P.x(__pi)}};
 
     try { console.log('[AFK-npclist] hooks OK — 村莊 NPC 條列式已啟用(外掛開關可關回地圖站位)。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

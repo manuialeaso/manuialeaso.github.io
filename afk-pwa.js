@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-pwa.js — 把遊戲變成可「安裝成 APP」的 PWA(安裝 UI + 圖桶對帳)
  *
  * 行為（全在首頁 #main-menu 的「⚙ 設定」選單，遊戲中不顯示）：
@@ -31,37 +31,37 @@
  * 掛接：index.html </body> 前 <script src="afk-pwa.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7022);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('pwa')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   var ICON = 'pwa-icon-192.png';
   var reg = null;            // ServiceWorkerRegistration
   var deferredPrompt = null; // 攔下來的 beforeinstallprompt，供安裝連結點擊時用
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(6988);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
-  function isStandalone() {
+  }finally{__P.x(__pi)}}
+  function isStandalone() {var __pi=__P.e(6989);try{
     return (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
             window.matchMedia('(display-mode: fullscreen)').matches)) ||
            window.navigator.standalone === true;
-  }
-  function isIOS() {
+  }finally{__P.x(__pi)}}
+  function isIOS() {var __pi=__P.e(6990);try{
     return /iPad|iPhone|iPod/.test(navigator.userAgent || '') && !window.MSStream;
-  }
+  }finally{__P.x(__pi)}}
   // 真的能跑 PWA/SW 的環境:有 serviceWorker、是安全環境、且 protocol 是 http/https。
-  function pwaCapable() {
+  function pwaCapable() {var __pi=__P.e(6991);try{
     return ('serviceWorker' in navigator) && window.isSecureContext && /^https?:$/.test(location.protocol);
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- <head> 注入：manifest / 圖示 / theme-color（同步會洗掉寫死的，故用 JS 補）-------
-  function injectHead() {
-    function add(tag, attrs) {
+  function injectHead() {var __pi=__P.e(6993);try{
+    function add(tag, attrs) {var __pi=__P.e(6992);try{
       var el = document.createElement(tag);
       for (var k in attrs) el.setAttribute(k, attrs[k]);
       document.head.appendChild(el);
-    }
+    }finally{__P.x(__pi)}}
     // manifest 只在 http(s) 注入:file:// 下瀏覽器抓 manifest 會被 CORS 擋(origin null)、console 噴紅字
     if (/^https?:$/.test(location.protocol) && !document.querySelector('link[rel="manifest"]')) add('link', { rel: 'manifest', href: 'manifest.webmanifest' });
     if (!document.querySelector('link[rel="apple-touch-icon"]')) add('link', { rel: 'apple-touch-icon', href: ICON });
@@ -69,14 +69,14 @@
     if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
     if (!document.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
     if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: '次元奇岩城' });
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 安裝 UI ----------------------------------------------------------
   // 點「安裝」先彈一張說明卡：提醒「日後移除安裝」各瀏覽器對存檔的處理不一定一樣，先匯出存檔再移除較保險。
   function onInstallClick() {
     installNoticeBox(doInstall);
   }
-  function installNoticeBox(onOk) {
+  function installNoticeBox(onOk) {var __pi=__P.e(6996);try{
     var m = document.createElement('div');
     m.id = 'afk-pwa-notice';
     m.setAttribute('role', 'dialog');
@@ -95,14 +95,14 @@
       '<button type="button" id="afk-pwa-ni-ok" style="flex:1;padding:10px;border-radius:8px;border:1px solid #16a34a;background:#15803d;color:#fff;cursor:pointer;">知道了，開始安裝</button>' +
       '</div></div>';
     document.body.appendChild(m);
-    function remove() { if (m.parentNode) m.parentNode.removeChild(m); }
+    function remove() {var __pi=__P.e(6994);try{ if (m.parentNode) m.parentNode.removeChild(m); }finally{__P.x(__pi)}}
     var layer = window.AFK_UI ? AFK_UI.openLayer(remove) : null;   // 手機返回鍵 / ESC 可關
-    function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else remove(); }
+    function close() {var __pi=__P.e(6995);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else remove(); }finally{__P.x(__pi)}}
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
     m.querySelector('#afk-pwa-ni-cancel').addEventListener('click', close);
     m.querySelector('#afk-pwa-ni-ok').addEventListener('click', function () { close(); onOk(); });
-  }
-  function doInstall() {
+  }finally{__P.x(__pi)}}
+  function doInstall() {var __pi=__P.e(6997);try{
     if (deferredPrompt) {
       deferredPrompt.prompt();
       var dp = deferredPrompt;
@@ -114,26 +114,26 @@
       ? 'iPhone / iPad 安裝方式：\n在 Safari 點下方的「分享」鈕 → 往下找「加入主畫面」→ 加入。\n之後從桌面圖示開啟，即可像 App 一樣遊玩。'
       : '安裝方式：\n點瀏覽器右上角「⋮」選單 → 選「安裝應用程式」或「加到主畫面」。\n之後從桌面圖示開啟，即可像 App 一樣遊玩。';
     alert(guide);   // afk-ui 會把 alert 美化成深色卡片
-  }
+  }finally{__P.x(__pi)}}
   // 把「安裝成 APP」註冊成首頁「⚙ 設定」選單的一項(由 afk-storage 渲染)。
   //   visible 於開選單時才求值:未安裝且環境支援 PWA 才出現,裝好後自動消失。
-  function registerInstallSetting() {
+  function registerInstallSetting() {var __pi=__P.e(6999);try{
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({
       label: '📥 安裝成 APP',
-      visible: function () { return pwaCapable() && !isStandalone(); },
+      visible: function () {var __pi=__P.e(6998);try{ return pwaCapable() && !isStandalone(); }finally{__P.x(__pi)}},
       onClick: onInstallClick
     });
-  }
-  function bindInstallEvents() {
-    window.addEventListener('beforeinstallprompt', function (e) {
+  }finally{__P.x(__pi)}}
+  function bindInstallEvents() {var __pi=__P.e(7001);try{
+    window.addEventListener('beforeinstallprompt', function (e) {var __pi=__P.e(7000);try{
       e.preventDefault();
       deferredPrompt = e;
-    });
+    }finally{__P.x(__pi)}});
     window.addEventListener('appinstalled', function () {
       deferredPrompt = null;
     });
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 圖桶對帳(不下載圖,只清作者換過的舊圖,下次 on-demand 抓新版)-----------
   // 抓最新對帳清單(走網路、永遠最新),交給 cb 用。
@@ -143,76 +143,76 @@
   var SIG_KEY = { 'assets-manifest.json': 'afk_recon_sig_img', 'anim-manifest.json': 'afk_recon_sig_anim' };
   var DONE_TYPE = { 'reconcile-done': 'assets-manifest.json', 'reconcile-anim-done': 'anim-manifest.json' };
   var pendingSig = {};
-  function textSig(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return t.length + ':' + (h >>> 0).toString(36); }
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function withJson(url, cb) {
+  function textSig(t) {var __pi=__P.e(7002);try{ var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return t.length + ':' + (h >>> 0).toString(36); }finally{__P.x(__pi)}}
+  function lsGet(k) {var __pi=__P.e(7003);try{ try { return localStorage.getItem(k); } catch (e) { return null; } }finally{__P.x(__pi)}}
+  function lsSet(k, v) {var __pi=__P.e(7004);try{ try { localStorage.setItem(k, v); } catch (e) {} }finally{__P.x(__pi)}}
+  function withJson(url, cb) {var __pi=__P.e(7006);try{
     fetch(url, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.text() : null; })
-      .then(function (text) {
+      .then(function (text) {var __pi=__P.e(7005);try{
         if (!text) return;
         var sig = textSig(text), key = SIG_KEY[url];
         if (key && lsGet(key) === sig) return;           // 跟上次對帳完的清單一樣 → 不必再對
         var data = JSON.parse(text);
         if (data && data.length) { pendingSig[url] = sig; cb(data); }
-      })
+      }finally{__P.x(__pi)}})
       .catch(function () {});
-  }
-  function listenReconcileDone() {
+  }finally{__P.x(__pi)}}
+  function listenReconcileDone() {var __pi=__P.e(7008);try{
     try {
-      navigator.serviceWorker.addEventListener('message', function (e) {
+      navigator.serviceWorker.addEventListener('message', function (e) {var __pi=__P.e(7007);try{
         var d = e.data || {}, url = DONE_TYPE[d.type];
         if (!url || d.skipped || !pendingSig[url]) return;   // SW 有略過（例如記錄寫不進去）就不記，下次再對
         lsSet(SIG_KEY[url], pendingSig[url]); delete pendingSig[url];
-      });
+      }finally{__P.x(__pi)}});
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   // 首次安裝尚未接管(無 controller)→ 等接管後再把 fn 跑起來。
-  function whenController(fn) {
+  function whenController(fn) {var __pi=__P.e(7010);try{
     var ctrl = navigator.serviceWorker.controller;
     if (ctrl) { fn(ctrl); return; }
-    navigator.serviceWorker.addEventListener('controllerchange', function once() {
+    navigator.serviceWorker.addEventListener('controllerchange', function once() {var __pi=__P.e(7009);try{
       navigator.serviceWorker.removeEventListener('controllerchange', once);
       whenController(fn);
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 每次載入把最新 assets-manifest 送給 SW reconcile:只清掉 sha 對不上的舊圖(作者換一張只清那一張,
   //   下次用到才 on-demand 抓新版),不下載整包。
-  function reconcileImages() {
-    whenController(function (ctrl) {
-      withJson('assets-manifest.json', function (manifest) {
+  function reconcileImages() {var __pi=__P.e(7013);try{
+    whenController(function (ctrl) {var __pi=__P.e(7012);try{
+      withJson('assets-manifest.json', function (manifest) {var __pi=__P.e(7011);try{
         ctrl.postMessage({ type: 'reconcile-images', manifest: manifest });
-      });
-    });
-  }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 怪物動畫幀「一怪一雜湊」對帳:anim/ 幀太多不進 assets-manifest,改用 anim-manifest.json(每個怪資料夾一個合併 sha),
   //   送給 SW 逐「怪」比對——某怪的幀被作者換過 → 該怪快取整包清掉、下次看到時 on-demand 抓新版。不下載整包。
-  function reconcileAnim() {
-    whenController(function (ctrl) {
-      withJson('anim-manifest.json', function (folders) {
+  function reconcileAnim() {var __pi=__P.e(7016);try{
+    whenController(function (ctrl) {var __pi=__P.e(7015);try{
+      withJson('anim-manifest.json', function (folders) {var __pi=__P.e(7014);try{
         ctrl.postMessage({ type: 'reconcile-anim', folders: folders });
-      });
-    });
-  }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 程式桶對帳:程式桶桶名固定不隨版本換(檔案以 ?v= 定址,換版即換 URL、快取續用),代價是
   //   「舊 ?v= 的 js/css」會殘留在桶裡 → 把「本頁實際引用的 js/css URL 清單」送給 SW,清掉不在清單上的殘留。
   //   清單從 DOM 收集(script[src] + link[rel=stylesheet]),永遠跟當下載入的 index.html 一致,零手動維護。
-  function reconcileCode() {
+  function reconcileCode() {var __pi=__P.e(7018);try{
     // The fusion entry lists both modes' runtime dependencies. The fixed entry omits the map renderer.
     if (document.documentElement.dataset.playMode === 'dimension') return;
-    whenController(function (ctrl) {
+    whenController(function (ctrl) {var __pi=__P.e(7017);try{
       var keep = [];
       var scripts = document.querySelectorAll('script[src]');
       for (var i = 0; i < scripts.length; i++) keep.push(scripts[i].src);
       var links = document.querySelectorAll('link[rel="stylesheet"][href]');
       for (var j = 0; j < links.length; j++) keep.push(links[j].href);
       if (keep.length) ctrl.postMessage({ type: 'reconcile-code', keep: keep });
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // ----- SW 觀察:nudge 重抓 sw.js 比對 + 圖桶對帳(更新接管交給瀏覽器,本檔不主導)-----------
-  function watchUpdates() {
-    navigator.serviceWorker.ready.then(function (r) {
+  function watchUpdates() {var __pi=__P.e(7020);try{
+    navigator.serviceWorker.ready.then(function (r) {var __pi=__P.e(7019);try{
       reg = r;
       listenReconcileDone();
       // 載入時 nudge 瀏覽器重抓 sw.js 比對。更新接管走瀏覽器標準流程即可(導覽已 network-first,
@@ -221,10 +221,10 @@
       reconcileImages();   // 每次載入:清掉作者換過的舊圖(下次用到才 on-demand 抓新版)
       reconcileAnim();     // 同上,但針對怪物動畫幀(逐「怪」對帳,見 reconcileAnim)
       reconcileCode();     // 程式桶:清掉換版後殘留的舊 ?v= js/css(桶名固定不倒桶,見 sw.js reconcileCode)
-    }).catch(function () {});
-  }
+    }finally{__P.x(__pi)}}).catch(function () {});
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(7021);try{
     injectHead();
     registerInstallSetting();
     bindInstallEvents();
@@ -232,7 +232,7 @@
       watchUpdates();
     }
     console.log('[AFK-pwa] hooks OK — PWA 安裝/圖桶對帳已就緒(不預抓,圖片用到才抓)。');
-  }
+  }finally{__P.x(__pi)}}
 
   ready(init);
-})();
+}finally{__P.x(__pi)}})();

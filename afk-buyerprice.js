@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-buyerprice.js — 收購 NPC 新規則（玩家 2026-10-20 指定）
  *
  * 玩家 2026-10-24：收購 NPC 一律在「1～原定價」之間亂數出價；賣給商人（含自動賣出、一鍵賣出）才是固定價。
@@ -22,7 +22,7 @@
  *   已在場的叫賣者不變。隨機數用核心的種子亂數（helpers.rand），多開分頁結果一致。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3540);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('buyerprice')) return;
 
@@ -33,45 +33,45 @@
   var CARD_REWARD = { p: 100, s: 500, g: 1000 };
   var RELIC_TOP = 500;   // 遺物 +0 的商人收購價（afk-relicsell：+0＝500、每 +1 多 100）
 
-  var D = function (id) { return (typeof DB !== 'undefined' && DB.items) ? DB.items[id] : null; };
+  var D = function (id) {var __pi=__P.e(3522);try{ return (typeof DB !== 'undefined' && DB.items) ? DB.items[id] : null; }finally{__P.x(__pi)}};
   var isCard = function (d) { return !!(d && d.eff === 'card'); };
-  var bookTier = function (d) {
+  var bookTier = function (d) {var __pi=__P.e(3523);try{
     if (!d || d.type !== 'skillbk' || !d.sk || typeof DB === 'undefined' || !DB.skills || !DB.skills[d.sk]) return 0;
     return Math.floor(Number(DB.skills[d.sk].tier) || 0);
-  };
-  var capOf = function (d) { try { return enhanceCap(d); } catch (e) { return 10; } };
+  }finally{__P.x(__pi)}};
+  var capOf = function (d) {var __pi=__P.e(3524);try{ try { return enhanceCap(d); } catch (e) { return 10; } }finally{__P.x(__pi)}};
 
   // 規則本身（也給測試／小百科用）
-  function goldPriceFor(d, en, safe) {
+  function goldPriceFor(d, en, safe) {var __pi=__P.e(3525);try{
     en = Math.max(0, Math.floor(Number(en) || 0));
     if (en < safe) return GOLD_LOW;
     return GOLD_SAFE + (en - safe) * GOLD_STEP;
-  }
-  function diamondEquipReward(en) { return 100 + Math.max(0, en - 10) * 10; }
+  }finally{__P.x(__pi)}}
+  function diamondEquipReward(en) {var __pi=__P.e(3526);try{ return 100 + Math.max(0, en - 10) * 10; }finally{__P.x(__pi)}}
 
   // 實際掉得到的物品（避免收根本拿不到的東西）
   var _obtainable = null;
-  function obtainable() {
+  function obtainable() {var __pi=__P.e(3531);try{
     if (_obtainable) return _obtainable;
     var set = new Set();
-    var add = function (tbl) { if (!tbl) return; Object.keys(tbl).forEach(function (k) { (tbl[k] || []).forEach(function (e) { var id = Array.isArray(e) ? e[0] : e; if (id) set.add(id); }); }); };
+    var add = function (tbl) {var __pi=__P.e(3529);try{ if (!tbl) return; Object.keys(tbl).forEach(function (k) {var __pi=__P.e(3528);try{ (tbl[k] || []).forEach(function (e) {var __pi=__P.e(3527);try{ var id = Array.isArray(e) ? e[0] : e; if (id) set.add(id); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
     try { add(MOB_DROPS); } catch (e) {}
     try { add(DARK_WEAPON_DROPS); } catch (e) {}
     try { add(DARK_CRYSTAL_DROPS); } catch (e) {}
     try { add(DRAGON_DROPS); } catch (e) {}
     try { add(WARRIOR_DROPS); } catch (e) {}
     try { add(MEM_DROPS); } catch (e) {}
-    Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && Number(d.gachaWeight) > 0) set.add(id); });
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(3530);try{ var d = DB.items[id]; if (d && Number(d.gachaWeight) > 0) set.add(id); }finally{__P.x(__pi)}});
     _obtainable = set;
     return set;
-  }
+  }finally{__P.x(__pi)}}
 
   var pools = null;
-  function buildPools(h) {
+  function buildPools(h) {var __pi=__P.e(3533);try{
     if (pools) return pools;
     var ob = obtainable();
     var gold = [], book = [], equip = [], relic = [], card = { p: [], s: [], g: [] };
-    Object.keys(DB.items).forEach(function (id) {
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(3532);try{
       var d = DB.items[id];
       if (d && d.n && d.relic && !d.gmOnly && id.indexOf('~') < 0 && !d.isArrow && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0 && ob.has(id)) { relic.push(id); return; }
       if (!d || !d.n || d.relic) return;
@@ -81,28 +81,28 @@
       if (bt >= 8) { if (ob.has(id)) book.push(id); return; }
       if (w >= 1 && w <= 80) gold.push(id);
       if (h.isEnhanceable(d) && capOf(d) >= 10 && w >= 1 && w <= 80) equip.push(id);
-    });
+    }finally{__P.x(__pi)}});
     pools = { gold: gold, book: book, equip: equip, card: card, relic: relic };
     return pools;
-  }
+  }finally{__P.x(__pi)}}
 
-  function inBlock(list) {
+  function inBlock(list) {var __pi=__P.e(3534);try{
     var R = window.AFK_ROTATION;
     if (!R) return list;
     var b = R.block();
     var sub = list.filter(function (id) { return R.bucketOf(id) === b; });
     return sub.length ? sub : list;
-  }
-  function pickWeighted(list, rnd) {
+  }finally{__P.x(__pi)}}
+  function pickWeighted(list, rnd) {var __pi=__P.e(3535);try{
     var tot = 0, i;
     for (i = 0; i < list.length; i++) tot += Math.max(1, Number(D(list[i]).gachaWeight) || 1);
     var r = rnd * tot;
     for (i = 0; i < list.length; i++) { r -= Math.max(1, Number(D(list[i]).gachaWeight) || 1); if (r < 0) return list[i]; }
     return list[list.length - 1];
-  }
-  function pickUniform(list, rnd) { return list[Math.min(list.length - 1, Math.floor(rnd * list.length))]; }
+  }finally{__P.x(__pi)}}
+  function pickUniform(list, rnd) {var __pi=__P.e(3536);try{ return list[Math.min(list.length - 1, Math.floor(rnd * list.length))]; }finally{__P.x(__pi)}}
 
-  function makeGold(b, h) {
+  function makeGold(b, h) {var __pi=__P.e(3537);try{
     var p = buildPools(h);
     var id = pickWeighted(inBlock(p.gold), h.rand('afk-bp-gold-item'));
     if (!id) return false;
@@ -121,9 +121,9 @@
     }
     delete b.reward;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
-  function makeDiamond(b, h) {
+  function makeDiamond(b, h) {var __pi=__P.e(3538);try{
     var p = buildPools(h);
     var roll = h.rand('afk-bp-dia-kind');
     var kind = roll < 0.30 ? 'book' : roll < 0.60 ? 'equip' : roll < 0.85 ? 'card' : 'relic';
@@ -164,15 +164,15 @@
     b.weight = Math.max(1, Math.min(10, Math.floor(Number(d.gachaWeight) || 10)));
     delete b.price;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
-  window.__afkWandererMake = function (b, h) {
+  window.__afkWandererMake = function (b, h) {var __pi=__P.e(3539);try{
     if (!b || !h || typeof DB === 'undefined' || !DB.items) return;
     var ok = b.currency === 'gold' ? makeGold(b, h) : makeDiamond(b, h);
     if (!ok) return;   // 池子空了 → 保留原版內容
     b.expiresAt = (Number(b.spawnedAt) || Date.now()) + LIFE_MS;
-  };
+  }finally{__P.x(__pi)}};
 
   window.__afkBuyerPrice = { RELIC_TOP: RELIC_TOP, CARD_REWARD: CARD_REWARD, goldPriceFor: goldPriceFor, diamondEquipReward: diamondEquipReward, pools: function () { return pools; } };
   console.log('[AFK-buyerprice] 已啟用：收購 NPC 新定價（1～原定價亂數；+10／8 級書／卡片／遺物收龍鑽、每小時換一輪）');
-})();
+}finally{__P.x(__pi)}})();

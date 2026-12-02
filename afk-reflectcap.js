@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-reflectcap.js — 血壁空間（反彈）減弱（玩家 2026-11-03 核准上線；開關 reflectcap，預設開；經典模式不套用）
  *
  * 核心 reflectWallOnDamage（js/04:1801）：怪物張開血壁空間（吉爾塔斯的反擊屏障、夢域鏡王登場的 1 秒反彈、四龍的龍鱗反射…）時，
@@ -12,23 +12,23 @@
  *   這一下不反彈時，暫時拿掉怪物的 _reflectWall 再呼叫原函式（反擊屏障等其他判定照跑），呼叫完放回去。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13485);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'reflectcap', name: '血壁空間減弱', group: '遊戲玩法', seal: true,
     desc: '怪物反彈的傷害 −30%；同一隻怪每秒最多反彈 5 次；每個角色每秒被反彈的總量最多是自己最大 HP 的 20%' });
   var CFG = { mult: 0.7, perSec: 5, hpCap: 0.20 };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var on = function () { var p = P(); return !!(p && !p.classicMode && !W.__afkTestNoReflectCap && (!T || T.enabled('reflectcap'))); };   // __afkTestNoReflectCap：只給測試用（量反彈精確數字的測試）
-  var sec = function () { return Math.floor(((typeof state !== 'undefined' && state && state.ticks) || 0) / 10); };
+  var P = function () {var __pi=__P.e(13480);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var on = function () {var __pi=__P.e(13481);try{ var p = P(); return !!(p && !p.classicMode && !W.__afkTestNoReflectCap && (!T || T.enabled('reflectcap'))); }finally{__P.x(__pi)}};   // __afkTestNoReflectCap：只給測試用（量反彈精確數字的測試）
+  var sec = function () {var __pi=__P.e(13482);try{ return Math.floor(((typeof state !== 'undefined' && state && state.ticks) || 0) / 10); }finally{__P.x(__pi)}};
   var taken = new WeakMap();   // 角色 → { s: 秒, sum: 這一秒已反彈 }
-  var matches = function (rw, kind) {
+  var matches = function (rw, kind) {var __pi=__P.e(13483);try{
     if (!rw || rw.block) return false;
     var k = rw.kind === 'all' ? kind : rw.kind;
     return k === kind || (k === 'phys' && (kind === 'melee' || kind === 'ranged'));
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.reflectWallOnDamage !== 'function') { try { console.warn('[AFK-reflectcap] 找不到 reflectWallOnDamage，未啟用'); } catch (e) {} return; }
   var o = W.reflectWallOnDamage;
-  W.reflectWallOnDamage = function (mob, dmg, kind, ally) {
+  W.reflectWallOnDamage = function (mob, dmg, kind, ally) {var __pi=__P.e(13484);try{
     var plan = null;   // null＝照原本；{ v }＝改成反彈 v；{ skip }＝這一下不反彈
     try {
       var rw = mob && mob._reflectWall, t = (typeof state !== 'undefined' && state) ? state.ticks : 0;
@@ -46,7 +46,7 @@
     if (plan.v) return o.call(this, mob, plan.v, kind, ally);
     mob._reflectWall = null;
     try { return o.call(this, mob, dmg, kind, ally); } finally { if (!mob._reflectWall) mob._reflectWall = plan.skip; }
-  };
+  }finally{__P.x(__pi)}};
   try { (0, eval)('reflectWallOnDamage = window.reflectWallOnDamage'); } catch (e) {}
   W.__afkReflectCap = { CFG: CFG, on: on };
-})();
+}finally{__P.x(__pi)}})();

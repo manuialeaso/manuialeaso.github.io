@@ -1,4 +1,4 @@
-// ===== Account clan system =====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== Account clan system =====
 // Clan level is shared by all modes. Clan membership, leader and castle are
 // separated between normal/classic mode, while contribution belongs to a role.
 const CLAN_STATE_KEY = 'fb5_clan_state_v1';
@@ -130,7 +130,7 @@ let _npcClanWarCache = {
 };
 let _clanPanelView = 'home';
 
-function _clanDefaultState() {
+function _clanDefaultState() {var __pi=__P.e(2529);try{
     return {
         v:2,
         xp:0,
@@ -139,13 +139,13 @@ function _clanDefaultState() {
         npcWorlds:{ normal:null, classic:null },
         updatedAt:Date.now()
     };
-}
+}finally{__P.x(__pi)}}
 
-function clanModeKey(p) {
+function clanModeKey(p) {var __pi=__P.e(2530);try{
     return p && p.classicMode ? 'classic' : 'normal';
-}
+}finally{__P.x(__pi)}}
 
-function clanRoleId(p) {
+function clanRoleId(p) {var __pi=__P.e(2531);try{
     if (!p || !p.cls) return '';
     if (p.enSeed) return String(p.enSeed).slice(0, 96);
     let src = [p.name || '', p.cls || '', p.avatar || '', p.classicMode ? 'classic' : 'normal'].join('|');
@@ -153,9 +153,9 @@ function clanRoleId(p) {
     let h = 2166136261;
     for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
     return 'legacy_' + (h >>> 0).toString(36);
-}
+}finally{__P.x(__pi)}}
 
-function _clanNormalizeMode(raw) {
+function _clanNormalizeMode(raw) {var __pi=__P.e(2532);try{
     if (!raw || typeof raw !== 'object') return null;
     let name = String(raw.name || '').trim().slice(0, 20);
     let leaderId = String(raw.leaderId || '').slice(0, 96);
@@ -178,19 +178,19 @@ function _clanNormalizeMode(raw) {
         castle:castle,
         guards:guards
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNamePool() {
+function _npcClanNamePool() {var __pi=__P.e(2534);try{
     if (_npcClanNamePoolCache) return _npcClanNamePoolCache.slice();
     let names = NPC_CLAN_NAME_CURATED.slice();
-    NPC_CLAN_NAME_STEMS.forEach(stem => {
+    NPC_CLAN_NAME_STEMS.forEach(stem => {var __pi=__P.e(2533);try{
         NPC_CLAN_NAME_FORMS.forEach(form => names.push(stem + form));
-    });
+    }finally{__P.x(__pi)}});
     _npcClanNamePoolCache = Array.from(new Set(names.map(n => String(n || '').trim()).filter(n => n && n.length <= 20)));
     return _npcClanNamePoolCache.slice();
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNameParts(name) {
+function _npcClanNameParts(name) {var __pi=__P.e(2535);try{
     name = String(name || '');
     if (_npcClanNamePartsCache[name]) return _npcClanNamePartsCache[name];
     let parts = {
@@ -199,20 +199,20 @@ function _npcClanNameParts(name) {
     };
     _npcClanNamePartsCache[name] = parts;
     return parts;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNameUsage(world, ignoreClanId) {
+function _npcClanNameUsage(world, ignoreClanId) {var __pi=__P.e(2537);try{
     let stems = Object.create(null), forms = Object.create(null);
-    (world && Array.isArray(world.clans) ? world.clans : []).forEach(clan => {
+    (world && Array.isArray(world.clans) ? world.clans : []).forEach(clan => {var __pi=__P.e(2536);try{
         if (!clan || clan.id === ignoreClanId) return;
         let parts = _npcClanNameParts(clan.name);
         if (parts.stem) stems[parts.stem] = (stems[parts.stem] || 0) + 1;
         if (parts.form) forms[parts.form] = (forms[parts.form] || 0) + 1;
-    });
+    }finally{__P.x(__pi)}});
     return { stems:stems, forms:forms };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanPickDiverseName(world, ignoreClanId, avoidName) {
+function _npcClanPickDiverseName(world, ignoreClanId, avoidName) {var __pi=__P.e(2539);try{
     let used = new Set((world && Array.isArray(world.clans) ? world.clans : [])
         .filter(clan => clan && clan.id !== ignoreClanId)
         .map(clan => clan.name));
@@ -222,7 +222,7 @@ function _npcClanPickDiverseName(world, ignoreClanId, avoidName) {
 
     let usage = _npcClanNameUsage(world, ignoreClanId);
     let best = [], bestScore = Infinity;
-    available.forEach(name => {
+    available.forEach(name => {var __pi=__P.e(2538);try{
         let parts = _npcClanNameParts(name);
         let score = (parts.stem ? (usage.stems[parts.stem] || 0) : 0) +
             (parts.form ? (usage.forms[parts.form] || 0) : 0);
@@ -232,11 +232,11 @@ function _npcClanPickDiverseName(world, ignoreClanId, avoidName) {
         } else if (score === bestScore) {
             best.push(name);
         }
-    });
+    }finally{__P.x(__pi)}});
     return _npcClanPick(best);
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanDefaultWorld() {
+function _npcClanDefaultWorld() {var __pi=__P.e(2540);try{
     let now = Date.now();
     return {
         v:2,
@@ -247,9 +247,9 @@ function _npcClanDefaultWorld() {
         lastHateDecayAt:now,
         createdAt:now
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNormalizeLeader(raw) {
+function _npcClanNormalizeLeader(raw) {var __pi=__P.e(2541);try{
     if (!raw || typeof raw !== 'object') return null;
     let name = String(raw.n || '').trim().slice(0, 24);
     if (!name) return null;
@@ -260,9 +260,9 @@ function _npcClanNormalizeLeader(raw) {
         alignmentValue:typeof pvpClampAlignment === 'function' ? pvpClampAlignment(raw.alignmentValue) : Math.max(-32767, Math.min(32767, Math.round(Number(raw.alignmentValue) || 0))),
         levelOffset:Math.max(-10, Math.min(10, Math.round(Number(raw.levelOffset) || 0)))
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNormalizeEntry(raw, legacyCombinedWar) {
+function _npcClanNormalizeEntry(raw, legacyCombinedWar) {var __pi=__P.e(2542);try{
     if (!raw || typeof raw !== 'object') return null;
     let id = String(raw.id || '').slice(0, 64);
     let name = String(raw.name || '').trim().slice(0, 20);
@@ -298,9 +298,9 @@ function _npcClanNormalizeEntry(raw, legacyCombinedWar) {
         leader:_npcClanNormalizeLeader(raw.leader),
         createdAt:Math.max(0, Math.floor(Number(raw.createdAt) || 0))
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNormalizeMembership(raw) {
+function _npcClanNormalizeMembership(raw) {var __pi=__P.e(2543);try{
     if (!raw || typeof raw !== 'object') return null;
     let clanId = raw.clanId == null ? null : String(raw.clanId).slice(0, 64);
     let avatar = (typeof TROLL_CLASS_BY_AVATAR !== 'undefined' && TROLL_CLASS_BY_AVATAR[raw.avatar]) ? raw.avatar : '男戰士';
@@ -312,41 +312,41 @@ function _npcClanNormalizeMembership(raw) {
         levelOffset:Math.max(-10, Math.min(10, Math.round(Number(raw.levelOffset) || 0))),
         assignedAt:Math.max(0, Math.floor(Number(raw.assignedAt) || 0))
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNormalizeWorld(raw) {
+function _npcClanNormalizeWorld(raw) {var __pi=__P.e(2546);try{
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     let out = _npcClanDefaultWorld();
     let legacyCombinedWar = Math.max(1, Math.floor(Number(raw.v) || 1)) < 2;
     out.clans = (Array.isArray(raw.clans) ? raw.clans : []).map(clan => _npcClanNormalizeEntry(clan, legacyCombinedWar)).filter(Boolean).slice(0, NPC_CLAN_WORLD_COUNT);
     let validIds = new Set(out.clans.map(c => c.id));
     if (raw.memberships && typeof raw.memberships === 'object' && !Array.isArray(raw.memberships)) {
-        Object.keys(raw.memberships).slice(0, 10000).forEach(name => {
+        Object.keys(raw.memberships).slice(0, 10000).forEach(name => {var __pi=__P.e(2544);try{
             let rec = _npcClanNormalizeMembership(raw.memberships[name]);
             if (!rec || (rec.clanId && !validIds.has(rec.clanId))) return;
             out.memberships[String(name).slice(0, 24)] = rec;
-        });
+        }finally{__P.x(__pi)}});
     }
     out.castleOwners = { kent:null, windwood:null, heine:null };
-    Object.keys(out.castleOwners).forEach(city => {
+    Object.keys(out.castleOwners).forEach(city => {var __pi=__P.e(2545);try{
         let id = raw.castleOwners && raw.castleOwners[city] != null ? String(raw.castleOwners[city]).slice(0, 64) : null;
         out.castleOwners[city] = id && validIds.has(id) ? id : null;
-    });
+    }finally{__P.x(__pi)}});
     out.retiredNames = Array.from(new Set((Array.isArray(raw.retiredNames) ? raw.retiredNames : [])
         .map(n => String(n || '').trim().slice(0, 20)).filter(Boolean))).slice(-500);
     out.lastHateDecayAt = Math.max(0, Math.floor(Number(raw.lastHateDecayAt) || Date.now()));
     out.createdAt = Math.max(0, Math.floor(Number(raw.createdAt) || Date.now()));
     return out;
-}
+}finally{__P.x(__pi)}}
 
-function _clanNormalizeState(raw) {
+function _clanNormalizeState(raw) {var __pi=__P.e(2548);try{
     let out = _clanDefaultState();
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
     out.xp = Math.max(0, Math.min(1000000000000, Math.floor(Number(raw.xp) || 0)));
     out.modes.normal = _clanNormalizeMode(raw.modes && raw.modes.normal);
     out.modes.classic = _clanNormalizeMode(raw.modes && raw.modes.classic);
     if (raw.members && typeof raw.members === 'object' && !Array.isArray(raw.members)) {
-        Object.keys(raw.members).slice(0, 128).forEach(id => {
+        Object.keys(raw.members).slice(0, 128).forEach(id => {var __pi=__P.e(2547);try{
             let m = raw.members[id];
             if (!m || typeof m !== 'object') return;
             let buffAt = Math.max(0, Math.floor(Number(m.buffAt) || 0));
@@ -356,15 +356,15 @@ function _clanNormalizeState(raw) {
                 buffOn:!!m.buffOn && buffAt > 0,
                 buffAt:buffAt
             };
-        });
+        }finally{__P.x(__pi)}});
     }
     out.npcWorlds.normal = _npcClanNormalizeWorld(raw.npcWorlds && raw.npcWorlds.normal);
     out.npcWorlds.classic = _npcClanNormalizeWorld(raw.npcWorlds && raw.npcWorlds.classic);
     out.updatedAt = Math.max(0, Math.floor(Number(raw.updatedAt) || Date.now()));
     return out;
-}
+}finally{__P.x(__pi)}}
 
-function _clanReadStateResult() {
+function _clanReadStateResult() {var __pi=__P.e(2549);try{
     try {
         let raw = (typeof _lzGet === 'function') ? _lzGet(CLAN_STATE_KEY) : localStorage.getItem(CLAN_STATE_KEY);
         if (raw == null || raw === '') return { ok:true, state:_clanDefaultState() };
@@ -378,14 +378,14 @@ function _clanReadStateResult() {
     } catch (e) {
         return { ok:false, error:'血盟資料無法讀取。' };
     }
-}
+}finally{__P.x(__pi)}}
 
-function _clanReadState() {
+function _clanReadState() {var __pi=__P.e(2550);try{
     let result = _clanReadStateResult();
     return result.ok ? result.state : null;
-}
+}finally{__P.x(__pi)}}
 
-function _clanWriteState(st) {
+function _clanWriteState(st) {var __pi=__P.e(2552);try{
     try {
         st.v = 2;
         st.updatedAt = Date.now();
@@ -400,34 +400,34 @@ function _clanWriteState(st) {
         }
         if (ok) {
             let now = Date.now();
-            ['normal', 'classic'].forEach(mode => {
+            ['normal', 'classic'].forEach(mode => {var __pi=__P.e(2551);try{
                 let world = clean.npcWorlds[mode];
                 _npcClanWarCache[mode] = _npcClanConflictSnapshot(world, now);
-            });
+            }finally{__P.x(__pi)}});
         }
         return ok;
     } catch (e) {
         return false;
     }
-}
+}finally{__P.x(__pi)}}
 
-function _clanStorageGet(key) {
+function _clanStorageGet(key) {var __pi=__P.e(2553);try{
     if (typeof _lsGet === 'function') return _lsGet(key);
     return localStorage.getItem(key);
-}
+}finally{__P.x(__pi)}}
 
-function _clanStorageSet(key, value) {
+function _clanStorageSet(key, value) {var __pi=__P.e(2554);try{
     if (typeof _lsSet === 'function') return !!_lsSet(key, value);
     localStorage.setItem(key, value);
     return true;
-}
+}finally{__P.x(__pi)}}
 
-function _clanStorageRemove(key) {
+function _clanStorageRemove(key) {var __pi=__P.e(2555);try{
     if (typeof _lsRemove === 'function') _lsRemove(key);
     else localStorage.removeItem(key);
-}
+}finally{__P.x(__pi)}}
 
-function _clanWithLock(mutator) {
+function _clanWithLock(mutator) {var __pi=__P.e(2556);try{
     let now = Date.now();
     let token = Math.random().toString(36).slice(2) + now.toString(36);
     let stamp = token + '|' + now;
@@ -453,26 +453,26 @@ function _clanWithLock(mutator) {
     } finally {
         try { if (_clanStorageGet(CLAN_LOCK_KEY) === stamp) _clanStorageRemove(CLAN_LOCK_KEY); } catch (e) {}
     }
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanPick(list) {
+function _npcClanPick(list) {var __pi=__P.e(2557);try{
     return list && list.length ? list[Math.floor(Math.random() * list.length)] : null;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanShuffle(list) {
+function _npcClanShuffle(list) {var __pi=__P.e(2558);try{
     list = (list || []).slice();
     for (let i = list.length - 1; i > 0; i--) {
         let j = Math.floor(Math.random() * (i + 1));
         let tmp = list[i]; list[i] = list[j]; list[j] = tmp;
     }
     return list;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNewId(mode) {
+function _npcClanNewId(mode) {var __pi=__P.e(2559);try{
     return 'npc_' + mode + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNewLeader(world) {
+function _npcClanNewLeader(world) {var __pi=__P.e(2560);try{
     let used = new Set(Object.keys(world.memberships || {}));
     let name = '';
     for (let tries = 0; tries < 100; tries++) {
@@ -486,9 +486,9 @@ function _npcClanNewLeader(world) {
         alignmentValue:typeof pvpRandomAlignment === 'function' ? pvpRandomAlignment() : Math.floor(Math.random() * 65535) - 32767,
         levelOffset:typeof pvpRandomLevelOffset === 'function' ? pvpRandomLevelOffset() : Math.floor(Math.random() * 21) - 10
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanCreateOne(world, mode) {
+function _npcClanCreateOne(world, mode) {var __pi=__P.e(2561);try{
     let name = _npcClanPickDiverseName(world, null, '');
     if (!name) {
         world.retiredNames = [];
@@ -521,13 +521,13 @@ function _npcClanCreateOne(world, mode) {
         assignedAt:Date.now()
     };
     return clan;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanDiversifyNames(world) {
+function _npcClanDiversifyNames(world) {var __pi=__P.e(2563);try{
     if (!world || !Array.isArray(world.clans)) return false;
     let changed = false;
     let prior = { clans:[] };
-    world.clans.forEach(clan => {
+    world.clans.forEach(clan => {var __pi=__P.e(2562);try{
         if (!clan || !clan.name) return;
         let parts = _npcClanNameParts(clan.name);
         let usage = _npcClanNameUsage(prior, null);
@@ -543,11 +543,11 @@ function _npcClanDiversifyNames(world) {
             }
         }
         prior.clans.push(clan);
-    });
+    }finally{__P.x(__pi)}});
     return changed;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanNamesNeedDiversify(world) {
+function _npcClanNamesNeedDiversify(world) {var __pi=__P.e(2564);try{
     if (!world || !Array.isArray(world.clans)) return false;
     let prior = { clans:[] };
     for (let clan of world.clans) {
@@ -559,9 +559,9 @@ function _npcClanNamesNeedDiversify(world) {
         prior.clans.push(clan);
     }
     return false;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanEnsureWorldData(world, mode) {
+function _npcClanEnsureWorldData(world, mode) {var __pi=__P.e(2568);try{
     let changed = false;
     if (!world || typeof world !== 'object') return changed;
     if (!Array.isArray(world.clans)) { world.clans = []; changed = true; }
@@ -572,7 +572,7 @@ function _npcClanEnsureWorldData(world, mode) {
     }
     if (!Array.isArray(world.retiredNames)) { world.retiredNames = []; changed = true; }
     let clanIds = new Set();
-    world.clans = world.clans.filter(c => {
+    world.clans = world.clans.filter(c => {var __pi=__P.e(2565);try{
         if (!c || !c.id || !c.name || clanIds.has(c.id)) { changed = true; return false; }
         clanIds.add(c.id);
         if (!c.leader || !c.leader.n) {
@@ -592,66 +592,66 @@ function _npcClanEnsureWorldData(world, mode) {
             changed = true;
         }
         return true;
-    }).slice(0, NPC_CLAN_WORLD_COUNT);
+    }finally{__P.x(__pi)}}).slice(0, NPC_CLAN_WORLD_COUNT);
     while (world.clans.length < NPC_CLAN_WORLD_COUNT) {
         _npcClanCreateOne(world, mode);
         changed = true;
     }
     if (_npcClanDiversifyNames(world)) changed = true;
     clanIds = new Set(world.clans.map(c => c.id));
-    Object.keys(world.memberships).forEach(name => {
+    Object.keys(world.memberships).forEach(name => {var __pi=__P.e(2566);try{
         let rec = world.memberships[name];
         if (rec && rec.clanId && !clanIds.has(rec.clanId)) { delete world.memberships[name]; changed = true; }
-    });
-    Object.keys(CLAN_CASTLE_NAMES).forEach(city => {
+    }finally{__P.x(__pi)}});
+    Object.keys(CLAN_CASTLE_NAMES).forEach(city => {var __pi=__P.e(2567);try{
         let id = world.castleOwners[city];
         if (id && !clanIds.has(id)) { world.castleOwners[city] = null; changed = true; }
         else if (!Object.prototype.hasOwnProperty.call(world.castleOwners, city)) { world.castleOwners[city] = null; changed = true; }
-    });
+    }finally{__P.x(__pi)}});
     if (!world.lastHateDecayAt) { world.lastHateDecayAt = Date.now(); changed = true; }
     return changed;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanEnsureWorld(p) {
+function npcClanEnsureWorld(p) {var __pi=__P.e(2570);try{
     let mode = clanModeKey(p || player);
     let preview = _clanReadState();
     let world = preview && preview.npcWorlds && preview.npcWorlds[mode];
     if (world && world.clans && world.clans.length === NPC_CLAN_WORLD_COUNT &&
         world.clans.every(c => c && c.leader && c.leader.n) &&
         !_npcClanNamesNeedDiversify(world)) { _npcClanEnsureFresh = world; return world; }   /* 🔌 加掛版補丁:第二輪效能 */
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2569);try{
         let live = st.npcWorlds[mode];
         if (!live) {
             live = st.npcWorlds[mode] = _npcClanDefaultWorld();
         }
         _npcClanEnsureWorldData(live, mode);
         return { world:live };
-    });
+    }finally{__P.x(__pi)}});
     return result && result.ok ? result.world : world;
-}
+}finally{__P.x(__pi)}}
 
 let _npcClanEnsureFresh = null;   /* 🔌 加掛版補丁:第二輪效能 */
-function npcClanGetWorld(p) {
+function npcClanGetWorld(p) {var __pi=__P.e(2571);try{
     _npcClanEnsureFresh = null;
     let _ew = npcClanEnsureWorld(p || player);
     if (_ew && _ew === _npcClanEnsureFresh) { _npcClanEnsureFresh = null; return _ew; }   /* 🔌 加掛版補丁:第二輪效能 */
     _npcClanEnsureFresh = null;
     let st = _clanReadState();
     return st && st.npcWorlds ? st.npcWorlds[clanModeKey(p || player)] : null;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanById(world, clanId) {
+function _npcClanById(world, clanId) {var __pi=__P.e(2572);try{
     return world && Array.isArray(world.clans) ? world.clans.find(c => c && c.id === clanId) || null : null;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanGetById(clanId, p) {
+function npcClanGetById(clanId, p) {var __pi=__P.e(2573);try{
     return _npcClanById(npcClanGetWorld(p || player), clanId);
-}
+}finally{__P.x(__pi)}}
 
-function npcClanSocialRoster(p) {
+function npcClanSocialRoster(p) {var __pi=__P.e(2575);try{
     let world = npcClanGetWorld(p || player);
     if (!world || !world.memberships) return [];
-    return Object.keys(world.memberships).map(name => {
+    return Object.keys(world.memberships).map(name => {var __pi=__P.e(2574);try{
         let rec = world.memberships[name];
         if (!rec) return null;
         let clan = rec.clanId ? _npcClanById(world, rec.clanId) : null;
@@ -666,31 +666,31 @@ function npcClanSocialRoster(p) {
             clanConflict:!!(clan && (clan.hostile || clan.war)),
             assignedAt:Math.max(0, Number(rec.assignedAt) || 0)
         };
-    }).filter(Boolean);
-}
+    }finally{__P.x(__pi)}}).filter(Boolean);
+}finally{__P.x(__pi)}}
 
-function _npcClanWarRemainingMs(clan, now) {
+function _npcClanWarRemainingMs(clan, now) {var __pi=__P.e(2576);try{
     if (!clan || !clan.war) return 0;
     let startedAt = Math.max(0, Math.floor(Number(clan.warStartedAt) || 0));
     if (!startedAt) return 0;
     return Math.max(0, startedAt + NPC_CLAN_WAR_MIN_MS - (Number(now) || Date.now()));
-}
+}finally{__P.x(__pi)}}
 
-function npcClanHostileList(p) {
+function npcClanHostileList(p) {var __pi=__P.e(2577);try{
     let world = npcClanGetWorld(p || player);
     return world ? world.clans.filter(c => c && (c.hostile || c.war || (c.mercy && c.mercy.pending))) : [];
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanConflictSnapshot(world, at) {
+function _npcClanConflictSnapshot(world, at) {var __pi=__P.e(2579);try{
     let playerIds = [];
     let npcIds = [];
     let mutualIds = [];
-    (world && Array.isArray(world.clans) ? world.clans : []).forEach(clan => {
+    (world && Array.isArray(world.clans) ? world.clans : []).forEach(clan => {var __pi=__P.e(2578);try{
         if (!clan) return;
         if (clan.war) playerIds.push(clan.id);
         if (clan.hostile) npcIds.push(clan.id);
         if (clan.war && clan.hostile) mutualIds.push(clan.id);
-    });
+    }finally{__P.x(__pi)}});
     return {
         at:Number(at) || Date.now(),
         ids:playerIds.slice(),
@@ -698,9 +698,9 @@ function _npcClanConflictSnapshot(world, at) {
         npcIds:npcIds,
         mutualIds:mutualIds
     };
-}
+}finally{__P.x(__pi)}}
 
-function npcClanWarIds(p) {
+function npcClanWarIds(p) {var __pi=__P.e(2580);try{
     let mode = clanModeKey(p || player);
     let cached = _npcClanWarCache[mode];
     let now = Date.now();
@@ -708,13 +708,13 @@ function npcClanWarIds(p) {
     let world = npcClanGetWorld(p || player);
     cached = _npcClanWarCache[mode] = _npcClanConflictSnapshot(world, now);
     return cached.playerIds.slice();
-}
+}finally{__P.x(__pi)}}
 
-function npcClanWarActive(p) {
+function npcClanWarActive(p) {var __pi=__P.e(2581);try{
     return npcClanWarIds(p || player).length > 0;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanEncounterProfile(p) {
+function npcClanEncounterProfile(p) {var __pi=__P.e(2582);try{
     let mode = clanModeKey(p || player);
     let cached = _npcClanWarCache[mode];
     let now = Date.now();
@@ -758,30 +758,30 @@ function npcClanEncounterProfile(p) {
         hasPlayerOnly:playerOnlyIds.length > 0,
         hasNpcOnly:npcOnlyIds.length > 0
     };
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanRandomDelay(min, max) {
+function _npcClanRandomDelay(min, max) {var __pi=__P.e(2583);try{
     min = Math.max(0, Number(min) || 0);
     max = Math.max(min, Number(max) || min);
     return Math.floor(min + Math.random() * (max - min + 1));
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanDissolveLocked(world, clan, events, mode) {
+function _npcClanDissolveLocked(world, clan, events, mode) {var __pi=__P.e(2586);try{
     if (!world || !clan) return;
     let reason = _npcClanPick(NPC_CLAN_DISSOLVE_REASONS) || '成員各奔東西，血盟正式解散。';
     if (events) events.push({ type:'dissolve', name:clan.name, reason:reason });
     world.retiredNames = (world.retiredNames || []).filter(n => n !== clan.name).concat(clan.name).slice(-500);
     world.clans = world.clans.filter(c => c && c.id !== clan.id);
-    Object.keys(world.memberships || {}).forEach(name => {
+    Object.keys(world.memberships || {}).forEach(name => {var __pi=__P.e(2584);try{
         if (world.memberships[name] && world.memberships[name].clanId === clan.id) delete world.memberships[name];
-    });
-    Object.keys(CLAN_CASTLE_NAMES).forEach(city => {
+    }finally{__P.x(__pi)}});
+    Object.keys(CLAN_CASTLE_NAMES).forEach(city => {var __pi=__P.e(2585);try{
         if (world.castleOwners[city] === clan.id) world.castleOwners[city] = null;
-    });
+    }finally{__P.x(__pi)}});
     _npcClanCreateOne(world, mode);
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanApplyMoraleLocked(world, clan, delta, events, mode) {
+function _npcClanApplyMoraleLocked(world, clan, delta, events, mode) {var __pi=__P.e(2587);try{
     if (!clan || !delta) return clan;
     let before = clan.morale;
     clan.morale = Math.max(0, Math.min(NPC_CLAN_MORALE_MAX, clan.morale + Math.trunc(delta)));
@@ -801,9 +801,9 @@ function _npcClanApplyMoraleLocked(world, clan, delta, events, mode) {
         if (events) events.push({ type:'mercy', id:clan.id, name:clan.name });
     }
     return clan;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanApplyHatredLocked(clan, delta) {
+function _npcClanApplyHatredLocked(clan, delta) {var __pi=__P.e(2588);try{
     if (!clan || !delta) return;
     clan.hatred = Math.max(0, Math.min(NPC_CLAN_HATRED_MAX, clan.hatred + Math.trunc(delta)));
     if (clan.hatred >= 50) {
@@ -811,50 +811,50 @@ function _npcClanApplyHatredLocked(clan, delta) {
         clan.hostile = true;
         clan.counterWarChance = 0;
     }
-}
+}finally{__P.x(__pi)}}
 
 // 世界頻道等非戰鬥事件共用的 NPC 血盟仇恨入口；只改隱藏仇恨，不套用擊殺士氣或掉落結算。
-function npcClanAdjustHatred(clanId, delta, p) {
+function npcClanAdjustHatred(clanId, delta, p) {var __pi=__P.e(2590);try{
     let role = p || (typeof player !== 'undefined' ? player : null);
     let amount = Math.trunc(Number(delta) || 0);
     if (!clanId || !amount || !role || !role.cls) return { ok:false, missing:true };
     let mode = clanModeKey(role);
     npcClanEnsureWorld(role);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2589);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, String(clanId));
         if (!clan) return { commit:false, missing:true };
         let before = clan.hatred;
         _npcClanApplyHatredLocked(clan, amount);
         return { hatred:clan.hatred, changed:clan.hatred !== before };
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok) delete _npcClanWarCache[mode];
     return result;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanAdjustMorale(clanId, delta, p) {
+function npcClanAdjustMorale(clanId, delta, p) {var __pi=__P.e(2592);try{
     let role = p || (typeof player !== 'undefined' ? player : null);
     let amount = Math.trunc(Number(delta) || 0);
     if (!clanId || !amount || !role || !role.cls) return { ok:false, missing:true };
     let mode = clanModeKey(role);
     let events = [];
     npcClanEnsureWorld(role);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2591);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, String(clanId));
         if (!clan) return { commit:false, missing:true };
         let before = clan.morale;
         clan = _npcClanApplyMoraleLocked(world, clan, amount, events, mode);
         return { morale:clan ? clan.morale : 0, changed:!clan || clan.morale !== before };
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok) {
         delete _npcClanWarCache[mode];
         _npcClanEventLog(events);
     }
     return result;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanPrivateDiplomacy(clanId, action, p) {
+function npcClanPrivateDiplomacy(clanId, action, p) {var __pi=__P.e(2594);try{
     let role = p || (typeof player !== 'undefined' ? player : null);
     if (!clanId || !role || !role.cls) return { ok:false, error:'目前無法與對方交涉。' };
     if (!clanGetModeInfo(role)) return { ok:false, error:'加入血盟後，才能代表我方與 NPC 血盟盟主交涉。' };
@@ -862,7 +862,7 @@ function npcClanPrivateDiplomacy(clanId, action, p) {
     let mode = clanModeKey(role);
     let now = Date.now();
     npcClanEnsureWorld(role);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2593);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, String(clanId));
         if (!clan || !clan.leader) return { commit:false, error:'該血盟已不存在。' };
@@ -928,23 +928,23 @@ function npcClanPrivateDiplomacy(clanId, action, p) {
                     '先讓我看看你們接下來怎麼做。'
                 ])
         };
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok) delete _npcClanWarCache[mode];
     return result;
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanEventLog(events) {
-    (events || []).forEach(event => {
+function _npcClanEventLog(events) {var __pi=__P.e(2596);try{
+    (events || []).forEach(event => {var __pi=__P.e(2595);try{
         if (!event) return;
         if (event.type === 'dissolve' && typeof logSys === 'function') {
             logSys(`<span class="text-cyan-300 font-bold">【世界頻道】</span><span class="text-slate-200">血盟「${clanEsc(event.name)}」宣布解散：${clanEsc(event.reason)}</span>`);
         } else if (event.type === 'mercy' && typeof logSys === 'function') {
             logSys(`<span class="text-amber-300">NPC 血盟「${clanEsc(event.name)}」已失去戰意，主動解除敵對。</span>`);
         }
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function _npcClanApplyAssignment(entry, assignment) {
+function _npcClanApplyAssignment(entry, assignment) {var __pi=__P.e(2597);try{
     if (!entry || !assignment) return entry;
     entry.n = assignment.n;
     entry.avatar = assignment.avatar;
@@ -958,14 +958,14 @@ function _npcClanApplyAssignment(entry, assignment) {
     entry.clanHasCastle = !!assignment.clanHasCastle;
     entry._npcClanAssigned = true;
     return entry;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanAssignOpponent(entry, opts) {
+function npcClanAssignOpponent(entry, opts) {var __pi=__P.e(2600);try{
     if (!entry || !entry.n || typeof player === 'undefined' || !player || !player.cls) return entry;
     opts = opts || {};
     let mode = clanModeKey(player);
     npcClanEnsureWorld(player);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2599);try{
         let world = st.npcWorlds[mode] || (st.npcWorlds[mode] = _npcClanDefaultWorld());
         _npcClanEnsureWorldData(world, mode);
         let name = String(entry.n).slice(0, 24);
@@ -1019,11 +1019,11 @@ function npcClanAssignOpponent(entry, opts) {
                 rec = world.memberships[name] || null;
             }
             if (!rec) {
-                let knownNames = Object.keys(world.memberships).filter(candidate => {
+                let knownNames = Object.keys(world.memberships).filter(candidate => {var __pi=__P.e(2598);try{
                     let known = world.memberships[candidate];
                     return known && (known.clanId || null) === desiredClanId && !known.leader &&
                         !(opts.onFieldNames || []).includes(candidate);
-                });
+                }finally{__P.x(__pi)}});
                 if (knownNames.length) {
                     name = _npcClanPick(knownNames);
                     rec = world.memberships[name];
@@ -1070,7 +1070,7 @@ function npcClanAssignOpponent(entry, opts) {
                 clanHasCastle:!!(clan && Object.values(world.castleOwners || {}).includes(clan.id))
             }
         };
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok && result.assignment) return _npcClanApplyAssignment(entry, result.assignment);
     if (opts.forceClanId) {
         let clan = npcClanGetById(opts.forceClanId, player);
@@ -1086,16 +1086,16 @@ function npcClanAssignOpponent(entry, opts) {
         }
     }
     return entry;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanUpdateMemberAlignment(name, alignmentValue, p) {
+function npcClanUpdateMemberAlignment(name, alignmentValue, p) {var __pi=__P.e(2602);try{
     if (!name || !p || !p.cls) return false;
     let key = String(name).slice(0, 24);
     let value = typeof pvpClampAlignment === 'function'
         ? pvpClampAlignment(alignmentValue)
         : Math.max(-32767, Math.min(32767, Math.round(Number(alignmentValue) || 0)));
     let mode = clanModeKey(p);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2601);try{
         let world = st.npcWorlds[mode] || (st.npcWorlds[mode] = _npcClanDefaultWorld());
         _npcClanEnsureWorldData(world, mode);
         let rec = world.memberships[key];
@@ -1106,39 +1106,39 @@ function npcClanUpdateMemberAlignment(name, alignmentValue, p) {
             if (clan && clan.leader && clan.leader.n === key) clan.leader.alignmentValue = value;
         }
         return { alignmentValue:value };
-    });
+    }finally{__P.x(__pi)}});
     return !!(result && result.ok);
-}
+}finally{__P.x(__pi)}}
 
-function npcClanCreateGroupBattleOpponent(clanId) {
+function npcClanCreateGroupBattleOpponent(clanId) {var __pi=__P.e(2603);try{
     let entry = typeof pvpCreateRandomOpponent === 'function'
         ? pvpCreateRandomOpponent(null, { skipClanAssign:true })
         : { n:'敵盟玩家', avatar:'男戰士', alignmentValue:0, levelOffset:0, pvpRandom:true };
     entry._npcClanBattle = true;
     return npcClanAssignOpponent(entry, { forceClanId:clanId, noLeader:false });
-}
+}finally{__P.x(__pi)}}
 
-function npcClanCastleDefender(city, p) {
+function npcClanCastleDefender(city, p) {var __pi=__P.e(2604);try{
     let world = npcClanGetWorld(p || player);
     let id = world && world.castleOwners ? world.castleOwners[city] : null;
     return id ? _npcClanById(world, id) : null;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanSiegeDefenderId() {
+function npcClanSiegeDefenderId() {var __pi=__P.e(2605);try{
     if (!player || !player.siege || !player.siege.active) return null;
     let id = player.siege.npcDefenderClanId;
     return id && npcClanGetById(id, player) ? id : null;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanSiegeRespawnMultiplier() {
+function npcClanSiegeRespawnMultiplier() {var __pi=__P.e(2606);try{
     return npcClanSiegeDefenderId() ? 0.5 : 1;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanOnSiegeResult(city, result, defenderClanId) {
+function npcClanOnSiegeResult(city, result, defenderClanId) {var __pi=__P.e(2609);try{
     if (!player || !player.cls) return { ok:false };
     let mode = clanModeKey(player);
     let events = [];
-    let outcome = _clanWithLock(st => {
+    let outcome = _clanWithLock(st => {var __pi=__P.e(2608);try{
         let world = st.npcWorlds[mode] || (st.npcWorlds[mode] = _npcClanDefaultWorld());
         _npcClanEnsureWorldData(world, mode);
         let defender = _npcClanById(world, defenderClanId);
@@ -1151,22 +1151,22 @@ function npcClanOnSiegeResult(city, result, defenderClanId) {
         world.castleOwners[city] = null;
         let otherCities = Object.keys(CLAN_CASTLE_NAMES).filter(key => key !== city);
         let picks = _npcClanShuffle(world.clans.filter(clan => clan && (!defender || clan.id !== defender.id))).slice(0, otherCities.length);
-        otherCities.forEach((otherCity, index) => {
+        otherCities.forEach((otherCity, index) => {var __pi=__P.e(2607);try{
             let clan = picks[index];
             world.castleOwners[otherCity] = clan ? clan.id : null;
             if (clan) _npcClanApplyMoraleLocked(world, clan, 200, events, mode);
-        });
+        }finally{__P.x(__pi)}});
         return {};
-    });
+    }finally{__P.x(__pi)}});
     if (outcome && outcome.ok) _npcClanEventLog(events);
     return outcome;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanOnNpcKilled(mob) {
+function npcClanOnNpcKilled(mob) {var __pi=__P.e(2611);try{
     if (!mob || !mob._npcClanId || !player || !player.cls) return;
     let mode = clanModeKey(player);
     let events = [];
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2610);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, mob._npcClanId);
         if (!clan) return { commit:false, missing:true };
@@ -1187,7 +1187,7 @@ function npcClanOnNpcKilled(mob) {
         }
         if (atWar) clan = _npcClanApplyMoraleLocked(world, clan, -impact, events, mode);
         return { clanAlive:!!clan, clanWar:!!(clan && clan.war), wasWar:atWar, counterDeclared:!!clan && counterDeclared, clanName:clanName };
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok) {
         mob._npcClanWarKill = !!result.wasWar;
         _npcClanEventLog(events);
@@ -1201,9 +1201,9 @@ function npcClanOnNpcKilled(mob) {
         if (battle.kills >= battle.target) npcClanGroupBattleEnd('victory');
         else if (!result || !result.ok || !result.clanAlive || !result.clanWar) npcClanGroupBattleEnd('retreat');
     }
-}
+}finally{__P.x(__pi)}}
 
-function npcClanOnPlayerKilledBy(killers) {
+function npcClanOnPlayerKilledBy(killers) {var __pi=__P.e(2614);try{
     if (!Array.isArray(killers) || !killers.length || !player || !player.cls) return;
     let ids = Array.from(new Set(killers.map(m => m && m._npcClanId).filter(Boolean)));
     if (!ids.length) return;
@@ -1211,37 +1211,37 @@ function npcClanOnPlayerKilledBy(killers) {
     let hasPlayerClan = !!clanGetModeInfo(player);
     let playerIsLeader = hasPlayerClan && typeof clanIsLeaderRole === 'function' && clanIsLeaderRole(player);
     let events = [];
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2613);try{
         let world = st.npcWorlds[mode];
         if (!world) return { commit:false };
-        ids.forEach(id => {
+        ids.forEach(id => {var __pi=__P.e(2612);try{
             let clan = _npcClanById(world, id);
             if (clan) {
                 if (hasPlayerClan) clan.known = true;
                 _npcClanApplyHatredLocked(clan, -1);
                 if (hasPlayerClan) _npcClanApplyMoraleLocked(world, clan, playerIsLeader ? 10 : 1, events, mode);
             }
-        });
+        }finally{__P.x(__pi)}});
         return {};
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok) {
         delete _npcClanWarCache[mode];
         _npcClanEventLog(events);
     }
-}
+}finally{__P.x(__pi)}}
 
-function npcClanKillIgnoresAlignment(mob) {
+function npcClanKillIgnoresAlignment(mob) {var __pi=__P.e(2615);try{
     if (!mob || !mob._npcClanId) return false;
     let clan = npcClanGetById(mob._npcClanId, player);
     return !!(mob._npcClanBattle || mob._npcClanWarKill || (clan && clan.war));
-}
+}finally{__P.x(__pi)}}
 
-function npcClanGroupBattleActive() {
+function npcClanGroupBattleActive() {var __pi=__P.e(2616);try{
     let battle = mapState && mapState.npcClanBattle;
     return !!(battle && battle.map === mapState.current && npcClanGetById(battle.clanId, player));
-}
+}finally{__P.x(__pi)}}
 
-function npcClanGroupBattleFill() {
+function npcClanGroupBattleFill() {var __pi=__P.e(2617);try{
     if (!npcClanGroupBattleActive() || mapState._npcClanBattleFilling) return;
     mapState._npcClanBattleFilling = true;
     try {
@@ -1252,9 +1252,9 @@ function npcClanGroupBattleFill() {
     } finally {
         mapState._npcClanBattleFilling = false;
     }
-}
+}finally{__P.x(__pi)}}
 
-function npcClanGroupBattleEnd(reason) {
+function npcClanGroupBattleEnd(reason) {var __pi=__P.e(2618);try{
     let battle = mapState && mapState.npcClanBattle;
     if (!battle) return;
     let name = battle.clanName || '';
@@ -1277,14 +1277,14 @@ function npcClanGroupBattleEnd(reason) {
         logSys(`<span class="text-amber-300">你撤離了與「${clanEsc(name)}」的團戰，對方血盟士氣上升。</span>`);
     }
     if (typeof renderMobs === 'function') renderMobs();
-}
+}finally{__P.x(__pi)}}
 
-function npcClanOnLeaveBattleArea(escaped) {
+function npcClanOnLeaveBattleArea(escaped) {var __pi=__P.e(2619);try{
     if (mapState && mapState.npcClanBattle) npcClanGroupBattleEnd(escaped === false ? 'cancel' : 'leave');
     if (typeof wcMassTauntOnLeaveBattleArea === 'function') wcMassTauntOnLeaveBattleArea();
-}
+}finally{__P.x(__pi)}}
 
-function npcClanMaybeStartGroupBattle(mob) {
+function npcClanMaybeStartGroupBattle(mob) {var __pi=__P.e(2620);try{
     if (!mob || mob.boss || mob.trollPlayer || mob.race === '建築' || mob.race === '血盟' ||
         !mapState || !mapState.current || mapState.current.startsWith('town_') ||
         (typeof isSiegeArea === 'function' && isSiegeArea(mapState.current)) ||
@@ -1317,14 +1317,14 @@ function npcClanMaybeStartGroupBattle(mob) {
     }
     npcClanGroupBattleFill();
     return true;
-}
+}finally{__P.x(__pi)}}
 
-function npcClanSetWar(clanId, on) {
+function npcClanSetWar(clanId, on) {var __pi=__P.e(2622);try{
     if (!player || player.cls !== 'royal') { alert('只有王族可以對 NPC 血盟宣戰或停止宣戰。'); return; }
     if (!clanGetModeInfo(player)) { alert('你尚未加入血盟。'); return; }
     let mode = clanModeKey(player);
     let now = Date.now();
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2621);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, clanId);
         if (!clan) return { commit:false, error:'該 NPC 血盟已不存在。' };
@@ -1347,7 +1347,7 @@ function npcClanSetWar(clanId, on) {
             clan.mercy = null;
         }
         return { name:clan.name, npcHostile:!!clan.hostile };
-    });
+    }finally{__P.x(__pi)}});
     if (!result.ok) { alert(result.error || '宣戰狀態更新失敗。'); return; }
     if (on) {
         player.pvpOn = true;
@@ -1359,12 +1359,12 @@ function npcClanSetWar(clanId, on) {
     if (typeof saveGame === 'function') saveGame();
     if (typeof renderPvpTab === 'function') renderPvpTab();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function npcClanMercyAction(clanId, action) {
+function npcClanMercyAction(clanId, action) {var __pi=__P.e(2624);try{
     if (!player || player.cls !== 'royal') { alert('只有王族可以回應 NPC 血盟盟主。'); return; }
     let mode = clanModeKey(player);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2623);try{
         let world = st.npcWorlds[mode];
         let clan = world && _npcClanById(world, clanId);
         if (!clan) return { commit:false, error:'該 NPC 血盟已不存在。' };
@@ -1392,7 +1392,7 @@ function npcClanMercyAction(clanId, action) {
             clan.counterWarChance = 0;
         }
         return { name:clan.name, taunted:action === 'taunt' };
-    });
+    }finally{__P.x(__pi)}});
     if (!result.ok) { alert(result.error || '回應失敗。'); return; }
     if (result.taunted) {
         player.pvpOn = true;
@@ -1404,9 +1404,9 @@ function npcClanMercyAction(clanId, action) {
     if (typeof saveGame === 'function') saveGame();
     if (typeof renderPvpTab === 'function') renderPvpTab();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function openNpcClanMercyMenu(clanId, ev) {
+function openNpcClanMercyMenu(clanId, ev) {var __pi=__P.e(2625);try{
     if (ev) { ev.preventDefault(); ev.stopPropagation(); }
     let clan = npcClanGetById(clanId, player);
     if (!clan || !clan.mercy || !clan.mercy.pending) {
@@ -1432,9 +1432,9 @@ function openNpcClanMercyMenu(clanId, ev) {
     let rect = menu.getBoundingClientRect();
     menu.style.left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y + 8, window.innerHeight - rect.height - 8)) + 'px';
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanMercyWhisper(clan) {
+function _npcClanMercyWhisper(clan) {var __pi=__P.e(2626);try{
     if (!clan || typeof logSys !== 'function') return;
     let name = clanEsc(clan.leader && clan.leader.n ? clan.leader.n : (clan.name + '盟主'));
     let line = clanEsc(_npcClanPick(NPC_CLAN_MERCY_LINES));
@@ -1443,44 +1443,44 @@ function _npcClanMercyWhisper(clan) {
     } else {
         logSys(`<span class="wander-chat-in"><span class="wander-chat-speaker">[${name}]</span> ${line}</span>`);
     }
-}
+}finally{__P.x(__pi)}}
 
-function npcClanWorldTick() {
+function npcClanWorldTick() {var __pi=__P.e(2631);try{
     if (!player || !player.cls) return;
     let mode = clanModeKey(player);
     npcClanEnsureWorld(player);
     let whispers = [];
     let now = Date.now();
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2629);try{
         let world = st.npcWorlds[mode];
         if (!world) return { commit:false };
         let hours = Math.max(0, Math.floor((now - (world.lastHateDecayAt || now)) / NPC_CLAN_HATRED_DECAY_MS));
         let changed = false;
         if (hours > 0) {
-            world.clans.forEach(clan => { clan.hatred = Math.max(0, clan.hatred - hours); });
+            world.clans.forEach(clan => {var __pi=__P.e(2627);try{ clan.hatred = Math.max(0, clan.hatred - hours); }finally{__P.x(__pi)}});
             world.lastHateDecayAt += hours * NPC_CLAN_HATRED_DECAY_MS;
             changed = true;
         }
-        world.clans.forEach(clan => {
+        world.clans.forEach(clan => {var __pi=__P.e(2628);try{
             if (!clan.mercy || !clan.mercy.pending || now < clan.mercy.nextAt) return;
             whispers.push({ id:clan.id });
             clan.mercy.nextAt = now + _npcClanRandomDelay(NPC_CLAN_MERCY_MIN_MS, NPC_CLAN_MERCY_MAX_MS);
             changed = true;
-        });
+        }finally{__P.x(__pi)}});
         if (!changed) return { commit:false, unchanged:true };
         return {};
-    });
+    }finally{__P.x(__pi)}});
     if (npcClanWarActive(player)) player.pvpOn = true;
-    whispers.forEach(item => {
+    whispers.forEach(item => {var __pi=__P.e(2630);try{
         let clan = npcClanGetById(item.id, player);
         if (clan && clan.mercy && clan.mercy.pending) _npcClanMercyWhisper(clan);
-    });
+    }finally{__P.x(__pi)}});
     if (result && result.ok && whispers.length && typeof saveGame === 'function') saveGame();
     let tab = document.getElementById('tab-clan');
     if (tab && !tab.classList.contains('hidden')) renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function clanLevelInfo(xp) {
+function clanLevelInfo(xp) {var __pi=__P.e(2632);try{
     xp = Math.max(0, Math.floor(Number(xp) || 0));
     let level = 1, spent = 0;
     for (let i = 0; i < CLAN_LEVEL_COSTS.length; i++) {
@@ -1490,44 +1490,44 @@ function clanLevelInfo(xp) {
     }
     let next = level >= 10 ? 0 : CLAN_LEVEL_COSTS[level - 1];
     return { level:level, current:Math.max(0, xp - spent), next:next, total:xp };
-}
+}finally{__P.x(__pi)}}
 
-function clanGetModeInfo(p) {
+function clanGetModeInfo(p) {var __pi=__P.e(2633);try{
     let st = _clanReadState();
     if (!st) return null;
     let info = st.modes[clanModeKey(p || player)];
     return info ? Object.assign({}, info) : null;
-}
+}finally{__P.x(__pi)}}
 
-function clanGetCastleCity(p) {
+function clanGetCastleCity(p) {var __pi=__P.e(2634);try{
     let info = clanGetModeInfo(p || player);
     return info && info.castle ? info.castle : null;
-}
+}finally{__P.x(__pi)}}
 
-function clanSetCastle(city) {
+function clanSetCastle(city) {var __pi=__P.e(2636);try{
     if (!Object.prototype.hasOwnProperty.call(CLAN_CASTLE_NAMES, city)) return { ok:false, error:'無效的城堡。' };
     let mode = clanModeKey(player);
-    return _clanWithLock(st => {
+    return _clanWithLock(st => {var __pi=__P.e(2635);try{
         let info = st.modes[mode];
         if (!info) return { commit:false, error:'你尚未加入血盟。' };
         let previous = info.castle || null;
         info.castle = city;
         return { previous:previous, castle:city };
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
 let _clanScanCache = { mode:null, at:0, roles:null };
 // ⚡ 11-28 效能：掃描每 3 秒要把 8 個存檔位整份解析一次（約 60ms 的卡頓）；存檔原始字串沒變就沿用上次解析的角色（唯讀）。
 let _clanRoleParsed = {};
-function _clanRoleRead(slot) {
+function _clanRoleRead(slot) {var __pi=__P.e(2637);try{
     let raw = null; try { raw = _lsGet('lineage_idle_save_' + slot); } catch (e) { raw = null; }
     let c = _clanRoleParsed[slot];
     if (c && c.raw === raw) return c.p;
     let p = _roleReadSavePlayer(slot);
     _clanRoleParsed[slot] = { raw: raw, p: p };
     return p;
-}
-function clanScanRoles(mode) {
+}finally{__P.x(__pi)}}
+function clanScanRoles(mode) {var __pi=__P.e(2638);try{
     mode = mode || clanModeKey(player);
     // ⚡ v3.6.01 3 秒 TTL 快取：每次掃描要解壓＋解析全部 8 個存檔位，而城鎮地圖渲染（含叫賣 NPC 每次進退場
     //    的整張重繪 js/24:471）會經 clanNpcVisible → clanHasFoundingRoyal 與 clanNpcDisplayName 連掃兩輪。
@@ -1550,44 +1550,44 @@ function clanScanRoles(mode) {
     let roles = Object.keys(byId).map(id => byId[id]).sort((a, b) => (a.slot || 99) - (b.slot || 99));
     _clanScanCache = { mode:mode, at:now, roles:roles };
     return roles.slice();
-}
+}finally{__P.x(__pi)}}
 
-function clanLeaderRole(p) {
+function clanLeaderRole(p) {var __pi=__P.e(2639);try{
     let mode = clanModeKey(p || player);
     let info = clanGetModeInfo(p || player);
     if (!info) return null;
     return clanScanRoles(mode).find(r => r.id === info.leaderId && r.player && r.player.cls === 'royal') || null;
-}
+}finally{__P.x(__pi)}}
 
-function clanHasFoundingRoyal(p) {
+function clanHasFoundingRoyal(p) {var __pi=__P.e(2640);try{
     return !!clanLeaderRole(p || player);
-}
+}finally{__P.x(__pi)}}
 
 // 是否為該模式血盟的盟主本人（刪角警告 js/13 與改名權限共用；只比對 leaderId，不要求 royal 職業以免資料異常時漏警告）
-function clanIsLeaderRole(p) {
+function clanIsLeaderRole(p) {var __pi=__P.e(2641);try{
     if (!p || !p.cls) return false;
     let st = _clanReadState();
     let info = st && st.modes[clanModeKey(p)];
     return !!(info && info.leaderId && info.leaderId === clanRoleId(p));
-}
+}finally{__P.x(__pi)}}
 
-function clanCanSiege(p) {
+function clanCanSiege(p) {var __pi=__P.e(2642);try{
     return !!clanGetModeInfo(p || player) && clanHasFoundingRoyal(p || player);
-}
+}finally{__P.x(__pi)}}
 
-function clanLeaderDisplayName(p) {
+function clanLeaderDisplayName(p) {var __pi=__P.e(2643);try{
     let info = clanGetModeInfo(p || player);
     let role = clanLeaderRole(p || player);
     if (role && role.player && String(role.player.name || '').trim()) return String(role.player.name).trim();
     return info && info.faction === 'esti' ? '公主' : '王子';
-}
+}finally{__P.x(__pi)}}
 
-function clanNameForPlayer(p) {
+function clanNameForPlayer(p) {var __pi=__P.e(2644);try{
     let info = p && p.cls ? clanGetModeInfo(p) : null;
     return info ? info.name : '';
-}
+}finally{__P.x(__pi)}}
 
-function clanSyncCurrentPlayer() {
+function clanSyncCurrentPlayer() {var __pi=__P.e(2646);try{
     if (typeof player === 'undefined' || !player || !player.cls) return false;
     let mode = clanModeKey(player);
     let st = _clanReadState();
@@ -1606,20 +1606,20 @@ function clanSyncCurrentPlayer() {
     player.clanName = info.name;
     let id = clanRoleId(player);
     if (!id || (st.members[id] && st.members[id].mode === mode)) return true;
-    _clanWithLock(live => {
+    _clanWithLock(live => {var __pi=__P.e(2645);try{
         if (!live.modes[mode]) return { commit:false, error:'血盟已不存在。' };
         if (!live.members[id]) live.members[id] = { mode:mode, contribution:0, buffOn:false, buffAt:0 };
         return {};
-    });
+    }finally{__P.x(__pi)}});
     return true;
-}
+}finally{__P.x(__pi)}}
 
-function clanOnRoleDeleted(oldPlayer) {
+function clanOnRoleDeleted(oldPlayer) {var __pi=__P.e(2648);try{
     if (!oldPlayer || !oldPlayer.cls) return { ok:true };
     let mode = clanModeKey(oldPlayer);
     let id = clanRoleId(oldPlayer);
     if (!id) return { ok:true };
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2647);try{
         let info = st.modes[mode];
         if (info && info.leaderId === id) {
             // 🔌 加掛版補丁（Ping 11-12）：血盟不能解散——盟主刪角後血盟、貢獻、城堡都保留，盟主空缺，下一個王族可以免費接任
@@ -1629,19 +1629,19 @@ function clanOnRoleDeleted(oldPlayer) {
         }
         delete st.members[id];
         return {};
-    });
+    }finally{__P.x(__pi)}});
     _clanScanCache.at = 0;   // 角色已刪除：清掉存檔位掃描快取，成員清單／盟主判定立即反映
     return result;
-}
+}finally{__P.x(__pi)}}
 
-function clanCreateFromInput() {
+function clanCreateFromInput() {var __pi=__P.e(2652);try{
     if (!player || player.cls !== 'royal') { alert('只有王族可以創立血盟。'); return; }
     // Another royal is a member, never a replacement founder. Keep the locked
     // check below as well: another tab may create a clan after this read.
     let existing = clanGetModeInfo(player);
     if (existing && /^vacant:/.test(existing.leaderId || '')) {   // 🔌 11-12：盟主空缺 → 這個王族直接接任（免費、名稱與城堡照舊）
         let mode0 = clanModeKey(player), me = clanRoleId(player);
-        let r0 = _clanWithLock(st => { let inf = st.modes[mode0]; if (!inf || !/^vacant:/.test(inf.leaderId || '')) return { commit:false, error:'血盟盟主已經有人了。' }; inf.leaderId = me; if (!st.members[me]) st.members[me] = { mode:mode0, contribution:0, buffOn:false, buffAt:0 }; return {}; });
+        let r0 = _clanWithLock(st => {var __pi=__P.e(2649);try{ let inf = st.modes[mode0]; if (!inf || !/^vacant:/.test(inf.leaderId || '')) return { commit:false, error:'血盟盟主已經有人了。' }; inf.leaderId = me; if (!st.members[me]) st.members[me] = { mode:mode0, contribution:0, buffOn:false, buffAt:0 }; return {}; }finally{__P.x(__pi)}});
         if (!r0.ok) { alert(r0.error || '接任盟主失敗。'); return; }
         player.bloodPledge = existing.faction; player.clanName = existing.name;
         _clanScanCache.at = 0;
@@ -1663,12 +1663,12 @@ function clanCreateFromInput() {
     let mode = clanModeKey(player);
     let leaderId = clanRoleId(player);
     let faction = player.avatar === '公主' ? 'esti' : 'tros';
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2650);try{
         if (st.modes[mode]) return { commit:false, error:'此模式已經創立血盟。' };
         st.modes[mode] = { name:name, leaderId:leaderId, faction:faction, createdAt:Date.now(), castle:null };
         if (!st.members[leaderId]) st.members[leaderId] = { mode:mode, contribution:0, buffOn:false, buffAt:0 };
         return {};
-    });
+    }finally{__P.x(__pi)}});
     if (!result.ok) { alert(result.error || '創立血盟失敗。'); return; }
     let oldGold = player.gold;
     player.gold -= CLAN_CREATE_COST;
@@ -1678,11 +1678,11 @@ function clanCreateFromInput() {
         player.gold = oldGold;
         player.bloodPledge = null;
         player.clanName = null;
-        let rb = _clanWithLock(st => {
+        let rb = _clanWithLock(st => {var __pi=__P.e(2651);try{
             if (st.modes[mode] && st.modes[mode].leaderId === leaderId) st.modes[mode] = null;
             delete st.members[leaderId];
             return {};
-        });
+        }finally{__P.x(__pi)}});
         // ⚠️ v3.6.01 saveGame() 回 false ≠ 沒寫入（js/13 角色檔先 _lzSet 落地→寵物名冊後寫）：
         //    磁碟可能已是「扣了 30,000 金幣」的版本，還原後必須補存一次寫回（比照 js/12 whTxnCommit v3.5.92）。
         let restored = (typeof saveGame === 'function') && saveGame() === true;
@@ -1695,14 +1695,14 @@ function clanCreateFromInput() {
     if (typeof logSys === 'function') logSys(`<span class="text-amber-300 font-bold">你創立了血盟「${clanEsc(name)}」。</span>`);
     if (typeof updateUI === 'function') updateUI();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function _clanAdjustContribution(points) {
+function _clanAdjustContribution(points) {var __pi=__P.e(2654);try{
     points = Math.trunc(Number(points) || 0);
     if (!points) return { ok:true };
     let mode = clanModeKey(player);
     let id = clanRoleId(player);
-    return _clanWithLock(st => {
+    return _clanWithLock(st => {var __pi=__P.e(2653);try{
         if (!st.modes[mode]) return { commit:false, error:'你尚未加入血盟。' };
         let member = st.members[id] || (st.members[id] = { mode:mode, contribution:0, buffOn:false, buffAt:0 });
         if (member.mode !== mode) member = st.members[id] = { mode:mode, contribution:0, buffOn:false, buffAt:0 };
@@ -1710,10 +1710,10 @@ function _clanAdjustContribution(points) {
         member.contribution = Math.max(0, member.contribution + points);
         st.xp = Math.max(0, st.xp + points);
         return { contribution:member.contribution, xp:st.xp };
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function clanDonateGold() {
+function clanDonateGold() {var __pi=__P.e(2655);try{
     let el = document.getElementById('clan-gold-donate');
     let amount = Math.floor(Number(el && el.value) || 0);
     if (amount < 10000 || amount % 10000 !== 0) { alert('金幣捐獻需為 10,000 的整數倍。'); return; }
@@ -1735,9 +1735,9 @@ function clanDonateGold() {
     if (typeof logSys === 'function') logSys(`<span class="text-amber-300">捐獻 ${amount.toLocaleString()} 金幣，獲得 ${points.toLocaleString()} 貢獻與血盟經驗。</span>`);
     if (typeof updateUI === 'function') updateUI();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function clanDonateDiamonds() {
+function clanDonateDiamonds() {var __pi=__P.e(2656);try{
     let el = document.getElementById('clan-diamond-donate');
     let amount = Math.floor(Number(el && el.value) || 0);
     if (amount < 1) { alert('請輸入要捐獻的龍之鑽石數量。'); return; }
@@ -1754,9 +1754,9 @@ function clanDonateDiamonds() {
     if (typeof logSys === 'function') logSys(`<span class="text-cyan-300">捐獻 ${amount.toLocaleString()} 顆龍之鑽石，獲得 ${points.toLocaleString()} 貢獻與血盟經驗。</span>`);
     if (typeof updateUI === 'function') updateUI();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function _clanSettleRole(p) {
+function _clanSettleRole(p) {var __pi=__P.e(2658);try{
     if (!p || !p.cls) return { changed:false };
     let mode = clanModeKey(p), id = clanRoleId(p), now = Date.now();
     let preview = _clanReadState();
@@ -1764,7 +1764,7 @@ function _clanSettleRole(p) {
     if (!preview || !preview.modes[mode] || !member || member.mode !== mode || !member.buffOn) return { changed:false };
     let elapsed = Math.floor((now - (member.buffAt || now)) / CLAN_BUFF_HOUR_MS);
     if (member.contribution >= CLAN_BUFF_HOUR_COST && elapsed < 1) return { changed:false };
-    return _clanWithLock(st => {
+    return _clanWithLock(st => {var __pi=__P.e(2657);try{
         let live = st.members[id];
         if (!st.modes[mode] || !live || live.mode !== mode || !live.buffOn) return { commit:false, changed:false };
         let due = Math.max(0, Math.floor((now - (live.buffAt || now)) / CLAN_BUFF_HOUR_MS));
@@ -1778,10 +1778,10 @@ function _clanSettleRole(p) {
         if (stop) { live.buffOn = false; live.buffAt = 0; }
         if (!paid && !stop) return { commit:false, changed:false };
         return { changed:true, turnedOff:stop, paid:paid, contribution:live.contribution };
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function getClanBuffStats(p) {
+function getClanBuffStats(p) {var __pi=__P.e(2659);try{
     p = p || player;
     if (!p || !p.cls) return null;
     let id = clanRoleId(p);
@@ -1800,11 +1800,11 @@ function getClanBuffStats(p) {
     if (!st || !st.modes[mode] || !member || member.mode !== mode || !member.buffOn || member.contribution < CLAN_BUFF_HOUR_COST) return null;
     let level = clanLevelInfo(st.xp).level;
     return Object.assign({}, CLAN_BUFF_BY_LEVEL[level]);
-}
+}finally{__P.x(__pi)}}
 
-function clanToggleBuff(on) {
+function clanToggleBuff(on) {var __pi=__P.e(2661);try{
     let mode = clanModeKey(player), id = clanRoleId(player);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2660);try{
         if (!st.modes[mode]) return { commit:false, error:'你尚未加入血盟。' };
         let member = st.members[id] || (st.members[id] = { mode:mode, contribution:0, buffOn:false, buffAt:0 });
         if (member.buffOn === !!on) return { commit:false, unchanged:true };
@@ -1827,7 +1827,7 @@ function clanToggleBuff(on) {
         member.buffOn = !!on;
         member.buffAt = on ? Date.now() : 0;
         return { partialCharged:partialCharged, contribution:member.contribution };
-    });
+    }finally{__P.x(__pi)}});
     if (result.unchanged) { renderClanTab(); return; }
     if (!result.ok) { alert(result.error || '血盟 Buff 設定失敗。'); renderClanTab(); return; }
     delete _clanLastSettleByRole[id];
@@ -1836,91 +1836,91 @@ function clanToggleBuff(on) {
     if (typeof logSys === 'function') logSys(on ? '<span class="text-green-300">血盟 Buff 已開啟，每小時消耗 5 點貢獻（關閉時未滿 1 小時亦計收 5 點）。</span>'
         : `<span class="text-slate-300">血盟 Buff 已關閉。${result.partialCharged ? '未滿 1 小時的使用時間已計收 5 點貢獻。' : ''}</span>`);
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
 // 👑 v3.6.01 血盟改名（用戶需求）：僅創立血盟的王族盟主本人可改；只動共用狀態的 name，貢獻/經驗/城堡不變。
-function clanRenameFromInput() {
+function clanRenameFromInput() {var __pi=__P.e(2663);try{
     if (!player || !player.cls) return;   // 🔌 11-12：血盟可以隨意改名（任何成員）
     let input = document.getElementById('clan-rename-input');
     let name = String(input ? input.value : '').trim();
     if (!name || name.length > 20) { alert('血盟名稱需為 1 至 20 個字。'); return; }
     let mode = clanModeKey(player), id = clanRoleId(player);
-    let result = _clanWithLock(st => {
+    let result = _clanWithLock(st => {var __pi=__P.e(2662);try{
         let info = st.modes[mode];
         if (!info) return { commit:false, error:'你尚未加入血盟。' };
         if (info.name === name) return { commit:false, error:'新名稱與目前名稱相同。' };
         let oldName = info.name;
         info.name = name;
         return { oldName:oldName };
-    });
+    }finally{__P.x(__pi)}});
     if (!result.ok) { alert(result.error || '血盟改名失敗。'); return; }
     player.clanName = name;   // 同步目前角色顯示；其他角色由 clanSyncCurrentPlayer 於載入/開面板時同步
     if (typeof saveGame === 'function') saveGame();
     if (typeof logSys === 'function') logSys(`<span class="text-amber-300 font-bold">血盟「${clanEsc(result.oldName)}」已更名為「${clanEsc(name)}」。</span>`);
     if (typeof updateUI === 'function') updateUI();
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function clanNpcVisible(npcId, townId) {
+function clanNpcVisible(npcId, townId) {var __pi=__P.e(2664);try{
     if (!player || !player.cls || player.cls === 'royal') return false;
     let info = clanGetModeInfo(player);
     if (!info || !clanHasFoundingRoyal(player)) return false;
     if (info.faction === 'esti') return npcId === 'npc_esti' && townId === 'town_heine';
     return npcId === 'npc_tros' && townId === 'town_oren';
-}
+}finally{__P.x(__pi)}}
 
-function clanNpcDisplayName() {
+function clanNpcDisplayName() {var __pi=__P.e(2665);try{
     return clanLeaderDisplayName(player);
-}
+}finally{__P.x(__pi)}}
 
-function clanOpenSiegePanel() {
+function clanOpenSiegePanel() {var __pi=__P.e(2666);try{
     let info = clanGetModeInfo(player);
     if (!info) { alert('你尚未加入血盟。'); return; }
     if (!clanCanSiege(player)) { alert('此模式沒有創立血盟的王族，無法攻城。'); return; }
     if (typeof openTownFloatWindow !== 'function' || typeof openSiegeSelect !== 'function') return;
     openTownFloatWindow(clanLeaderDisplayName(player), '血盟', el => openSiegeSelect(info.faction, el));
-}
+}finally{__P.x(__pi)}}
 
-function clanEsc(value) {
+function clanEsc(value) {var __pi=__P.e(2667);try{
     return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
+}finally{__P.x(__pi)}}
 
-function _clanRoleDisplayName(p) {
+function _clanRoleDisplayName(p) {var __pi=__P.e(2668);try{
     let name = String(p && p.name || '').trim();
     return name || CLAN_CLASS_NAMES[p && p.cls] || '角色';
-}
+}finally{__P.x(__pi)}}
 
-function _clanBuffText(buff) {
+function _clanBuffText(buff) {var __pi=__P.e(2669);try{
     if (!buff) return '';
     return `HP +${buff.hp}、MP +${buff.mp}、額外傷害 +${buff.extraDmg}、額外命中 +${buff.extraHit}、魔法防禦 +${buff.mr}、魔法傷害 +${buff.magicDmg}、HP/MP 自然恢復 +${buff.hpR}、防禦 ${buff.ac}`;
-}
+}finally{__P.x(__pi)}}
 
-function setClanPanelView(view) {
+function setClanPanelView(view) {var __pi=__P.e(2670);try{
     _clanPanelView = view === 'hostile' ? 'hostile' : 'home';
     renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanCastleLabel(world, clanId) {
+function _npcClanCastleLabel(world, clanId) {var __pi=__P.e(2671);try{
     if (!world || !world.castleOwners) return '未佔領城堡';
     let cities = Object.keys(CLAN_CASTLE_NAMES).filter(city => world.castleOwners[city] === clanId);
     return cities.length ? cities.map(city => CLAN_CASTLE_NAMES[city]).join('、') : '未佔領城堡';
-}
+}finally{__P.x(__pi)}}
 
-function _npcClanWarRemainingText(ms) {
+function _npcClanWarRemainingText(ms) {var __pi=__P.e(2672);try{
     let totalMinutes = Math.max(1, Math.ceil((Number(ms) || 0) / 60000));
     let hours = Math.floor(totalMinutes / 60);
     let minutes = totalMinutes % 60;
     if (!hours) return `${minutes} 分鐘`;
     return `${hours} 小時${minutes ? ` ${minutes} 分鐘` : ''}`;
-}
+}finally{__P.x(__pi)}}
 
 // 🏴 v3.6.52 宣戰列表：顯示「遊戲中所有 NPC 血盟」（不再只列已識別/已交戰者），四種外交狀態各自配色。
 //   和平＝藍｜宣戰(我方單方)／對方宣戰(NPC 單方)＝淺紅｜互相宣戰＝深紅。求和中維持既有的嘲諷/解除功能，以附註標籤呈現。
-function _npcClanHostilePanelHtml() {
+function _npcClanHostilePanelHtml() {var __pi=__P.e(2674);try{
     let world = npcClanGetWorld(player);
     let clans = world && Array.isArray(world.clans) ? world.clans.filter(Boolean) : [];
     let royal = player.cls === 'royal';
-    let rows = clans.map(clan => {
+    let rows = clans.map(clan => {var __pi=__P.e(2673);try{
         let status, statusCls;
         if (clan.war && clan.hostile) { status = '互相宣戰'; statusCls = 'clan-dip-mutual'; }
         else if (clan.war)            { status = '宣戰';     statusCls = 'clan-dip-war'; }
@@ -1953,13 +1953,13 @@ function _npcClanHostilePanelHtml() {
             </div>
             ${actions}
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     return `<div class="flex flex-col gap-3">
         ${rows || '<div class="text-slate-500 text-sm bg-slate-900/60 border border-slate-800 rounded p-4 text-center">目前世界上沒有 NPC 血盟。</div>'}
     </div>`;
-}
+}finally{__P.x(__pi)}}
 
-function renderClanTab() {
+function renderClanTab() {var __pi=__P.e(2676);try{
     let div = document.getElementById('tab-clan');
     if (!div || !player || !player.cls) return;
     clanSyncCurrentPlayer();
@@ -2005,7 +2005,7 @@ function renderClanTab() {
     let current = st.members[id] || { contribution:0, buffOn:false };
     let roles = clanScanRoles(mode);
     roles.sort((a, b) => (a.id === info.leaderId ? -1 : 0) - (b.id === info.leaderId ? -1 : 0) || (a.slot || 99) - (b.slot || 99));
-    let memberRows = roles.map(role => {
+    let memberRows = roles.map(role => {var __pi=__P.e(2675);try{
         let p = role.player, member = st.members[role.id] || { contribution:0 };
         let isLeader = role.id === info.leaderId;
         return `<div class="flex items-center justify-between gap-3 py-2 border-b border-slate-700">
@@ -2016,7 +2016,7 @@ function renderClanTab() {
             </div>
             <span class="text-cyan-200 shrink-0">${member.contribution.toLocaleString()} 貢獻</span>
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     let xpText = levelInfo.level >= 10 ? `${st.xp.toLocaleString()}（最高等級）` : `${levelInfo.current.toLocaleString()} / ${levelInfo.next.toLocaleString()}`;
     let diamonds = typeof window.pandoraGetSharedDiamonds === 'function' ? Number(window.pandoraGetSharedDiamonds()) || 0 : 0;
     let castle = info.castle ? CLAN_CASTLE_NAMES[info.castle] : '尚未佔領';
@@ -2075,32 +2075,32 @@ function renderClanTab() {
             <div class="text-xs text-slate-500">血盟編號：${clanEsc((window.__afkAccount && __afkAccount.id()) || '—')}・血盟不會解散</div>
             ${player.cls === 'royal' ? '<button class="btn py-3 font-bold bg-red-900 border-red-600 text-red-100" onclick="clanOpenSiegePanel()">攻城</button>' : ''}
         </div>`;
-}
+}finally{__P.x(__pi)}}
 
-function clanExportSharedState() {
+function clanExportSharedState() {var __pi=__P.e(2677);try{
     let st = _clanReadState();
     return st ? JSON.parse(JSON.stringify(st)) : null;
-}
+}finally{__P.x(__pi)}}
 
-function clanRestoreSharedState(snapshot) {
+function clanRestoreSharedState(snapshot) {var __pi=__P.e(2679);try{
     if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) return { ok:false, error:'血盟資料格式不正確。' };
     let clean = _clanNormalizeState(snapshot);
-    return _clanWithLock(st => {
+    return _clanWithLock(st => {var __pi=__P.e(2678);try{
         st.v = clean.v;
         st.xp = clean.xp;
         st.modes = clean.modes;
         st.members = clean.members;
         st.npcWorlds = clean.npcWorlds;
         return {};
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function _clanBuffTimerTick() {
+function _clanBuffTimerTick() {var __pi=__P.e(2682);try{
     if (!player || !player.cls) return;
     let main = player;
     let roles = [main].concat(Array.isArray(main.allies) ? main.allies.filter(a => a && !a._downed) : []);
     let changedMain = false, changedAllies = [];
-    roles.forEach((role, index) => {
+    roles.forEach((role, index) => {var __pi=__P.e(2680);try{
         let result = _clanSettleRole(role);
         if (!result || !result.ok || !result.changed) return;
         let id = clanRoleId(role);
@@ -2111,21 +2111,21 @@ function _clanBuffTimerTick() {
         } else {
             changedAllies.push(role);
         }
-    });
+    }finally{__P.x(__pi)}});
     if (!changedMain && !changedAllies.length) return;
     if (changedMain && typeof calcStats === 'function') calcStats();
-    changedAllies.forEach(ally => {
+    changedAllies.forEach(ally => {var __pi=__P.e(2681);try{
         try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(ally); } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     if (typeof updateUI === 'function') updateUI();
     let tab = document.getElementById('tab-clan');
     if (tab && !tab.classList.contains('hidden')) renderClanTab();
-}
+}finally{__P.x(__pi)}}
 
-setInterval(() => {
+setInterval(() => {var __pi=__P.e(2683);try{
     _clanBuffTimerTick();
     npcClanWorldTick();
-}, 60000);
+}finally{__P.x(__pi)}}, 60000);
 
 if (typeof window !== 'undefined') {
     window.clanExportSharedState = clanExportSharedState;

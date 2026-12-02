@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bgboost.js — 背景落後時多算一點（玩家 2026-11-05 19:31「好」）
  *
  *   分頁在背景時，核心只靠 Worker 每秒喚醒一次主迴圈，每次最多算 80ms（FF_BUDGET_MS）。
@@ -7,7 +7,7 @@
  *   沒落後就什麼都不做（背景耗電與原本相同）。仍是逐刻真實結算，收益一刻都不多不少。開關 bgboost（效能）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3201);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'bgboost', name: '背景落後時多算一點', group: '效能', seal: true,
     desc: '分頁在背景、遊戲跟不上時，多用一點電腦效能追上進度（回到畫面不用補跑那麼久）' });
@@ -16,8 +16,8 @@
   var BEHIND_MS = 1000;    // 欠超過這麼多才加算
   var TICK = 100;
   var stats = W.__afkBgBoostStats = { wakes: 0, boosts: 0, loops: 0 };
-  var debt = function () { try { return (typeof _tickDebt !== 'undefined') ? (+_tickDebt || 0) : 0; } catch (e) { return 0; } };
-  var boost = function () {
+  var debt = function () {var __pi=__P.e(3197);try{ try { return (typeof _tickDebt !== 'undefined') ? (+_tickDebt || 0) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var boost = function () {var __pi=__P.e(3198);try{
     stats.wakes++;
     if (!on() || typeof document === 'undefined' || !document.hidden) return;
     if (typeof state === 'undefined' || !state || !state.running || typeof player === 'undefined' || !player || player.dead) return;
@@ -31,14 +31,14 @@
     }
     // 追平了：把背景延後的存檔補寫（跟核心 Worker 喚醒同一條規則）
     try { if (debt() < TICK && typeof takeCatchupSaveRequest === 'function' && takeCatchupSaveRequest() && typeof saveGame === 'function') saveGame(); } catch (e) {}
-  };
-  var hook = function () {
+  }finally{__P.x(__pi)}};
+  var hook = function () {var __pi=__P.e(3199);try{
     var w = (typeof _bgHeartbeatWorker !== 'undefined') ? _bgHeartbeatWorker : null;
     if (!w || w.__afkBgBoost) return !!w;
     w.__afkBgBoost = true;
     w.addEventListener('message', function () { try { boost(); } catch (e) {} });   // 排在核心 onmessage 之後
     return true;
-  };
-  if (!hook()) { var n = 0, iv = setInterval(function () { if (hook() || ++n > 30) clearInterval(iv); }, 1000); }
+  }finally{__P.x(__pi)}};
+  if (!hook()) { var n = 0, iv = setInterval(function () {var __pi=__P.e(3200);try{ if (hook() || ++n > 30) clearInterval(iv); }finally{__P.x(__pi)}}, 1000); }
   W.__afkBgBoost = { boost: boost, debt: debt };
-})();
+}finally{__P.x(__pi)}})();

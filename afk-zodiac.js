@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-zodiac.js — 黃道十二宮（副本）與神聖衣（設計稿 rift-zodiac-plan 第二、三節；decisions-1107：碎衣在 HP 30%、每天 3 宮選一宮打、EX 數值照稿）
  *
  *   入口：席琳神殿「星鑄師 艾琳娜」。二轉後開放；每天 00:00（台灣時間）用日期挑出 3 宮，選其中一宮打（一天一次）。
@@ -11,17 +11,17 @@
  *   守宮者的 HP、傷害之後用存檔模擬對準曲線 80（ZT 表）。經典模式沒有；外掛開關 zodiac。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(15840);try{
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore, K = W.__afkNpcKit, A = W.AFK_CARD_ASCENSION;
   if (T && T.register) T.register({ id: 'zodiac', name: '黃道十二宮、神聖衣', group: '遊戲內容', desc: '席琳神殿 星鑄師 艾琳娜：每天 3 宮選一宮打（二轉後）；鑄造神聖衣' });
   if (T && !T.enabled('zodiac')) return;
   if (!L || !K || typeof DB === 'undefined' || !DB.maps) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(15775);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(15776);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var esc = L.esc, sys = L.sys, clog = L.clog;
-  var dayKey = function () { return Math.floor((Date.now() + 8 * 3600000) / 86400000); };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
+  var dayKey = function () {var __pi=__P.e(15777);try{ return Math.floor((Date.now() + 8 * 3600000) / 86400000); }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(15778);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
   var MAP = 'afk_zodiac', TOWN = 'town_sherine', NPC_ID = 'npc_afk_elena', NPC_N = '星鑄師 艾琳娜';
   var ZT = { timeMs: 15 * 60 * 1000, layers: 3, waves: 5, mobLv: 0, mobHp: 0.3, mobRef: 125000, bossHp: 10, guardHp: 35, dmg: 1.0, REF: 65 };   // 11-07 用 11/04 存檔（曲線約 90）校準：一般怪約 23 萬、星衛約 180 萬、守宮者約 700 萬；那份存檔約 8 分鐘打完
   var SAND = 'afk_zd_sand', SHARD = 'afk_cloth_shard', STAR_CARD = 'afk_zd_card';
@@ -41,48 +41,48 @@
     { k: 'aquarius', n: '水瓶宮', g: '寒泉的侍者 阿克亞', mech: 'frost', d: '每 10 秒結冰一塊，冰越多全隊每秒受到的傷害越高（每塊最大 HP 0.3%）' },
     { k: 'pisces', n: '雙魚宮', g: '雙鰭的歌姬 菲絲', mech: 'fins', d: '兩條魚形分身繞場；分身還活著時本體受到的傷害 −90%' }
   ];
-  var BYK = {}; H.forEach(function (h, i) { h.i = i; h.seal = 'afk_zd_seal_' + h.k; BYK[h.k] = h; });
+  var BYK = {}; H.forEach(function (h, i) {var __pi=__P.e(15779);try{ h.i = i; h.seal = 'afk_zd_seal_' + h.k; BYK[h.k] = h; }finally{__P.x(__pi)}});
 
   // ── 道具 ──
   L.addItem(SAND, { n: '黃金修復之砂', type: 'misc', c: 'text-yellow-300', img: IMG + '原石碎片.png', p: 0, noSell: true, d: '黃道十二宮的星光凝成的砂。可用於聖衣逐階修練；每階需 3 個，升神聖衣另需對應宮之印。' });
   L.addItem(STAR_CARD, { n: '黃道星卡', type: 'misc', c: 'text-yellow-200', img: IMG + '原石碎片.png', p: 0, noSell: true, d: '守宮者身上留下的星卡。用途之後開放。' });
-  H.forEach(function (h) { L.addItem(h.seal, { n: h.n + '之印', type: 'misc', c: 'text-yellow-200', img: IMG + '原石碎片.png', p: 0, noSell: true, d: h.n + '第一次通關得到的印。加上黃金修復之砂 ×3，可以把黃金聖衣鑄造成神聖衣。' }); });
+  H.forEach(function (h) {var __pi=__P.e(15780);try{ L.addItem(h.seal, { n: h.n + '之印', type: 'misc', c: 'text-yellow-200', img: IMG + '原石碎片.png', p: 0, noSell: true, d: h.n + '第一次通關得到的印。加上黃金修復之砂 ×3，可以把黃金聖衣鑄造成神聖衣。' }); }finally{__P.x(__pi)}});
 
   // ── 記錄 ──
-  var store = function (p) { p = p || P(); if (!p) return {}; var s = p.afkZodiac && typeof p.afkZodiac === 'object' ? p.afkZodiac : (p.afkZodiac = {}); s.first = s.first || {}; return s; };
-  var today = function () { var d = dayKey(), a = [], seed = d * 2654435761 % 4294967296; var rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; var pool = H.slice(); while (a.length < 3 && pool.length) a.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return a; };
-  var canEnter = function (p) {
+  var store = function (p) {var __pi=__P.e(15781);try{ p = p || P(); if (!p) return {}; var s = p.afkZodiac && typeof p.afkZodiac === 'object' ? p.afkZodiac : (p.afkZodiac = {}); s.first = s.first || {}; return s; }finally{__P.x(__pi)}};
+  var today = function () {var __pi=__P.e(15783);try{ var d = dayKey(), a = [], seed = d * 2654435761 % 4294967296; var rnd = function () {var __pi=__P.e(15782);try{ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }finally{__P.x(__pi)}}; var pool = H.slice(); while (a.length < 3 && pool.length) a.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return a; }finally{__P.x(__pi)}};
+  var canEnter = function (p) {var __pi=__P.e(15784);try{
     if (!p) return '請先進入遊戲。';
     if (p.classicMode) return '經典模式沒有黃道十二宮。';
     if (Math.floor(p.rebirth || 0) < 2) return '二轉後才能進入。';
     if (store(p).day === dayKey()) return '今天已經挑戰過了，明天再來。';
     var s = S(); if (s.riftRun || s._afkFinal || s.antharas || s.prideClimb) return '你正身在其他副本之中。';
     return '';
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 地圖、出怪 ──
   DB.maps[MAP] = (DB.maps.pride_81_90 || []).slice(0, 1);
   try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]); } catch (e) {}
   try { SPECIAL_AREA_BG[MAP] = 'assets/area/地監深層.jpg'; } catch (e) {}
   try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = '黃道十二宮'; } catch (e) {}
-  var POOL = function () { return (DB.maps.pride_91_100 || []).filter(function (id) { var m = DB.mobs[id]; return m && !m.boss; }); };
-  var scale = function (base, Lv, hpMult) {
+  var POOL = function () {var __pi=__P.e(15786);try{ return (DB.maps.pride_91_100 || []).filter(function (id) {var __pi=__P.e(15785);try{ var m = DB.mobs[id]; return m && !m.boss; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var scale = function (base, Lv, hpMult) {var __pi=__P.e(15787);try{
     var k = Lv / ZT.REF, m = JSON.parse(JSON.stringify(base));
     m.lv = Lv; m.hp = Math.max(1, Math.round((base.hp || 1000) * Math.pow(k, 2.5) * (hpMult || 1)));
     if (Array.isArray(base.dmg)) m.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k * ZT.dmg))];
     m.db = Math.round((base.db || 0) * Math.pow(k, 1.3)); m.hit = Math.round((base.hit || 0) * k);
     m.exp = Math.round((base.exp || 0) * k * k); m.goldMin = Math.round((base.goldMin || 0) * k); m.goldMax = Math.round((base.goldMax || 0) * k);
     return m;
-  };
-  var guardBase = {}; H.forEach(function (h) {
+  }finally{__P.x(__pi)}};
+  var guardBase = {}; H.forEach(function (h) {var __pi=__P.e(15788);try{
     var id = 'afk_zd_g_' + h.k;
     L.addMob(id, { n: h.g, lv: ZT.REF, s: 'L', beh: '主動', boss: true, race: '星之守衛', e: 'none', hp: 30000, ac: -70, mr: 100, exp: 8000, goldMin: 5000, goldMax: 9000, atkSpd: 1.6, dmg: [3, 45], db: 45, hit: 85,
       mag: { skn: h.n + '的星擊', cd: 70, chance: 0.4, dmg: [4, 60], db: 80, ele: 'none', alwaysHit: true } }, '闇黑的騎士范德');
     guardBase[h.k] = id;
-  });
-  var allyN = function () { var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; };
+  }finally{__P.x(__pi)}});
+  var allyN = function () {var __pi=__P.e(15789);try{ var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; }finally{__P.x(__pi)}};
   var run = null, lastMap = null, leaving = 0;
-  var enter = function (k) {
+  var enter = function (k) {var __pi=__P.e(15790);try{
     var p = P(), h = BYK[k], why = canEnter(p); if (!h) return; if (why) { sys('<span class="text-amber-300">' + esc(NPC_N) + '：' + esc(why) + '</span>'); return; }
     if (today().indexOf(h) < 0) { sys('<span class="text-amber-300">今天沒有開這一宮。</span>'); return; }
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
@@ -99,14 +99,14 @@
     } catch (e) {}
     try { if (typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
     try { renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
-  };
-  var leave = function (msg) {
+  }finally{__P.x(__pi)}};
+  var leave = function (msg) {var __pi=__P.e(15792);try{
     run = null; leaving = Date.now(); if (msg) sys(msg);
-    setTimeout(function () { try { if (mapState.current === MAP && run === null) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }, 1500);
-  };
+    setTimeout(function () {var __pi=__P.e(15791);try{ try { if (mapState.current === MAP && run === null) { setMapSelectors(TOWN); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {} }finally{__P.x(__pi)}}, 1500);
+  }finally{__P.x(__pi)}};
   var isBossWave = function () { return run.wave === ZT.waves; };
-  var placeZ = function (idx, m, extra) { var mob = L.boss.place(idx, m, extra); if (mob) mob.hp = mob.curHp = m.hp; return mob; };   // HP 不再乘夢域鏡的倍率
-  var spawnWave = function () {
+  var placeZ = function (idx, m, extra) {var __pi=__P.e(15793);try{ var mob = L.boss.place(idx, m, extra); if (mob) mob.hp = mob.curHp = m.hp; return mob; }finally{__P.x(__pi)}};   // HP 不再乘夢域鏡的倍率
+  var spawnWave = function () {var __pi=__P.e(15794);try{
     var h = BYK[run.k], lv = run.lv, hpk = 1 + 0.15 * allyN();
     run.pending = false; run.alive = 0;
     if (isBossWave()) {
@@ -130,30 +130,30 @@
       }
     }
     try { if (!S().ff) renderMobs(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(15795);try{
       if (mapState.current === MAP) { if (!mobs()[idx] || mobs()[idx]._dead) mobs()[idx] = null; if (run && run.pending && idx === 0) spawnWave(); return; }
       return oSpawn.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
-  var victory = function () {
+  var victory = function () {var __pi=__P.e(15796);try{
     var p = P(), h = BYK[run.k], s = store(p), got = [];
     gainItem(SAND, 1, true, true); got.push('黃金修復之砂');
     if (!s.first[h.k]) { s.first[h.k] = Date.now(); gainItem(h.seal, 1, true, true); got.push(h.n + '之印'); }
     if (Math.random() < 0.3 && DB.items[SHARD]) { gainItem(SHARD, 1, true, true); got.push(DB.items[SHARD].n); }
     s.clears=s.clears||{};s.clears[h.k]=(Number(s.clears[h.k])||0)+1;
     leave('<span class="text-yellow-300 font-bold">🏆 ' + esc(h.n) + ' 的星光安靜了下來。</span><span class="text-amber-200">得到：' + got.map(esc).join('、') + '</span>');
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(15798);try{
       var m = mobs()[idx], was = !!(m && m._dead), r = oKill.apply(this, arguments);
       try {
         if (m && !was && m._dead && m._zd && run && mapState.current === MAP) {
           if (m._zdFinal && Math.random() < 0.005) { var scId = W.__afkStarCard && DB.items[W.__afkStarCard.idOf(run.k)] ? W.__afkStarCard.idOf(run.k) : STAR_CARD; gainItem(scId, 1, true, true); sys('<span class="text-yellow-200 font-bold">' + esc(m.n) + ' 留下了' + esc(DB.items[scId].n) + '！</span>'); }
-          run.alive = mobs().filter(function (x) { return x && x._zd && !x._dead && x.curHp > 0; }).length;
+          run.alive = mobs().filter(function (x) {var __pi=__P.e(15797);try{ return x && x._zd && !x._dead && x.curHp > 0; }finally{__P.x(__pi)}}).length;
           if (run.alive <= 0) {
             if (run.wave < ZT.waves) run.wave++; else if (run.layer < ZT.layers) { run.layer++; run.wave = 1; sys('<span style="color:#fde047">第 ' + run.layer + '／' + ZT.layers + ' 層星階亮了起來。</span>'); } else { victory(); return r; }
             run.pending = true;
@@ -161,59 +161,59 @@
         }
       } catch (e) { console.warn('[AFK-zodiac] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 守宮者機制 ──
-  var party = function () { return L.boss.party().filter(function (x) { return x && !x.dead && !x._downed; }); };
-  var mhpOf = function (x) { return x === P() ? (x.mhp || 1) : (x.mhp || 1); };
+  var party = function () {var __pi=__P.e(15799);try{ return L.boss.party().filter(function (x) { return x && !x.dead && !x._downed; }); }finally{__P.x(__pi)}};
+  var mhpOf = function (x) {var __pi=__P.e(15800);try{ return x === P() ? (x.mhp || 1) : (x.mhp || 1); }finally{__P.x(__pi)}};
   var hpOf = function (x) { return x === P() ? x.hp : x.curHp; };
-  var setHp = function (x, v) { if (x === P()) x.hp = v; else x.curHp = v; };
-  var status = function (x, k, t) { try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(x, k, t, null); else if (x.statuses) x.statuses[k] = t; } catch (e) {} };
-  var finalBoss = function () { return mobs().filter(function (x) { return x && x._zdFinal && !x._dead && x.curHp > 0; })[0]; };
-  function mech() {
+  var setHp = function (x, v) {var __pi=__P.e(15801);try{ if (x === P()) x.hp = v; else x.curHp = v; }finally{__P.x(__pi)}};
+  var status = function (x, k, t) {var __pi=__P.e(15802);try{ try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(x, k, t, null); else if (x.statuses) x.statuses[k] = t; } catch (e) {} }finally{__P.x(__pi)}};
+  var finalBoss = function () {var __pi=__P.e(15804);try{ return mobs().filter(function (x) {var __pi=__P.e(15803);try{ return x && x._zdFinal && !x._dead && x.curHp > 0; }finally{__P.x(__pi)}})[0]; }finally{__P.x(__pi)}};
+  function mech() {var __pi=__P.e(15810);try{
     var b = finalBoss(); if (!b || !run || !run.mech || L.boss.halted(b)) return;
     var h = BYK[run.k], M = run.mech, t = tk();
     switch (h.mech) {
       case 'charge':
         if (!M.charging && t >= M.at) { M.charging = t + 30; M.hpMark = b.curHp; clog('<span class="font-bold" style="color:#fb923c">【蓄力】</span>' + esc(b.n) + ' 壓低了衝角……（3 秒內打掉牠最大 HP 3% 就能打斷）'); }
-        else if (M.charging && t >= M.charging) { M.charging = 0; M.at = t + 200; if (M.hpMark - b.curHp >= b.hp * 0.03) clog('<span class="text-emerald-300">衝撞被打斷了。</span>'); else { party().forEach(function (x) { status(x, 'stun', 20); L.boss.hurt(x, mhpOf(x) * 0.15); }); clog('<span class="font-bold" style="color:#f87171">【衝撞】</span>全隊被撞飛——暈眩 2 秒、受到最大 HP 15% 的傷害。'); } }
+        else if (M.charging && t >= M.charging) { M.charging = 0; M.at = t + 200; if (M.hpMark - b.curHp >= b.hp * 0.03) clog('<span class="text-emerald-300">衝撞被打斷了。</span>'); else { party().forEach(function (x) {var __pi=__P.e(15805);try{ status(x, 'stun', 20); L.boss.hurt(x, mhpOf(x) * 0.15); }finally{__P.x(__pi)}}); clog('<span class="font-bold" style="color:#f87171">【衝撞】</span>全隊被撞飛——暈眩 2 秒、受到最大 HP 15% 的傷害。'); } }
         break;
       case 'shell': if (t >= M.at) { M.at = t + 300; M.open = t + 80; clog('<span class="font-bold" style="color:#a78bfa">【岩殼碎裂】</span>8 秒內傷害不被吸收！'); } break;
       case 'carapace': if (t >= M.at) { M.at = t + 150; M.open = t + 50; clog('<span class="text-slate-300">' + esc(b.n) + ' 轉身了——5 秒的破綻。</span>'); } break;
       case 'rage': var lost = Math.floor((1 - b.curHp / b.hp) * 10); if (lost > M.rage) { M.rage = lost; clog('<span class="font-bold" style="color:#f87171">【怒氣 ' + lost + '】</span>' + esc(b.n) + ' 造成的傷害 +' + (lost * 6) + '%'); } break;
       case 'silence': if (t >= M.at) { M.at = t + 250; party().forEach(function (x) { status(x, 'silence', 40); }); clog('<span class="font-bold" style="color:#93c5fd">【靜默】</span>全隊沉默 4 秒。'); } break;
-      case 'balance': if (t >= M.at) { M.at = t + 300; var ps = party(), avg = ps.reduce(function (s, x) { return s + hpOf(x) / mhpOf(x); }, 0) / Math.max(1, ps.length); ps.forEach(function (x) { setHp(x, Math.max(1, Math.floor(mhpOf(x) * avg))); }); clog('<span class="font-bold" style="color:#fde047">【衡量】</span>全隊的 HP 比例被拉平成 ' + Math.round(avg * 100) + '%。'); } break;
-      case 'poison': if (t >= M.at) { M.at = t + 100; M.layers = Math.min(10, M.layers + 1); } if (M.layers && t % 10 === 0) party().forEach(function (x) { L.boss.hurt(x, mhpOf(x) * 0.005 * M.layers); }); break;
-      case 'judge': [0.7, 0.4].forEach(function (th) { if (!M.judged[th] && b.curHp <= b.hp * th) { M.judged[th] = 1; var ps2 = party().sort(function (a, c) { return hpOf(c) - hpOf(a); }), v = ps2[0]; if (v) { setHp(v, Math.max(1, Math.floor(mhpOf(v) * 0.3))); clog('<span class="font-bold" style="color:#f87171">【斷罪】</span>' + esc(v === P() ? '你' : (v._allyName || v.name || '傭兵')) + ' 的 HP 剩下 30%！'); } } }); break;
-      case 'frost': if (t >= M.at) { M.at = t + 100; M.ice = Math.min(20, M.ice + 1); } if (M.ice && t % 10 === 0) party().forEach(function (x) { L.boss.hurt(x, mhpOf(x) * 0.003 * M.ice); }); break;
+      case 'balance': if (t >= M.at) { M.at = t + 300; var ps = party(), avg = ps.reduce(function (s, x) { return s + hpOf(x) / mhpOf(x); }, 0) / Math.max(1, ps.length); ps.forEach(function (x) {var __pi=__P.e(15806);try{ setHp(x, Math.max(1, Math.floor(mhpOf(x) * avg))); }finally{__P.x(__pi)}}); clog('<span class="font-bold" style="color:#fde047">【衡量】</span>全隊的 HP 比例被拉平成 ' + Math.round(avg * 100) + '%。'); } break;
+      case 'poison': if (t >= M.at) { M.at = t + 100; M.layers = Math.min(10, M.layers + 1); } if (M.layers && t % 10 === 0) party().forEach(function (x) {var __pi=__P.e(15807);try{ L.boss.hurt(x, mhpOf(x) * 0.005 * M.layers); }finally{__P.x(__pi)}}); break;
+      case 'judge': [0.7, 0.4].forEach(function (th) {var __pi=__P.e(15808);try{ if (!M.judged[th] && b.curHp <= b.hp * th) { M.judged[th] = 1; var ps2 = party().sort(function (a, c) { return hpOf(c) - hpOf(a); }), v = ps2[0]; if (v) { setHp(v, Math.max(1, Math.floor(mhpOf(v) * 0.3))); clog('<span class="font-bold" style="color:#f87171">【斷罪】</span>' + esc(v === P() ? '你' : (v._allyName || v.name || '傭兵')) + ' 的 HP 剩下 30%！'); } } }finally{__P.x(__pi)}}); break;
+      case 'frost': if (t >= M.at) { M.at = t + 100; M.ice = Math.min(20, M.ice + 1); } if (M.ice && t % 10 === 0) party().forEach(function (x) {var __pi=__P.e(15809);try{ L.boss.hurt(x, mhpOf(x) * 0.003 * M.ice); }finally{__P.x(__pi)}}); break;
     }
-  }
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { if (!mob || !mob._zdFinal || !run || !run.mech) return 1; return BYK[run.k].mech === 'rage' ? 1 + 0.06 * (run.mech.rage || 0) : 1; });
+  }finally{__P.x(__pi)}}
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(15811);try{ if (!mob || !mob._zdFinal || !run || !run.mech) return 1; return BYK[run.k].mech === 'rage' ? 1 + 0.06 * (run.mech.rage || 0) : 1; }finally{__P.x(__pi)}});
   var hooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(15814);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return hooked;
     var o = C.damage; hooked = true;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(15813);try{
       try {
         if (run && target && target._zdFinal && run.mech && amount > 0) {
           var h = BYK[run.k], M = run.mech, t = tk(), kind = opt && opt.kind;
           if (h.mech === 'shell' && !((M.open || 0) > t)) amount *= 0.2;
           if (h.mech === 'carapace' && !((M.open || 0) > t)) amount *= 0.5;
           if (h.mech === 'far' && (kind === 'magic' || kind === 'ranged')) amount *= 0.7;
-          var adds = mobs().filter(function (x) { return x && x._zdAdd && !x._dead && x.curHp > 0; }).length;
+          var adds = mobs().filter(function (x) {var __pi=__P.e(15812);try{ return x && x._zdAdd && !x._dead && x.curHp > 0; }finally{__P.x(__pi)}}).length;
           if (adds && h.mech === 'twin') amount *= 0.5;
           if (adds && h.mech === 'fins') amount *= 0.1;
         }
       } catch (e) {}
       return o.call(this, actor, target, Math.max(1, Math.floor(amount)), opt);
-    };
+    }finally{__P.x(__pi)}};
     return true;
-  };
+  }finally{__P.x(__pi)}};
   if (!hookDamage()) { try { document.addEventListener('DOMContentLoaded', hookDamage); } catch (e) {} }
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(15816);try{
       var t0 = tk(), r = oTick.apply(this, arguments);
       try {
         var cur = mapState.current; if (cur !== lastMap) { if (lastMap === MAP && run) run = null; lastMap = cur; }
@@ -222,28 +222,28 @@
         if (run && cur === MAP && p && p.dead) leave('<span class="text-red-400">你在十二宮倒下了，這次挑戰失敗。</span>');
         else if (run && cur === MAP && tk() !== t0) {
           if (Date.now() > run.until) leave('<span class="text-red-400">時間到，十二宮的星光熄滅了——挑戰失敗。</span>');
-          else { if (!run.pending && !mobs().some(function (x) { return x && x._zd && !x._dead && x.curHp > 0; })) run.pending = true; mech(); }
+          else { if (!run.pending && !mobs().some(function (x) {var __pi=__P.e(15815);try{ return x && x._zd && !x._dead && x.curHp > 0; }finally{__P.x(__pi)}})) run.pending = true; mech(); }
         }
       } catch (e) { console.warn('[AFK-zodiac] tick', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
   // ── 神聖衣 ──
-  var rows = function () { return A && A.catalog && A.catalog.samsara ? A.catalog.samsara.filter(function (r) { return !r.unique; }) : []; };
+  var rows = function () {var __pi=__P.e(15817);try{ return A && A.catalog && A.catalog.samsara ? A.catalog.samsara.filter(function (r) { return !r.unique; }) : []; }finally{__P.x(__pi)}};
   var data = function (p) { return p && p.cardAscension; };
-  var cl = function (p, id) { var s = data(p); if (!s) return null; s.cloth = s.cloth || {}; return s.cloth[id] || (s.cloth[id] = { uses: 0, dim: false }); };
-  var isEx = function (p, id) { var s = data(p); return !!(s && s.cloth && s.cloth[id] && s.cloth[id].ex); };
+  var cl = function (p, id) {var __pi=__P.e(15818);try{ var s = data(p); if (!s) return null; s.cloth = s.cloth || {}; return s.cloth[id] || (s.cloth[id] = { uses: 0, dim: false }); }finally{__P.x(__pi)}};
+  var isEx = function (p, id) {var __pi=__P.e(15819);try{ var s = data(p); return !!(s && s.cloth && s.cloth[id] && s.cloth[id].ex); }finally{__P.x(__pi)}};
   var houseOf = function (r, i) { return H[i % 12]; };
-  var cnt = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
-  var take = function (id, n) { try { questConsumeId(id, n); return true; } catch (e) { return false; } };
-  function forge(id) {
+  var cnt = function (id) {var __pi=__P.e(15820);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
+  var take = function (id, n) {var __pi=__P.e(15821);try{ try { questConsumeId(id, n); return true; } catch (e) { return false; } }finally{__P.x(__pi)}};
+  function forge(id) {var __pi=__P.e(15822);try{
     if(W.LineageClothProgression){try{return W.LineageClothProgression.upgrade(id);}catch(e){sys('<span class="text-amber-300">'+esc(e.message)+'</span>');return;}}
 
     sys('<span class="text-amber-300">聖衣修練模組尚未載入，請重新整理後再試；未扣除材料。</span>');
-  }
-  function starUp(id) {
+  }finally{__P.x(__pi)}}
+  function starUp(id) {var __pi=__P.e(15823);try{
     var p = P(), s = data(p), r = rows().filter(function (x) { return x.id === id; })[0]; if (!p || !s || !r) return;
     if (!isEx(p, id)) { sys('<span class="text-amber-300">只有神聖衣 能升 ★4。</span>'); return; }
     s.clothStars = s.clothStars || {}; if ((s.clothStars[id] || 0) < 3) { sys('<span class="text-amber-300">要先升到 ★3。</span>'); return; }
@@ -251,36 +251,36 @@
     if (cnt(SHARD) < 4 || cnt(SAND) < 1) { sys('<span class="text-amber-300">材料不夠：聖衣光輝碎片 ×4＋黃金修復之砂 ×1。</span>'); return; }
     take(SHARD, 4); take(SAND, 1); s.clothStars[id] = 4;
     sys('<span class="font-bold" style="color:#fde047">✦ ' + esc(r.n) + ' 升到 ★4。</span>'); try { saveGame(); } catch (e) {}
-  }
-  if (A && typeof A.sealed === 'function') { var oSealed = A.sealed; A.sealed = function (id, actor) { try { if (isEx(actor || P(), id)) return false; } catch (e) {} return oSealed.apply(this, arguments); }; }
+  }finally{__P.x(__pi)}}
+  if (A && typeof A.sealed === 'function') { var oSealed = A.sealed; A.sealed = function (id, actor) {var __pi=__P.e(15824);try{ try { if (isEx(actor || P(), id)) return false; } catch (e) {} return oSealed.apply(this, arguments); }finally{__P.x(__pi)}}; }
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(15826);try{
       var r = oRe.apply(this, arguments);
       try {
         var p = P(), s = data(p), id = s && s.clothOn;
         var dr = p && p.afkDimRift; if (dr) dr.clothEx = !!(id && isEx(p, id));
         if (p && p.d && id && isEx(p, id)) {
           var c = cl(p, id); c.dim = false; c.uses = 0;
-          ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) { if (typeof p.d[k] === 'number') p.d[k] += 25; });
+          ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (k) {var __pi=__P.e(15825);try{ if (typeof p.d[k] === 'number') p.d[k] += 25; }finally{__P.x(__pi)}});
           ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + 50; });
           ['meleeCritDmg', 'rangedCritDmg', 'magicCritDmg'].forEach(function (k) { p.d[k] = (p.d[k] || 0) + 20; });
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 碎衣：終焉第三階層 席琳 HP 30% 時穿著的聖衣碎裂（剩下的時間失去解除封印的效果），打完變成「碎裂的聖衣」（不能變身、沒有效果）；EX 不會碎 ──
   var FBk = function () { return W.__afkFinalBoss; };
-  var inT3 = function () { var st = S(), F = FBk(); return !!(st._afkFinal && F && F.mode && F.mode() === 'tier3'); };
+  var inT3 = function () {var __pi=__P.e(15827);try{ var st = S(), F = FBk(); return !!(st._afkFinal && F && F.mode && F.mode() === 'tier3'); }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick3 = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(15829);try{
       var r = oTick3.apply(this, arguments);
       try {
         var st = S(); if (!inT3() || st._afkShatter != null || tk() % 10) return r;
-        var boss = mobs().filter(function (m) { return m && m._afkFinal && m.boss && !m._dead && m.curHp > 0; })[0];
+        var boss = mobs().filter(function (m) {var __pi=__P.e(15828);try{ return m && m._afkFinal && m.boss && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}})[0];
         if (boss && boss.curHp <= boss.hp * 0.3) {
           var p = P(), s0 = data(p), id = s0 && s0.clothOn;
           st._afkShatter = id && !isEx(p, id) ? id : '';
@@ -290,45 +290,45 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
-  if (A && typeof A.sealed === 'function') { var oSealed2 = A.sealed; A.sealed = function (id, actor) { try { var st = S(); if (st._afkShatter && st._afkShatter === id && (actor || P()) === P()) return true; } catch (e) {} return oSealed2.apply(this, arguments); }; }
-  if (A && typeof A.active === 'function') { var oActive = A.active; A.active = function (actor) { var r = oActive.apply(this, arguments); try { var a = actor || P(); if (r && r.tier === 'samsara') { var s1 = data(a), c = s1 && s1.cloth && s1.cloth[r.id]; if (c && c.broken && !c.ex) return null; } } catch (e) {} return r; }; }
-  var hookFinish = function () {
+  if (A && typeof A.sealed === 'function') { var oSealed2 = A.sealed; A.sealed = function (id, actor) {var __pi=__P.e(15830);try{ try { var st = S(); if (st._afkShatter && st._afkShatter === id && (actor || P()) === P()) return true; } catch (e) {} return oSealed2.apply(this, arguments); }finally{__P.x(__pi)}}; }
+  if (A && typeof A.active === 'function') { var oActive = A.active; A.active = function (actor) {var __pi=__P.e(15831);try{ var r = oActive.apply(this, arguments); try { var a = actor || P(); if (r && r.tier === 'samsara') { var s1 = data(a), c = s1 && s1.cloth && s1.cloth[r.id]; if (c && c.broken && !c.ex) return null; } } catch (e) {} return r; }finally{__P.x(__pi)}}; }
+  var hookFinish = function () {var __pi=__P.e(15833);try{
     var FT = W.__afkFinalTiers; if (!FT || typeof FT.finish !== 'function' || FT.finish.__afkZd) return;
     var o = FT.finish;
-    FT.finish = function (md, result) { var r = o.apply(this, arguments); try { var st = S(), id = st._afkShatter; st._afkShatter = null; if (md === 'tier3' && id) { var p = P(), c = cl(p, id); c.broken = true; c.recoveryPending = false; sys('<span class="text-red-300">「' + esc((rows().filter(function (x) { return x.id === id; })[0] || {}).n || '聖衣') + '」碎了。請到席琳神殿找星鑄師 艾琳娜，免費回收成青銅聖衣，重新修練至白銀、黃金、神聖衣。</span>'); try { calcStats(); saveGame(); } catch (e) {} } } catch (e) {} return r; };
+    FT.finish = function (md, result) {var __pi=__P.e(15832);try{ var r = o.apply(this, arguments); try { var st = S(), id = st._afkShatter; st._afkShatter = null; if (md === 'tier3' && id) { var p = P(), c = cl(p, id); c.broken = true; c.recoveryPending = false; sys('<span class="text-red-300">「' + esc((rows().filter(function (x) { return x.id === id; })[0] || {}).n || '聖衣') + '」碎了。請到席琳神殿找星鑄師 艾琳娜，免費回收成青銅聖衣，重新修練至白銀、黃金、神聖衣。</span>'); try { calcStats(); saveGame(); } catch (e) {} } } catch (e) {} return r; }finally{__P.x(__pi)}};
     FT.finish.__afkZd = true;
-  };
+  }finally{__P.x(__pi)}};
   hookFinish(); try { W.addEventListener('load', hookFinish); } catch (e) {}
 
   // ── 艾琳娜 ──
-  var paint = function (div) {
+  var paint = function (div) {var __pi=__P.e(15835);try{
     var box = div.querySelector('#afk-zd-elena'); if (!box) return;
     var p = P(); if (!p) return;
     var why = canEnter(p), s = store(p), h = '<div class="ax-h">黃道十二宮</div><div class="ax-note">' + '三層星階、每層五波，第五波是那一宮的星衛，最上層是守宮者。時限 15 分鐘；倒下、時間到或離開就失敗。每天從十二宮挑出三宮，選一宮打。</div>';
     h += '<div class="ax-note">每次通關：黃金修復之砂 ×1；每一宮第一次通關：該宮之印 ×1；30% 聖衣光輝碎片；守宮者偶爾留下黃道星卡。</div>';
-    today().forEach(function (x) { h += K.rowHtml({ key: x.k, name: x.n + '・' + x.g + (s.first[x.k] ? '（已拿過宮之印）' : ''), color: '#fde047', desc: x.d, why: why || '', btns: [['zd:' + x.k, '進入', !why]] }, 'data-zd'); });
+    today().forEach(function (x) {var __pi=__P.e(15834);try{ h += K.rowHtml({ key: x.k, name: x.n + '・' + x.g + (s.first[x.k] ? '（已拿過宮之印）' : ''), color: '#fde047', desc: x.d, why: why || '', btns: [['zd:' + x.k, '進入', !why]] }, 'data-zd'); }finally{__P.x(__pi)}});
     if(W.LineageClothProgression)h+=W.LineageClothProgression.renderNpc(p);
     else h+='<div class="ax-note">聖衣修練模組尚未載入，請重新整理後再試。</div>';
     if (W.__afkStarCard) { try { h += W.__afkStarCard.npcHtml(p); } catch (e) { console.warn('[AFK-zodiac] starcard', e); } }
     K.repaint(box, h);
-  };
-  var render = function (div) {
+  }finally{__P.x(__pi)}};
+  var render = function (div) {var __pi=__P.e(15837);try{
     if (!div) return; K.css();
     div.innerHTML = '<div class="afk-ax"><div class="ax-lore">「雅典娜的星座之力散落在十二宮。把砂帶回來，我替你把聖衣鍛回它該有的樣子。」</div></div>';
     var box = document.createElement('div'); box.className = 'afk-ax'; box.id = 'afk-zd-elena'; div.appendChild(box); paint(div);
-    if (!div.__afkZdBound) { div.__afkZdBound = true; div.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-star],button[data-zd]'); if (!b || b.disabled || !div.querySelector('#afk-zd-elena')) return; var k = b.getAttribute('data-star') || b.getAttribute('data-zd') || ''; if (/^zd:/.test(k)) enter(k.slice(3)); else if (/^ex:/.test(k)) forge(k.slice(3)); else if (/^sp:/.test(k)) { var q2 = k.slice(3).split(':'); try { W.LineageClothProgression.specialForge(q2[0], q2[1]); } catch (e2) { sys('<span class="text-amber-300">' + esc(e2.message) + '</span>'); } } else if (/^star:/.test(k)) starUp(k.slice(5)); paint(div); }); }
-  };
+    if (!div.__afkZdBound) { div.__afkZdBound = true; div.addEventListener('click', function (ev) {var __pi=__P.e(15836);try{ var b = ev.target.closest('button[data-star],button[data-zd]'); if (!b || b.disabled || !div.querySelector('#afk-zd-elena')) return; var k = b.getAttribute('data-star') || b.getAttribute('data-zd') || ''; if (/^zd:/.test(k)) enter(k.slice(3)); else if (/^ex:/.test(k)) forge(k.slice(3)); else if (/^sp:/.test(k)) { var q2 = k.slice(3).split(':'); try { W.LineageClothProgression.specialForge(q2[0], q2[1]); } catch (e2) { sys('<span class="text-amber-300">' + esc(e2.message) + '</span>'); } } else if (/^star:/.test(k)) starUp(k.slice(5)); paint(div); }finally{__P.x(__pi)}}); }
+  }finally{__P.x(__pi)}};
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '星鑄師', type: 'quest', classicHide: true, d: '替聖衣鍛進星光的鑄匠。黃道十二宮的入口，也是神聖衣 的鑄造處。' });
   K.hookNpc(NPC_ID, NPC_N, '星鑄師', render);
 
-  function growthRestore(q){
+  function growthRestore(q){var __pi=__P.e(15838);try{
     if(!q){run=null;lastMap=mapState.current;return;}
     if(!BYK[q.k]||!(q.until>Date.now())||!Number.isInteger(q.layer)||q.layer<1||q.layer>ZT.layers||!Number.isInteger(q.wave)||q.wave<1||q.wave>ZT.waves||mapState.current!==MAP)throw Error('十二宮挑戰已逾時或進度不相容，請結束本輪');
     run=JSON.parse(JSON.stringify(q));lastMap=MAP;
-  }
-  W.__afkZodiac = { H: H, ZT: ZT, today: today, canEnter: canEnter, enter: enter, run: function () { return run; }, growthCheckpoint:function(){return run?JSON.parse(JSON.stringify(run)):null;},growthRestore:growthRestore, forge: forge, starUp: starUp, repaint: paint, isEx: isEx, store: store, MAP: MAP, SAND: SAND };
+  }finally{__P.x(__pi)}}
+  W.__afkZodiac = { H: H, ZT: ZT, today: today, canEnter: canEnter, enter: enter, run: function () { return run; }, growthCheckpoint:function(){var __pi=__P.e(15839);try{return run?JSON.parse(JSON.stringify(run)):null;}finally{__P.x(__pi)}},growthRestore:growthRestore, forge: forge, starUp: starUp, repaint: paint, isEx: isEx, store: store, MAP: MAP, SAND: SAND };
   try { console.log('[AFK-zodiac] 已載入：黃道十二宮、神聖衣'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

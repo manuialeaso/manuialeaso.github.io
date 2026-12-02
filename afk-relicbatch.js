@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-relicbatch.js — 遺物整理:重複的一次清掉,可以賣金幣或回收換龍鑽
  *
  * 玩家要什麼:「有了更好的遺物,一般的想賣掉換鑽石」。而遺物特別容易堆——它們幾乎都
@@ -45,10 +45,10 @@
  *   renderRelicBook,我方後包＝在最外層,插入點不會被它的說明行擠掉)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4883);try{
 
   var DIA_PER_RELIC = 3;   // 舊定價；afk-relicsell 載入時改用商人收購價（+0＝500、每 +1 多 100，最高 +15）
-  var diaOf = function (id) { try { return window.__afkRelicSell ? window.__afkRelicSell.price(id) : DIA_PER_RELIC; } catch (e) { return DIA_PER_RELIC; } };
+  var diaOf = function (id) {var __pi=__P.e(4814);try{ try { return window.__afkRelicSell ? window.__afkRelicSell.price(id) : DIA_PER_RELIC; } catch (e) { return DIA_PER_RELIC; } }finally{__P.x(__pi)}};
   var KEEP_PER_ID = 1;     // 每個遺物 id 至少留幾件(寫死,不做選項;原因見檔頭)
 
   if (window.AFK_TOGGLES) {
@@ -57,41 +57,41 @@
       desc: '重複的遺物一次清掉，可以賣金幣或回收換龍鑽；每個遺物一定會留最好的一件'
     });
   }
-  function on() {
+  function on() {var __pi=__P.e(4815);try{
     try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('relicbatch'); } catch (e) { return true; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 小工具 ────────────────────────────────────────────────
   // ⚠️ player 是 js/01 的 `let player`、DB 是 `const DB`——都不在 window 上,一律裸名 + typeof 探
-  function P() { return (typeof player !== 'undefined') ? player : null; }
-  function ITEMS() { try { return DB.items; } catch (e) { return null; } }
+  function P() {var __pi=__P.e(4816);try{ return (typeof player !== 'undefined') ? player : null; }finally{__P.x(__pi)}}
+  function ITEMS() {var __pi=__P.e(4817);try{ try { return DB.items; } catch (e) { return null; } }finally{__P.x(__pi)}}
   function loaded() { var p = P(); return !!(p && p.cls); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+  function esc(s) {var __pi=__P.e(4819);try{
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(4818);try{
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 2026-11-01（玩家：有詞條的遺物也要能一起賣）：合成過的 +N、第二詞綴、昇華、至高的支配（afk-relicplus 的衍生 id「基底~r…」）
   //   也列進來，跟同一件基底遺物放在同一組；「每件遺物自動留最好的 1 件」照舊（+N、昇華越高越好）。原本 +N 遺物整個不列入。
-  function baseIdOf(id) { return String(id || '').split('~')[0]; }
-  function isRelicId(id) {
+  function baseIdOf(id) {var __pi=__P.e(4820);try{ return String(id || '').split('~')[0]; }finally{__P.x(__pi)}}
+  function isRelicId(id) {var __pi=__P.e(4821);try{
     try { var d = ITEMS()[id], b = ITEMS()[baseIdOf(id)]; return !!(d && b && typeof isRelic === 'function' && isRelic(b)); } catch (e) { return false; }
-  }
-  function plusInfo(id) {
+  }finally{__P.x(__pi)}}
+  function plusInfo(id) {var __pi=__P.e(4822);try{
     var m = /~r(\d{1,2})(?:~((?:relic_|wpn_)[a-z0-9_]+))?(?:~a(\d))?(?:~e(\d))?/.exec(String(id || ''));
     return m ? { n: +m[1], fx: !!m[2], asc: m[3] != null ? +m[3] : null, evo: m[4] != null ? +m[4] : null } : null;
-  }
-  function fullNameHtml(it) {
+  }finally{__P.x(__pi)}}
+  function fullNameHtml(it) {var __pi=__P.e(4823);try{
     try {
       var h = getItemFullName(it);
       return String(h).replace(/\s*\(\d+\)\s*(<\/[^>]+>)?\s*$/, '$1');   // 核心全名尾巴帶整疊數量,數量我們自己顯示
     } catch (e) {}
     try { return esc(ITEMS()[it.id].n); } catch (e) { return esc(it.id); }
-  }
-  function iconOf(d) { try { return getIconUrl(d); } catch (e) { return (d && d.img) || ''; } }
+  }finally{__P.x(__pi)}}
+  function iconOf(d) {var __pi=__P.e(4824);try{ try { return getIconUrl(d); } catch (e) { return (d && d.img) || ''; } }finally{__P.x(__pi)}}
 
   // 詞綴分數:三種各算 1(白板 0 ～ 三詞綴 3)。用來決定「保留哪一件」與清單排序。
-  function affixScore(it) {
+  function affixScore(it) {var __pi=__P.e(4825);try{
     var s = 0;
     if (it.bless === true) s++;
     if (it.anc) s++;
@@ -99,51 +99,51 @@
     var pi = plusInfo(it.id);   // +N／第二詞綴／昇華／至高的支配：排在白板與一般詞綴前面（保留的是最好的那件）
     if (pi) s += 10 * pi.n + (pi.fx ? 5 : 0) + (pi.asc != null ? 200 + 20 * pi.asc : 0) + (pi.evo != null ? 300 : 0);
     return s;
-  }
-  function variantKey(it) {
+  }finally{__P.x(__pi)}}
+  function variantKey(it) {var __pi=__P.e(4826);try{
     return (it.id && it.id.indexOf('~') > 0 ? it.id + '#' : '') + (it.bless === true ? 'B' : '') + '|' + (it.anc || '') + '|' + (it.attr || '') + '|' + (Math.floor(Number(it.en) || 0));
-  }
-  function affixPills(it) {
+  }finally{__P.x(__pi)}}
+  function affixPills(it) {var __pi=__P.e(4827);try{
     var out = '';
     if (it.bless === true) out += '<i class="rb-pill rb-pill-bless">祝福</i>';
     if (it.anc) out += '<i class="rb-pill rb-pill-anc">遠古系</i>';
     if (it.attr) out += '<i class="rb-pill rb-pill-attr">屬性</i>';
     return out;
-  }
-  function sellPriceOf(it) { try { return Math.max(0, Math.floor(getSellPrice(it) || 0)); } catch (e) { return 0; } }
-  function entryCnt(it) {
+  }finally{__P.x(__pi)}}
+  function sellPriceOf(it) {var __pi=__P.e(4828);try{ try { return Math.max(0, Math.floor(getSellPrice(it) || 0)); } catch (e) { return 0; } }finally{__P.x(__pi)}}
+  function entryCnt(it) {var __pi=__P.e(4829);try{
     var n = Math.floor(Number(it && it.cnt));
     return (isFinite(n) && n >= 1) ? n : 1;
-  }
+  }finally{__P.x(__pi)}}
 
-  function warehouseItems() {
+  function warehouseItems() {var __pi=__P.e(4830);try{
     try {
       if (typeof loadWarehouse !== 'function') return [];
       var w = loadWarehouse();
       return (w && Array.isArray(w.items)) ? w.items : [];
     } catch (e) { return []; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 龍鑽(潘朵拉共用資料) ──────────────────────────────────
-  function diaReady() {
+  function diaReady() {var __pi=__P.e(4831);try{
     return typeof window.pandoraGetSharedDiamonds === 'function' && typeof window.pandoraAdjustSharedDiamonds === 'function';
-  }
-  function diaBalance() {
+  }finally{__P.x(__pi)}}
+  function diaBalance() {var __pi=__P.e(4832);try{
     if (!diaReady()) return 0;
     var n = Number(window.pandoraGetSharedDiamonds());
     return isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
-  }
-  function diaAdjust(delta) {
+  }finally{__P.x(__pi)}}
+  function diaAdjust(delta) {var __pi=__P.e(4833);try{
     if (!diaReady()) return { ok: false, error: '龍之鑽石系統未就緒。' };
     var r = window.pandoraAdjustSharedDiamonds(delta) || {};
     if (r.ok) return { ok: true };
     return { ok: false, error: r.error || (r.busy ? '共用資料忙碌中，請稍後再試。' : '龍之鑽石異動失敗。') };
-  }
+  }finally{__P.x(__pi)}}
   // 動過共用鑽石就得確認角色存檔真的落盤,否則兩份資料不同步。saveGame 回非 true 一律當沒成功。
-  function persistOk() {
+  function persistOk() {var __pi=__P.e(4834);try{
     try { return typeof saveGame === 'function' && saveGame() === true; }
     catch (e) { console.warn('[AFK-relicbatch] saveGame failed', e); return false; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 掃描:把背包＋倉庫的遺物依 id 分組、組內依詞綴分列 ──────
   var groups = [];      // [{ id, def, name, icon, total, locked, keepKey, variants:[...] , expanded }]
@@ -155,13 +155,13 @@
   var filter = 'avail';
   var search = '';
 
-  function scan() {
+  function scan() {var __pi=__P.e(4840);try{
     var p = P(), items = ITEMS();
     groups = [];
     if (!p || !items) return;
     var byId = Object.create(null);
 
-    function add(it, source) {
+    function add(it, source) {var __pi=__P.e(4835);try{
       if (!it || !it.id || !isRelicId(it.id)) return;
       if (it.lock) { (byId[baseIdOf(it.id)] = byId[baseIdOf(it.id)] || newGroup(baseIdOf(it.id))).locked += entryCnt(it); return; }   // 上鎖的只計數、不列入
       var gid = baseIdOf(it.id), g = byId[gid] = byId[gid] || newGroup(gid);
@@ -175,11 +175,11 @@
       v.cnt += n;
       if (source === 'warehouse') v.wh += n; else v.inv += n;
       g.total += n;
-    }
-    function newGroup(id) {
+    }finally{__P.x(__pi)}}
+    function newGroup(id) {var __pi=__P.e(4836);try{
       var d = items[id];
       return { id: id, def: d, name: (d && d.n) || id, icon: iconOf(d), total: 0, locked: 0, vmap: Object.create(null), variants: [], keepKey: null, expanded: false };
-    }
+    }finally{__P.x(__pi)}}
 
     (Array.isArray(p.inv) ? p.inv : []).forEach(function (it) { add(it, 'inventory'); });
     warehouseItems().forEach(function (it) { add(it, 'warehouse'); });
@@ -187,73 +187,73 @@
     for (var id in byId) {
       var g = byId[id];
       if (!g.total) continue;                         // 只有上鎖的 → 整組不列
-      g.variants.sort(function (a, b) {               // 好的排前面:詞綴多 → 賣價高 → key 穩定
+      g.variants.sort(function (a, b) {var __pi=__P.e(4837);try{               // 好的排前面:詞綴多 → 賣價高 → key 穩定
         return (b.score - a.score) || (b.gold - a.gold) || (a.key < b.key ? -1 : 1);
-      });
+      }finally{__P.x(__pi)}});
       // 自動保留最好的那一件「基底 id」遺物(+N 等衍生 id 不算:留著它擋不住抽獎池,見檔頭)
       var baseV = g.variants.filter(function (v) { return !v.plus; });
       g.keepKey = baseV.length ? baseV[0].key : null;
-      g.variants.forEach(function (v) { v.avail = v.cnt - (v.key === g.keepKey ? KEEP_PER_ID : 0); });
+      g.variants.forEach(function (v) {var __pi=__P.e(4838);try{ v.avail = v.cnt - (v.key === g.keepKey ? KEEP_PER_ID : 0); }finally{__P.x(__pi)}});
       g.availTotal = g.variants.reduce(function (s, v) { return s + Math.max(0, v.avail); }, 0);
       delete g.vmap;
       groups.push(g);
     }
-    groups.sort(function (a, b) { return (b.availTotal - a.availTotal) || (a.name < b.name ? -1 : 1); });
-  }
+    groups.sort(function (a, b) {var __pi=__P.e(4839);try{ return (b.availTotal - a.availTotal) || (a.name < b.name ? -1 : 1); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   function rowKey(gid, vkey) { return gid + '::' + vkey; }
-  function visibleGroups() {
+  function visibleGroups() {var __pi=__P.e(4843);try{
     var q = search.trim();
-    return groups.filter(function (g) {
+    return groups.filter(function (g) {var __pi=__P.e(4842);try{
       if (q && String(g.name).indexOf(q) < 0) return false;
       if (filter === 'all') return true;
       if (filter === 'avail') return g.availTotal > 0;
-      if (filter === 'plain') return g.variants.some(function (v) { return v.score === 0 && v.avail > 0; });
+      if (filter === 'plain') return g.variants.some(function (v) {var __pi=__P.e(4841);try{ return v.score === 0 && v.avail > 0; }finally{__P.x(__pi)}});
       if (filter === 'affix') return g.variants.some(function (v) { return v.score > 0 && v.avail > 0; });
       return true;
-    });
-  }
-  function selectableRows(g) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function selectableRows(g) {var __pi=__P.e(4844);try{
     return g.variants.filter(function (v) { return v.avail > 0; });
-  }
+  }finally{__P.x(__pi)}}
   // 這一列實際要整理幾件(沒選 → 0;超過可整理件數就壓回去)
-  function qtyOf(g, v) {
+  function qtyOf(g, v) {var __pi=__P.e(4845);try{
     if (!(v.avail > 0)) return 0;
     var q = sel[rowKey(g.id, v.key)];
     if (!q) return 0;
     if (q === true) return v.avail;
     q = Math.floor(Number(q) || 0);
     return Math.max(0, Math.min(v.avail, q));
-  }
+  }finally{__P.x(__pi)}}
   // 全選／只選白板:pick(v) 決定哪些列要勾;每種遺物從最好的開始先多留 keepN 件,剩下的才選進去
-  function pickRows(pick) {
-    visibleGroups().forEach(function (g) {
+  function pickRows(pick) {var __pi=__P.e(4848);try{
+    visibleGroups().forEach(function (g) {var __pi=__P.e(4847);try{
       var left = keepN;
-      selectableRows(g).forEach(function (v) {   // variants 已依「好的排前面」排序
+      selectableRows(g).forEach(function (v) {var __pi=__P.e(4846);try{   // variants 已依「好的排前面」排序
         if (!pick(v)) return;
         var skip = Math.min(left, v.avail);
         left -= skip;
         var q = v.avail - skip;
         var k = rowKey(g.id, v.key);
         if (q > 0) sel[k] = q; else delete sel[k];
-      });
-    });
-  }
-  function selTotals() {
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function selTotals() {var __pi=__P.e(4851);try{
     var n = 0, gold = 0, dia = 0, plus = 0;
-    groups.forEach(function (g) {
-      g.variants.forEach(function (v) {
+    groups.forEach(function (g) {var __pi=__P.e(4850);try{
+      g.variants.forEach(function (v) {var __pi=__P.e(4849);try{
         var q = qtyOf(g, v);
         if (q > 0) { n += q; gold += q * v.gold; dia += q * diaOf(v.sample && v.sample.id); if (v.plus) plus += q; }
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     return { n: n, gold: gold, dia: dia, plus: plus };
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 版面 ──────────────────────────────────────────────────
   var layer = null, searchTimer = null;
 
-  function build() {
+  function build() {var __pi=__P.e(4862);try{
     var m = document.createElement('div');
     m.id = 'rb-modal';
     m.innerHTML =
@@ -297,42 +297,42 @@
     document.getElementById('rb-sell').addEventListener('click', function () { runAction('gold'); });
     document.getElementById('rb-dia').addEventListener('click', function () { runAction('dia'); });
 
-    document.getElementById('rb-all').addEventListener('click', function () {
+    document.getElementById('rb-all').addEventListener('click', function () {var __pi=__P.e(4852);try{
       pickRows(function (v) { return !v.plus; });   // 強化過的要自己點
       render();
-    });
-    document.getElementById('rb-plain').addEventListener('click', function () {
+    }finally{__P.x(__pi)}});
+    document.getElementById('rb-plain').addEventListener('click', function () {var __pi=__P.e(4853);try{
       sel = Object.create(null);
       pickRows(function (v) { return v.score === 0 && !v.plus; });
       render();
-    });
+    }finally{__P.x(__pi)}});
     var kn = document.getElementById('rb-keepn');
-    kn.addEventListener('change', function () {
+    kn.addEventListener('change', function () {var __pi=__P.e(4854);try{
       keepN = Math.max(0, Math.min(999, Math.floor(Number(kn.value) || 0)));
       kn.value = keepN;
       try { localStorage.setItem(KEEPN_KEY, String(keepN)); } catch (e) {}
-    });
-    document.getElementById('rb-none').addEventListener('click', function () { sel = Object.create(null); render(); });
+    }finally{__P.x(__pi)}});
+    document.getElementById('rb-none').addEventListener('click', function () {var __pi=__P.e(4855);try{ sel = Object.create(null); render(); }finally{__P.x(__pi)}});
 
-    document.getElementById('rb-chips').addEventListener('click', function (e) {
+    document.getElementById('rb-chips').addEventListener('click', function (e) {var __pi=__P.e(4856);try{
       var b = e.target.closest ? e.target.closest('.rb-chip') : null;
       if (!b) return;
       filter = b.dataset.f;
       render();
-    });
+    }finally{__P.x(__pi)}});
 
     var s = document.getElementById('rb-search');
-    s.addEventListener('input', function () {
+    s.addEventListener('input', function () {var __pi=__P.e(4858);try{
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () {
+      searchTimer = setTimeout(function () {var __pi=__P.e(4857);try{
         search = s.value || '';
         var lv = document.getElementById('rb-list'); if (lv) lv.scrollTop = 0;
         render();
-      }, 150);
-    });
+      }finally{__P.x(__pi)}}, 150);
+    }finally{__P.x(__pi)}});
 
     // 事件委派:展開/收合整組、切換單列勾選
-    document.getElementById('rb-list').addEventListener('click', function (e) {
+    document.getElementById('rb-list').addEventListener('click', function (e) {var __pi=__P.e(4859);try{
       var head = e.target.closest ? e.target.closest('.rb-g-head') : null;
       if (head) {
         var g0 = groups.filter(function (x) { return x.id === head.dataset.id; })[0];
@@ -356,9 +356,9 @@
       }
       if (sel[k]) delete sel[k]; else sel[k] = true;
       render();
-    });
+    }finally{__P.x(__pi)}});
     // 直接打數字(按 Enter 或離開輸入框才生效,避免打到一半畫面重畫)
-    document.getElementById('rb-list').addEventListener('change', function (e) {
+    document.getElementById('rb-list').addEventListener('change', function (e) {var __pi=__P.e(4860);try{
       var inp = e.target;
       if (!inp || !inp.classList || !inp.classList.contains('rb-qin')) return;
       var row = inp.closest('.rb-v[data-k]');
@@ -368,13 +368,13 @@
       if (nq <= 0) delete sel[row.dataset.k];
       else sel[row.dataset.k] = Math.min(av, nq);
       render();
-    });
-    document.getElementById('rb-list').addEventListener('keydown', function (e) {
+    }finally{__P.x(__pi)}});
+    document.getElementById('rb-list').addEventListener('keydown', function (e) {var __pi=__P.e(4861);try{
       if (e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('rb-qin')) e.target.blur();
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function render() {
+  function render() {var __pi=__P.e(4863);try{
     var host = document.getElementById('rb-list');
     if (!host) return;
     var chips = document.querySelectorAll('#rb-chips .rb-chip');
@@ -400,9 +400,9 @@
     if (bd) { bd.disabled = !t.n; bd.style.display = diaReady() ? '' : 'none'; }
     var bal = document.getElementById('rb-bal');
     if (bal) bal.innerHTML = diaReady() ? '🔷 <b>' + diaBalance().toLocaleString() + '</b>' : '';
-  }
+  }finally{__P.x(__pi)}}
 
-  function renderGroup(g) {
+  function renderGroup(g) {var __pi=__P.e(4865);try{
     var picked = selectableRows(g).reduce(function (s, v) { return s + qtyOf(g, v); }, 0);
     var head =
       '<div class="rb-g-head' + (g.expanded ? ' is-open' : '') + '" data-id="' + esc(g.id) + '">' +
@@ -419,7 +419,7 @@
       '</div>';
     if (!g.expanded) return '<div class="rb-g">' + head + '</div>';
 
-    var rows = g.variants.map(function (v) {
+    var rows = g.variants.map(function (v) {var __pi=__P.e(4864);try{
       var keep = (v.key === g.keepKey);
       var k = rowKey(g.id, v.key);
       var q = qtyOf(g, v);
@@ -450,24 +450,24 @@
             (diaReady() ? '<i class="rb-dia">🔷 ' + ((q || v.avail) * diaOf(v.sample && v.sample.id)) + '</i>' : '') + '</span>'
           : '<span class="rb-v-price"></span>') +
       '</div>';
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     return '<div class="rb-g is-open">' + head + '<div class="rb-vs">' + rows + '</div></div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 執行 ──────────────────────────────────────────────────
   // 依「目前選取」重新從實際資料取件(不用畫面上的快照),回傳 { ok, taken, gold, restore }
-  function consumeSelected() {
+  function consumeSelected() {var __pi=__P.e(4870);try{
     var p = P();
     if (!p || !Array.isArray(p.inv)) return { ok: false, error: '角色資料尚未就緒。' };
 
     var want = Object.create(null);   // id\0vkey -> 還要拿幾件
     var goldSum = 0, takenTotal = 0;
-    groups.forEach(function (g) {
-      g.variants.forEach(function (v) {
+    groups.forEach(function (g) {var __pi=__P.e(4867);try{
+      g.variants.forEach(function (v) {var __pi=__P.e(4866);try{
         var q = qtyOf(g, v);
         if (q > 0) want[rowKey(g.id, v.key)] = q;
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
 
     var invSnap = p.inv.map(function (it) { return it; });
     var invCnt = p.inv.map(entryCnt);
@@ -514,21 +514,21 @@
       if (!okw) { restoreInv(); return { ok: false, error: '倉庫寫入失敗，什麼都沒有變動。' }; }
     }
 
-    function restoreInv() {
+    function restoreInv() {var __pi=__P.e(4868);try{
       p.inv = invSnap;
       for (var z = 0; z < invSnap.length; z++) invSnap[z].cnt = invCnt[z];
-    }
-    function restoreAll() {
+    }finally{__P.x(__pi)}}
+    function restoreAll() {var __pi=__P.e(4869);try{
       restoreInv();
       if (whBefore) {
         try { if (typeof loadWarehouse === 'function') loadWarehouse(); } catch (e) {}   // 先重讀,讓 js/12 的 uid 快照跟上(同 js/24 的回滾註解)
         try { if (typeof saveWarehouse === 'function') saveWarehouse(whBefore); } catch (e) {}
       }
-    }
+    }finally{__P.x(__pi)}}
     return { ok: true, taken: takenTotal, gold: goldSum, restore: restoreAll };
-  }
+  }finally{__P.x(__pi)}}
 
-  function runAction(mode) {
+  function runAction(mode) {var __pi=__P.e(4871);try{
     if (!loaded()) return;
     var t = selTotals();
     if (!t.n) return;
@@ -544,9 +544,9 @@
     } else if (typeof confirm === 'function') {
       if (confirm(msg + ' 交出去就拿不回來。')) go();
     } else { go(); }
-  }
+  }finally{__P.x(__pi)}}
 
-  function doAction(mode) {
+  function doAction(mode) {var __pi=__P.e(4872);try{
     var t = selTotals();
     var p = P();
     if (!p || !t.n) return;
@@ -585,9 +585,9 @@
       : '整理了 ' + res.taken + ' 件遺物，獲得 ' + res.gold.toLocaleString() + ' 金幣。');
     scan();
     render();
-  }
+  }finally{__P.x(__pi)}}
 
-  function toast(text, bad) {
+  function toast(text, bad) {var __pi=__P.e(4873);try{
     try {
       if (typeof logSys === 'function') {
         logSys('<span class="' + (bad ? 'text-red-400' : 'text-amber-300') + '">' + esc(text) + '</span>');
@@ -595,10 +595,10 @@
       }
     } catch (e) {}
     try { console.log('[AFK-relicbatch] ' + text); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 開關視窗 ──────────────────────────────────────────────
-  function open() {
+  function open() {var __pi=__P.e(4874);try{
     if (!on()) return;
     if (!loaded()) return;
     if (!document.getElementById('rb-modal')) { injectCss(); build(); }
@@ -610,19 +610,19 @@
     document.getElementById('rb-modal').style.display = 'flex';
     render();
     layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(doClose) : null;   // 手機返回鍵 / ESC 可關
-  }
-  function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }
-  function doClose() {
+  }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(4875);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }finally{__P.x(__pi)}}
+  function doClose() {var __pi=__P.e(4876);try{
     layer = null;
     var m = document.getElementById('rb-modal');
     if (m) m.style.display = 'none';
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 入口 ①:遺物收集冊頁首 ────────────────────────────────
-  function hookRelicBook() {
+  function hookRelicBook() {var __pi=__P.e(4878);try{
     if (typeof window.renderRelicBook !== 'function' || window.renderRelicBook.__afkRelicBatch) return false;
     var orig = window.renderRelicBook;
-    window.renderRelicBook = function () {
+    window.renderRelicBook = function () {var __pi=__P.e(4877);try{
       var ret = orig.apply(this, arguments);
       if (on()) {
         try {
@@ -637,13 +637,13 @@
         } catch (e) { /* 入口沒插上不影響功能本體 */ }
       }
       return ret;
-    };
+    }finally{__P.x(__pi)}};
     window.renderRelicBook.__afkRelicBatch = true;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 入口 ②:自動化分頁的「🔌 外掛」列(沿用 afk-training / afk-dex 的共用列) ──
-  function injectAutoNav() {
+  function injectAutoNav() {var __pi=__P.e(4879);try{
     var panel = document.getElementById('tab-automation');
     if (!panel) return false;
     if (document.getElementById('m-afk-nav-relicbatch')) return true;
@@ -664,10 +664,10 @@
     b.addEventListener('click', open);
     row.appendChild(b);
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── CSS ───────────────────────────────────────────────────
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(4880);try{
     if (document.getElementById('rb-css')) return;
     var st = document.createElement('style');
     st.id = 'rb-css';
@@ -788,10 +788,10 @@
       '}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 起動 ──────────────────────────────────────────────────
-  function init() {
+  function init() {var __pi=__P.e(4882);try{
     if (typeof isRelic !== 'function' || typeof getSellPrice !== 'function' || !ITEMS()) {
       console.warn('[AFK-relicbatch] 缺少 isRelic / getSellPrice / DB，遺物整理停用（遊戲照常運作）。');
       return;
@@ -799,16 +799,16 @@
     injectCss();
     var okBook = hookRelicBook();
     var tries = 0;
-    var t = setInterval(function () {
+    var t = setInterval(function () {var __pi=__P.e(4881);try{
       var okNav = injectAutoNav();
       if (okNav || ++tries > 40) clearInterval(t);
-    }, 250);
+    }finally{__P.x(__pi)}}, 250);
     injectAutoNav();
     window.AFK_RELICBATCH = { open: open, close: close, groups: function () { scan(); return groups; } };
     console.log('[AFK-relicbatch] hooks OK — 遺物整理（賣金幣／回收換龍鑽 ' + DIA_PER_RELIC + ' 顆・每個遺物自動留 ' + KEEP_PER_ID + ' 件）'
       + (okBook ? '' : '・收集冊入口未掛上'));
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

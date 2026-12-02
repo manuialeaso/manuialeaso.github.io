@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-returnfast.js — 回城不卡（玩家 2026-10-27：回城畫面停 ~0.5 秒）
  *
  * 量測（玩家存檔、7 名傭兵）：回城的 changeMap 裡，「依最新存檔刷新全部隊員」（refreshAllAllies）
@@ -18,40 +18,40 @@
  *   ‧找不到核心的單名刷新函式時，退回原本一次跑完。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11390);try{
   var W = window;
   if (typeof W.changeMap !== 'function' || typeof W.refreshAllAllies !== 'function') { console.warn('[AFK-returnfast] 找不到 changeMap / refreshAllAllies，略過'); return; }
   if (W.changeMap.__afkReturnFast) return;
-  var inTown = function () { try { return typeof mapState !== 'undefined' && String(mapState.current || '').indexOf('town_') === 0; } catch (e) { return false; } };
+  var inTown = function () {var __pi=__P.e(11377);try{ try { return typeof mapState !== 'undefined' && String(mapState.current || '').indexOf('town_') === 0; } catch (e) { return false; } }finally{__P.x(__pi)}};
   var deferOn = 0, pending = false, st = { deferred: 0, ran: 0, skipped: 0, sliced: 0, slices: 0 };
 
   var oRefresh = W.refreshAllAllies;
-  var next = function (fn) { try { if (typeof MessageChannel === 'function') { var mc = new MessageChannel(); mc.port1.onmessage = function () { fn(); }; mc.port2.postMessage(0); return; } } catch (e) {} setTimeout(fn, 0); };
-  var canSlice = function () {
+  var next = function (fn) {var __pi=__P.e(11378);try{ try { if (typeof MessageChannel === 'function') { var mc = new MessageChannel(); mc.port1.onmessage = function () { fn(); }; mc.port2.postMessage(0); return; } } catch (e) {} setTimeout(fn, 0); }finally{__P.x(__pi)}};
+  var canSlice = function () {var __pi=__P.e(11379);try{
     return typeof W.refreshAllyOnce === 'function' && typeof W.mercEmploymentMap === 'function' && typeof W.mercClaimLosesTo === 'function'
       && typeof W.snapshotMercPrefs === 'function' && typeof W._settleAllyExp === 'function';
-  };
-  var finishUi = function () {
+  }finally{__P.x(__pi)}};
+  var finishUi = function () {var __pi=__P.e(11380);try{
     try { if (player && player.allies) player.allies.forEach(function (a) { if (a) a.mp = a.mmp; }); } catch (e) {}   // 照 changeMap 安全區分支：隊員 MP 補滿
     try { if (typeof calcStats === 'function') calcStats(); } catch (e) {}
     try { if (typeof updateUI === 'function') updateUI(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 分段版：內容與 js/06 refreshAllAllies 相同，只是拆開跑
-  var runSliced = function () {
+  var runSliced = function () {var __pi=__P.e(11385);try{
     var slots = ((player && player.allies) || []).map(function (a) { return a && a._slot; }).filter(function (x) { return x != null; });
     if (!slots.length) { finishUi(); return; }
     var n = 0, i = 0; st.sliced++;
-    var stepAlly = function () {
+    var stepAlly = function () {var __pi=__P.e(11381);try{
       if (i < slots.length) {
         try { var r = W.refreshAllyOnce(slots[i]); if (r && r.msg) logSys(r.msg); if (r && r.kind === 'refresh') n++; } catch (e) {}
         i++; st.slices++; next(stepAlly); return;
       }
       next(stepSave);
-    };
-    var stepSave = function () {
+    }finally{__P.x(__pi)}};
+    var stepSave = function () {var __pi=__P.e(11383);try{
       try {
         var hired = W.mercEmploymentMap();
-        (player.allies || []).slice().forEach(function (a) {
+        (player.allies || []).slice().forEach(function (a) {var __pi=__P.e(11382);try{
           if (!a || a._slot == null) return;
           var rival = hired[String(a._slot)];
           if (!rival || !W.mercClaimLosesTo(a, rival)) return;
@@ -59,22 +59,22 @@
           var m2 = W._settleAllyExp(a, 'dismiss');
           player.allies = player.allies.filter(function (x) { return x !== a; });
           logSys('<span class="text-amber-300">' + (a._allyName || ('存檔 ' + a._slot)) + ' 已受僱於 ' + rival.employerName + '，同一個角色不能同時受僱於兩位僱主，已自動解散。</span>' + (m2 ? ' ' + m2 : ''));
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) {}
       try { saveGame(); } catch (e) {}
       st.slices++;
       next(stepUi);
-    };
-    var stepUi = function () {
+    }finally{__P.x(__pi)}};
+    var stepUi = function () {var __pi=__P.e(11384);try{
       try { if (typeof W.syncMercenaryEmploymentRegistry === 'function') W.syncMercenaryEmploymentRegistry(true); } catch (e) {}
       try { if (n > 0) logSys('<span class="text-sky-300">已依最新存檔更新 ' + n + ' 名隊員的資料。</span>'); } catch (e) {}
       finishUi(); st.slices++; st.ran++; running = false;
-    };
+    }finally{__P.x(__pi)}};
     running = true;
     stepAlly();
-  };
+  }finally{__P.x(__pi)}};
   var running = false;
-  var run = function () {
+  var run = function () {var __pi=__P.e(11386);try{
     pending = false;
     if (!inTown()) { st.skipped++; return; }
     if (canSlice()) { if (!running) runSliced(); return 0; }
@@ -83,8 +83,8 @@
     st.ran++;
     finishUi();
     return n;
-  };
-  W.refreshAllAllies = function () {
+  }finally{__P.x(__pi)}};
+  W.refreshAllAllies = function () {var __pi=__P.e(11387);try{
     if (!deferOn) return oRefresh.apply(this, arguments);
     if (!pending) {
       pending = true; st.deferred++;
@@ -93,20 +93,20 @@
       try { if (typeof requestAnimationFrame === 'function' && !document.hidden) requestAnimationFrame(go); else go(); } catch (e) { go(); }
     }
     return 0;
-  };
+  }finally{__P.x(__pi)}};
   W.refreshAllAllies.__afkReturnFast = true;
 
   var oCM = W.changeMap;
-  W.changeMap = function (force) {
+  W.changeMap = function (force) {var __pi=__P.e(11388);try{
     if (force) return oCM.apply(this, arguments);
     deferOn++;
     try { return oCM.apply(this, arguments); } finally { deferOn--; }
-  };
+  }finally{__P.x(__pi)}};
   W.changeMap.__afkReturnFast = true;
 
-  W.__afkReturnFast = { stats: function () { return Object.assign({ pending: pending, running: running }, st); }, flush: function () { if (pending) return run(); } };
+  W.__afkReturnFast = { stats: function () {var __pi=__P.e(11389);try{ return Object.assign({ pending: pending, running: running }, st); }finally{__P.x(__pi)}}, flush: function () { if (pending) return run(); } };
   console.log('[AFK-returnfast] 已啟用：回城先換畫面，隊員刷新延到下一個空檔');
-})();
+}finally{__P.x(__pi)}})();
 
 /* ==========================================================================
  * 回城目的地（Ping 11-23 11:00／11:19）：
@@ -116,9 +116,9 @@
  *   做法：包 returnToTown，只把它第一次 setMapSelectors 的目的地換掉；其他限制（石化、裂痕、軍王之室…）照舊。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11395);try{
   var W = window;
-  var destOf = function () {
+  var destOf = function () {var __pi=__P.e(11392);try{
     try {
       var cur = mapState.current; if (!cur || /^town_/.test(cur)) return null;
       // 肯特由共用回村流程依持城與當前座標決定，保留它選好的目的地。
@@ -128,20 +128,20 @@
       if (typeof siegeVictoryActive === 'function' && siegeVictoryActive()) { var cs = victoryCityCfg().castle; if (cs && (mapRegionOf(cs) === key || reg.castleCity === victoryCityCfg().key)) return cs; }   // 這個地區有自己血盟的城堡
       // 11-27 Ping：有城堡回城堡——這個地區的城堡只要是自己血盟持有（不限主城）就回那座城堡
       try { if (typeof SIEGE_CITY !== 'undefined' && typeof ownsCastle === 'function') { for (var ck in SIEGE_CITY) { var sc = SIEGE_CITY[ck]; if (sc && sc.castle && ownsCastle(sc.key || ck) && (mapRegionOf(sc.castle) === key || reg.castleCity === (sc.key || ck))) return sc.castle; } } } catch (e2) {}
-      var towns = (reg.maps || []).map(function (m) { return m && m.v; }).filter(function (v) { return typeof v === 'string' && /^town_/.test(v) && !/_castle$/.test(v) && (DB.towns[v] || DB.maps[v]); });
+      var towns = (reg.maps || []).map(function (m) { return m && m.v; }).filter(function (v) {var __pi=__P.e(11391);try{ return typeof v === 'string' && /^town_/.test(v) && !/_castle$/.test(v) && (DB.towns[v] || DB.maps[v]); }finally{__P.x(__pi)}});
       var last = player && player.lastTownVisited;   // 地區有好幾個村莊：上一個待過的村莊在這個地區就回那裡，否則回地區的第一個村莊
       var town = towns.indexOf(last) >= 0 ? last : towns[0];
       return town || null;
     } catch (e) { return null; }
-  };
+  }finally{__P.x(__pi)}};
   var oRet = W.returnToTown;
   if (typeof oRet !== 'function') return;
-  W.returnToTown = function () {
+  W.returnToTown = function () {var __pi=__P.e(11394);try{
     var dest = destOf();
     if (!dest || typeof W.setMapSelectors !== 'function') return oRet.apply(this, arguments);
     var oSel = W.setMapSelectors, once = true;
-    W.setMapSelectors = function (v) { var a = Array.prototype.slice.call(arguments); if (once) { once = false; a[0] = dest; } return oSel.apply(this, a); };
+    W.setMapSelectors = function (v) {var __pi=__P.e(11393);try{ var a = Array.prototype.slice.call(arguments); if (once) { once = false; a[0] = dest; } return oSel.apply(this, a); }finally{__P.x(__pi)}};
     try { return oRet.apply(this, arguments); } finally { W.setMapSelectors = oSel; }
-  };
+  }finally{__P.x(__pi)}};
   W.__afkReturnDest = destOf;
-})();
+}finally{__P.x(__pi)}})();

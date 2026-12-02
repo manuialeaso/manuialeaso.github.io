@@ -1,17 +1,17 @@
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./save-bridge.js'),()=>require('./class-core.js')(require('./class-catalog.js')));else root.LineageRecovery=factory(root.LineageSaveBridge,()=>root.LineageClassCore);})(typeof globalThis!=='undefined'?globalThis:this,function(bridge,getClassCore){
- 'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());(function(root,factory){var __pi=__P.e(16770);try{if(typeof module==='object'&&module.exports)module.exports=factory(require('./save-bridge.js'),()=>require('./class-core.js')(require('./class-catalog.js')));else root.LineageRecovery=factory(root.LineageSaveBridge,()=>root.LineageClassCore);}finally{__P.x(__pi)}})(typeof globalThis!=='undefined'?globalThis:this,function(bridge,getClassCore){
+ 'use strict';var __pi=__P.e(16780);try{
  const ROLE=/^lineage_idle_save(?:_\d+)?$/;
  const ID='lineage-merged-recovery-v1';
  const QUARANTINE='lineage_repair_quarantine_v1';
  const DEVICE_CLOCK='afk_clock_v1';
  const brokenItem=it=>it!=null&&(!bridge.record(it)||!['string','number'].includes(typeof it.id)||String(it.id).trim()==='');
- function quarantineData(keys){
+ function quarantineData(keys){var __pi=__P.e(16771);try{
   if(!bridge.own(keys,QUARANTINE))return {format:'lineage-item-quarantine',schema:1,entries:[]};
   const q=bridge.parse(keys[QUARANTINE]);
   if(!q||q.format!=='lineage-item-quarantine'||q.schema!==1||!Array.isArray(q.entries))throw error('QUARANTINE','隔離區資料無法驗證，請先保留完整備份；不會覆蓋舊資料。');
   return q;
- }
- function quarantinePlan(keys,now=Date.now()){
+ }finally{__P.x(__pi)}}
+ function quarantinePlan(keys,now=Date.now()){var __pi=__P.e(16772);try{
   const changes=[],q=quarantineData(keys);let count=0;
   for(const key of bridge.roleKeys(keys)){
    let d;try{d=bridge.decode(keys[key]);bridge.validateRole(d.value);}catch{continue;}
@@ -23,9 +23,9 @@
   }
   if(count)changes.push({key:QUARANTINE,before:bridge.own(keys,QUARANTINE)?keys[QUARANTINE]:null,after:JSON.stringify(q),reason:'PRESERVE_QUARANTINE'});
   return {changes,count};
- }
- function error(code,message){const e=new Error(message);e.code=code;return e;}
- function capture(store){
+ }finally{__P.x(__pi)}}
+ function error(code,message){var __pi=__P.e(16773);try{const e=new Error(message);e.code=code;return e;}finally{__P.x(__pi)}}
+ function capture(store){var __pi=__P.e(16774);try{
   const journal=typeof window!=='undefined'&&window.GiranJournal&&store===window.localStorage?window.GiranJournal:null;
   const pending=journal?.flush();
   const out=Object.create(null);
@@ -33,8 +33,8 @@
   for(let i=0;i<store.length;i++){const k=store.key(i),v=store.getItem(k);if(k!==null&&k!==DEVICE_CLOCK&&k!=='giran.sync.pending'&&v!==null)out[k]=v;}
   if(pending)out[journal.key]=pending;
   return out;
- }
- function scan(keys,now=Date.now()){
+ }finally{__P.x(__pi)}}
+ function scan(keys,now=Date.now()){var __pi=__P.e(16775);try{
   const issues=[],changes=[],identities=new Map();let roles=0,bytes=0;
   const issue=(code,severity,message,extra={})=>issues.push({code,severity,message,...extra});
   for(const [key,raw] of Object.entries(keys)){
@@ -84,7 +84,7 @@
   }
   if(active.length)issue('OTHER_SESSION','blocking','另有遊戲分頁正在使用存檔；請先離開該分頁的遊戲，再重新檢查。',{automatic:false});
   return {schema:1,roles,estimatedBytes:bytes,issues,changes,activeSessions:active.length,canRepair:!active.length&&!issues.some(x=>x.code==='SESSION_DATA')};
- }
+ }finally{__P.x(__pi)}}
  const OPTIONAL=/^(afk_hist_|afk_diag_|afk_return_probe|lineage_repair_quarantine|lineage_growth_transaction_backup)|_bak$/;
  async function transact(store,changes,backup,options={}){
   if(!Array.isArray(changes)||changes.some(c=>typeof c.key!=='string'||!(c.after===null||typeof c.after==='string')))throw error('PLAN','修復計畫不完整。');
@@ -139,15 +139,15 @@
    e.backupId=receipt.id;e.rollbackFailed=failed;e.causeCode=cause.code||cause.name;e.failKey=cause.failKey;e.failSize=cause.failSize;e.used=used;throw e;
   }
  }
- function undoPlan(snapshot,current){
+ function undoPlan(snapshot,current){var __pi=__P.e(16777);try{
   if(!snapshot||snapshot.format!==ID||snapshot.schema!==1||!Array.isArray(snapshot.changes))throw error('BACKUP','這份備份不能用來撤銷修復。');
-  return snapshot.changes.filter(c=>c.key!==DEVICE_CLOCK).map(c=>{
+  return snapshot.changes.filter(c=>c.key!==DEVICE_CLOCK).map(c=>{var __pi=__P.e(16776);try{
    const v=bridge.own(current,c.key)?current[c.key]:null;
    if(v!==c.after)throw error('CONFLICT','修復後已有新的變更，不能直接撤銷；請保留現況並使用備份檢查。');
    return {key:c.key,before:v,after:c.before,reason:'UNDO'};
-  });
- }
- function fullRestorePlan(incoming,current){
+  }finally{__P.x(__pi)}});
+ }finally{__P.x(__pi)}}
+ function fullRestorePlan(incoming,current){var __pi=__P.e(16778);try{
   if(!bridge.record(incoming)||Object.values(incoming).some(v=>typeof v!=='string'))throw error('PACK','備份資料不完整。');
   const changes=[];
   for(const key of new Set([...Object.keys(current),...Object.keys(incoming)])){
@@ -161,12 +161,12 @@
   // 11-11 13:58：先刪、再寫角色與倉庫等重要資料，可再生的紀錄最後寫（空間不夠就略過）
   const rank=c=>c.after===null?0:OPTIONAL.test(c.key)?2:1;
   return changes.sort((a,b)=>rank(a)-rank(b));
- }
- function report(scanResult,events=[],build='merge-0.1'){
+ }finally{__P.x(__pi)}}
+ function report(scanResult,events=[],build='merge-0.1'){var __pi=__P.e(16779);try{
   return {format:'lineage-diagnostic',schema:1,build,createdAt:new Date().toISOString(),roles:scanResult.roles,
    issues:scanResult.issues.map(({code,severity,automatic,key})=>({code,severity,automatic,slot:key&&ROLE.test(key)?key.replace('lineage_idle_save_',''):undefined})),
    events:events.slice(-40).map(e=>({type:e.type,source:String(e.source||'').split(/[\\/]/).pop().split('?')[0],line:Number(e.line)||0})),
    includesSaveData:false};
- }
+ }finally{__P.x(__pi)}}
  return Object.freeze({capture,scan,transact,undoPlan,fullRestorePlan,report,ID,quarantinePlan,quarantineData,QUARANTINE});
-});
+}finally{__P.x(__pi)}});

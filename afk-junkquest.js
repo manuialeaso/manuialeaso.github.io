@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-junkquest.js — 古物學者的委託（玩家 2026-10-27：雜項素材不該只是打好玩的，改成有劇情的委託，
  *   分新手〔Lv60 以下〕／中階〔Lv60 以上〕／高階〔王裝〕三階）
  *
@@ -14,15 +14,15 @@
  * ‧每階素材的說明後面會加上「古物學者委託・○○材料」，滑鼠指到就知道用途。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7695);try{
   var W = window, T = W.AFK_TOGGLES, X = W.AFK_TTMI_ITEMS;
   if (T && T.register) T.register({ id: 'junkquest', name: '古物學者的委託', desc: '奇岩的古物學者用雜項素材換裝備，分新手／中階／高階三段劇情與常駐委託', group: '遊戲內容' });
-  var on = function () { return (!T || T.enabled('junkquest')) && !!X && (!X.enabled || X.enabled()); };
+  var on = function () {var __pi=__P.e(7637);try{ return (!T || T.enabled('junkquest')) && !!X && (!X.enabled || X.enabled()); }finally{__P.x(__pi)}};
   if (!X || typeof DB === 'undefined' || !DB.towns) return;
   var NPC = 'npc_junk_scholar', NAME = '古物學者 塞勒斯', TITLE = '雜項委託', TOWN = DB.towns.town_giran ? 'town_giran' : Object.keys(DB.towns)[0];
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(7638);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(7640);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(7639);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(7641);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var num = function (v) { return Number(v) || 0; };
 
   var TIER = [null,
@@ -48,38 +48,38 @@
 
   // ── 素材分階 ──
   var tiers = null;
-  var loadTiers = function () {
+  var loadTiers = function () {var __pi=__P.e(7644);try{
     if (tiers) return tiers;
     tiers = [null, [], [], []];
-    (X.junk ? X.junk() : []).forEach(function (x) { if (DB.items[x.id] && tiers[x.tier]) tiers[x.tier].push(x.id); });
+    (X.junk ? X.junk() : []).forEach(function (x) {var __pi=__P.e(7642);try{ if (DB.items[x.id] && tiers[x.tier]) tiers[x.tier].push(x.id); }finally{__P.x(__pi)}});
     for (var t = 1; t <= 3; t++) {
       tiers[t].sort();
-      tiers[t].forEach(function (id) { var d = DB.items[id]; var tag = '【古物學者委託・' + TIER[t].n + '材料】'; if (d && String(d.d || '').indexOf(tag) < 0) d.d = (d.d ? d.d + '\n' : '') + tag + '奇岩的古物學者 塞勒斯收這個，交付後換裝備。'; });
+      tiers[t].forEach(function (id) {var __pi=__P.e(7643);try{ var d = DB.items[id]; var tag = '【古物學者委託・' + TIER[t].n + '材料】'; if (d && String(d.d || '').indexOf(tag) < 0) d.d = (d.d ? d.d + '\n' : '') + tag + '奇岩的古物學者 塞勒斯收這個，交付後換裝備。'; }finally{__P.x(__pi)}});
     }
     return tiers;
-  };
+  }finally{__P.x(__pi)}};
   // ── 獎勵裝備 ──
   var pools = null;
-  var loadPools = function () {
+  var loadPools = function () {var __pi=__P.e(7646);try{
     if (pools) return pools;
     var mx = X.gearMax ? X.gearMax() : 51800;
     pools = [null, [], [], []];
-    (X.items || []).forEach(function (id) {
+    (X.items || []).forEach(function (id) {var __pi=__P.e(7645);try{
       var d = DB.items[id]; if (!d || d.gmOnly || d.ttmiRiftOnly || d.ttmiEvent || ['wpn', 'arm', 'acc'].indexOf(d.type) < 0) return;
       if (['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) >= 0) return;
       var v = num(d.p); pools[v <= mx ? 1 : v <= 500000 ? 2 : 3].push(id);
-    });
+    }finally{__P.x(__pi)}});
     return pools;
-  };
+  }finally{__P.x(__pi)}};
   // 高階獎勵＝「殘缺的」王裝（玩家 2026-10-27：真冥皇這些抽到的只能算弱化版）：能力數值全部減半，名稱前加「殘缺的」
   var KEEP_NUM = { p: 0, safe: 1, ttmiWeight: 1, ttmiSourceId: 1, gachaWeight: 1, weight: 1, lv: 1, minLv: 1, ttmiCost: 1, spd: 1, aspd: 1, atkSpd: 1, dollTier: 1 };
-  var half = function (v) { return v > 0 ? Math.floor(v / 2) : -Math.floor(-v / 2); };
-  var halfObj = function (o) { if (!o || typeof o !== 'object') return o; Object.keys(o).forEach(function (k) { if (typeof o[k] === 'number' && !KEEP_NUM[k]) o[k] = half(o[k]); else if (o[k] && typeof o[k] === 'object') halfObj(o[k]); }); return o; };
+  var half = function (v) {var __pi=__P.e(7647);try{ return v > 0 ? Math.floor(v / 2) : -Math.floor(-v / 2); }finally{__P.x(__pi)}};
+  var halfObj = function (o) {var __pi=__P.e(7649);try{ if (!o || typeof o !== 'object') return o; Object.keys(o).forEach(function (k) {var __pi=__P.e(7648);try{ if (typeof o[k] === 'number' && !KEEP_NUM[k]) o[k] = half(o[k]); else if (o[k] && typeof o[k] === 'object') halfObj(o[k]); }finally{__P.x(__pi)}}); return o; }finally{__P.x(__pi)}};
   var weakId = function (id) { return 'jq_weak_' + id; };
-  var makeWeak = function (id) {
+  var makeWeak = function (id) {var __pi=__P.e(7651);try{
     var b = DB.items[id], wid = weakId(id); if (!b) return null; if (DB.items[wid]) return wid;
     var d = JSON.parse(JSON.stringify(b));
-    Object.keys(d).forEach(function (k) { if (typeof d[k] === 'number' && !KEEP_NUM[k]) d[k] = half(d[k]); });
+    Object.keys(d).forEach(function (k) {var __pi=__P.e(7650);try{ if (typeof d[k] === 'number' && !KEEP_NUM[k]) d[k] = half(d[k]); }finally{__P.x(__pi)}});
     ['ttmiConditional', 'ttmiPeriodic'].forEach(function (k) { if (d[k]) halfObj(d[k]); });
     d.p = Math.floor(num(b.p) / 2); d.n = '殘缺的 ' + b.n; d.jqWeakOf = id; d.gachaWeight = 0;
     d.d = (b.d ? b.d + '\n' : '') + '【殘缺】古物學者從遺跡拼湊回來的仿品，能力只有原品的一半。';
@@ -88,27 +88,27 @@
     try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[id] && !WEAPON_TAGS[wid]) WEAPON_TAGS[wid] = WEAPON_TAGS[id].slice(); } catch (e) {}   // 🔧 殘缺品沿用原品武器種類（否則黑暗妖精裝不上雙刀/鋼爪/單手劍、攻速家族也錯成雙手劍）
     try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[b.n] !== undefined && ITEM_WEIGHTS[d.n] === undefined) ITEM_WEIGHTS[d.n] = ITEM_WEIGHTS[b.n]; } catch (e) {}   // 重量表以名稱為鍵：殘缺品沿用原品重量
     return wid;
-  };
-  var canWear = function (d, p) { var r = String(d.req || 'all'); return r === 'all' || r.split(',').indexOf(p.cls) >= 0; };
-  var availableItem = function (id) { var d = DB.items[id]; return !!(d && !d.afkDeleted && !d.ttmiRetired && !d.ttmiEvent && !d.ttmiDragonOnly); };
+  }finally{__P.x(__pi)}};
+  var canWear = function (d, p) {var __pi=__P.e(7652);try{ var r = String(d.req || 'all'); return r === 'all' || r.split(',').indexOf(p.cls) >= 0; }finally{__P.x(__pi)}};
+  var availableItem = function (id) {var __pi=__P.e(7653);try{ var d = DB.items[id]; return !!(d && !d.afkDeleted && !d.ttmiRetired && !d.ttmiEvent && !d.ttmiDragonOnly); }finally{__P.x(__pi)}};
   // 原始清單可供舊存檔辨識，但抽獎時必須看清理後的狀態，不能發出已停用或限定四龍掉落的裝備。
-  var availablePools = function () { return loadPools().map(function (list) { return list && list.filter(availableItem); }); };
-  var rollGear = function (t) {
+  var availablePools = function () {var __pi=__P.e(7655);try{ return loadPools().map(function (list) {var __pi=__P.e(7654);try{ return list && list.filter(availableItem); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var rollGear = function (t) {var __pi=__P.e(7656);try{
     var p = P(), pool = availablePools()[t], list = pool.filter(function (id) { return canWear(DB.items[id], p); });
     if (!list.length) list = pool;
     var g = list.length ? list[Math.floor(Math.random() * list.length)] : null;
     return g && t === 3 ? makeWeak(g) : g;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 進度 ──
-  var st = function () {
+  var st = function () {var __pi=__P.e(7657);try{
     var p = P(); if (!p) return null;
     var s = p._afkJunkQ = p._afkJunkQ || {};
     s.story = s.story || { 1: 0, 2: 0, 3: 0 }; s.bounty = s.bounty || {}; s.done = s.done || { 1: 0, 2: 0, 3: 0 };
     return s;
-  };
-  var count = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (n, it) { return n + (it && it.id === id && !it.lock ? Math.max(1, Math.floor(num(it.cnt) || 1)) : 0); }, 0) : 0; };
-  var take = function (id, k) {
+  }finally{__P.x(__pi)}};
+  var count = function (id) {var __pi=__P.e(7659);try{ var p = P(); return p ? (p.inv || []).reduce(function (n, it) {var __pi=__P.e(7658);try{ return n + (it && it.id === id && !it.lock ? Math.max(1, Math.floor(num(it.cnt) || 1)) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var take = function (id, k) {var __pi=__P.e(7660);try{
     var p = P();
     for (var i = p.inv.length - 1; i >= 0 && k > 0; i--) {
       var it = p.inv[i]; if (!it || it.id !== id || it.lock) continue;
@@ -116,37 +116,37 @@
       k -= use; if (c - use <= 0) p.inv.splice(i, 1); else it.cnt = c - use;
     }
     return k <= 0;
-  };
-  var storyReq = function (t, c) {
+  }finally{__P.x(__pi)}};
+  var storyReq = function (t, c) {var __pi=__P.e(7662);try{
     var list = loadTiers()[t]; if (!list.length) return [];
     var out = []; for (var k = 0; k < 3; k++) { var id = list[(c * 3 + k) % list.length]; if (out.indexOf(id) < 0) out.push(id); }
-    return out.map(function (id) { return { id: id, cnt: TIER[t].story }; });
-  };
-  var unlocked = function (t) {
+    return out.map(function (id) {var __pi=__P.e(7661);try{ return { id: id, cnt: TIER[t].story }; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var unlocked = function (t) {var __pi=__P.e(7663);try{
     var s = st(), p = P(); if (!s || !p) return false;
     if (t === 1) return true;
     return s.story[t - 1] >= 3 && num(p.lv) >= TIER[t].lv;
-  };
-  var newBounty = function (t) {
-    var skip = window.__afkBountySkip, list = loadTiers()[t].filter(function (id) { if (!availableItem(id)) return false; try { return !(typeof skip === 'function' && skip(id)); } catch (e) { return true; } }), k = Math.min(TIER[t].bounty[0], list.length), pick = [];   // 掉落被改走的素材（守護者之戒：專屬信物的原道具、四龍眼淚）不抽進常駐委託；劇情委託的排序清單不動
+  }finally{__P.x(__pi)}};
+  var newBounty = function (t) {var __pi=__P.e(7666);try{
+    var skip = window.__afkBountySkip, list = loadTiers()[t].filter(function (id) {var __pi=__P.e(7664);try{ if (!availableItem(id)) return false; try { return !(typeof skip === 'function' && skip(id)); } catch (e) { return true; } }finally{__P.x(__pi)}}), k = Math.min(TIER[t].bounty[0], list.length), pick = [];   // 掉落被改走的素材（守護者之戒：專屬信物的原道具、四龍眼淚）不抽進常駐委託；劇情委託的排序清單不動
     while (pick.length < k) { var i = Math.floor(Math.random() * list.length); pick.push(list.splice(i, 1)[0]); }
-    return { req: pick.map(function (id) { return { id: id, cnt: TIER[t].bounty[1] }; }), at: Date.now() };
-  };
-  var skipNow = function (id) { var f = window.__afkBountySkip; try { return !availableItem(id) || (typeof f === 'function' && !!f(id)); } catch (e) { return false; } };
+    return { req: pick.map(function (id) {var __pi=__P.e(7665);try{ return { id: id, cnt: TIER[t].bounty[1] }; }finally{__P.x(__pi)}}), at: Date.now() };
+  }finally{__P.x(__pi)}};
+  var skipNow = function (id) {var __pi=__P.e(7667);try{ var f = window.__afkBountySkip; try { return !availableItem(id) || (typeof f === 'function' && !!f(id)); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 11-20 Ping：常駐委託要在瘋狂席琳就能做完——舊存檔留著的委託若指定了只有夢域鏡才拿得到的材料（四龍眼淚）或已停用的道具，自動換一張
-  var bounty = function (t) { var s = st(); if (!s.bounty[t] || !s.bounty[t].req || !s.bounty[t].req.every(function (q) { return DB.items[q.id] && !skipNow(q.id); })) s.bounty[t] = newBounty(t); return s.bounty[t]; };
-  var enough = function (req) { return req.length > 0 && req.every(function (q) { return count(q.id) >= q.cnt; }); };
-  var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} };
-  var refresh = function () { try { if (typeof renderTabs === 'function') renderTabs(true); if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
-  var payAndGive = function (req, t, why) {
+  var bounty = function (t) {var __pi=__P.e(7669);try{ var s = st(); if (!s.bounty[t] || !s.bounty[t].req || !s.bounty[t].req.every(function (q) {var __pi=__P.e(7668);try{ return DB.items[q.id] && !skipNow(q.id); }finally{__P.x(__pi)}})) s.bounty[t] = newBounty(t); return s.bounty[t]; }finally{__P.x(__pi)}};
+  var enough = function (req) {var __pi=__P.e(7670);try{ return req.length > 0 && req.every(function (q) { return count(q.id) >= q.cnt; }); }finally{__P.x(__pi)}};
+  var save = function () {var __pi=__P.e(7671);try{ try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }finally{__P.x(__pi)}};
+  var refresh = function () {var __pi=__P.e(7672);try{ try { if (typeof renderTabs === 'function') renderTabs(true); if (typeof updateUI === 'function') updateUI(); } catch (e) {} }finally{__P.x(__pi)}};
+  var payAndGive = function (req, t, why) {var __pi=__P.e(7673);try{
     var p = P(), snap = p.inv.slice(), cnts = p.inv.map(function (x) { return x && x.cnt; });
     if (!req.every(function (q) { return take(q.id, q.cnt); })) { p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); return null; }
     var g = rollGear(t); if (!g) { p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); return null; }
     try { gainItem(g, 1, true, true); } catch (e) { p.inv = snap; return null; }
     sys('<span style="color:' + TIER[t].c + ';font-weight:700">【古物學者】</span>' + esc(why) + '：獲得 <b>' + esc(DB.items[g].n) + '</b>。');
     return g;
-  };
-  function turnStory(t) {
+  }finally{__P.x(__pi)}};
+  function turnStory(t) {var __pi=__P.e(7674);try{
     var s = st(); if (!on() || !s || !unlocked(t)) return false;
     var c = s.story[t]; if (c >= 3) return false;
     var req = storyReq(t, c); if (!enough(req)) { sys('<span class="text-red-400">委託材料還不夠。</span>'); return false; }
@@ -154,49 +154,49 @@
     s.story[t] = c + 1;
     if (s.story[t] >= 3) sys('<span style="color:' + TIER[t].c + '">【古物學者】' + esc(STORY[t].t) + ' 讀完了。' + TIER[t].n + '常駐委託開放' + (t < 3 ? '；下一篇需要 Lv' + TIER[t + 1].lv + '。' : '。') + '</span>');
     save(); refresh(); redraw(); return true;
-  }
-  function turnBounty(t) {
+  }finally{__P.x(__pi)}}
+  function turnBounty(t) {var __pi=__P.e(7675);try{
     var s = st(); if (!on() || !s || s.story[t] < 3) return false;
     var b = bounty(t); if (!enough(b.req)) { sys('<span class="text-red-400">委託材料還不夠。</span>'); return false; }
     var g = payAndGive(b.req, t, TIER[t].n + '常駐委託交付'); if (!g) return false;
     s.done[t] = (s.done[t] || 0) + 1; s.bounty[t] = newBounty(t);
     save(); refresh(); redraw(); return true;
-  }
+  }finally{__P.x(__pi)}}
   var REROLL_MS = 5 * 60 * 1000;
-  function reroll(t) {
+  function reroll(t) {var __pi=__P.e(7676);try{
     var s = st(); if (!on() || !s || s.story[t] < 3) return false;
     var b = bounty(t); if (Date.now() - num(b.rerollAt) < REROLL_MS) { sys('<span class="text-slate-400">塞勒斯：「委託單不是天天都有新的，晚點再來看看。」</span>'); return false; }
     s.bounty[t] = newBounty(t); s.bounty[t].rerollAt = Date.now(); save(); redraw(); return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 畫面 ──
   var view = 1;
-  var whereFrom = function (id) {
-    var out = []; try { Object.keys(MOB_DROPS).forEach(function (n) { if (out.length < 3 && (MOB_DROPS[n] || []).some(function (e) { return e[0] === id; })) out.push(n); }); } catch (e) {}
+  var whereFrom = function (id) {var __pi=__P.e(7678);try{
+    var out = []; try { Object.keys(MOB_DROPS).forEach(function (n) {var __pi=__P.e(7677);try{ if (out.length < 3 && (MOB_DROPS[n] || []).some(function (e) { return e[0] === id; })) out.push(n); }finally{__P.x(__pi)}}); } catch (e) {}
     return out;
-  };
-  var icon = function (id) { var d = DB.items[id], u = ''; try { u = getIconUrl(d); } catch (e) {} return '<div class="w-10 h-10 bg-slate-900 rounded border border-slate-600 flex items-center justify-center shrink-0 tip-host" data-tip-id="' + esc(id) + '"><img src="' + esc(u) + '" alt="" onerror="this.style.display=\'none\'" class="w-8 h-8 object-contain pointer-events-none"></div>'; };
-  var reqList = function (req) {
-    return '<div class="flex flex-col gap-2" style="margin:8px 0">' + req.map(function (q) {
+  }finally{__P.x(__pi)}};
+  var icon = function (id) {var __pi=__P.e(7679);try{ var d = DB.items[id], u = ''; try { u = getIconUrl(d); } catch (e) {} return '<div class="w-10 h-10 bg-slate-900 rounded border border-slate-600 flex items-center justify-center shrink-0 tip-host" data-tip-id="' + esc(id) + '"><img src="' + esc(u) + '" alt="" onerror="this.style.display=\'none\'" class="w-8 h-8 object-contain pointer-events-none"></div>'; }finally{__P.x(__pi)}};
+  var reqList = function (req) {var __pi=__P.e(7681);try{
+    return '<div class="flex flex-col gap-2" style="margin:8px 0">' + req.map(function (q) {var __pi=__P.e(7680);try{
       var h = count(q.id), ok = h >= q.cnt, from = whereFrom(q.id);
       return '<div class="flex items-center gap-3">' + icon(q.id) + '<div class="min-w-0"><div class="font-bold"><span class="' + (ok ? 'text-green-400' : 'text-red-400') + '">' + h.toLocaleString() + '</span>/' + q.cnt + ' ' + esc(DB.items[q.id].n) + '</div>'
         + '<div class="text-xs text-slate-400">' + (from.length ? '掉落：' + esc(from.join('、')) + (from.length >= 3 ? '…' : '') : '') + '</div></div></div>';
-    }).join('') + '</div>';
-  };
+    }finally{__P.x(__pi)}}).join('') + '</div>';
+  }finally{__P.x(__pi)}};
   // ── 新手／中階／高階：一般小怪也會掉正在收的素材（Ping 11-18 22:07「新手收集任務 道具 開放一般小怪掉落 不要鎖定在副本」）──
   //   已解鎖的每一篇，接著劇情章或常駐委託時，任何地方（村莊、木人場、時光屋除外）打倒一般怪 5% 掉一個「這張委託還沒收齊」的素材；收齊就不再掉。原本的掉落照舊。
   var NOVICE_RATE = 0.05;
-  var noviceNeed = function () {   // 22:10 Ping「整個 新手 中階 高階 都要開放」：已解鎖的每一篇都算
+  var noviceNeed = function () {var __pi=__P.e(7683);try{   // 22:10 Ping「整個 新手 中階 高階 都要開放」：已解鎖的每一篇都算
     var s = st(); if (!s || !on()) return [];
     var out = [];
     for (var t = 1; t <= 3; t++) {
       if (!unlocked(t)) continue;
       var req = s.story[t] < 3 ? storyReq(t, s.story[t]) : (bounty(t).req || []);
-      req.forEach(function (q) { if (DB.items[q.id] && count(q.id) < q.cnt && !out.some(function (x) { return x.id === q.id; })) out.push(q); });
+      req.forEach(function (q) {var __pi=__P.e(7682);try{ if (DB.items[q.id] && count(q.id) < q.cnt && !out.some(function (x) { return x.id === q.id; })) out.push(q); }finally{__P.x(__pi)}});
     }
     return out;
-  };
-  var noviceDrop = function (m) {
+  }finally{__P.x(__pi)}};
+  var noviceDrop = function (m) {var __pi=__P.e(7684);try{
     var p = P(); if (!p || !m || m.boss || m.race === '建築' || m._train || m._rd || m._solo) return;
     var map = (typeof mapState !== 'undefined' && mapState) ? String(mapState.current || '') : '';
     if (!map || /^town_/.test(map) || map === 'time_room' || map === 'growth_mushroom' || (DB.towns && DB.towns[map])) return;   // 11-20：蘑菇秘境只給經驗、金幣、CJ的幸運符
@@ -208,19 +208,19 @@
     try { gainItem(q.id, 1, true, true); } catch (e) { return; }
     if (count(q.id) <= c0) return;   // 11-20：被其他規則擋下沒進背包 → 不要顯示「撿到了」
     sys('<span style="color:#86efac">【古物學者委託】撿到了 ' + esc(DB.items[q.id].n) + '（' + Math.min(count(q.id), q.cnt) + '／' + q.cnt + '）</span>');
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKillJ = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(7685);try{
       var m = null; try { m = mapState.mobs[idx]; } catch (e) {}
       var was = !!(m && m._dead), r = oKillJ.apply(this, arguments);
       try { if (m && !was && m._dead) noviceDrop(m); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
   var BOX = 'list-item bg-slate-800 rounded mb-3 border border-slate-700 p-3';
-  function render(div) {
+  function render(div) {var __pi=__P.e(7687);try{
     if (!div) return; var s = st(), p = P(); if (!s || !p) return;
     loadTiers();
     var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">';
@@ -248,24 +248,24 @@
     // 這一階的素材收集進度
     var have = tierList.filter(function (id) { return count(id) > 0; }).length;
     h += '<details class="' + BOX + '"><summary class="cursor-pointer font-bold">' + TIER[tv].n + '素材收集進度　<span class="text-slate-400 text-sm">' + have + '／' + tierList.length + ' 種</span></summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px">'
-      + tierList.map(function (id) { var n = count(id); return '<div class="flex items-center gap-2 text-sm" style="opacity:' + (n ? 1 : .55) + '">' + icon(id) + '<span class="min-w-0" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(DB.items[id].n) + ' <b class="' + (n ? 'text-green-400' : 'text-slate-500') + '">' + n.toLocaleString() + '</b></span></div>'; }).join('')
+      + tierList.map(function (id) {var __pi=__P.e(7686);try{ var n = count(id); return '<div class="flex items-center gap-2 text-sm" style="opacity:' + (n ? 1 : .55) + '">' + icon(id) + '<span class="min-w-0" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(DB.items[id].n) + ' <b class="' + (n ? 'text-green-400' : 'text-slate-500') + '">' + n.toLocaleString() + '</b></span></div>'; }finally{__P.x(__pi)}}).join('')
       + '</div></details>';
     div.innerHTML = h;
-  }
-  var redraw = function () { var c = document.getElementById('interaction-content'), nm = document.getElementById('interaction-npc-name'); if (c && nm && nm.innerText === NAME) render(c); };
-  var open = function () { if (!on()) return; if (typeof openTownFloatWindow === 'function') openTownFloatWindow(NAME, TITLE, render); };
+  }finally{__P.x(__pi)}}
+  var redraw = function () {var __pi=__P.e(7688);try{ var c = document.getElementById('interaction-content'), nm = document.getElementById('interaction-npc-name'); if (c && nm && nm.innerText === NAME) render(c); }finally{__P.x(__pi)}};
+  var open = function () {var __pi=__P.e(7689);try{ if (!on()) return; if (typeof openTownFloatWindow === 'function') openTownFloatWindow(NAME, TITLE, render); }finally{__P.x(__pi)}};
 
   // ── NPC ──
-  var addNpc = function () { var town = DB.towns[TOWN]; if (!town) return; town.npcs = town.npcs || []; if (!town.npcs.some(function (x) { return x.id === NPC; })) town.npcs.push({ id: NPC, n: NAME, title: TITLE, type: 'shop', d: '戴著厚眼鏡的學者，正在寫一本記錄冒險者遺物的書。用雜項素材換裝備，還有一段沒說完的故事。' }); };
-  var removeNpc = function () { var town = DB.towns[TOWN]; if (town && town.npcs) town.npcs = town.npcs.filter(function (x) { return x.id !== NPC; }); };
+  var addNpc = function () {var __pi=__P.e(7690);try{ var town = DB.towns[TOWN]; if (!town) return; town.npcs = town.npcs || []; if (!town.npcs.some(function (x) { return x.id === NPC; })) town.npcs.push({ id: NPC, n: NAME, title: TITLE, type: 'shop', d: '戴著厚眼鏡的學者，正在寫一本記錄冒險者遺物的書。用雜項素材換裝備，還有一段沒說完的故事。' }); }finally{__P.x(__pi)}};
+  var removeNpc = function () {var __pi=__P.e(7691);try{ var town = DB.towns[TOWN]; if (town && town.npcs) town.npcs = town.npcs.filter(function (x) { return x.id !== NPC; }); }finally{__P.x(__pi)}};
   if (on()) addNpc();
   if (typeof W.interactNPC === 'function') {
     var oI = W.interactNPC;
-    W.interactNPC = function (id) { if (id === NPC) { if (on()) open(); return; } return oI.apply(this, arguments); };
+    W.interactNPC = function (id) {var __pi=__P.e(7692);try{ if (id === NPC) { if (on()) open(); return; } return oI.apply(this, arguments); }finally{__P.x(__pi)}};
   }
-  if (T && typeof T.set === 'function') { var oSet = T.set; T.set = function (id) { var r = oSet.apply(this, arguments); if (id === 'junkquest' || id === 'ttmi-items') { if (on()) addNpc(); else removeNpc(); } return r; }; }
+  if (T && typeof T.set === 'function') { var oSet = T.set; T.set = function (id) {var __pi=__P.e(7693);try{ var r = oSet.apply(this, arguments); if (id === 'junkquest' || id === 'ttmi-items') { if (on()) addNpc(); else removeNpc(); } return r; }finally{__P.x(__pi)}}; }
   try { loadTiers(); loadPools()[3].forEach(makeWeak); } catch (e) {}
 
-  W.AFK_JUNKQ = { view: function (t) { view = Math.max(1, Math.min(3, Number(t) || 1)); redraw(); }, story: turnStory, bounty: turnBounty, reroll: reroll, open: open,
+  W.AFK_JUNKQ = { view: function (t) {var __pi=__P.e(7694);try{ view = Math.max(1, Math.min(3, Number(t) || 1)); redraw(); }finally{__P.x(__pi)}}, story: turnStory, bounty: turnBounty, reroll: reroll, open: open,
     tiers: function () { return loadTiers(); }, pools: availablePools, storyReq: storyReq, state: st };
-})();
+}finally{__P.x(__pi)}})();

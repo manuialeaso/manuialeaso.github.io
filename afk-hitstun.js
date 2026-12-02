@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-hitstun.js — 受擊硬直：理念加強＋平衡（玩家 2026-10-22 指定）
  *
  * 原本設計（天堂職業硬直）：被「直接命中」（物理／魔法，不含持續傷害）→ 下一次動作延後一段時間，
@@ -16,16 +16,16 @@
  *   ‧裝備的「硬直減免」照舊先扣
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7133);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('hitstun')) return;
   if (typeof window.applyPlayerHitstun !== 'function') { console.warn('[AFK-hitstun] 找不到 applyPlayerHitstun，略過'); return; }
 
   var CAP = 0.4;
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : null; };
-  var capped = function (hs, interval) { return (interval > 0) ? Math.min(hs, interval * CAP) : hs; };
+  var S = function () {var __pi=__P.e(7127);try{ return (typeof state !== 'undefined' && state) ? state : null; }finally{__P.x(__pi)}};
+  var capped = function (hs, interval) {var __pi=__P.e(7128);try{ return (interval > 0) ? Math.min(hs, interval * CAP) : hs; }finally{__P.x(__pi)}};
 
-  window.applyPlayerHitstun = function () {
+  window.applyPlayerHitstun = function () {var __pi=__P.e(7129);try{
     var s = S(); if (!s || !player || player.dead) return;
     var hs = (player.d && player.d.hitstun) || 0;
     if (hs <= 0) return;
@@ -46,22 +46,22 @@
       player.cds.atkSk = Math.max(0, Number(player.cds.atkSk) || 0) + capped(hs, cv);
       s._afkCastStun = true;
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.dualWieldOffhandAttack === 'function') {
     var oOff = window.dualWieldOffhandAttack;
-    window.dualWieldOffhandAttack = function () { var s = S(); if (s) s._afkOffStun = false; return oOff.apply(this, arguments); };
+    window.dualWieldOffhandAttack = function () {var __pi=__P.e(7130);try{ var s = S(); if (s) s._afkOffStun = false; return oOff.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (typeof window.castSkill === 'function') {
     var oCast = window.castSkill;
-    window.castSkill = function () { var r = oCast.apply(this, arguments); if (r) { var s = S(); if (s) s._afkCastStun = false; } return r; };
+    window.castSkill = function () {var __pi=__P.e(7131);try{ var r = oCast.apply(this, arguments); if (r) { var s = S(); if (s) s._afkCastStun = false; } return r; }finally{__P.x(__pi)}};
   }
   // 傭兵：同樣最多延後行動間隔的 40%（核心補丁 33 呼叫）
-  window.__afkHitstunFor = function (ally) {
+  window.__afkHitstunFor = function (ally) {var __pi=__P.e(7132);try{
     var hs = (ally && ally.d && ally.d.hitstun) || 0; if (hs <= 0) return 0;
     var iv = 0; try { iv = allyAttackIntervalTicks(ally, ally.statuses || {}); } catch (e) {}
     return capped(hs, iv);
-  };
+  }finally{__P.x(__pi)}};
 
   window.__afkHitstun = { CAP: CAP };
   console.log('[AFK-hitstun] 已啟用：主手／副手／攻擊施法一致吃硬直，每次最多延後動作間隔的 40%');
-})();
+}finally{__P.x(__pi)}})();

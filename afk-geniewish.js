@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-geniewish.js — 巨靈的三個願望：每一只都要有自己的三個願望（玩家 2026-11-05 10:35「三個願望進化後沒顯示 + 哪三種能力」）
  *
  *   核心在「拿到 +0 的那一刻」才抽願望（gainItem，存在物品的 gw）。遺物合成／昇華支配做出來的、舊存檔、
@@ -9,62 +9,62 @@
  *   ‧願望不同的兩只戒指不會再被併成一疊（物品簽章加上願望）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(5636);try{
   var W = window;
   var BASE = 'relic_genie_wishes';
   var POOL = ['hp60', 'mp30', 'md3', 'rd3', 'mdmg2', 'sp6', 'hpr10', 'mpr5', 'dr3', 'ac3', 'mr6', 'str1', 'dex1', 'int1', 'wis1', 'con1', 'cha1'];   // 與核心 gainItem 同一張表
-  var isGenie = function (it) { return !!(it && typeof it.id === 'string' && (it.id === BASE || it.id.indexOf(BASE + '~') === 0)); };
-  var hash = function (s) { s = String(s || ''); var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  var rng = function (seed) { var t = seed >>> 0; return function () { t = (t + 0x6D2B79F5) | 0; var x = Math.imul(t ^ (t >>> 15), t | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
-  var roll = function (it) {
+  var isGenie = function (it) {var __pi=__P.e(5624);try{ return !!(it && typeof it.id === 'string' && (it.id === BASE || it.id.indexOf(BASE + '~') === 0)); }finally{__P.x(__pi)}};
+  var hash = function (s) {var __pi=__P.e(5625);try{ s = String(s || ''); var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }finally{__P.x(__pi)}};
+  var rng = function (seed) {var __pi=__P.e(5627);try{ var t = seed >>> 0; return function () {var __pi=__P.e(5626);try{ t = (t + 0x6D2B79F5) | 0; var x = Math.imul(t ^ (t >>> 15), t | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}};
+  var roll = function (it) {var __pi=__P.e(5628);try{
     var r = rng(hash('geniewish|' + (it.uid || it.id))), pool = POOL.slice(), out = [];
     for (var k = 0; k < 3; k++) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
     return out;
-  };
-  var fix = function (it) {
+  }finally{__P.x(__pi)}};
+  var fix = function (it) {var __pi=__P.e(5629);try{
     if (!isGenie(it)) return false;
     if (Array.isArray(it.gw) && it.gw.length) return false;
     if (!it.uid && typeof uid === 'function') it.uid = uid();
     it.gw = roll(it);
     return true;
-  };
-  var sweep = function () {
+  }finally{__P.x(__pi)}};
+  var sweep = function () {var __pi=__P.e(5631);try{
     var p = (typeof player !== 'undefined' && player) ? player : null; if (!p) return 0;
     var n = 0;
     (p.inv || []).forEach(function (it) { if (fix(it)) n++; });
     var eq = p.eq || {}; for (var k in eq) if (fix(eq[k])) n++;
-    (p.allies || []).forEach(function (a) { if (!a) return; (a.inv || []).forEach(function (it) { if (fix(it)) n++; }); var e = a.eq || {}; for (var j in e) if (fix(e[j])) n++; });
+    (p.allies || []).forEach(function (a) {var __pi=__P.e(5630);try{ if (!a) return; (a.inv || []).forEach(function (it) { if (fix(it)) n++; }); var e = a.eq || {}; for (var j in e) if (fix(e[j])) n++; }finally{__P.x(__pi)}});
     if (n) { try { if (typeof calcStats === 'function') calcStats(); } catch (e) {} }
     return n;
-  };
+  }finally{__P.x(__pi)}};
   // 願望不同就不是同一種東西：簽章加上願望（只影響巨靈戒指）
   if (typeof W.itemSig === 'function' && !W.itemSig.__afkGenie) {
     var oSig = W.itemSig;
-    var sig = function (it) {
+    var sig = function (it) {var __pi=__P.e(5632);try{
       var s = oSig.apply(this, arguments);
       return (it && Array.isArray(it.gw) && it.gw.length && isGenie(it)) ? s + '|gw:' + it.gw.join(',') : s;
-    };
+    }finally{__P.x(__pi)}};
     sig.__afkGenie = true; W.itemSig = sig;
     try { (0, eval)('itemSig = window.itemSig'); } catch (e) {}
   }
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () { var r = oLoad.apply(this, arguments); try { sweep(); } catch (e) {} return r; };
+    W.loadGame = function () {var __pi=__P.e(5633);try{ var r = oLoad.apply(this, arguments); try { sweep(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   // 倉庫裡的也要補（在倉庫看說明、取出來都要有願望）：讀倉庫時補上，有補到就寫回一次
   if (typeof W.loadWarehouse === 'function') {
     var oWh = W.loadWarehouse;
-    W.loadWarehouse = function () {
+    W.loadWarehouse = function () {var __pi=__P.e(5634);try{
       var w = oWh.apply(this, arguments);
       try {
         var n = 0; (w && Array.isArray(w.items) ? w.items : []).forEach(function (it) { if (fix(it)) n++; });
         if (n && typeof _whLoadOk !== 'undefined' && _whLoadOk !== false && typeof saveWarehouse === 'function') saveWarehouse(w);
       } catch (e) {}
       return w;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('loadWarehouse = window.loadWarehouse'); } catch (e) {}
   }
-  setInterval(function () { try { if (!document.hidden) sweep(); } catch (e) {} }, 3000);
+  setInterval(function () {var __pi=__P.e(5635);try{ try { if (!document.hidden) sweep(); } catch (e) {} }finally{__P.x(__pi)}}, 3000);
   W.__afkGenieWish = { sweep: sweep, roll: roll, fix: fix };
-})();
+}finally{__P.x(__pi)}})();

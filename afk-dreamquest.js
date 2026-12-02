@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dreamquest.js — 夢域鏡任務線「水面下的證詞」（7 章；設計稿 docs/story-design.md 第三節 a、第七節；Ping 11-07 05:18「劇情現在開始實作」）
  *
  *   開放：世界是席琳夢域鏡，而且挑戰過終焉第一階層（輸贏都算，player.afkFinal 有紀錄）。
@@ -14,18 +14,18 @@
  *   經典模式沒有；外掛開關 dreamquest。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14302);try{
   var W = window;
   if (W.AFK_TOGGLES && W.AFK_TOGGLES.register) W.AFK_TOGGLES.register({ id: 'dreamquest', name: '劇情「水面下的證詞」', desc: '夢域鏡任務線 7 章（伊奧、扎爾、喬、迷幻森林之母、奧拉奇里亞、無名的說書人）', group: '劇情', def: true });
   if (W.AFK_TOGGLES && !W.AFK_TOGGLES.enabled('dreamquest')) return;
   var L = W.__afkLore;
   if (!L || typeof DB === 'undefined' || typeof TRIAL_Q === 'undefined') { console.warn('[AFK-dreamquest] 缺少 afk-lore-kit，略過'); return; }
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
+  var P = function () {var __pi=__P.e(14273);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(14274);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
   var esc = L.esc, sys = L.sys;
   var classic = function (p) { return !!(p && p.classicMode); };
-  var dreamOn = function (p) { p = p || P(); return !!(p && p.sherineDream && p.sherineMad); };
-  var triedFinal = function (p) { return !!(p && p.afkFinal && typeof p.afkFinal === 'object'); };
+  var dreamOn = function (p) {var __pi=__P.e(14275);try{ p = p || P(); return !!(p && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
+  var triedFinal = function (p) {var __pi=__P.e(14276);try{ return !!(p && p.afkFinal && typeof p.afkFinal === 'object'); }finally{__P.x(__pi)}};
   var LINE_ID = 'dreamq';
   var STORY_NPC = 'npc_afk_storyteller', STORY_N = '無名的說書人';
   var IMG = 'assets/icons/items/';
@@ -106,42 +106,42 @@
         reqs: [Object.assign({ need: 3, mobs: [] }, Q.eye, { d: Q.eye.d + DREAM_TAIL }), Object.assign({ need: 1, mobs: [] }, Q.wedge, { d: Q.wedge.d + '（席琳夢域鏡的時空裂痕撐過 30 分鐘，結算時取得）' })],
         first: [['afk_runebox_3', 1], ['afk_dream_dust', 100], ['afk_fate_unlock', 1], ['afk_dq_lens', 1]],
         // 11-18：第三階層已經挑戰過（只能一次）或是織星者 → 交付時直接看真相對話（afk-finaltiers）
-        onDone: function (p) { try { var used = !!(p && p.afkFinalTier && p.afkFinalTier.t3), sw = !!(p && p.afkStarWeaver); if ((used || sw) && W.__afkTruthTalk) setTimeout(function () { W.__afkTruthTalk(p); }, 1500); } catch (e) {} } })
+        onDone: function (p) {var __pi=__P.e(14277);try{ try { var used = !!(p && p.afkFinalTier && p.afkFinalTier.t3), sw = !!(p && p.afkStarWeaver); if ((used || sw) && W.__afkTruthTalk) setTimeout(function () { W.__afkTruthTalk(p); }, 1500); } catch (e) {} }finally{__P.x(__pi)}} })
     ]
   });
 
-  var keyOf = function (i, p) { return L.keyOf(line, i, QC(p || P() || {}) || ''); };
-  var chIndexOfKey = function (key) { var m = /^afkL_dreamq_(\d+)_/.exec(String(key || '')); return m ? Number(m[1]) - 1 : -1; };
-  var have = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
-  var state = function (p) { p.afkDreamQ = p.afkDreamQ && typeof p.afkDreamQ === 'object' ? p.afkDreamQ : {}; return p.afkDreamQ; };
-  var soulRefined = function (p) { var e = p && p.eq && p.eq.rem_soul; return !!(e && typeof e.seteff === 'string' && e.seteff.charAt(e.seteff.length - 1) === '夢'); };
-  var hardinDone = function (p) { return trialQStateFor(p, 'afkL_hardin_7_' + QC(p)) === 2; };
-  var tier2Won = function (p) { return !!(p.afkFinalTier && p.afkFinalTier.t2 === 'win'); };
+  var keyOf = function (i, p) {var __pi=__P.e(14278);try{ return L.keyOf(line, i, QC(p || P() || {}) || ''); }finally{__P.x(__pi)}};
+  var chIndexOfKey = function (key) {var __pi=__P.e(14279);try{ var m = /^afkL_dreamq_(\d+)_/.exec(String(key || '')); return m ? Number(m[1]) - 1 : -1; }finally{__P.x(__pi)}};
+  var have = function (id) {var __pi=__P.e(14280);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
+  var state = function (p) {var __pi=__P.e(14281);try{ p.afkDreamQ = p.afkDreamQ && typeof p.afkDreamQ === 'object' ? p.afkDreamQ : {}; return p.afkDreamQ; }finally{__P.x(__pi)}};
+  var soulRefined = function (p) {var __pi=__P.e(14282);try{ var e = p && p.eq && p.eq.rem_soul; return !!(e && typeof e.seteff === 'string' && e.seteff.charAt(e.seteff.length - 1) === '夢'); }finally{__P.x(__pi)}};
+  var hardinDone = function (p) {var __pi=__P.e(14283);try{ return trialQStateFor(p, 'afkL_hardin_7_' + QC(p)) === 2; }finally{__P.x(__pi)}};
+  var tier2Won = function (p) {var __pi=__P.e(14284);try{ return !!(p.afkFinalTier && p.afkFinalTier.t2 === 'win'); }finally{__P.x(__pi)}};
 
   // 每一章額外的接取條件（回傳不能接的原因）
-  var gate = function (i, p) {
+  var gate = function (i, p) {var __pi=__P.e(14285);try{
     if (classic(p)) return '經典模式沒有這條劇情。';
     if (!dreamOn(p)) return '只有在席琳夢域鏡世界才能接取（向席琳祈禱開啟）。';
     if (!triedFinal(p)) return '先去死亡之海挑戰一次終焉第一階層。';
     if (i === 2 && !hardinDone(p)) return '魔法師 喬：「先把老師的事了結。」（要先完成「知識與背叛」第 7 章）';
     if (i === 4 && !tier2Won(p)) return '奧拉奇里亞：「你還沒見過幻影背後的她。」（要先打贏終焉第二階層）';
     return '';
-  };
+  }finally{__P.x(__pi)}};
 
   // 11-21：隊長替隊員接取、交付也要過同樣的條件（看隊員自己的存檔）
-  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) { var i = chIndexOfKey(key); return i >= 0 && p ? gate(i, p) : ''; });
-  (W.__afkQDoneGates = W.__afkQDoneGates || []).push(function (key, p) { return chIndexOfKey(key) === 6 && p && !soulRefined(p) ? '伊奧：「戴上粹煉過的之魂再來。」（隊員要裝著粹煉過的之魂才能交付）' : ''; });
+  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) {var __pi=__P.e(14286);try{ var i = chIndexOfKey(key); return i >= 0 && p ? gate(i, p) : ''; }finally{__P.x(__pi)}});
+  (W.__afkQDoneGates = W.__afkQDoneGates || []).push(function (key, p) {var __pi=__P.e(14287);try{ return chIndexOfKey(key) === 6 && p && !soulRefined(p) ? '伊奧：「戴上粹煉過的之魂再來。」（隊員要裝著粹煉過的之魂才能交付）' : ''; }finally{__P.x(__pi)}});
   if (typeof W.trialQAccept === 'function') {
     var oAcc = W.trialQAccept;
-    W.trialQAccept = function (key) {
+    W.trialQAccept = function (key) {var __pi=__P.e(14288);try{
       var i = chIndexOfKey(key), p = P();
       if (i >= 0 && p) { var why = gate(i, p); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return; } }
       return oAcc.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
+    W.trialQComplete = function (key) {var __pi=__P.e(14289);try{
       var i = chIndexOfKey(key), p = P(), before = i >= 0 ? trialQState(key) : 0;
       if (i === 6 && p && !soulRefined(p)) { sys('<span class="text-amber-300">伊奧：「戴上粹煉過的之魂再來。」（要裝著粹煉過的之魂才能交付）</span>'); return; }
       var r = oDone.apply(this, arguments);
@@ -154,24 +154,24 @@
         }
       } catch (e) { console.warn('[AFK-dreamquest] done', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 掉落 ──
-  var giveOne = function (p, id, why) {
+  var giveOne = function (p, id, why) {var __pi=__P.e(14290);try{
     try { gainItem(id, 1, true, true); } catch (e) { return; }
     var d = DB.items[id] || {};
     sys('<span class="text-fuchsia-300">✦ 水面下的證詞：取得 ' + esc(d.n || id) + '（' + Math.min(have(id), needOf(id)) + '／' + needOf(id) + '）' + (why ? '・' + esc(why) : '') + '</span>');
-  };
+  }finally{__P.x(__pi)}};
   var NEED = {};
-  line.chapters.forEach(function (c, i) { c.reqs.forEach(function (r) { NEED[r.id] = { need: r.need, i: i }; }); });
+  line.chapters.forEach(function (c, i) {var __pi=__P.e(14292);try{ c.reqs.forEach(function (r) {var __pi=__P.e(14291);try{ NEED[r.id] = { need: r.need, i: i }; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   var needOf = function (id) { return (NEED[id] || {}).need || 0; };
-  var activeFor = function (id, p) { var x = NEED[id]; if (!x) return false; return trialQStateFor(p, keyOf(x.i, p)) === 1 && have(id) < x.need; };
-  var dragonOf = function (n) { n = String(n || ''); for (var j = 0; j < DRAGONS.length; j++) if (n.indexOf(DRAGONS[j]) >= 0) return DRAGONS[j]; return ''; };
-  function onKill(m) {
+  var activeFor = function (id, p) {var __pi=__P.e(14293);try{ var x = NEED[id]; if (!x) return false; return trialQStateFor(p, keyOf(x.i, p)) === 1 && have(id) < x.need; }finally{__P.x(__pi)}};
+  var dragonOf = function (n) {var __pi=__P.e(14294);try{ n = String(n || ''); for (var j = 0; j < DRAGONS.length; j++) if (n.indexOf(DRAGONS[j]) >= 0) return DRAGONS[j]; return ''; }finally{__P.x(__pi)}};
+  function onKill(m) {var __pi=__P.e(14297);try{
     var p = P(); if (!p || !m || classic(p) || !dreamOn(p)) return;
     var map = (typeof mapState !== 'undefined' && mapState) ? mapState.current : '', n = m.n || '';
-    Object.keys(RULE).forEach(function (id) {
+    Object.keys(RULE).forEach(function (id) {var __pi=__P.e(14296);try{
       if (!activeFor(id, p)) return;
       var r = RULE[id], st = state(p), hit = false, why = '';
       if (r.maps && r.maps.indexOf(map) >= 0 && !(r.normalOnly && m.boss)) hit = true;
@@ -180,7 +180,7 @@
       // 11-21（Ping 回報）：長老經文、龍的傷痕也一樣——記錄裡給過的數量比手上多（刪掉、賣掉、弄丟），就重算，否則永遠不會再掉
       if (r.uniq && st.elders) { var te = 0; for (var en in st.elders) te += st.elders[en] ? 1 : 0; if (te > have(id)) st.elders = {}; }
       if (r.dragon && st.dragons) { var td = 0; for (var dn in st.dragons) td += st.dragons[dn] ? 1 : 0; if (td > have(id)) st.dragons = {}; }
-      var nm = r.names ? r.names.filter(function (x) { return n === x || n.indexOf(x) >= 0; })[0] : null;
+      var nm = r.names ? r.names.filter(function (x) {var __pi=__P.e(14295);try{ return n === x || n.indexOf(x) >= 0; }finally{__P.x(__pi)}})[0] : null;
       var nn = nm || n;
       if (r.names && r.names.indexOf(nn) >= 0) {
         if (r.uniq) { st.elders = st.elders || {}; if (!st.elders[nn]) { st.elders[nn] = 1; hit = true; why = nn; } }
@@ -190,40 +190,40 @@
       if (r.dragon && m.boss) { var dg = dragonOf(n); st.dragons = st.dragons || {}; if (dg && !st.dragons[dg]) { st.dragons[dg] = 1; hit = true; why = dg; } }
       if (r.dreamStar && m._dreamStar) hit = true;
       if (hit) giveOne(p, id, why);
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(14298);try{
       var m = null;
       try { m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null; if (m && (m._dead || m.curHp > 0 && !m._dqDying)) { /* 照常處理 */ } } catch (e) {}
       var snap = m ? { n: m.n, boss: !!m.boss, _dreamStar: !!m._dreamStar, dead: !!m._dead } : null;
       var r = oKill.apply(this, arguments);
       try { if (snap && !snap.dead) onKill(snap); } catch (e) { console.warn('[AFK-dreamquest] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 光之楔的碎片：夢域鏡的時空裂痕撐過 30 分鐘，結算時給
   if (typeof W.riftEndRun === 'function') {
     var oEnd = W.riftEndRun;
-    W.riftEndRun = function () {
+    W.riftEndRun = function () {var __pi=__P.e(14299);try{
       var r = oEnd.apply(this, arguments);
       try {
         var p = P(), info = p && p.afkRift2Reward;
         if (p && info && info.mode === 'dream' && info.min >= 30 && activeFor('afk_dq_wedge', p) && info !== state(p).lastRift) { state(p).lastRift = info; giveOne(p, 'afk_dq_wedge', '撐過 ' + Math.floor(info.min) + ' 分鐘'); }
       } catch (e) { console.warn('[AFK-dreamquest] rift', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 無名的說書人（席琳神殿；夢域鏡世界、完成第 5 章後才會開口）──
   L.addNpc('town_sherine', { id: STORY_NPC, n: STORY_N, title: '劇情', type: 'quest', classicHide: true,
     d: '高大的老人，影子比他本人大很多。他說自己只是個講故事的人，講的卻總是眾神的事。' }, '1254', [60, 72]);   // Ping 11-12 席琳神殿重排
-  var storyVisible = function (p) { if (p && !classic(p) && W.AFK_RIFTQ && trialQStateFor(p, W.AFK_RIFTQ.keyR(4, p)) === 2) return true;   // 11-18：「吞噬天空的光」第 5 章完成後也會開口（第 6 章）
-    return !!(p && !classic(p) && dreamOn(p) && trialQStateFor(p, keyOf(4, p)) === 2); };
+  var storyVisible = function (p) {var __pi=__P.e(14300);try{ if (p && !classic(p) && W.AFK_RIFTQ && trialQStateFor(p, W.AFK_RIFTQ.keyR(4, p)) === 2) return true;   // 11-18：「吞噬天空的光」第 5 章完成後也會開口（第 6 章）
+    return !!(p && !classic(p) && dreamOn(p) && trialQStateFor(p, keyOf(4, p)) === 2); }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(14301);try{
       var r = oNpc.apply(this, arguments);
       try {
         if (npcId === STORY_NPC) {
@@ -232,9 +232,9 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.AFK_DREAMQ = { line: line, keyOf: keyOf, gate: gate, rule: RULE, onKill: onKill, soulRefined: soulRefined };
   console.log('[AFK-dreamquest] 已啟用：夢域鏡任務線「水面下的證詞」7 章');
-})();
+}finally{__P.x(__pi)}})();

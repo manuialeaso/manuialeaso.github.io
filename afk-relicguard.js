@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-relicguard.js — 背包「快速廢品」的全選不要把遺物一起標成廢品
  *
  * 上游的快速廢品面板按「全選」＝該分頁所有未鎖定物品全部勾起來，遺物（🏺）也在內；
@@ -16,38 +16,38 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-relicguard.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6521);try{
 
-  function on(type) {
+  function on(type) {var __pi=__P.e(6514);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('relicguard')) return false;
     // 11-17（Ping）：快速廢品的「保護遺物」取消勾選時，全選也包含遺物（不再強制保護）
     try { var f = player.qjFilter && type && player.qjFilter[type]; if (f && f.relic === false) return false; } catch (e) {}
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // 全選的作用範圍＝核心認定「可批次標記廢品」的物品扣掉遺物
-  function selectable(type) {
+  function selectable(type) {var __pi=__P.e(6515);try{
     return _qjEligibleItems(type).filter(function (i) { return !isRelic(DB.items[i.id]); });
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6520);try{
     var missing = ['quickJunkSelectAll', 'buildQuickHeader', '_qjEligibleItems', 'isRelic', 'renderTabs']
-      .filter(function (n) { return typeof window[n] !== 'function'; });
+      .filter(function (n) {var __pi=__P.e(6516);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length || typeof quickJunk === 'undefined') {
       console.warn('[AFK-relicguard] 缺少核心函式/狀態（' + (missing.join(',') || 'quickJunk') + '），遺物保護停用。');
       return;
     }
 
     var origSelectAll = window.quickJunkSelectAll;
-    window.quickJunkSelectAll = function (type, checked) {
+    window.quickJunkSelectAll = function (type, checked) {var __pi=__P.e(6518);try{
       if (!on(type)) return origSelectAll.apply(this, arguments);
       var st = quickJunk[type];
-      selectable(type).forEach(function (i) { if (checked) st.sel[i.uid] = true; else delete st.sel[i.uid]; });
+      selectable(type).forEach(function (i) {var __pi=__P.e(6517);try{ if (checked) st.sel[i.uid] = true; else delete st.sel[i.uid]; }finally{__P.x(__pi)}});
       renderTabs(true);
-    };
+    }finally{__P.x(__pi)}};
 
     var origHeader = window.buildQuickHeader;
-    window.buildQuickHeader = function (type) {
+    window.buildQuickHeader = function (type) {var __pi=__P.e(6519);try{
       var hdr = origHeader.apply(this, arguments);
       if (!on(type) || !quickJunk[type] || !quickJunk[type].active) return hdr;
       try {
@@ -59,11 +59,11 @@
         cb.indeterminate = !all && list.some(function (i) { return sel[i.uid]; });
       } catch (e) {}
       return hdr;
-    };
+    }finally{__P.x(__pi)}};
 
     console.log('[AFK-relicguard] hooks OK — 快速廢品的「全選」不再包含遺物。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

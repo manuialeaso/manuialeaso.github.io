@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mech1031.js — 戰鬥機制調整（玩家 2026-10-31 01:56；02:50 改數值並歸入隱藏規則）
  *   開關：併入「隱藏規則」hiddenbonus（afk-toggles 的 MERGED 表）；經典模式不套用。隱藏規則，不寫進小百科。
  *
@@ -15,45 +15,45 @@
  *       火水風地無五種屬性抗性各 −10。最後一次被暈住後 10 秒內沒有再被暈，所有層數一起消失。王、一般怪都算；可以和王暈眩破綻疊加。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11271);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'mech1031', name: '戰鬥機制調整', group: '隱藏規則', seal: true, desc: '（內容不公開）' });
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(11239);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(11240);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var on = function () { if (W.__afkTestNoMech) return false; try { return (!T || T.enabled('mech1031')) && !!(P() && !P().classicMode); } catch (e) { return false; } };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState && mapState.mobs) || []; };
-  var live = function (m) { return !!(m && !m._dead && m.curHp > 0); };
-  var clog = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'magic'); } catch (e) {} };
-  var nm = function (m) { try { return '<span class="' + getMobColor(m.lv) + '">' + m.n + '</span>'; } catch (e) { return m.n; } };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; };
-  var item = function (inst) { return inst && typeof DB !== 'undefined' ? DB.items[inst.id] : null; };
-  var tags = function (inst) { try { return inst && typeof getWeaponTags === 'function' ? getWeaponTags(inst.id) : []; } catch (e) { return []; } };
+  var on = function () {var __pi=__P.e(11241);try{ if (W.__afkTestNoMech) return false; try { return (!T || T.enabled('mech1031')) && !!(P() && !P().classicMode); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(11242);try{ return (typeof mapState !== 'undefined' && mapState && mapState.mobs) || []; }finally{__P.x(__pi)}};
+  var live = function (m) {var __pi=__P.e(11243);try{ return !!(m && !m._dead && m.curHp > 0); }finally{__P.x(__pi)}};
+  var clog = function (h) {var __pi=__P.e(11244);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'magic'); } catch (e) {} }finally{__P.x(__pi)}};
+  var nm = function (m) {var __pi=__P.e(11245);try{ try { return '<span class="' + getMobColor(m.lv) + '">' + m.n + '</span>'; } catch (e) { return m.n; } }finally{__P.x(__pi)}};
+  var tag = function (t, c) {var __pi=__P.e(11246);try{ return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; }finally{__P.x(__pi)}};
+  var item = function (inst) {var __pi=__P.e(11247);try{ return inst && typeof DB !== 'undefined' ? DB.items[inst.id] : null; }finally{__P.x(__pi)}};
+  var tags = function (inst) {var __pi=__P.e(11248);try{ try { return inst && typeof getWeaponTags === 'function' ? getWeaponTags(inst.id) : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
   var PHYS = { melee: 1, ranged: 1, phys: 1 };
 
   // ── AC 減益（同一隻怪可同時有多個來源，各自計時）──
-  var acDebuff = function (m, key, amt, ticks) {
+  var acDebuff = function (m, key, amt, ticks) {var __pi=__P.e(11249);try{
     if (!m) return;
     var b = m._afkAcDb || (m._afkAcDb = {}), cur = b[key];
     if (cur) { cur.until = Math.max(cur.until, tk() + ticks); return; }
     b[key] = { amt: amt, until: tk() + ticks };
     m.ac = (Number(m.ac) || 0) + amt;
-  };
-  var acStep = function (m) {
+  }finally{__P.x(__pi)}};
+  var acStep = function (m) {var __pi=__P.e(11251);try{
     var b = m && m._afkAcDb; if (!b) return;
-    Object.keys(b).forEach(function (k) { if (tk() > b[k].until) { m.ac = (Number(m.ac) || 0) - b[k].amt; delete b[k]; } });
-  };
+    Object.keys(b).forEach(function (k) {var __pi=__P.e(11250);try{ if (tk() > b[k].until) { m.ac = (Number(m.ac) || 0) - b[k].amt; delete b[k]; } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   W.__afkAcDebuff = acDebuff;
 
   // ── 一、深蝕 ──
   var DS = { stacks: 5, wait: 200, iv: 50, step: 5, max: 100 }, RES4 = ['resFire', 'resWater', 'resWind', 'resEarth'];
-  var full = function (m) {
+  var full = function (m) {var __pi=__P.e(11252);try{
     var st = m.st || {};
     if (m.bleeds && m.bleeds.length >= DS.stacks) return true;
     if ((st.poison || 0) > 0 && (st.poisonStacks || 0) >= DS.stacks) return true;
     return false;
-  };
-  var deepStep = function (m, t) {
+  }finally{__P.x(__pi)}};
+  var deepStep = function (m, t) {var __pi=__P.e(11253);try{
     if (!m.boss) return;
     if (!full(m)) { m._afkDsFull = 0; return; }
     if (!m._afkDsFull) { m._afkDsFull = t; return; }
@@ -66,40 +66,40 @@
     var mr = Number(m.mr) || 0, mrCut = Math.min(add, Math.max(0, mr)); m.mr = mr - mrCut;
     m._afkDsCut = cut + add; m._afkDsMr = (m._afkDsMr || 0) + mrCut;
     if (cut === 0) clog(tag('深蝕', '#a3e635') + '毒血滲進 ' + nm(m) + ' 的骨髓，抗性與魔防開始崩解。');
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 二、戰士雙鈍器：暈眩 ×1.5 ──
   var BLUNT = /鈍器/;
-  var dualBlunt = function (a) {
+  var dualBlunt = function (a) {var __pi=__P.e(11254);try{
     if (!a || a.cls !== 'warrior' || !a.eq || !a.eq.wpn || !a.eq.offwpn) return false;
     return tags(a.eq.wpn).some(function (x) { return BLUNT.test(x); }) && tags(a.eq.offwpn).some(function (x) { return BLUNT.test(x); });
-  };
-  var lastHit = function (m) { var h = m && m._afkHitBy; return h && tk() - h.t <= 1 ? h.a : null; };
-  var stunScale = function (list) {   // list＝[[怪, tick 前的暈眩]]；這一拍新上的暈眩（比自然遞減多）且最後打它的是雙鈍器戰士 → ×1.5
+  }finally{__P.x(__pi)}};
+  var lastHit = function (m) {var __pi=__P.e(11255);try{ var h = m && m._afkHitBy; return h && tk() - h.t <= 1 ? h.a : null; }finally{__P.x(__pi)}};
+  var stunScale = function (list) {var __pi=__P.e(11256);try{   // list＝[[怪, tick 前的暈眩]]；這一拍新上的暈眩（比自然遞減多）且最後打它的是雙鈍器戰士 → ×1.5
     for (var k = 0; k < list.length; k++) {
       var a = list[k][0], s0 = list[k][1], s1 = a.st ? (a.st.stun || 0) : 0;
       if (s1 > Math.max(0, s0 - 1) && live(a) && !(W.__afkHalted && W.__afkHalted(a)) && dualBlunt(lastHit(a))) a.st.stun = Math.round(s1 * 1.5);
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 三、妖精拿弓：幻影箭 ──
   var PH = { chance: 0.10, pct: 0.30, bossChance: 0.05, bossPct: 0.15 };   // 2026-10-31 04:46：30%／50%、王 15%／35% → 10%／30%、王 5%／15%
-  var bowElf = function (a) { var d = a && a.cls === 'elf' && a.eq && item(a.eq.wpn); return !!(d && (d.isBow || (tags(a.eq.wpn) || []).indexOf('弓') >= 0)); };
+  var bowElf = function (a) {var __pi=__P.e(11257);try{ var d = a && a.cls === 'elf' && a.eq && item(a.eq.wpn); return !!(d && (d.isBow || (tags(a.eq.wpn) || []).indexOf('弓') >= 0)); }finally{__P.x(__pi)}};
   var phantomLog = new WeakMap();
 
   // ── 四、王暈眩破綻 ──
   var BR = { dur: 100, cd: 450, ac: 50, phys: 1.5, critAdd: 50 };
-  var breached = function (m) { return !!(m && m._afkBreachUntil && tk() <= m._afkBreachUntil); };
-  var breachStep = function (m, t) {
+  var breached = function (m) {var __pi=__P.e(11258);try{ return !!(m && m._afkBreachUntil && tk() <= m._afkBreachUntil); }finally{__P.x(__pi)}};
+  var breachStep = function (m, t) {var __pi=__P.e(11259);try{
     if (!m.boss) return;
     var stun = !!(m.st && m.st.stun > 0) || !!(W.__afkHalted && W.__afkHalted(m));
     if (!stun || breached(m) || t < (m._afkBreachCd || 0)) return;
     m._afkBreachUntil = t + BR.dur; m._afkBreachCd = t + BR.cd;
     acDebuff(m, 'breach', BR.ac, BR.dur);
     clog(tag('破綻', '#fbbf24') + nm(m) + ' 被暈住，露出了破綻！');
-  };
+  }finally{__P.x(__pi)}};
   // 被爆擊時爆擊傷害 +50%：物理看這一下有沒有爆擊；魔法無從得知單下是否爆擊 → 照攻擊者魔法爆擊率換算成期望值
-  var critBoost = function (actor, target, kind, c) {
+  var critBoost = function (actor, target, kind, c) {var __pi=__P.e(11260);try{
     var d = (actor && actor.d) || {}, add = BR.critAdd / 100;
     if (PHYS[kind]) {
       if (!(c && c.t === target && c.at === tk())) return 1;
@@ -111,42 +111,42 @@
       return (1 + p * (m + add - 1)) / (1 + p * (m - 1));
     }
     return 1;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 六、暈眩弱化 ──
   var SW = { max: 5, ac: 5, mr: 5, res: 10, dur: 100 }, RES5 = ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'];
-  var swAdd = function (m) {
+  var swAdd = function (m) {var __pi=__P.e(11262);try{
     var w = m._afkStunWk || (m._afkStunWk = { n: 0, until: 0, mr: 0 });
     w.until = tk() + SW.dur;
     if (w.n >= SW.max) return;
     w.n++;
     m.ac = (Number(m.ac) || 0) + SW.ac;
     var mr = Number(m.mr) || 0, cut = Math.min(SW.mr, Math.max(0, mr)); m.mr = mr - cut; w.mr += cut;
-    RES5.forEach(function (k) { m[k] = (Number(m[k]) || 0) - SW.res; });
-  };
-  var swStep = function (m) {
+    RES5.forEach(function (k) {var __pi=__P.e(11261);try{ m[k] = (Number(m[k]) || 0) - SW.res; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var swStep = function (m) {var __pi=__P.e(11264);try{
     var w = m && m._afkStunWk; if (!w || !w.n || tk() <= w.until) return;
     m.ac = (Number(m.ac) || 0) - SW.ac * w.n;
     m.mr = (Number(m.mr) || 0) + w.mr;
-    RES5.forEach(function (k) { m[k] = (Number(m[k]) || 0) + SW.res * w.n; });
+    RES5.forEach(function (k) {var __pi=__P.e(11263);try{ m[k] = (Number(m[k]) || 0) + SW.res * w.n; }finally{__P.x(__pi)}});
     m._afkStunWk = null;
-  };
-  var swScan = function (list) {
+  }finally{__P.x(__pi)}};
+  var swScan = function (list) {var __pi=__P.e(11265);try{
     for (var k = 0; k < list.length; k++) {
       var a = list[k][0], s0 = list[k][1], s1 = a.st ? (a.st.stun || 0) : 0;
       if (s1 > Math.max(0, s0 - 1) && live(a)) swAdd(a);
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 傷害掛點（排在其他卡片／符文倍率之外）──
   var C = W.AFK_CARD_COMBAT, inner = false;
-  var reflected = function (o) { return !!(o && (o.reflection || o.redirected || o.origin === 'reflection' || o.origin === 'self' || o.origin === 'redirect')); };
-  var phantom = function (self, actor, target, v) {
+  var reflected = function (o) {var __pi=__P.e(11266);try{ return !!(o && (o.reflection || o.redirected || o.origin === 'reflection' || o.origin === 'self' || o.origin === 'redirect')); }finally{__P.x(__pi)}};
+  var phantom = function (self, actor, target, v) {var __pi=__P.e(11268);try{
     var boss = !!target.boss, ch = boss ? PH.bossChance : PH.chance;
     if (!(Math.random() < ch)) return;
     var amt = Math.floor(v * (boss ? PH.bossPct : PH.pct) * (typeof W.__afkRapidPhantom === 'function' ? W.__afkRapidPhantom() : 1) * (typeof W.__afkPhantomDecay === 'function' ? W.__afkPhantomDecay(actor) : 1)); if (!(amt > 0)) return;   // 平衡 C：1 秒內連發遞減（afk-balance1102）   // 隱藏規則：連射觸發的 −50%
     var ms = mobs(), hit = 0;
-    if (W.giranArea) { var near = W.giranArea(actor, ms, 'magic'); ms = ms.map(function (m) { return near.indexOf(m) >= 0 || m === target ? m : null; }); }   // 11-27：自由走動只波及主目標周圍 3×3（保留索引給 killMob）
+    if (W.giranArea) { var near = W.giranArea(actor, ms, 'magic'); ms = ms.map(function (m) {var __pi=__P.e(11267);try{ return near.indexOf(m) >= 0 || m === target ? m : null; }finally{__P.x(__pi)}}); }   // 11-27：自由走動只波及主目標周圍 3×3（保留索引給 killMob）
     inner = true;
     try {
       for (var i = 0; i < ms.length; i++) {
@@ -160,10 +160,10 @@
     } finally { inner = false; }
     var lt = phantomLog.get(actor) || -1e9;
     if (hit && tk() - lt >= 50) { phantomLog.set(actor, tk()); clog(tag('幻影箭', '#67e8f9') + (actor === P() ? '你' : (actor._allyName || '妖精')) + ' 的箭影一分為眾，掃過 ' + hit + ' 個敵人。'); }
-  };
+  }finally{__P.x(__pi)}};
   if (C && typeof C.damage === 'function') {
     var oDmg = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(11269);try{
       var crit0 = actor && actor._afkCrit;
       var v = oDmg.apply(this, arguments);
       try { if (!inner && v > 0 && opt && opt.kind === 'ranged' && typeof W.__afkTripleArrowMult === 'function') { var tm = W.__afkTripleArrowMult(actor, opt); if (tm < 1) v = Math.max(1, Math.floor(v * tm)); } } catch (e) {}   // 平衡 C：夢域鏡三重矢遞減（afk-balance1102）
@@ -187,14 +187,14 @@
         }
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 每個 tick：深蝕、破綻、AC 減益到期、雙鈍器延長暈眩 ──
   var snap = [];
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(11270);try{
       var t0 = tk(), ms = mobs();
       snap.length = 0;
       if (on()) for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m && m.st) snap.push([m, m.st.stun || 0]); }
@@ -209,9 +209,9 @@
         for (var n = 0; n < ms.length; n++) { var b = ms[n]; if (!live(b)) continue; deepStep(b, t); breachStep(b, t); }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.__afkMech1031 = { on: on, full: full, dualBlunt: dualBlunt, bowElf: bowElf, breached: breached, critBoost: critBoost, DS: DS, BR: BR, PH: PH,
     SW: SW, _swAdd: swAdd, _swStep: swStep, _deep: deepStep, _breach: breachStep, _stunScale: stunScale, _acStep: acStep, _inner: function (v) { inner = !!v; } };
-})();
+}finally{__P.x(__pi)}})();

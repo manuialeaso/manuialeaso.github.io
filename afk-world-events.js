@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-world-events.js — 世界事件（追殺型）第二批（玩家 2026-10-29 21:07；跟「克特的追殺令」同一套規則）
  *
  *   共通：角色 Lv30 以上、在野外／地監／傲慢之塔／海賊島（副本、城鎮、時空裂痕、攻城、純 BOSS 房不出現），
@@ -22,15 +22,15 @@
  *   外掛開關：每個事件各一個（預設開）。
  * ========================================================================== */
 (function () {
-  'use strict';
-  (function () {   // 世界事件狀態列：多個倒數改成上下排，不擠壓「冒險地圖」標題（玩家 2026-10-30 13:49）
+  'use strict';var __pi=__P.e(10449);try{
+  (function () {var __pi=__P.e(10393);try{   // 世界事件狀態列：多個倒數改成上下排，不擠壓「冒險地圖」標題（玩家 2026-10-30 13:49）
     if (document.getElementById('afk-ev-badges-css')) return;
     var st = document.createElement('style'); st.id = 'afk-ev-badges-css';
     st.textContent = '#afk-ev-badges{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.2;white-space:nowrap;font-size:13px;min-width:0}'
       + '#afk-ev-badges>span{margin-left:0!important}#afk-ev-badges:empty{display:none}'
       + '#map-view-panel>.panel-header>span:first-child{white-space:nowrap;min-width:0}';
     (document.head || document.documentElement).appendChild(st);
-  })();
+  }finally{__P.x(__pi)}})();
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore;
   var EV = {
     senis: { tog: 'wesenis', n: '魔女賽尼斯「血的誓約詛咒」', who: 'knight', whoN: '騎士', badge: '☠ 血的誓約詛咒', color: '#93c5fd',
@@ -45,25 +45,25 @@
       desc: '不挑職業，每次出怪 5% 冰之女王帶著侍女降下寒冬 10 分鐘：全隊攻擊變慢、每 10 秒凍傷，先打倒侍女能減輕，打倒女王寒冬就結束' }
   };
   var IDS = Object.keys(EV);
-  IDS.forEach(function (id) { var e = EV[id]; if (T && T.register) T.register({ id: e.tog, name: '世界事件：' + e.n, group: '遊戲內容', desc: e.desc }); });
+  IDS.forEach(function (id) {var __pi=__P.e(10394);try{ var e = EV[id]; if (T && T.register) T.register({ id: e.tog, name: '世界事件：' + e.n, group: '遊戲內容', desc: e.desc }); }finally{__P.x(__pi)}});
   var on = function (id) { return !T || T.enabled(EV[id].tog); };
   if (!IDS.some(on)) return;
   if (!L || typeof DB === 'undefined' || !DB.mobs) return;
 
   var RATE = 0.05, CD_MS = 15 * 60 * 1000, GAP_MS = 15 * 60 * 1000,   /* 共用冷卻：玩家 2026-10-30 14:22 由 10 分鐘改 15 分鐘 */ DUR = 6000, LV_MIN = 30, REF = 65;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10395);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(10396);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var esc = L.esc, sys = L.sys, clog = L.clog;
-  var rint = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
-  var IC = function (p) { return 'assets/icons/' + p + '.png'; };
+  var rint = function (a, b) {var __pi=__P.e(10397);try{ return a + Math.floor(Math.random() * (b - a + 1)); }finally{__P.x(__pi)}};
+  var IC = function (p) {var __pi=__P.e(10398);try{ return 'assets/icons/' + p + '.png'; }finally{__P.x(__pi)}};
 
   // ── 頭目與手下（數值以 Lv65 為準，實際依地圖等級縮放）──
-  var mk = function (id, def, anim, from) {
+  var mk = function (id, def, anim, from) {var __pi=__P.e(10399);try{
     var base = from && DB.mobs[from] ? JSON.parse(JSON.stringify(DB.mobs[from])) : {};
     ['n', 'afkTtmi', 'hard', 'img'].forEach(function (k) { delete base[k]; });
     return L.addMob(id, Object.assign(base, { s: 'L', beh: '主動', lv: REF }, def), anim);
-  };
+  }finally{__P.x(__pi)}};
   mk('afk_we_senis', { n: '魔女賽尼斯（血的誓約）', boss: true, race: '人形', e: 'water', hp: 26000, ac: -60, mr: 90, exp: 5200, goldMin: 4000, goldMax: 9000, atkSpd: 2.5, dmg: [2, 25], db: 30, hit: 70, afkWe: 'senis',
     mag: { skn: '誓約的冰雪颶風', cd: 90, dmg: [4, 40], db: 120, ele: 'water', alwaysHit: true, sec: { type: 'freeze', pbase: 100 } },
     mag2: { skn: '血的誓約', cd: 60, chance: 0.5, dmg: [3, 50], db: 140, ele: 'none', alwaysHit: true } }, '魔女賽尼斯');
@@ -88,7 +88,7 @@
   var MINIONS = { senis: [['afk_we_medium', 2]], slayer: [], dragon: [['afk_we_hunter', 3]], kenn: [['afk_we_assassin', 2]], winter: [['afk_we_icemaid', 2]] };
   try {
     var TTMI = {}; ((W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items) || []).forEach(function (id) { TTMI[id] = 1; });
-    var cp = function (to, from) { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); };
+    var cp = function (to, from) {var __pi=__P.e(10400);try{ if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[to] && MOB_DROPS[from]) MOB_DROPS[to] = MOB_DROPS[from].filter(function (x) { return !TTMI[x[0]]; }).map(function (x) { return x.slice(); }); }finally{__P.x(__pi)}};
     cp('魔女賽尼斯（血的誓約）', '賽尼斯(首領)'); cp('暗殺軍王史雷佛（刺殺令）', '暗殺軍王史雷佛'); cp('魔族獵龍隊長', '火焰之影親衛隊(巴風特)'); cp('篡位者的刺客頭目', '反王肯恩'); cp('冰之女王（寒冬）', '冰之女王');
   } catch (e) {}
 
@@ -96,8 +96,8 @@
   var BAG = 'afk_we_bag';
   L.addItem(BAG, { n: '世界事件的戰利品袋', type: 'misc', eff: 'afk_we_bag', c: 'text-amber-300', img: IC('items/戰士的印記(亡命之徒)'), p: 0, afkWeBag: true,   /* eff：道具視窗才會出現「使用」按鈕（2026-10-30 修） */
     d: '打倒世界事件頭目得到的袋子。打開隨機得到：魔法結晶體 30～60（60%）、祝福的 對盔甲施法的卷軸（20%）、祝福的 對武器施法的卷軸（15%）、龍之鑽石 ×5（5%）。' });
-  var CRYSTAL = function () { try { return W.AFK_TTMI_ITEMS.resolve(7102); } catch (e) { return null; } };
-  var openBag = function (it) {
+  var CRYSTAL = function () {var __pi=__P.e(10401);try{ try { return W.AFK_TTMI_ITEMS.resolve(7102); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var openBag = function (it) {var __pi=__P.e(10402);try{
     var p = P(); if (!p || !it) return;
     if ((Number(it.cnt) || 1) > 1) it.cnt = (Number(it.cnt) || 1) - 1; else p.inv.splice(p.inv.indexOf(it), 1);
     var r = Math.random(), got = '';
@@ -107,20 +107,20 @@
     else { var ok = false; try { ok = !!(W.pandoraAdjustSharedDiamonds(5) || {}).ok; } catch (e) {} if (ok) got = '龍之鑽石 ×5'; else { gainItem('scroll_weapon_b', 1, true, true); got = DB.items.scroll_weapon_b.n; } }
     sys('<span class="text-amber-300">打開世界事件的戰利品袋：' + got + '</span>');
     try { renderTabs(); updateUI(); saveGame(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (uid) {
+    W.useItem = function (uid) {var __pi=__P.e(10403);try{
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; });
       if (it && it.id === BAG && !it.lock) { openBag(it); try { var left = p.inv.find(function (x) { return x.uid === uid; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       return oUse.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 地圖、等級（同克特）──
-  var catOf = function (id) { if (typeof MAP_CATEGORIES === 'undefined') return null; for (var k in MAP_CATEGORIES) if ((MAP_CATEGORIES[k] || []).some(function (m) { return m.v === id; })) return k; return null; };
+  var catOf = function (id) {var __pi=__P.e(10404);try{ if (typeof MAP_CATEGORIES === 'undefined') return null; for (var k in MAP_CATEGORIES) if ((MAP_CATEGORIES[k] || []).some(function (m) { return m.v === id; })) return k; return null; }finally{__P.x(__pi)}};
   var NO = { training: 1, dream_island: 1, barlog_room: 1, town_pride: 1 };
-  var okMap = function (id) {
+  var okMap = function (id) {var __pi=__P.e(10405);try{
     if (W.__afkKurtHunt && W.__afkKurtHunt.okMap) return W.__afkKurtHunt.okMap(id);
     if (!id || id === 'rift_battle' || NO[id] || /^afk_|^dom_tower|^town_/.test(id)) return false;
     var c = catOf(id); if (c !== 'wild' && c !== 'dungeon' && c !== 'tower' && c !== 'pirate_island') return false;
@@ -130,56 +130,56 @@
     if ((W.__afkNoOfflineMaps || []).indexOf(id) >= 0) return false;
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(id)) return false; } catch (e) {}
     return !!(DB.maps[id] && DB.maps[id].length);
-  };
-  var mapLv = function (id) { var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.round(ls.reduce(function (a, b) { return a + b; }, 0) / ls.length) : 1; };
-  var levelFor = function (id) { return Math.max(18, Math.min(115, mapLv(id) + 8)); };
-  var scale = function (base, Lv, hpMult) {
+  }finally{__P.x(__pi)}};
+  var mapLv = function (id) {var __pi=__P.e(10406);try{ var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.round(ls.reduce(function (a, b) { return a + b; }, 0) / ls.length) : 1; }finally{__P.x(__pi)}};
+  var levelFor = function (id) {var __pi=__P.e(10407);try{ return Math.max(18, Math.min(115, mapLv(id) + 8)); }finally{__P.x(__pi)}};
+  var scale = function (base, Lv, hpMult) {var __pi=__P.e(10409);try{
     var k = Lv / REF, m = JSON.parse(JSON.stringify(base));
     m.lv = Lv; m.hp = Math.max(1, Math.round(base.hp * Math.pow(k, 2.5) * (hpMult || 1)));
     if (Array.isArray(base.dmg)) m.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k))];
     m.db = Math.max(0, Math.round((base.db || 0) * Math.pow(k, 1.3))); m.hit = Math.round((base.hit || 0) * k); m.ac = Math.round((base.ac || 0) * k); m.mr = Math.round((base.mr || 0) * k);
-    ['mag', 'mag2', 'mag3'].forEach(function (f) { var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } if (s.d) s.d = Math.max(1, Math.round(s.d * Math.pow(k, 1.3))); });
+    ['mag', 'mag2', 'mag3'].forEach(function (f) {var __pi=__P.e(10408);try{ var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } if (s.d) s.d = Math.max(1, Math.round(s.d * Math.pow(k, 1.3))); }finally{__P.x(__pi)}});
     m.exp = Math.round((base.exp || 0) * k * k * 3); m.goldMin = Math.round((base.goldMin || 0) * k * 3); m.goldMax = Math.round((base.goldMax || 0) * k * 3);
     return m;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 隊伍 ──
-  var catching = function () { try { return typeof W.__afkOfflineNow === 'function' && !!W.__afkOfflineNow(); } catch (e) { return false; } };
-  var lordCity = function () { var c = null; try { c = typeof castleOwnerCity === 'function' ? castleOwnerCity() : null; } catch (e) {} if (!c) { try { var h = W.__afkCastleWar && W.__afkCastleWar.held ? W.__afkCastleWar.held() : []; if (h.length) c = h[0]; } catch (e) {} } return c; };   // 七城清單也算（2026-11-02 修：血盟沒記主城時一直不觸發）
-  var targets = function (id, alive) {
+  var catching = function () {var __pi=__P.e(10410);try{ try { return typeof W.__afkOfflineNow === 'function' && !!W.__afkOfflineNow(); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var lordCity = function () {var __pi=__P.e(10411);try{ var c = null; try { c = typeof castleOwnerCity === 'function' ? castleOwnerCity() : null; } catch (e) {} if (!c) { try { var h = W.__afkCastleWar && W.__afkCastleWar.held ? W.__afkCastleWar.held() : []; if (h.length) c = h[0]; } catch (e) {} } return c; }finally{__P.x(__pi)}};   // 七城清單也算（2026-11-02 修：血盟沒記主城時一直不觸發）
+  var targets = function (id, alive) {var __pi=__P.e(10413);try{
     var p = P(); if (!p) return [];
     if (W.TwistedSpace?.here() && (!alive || !p.dead)) return alive ? L.boss.party() : [p].concat(GiranPartyView.combatAllies(p).filter(Boolean));
     var who = EV[id].who, out = [];
     if (who === 'lord') { if (lordCity() && (!alive || !p.dead)) out.push(p); return out; }
     if ((who === 'all' || p.cls === who) && (!alive || !p.dead)) out.push(p);
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && (who === 'all' || a.cls === who) && (!alive || (!a._downed && (a.curHp || 0) > 0))) out.push(a); });
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10412);try{ if (a && (who === 'all' || a.cls === who) && (!alive || (!a._downed && (a.curHp || 0) > 0))) out.push(a); }finally{__P.x(__pi)}});
     return out;
-  };
-  var allyCount = function () { var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; };
-  var nameOf = function (t) { return t === P() ? '你' : esc(t._allyName || t.name || '傭兵'); };
+  }finally{__P.x(__pi)}};
+  var allyCount = function () {var __pi=__P.e(10414);try{ var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; }finally{__P.x(__pi)}};
+  var nameOf = function (t) {var __pi=__P.e(10415);try{ return t === P() ? '你' : esc(t._allyName || t.name || '傭兵'); }finally{__P.x(__pi)}};
   var party = function () { return L.boss.party(); };
 
   // ── 事件狀態（不存檔；冷卻存在角色上）──
   var act = null;
-  var store = function () { var p = P(); if (!p) return {}; if (!p.afkWe || typeof p.afkWe !== 'object') p.afkWe = { cd: {}, gap: 0, stats: {} }; p.afkWe.cd = p.afkWe.cd || {}; p.afkWe.stats = p.afkWe.stats || {}; return p.afkWe; };
-  var stat = function (id) { var s = store().stats; return s[id] || (s[id] = { met: 0, kills: 0, fails: 0, escapes: 0 }); };
-  var onField = function (role) { return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) { var m = x[0]; return m && act && m._afkWe === act.id && !m._dead && m.curHp > 0 && (role === 'boss' ? m._weBoss : role ? m['_we' + role] : true); }); };
-  var freeSlot = function (replace) {
+  var store = function () {var __pi=__P.e(10416);try{ var p = P(); if (!p) return {}; if (!p.afkWe || typeof p.afkWe !== 'object') p.afkWe = { cd: {}, gap: 0, stats: {} }; p.afkWe.cd = p.afkWe.cd || {}; p.afkWe.stats = p.afkWe.stats || {}; return p.afkWe; }finally{__P.x(__pi)}};
+  var stat = function (id) {var __pi=__P.e(10417);try{ var s = store().stats; return s[id] || (s[id] = { met: 0, kills: 0, fails: 0, escapes: 0 }); }finally{__P.x(__pi)}};
+  var onField = function (role) {var __pi=__P.e(10419);try{ return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) {var __pi=__P.e(10418);try{ var m = x[0]; return m && act && m._afkWe === act.id && !m._dead && m.curHp > 0 && (role === 'boss' ? m._weBoss : role ? m['_we' + role] : true); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var freeSlot = function (replace) {var __pi=__P.e(10420);try{
     var ms = mapState.mobs || [], i;
     for (i = 0; i < ms.length; i++) if (!ms[i] || ms[i]._dead) return i;
     if (replace) for (i = 0; i < ms.length; i++) if (ms[i] && !ms[i].boss && !ms[i]._afkWe && !ms[i]._afkKurt) return i;
     return -1;
-  };
-  var placeOne = function (id, Lv, extra, replace) {
+  }finally{__P.x(__pi)}};
+  var placeOne = function (id, Lv, extra, replace) {var __pi=__P.e(10421);try{
     var i = freeSlot(replace); if (i < 0) return null;
     var base = DB.mobs[id], m = scale(base, Lv, base.boss ? 1 + 0.15 * allyCount() : 1);
     return L.boss.place(i, m, Object.assign({ mobId: id, _afkWe: base.afkWe, _weL: Lv }, extra || {}));
-  };
-  var placeMinions = function (id, Lv) {
-    var n = 0; (MINIONS[id] || []).forEach(function (x) { for (var k = 0; k < x[1]; k++) { var m = placeOne(x[0], Lv, { _weMinion: !!DB.mobs[x[0]].weMinion, _weMedium: !!DB.mobs[x[0]].weMedium, _weMaid: !!DB.mobs[x[0]].weMaid }, false); if (m) n++; } });
+  }finally{__P.x(__pi)}};
+  var placeMinions = function (id, Lv) {var __pi=__P.e(10423);try{
+    var n = 0; (MINIONS[id] || []).forEach(function (x) {var __pi=__P.e(10422);try{ for (var k = 0; k < x[1]; k++) { var m = placeOne(x[0], Lv, { _weMinion: !!DB.mobs[x[0]].weMinion, _weMedium: !!DB.mobs[x[0]].weMedium, _weMaid: !!DB.mobs[x[0]].weMaid }, false); if (m) n++; } }finally{__P.x(__pi)}});
     return n;
-  };
-  var placeGroup = function (Lv, frac, idx) {
+  }finally{__P.x(__pi)}};
+  var placeGroup = function (Lv, frac, idx) {var __pi=__P.e(10424);try{
     var b;
     if (idx != null && idx >= 0) { var base = DB.mobs[BOSS[act.id]]; b = L.boss.place(idx, scale(base, Lv, 1 + 0.15 * allyCount()), { mobId: BOSS[act.id], _afkWe: act.id, _weL: Lv, _weBoss: true }); }
     else b = placeOne(BOSS[act.id], Lv, { _weBoss: true }, true);
@@ -189,28 +189,28 @@
     try { if (typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(b); } catch (e) {}
     try { if (!S().ff) renderMobs(); } catch (e) {}
     return b;
-  };
-  var badge = function () {
+  }finally{__P.x(__pi)}};
+  var badge = function () {var __pi=__P.e(10426);try{
     try {
       var el = document.getElementById('afk-we-badge');
       if (!act) { if (el) el.remove(); return; }
-      var host = (function () {   // 世界事件的狀態列共用容器：放在 #status-alerts 旁邊，不放裡面（核心每個 tick 都會改寫 #status-alerts 的文字，把徽章洗掉又加回 → 那一排一直抖；玩家 2026-10-29 22:37）
+      var host = (function () {var __pi=__P.e(10425);try{   // 世界事件的狀態列共用容器：放在 #status-alerts 旁邊，不放裡面（核心每個 tick 都會改寫 #status-alerts 的文字，把徽章洗掉又加回 → 那一排一直抖；玩家 2026-10-29 22:37）
         var h = document.getElementById('afk-ev-badges'); if (h) return h;
         var sa = document.getElementById('status-alerts'); if (!sa || !sa.parentNode) return null;
         h = document.createElement('span'); h.id = 'afk-ev-badges'; h.className = 'text-sm'; h.style.cssText = 'font-weight:bold;font-variant-numeric:tabular-nums;white-space:nowrap';
         sa.parentNode.insertBefore(h, sa.nextSibling); return h;
-      })(); if (!host) return;
+      }finally{__P.x(__pi)}})(); if (!host) return;
       if (!el) { el = document.createElement('span'); el.id = 'afk-we-badge'; el.style.cssText = 'font-weight:bold;margin-left:6px'; host.appendChild(el); }
       var s = Math.max(0, Math.ceil(act.left / 10)), mm = Math.floor(s / 60), ss = s % 60;
       el.style.color = EV[act.id].color; var tx = EV[act.id].badge + ' ' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss; if (el.textContent !== tx) el.textContent = tx;
     } catch (e) {}
-  };
-  var chillMult = function () { return act && act.id === 'winter' && act.chill > 0 ? (act.chill >= 2 ? 0.6 : 0.8) : 1; };
-  var curseApply = function () { try { if (typeof recomputeStats === 'function') recomputeStats(); var p = P(); if (p && p.hp > p.mhp) p.hp = p.mhp; } catch (e) {} };
-  var end = function (why) {
+  }finally{__P.x(__pi)}};
+  var chillMult = function () {var __pi=__P.e(10427);try{ return act && act.id === 'winter' && act.chill > 0 ? (act.chill >= 2 ? 0.6 : 0.8) : 1; }finally{__P.x(__pi)}};
+  var curseApply = function () {var __pi=__P.e(10428);try{ try { if (typeof recomputeStats === 'function') recomputeStats(); var p = P(); if (p && p.hp > p.mhp) p.hp = p.mhp; } catch (e) {} }finally{__P.x(__pi)}};
+  var end = function (why) {var __pi=__P.e(10430);try{
     if (!act) return;
     var id = act.id, st = stat(id), hadCurse = act.curse > 0 || act.chill > 0;
-    onField().forEach(function (x) { if (why !== 'kill' || !x[0]._weBoss) mapState.mobs[x[1]] = null; });
+    onField().forEach(function (x) {var __pi=__P.e(10429);try{ if (why !== 'kill' || !x[0]._weBoss) mapState.mobs[x[1]] = null; }finally{__P.x(__pi)}});
     try { if (!S().ff) renderMobs(); } catch (e) {}
     var msg = {
       senis: { kill: '魔女賽尼斯的身影碎成了冰屑——誓約騎士的詛咒，這一次被你斬斷了。', fail: '賽尼斯輕聲笑了：「誓約，就是要流盡最後一滴血。」她消失在霧裡。', time: '十分鐘過去，賽尼斯的詛咒慢慢散去了。' },
@@ -224,8 +224,8 @@
     store().gap = Date.now() + GAP_MS;
     act = null; badge();
     if (hadCurse) curseApply();
-  };
-  var start = function (id, idx) {
+  }finally{__P.x(__pi)}};
+  var start = function (id, idx) {var __pi=__P.e(10431);try{
     var p = P(), cur = mapState.current, Lv = levelFor(cur);
     act = { id: id, left: DUR, map: cur, wait: 0, hpFrac: 1, L: Lv, fled: false, curse: 0, curseAt: tk() + 600, freezeAt: tk() + 300, stealthAt: tk() + 300, callAt: tk() + 200, markAt: tk() + 450, mark: null, mediumAt: tk() + 1200, ambush: true, chill: 0, frostAt: tk() + 100, maidAt: tk() + 1200 };
     store().cd[id] = Date.now() + CD_MS; store().gap = Date.now() + GAP_MS;
@@ -240,9 +240,9 @@
     placeGroup(Lv, null, idx);
     sys('<span class="font-bold" style="color:' + EV[id].color + ';text-shadow:0 0 8px #000">' + intro + '</span><span class="text-slate-300">（Lv' + Lv + '，10 分鐘內換地圖也會追來）</span>');
     badge();
-  };
-  var kurtBusy = function () { try { return !!(W.__afkKurtHunt && W.__afkKurtHunt.hunt && W.__afkKurtHunt.hunt()); } catch (e) { return false; } };
-  var canTrigger = function (id) {
+  }finally{__P.x(__pi)}};
+  var kurtBusy = function () {var __pi=__P.e(10432);try{ try { return !!(W.__afkKurtHunt && W.__afkKurtHunt.hunt && W.__afkKurtHunt.hunt()); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var canTrigger = function (id) {var __pi=__P.e(10433);try{
     var p = P(); if (!p || act || p.dead || !on(id)) return false;
     if (p.classicMode) return false;   // 12-02 Ping：經典模式沒有世界事件
     if (p.sherineWorld && !p.sherineMad && !p.classicMode) return false;   // 11-19（Ping）：一般席琳模式沒有地區霸主、世界事件（瘋狂席琳、夢域鏡、次元照舊）
@@ -251,10 +251,10 @@
     var s = store(); if (Date.now() < (Number(s.gap) || 0) || Date.now() < (Number(s.cd[id]) || 0)) return false;
     if (!targets(id, false).length) return false;
     return okMap(mapState.current);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10434);try{
       var r = oSpawn.apply(this, arguments);
       try {
         var m = mapState.mobs && mapState.mobs[idx];
@@ -264,15 +264,15 @@
         }
       } catch (e) { console.warn('[AFK-world-events] spawn', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 技能 ──
-  var freeze = function (mob, t, skn) {
+  var freeze = function (mob, t, skn) {var __pi=__P.e(10435);try{
     var sk = { skn: skn, type: 'freeze', pbase: 200, alwaysHit: true };
     try { if (t === P()) applyMobMagic(mob, sk); else if (typeof applyMobMagicToAlly === 'function') applyMobMagicToAlly(mob, sk, t); } catch (e) {}
-  };
-  var skills = function (b) {
+  }finally{__P.x(__pi)}};
+  var skills = function (b) {var __pi=__P.e(10437);try{
     var t = tk(), id = act.id;
     if (L.boss.halted(b)) { ['curseAt', 'freezeAt', 'stealthAt', 'callAt', 'markAt', 'mediumAt', 'frostAt', 'maidAt'].forEach(function (k) { act[k]++; }); if (act.mark) act.mark.end++; return; }
     var frac = b.curHp / Math.max(1, b.hp);
@@ -299,7 +299,7 @@
       if (act.chill !== lvl) { var was = act.chill; act.chill = lvl; curseApply(); if (was === 2 && lvl === 1) clog('<span class="font-bold" style="color:#86efac">【寒冬】</span>侍女倒下了，風雪變小了一些（攻擊速度 −20%、凍傷 2%）。', 'player'); }
       if (t >= act.frostAt) {
         act.frostAt = t + 100;
-        party().forEach(function (m) { if (!m || m.dead || m._downed) return; var mx = m === P() ? (m.mhp || 1) : (m.mhp || m.curHp || 1); L.boss.hurt(m, mx * 0.02 * lvl, true, b); });
+        party().forEach(function (m) {var __pi=__P.e(10436);try{ if (!m || m.dead || m._downed) return; var mx = m === P() ? (m.mhp || 1) : (m.mhp || m.curHp || 1); L.boss.hurt(m, mx * 0.02 * lvl, true, b); }finally{__P.x(__pi)}});
         if (t % 300 < 100) clog('<span class="font-bold" style="color:#7dd3fc">【凍傷】</span>寒風割過皮膚——全隊受到最大 HP ' + (2 * lvl) + '% 的傷害。');
       }
       if (t >= act.freezeAt) { act.freezeAt = t + 300; var all = targets('winter', true); if (all.length) { var k2 = all[Math.floor(Math.random() * all.length)]; freeze(b, k2, '女王的冰封'); clog('<span class="font-bold" style="color:#7dd3fc">【女王的冰封】</span>冰之女王指向 ' + nameOf(k2) + '——冰封 3 秒。'); } }
@@ -315,21 +315,21 @@
         clog('<span class="font-bold" style="color:#ef4444">【懸賞令】</span>刺客頭目盯上了城主：「你的頭值一座城。」（5 秒內打掉他 5% HP 可以打斷）');
       }
     }
-  };
+  }finally{__P.x(__pi)}};
   // 詛咒：最大 HP（玩家走最大值掛點；傭兵直接壓住目前 HP）
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(10438);try{
     if (act && act.id === 'senis' && act.curse > 0) p.mhp = Math.max(1, Math.round((p.mhp || 0) * (1 - 0.05 * act.curse)));
     // 寒冬：攻擊間隔 ÷0.8（−20%）／÷0.6（侍女活著，−40%）
     if (act && act.id === 'winter' && act.chill > 0 && p.d) { var f = 1 / chillMult(); if (p.d.aspd > 0) p.d.aspd *= f; if (p.d.aspdOff > 0) p.d.aspdOff *= f; }
-  });
-  var step = function () {
+  }finally{__P.x(__pi)}});
+  var step = function () {var __pi=__P.e(10440);try{
     var p = P(); if (!p || !act) return;
     if (!targets(act.id, true).length) { end('fail'); return; }
     var cur = mapState.current;
     if (!okMap(cur)) { badge(); return; }
     act.left--;
     if (act.left <= 0) { end('time'); return; }
-    if (act.id === 'senis' && act.curse > 0) { var f2 = 1 - 0.05 * act.curse; GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && a.mhp && a.curHp > a.mhp * f2) a.curHp = Math.floor(a.mhp * f2); }); }
+    if (act.id === 'senis' && act.curse > 0) { var f2 = 1 - 0.05 * act.curse; GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10439);try{ if (a && !a._downed && a.mhp && a.curHp > a.mhp * f2) a.curHp = Math.floor(a.mhp * f2); }finally{__P.x(__pi)}}); }
     var b = onField('boss')[0];
     if (b) { act.hpFrac = b[0].curHp / Math.max(1, b[0].hp); act.map = cur; skills(b[0]); }
     else if (act.map !== cur) { act.map = cur; act.wait = tk() + rint(200, 400); sys('<span style="color:' + EV[act.id].color + '">' + EV[act.id].badge.split(' ')[0] + ' 他們正在追過來……</span>'); }
@@ -339,15 +339,15 @@
       if (nb) { act.L = nb._weL; act.ambush = true; clog('<span class="font-bold" style="color:' + EV[act.id].color + '">' + EV[act.id].badge.split(' ')[0] + ' 追上來了！</span>'); }
     }
     if (tk() % 10 === 0) badge();
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-world-events] tick', e); } } return r; };
+    W.tick = function () {var __pi=__P.e(10441);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-world-events] tick', e); } } return r; }finally{__P.x(__pi)}};
   }
   // 70% 優先攻擊被追殺的人
   if (typeof W.enemyAttackChooseVictim === 'function') {
     var oChoose = W.enemyAttackChooseVictim;
-    W.enemyAttackChooseVictim = function (mob, idx) {
+    W.enemyAttackChooseVictim = function (mob, idx) {var __pi=__P.e(10442);try{
       try {
         if (mob && mob._afkWe && act && mob._afkWe === act.id && !mob._weMedium && Math.random() < 0.7) {
           var ts = targets(act.id, true);
@@ -360,40 +360,40 @@
         }
       } catch (e) {}
       return oChoose.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // 受到的傷害：偷襲 ×2.5（史雷佛）、獵龍號令（對龍騎士 ×1.5）
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(10443);try{
     if (!mob || !mob._afkWe || !act || mob._afkWe !== act.id || !ent) return 1;
     if (act.id === 'slayer' && mob._weBoss && act.ambush) { act.ambush = false; return 2.5; }
     if (act.id === 'dragon' && ent.cls === 'dragon' && tk() < (act.callUntil || 0)) return 1.5;
     return 1;
-  });
+  }finally{__P.x(__pi)}});
   // 打出去的傷害：史雷佛隱身＝0、獵龍隊長活著時隊員 −80%
-  var mod = function (target, v) {
+  var mod = function (target, v) {var __pi=__P.e(10444);try{
     if (!target || !target._afkWe || !act || target._afkWe !== act.id) return v;
     if (act.id === 'slayer' && target._weBoss && target._weStealth > tk()) return 0;
     if (act.id === 'dragon' && target._weMinion && onField('boss').length) return v * 0.2;
     return v;
-  };
+  }finally{__P.x(__pi)}};
   var hooked = false;
-  var hookDmg = function () {
+  var hookDmg = function () {var __pi=__P.e(10446);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return; hooked = true;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(10445);try{
       var v = o.apply(this, arguments);
       try {
         if (v > 0 && target && target._afkWe) { var w = mod(target, v); if (w !== v) v = Math.floor(w); }
         if (v > 0 && actor && act && act.id === 'winter' && act.chill > 0 && actor !== P() && !actor._afkWe && target && !target.cls) { var w2 = Math.floor(v * chillMult()); if (w2 !== v) v = w2; }   // 寒冬：傭兵、寵物、召喚物打怪 −20%／−40%
       } catch (e) {}
       return v;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookDmg(); W.addEventListener('load', hookDmg);
   // 擊殺
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(10447);try{
       var m = mapState.mobs ? mapState.mobs[idx] : null, r = oKill.apply(this, arguments);
       try {
         if (m && m._dead && m._weBoss && !m._wePaid && act && m._afkWe === act.id) {
@@ -406,10 +406,10 @@
         }
       } catch (e) { console.warn('[AFK-world-events] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.__afkWorldEvents = { EV: EV, IDS: IDS, RATE: RATE, CD_MS: CD_MS, GAP_MS: GAP_MS, DUR: DUR, LV_MIN: LV_MIN, BAG: BAG,
-    active: function () { return act; }, start: function (id) { var i = freeSlot(true); if (i < 0) return false; start(id, i); return true; }, end: end, step: step,
+    active: function () { return act; }, start: function (id) {var __pi=__P.e(10448);try{ var i = freeSlot(true); if (i < 0) return false; start(id, i); return true; }finally{__P.x(__pi)}}, end: end, step: step,
     canTrigger: canTrigger, targets: targets, okMap: okMap, levelFor: levelFor, stats: stat, openBag: openBag, mod: mod, chillMult: chillMult, scale: scale };
-})();
+}finally{__P.x(__pi)}})();

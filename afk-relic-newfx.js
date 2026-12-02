@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-relic-newfx.js — 遺物新特效（Ping 11-15 05:23「融合進入次元遺物、舊遺物的升級系統」、05:48 確認數值；設計稿 Projects claude/awaken-transfer-relic-1115.md 第四節）
  *
  *   七種新特效（共通引擎，其他外掛用 W.__afkNewFx.add(來源) 加進來）：
@@ -12,26 +12,26 @@
  *           第二、第三詞綴繼承到這幾件的話，新特效拿本體數值的一半。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(16278);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'relicnewfx', name: '遺物新特效', group: '遊戲玩法', desc: '嫉妒、昏迷命中、施法速度、信念、近／遠距離減傷、猜忌' });
   if (T && !T.enabled('relicnewfx')) return;
   var N = function (x) { return Number(x) || 0; };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(16231);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var ms = function () { return Date.now(); };
-  var log = function (h) { try { if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat(h, 'player-special'); } catch (e) {} };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; };
+  var log = function (h) {var __pi=__P.e(16232);try{ try { if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat(h, 'player-special'); } catch (e) {} }finally{__P.x(__pi)}};
+  var tag = function (t, c) {var __pi=__P.e(16233);try{ return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; }finally{__P.x(__pi)}};
   var CAP = { rDR: 0.30, mDR: 0.30, cast: 0.30, stunHit: 20 };
 
   // ── 來源 ──
   var SRC = [];
-  var add = function (fn) { if (typeof fn === 'function') SRC.push(fn); };
+  var add = function (fn) {var __pi=__P.e(16234);try{ if (typeof fn === 'function') SRC.push(fn); }finally{__P.x(__pi)}};
   var cache = new WeakMap();
-  var collect = function (ent) {
+  var collect = function (ent) {var __pi=__P.e(16237);try{
     if (!ent) return null;
     var key = Math.floor(ms() / 500), c = cache.get(ent); if (c && c.k === key) return c.v;
     var v = { envyC: 0, envyP: 0, stunHit: 0, cast: 0, faithC: 0, faithP: 0, rDR: 0, mDR: 0, doubt: 0 };
-    SRC.forEach(function (fn) { var list; try { list = fn(ent) || []; } catch (e) { list = []; } list.forEach(function (e) {
+    SRC.forEach(function (fn) {var __pi=__P.e(16236);try{ var list; try { list = fn(ent) || []; } catch (e) { list = []; } list.forEach(function (e) {var __pi=__P.e(16235);try{
       if (!e) return;
       switch (e[0]) {
         case 'envy': v.envyC += N(e[1]); v.envyP = Math.max(v.envyP, N(e[2])); break;
@@ -42,20 +42,20 @@
         case 'mDR': v.mDR += N(e[1]); break;
         case 'doubt': v.doubt += N(e[1]); break;
       }
-    }); });
+    }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
     Object.keys(CAP).forEach(function (k) { v[k] = Math.min(CAP[k], v[k]); });
     v.envyC = Math.min(1, v.envyC); v.faithC = Math.min(1, v.faithC); v.doubt = Math.min(1, v.doubt);
     cache.set(ent, { k: key, v: v }); return v;
-  };
-  var party = function () { var p = P(); return p ? [p].concat(GiranPartyView.combatAllies(p).filter(Boolean)) : []; };
-  var inParty = function (e) { var p = P(); return !!(e && p && (e === p || (p.allies || []).indexOf(e) >= 0)); };
-  var alive = function (m) { return !!(m && !m._dead && m.curHp > 0); };
-  var ranged = function (m) { return !!(m && /弓|射手|弩|投擲|狙擊|槍手/.test(m.n || '')); };
+  }finally{__P.x(__pi)}};
+  var party = function () {var __pi=__P.e(16238);try{ var p = P(); return p ? [p].concat(GiranPartyView.combatAllies(p).filter(Boolean)) : []; }finally{__P.x(__pi)}};
+  var inParty = function (e) {var __pi=__P.e(16239);try{ var p = P(); return !!(e && p && (e === p || (p.allies || []).indexOf(e) >= 0)); }finally{__P.x(__pi)}};
+  var alive = function (m) {var __pi=__P.e(16240);try{ return !!(m && !m._dead && m.curHp > 0); }finally{__P.x(__pi)}};
+  var ranged = function (m) {var __pi=__P.e(16241);try{ return !!(m && /弓|射手|弩|投擲|狙擊|槍手/.test(m.n || '')); }finally{__P.x(__pi)}};
 
   // ── 嫉妒：命中時上標記；任何人打有標記的目標 +% ──
-  var hookEv = function () {
+  var hookEv = function () {var __pi=__P.e(16243);try{
     var g = W.LineageGrowth; if (!g || typeof g.event !== 'function' || g.__afkNewFx) return; var o = g.event;
-    g.event = function (name, c) {
+    g.event = function (name, c) {var __pi=__P.e(16242);try{
       var r = o.apply(this, arguments);
       try {
         if (name === 'afterHit' && c && inParty(c.actor) && alive(c.target)) {
@@ -63,25 +63,25 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     g.__afkNewFx = true;
-  };
+  }finally{__P.x(__pi)}};
   hookEv(); W.addEventListener('load', hookEv);
-  var hookDmg = function () {
+  var hookDmg = function () {var __pi=__P.e(16245);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.__afkNewFx) return; var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(16244);try{
       var r = o.apply(this, arguments);
       try { var e = target && target._afkEnvy; if (r > 0 && e && e.u > ms() && inParty(actor)) r = Math.floor(r * (1 + e.p)); } catch (er) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     C.__afkNewFx = true;
-  };
+  }finally{__P.x(__pi)}};
   hookDmg(); W.addEventListener('load', hookDmg);
 
   // ── 受到的傷害：近／遠距離減傷、信念、猜忌 ──
-  var hookTaken = function () {
+  var hookTaken = function () {var __pi=__P.e(16247);try{
     var o = W.__afkTaken; if (typeof o !== 'function' || W.__afkNewFxTaken) return; W.__afkNewFxTaken = true;
-    W.__afkTaken = function (ent, dmg, mob, kind) {
+    W.__afkTaken = function (ent, dmg, mob, kind) {var __pi=__P.e(16246);try{
       var v = o.apply(this, arguments);
       try {
         if (!(v > 0) || !inParty(ent)) return v;
@@ -98,60 +98,60 @@
         v = Math.floor(v);
       } catch (e) {}
       return v;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookTaken(); W.addEventListener('load', hookTaken);
 
   // ── 昏迷命中（你本人的昏迷技能、昏迷特效）──
   if (typeof W.applyMobStatus === 'function') {
     var oAms = W.applyMobStatus;
-    W.applyMobStatus = function (m, st) {
+    W.applyMobStatus = function (m, st) {var __pi=__P.e(16248);try{
       try { if (st && st.kind === 'stun' && !st.force) { var f = collect(P()); if (f && f.stunHit > 0) arguments[1] = Object.assign({}, st, { hitOff: N(st.hitOff) + f.stunHit }); } } catch (e) {}
       return oAms.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── 施法速度 ──
   if (typeof W.getAutoCastInterval === 'function') {
     var oAci = W.getAutoCastInterval;
-    W.getAutoCastInterval = function (actor) { var v = oAci.apply(this, arguments); try { var f = collect(actor || P()); if (f && f.cast > 0 && v > 0) v = v * (1 - f.cast); } catch (e) {} return v; };
+    W.getAutoCastInterval = function (actor) {var __pi=__P.e(16249);try{ var v = oAci.apply(this, arguments); try { var f = collect(actor || P()); if (f && f.cast > 0 && v > 0) v = v * (1 - f.cast); } catch (e) {} return v; }finally{__P.x(__pi)}};
   }
 
   // ════════ 舊遺物：12 件多一條新特效 ════════
   //   階段：0 本體、1 +5、2 +10、3 昇華支配、4 昇華支配 +5（照 afk-relic-runtime 的 stageOf）
-  var PCT = function (b) { return [b, b * 1.25, b * 1.5, b * 2.4, b * 3.5]; };
-  var CH = function (b) { return [b, b * 1.2, b * 1.4, b * 1.8, b * 2.2]; };
+  var PCT = function (b) {var __pi=__P.e(16250);try{ return [b, b * 1.25, b * 1.5, b * 2.4, b * 3.5]; }finally{__P.x(__pi)}};
+  var CH = function (b) {var __pi=__P.e(16251);try{ return [b, b * 1.2, b * 1.4, b * 1.8, b * 2.2]; }finally{__P.x(__pi)}};
   var OLD = {
-    relic_kaira_hood: { n: '遠距離減傷', fx: function (s) { return [['rDR', PCT(0.04)[s]]]; }, t: function (s) { return '受到的遠距離傷害 −' + r1(PCT(4)[s]) + '%'; } },
-    relic_guardian_riddle: { n: '遠距離減傷', fx: function (s) { return [['rDR', PCT(0.03)[s]]]; }, t: function (s) { return '受到的遠距離傷害 −' + r1(PCT(3)[s]) + '%'; } },
-    relic_steel_bulwark: { n: '近距離減傷', fx: function (s) { return [['mDR', PCT(0.04)[s]]]; }, t: function (s) { return '受到的近距離傷害 −' + r1(PCT(4)[s]) + '%'; } },
-    relic_high_lizard_armguard: { n: '近／遠距離減傷', fx: function (s) { return [['rDR', PCT(0.03)[s]], ['mDR', PCT(0.03)[s]]]; }, t: function (s) { return '受到的近距離、遠距離傷害各 −' + r1(PCT(3)[s]) + '%'; } },
-    relic_kurt_shield: { n: '信念', fx: function (s) { return [['faith', CH(0.02)[s], [0.3, 0.3, 0.35, 0.4, 0.5][s]]]; }, t: function (s) { return '「信念」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，3 秒內受到的傷害 −' + [30, 30, 35, 40, 50][s] + '%'; } },
-    relic_mud_jar: { n: '信念', fx: function (s) { return [['faith', CH(0.02)[s], [0.3, 0.3, 0.35, 0.4, 0.5][s]]]; }, t: function (s) { return '「信念」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，3 秒內受到的傷害 −' + [30, 30, 35, 40, 50][s] + '%'; } },
-    relic_mage_scrap_note: { n: '施法速度', fx: function (s) { return [['cast', PCT(0.04)[s]]]; }, t: function (s) { return '施法間隔 −' + r1(PCT(4)[s]) + '%'; } },
-    relic_broken_halfhelm: { n: '施法速度', fx: function (s) { return [['cast', PCT(0.03)[s]]]; }, t: function (s) { return '施法間隔 −' + r1(PCT(3)[s]) + '%'; } },
-    relic_goat_demon_feet: { n: '昏迷命中', fx: function (s) { return [['stunHit', [2, 3, 3, 5, 7][s]]]; }, t: function (s) { return '昏迷命中 +' + [2, 3, 3, 5, 7][s]; } },
-    relic_orc_gloves: { n: '昏迷命中', fx: function (s) { return [['stunHit', [2, 3, 3, 5, 7][s]]]; }, t: function (s) { return '昏迷命中 +' + [2, 3, 3, 5, 7][s]; } },
-    relic_beagle_nose: { n: '嫉妒', fx: function (s) { return [['envy', CH(0.03)[s], PCT(0.10)[s]]]; }, t: function (s) { return '「嫉妒」攻擊命中時 ' + r1(CH(3)[s]) + '% 機率，目標 5 秒內受到的傷害 +' + r1(PCT(10)[s]) + '%'; } },
-    relic_ohm_shackle: { n: '猜忌', fx: function (s) { return [['doubt', CH(0.02)[s]]]; }, t: function (s) { return '「猜忌」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，攻擊者 2 秒內無法攻擊（頭目 0.5 秒）'; } }
+    relic_kaira_hood: { n: '遠距離減傷', fx: function (s) { return [['rDR', PCT(0.04)[s]]]; }, t: function (s) {var __pi=__P.e(16252);try{ return '受到的遠距離傷害 −' + r1(PCT(4)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_guardian_riddle: { n: '遠距離減傷', fx: function (s) { return [['rDR', PCT(0.03)[s]]]; }, t: function (s) {var __pi=__P.e(16253);try{ return '受到的遠距離傷害 −' + r1(PCT(3)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_steel_bulwark: { n: '近距離減傷', fx: function (s) { return [['mDR', PCT(0.04)[s]]]; }, t: function (s) {var __pi=__P.e(16254);try{ return '受到的近距離傷害 −' + r1(PCT(4)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_high_lizard_armguard: { n: '近／遠距離減傷', fx: function (s) {var __pi=__P.e(16255);try{ return [['rDR', PCT(0.03)[s]], ['mDR', PCT(0.03)[s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16256);try{ return '受到的近距離、遠距離傷害各 −' + r1(PCT(3)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_kurt_shield: { n: '信念', fx: function (s) {var __pi=__P.e(16257);try{ return [['faith', CH(0.02)[s], [0.3, 0.3, 0.35, 0.4, 0.5][s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16258);try{ return '「信念」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，3 秒內受到的傷害 −' + [30, 30, 35, 40, 50][s] + '%'; }finally{__P.x(__pi)}} },
+    relic_mud_jar: { n: '信念', fx: function (s) {var __pi=__P.e(16259);try{ return [['faith', CH(0.02)[s], [0.3, 0.3, 0.35, 0.4, 0.5][s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16260);try{ return '「信念」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，3 秒內受到的傷害 −' + [30, 30, 35, 40, 50][s] + '%'; }finally{__P.x(__pi)}} },
+    relic_mage_scrap_note: { n: '施法速度', fx: function (s) { return [['cast', PCT(0.04)[s]]]; }, t: function (s) {var __pi=__P.e(16261);try{ return '施法間隔 −' + r1(PCT(4)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_broken_halfhelm: { n: '施法速度', fx: function (s) { return [['cast', PCT(0.03)[s]]]; }, t: function (s) {var __pi=__P.e(16262);try{ return '施法間隔 −' + r1(PCT(3)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_goat_demon_feet: { n: '昏迷命中', fx: function (s) {var __pi=__P.e(16263);try{ return [['stunHit', [2, 3, 3, 5, 7][s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16264);try{ return '昏迷命中 +' + [2, 3, 3, 5, 7][s]; }finally{__P.x(__pi)}} },
+    relic_orc_gloves: { n: '昏迷命中', fx: function (s) {var __pi=__P.e(16265);try{ return [['stunHit', [2, 3, 3, 5, 7][s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16266);try{ return '昏迷命中 +' + [2, 3, 3, 5, 7][s]; }finally{__P.x(__pi)}} },
+    relic_beagle_nose: { n: '嫉妒', fx: function (s) {var __pi=__P.e(16267);try{ return [['envy', CH(0.03)[s], PCT(0.10)[s]]]; }finally{__P.x(__pi)}}, t: function (s) {var __pi=__P.e(16268);try{ return '「嫉妒」攻擊命中時 ' + r1(CH(3)[s]) + '% 機率，目標 5 秒內受到的傷害 +' + r1(PCT(10)[s]) + '%'; }finally{__P.x(__pi)}} },
+    relic_ohm_shackle: { n: '猜忌', fx: function (s) { return [['doubt', CH(0.02)[s]]]; }, t: function (s) {var __pi=__P.e(16269);try{ return '「猜忌」受到攻擊時 ' + r1(CH(2)[s]) + '% 機率，攻擊者 2 秒內無法攻擊（頭目 0.5 秒）'; }finally{__P.x(__pi)}} }
   };
   function r1(x) { return Math.round(x * 100) / 100; }
-  var stageOf = function (d) { return d && d.relicAsc != null ? (d.relicAsc >= 5 ? 4 : 3) : d && d.relicPlus >= 10 ? 2 : d && d.relicPlus >= 5 ? 1 : 0; };
-  var half = function (list) { return list.map(function (e) { var x = e.slice(); if (x[0] === 'stunHit') x[1] = Math.floor(N(x[1]) / 2); else if (x[0] === 'envy' || x[0] === 'faith') x[1] = N(x[1]) / 2; else x[1] = N(x[1]) / 2; return x; }); };
-  add(function (ent) {
+  var stageOf = function (d) {var __pi=__P.e(16270);try{ return d && d.relicAsc != null ? (d.relicAsc >= 5 ? 4 : 3) : d && d.relicPlus >= 10 ? 2 : d && d.relicPlus >= 5 ? 1 : 0; }finally{__P.x(__pi)}};
+  var half = function (list) {var __pi=__P.e(16272);try{ return list.map(function (e) {var __pi=__P.e(16271);try{ var x = e.slice(); if (x[0] === 'stunHit') x[1] = Math.floor(N(x[1]) / 2); else if (x[0] === 'envy' || x[0] === 'faith') x[1] = N(x[1]) / 2; else x[1] = N(x[1]) / 2; return x; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  add(function (ent) {var __pi=__P.e(16275);try{
     var out = [], seen = {};
-    Object.keys((ent && ent.eq) || {}).forEach(function (k) {
+    Object.keys((ent && ent.eq) || {}).forEach(function (k) {var __pi=__P.e(16274);try{
       var it = ent.eq[k], d = it && DB.items[it.id]; if (!d || it._relicVirtual) return;
       var key = d.relicBase || String(it.id).split('~')[0];
       if (OLD[key] && !seen[key]) { seen[key] = 1; out = out.concat(OLD[key].fx(stageOf(d))); }
-      (d.relicInheritedEffects || []).forEach(function (x) { var ik = x && x.key; if (OLD[ik] && !seen['i' + ik]) { seen['i' + ik] = 1; out = out.concat(half(OLD[ik].fx(0))); } });
-    });
+      (d.relicInheritedEffects || []).forEach(function (x) {var __pi=__P.e(16273);try{ var ik = x && x.key; if (OLD[ik] && !seen['i' + ik]) { seen['i' + ik] = 1; out = out.concat(half(OLD[ik].fx(0))); } }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     return out;
-  });
+  }finally{__P.x(__pi)}});
   // 說明文字：遺物目錄的各階段說明後面加上新特效（小百科、物品說明都讀這份）
   try {
     var FIELDS = ['base_effect', 'plus5', 'plus10', 'ascend', 'ascend5'];
-    (W.AFK_RELIC_CATALOG || []).forEach(function (c) { var o = OLD[c.key]; if (!o || c._newfx) return; c._newfx = 1; FIELDS.forEach(function (f, i) { if (c[f]) c[f] = String(c[f]).replace(/[。；\s]*$/, '') + '；' + o.t(i) + '。'; }); });
+    (W.AFK_RELIC_CATALOG || []).forEach(function (c) {var __pi=__P.e(16277);try{ var o = OLD[c.key]; if (!o || c._newfx) return; c._newfx = 1; FIELDS.forEach(function (f, i) {var __pi=__P.e(16276);try{ if (c[f]) c[f] = String(c[f]).replace(/[。；\s]*$/, '') + '；' + o.t(i) + '。'; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   } catch (e) {}
 
   W.__afkNewFx = { add: add, collect: collect, OLD: OLD, CAP: CAP };
-})();
+}finally{__P.x(__pi)}})();

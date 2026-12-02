@@ -1,16 +1,16 @@
-function isMageSummonMastered(sm, owner) {
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());function isMageSummonMastered(sm, owner) {var __pi=__P.e(1025);try{
     return !!(sm && owner && (typeof _afkM === 'function' ? _afkM(owner, 'm_summon') : owner.mastery === 'm_summon') && (sm.skId === 'sk_zombie' || sm.skId === 'sk_summon'));
-}
-function summonAttackCount(sm, owner) {
+}finally{__P.x(__pi)}}
+function summonAttackCount(sm, owner) {var __pi=__P.e(1026);try{
     owner = owner || player;
     let cha = Math.min(60, (owner.d && owner.d.cha) || 0);
     if(sm.kind === 'melee') return 1 + Math.floor(cha / 20);
     // 👑 v3.2.25 精靈精通改版：不再增加精靈數量/攻擊段數（改為 召喚強力屬性精靈→精靈王·見 _elfSpiritKingOverride）
     return 1;
-}
+}finally{__P.x(__pi)}}
 // 👑 v3.2.26→v3.4.11 屬性精靈規格鏡像（buildSummon/refreshSummonBalance 兩處套用）：
 //   玩家與傭兵都讀 js/23 四屬性表；傭兵保持無敵抽象召喚，但攻擊轉交 spiritAttackOnce 共用命中、傷害與精靈王 AOE。
-function _elfSpiritKingOverride(sm, owner) {
+function _elfSpiritKingOverride(sm, owner) {var __pi=__P.e(1027);try{
     if (!sm || (sm.skId !== 'sk_elf_summon' && sm.skId !== 'sk_elf_summon2') || typeof _spiritSpec !== 'function') return sm;
     const king = sm.skId === 'sk_elf_summon2' && owner && (typeof _afkM === 'function' ? _afkM(owner, 'e_spirit') : owner.mastery === 'e_spirit');
     const spec = _spiritSpec(sm.skId, sm.ele, king);
@@ -20,24 +20,24 @@ function _elfSpiritKingOverride(sm, owner) {
     sm._king = king;   // 🧝 傭兵走無敵抽象召喚管線，但保留玩家 v2 的精靈王判定與 15% 全體技能
     sm.form = sm.n || sm.form;
     return sm;
-}
-function summonDamageMult(sm, owner, magicBased, teamMagicDmg) {
+}finally{__P.x(__pi)}}
+function summonDamageMult(sm, owner, magicBased, teamMagicDmg) {var __pi=__P.e(1028);try{
     let magicDmg = Math.min(12, Math.max(0, ((owner.d && owner.d.magicDmg) || 0) + (teamMagicDmg || 0)));
     let mult = (sm.dmgMult || 1) * (1 + magicDmg / (magicBased ? 40 : 80));
     if(isMageSummonMastered(sm, owner)) mult *= 1.20;
     if(owner && owner !== player && typeof royalAllyMult === 'function') mult *= royalAllyMult();   // 👑 傭兵召喚傷害亦吃隊長魅力倍率；玩家召喚不受影響
     return mult;
-}
-function summonHitValue(sm, owner, target, gearHit) {
+}finally{__P.x(__pi)}}
+function summonHitValue(sm, owner, target, gearHit) {var __pi=__P.e(1029);try{
     let cha = (typeof window.__afkStatOf === 'function') ? window.__afkStatOf(owner, 'cha') : ((owner.d && owner.d.cha) || 0);   /* 2026-11-13：超過 200 也算 */
     let growth = Math.floor((owner.lv || 1) * 0.75 + cha * 0.35);
     let masteryHit = isMageSummonMastered(sm, owner) ? 5 : 0;
     let raw = (owner.lv || 1) + (sm.hitLvOff || 0) + growth + masteryHit - target.lv + mobEffAC(target)
         + (gearHit || 0);   // 🚫 v3.2.19 召喚控制戒指不再附加效果（原 命中+5 移除·戒指只決定能否挑選召喚物）
     return Math.min(window.__afkHitHv || 20, stretchHitValue(raw)); /* 🔌 加掛版補丁:命中上限 */
-}
+}finally{__P.x(__pi)}}
 
-function summonAttack(sm, owner, selected) {
+function summonAttack(sm, owner, selected) {var __pi=__P.e(1030);try{
     owner = owner || player;   // 🩸 v2.6.25 owner 參數化：owner=player（預設·玩家召喚）或 ally（傭兵召喚）；讀 owner.d.cha/lv/mastery/eq，killMob 仍歸真隊長（不換身）
     if(!sm) return;
     // 🧙 v3.3.23 傭兵召喚術／🧟 v3.3.24 造屍術 v2 抽象輸出：本體不上場（無血條/不被攻擊）·每攻擊週期對目標打 count 隻份的玩家 v2 傷害（召喚術含 water bubble 等 proc·造屍術 '人形殭屍' 不在 SUMMON_TIERS→proc 自動略過）；擊殺歸真隊長（summonV2AttackOnce 內 killMob·不換身）。
@@ -111,8 +111,8 @@ function summonAttack(sm, owner, selected) {
     }
     if(t.curHp <= 0 && idx !== -1) killMob(idx);
     else renderMobs();
-}
-function summonTick(sm, clearFn, owner) {
+}finally{__P.x(__pi)}}
+function summonTick(sm, clearFn, owner) {var __pi=__P.e(1031);try{
     owner = owner || player;   // 🩸 v2.6.25 owner 參數化（傭兵召喚共用）
     if(!sm) return;
     if(state.ticks >= sm.endTick || (sm.skId && ((owner.buffs && owner.buffs[sm.skId]) || 0) <= 0)) {
@@ -155,17 +155,17 @@ function summonTick(sm, clearFn, owner) {
             }
         }
     }
-}
+}finally{__P.x(__pi)}}
 
 // 🔮 幻術士 立方（持續期間的週期性效果）：每 cube.iv ticks 觸發一次（dmg=全體傷害 / slow=全體緩速 / mrdown=目標魔抗下降 / mp=恢復MP）
 // 🔮 幻覺3/5：輔助技能(buff/heal/轉換/淨化等·非直接攻擊) MP 消耗 -50%
 const _SUPPORT_SKILL_TYPES = ['buff','self_buff','self_haste','heal','self_heal','heal_allies','convert','pray','bless','call_ally','dispel'];
-function isSupportSkill(sk){ return !!sk && _SUPPORT_SKILL_TYPES.indexOf(sk.type) >= 0; }
+function isSupportSkill(sk){var __pi=__P.e(1032);try{ return !!sk && _SUPPORT_SKILL_TYPES.indexOf(sk.type) >= 0; }finally{__P.x(__pi)}}
 let _lastHealFxTarget = null;   // 🩹 最近一次治癒魔法的實際受益者（供 castSkill 把治癒特效疊在其身上·非施法者）
-function cubeTick() {
+function cubeTick() {var __pi=__P.e(1036);try{
     if (player.dead || !state.running || !player.skills) return;
     player._cubeCd = player._cubeCd || {};
-    player.skills.forEach(sid => {
+    player.skills.forEach(sid => {var __pi=__P.e(1035);try{
         let sk = DB.skills[sid];
         if (!sk || !sk.cube || (player.buffs[sid] || 0) <= 0) return;
         if ((player._cubeCd[sid] = (player._cubeCd[sid] || sk.cube.iv) - 1) > 0) return;
@@ -189,20 +189,20 @@ function cubeTick() {
         if (!live.length) return;
         if (c.kind === 'dmg') {
             let txt = [];
-            live.forEach((m, i) => { let d = Math.max(1, Math.floor(summonElementDamage(c.dice, c.ele || 'none', m, player.d.magicDmg || 0, magicDamageCoef(player.d, magicAttrDefense(m, c.ele || 'none'), sk.tier)) * illuLvMult(player) * wpnEnFinalMult(player.eq && player.eq.wpn))); d = illusionMagicDmg(d, true, i === 0); m.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,d,{kind:'dot'}):d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, d); m.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(m); txt.push(d); });   // 🔮 全體立方每次發動只回一次MP，5件仍逐目標生效
+            live.forEach((m, i) => {var __pi=__P.e(1033);try{ let d = Math.max(1, Math.floor(summonElementDamage(c.dice, c.ele || 'none', m, player.d.magicDmg || 0, magicDamageCoef(player.d, magicAttrDefense(m, c.ele || 'none'), sk.tier)) * illuLvMult(player) * wpnEnFinalMult(player.eq && player.eq.wpn))); d = illusionMagicDmg(d, true, i === 0); m.curHp -= (d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,d,{kind:'dot'}):d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, d); m.justHit = (c.ele && c.ele !== 'none') ? c.ele : 'magic'; mobWake(m); txt.push(d); }finally{__P.x(__pi)}});   // 🔮 全體立方每次發動只回一次MP，5件仍逐目標生效
             logCombat(`<span class="font-bold" style="color:#fb923c;text-shadow:0 0 6px #ea580c;">【${sk.n}】</span>對全體造成 ${txt.join('、')} 點傷害。`, 'dot', 'player');   // 🟢 立方傷害＝持續傷害(DoT)→綠色 dot 分類＋玩家來源(src 顯式'player'蓋過 cubeTick 所處的 _combatSrc='summon')
-            live.forEach(m => { if (m.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
+            live.forEach(m => {var __pi=__P.e(1034);try{ if (m.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } }finally{__P.x(__pi)}});
             renderMobs();
         } else if (c.kind === 'slow') {
             live.forEach(m => applyMobStatus(m, { kind: 'slow', pbase: 150, dur: 4 }, sk.n));
         } else if (c.kind === 'mrdown') {
             let t = getTarget(); if (t && t.curHp > 0) applyMobStatus(t, { kind: 'mrhalf', pbase: 200, dur: c.dur || 4 }, sk.n);   // 以魔抗減半近似 MR 大幅下降
         }
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 // 🔮 幻術精通（i_illusion）：持有 幻覺：歐吉/巫妖/鑽石高崙 增益時，產生對應幻象一同攻擊
 //   歐吉：每2秒 3D20+(智力/5)×(1+等級/10) 近戰，命中=等級+10-怪等+智力+怪AC；巫妖：每3秒 同骰魔法必中受MR；鑽石高崙：每1秒 2D20+(智力/5)×(1+等級/5) 近戰，命中+20，10%冰矛圍籬
-function illuSummonTick(owner) {
+function illuSummonTick(owner) {var __pi=__P.e(1037);try{
     owner = owner || player;   // 🩸 v2.6.26 owner 參數化：owner=player 或 i_illusion 傭兵(ally)
     if ((owner === player ? player.dead : owner._downed) || !state.running || !((typeof _afkM === 'function') ? _afkM(owner, 'i_illusion') : owner.mastery === 'i_illusion')) return;   /* 2026-11-13：轉生後不用選幻術精通也有幻象 */
     const MAP = {
@@ -243,9 +243,9 @@ function illuSummonTick(owner) {
         if (c.iceLance && Math.random() < 0.10) { if (owner === player) { if (typeof witchIceLance === 'function') witchIceLance(); } else if (typeof allyWitchIceLance === 'function') { allyWitchIceLance(owner); } }   // 鑽石高崙：10% 冰矛圍籬（傭兵走 allyWitchIceLance）
         renderMobs();
     }
-}
+}finally{__P.x(__pi)}}
 // ---------- 手動施放技能 ----------
-function manualCast(skId) {
+function manualCast(skId) {var __pi=__P.e(1038);try{
     let sk = DB.skills[skId];
     if(!sk || !player.skills.includes(skId)) return;
     if(inAbsBarrier()) { logSys('絕對屏障期間與世界隔絕，無法行動。'); return; }   // 🛡️ 屏障中不得手動施放任何技能（含本技能再施放）
@@ -325,13 +325,13 @@ function manualCast(skId) {
     player.manualCd[skId] = (sk.mEff === 'barrier') ? (sk.dur * 10 + 120) : getAutoCastInterval(player, isSupportSkill(sk), player.manualCd[skId]);   // 🛡️ 絕對屏障保留專屬長冷卻；其餘手動施法套用攻擊／輔助施法速度
     window.__afkHotcast?.observed(skId);
     calcStats(); updateUI();
-}
+}finally{__P.x(__pi)}}
 
-function rollDice(count, sides) { let s = 0; for(let i = 0; i < count; i++) s += roll(1, sides); return s; }
+function rollDice(count, sides) {var __pi=__P.e(1039);try{ let s = 0; for(let i = 0; i < count; i++) s += roll(1, sides); return s; }finally{__P.x(__pi)}}
 // 🔮 castSkill 包裝：魔力精通時，依本次施法實際消耗的 MP，回饋傭兵 10%（以 MP 差額判定，涵蓋所有施法分支；轉換類增MP不觸發）
 let _reqWpnWarnAt = -9999;   // 🛡️ v2.6.69 審計#15：reqWpn 不符提示節流（每 60 秒最多一次）
 let _costItemWarnAt = -9999;   // 🌀 costItem 施法材料不足提示節流（每 60 秒最多一次）
-function relicCharmOnHit(t) {
+function relicCharmOnHit(t) {var __pi=__P.e(1040);try{
     let p = player;
     if (!p || !p.d || !p.d.charmOnHit || p.charmed || !t || t.curHp <= 0 || t._dead || t.boss || t.noCharm) return false;
     if (!((hasMastery('m_summon') && (t.lv || 1) < p.lv) || abnormalMagicHit(t, 12))) return false;
@@ -349,8 +349,8 @@ function relicCharmOnHit(t) {
     mapState.mobs[idx] = null;
     renderMobs();
     return true;
-}
-function relicFlywingDouble(t) {
+}finally{__P.x(__pi)}}
+function relicFlywingDouble(t) {var __pi=__P.e(1041);try{
     if (!t || t.curHp <= 0 || t._dead || (player.mp || 0) < 12) return false;
     player.mp -= 12;
     let prior = player._forceComboRate;
@@ -369,8 +369,8 @@ function relicFlywingDouble(t) {
     player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);
     calcStats(); updateUI();
     return swings > 0;
-}
-function castSkill(skId) {
+}finally{__P.x(__pi)}}
+function castSkill(skId) {var __pi=__P.e(1042);try{
     let r;
     if (!(player && (typeof _afkM === 'function' ? _afkM(player, 'i_mana') : player.mastery === 'i_mana'))) { r = castSkillInner(skId); }
     else {
@@ -388,9 +388,9 @@ function castSkill(skId) {
         } catch(e){}
     }
     return r;
-}
+}finally{__P.x(__pi)}}
 // 👑 魔法精通：免費額外施放「目前設定的攻擊技能」（_royalFreeCast → 不耗MP、不受攻擊冷卻；castSkill 內部仍會驗證等級/目標/MP，可施放才施放）
-function royalMagicFreeCast() {
+function royalMagicFreeCast() {var __pi=__P.e(1043);try{
     let _sel = (typeof document !== 'undefined') ? document.getElementById('sel-atk-skill') : null;
     let _id = _sel ? _sel.value : '';
     if (!_id || !DB.skills[_id]) return;
@@ -406,22 +406,22 @@ function royalMagicFreeCast() {
         _royalFreeCast = false;
         if (_cdSnap !== undefined && player.cds) player.cds.atkSk = _cdSnap;
     }
-}
+}finally{__P.x(__pi)}}
 let _silenceLogAt = 0;   // ⏱️ 沉默／魔法封印提示節流：自動施法每 tick 會重試→原本每 tick 洗一次頻。共用時間戳，最多每 1 秒顯示 1 次。
-function _logSilenceOnce(msg){ let now = (typeof Date !== 'undefined') ? Date.now() : 0; if(now - _silenceLogAt < 1000) return; _silenceLogAt = now; logSys(msg); }
+function _logSilenceOnce(msg){var __pi=__P.e(1044);try{ let now = (typeof Date !== 'undefined') ? Date.now() : 0; if(now - _silenceLogAt < 1000) return; _silenceLogAt = now; logSys(msg); }finally{__P.x(__pi)}}
 // 🏺 遺物 烈焰巫師的正式長袍：裝備者已學會「燃燒的火球」時，其化為「爆裂的火球」。回傳實際要施放的 skId。
-function _fireballMorphId(skId) {
+function _fireballMorphId(skId) {var __pi=__P.e(1045);try{
     if (skId !== 'sk_fireball') return skId;
     let a = player.eq && player.eq.armor;
     if (a && DB.items[a.id] && DB.items[a.id].fireballBurst && player.skills && player.skills.includes('sk_fireball')) return 'sk_fireball_burst';
     return skId;
-}
-function applyMoveDashBuffMutex(owner, sid) {
+}finally{__P.x(__pi)}}
+function applyMoveDashBuffMutex(owner, sid) {var __pi=__P.e(1046);try{
     if (!owner || !owner.buffs || (sid !== 'sk_holy_dash' && sid !== 'sk_elf_winddash')) return;
     owner.buffs[sid === 'sk_holy_dash' ? 'sk_elf_winddash' : 'sk_holy_dash'] = 0;
-}
+}finally{__P.x(__pi)}}
 
-function castSkillInner(skId) {
+function castSkillInner(skId) {var __pi=__P.e(1059);try{
     const spatialSkill=DB.skills[skId];
     if(spatialSkill && !isSupportSkill(spatialSkill) && window.GiranCombat && !GiranCombat.permits(player,getTarget(),spatialSkill.dmgType==='physical'?'basic':'magic'))return false;
     let sk = DB.skills[skId];
@@ -572,21 +572,21 @@ function castSkillInner(skId) {
         let _cands = (typeof healBeneficiaries === 'function') ? healBeneficiaries() : [player];
         if (!_cands.length) return false;
         let _hTgt = player, _hPct = Infinity;
-        _cands.forEach(c => { let _mx = (typeof _supMhp === 'function') ? _supMhp(c) : (c.mhp || 1); if (_mx > 0) { let _p2 = ((typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : c.curHp) || 0) / _mx; if (_p2 < _hPct) { _hPct = _p2; _hTgt = c; } } });
+        _cands.forEach(c => {var __pi=__P.e(1047);try{ let _mx = (typeof _supMhp === 'function') ? _supMhp(c) : (c.mhp || 1); if (_mx > 0) { let _p2 = ((typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : c.curHp) || 0) / _mx; if (_p2 < _hPct) { _hPct = _p2; _hTgt = c; } } }finally{__P.x(__pi)}});
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost; /* relic-runtime:cast-paid */
         _lastHealFxTarget = _hTgt;   // 🩹 記錄受益者→castSkill 把治癒特效疊在其身上（寵物/召喚物 _partyMemberRect 回 null→退預設錨點）
         player.cds.healSk = getAutoCastInterval(player, true, player.cds.healSk);
         if (sk.healCooldownTicks) { if (!player.cds.healSkillCds) player.cds.healSkillCds = {}; player.cds.healSkillCds[skId] = sk.healCooldownTicks; }
         if (sk.groupHeal) {
             let _total = 0, _hit = 0;
-            _cands.forEach(c => {
+            _cands.forEach(c => {var __pi=__P.e(1048);try{
                 let _before = (typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : (c.curHp != null ? c.curHp : c.hp));
                 let _heal = rollHealingSpell(sk, player.d, player, c);
                 if (!sk.ignoreWaterVital) _heal = waterVitalHeal(_heal, c);
                 if (typeof _supHeal === 'function') _supHeal(c, _heal); else if (c === player) player.hp = Math.min(player.mhp, player.hp + _heal); else if (c.curHp != null) c.curHp = Math.min(c.mhp, (c.curHp || 0) + _heal); else c.hp = Math.min(c.mhp, (c.hp || 0) + _heal);
                 let _after = (typeof _supHp === 'function') ? _supHp(c) : (c === player ? player.hp : (c.curHp != null ? c.curHp : c.hp));
                 _total += Math.max(0, _after - _before); _hit++;
-            });
+            }finally{__P.x(__pi)}});
             if (typeof threatHeal === 'function') threatHeal(player, _total);   // 🎯 v3.7.97 仇恨制：玩家全體治癒＝實際回復×0.5 記給玩家（overheal 不算）
             logCombat(`施放 ${sk.n}，立即治癒全隊 ${_hit} 名成員，共恢復 ${_total} 點 HP。${sk.msg || ''}`, 'heal');
         } else {
@@ -629,13 +629,13 @@ function castSkillInner(skId) {
                 if (sk.hpCost && player._setDragonblood5) dmg = Math.max(1, Math.floor(dmg * 1.2));   // 🐉 龍血5/5：HP消耗技傷害+20%（屠宰者＝物理HP消耗技·與魔法路徑 js/07 一致）
                 if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,ht,dmg,sk,{skillId:skId}); ht.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,ht,dmg,{nativeRefund:'full',kind:window.AFK_CARD_COMBAT.physicalKind(player)}):dmg)); ht.justHit = getWpnEle(player.eq.wpn, wpn); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, ht, dmg); total += dmg; mobWake(ht);
                 if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(ht, dmg, 'melee', null);   // 🌑 v3.4.14 血壁空間：屠宰者每擊＝近距離技能直擊反射（玩家傭兵一致）
-                if (player.dead) { if (consume && applied) t.weakExpose = 0; if (_slRand) _slHitSet.forEach(m => { if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;} /* relic-weapon-bridge:slaughter-random-preserve */ }); return true; }   // ☠️ v3.5.87 反射反殺：死後中止後續斬擊與擊殺結算　⚡ 早退前補做弱點曝光消耗
+                if (player.dead) { if (consume && applied) t.weakExpose = 0; if (_slRand) _slHitSet.forEach(m => {var __pi=__P.e(1049);try{ if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;} /* relic-weapon-bridge:slaughter-random-preserve */ }finally{__P.x(__pi)}}); return true; }   // ☠️ v3.5.87 反射反殺：死後中止後續斬擊與擊殺結算　⚡ 早退前補做弱點曝光消耗
                 log.push(dmg + (res.heavy ? '(重)' : '') + (_slRand ? `→${ht.n}` : ''));
                 if (ht.curHp > 0) wearHardSkin(ht, player.eq.wpn ? player.eq.wpn.id : null, res.heavy, false, true, player.classicMode);
                 if (_slRand && ht.curHp <= 0) { let _ki = mapState.mobs.findIndex(x => x && x.uid === ht.uid); if (_ki !== -1) killMob(_ki); }   // random 模式：逐擊結算擊殺（下一擊重抽活目標）
             }
             if (consume && applied && !_slRand){if(t.weakExpose>=3)window.LineageSherine?.signal(player,'resource',t);t.weakExpose = 0;}
-            if (_slRand) _slHitSet.forEach(m => { if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;} /* relic-weapon-bridge:slaughter-random-preserve */ });   // 🏅 弱點精通不消耗
+            if (_slRand) _slHitSet.forEach(m => {var __pi=__P.e(1050);try{ if (!hasMastery('k_weakness') && !(window.AFK_RELIC_WEAPON_BRIDGE && window.AFK_RELIC_WEAPON_BRIDGE.keepExpose(wpn))) {if(m.weakExpose>=3)window.LineageSherine?.signal(player,'resource',m);m.weakExpose = 0;} /* relic-weapon-bridge:slaughter-random-preserve */ }finally{__P.x(__pi)}});   // 🏅 弱點精通不消耗
             if (total > 0) { logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，${_slRand ? `亂舞斬擊造成 [${log.join(', ')}] 共 ${total} 點傷害` : `連續斬擊 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 [${log.join(', ')}] 共 ${total} 點傷害${bonus > 0 ? `（弱點曝光 每擊+${bonus}）` : ''}`}。`, 'skill'); if (!_slRand && t.curHp <= 0) killMob(mapState.targetIdx); else renderMobs(); }
             else logCombat(`施放 ${sk.n} 未命中。`, 'miss');
             return true;
@@ -648,10 +648,10 @@ function castSkillInner(skId) {
             if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost; /* relic-runtime:cast-paid */ player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);
             if (sk.hpCost) player.hp = Math.max(1, player.hp - effHpCost(sk));
             let base = 50 + Math.max(0, (player.lv || 1) - 30);
-            targets.forEach(m => { if (player.dead) return; if (!m || m.curHp <= 0 || m._dead) return; let dmg = Math.max(1, Math.floor(base * fragileMult(m))); if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,m,dmg,sk,{skillId:skId}); m.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,dmg,{nativeRefund:'full',kind:'magic'}):dmg)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, dmg); m.justHit = 'magic'; m._spellHurt = true; mobWake(m); if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(m, dmg, 'magic', null); });   // 🎬 v3.0.14 _spellHurt：法術傷害→hurt 動畫(含頭目)；🌑 v3.3.33 血壁空間魔法反射
+            targets.forEach(m => {var __pi=__P.e(1051);try{ if (player.dead) return; if (!m || m.curHp <= 0 || m._dead) return; let dmg = Math.max(1, Math.floor(base * fragileMult(m))); if (window.AFK_RELIC_RUNTIME) dmg=window.AFK_RELIC_RUNTIME.spellDamage(player,m,dmg,sk,{skillId:skId}); m.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,dmg,{nativeRefund:'full',kind:'magic'}):dmg)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, dmg); m.justHit = 'magic'; m._spellHurt = true; mobWake(m); if (typeof reflectWallOnDamage === 'function') reflectWallOnDamage(m, dmg, 'magic', null); }finally{__P.x(__pi)}});   // 🎬 v3.0.14 _spellHurt：法術傷害→hurt 動畫(含頭目)；🌑 v3.3.33 血壁空間魔法反射
             if (player.dead) return true;   // ☠️ v3.5.87 反射反殺：死後不結算擊殺
             logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span>，咆哮震懾全場，對所有敵人造成約 ${base} 點固定傷害。`, 'skill');
-            targets.forEach(m => { if (m && m.curHp <= 0 && !m._dead) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
+            targets.forEach(m => {var __pi=__P.e(1052);try{ if (m && m.curHp <= 0 && !m._dead) { let i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } }finally{__P.x(__pi)}});
             renderMobs();
             return true;
         }
@@ -663,7 +663,7 @@ function castSkillInner(skId) {
             if (player.mp < cost) return false;
             if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost; /* relic-runtime:cast-paid */ player.cds.atkSk = getAutoCastInterval(player, false, player.cds.atkSk);
             logCombat(`<span class="text-amber-300 font-bold">${sk.n}！</span>你號召盟友一同出擊。`, 'player');
-            allies.forEach(a => { try { allyAttackOnce(a); } catch(e){} });
+            allies.forEach(a => {var __pi=__P.e(1053);try{ try { allyAttackOnce(a); } catch(e){} }finally{__P.x(__pi)}});
             return true;
         }
         // 🐉 控制系異常技（護衛毀滅/恐懼無助/驚悚死神）：固定機率施加自訂異常狀態（驚悚死神無視 MR，已以固定機率處理）
@@ -819,7 +819,7 @@ function castSkillInner(skId) {
 
             let totalDmgText = [];
             let _burstDmg = 0;   // 🔧 神官魔杖·魔爆：累計本次魔法總傷害
-            targets.forEach((t, tidx) => {
+            targets.forEach((t, tidx) => {var __pi=__P.e(1055);try{
                 // --- 魔法技能命中滿血被動怪物，賦予 3 秒延遲 ---
                 if (t.curHp === t.hp && t.beh === '被動') {
                     t._delayTicks = 30;
@@ -839,7 +839,7 @@ function castSkillInner(skId) {
     
     let magicCritMult = isCrit ? (1 + (player.d.magicCritDmg + ((_afkSR && _afkSR.critAdd) || 0)) / 100) : 1.0;
 
-                dmgArray.forEach((diceArr, idx) => {
+                dmgArray.forEach((diceArr, idx) => {var __pi=__P.e(1054);try{
                     let baseMagicDmg = roll(diceArr[0], diceArr[1]);
                     let isLastHit = idx === dmgArray.length - 1;
                     let core = magicBaseDamage(baseMagicDmg, player.d, isLastHit ? (sk.dmgBase || 0) : 0, isLastHit) * spCoef * magicCritMult;
@@ -858,7 +858,7 @@ function castSkillInner(skId) {
                     d = Math.max(1, Math.floor(d * wpnEnFinalMult(player.eq.wpn)));   // 🔧 武器強化 +11~+20：最終傷害倍率（也影響玩家施放的傷害魔法；物理技能走 getPhysicalDmg 已含、不在此處）
                     totalDmg += d;
                     hitsLog.push(d);
-                });
+                }finally{__P.x(__pi)}});
                 
                 if(dmgArray.length > 0) {
                     if (sk.hpCost && player._setDragonblood5) totalDmg = Math.max(1, Math.floor(totalDmg * 1.2));   // 🐉 龍血5/5：HP消耗技傷害+20%
@@ -895,16 +895,16 @@ function castSkillInner(skId) {
                       logCombat(`<span class="font-bold text-sky-300">【${_wfW.n}】</span><span class="${getMobColor(t.lv)}">${t.n}</span> 被寒流冰凍了！`, 'player-special');
                   } }
                 if(t.curHp > 0 && sk.instakill) tryInstakill(t, sk.instakill, sk.n, mapState.mobs.findIndex(m => m && m.uid === t.uid));
-            });
+            }finally{__P.x(__pi)}});
             
             logCombat(`施放 <span style="font-weight:700;color:#7dd3fc">${sk.n}</span> -> ${totalDmgText.join(" | ")}`, 'skill');
             if (player.dead) return true;   // ☠️ v3.5.87 反射反殺：死後不結算擊殺經驗/掉落與後續 proc
-            targets.forEach((t) => {
+            targets.forEach((t) => {var __pi=__P.e(1056);try{
                 if(t.curHp <= 0) {
                     let realIdx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
                     if(realIdx !== -1) killMob(realIdx);
                 }
-            });
+            }finally{__P.x(__pi)}});
             // 🏺 風精靈王的狂嘯：主動施展風屬性傷害魔法時，15% 免費追加一次龍捲風（武器 proc 路徑不會回到此處，避免遞迴）。
             {
                 let _ww = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -928,12 +928,12 @@ function castSkillInner(skId) {
                         if (_live.length) {
                             let _ex = Math.max(1, Math.floor(_burstDmg * 0.3 / _live.length));   // 🔧 v2.6.63：總量30%均分給場上敵人（原每隻各吃30%）
                             logCombat(`<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #c026d3;">【魔爆】</span>魔力過載爆炸，波及全場！`, 'player-special');
-                            _live.forEach((m, i) => {
+                            _live.forEach((m, i) => {var __pi=__P.e(1057);try{
                                 let _d = Math.max(1, Math.floor(_ex * fragileMult(m)));
                                 _d = illusionMagicDmg(_d, true, i === 0); if (window.AFK_RELIC_RUNTIME) _d=window.AFK_RELIC_RUNTIME.spellDamage(player,m,_d,sk,{skillId:skId}); m.curHp -= (_d=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,m,_d,{nativeRefund:'terror',kind:'magic',inherited:window.AFK_CARD_COMBAT.inherited(player,targets)}):_d)); if (typeof moonShatterOnDamage === 'function') moonShatterOnDamage(player, m, _d); if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, _d, 'magic'); m.justHit = 'magic'; mobWake(m);   // 🔮 魔爆每次發動只回一次MP，5件仍逐目標生效；🌅 巨大骷髏視為魔法
                                 logCombat(`魔爆波及 <span class="${getMobColor(m.lv)}">${m.n}</span>，造成 ${_d} 點無屬性傷害。`, 'player');
                                 if (m.curHp <= 0) { let ri = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (ri !== -1) killMob(ri); }
-                            });
+                            }finally{__P.x(__pi)}});
                         }
                         }
                     }
@@ -969,7 +969,7 @@ function castSkillInner(skId) {
         // 🧹 v3.1.79 大掃除：移除不可達的舊版淨化分支（sk_antidote/sk_holy_light/sk_cancel 的 type 皆為 'heal'→一律在上方 heal 淨化分支處理並 return·永遠到不了本 buff 分支；現行規則＝teamCleanseOne 一次只解一人·舊分支「只解玩家自身」語意已過時）
         player.buffs[skId] = sk.dur;
         applyMoveDashBuffMutex(player, skId);
-        if(sk.awaken && !(typeof _afkM === 'function' ? _afkM(player, 'k_awaken') : player.mastery === 'k_awaken')) { ['sk_dragon_awaken_antares','sk_dragon_awaken_falion','sk_dragon_awaken_baraka'].forEach(_ak => { if(_ak !== skId) player.buffs[_ak] = 0; }); }   // 🐉 覺醒互斥：非覺醒精通時同時只能維持一種覺醒
+        if(sk.awaken && !(typeof _afkM === 'function' ? _afkM(player, 'k_awaken') : player.mastery === 'k_awaken')) { ['sk_dragon_awaken_antares','sk_dragon_awaken_falion','sk_dragon_awaken_baraka'].forEach(_ak => {var __pi=__P.e(1058);try{ if(_ak !== skId) player.buffs[_ak] = 0; }finally{__P.x(__pi)}}); }   // 🐉 覺醒互斥：非覺醒精通時同時只能維持一種覺醒
         if(sk.haste) player.buffs.haste = Math.max(player.buffs.haste || 0, sk.dur); // 加速術 → 套用 haste 效果
         if (window.AFK_RELIC_RUNTIME) window.AFK_RELIC_RUNTIME.castPaid(player,cost); player.mp -= cost; /* relic-runtime:cast-paid */
         if(sk.hpCost) player.hp = Math.max(1, player.hp - effHpCost(sk));  // 消耗 HP（冥想術/堅固防護/隱身術；🐉 龍血精通減半）
@@ -979,7 +979,7 @@ function castSkillInner(skId) {
         return true;
     }
     return false;
-}
+}finally{__P.x(__pi)}}
 
 // 💤 【休眠機制】團隊 HoT（持續回復）：整條鏈路目前不可達——DB.skills 內已無任何技能宣告 hot/autoBuff
 //    （sk_regen 體力回復術／sk_elf_lifebless 生命的祝福 已改為 classicHeal+groupHeal 的「瞬間全隊治癒」）。
@@ -991,7 +991,7 @@ function castSkillInner(skId) {
 //   ・dStats＝施法者衍生值(玩家 player.d 或傭兵 ally.d)→spCoef 由施法者魔法傷害決定；每 interval 於 js/03 tick 對「玩家＋全體非倒地傭兵」各回復一次。
 /* relic-runtime:spell-castSkillInner */
 
-function applyTeamHot(skId, sk, dStats, caster) {
+function applyTeamHot(skId, sk, dStats, caster) {var __pi=__P.e(1060);try{
     if (!player.hots) player.hots = {};
     let mDmg = (dStats && dStats.magicDmg) || 0;
     // 🏺 v3.1.80 治癒者的恢復魔棒：施放者（玩家或傭兵）持有團體治癒強化武器 → 此 HoT 每跳回復 ×N（施放時快照·中途換武器不影響已存在的 HoT）
@@ -1001,8 +1001,8 @@ function applyTeamHot(skId, sk, dStats, caster) {
     let _hm = 1;
     try { if (typeof healingSpellCasterMult === 'function') _hm = Math.max(0, Number(healingSpellCasterMult(sk, caster)) || 1); } catch (e) {}
     player.hots[skId] = { skId: skId, healDice: sk.healDice, healBase: sk.healBase, valDice: sk.valDice, magicDmg: mDmg, spCoef: 1 + (3 * mDmg / 32), interval: sk.hot.interval, ticksLeft: sk.hot.ticks, cd: sk.hot.interval, skName: sk.n, msg: sk.msg, healMult: _hm };
-}
-function autoActions() {
+}finally{__P.x(__pi)}}
+function autoActions() {var __pi=__P.e(1063);try{
     let hpPct = (player.hp / player.mhp) * 100;
     let mpPct = (player.mp / player.mmp) * 100;
     
@@ -1038,7 +1038,7 @@ function autoActions() {
         { id: 'set-poly', pot: 'scroll_poly', b: 'poly' },
         { id: 'set-magicbarrier', pot: 'scroll_magicbarrier', b: 'sk_magic_shield' }
     ];
-    buffs.forEach(cfg => {
+    buffs.forEach(cfg => {var __pi=__P.e(1061);try{
         if (cfg.b === 'haste' && player._equipHaste) return;   // 裝備常駐加速（伊娃之盾）：不重複喝加速藥水
         if (document.getElementById(cfg.id).checked && (player.buffs[cfg.b] || 0) <= 0 && !(cfg.b === 'sk_magic_shield' && (player.magicShieldCd || 0) > 0)) {   /* 🔌 加掛版補丁:屏障冷卻中不每 tick 掃背包 */
             if(cfg.req && !cfg.req.split(',').includes(player.cls)) return;   // 🎮 支援逗號多職業（勇敢藥水 knight,dragon）
@@ -1055,7 +1055,7 @@ function autoActions() {
                  }
             }
         }
-    });
+    }finally{__P.x(__pi)}});
 
     // 瞬間移動卷軸：戰鬥中出現 BOSS 時自動使用（自動使用必定為未裝備傳送控制戒指的傳送術效果）
     {
@@ -1075,7 +1075,7 @@ function autoActions() {
         }
     }
 
-    if((player.d.loadTier||0) < 2) player.skills.forEach(sid => {
+    if((player.d.loadTier||0) < 2) player.skills.forEach(sid => {var __pi=__P.e(1062);try{
         let sk = DB.skills[sid];
         if(sk.type === 'buff') {
             if(sk.haste && (player.buffs.haste > 0 || player._equipHaste)) return;  // 已有加速來源（含裝備常駐），不重複施放
@@ -1107,26 +1107,26 @@ function autoActions() {
             if((sid === 'sk_antidote' || sid === 'sk_holy_light') && document.getElementById('auto-sk-sk_cancel')?.checked) return;   // 相消已涵蓋解毒/聖潔之光，跳過
             castSkill(sid);
         }
-    });
+    }finally{__P.x(__pi)}});
     // 🤝 v3.4.45 單體輔助共享：玩家有清單內 buff→幫缺的隊友(傭兵)補（負重過重時與 buff 迴圈一致不施放）
     if((player.d.loadTier||0) < 2) { try { if (typeof shareTeamBuffs === 'function') shareTeamBuffs(player); } catch(e){} }
 
     // 轉換魔法已移至 autoCastSpells 每 tick 檢查，實際頻率由 convertSk＋職業／變身 cast 控制。
-}
+}finally{__P.x(__pi)}}
 
 // 🆕 v2.6.28 移除「行動不能中自救淨化」（tryEmergencyDispel）：改為硬控(石化/冰凍/暈眩/麻痺/沉睡)中無法施放淨化，由自由隊員(玩家/傭兵)幫全隊解除（見 castSkillInner heal 分支 + allyTryDispel + teamCleanseStatus）。
 
 // 攻擊／輔助施法各自讀取職業／變身速度；current 用來承接小數 tick 的超時餘數。
-function getAutoCastInterval(actor, support, current) {
+function getAutoCastInterval(actor, support, current) {var __pi=__P.e(1064);try{
     let who = actor || player;
     return arguments.length >= 3 ? nextCastCooldown(current, who, !!support) : castIntervalTicks(who, !!support);
-}
+}finally{__P.x(__pi)}}
 
 // 🐍 艾庫艾托的枯竭魔杖：自動施放的傷害技能 消耗MP×2、傷害×1.5（僅 auto 施放路徑；手動施放不受影響）
 let _autoCastNow = false;
-function _equipWpnField(f) { let w = (player.eq && player.eq.wpn) ? DB.items[player.eq.wpn.id] : null; return (w && w[f]) || 0; }
+function _equipWpnField(f) {var __pi=__P.e(1065);try{ let w = (player.eq && player.eq.wpn) ? DB.items[player.eq.wpn.id] : null; return (w && w[f]) || 0; }finally{__P.x(__pi)}}
 // 自動施放攻擊／治癒／轉換法術：每個 tick 呼叫一次，各欄位獨立冷卻但共用 castIntervalTicks 速度公式
-function autoCastSpells() {
+function autoCastSpells() {var __pi=__P.e(1068);try{
     if(!state.running || player.dead) return;
     if((player.d.loadTier||0) >= 2) return;   // 🔧 負重 82%+：暫停所有技能自動施放
     let mpPct = (player.mp / player.mmp) * 100;
@@ -1156,9 +1156,9 @@ function autoCastSpells() {
     // 🤝 v3.0.94→v3.2.68 隊長治癒也幫隊員/寵物/召喚物：觸發條件改看「全受益池(玩家＋傭兵＋出戰寵物＋召喚物)最低 HP%」——任何成員低於門檻即施放（castSkill 治癒分支自會選 HP% 最低者；原只掃玩家＋傭兵→寵物/召喚受傷不會觸發玩家自動治癒＝與傭兵 allyTryHeal 行為不一致）
     let _teamLowPct = hpPct;
     if (typeof healBeneficiaries === 'function') {
-        healBeneficiaries().forEach(m => { if (m === player) return; let _mx = _supMhp(m); if (_mx > 0) { let _p2 = (_supHp(m) / _mx) * 100; if (_p2 < _teamLowPct) _teamLowPct = _p2; } });
+        healBeneficiaries().forEach(m => {var __pi=__P.e(1066);try{ if (m === player) return; let _mx = _supMhp(m); if (_mx > 0) { let _p2 = (_supHp(m) / _mx) * 100; if (_p2 < _teamLowPct) _teamLowPct = _p2; } }finally{__P.x(__pi)}});
     } else {
-        GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed && (a.curHp || 0) > 0 && (a.mhp || 0) > 0) { let _p2 = (a.curHp / a.mhp) * 100; if (_p2 < _teamLowPct) _teamLowPct = _p2; } });
+        GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(1067);try{ if (a && !a._downed && (a.curHp || 0) > 0 && (a.mhp || 0) > 0) { let _p2 = (a.curHp / a.mhp) * 100; if (_p2 < _teamLowPct) _teamLowPct = _p2; } }finally{__P.x(__pi)}});
     }
     if(healSk && _teamLowPct <= healThr) castSkill(healSk);
 
@@ -1171,12 +1171,12 @@ function autoCastSpells() {
         let th = thEl ? (parseFloat(thEl.value) || 0) : 0;
         if(hpPct > th && player.mp < player.mmp * 0.9) castSkill(convId);
     }
-}
+}finally{__P.x(__pi)}}
 
 // 詞綴抽取（新制）：只會隨機產生「祝福的」(bless)；頭目掉落與製作基礎 10%，其他來源基礎 1%。
 //    屬性詞綴與遠古系詞綴不再由這些管道隨機產生（改由象牙塔『碧恩』的賦予祝福卷軸取得）。
 //    🔮 席琳一般怪仍套用 ×3（瘋狂 ×5）；席琳頭目固定 20%，瘋狂席琳頭目固定 30%。
-function rollAffixesNew(baseChance=0.01) {
+function rollAffixesNew(baseChance=0.01) {var __pi=__P.e(1069);try{
     baseChance = Number(baseChance);
     if (!Number.isFinite(baseChance)) baseChance = 0.01;
     baseChance = Math.max(0, Math.min(1, baseChance));
@@ -1186,14 +1186,14 @@ function rollAffixesNew(baseChance=0.01) {
         chance = isBossLoot ? (_sherineLootCtx.mad ? 0.30 : 0.20) : baseChance * (_sherineLootCtx.mad ? 5 : 3);
     }
     return { attr: false, bless: (lootRng('affixb') < Math.min(1, chance)), anc: false };   // 🎲 committed RNG（防 SL 重抽祝福詞綴）
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.5.87 移除 rollAffixesOld()：與 rollAffixesNew 早已 byte-identical（新舊詞綴制 v3.1 期合一），
 //    唯一呼叫點 js/08 gainItem 已改恆走 rollAffixesNew；affixOld 參數槽保留（位置相容）但不再分派。
 // 🩸 v3.6.44 血祭儀式短刀：包裝 castSkillInner——施放前後 MP 差＝實際消耗（涵蓋所有自動技能扣款點·手動 manualCast 不包），
 //    自身 HP>200 時受到等同消耗 MP 的固定傷害（HP>200 閘保證不致死）。
 if (typeof castSkillInner === 'function' && !castSkillInner._bloodWrapped) {
     let _origCastSkillInner = castSkillInner;
-    castSkillInner = function (skId) {
+    castSkillInner = function (skId) {var __pi=__P.e(1070);try{
         let _mpB = player ? player.mp : 0;
         let r = _origCastSkillInner.apply(this, arguments);
         try {
@@ -1204,14 +1204,14 @@ if (typeof castSkillInner === 'function' && !castSkillInner._bloodWrapped) {
             }
         } catch (e) {}
         return r;
-    };
+    }finally{__P.x(__pi)}};
     castSkillInner._bloodWrapped = true;
 }
 // 🏺 v3.7.52 專精劍術的魔劍士之刀：包裝 castSkillInner——消耗 MP 施放「傷害法術」(type:'atk') 成功後 10 秒，
 //    依法術階級提升近傷/近命（js/02 消費）且一般攻擊變成該法術屬性（js/08 getWpnEle 覆蓋·js/03 到期重算）。
 if (typeof castSkillInner === 'function' && !castSkillInner._spellbladeWrapped) {
     let _origCastSkillInner2 = castSkillInner;
-    castSkillInner = function (skId) {
+    castSkillInner = function (skId) {var __pi=__P.e(1071);try{
         let _mpB2 = player ? player.mp : 0;
         let r = _origCastSkillInner2.apply(this, arguments);
         try {
@@ -1230,6 +1230,6 @@ if (typeof castSkillInner === 'function' && !castSkillInner._spellbladeWrapped) 
             }
         } catch (e) {}
         return r;
-    };
+    }finally{__P.x(__pi)}};
     castSkillInner._spellbladeWrapped = true;
 }

@@ -1,19 +1,19 @@
-'use strict';
-window.GiranTraining=(()=>{
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+window.GiranTraining=(()=>{var __pi=__P.e(20158);try{
  const stats={str:'力量',dex:'敏捷',con:'體質',int:'智力',wis:'精神',cha:'魅力'};
  const escape=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function books(source,inventory){
+ function books(source,inventory){var __pi=__P.e(20151);try{
   const available=new Map();
-  _withAllyEquipmentContext(source,()=>{
+  _withAllyEquipmentContext(source,()=>{var __pi=__P.e(20150);try{
    for(const item of inventory){
     const d=DB.items[item.id];
     if(!d||d.type!=='skillbk'||item.lock||!(item.cnt>0)||available.has(d.sk)||!DB.skills[d.sk]||skillBookIssue(d.sk))continue;
     available.set(d.sk,{item,skill:d.sk,name:DB.skills[d.sk].n});
    }
-  });
+  }finally{__P.x(__pi)}});
   return [...available.values()];
- }
- function controls(ctx){
+ }finally{__P.x(__pi)}}
+ function controls(ctx){var __pi=__P.e(20152);try{
   if(window.GiranGuestSlot?.(ctx.slotN))return '';
   const p=ctx.source,choices=books(p,player.inv),bonus=Number(p.bonus)||0;
   if(!choices.length&&!bonus)return '';
@@ -21,12 +21,12 @@ window.GiranTraining=(()=>{
   if(choices.length)html+='<div><select aria-label="要教給隊員的技能書" data-team-book>'+choices.map(v=>'<option value="'+escape(v.skill)+'">'+escape(v.name)+'</option>').join('')+(choices.length>1?'<option value="*">全部可學的技能書（'+choices.length+'）</option>':'')+'</select><button type="button" class="btn ag-btn" data-team-learn>使用隊長的技能書</button></div>';
   if(bonus)html+='<div><select aria-label="隊員能力配點" data-team-stat>'+Object.entries(stats).map(([k,n])=>'<option value="'+k+'">'+n+' '+((p.base?.[k]||0)+(p.alloc?.[k]||0)+(p.panacea?.[k]||0))+'</option>').join('')+'</select><button type="button" class="btn ag-btn" data-team-spend>投入 1 點（剩 '+bonus+'）</button></div>';
   return html+'</details>';
- }
- function apply(slot,request){
+ }finally{__P.x(__pi)}}
+ function apply(slot,request){var __pi=__P.e(20156);try{
   if(window.GiranGuestSlot?.(slot))throw Error('連線隊員的養成由本人管理');
   const leader=player,ctx=_allyManagerSource(slot,true);if(!ctx)throw Error('這位隊員目前無法在安全區管理');
   const source=ctx.source,learned=[],assigned={};
-  const action=()=>{
+  const action=()=>{var __pi=__P.e(20154);try{
    if(request.skill){
     for(const row of books(source,leader.inv)){
      if(row.skill!==request.skill&&request.skill!=='*')continue;
@@ -34,7 +34,7 @@ window.GiranTraining=(()=>{
      source.skills.push(row.skill);learned.push(row.skill);
     }
    }
-   _withAllyEquipmentContext(source,()=>{
+   _withAllyEquipmentContext(source,()=>{var __pi=__P.e(20153);try{
     for(const [key,amount] of Object.entries(request.points||{})){
      if(!Object.hasOwn(stats,key)||!Number.isSafeInteger(amount)||amount<1)continue;
      for(let i=0;i<Math.min(amount,100);i++){
@@ -42,20 +42,20 @@ window.GiranTraining=(()=>{
       adjBonusStat(key);if(source.bonus===before)break;assigned[key]=(assigned[key]||0)+1;
      }
     }
-   });
+   }finally{__P.x(__pi)}});
    if(!learned.length&&!Object.keys(assigned).length)throw Error('目前沒有可用的技能書或能力點數');
    if(!_lzSet('lineage_idle_save_'+ctx.slotN,_saveWrap(JSON.stringify(ctx.doc))))throw Error('隊員存檔寫入失敗');
    const updated=refreshAllyOnce(ctx.slotN);
    if(updated?.kind!=='refresh')throw Error('隊員資料未能刷新');
-  };
-  LineageGrowth.transaction('隊員研習與配點',action,disk=>{
+  }finally{__P.x(__pi)}};
+  LineageGrowth.transaction('隊員研習與配點',action,disk=>{var __pi=__P.e(20155);try{
    const role=_readAllySource(slot,false),companion=disk.p.allies.find(a=>String(a?._slot)===String(slot));
    return !!role&&!!companion&&learned.every(id=>role.source.skills.includes(id)&&companion.skills.includes(id))&&
     Object.keys(assigned).every(k=>role.source.alloc[k]===source.alloc[k])&&JSON.stringify(disk.p.inv)===JSON.stringify(leader.inv);
-  });
+  }finally{__P.x(__pi)}});
   return {learned,assigned};
- }
- function click(event,slot,div){
+ }finally{__P.x(__pi)}}
+ function click(event,slot,div){var __pi=__P.e(20157);try{
   const learn=event.target.closest('[data-team-learn]'),spend=event.target.closest('[data-team-spend]');
   if(!learn&&!spend)return false;
   try{
@@ -64,6 +64,6 @@ window.GiranTraining=(()=>{
    openAllyEquipmentManager(slot);const detail=div.querySelector('.g-training');if(detail)detail.open=true;
   }catch(e){logSys(escape(e.message));}
   return true;
- }
+ }finally{__P.x(__pi)}}
  return {controls,apply,click,books};
-})();
+}finally{__P.x(__pi)}})();

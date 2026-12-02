@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-knightnames.js — 守護騎士譯名：依詩蒂→伊席蘿蒂、朱利安→絲莉安、歐薇→歐文（玩家 2026-11-05）
  *   ＋變身形態譯名：伊詩蒂→伊席蘿蒂（玩家 2026-11-05；只改顯示，形態名照舊當 key，見檔尾「變身形態」一段）
  *
@@ -21,7 +21,7 @@
  *   afk-matprice／afk-poly-codex 之前（它們載入時就把怪名記下來）。window load 時再跑一次，補上之後才加的 NPC／物品。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7636);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.mobs || !DB.items) { console.warn('[AFK-knightnames] 找不到 DB，停用'); return; }
 
@@ -33,16 +33,16 @@
   };
   var OLD_RE = /依詩蒂|朱利安|歐薇/;
   var NEW_OF = Object.create(null), OLD_OF = Object.create(null);
-  Object.keys(MOBS).forEach(function (id) { NEW_OF[MOBS[id][0]] = MOBS[id][1]; OLD_OF[MOBS[id][1]] = MOBS[id][0]; });
-  var tx = function (s) {
+  Object.keys(MOBS).forEach(function (id) {var __pi=__P.e(7602);try{ NEW_OF[MOBS[id][0]] = MOBS[id][1]; OLD_OF[MOBS[id][1]] = MOBS[id][0]; }finally{__P.x(__pi)}});
+  var tx = function (s) {var __pi=__P.e(7603);try{
     if (typeof s !== 'string' || !OLD_RE.test(s)) return s;
     WORDS.forEach(function (w) { s = s.split(w[0]).join(w[1]); });
     return s;
-  };
-  var GET = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+  }finally{__P.x(__pi)}};
+  var GET = function (n) {var __pi=__P.e(7604);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
 
   // 新名字是不是本來就是某個變身的名字（撞名就不寫進以名字查的音效表）
-  var isFormName = function (n) {
+  var isFormName = function (n) {var __pi=__P.e(7605);try{
     try {
       if (typeof MORPH_BATTLE_ALIAS !== 'undefined' && Object.prototype.hasOwnProperty.call(MORPH_BATTLE_ALIAS, n)) return true;
       if (typeof MORPH_BATTLE_ANIM !== 'undefined' && MORPH_BATTLE_ANIM.has && MORPH_BATTLE_ANIM.has(n)) return true;
@@ -53,17 +53,17 @@
       }
     } catch (e) {}
     return false;
-  };
+  }finally{__P.x(__pi)}};
 
-  function renameMobs() {
-    Object.keys(MOBS).forEach(function (id) { var d = DB.mobs[id]; if (d && d.n === MOBS[id][0]) d.n = MOBS[id][1]; });
-  }
+  function renameMobs() {var __pi=__P.e(7607);try{
+    Object.keys(MOBS).forEach(function (id) {var __pi=__P.e(7606);try{ var d = DB.mobs[id]; if (d && d.n === MOBS[id][0]) d.n = MOBS[id][1]; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   var SETS = ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'];
   var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'SIEGE_BUILD_POS'];
   var SFX = ['MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX', 'MOB_SKILL_SFX', 'MOB_ATTACK_SWING'];
-  function aliasAssets() {
-    Object.keys(NEW_OF).forEach(function (o) {
+  function aliasAssets() {var __pi=__P.e(7612);try{
+    Object.keys(NEW_OF).forEach(function (o) {var __pi=__P.e(7611);try{
       var n = NEW_OF[o];
       try {
         var names = GET('MOB_ANIM_NAMES');
@@ -71,20 +71,20 @@
           var dir = MOB_ANIM_ALIAS[o] || o;   // 資料夾維持舊名（或舊名本來就借用的資料夾）
           if (MOB_ANIM_ALIAS[n] !== dir) { MOB_ANIM_ALIAS[n] = dir; try { if (typeof _mobAnimCache !== 'undefined') delete _mobAnimCache[n]; } catch (e) {} }
         }
-        SETS.map(GET).forEach(function (s) {
+        SETS.map(GET).forEach(function (s) {var __pi=__P.e(7608);try{
           if (!s) return;
           if (s.has && s.add) { if (s.has(o)) s.add(n); }
           else if (typeof s === 'object' && s[o] != null && s[n] == null) s[n] = s[o];
-        });
-        OBJS.map(GET).forEach(function (t) { if (t && t[o] != null && t[n] == null) t[n] = t[o]; });
-        if (!isFormName(n)) SFX.map(GET).forEach(function (t) { if (t && t[o] != null && t[n] == null) t[n] = t[o]; });
+        }finally{__P.x(__pi)}});
+        OBJS.map(GET).forEach(function (t) {var __pi=__P.e(7609);try{ if (t && t[o] != null && t[n] == null) t[n] = t[o]; }finally{__P.x(__pi)}});
+        if (!isFormName(n)) SFX.map(GET).forEach(function (t) {var __pi=__P.e(7610);try{ if (t && t[o] != null && t[n] == null) t[n] = t[o]; }finally{__P.x(__pi)}});
       } catch (e) { console.warn('[AFK-knightnames] 素材別名失敗', o, e); }
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 物品：名字與說明（重量表、圖示表以物品名為 key → 新名沿用舊名的值）
-  function renameItems() {
-    Object.keys(DB.items).forEach(function (id) {
+  function renameItems() {var __pi=__P.e(7614);try{
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(7613);try{
       var d = DB.items[id]; if (!d) return;
       var on = d.n, nn = tx(on);
       if (nn !== on) {
@@ -93,52 +93,52 @@
         try { var ic = W.__AFK_TTMI_ICONS; if (ic && ic[on] && !ic[nn]) ic[nn] = ic[on]; } catch (e) {}
       }
       if (typeof d.d === 'string') d.d = tx(d.d);
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function renameNpcs() {
-    Object.keys(DB.towns || {}).forEach(function (t) {
-      ((DB.towns[t] && DB.towns[t].npcs) || []).forEach(function (x) {
+  function renameNpcs() {var __pi=__P.e(7617);try{
+    Object.keys(DB.towns || {}).forEach(function (t) {var __pi=__P.e(7616);try{
+      ((DB.towns[t] && DB.towns[t].npcs) || []).forEach(function (x) {var __pi=__P.e(7615);try{
         if (!x) return;
         if (typeof x.n === 'string') x.n = tx(x.n);
         if (typeof x.d === 'string') x.d = tx(x.d);
         if (typeof x.title === 'string') x.title = tx(x.title);
-      });
-    });
-  }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function applyAll() {
+  function applyAll() {var __pi=__P.e(7618);try{
     try { renameMobs(); } catch (e) { console.warn('[AFK-knightnames] 怪物改名失敗', e); }
     try { aliasAssets(); } catch (e) {}
     try { renameItems(); } catch (e) { console.warn('[AFK-knightnames] 物品改名失敗', e); }
     try { renameNpcs(); } catch (e) { console.warn('[AFK-knightnames] NPC 改名失敗', e); }
-  }
+  }finally{__P.x(__pi)}}
   applyAll();
 
   // 音效：用舊名查（撞名的新名不在表上；攻擊音的「子字串借用」也維持跟舊名一樣的結果）
-  ['playMobHurt', 'playMobKill', 'playMobAttack', 'playMobSkill'].forEach(function (fn) {
+  ['playMobHurt', 'playMobKill', 'playMobAttack', 'playMobSkill'].forEach(function (fn) {var __pi=__P.e(7620);try{
     var orig = W[fn]; if (typeof orig !== 'function') return;
-    W[fn] = function (mob) {
+    W[fn] = function (mob) {var __pi=__P.e(7619);try{
       if (mob && typeof mob === 'object' && OLD_OF[mob.n] && mob.race === '血盟') {
         var a = Array.prototype.slice.call(arguments);
         try { a[0] = Object.create(mob, { n: { value: OLD_OF[mob.n], enumerable: true } }); } catch (e) {}
         return orig.apply(this, a);
       }
       return orig.apply(this, arguments);
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
   // 載入畫面的血盟陣營（核心寫死 esti→依詩蒂）
-  var fixLoadInfo = function () {
+  var fixLoadInfo = function () {var __pi=__P.e(7621);try{
     try {
       var el = document.getElementById('load-info-pledge'); if (!el) return;
       var t = el.innerText != null ? el.innerText : el.textContent;
       if (t && NEW_OF[t]) { if (el.innerText != null) el.innerText = NEW_OF[t]; else el.textContent = NEW_OF[t]; }   // 只換整格等於舊名的（血盟名是玩家取的，不動）
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.updateLoadInfo === 'function') {
     var oInfo = W.updateLoadInfo;
-    W.updateLoadInfo = function () { var r = oInfo.apply(this, arguments); fixLoadInfo(); return r; };
+    W.updateLoadInfo = function () {var __pi=__P.e(7622);try{ var r = oInfo.apply(this, arguments); fixLoadInfo(); return r; }finally{__P.x(__pi)}};
   }
   fixLoadInfo();
 
@@ -157,10 +157,10 @@
   //        onclick、value、src、data-* 都不碰（裡面是 key 或檔名）；輸入框、textarea、script、style、診斷用的 pre 不改。
   //   經典模式一樣只是顯示，沒有規則讀到這個字。
   var POLY_OLD = '伊詩蒂', POLY_NEW = '伊席蘿蒂';
-  var ptx = function (s) { return (typeof s === 'string' && s.indexOf(POLY_OLD) >= 0) ? s.split(POLY_OLD).join(POLY_NEW) : s; };
-  function renamePolyItems() {
+  var ptx = function (s) {var __pi=__P.e(7623);try{ return (typeof s === 'string' && s.indexOf(POLY_OLD) >= 0) ? s.split(POLY_OLD).join(POLY_NEW) : s; }finally{__P.x(__pi)}};
+  function renamePolyItems() {var __pi=__P.e(7625);try{
     var changed = 0;
-    Object.keys(DB.items).forEach(function (id) {
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(7624);try{
       var d = DB.items[id]; if (!d) return;
       var on = d.n, nn = ptx(on);
       if (nn !== on) {
@@ -169,26 +169,26 @@
         try { var ic = W.__AFK_TTMI_ICONS; if (ic && ic[on] && !ic[nn]) ic[nn] = ic[on]; } catch (e) {}
       }
       if (typeof d.d === 'string') d.d = ptx(d.d);
-    });
+    }finally{__P.x(__pi)}});
     return changed;
-  }
+  }finally{__P.x(__pi)}}
   try { renamePolyItems(); } catch (e) { console.warn('[AFK-knightnames] 變身物品改名失敗', e); }
 
   var SKIP_TAG = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, NOSCRIPT: 1, PRE: 1, TEMPLATE: 1 };
   var ATTRS = ['title', 'placeholder', 'aria-label'];
-  var skipEl = function (el) {
+  var skipEl = function (el) {var __pi=__P.e(7626);try{
     for (var e = el; e && e.nodeType === 1; e = e.parentNode) { if (SKIP_TAG[e.nodeName] || e.isContentEditable) return true; }
     return false;
-  };
-  var fixText = function (t) {
+  }finally{__P.x(__pi)}};
+  var fixText = function (t) {var __pi=__P.e(7627);try{
     var v = t.nodeValue;
     if (v && v.indexOf(POLY_OLD) >= 0 && !skipEl(t.parentNode)) t.nodeValue = v.split(POLY_OLD).join(POLY_NEW);
-  };
-  var fixAttr = function (el) {
+  }finally{__P.x(__pi)}};
+  var fixAttr = function (el) {var __pi=__P.e(7628);try{
     for (var i = 0; i < ATTRS.length; i++) { var a = el.getAttribute(ATTRS[i]); if (a && a.indexOf(POLY_OLD) >= 0) el.setAttribute(ATTRS[i], a.split(POLY_OLD).join(POLY_NEW)); }
-  };
-  var ATTR_SEL = ATTRS.map(function (a) { return '[' + a + '*="' + POLY_OLD + '"]'; }).join(',');
-  function fixTree(root) {
+  }finally{__P.x(__pi)}};
+  var ATTR_SEL = ATTRS.map(function (a) {var __pi=__P.e(7629);try{ return '[' + a + '*="' + POLY_OLD + '"]'; }finally{__P.x(__pi)}}).join(',');
+  function fixTree(root) {var __pi=__P.e(7630);try{
     if (!root) return;
     if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
@@ -199,35 +199,35 @@
     var w = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */), n, list = [];
     while ((n = w.nextNode())) if (n.nodeValue.indexOf(POLY_OLD) >= 0) list.push(n);
     list.forEach(fixText);
-  }
+  }finally{__P.x(__pi)}}
   var polyObserver = null;
-  function watchDom() {
+  function watchDom() {var __pi=__P.e(7632);try{
     if (polyObserver || !document.body || typeof MutationObserver === 'undefined') return;
     fixTree(document.body);
     // 回呼在微任務裡跑、畫面繪出之前，玩家看不到舊字
-    polyObserver = new MutationObserver(function (recs) {
+    polyObserver = new MutationObserver(function (recs) {var __pi=__P.e(7631);try{
       for (var i = 0; i < recs.length; i++) {
         var r = recs[i];
         if (r.type === 'characterData') fixText(r.target);
         else if (r.type === 'attributes') { if (!skipEl(r.target)) fixAttr(r.target); }
         else for (var j = 0; j < r.addedNodes.length; j++) fixTree(r.addedNodes[j]);
       }
-    });
+    }finally{__P.x(__pi)}});
     polyObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-  }
+  }finally{__P.x(__pi)}}
   watchDom();
   if (!polyObserver) document.addEventListener('DOMContentLoaded', watchDom);
-  ['alert', 'confirm', 'prompt'].forEach(function (fn) {
+  ['alert', 'confirm', 'prompt'].forEach(function (fn) {var __pi=__P.e(7634);try{
     var orig = W[fn]; if (typeof orig !== 'function') return;
-    W[fn] = function (msg) { var a = Array.prototype.slice.call(arguments); a[0] = ptx(msg); return orig.apply(this, a); };
-  });
+    W[fn] = function (msg) {var __pi=__P.e(7633);try{ var a = Array.prototype.slice.call(arguments); a[0] = ptx(msg); return orig.apply(this, a); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
-  W.addEventListener('load', function () {
+  W.addEventListener('load', function () {var __pi=__P.e(7635);try{
     applyAll(); fixLoadInfo();
     // 變身卡、神話卡是之後的外掛（afk-poly-codex、afk-card-ascension）才建的；掉落查詢在 DOMContentLoaded 就建好了物品搜尋索引 → 有改到名字就請它重建
     try { if (renamePolyItems() && W.AFK_DEX_API && typeof W.AFK_DEX_API.refresh === 'function') W.AFK_DEX_API.refresh(); } catch (e) {}
     watchDom(); fixTree(document.body);
-  });
+  }finally{__P.x(__pi)}});
 
   W.__afkKnightNames = {
     newOf: function (n) { return NEW_OF[n] || null; },
@@ -237,4 +237,4 @@
     // 變身形態：key 照舊，只換顯示
     poly: { old: POLY_OLD, shown: POLY_NEW, text: ptx, fixTree: fixTree, observer: function () { return polyObserver; } }
   };
-})();
+}finally{__P.x(__pi)}})();

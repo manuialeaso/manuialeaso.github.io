@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mobname.js — 顯示怪物名稱模式(首頁「⚙ 其他功能」設定項)
  *
  * 原版行為:戰鬥畫面的怪物名字平常隱藏(opacity:0),滑鼠移到「怪物圖片」上才浮出。
@@ -17,7 +17,7 @@
  * 掛接:在 index.html 的 </body> 前加一行 <script src="afk-mobname.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6491);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('mobname')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   var STORAGE_KEY = 'afk_mobname_mode';
@@ -28,18 +28,18 @@
     { k: 'vanilla', label: '原版行為',       desc: '名字平常隱藏，滑鼠移到怪物圖片上才顯示' }
   ];
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(6477);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
-  function readMode() {
+  }finally{__P.x(__pi)}}
+  function readMode() {var __pi=__P.e(6478);try{
     try { var v = localStorage.getItem(STORAGE_KEY); return (v && MODES.some(function (m) { return m.k === v; })) ? v : DEFAULT_MODE; }
     catch (e) { return DEFAULT_MODE; }
-  }
-  function saveMode(mode) { try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {} }
-  function applyMode(mode) { if (document.body) document.body.setAttribute('data-afk-mobname', mode); }
+  }finally{__P.x(__pi)}}
+  function saveMode(mode) {var __pi=__P.e(6479);try{ try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {} }finally{__P.x(__pi)}}
+  function applyMode(mode) {var __pi=__P.e(6480);try{ if (document.body) document.body.setAttribute('data-afk-mobname', mode); }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(6481);try{
     if (document.getElementById('afk-mobname-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-mobname-style';
@@ -72,15 +72,15 @@
       '.m-mobname-foot{color:#64748b;font-size:12px;text-align:center;margin-top:4px;line-height:1.6;}'
     ].join('');
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
   var _layer = null;
-  function renderBody() {
+  function renderBody() {var __pi=__P.e(6484);try{
     var cur = readMode();
     var body = document.getElementById('m-mobname-body');
     if (!body) return;
     body.innerHTML = '';
-    MODES.forEach(function (m) {
+    MODES.forEach(function (m) {var __pi=__P.e(6483);try{
       var lab = document.createElement('label');
       lab.className = 'm-mobname-opt' + (m.k === cur ? ' on' : '');
       lab.innerHTML =
@@ -89,26 +89,26 @@
           '<span class="m-mobname-opt-label">' + m.label + '</span>' +
           '<span class="m-mobname-opt-desc">' + m.desc + '</span>' +
         '</span>';
-      lab.querySelector('input').addEventListener('change', function () {
+      lab.querySelector('input').addEventListener('change', function () {var __pi=__P.e(6482);try{
         saveMode(m.k); applyMode(m.k); renderBody();   // 立即套用 + 重繪高亮
-      });
+      }finally{__P.x(__pi)}});
       body.appendChild(lab);
-    });
+    }finally{__P.x(__pi)}});
     var foot = document.createElement('div');
     foot.className = 'm-mobname-foot';
     foot.textContent = '選好即時生效，設定會記住。';
     body.appendChild(foot);
-  }
-  function openModal() {
+  }finally{__P.x(__pi)}}
+  function openModal() {var __pi=__P.e(6485);try{
     var m = document.getElementById('m-mobname-modal'); if (!m) return;
     renderBody();
     m.classList.add('open');
     _layer = window.AFK_UI ? AFK_UI.openLayer(hideModal) : null;   // 手機返回鍵 / ESC 可關
-  }
-  function hideModal() { var m = document.getElementById('m-mobname-modal'); if (m) m.classList.remove('open'); _layer = null; }
-  function closeModal() { if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }
+  }finally{__P.x(__pi)}}
+  function hideModal() {var __pi=__P.e(6486);try{ var m = document.getElementById('m-mobname-modal'); if (m) m.classList.remove('open'); _layer = null; }finally{__P.x(__pi)}}
+  function closeModal() {var __pi=__P.e(6487);try{ if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }finally{__P.x(__pi)}}
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(6489);try{
     if (document.getElementById('m-mobname-modal')) return;
     var modal = document.createElement('div');
     modal.id = 'm-mobname-modal';
@@ -122,10 +122,10 @@
       '</div>';
     document.body.appendChild(modal);
     document.getElementById('m-mobname-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  }
+    modal.addEventListener('click', function (e) {var __pi=__P.e(6488);try{ if (e.target === modal) closeModal(); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6490);try{
     injectCSS();
     applyMode(readMode());   // 先套用已存的顯示模式(即使沒有設定入口也生效)
 
@@ -135,7 +135,7 @@
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '🏷️ 顯示怪物名稱', onClick: openModal });
     console.log('[AFK-mobname] hooks OK — 顯示怪物名稱設定已加入首頁設定選單。');
-  }
+  }finally{__P.x(__pi)}}
 
   ready(init);
-})();
+}finally{__P.x(__pi)}})();

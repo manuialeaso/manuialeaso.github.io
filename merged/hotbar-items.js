@@ -1,8 +1,8 @@
-/* Consumable hotkeys: use the native item path, cooldowns and restrictions. */
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Consumable hotkeys: use the native item path, cooldowns and restrictions. */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9795);try{
   const W=window;
-  function describe(id) {
+  function describe(id) {var __pi=__P.e(9789);try{
     const d=DB.items[id];if(!d||d.noUse||d.gmOnly)return null;
     const info={kind:'buff',keys:[],label:'效果結束後補用',manual:false};
     if(/potion_heal/.test(id)||['potion_strong','potion_ult'].includes(id)||d.ttmiHealPotion)return {...info,kind:'hp',label:'HP 低於設定比例'};
@@ -22,20 +22,20 @@
     if(d.eff==='magicbarrier')info.keys.push('sk_magic_shield');
     if(d.type==='pot'&&d.dur>0&&['haste','brave','blue','cautious','elfcookie'].includes(d.eff))info.keys.push(d.eff);
     return info.keys.length?info:null;
-  }
-  function conditions(info){
+  }finally{__P.x(__pi)}}
+  function conditions(info){var __pi=__P.e(9790);try{
     if(!info)return {};
     const base={smart:info.kind==='hp'?'HP ≤ 70%':info.kind==='mp'?'MP ≤ 50%':info.kind==='escape'?'HP ≤ 30%':info.label};
     if(['hp','mp','escape'].includes(info.kind))for(const n of [20,30,50,70,90])base[(info.kind==='mp'?'mp':'hp')+n]=(info.kind==='mp'?'MP':'HP')+' ≤ '+n+'%';
     return base;
-  }
-  function active(p,key){
+  }finally{__P.x(__pi)}}
+  function active(p,key){var __pi=__P.e(9791);try{
     if(key==='haste'&&p._equipHaste)return true;
     if(['brave','elfcookie'].includes(key))return (p.buffs.brave||0)>0||(p.buffs.elfcookie||0)>0;
     if(key==='blue'&&(p.buffs.ttmi_blue||0)>0)return true;
     return (p.buffs[key]||0)>0;
-  }
-  function ready(p,id,info,cond){
+  }finally{__P.x(__pi)}}
+  function ready(p,id,info,cond){var __pi=__P.e(9792);try{
     const d=DB.items[id];
     if(typeof reqAllowsClass==='function'&&!reqAllowsClass(d,p.cls))return false;
     if((d.ttmiMinLevel&&p.lv<d.ttmiMinLevel)||(d.ttmiMaxLevel&&p.lv>d.ttmiMaxLevel))return false;
@@ -56,9 +56,9 @@
     if(info.kind==='cleanse')return ['poison','venom','deadlyPoison'].some(k=>(p.statuses?.[k]||0)>0);
     if(info.keys.includes('sk_magic_shield')&&(p.magicShieldCd||0)>0)return false;
     return info.keys.some(k=>!active(p,k));
-  }
+  }finally{__P.x(__pi)}}
   let owner=null,next=0,lastTick=-1;
-  function step(){
+  function step(){var __pi=__P.e(9793);try{
     const p=typeof player!=='undefined'?player:null,t=Number(typeof state!=='undefined'&&state.ticks)||0;
     if(owner!==p||t<lastTick){owner=p;next=0;}lastTick=t;
     if(!p||!p.cls||!state.running||p.dead||!(p.hp>0)||t<next||!W.AFK_HOTBAR)return;
@@ -77,8 +77,8 @@
       if(!left||(left.cnt==null?1:left.cnt)<before)W.AFK_HOTBAR.render();
       return;
     }
-  }
+  }finally{__P.x(__pi)}}
   const original=W.autoActions;
-  if(typeof original==='function')W.autoActions=function(){const r=original.apply(this,arguments);step();return r;};
+  if(typeof original==='function')W.autoActions=function(){var __pi=__P.e(9794);try{const r=original.apply(this,arguments);step();return r;}finally{__P.x(__pi)}};
   W.AFK_HOTBAR_ITEMS={describe,conditions,ready,step};
-})();
+}finally{__P.x(__pi)}})();

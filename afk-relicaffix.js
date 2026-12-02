@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-relicaffix.js — 重複的遺物會帶詞綴（祝福／遠古系／屬性）
  *
  * 規則：這件遺物**以前拿過**（遺物收集冊已收錄）→ 之後每一件各自獨立擲三次：
@@ -32,7 +32,7 @@
  *   （圖示光暈仍是遺物海藍光：核心 getGlowClass 遺物優先，刻意不改——那是遺物的身分標記。）
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(4813);try{
 
     var AFFIX_CHANCE = 0.5;   // 祝福／遠古系／屬性各自獨立的附加機率（三者互不排擠）
     var ANC_TIERS = [true, 'eternal', 'immortal', 'primordial'];   // true＝基礎「遠古」；其餘為 js/08 ancName 認得的變體 key。四種平級不是四個等級（見 applyAncStats）
@@ -44,14 +44,14 @@
         desc: '已經收錄進遺物收集冊的遺物，之後再打到的每一件都有機會帶祝福、遠古系或屬性（屬性只出現在武器遺物）'
     });
 
-    function enabled() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('relicaffix'); }
+    function enabled() {var __pi=__P.e(4807);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('relicaffix'); }finally{__P.x(__pi)}}
 
     // 這次 gainItem「開始之前」該遺物是否已收錄；null＝現在不在 gainItem 裡
     var _dupRelic = false;
 
-    function pick(arr, r) { return arr[Math.min(arr.length - 1, Math.floor(r * arr.length))]; }
+    function pick(arr, r) {var __pi=__P.e(4808);try{ return arr[Math.min(arr.length - 1, Math.floor(r * arr.length))]; }finally{__P.x(__pi)}}
 
-    window.__afkRelicAffix = function (d, id) {
+    window.__afkRelicAffix = function (d, id) {var __pi=__P.e(4809);try{
         if (!enabled() || !_dupRelic) return null;
         if (typeof window.__afkKillLoot === 'function' && !window.__afkKillLoot()) return null;   // 祝福／遠古只能打怪取得（玩家 2026-10-28）：兌換、抽獎拿到的重複遺物不帶詞綴
         if (!d || !d.relic) return null;
@@ -67,12 +67,12 @@
             }
             return out;
         } catch (e) { return null; }   // 任何意外都當作沒這功能：掉落絕不可因此壞掉
-    };
+    }finally{__P.x(__pi)}};
 
     // ⚠️ 缺任何一支就整支停用並印 warn，不可「安靜地永遠不觸發」——這支外掛沒中詞綴時本來就長得跟
     //   原版一模一樣，靠玩家或畫面看不出差別；上游哪天改掉 relicDexHas，沒有這道檢查就會變成
     //   「console 照印 hooks OK、功能其實整支死掉」，而且 smoke 也驗不到（它只看有沒有印 hooks OK）。
-    var missing = ['gainItem', 'relicDexHas', 'lootRng'].filter(function (n) { return typeof window[n] !== 'function'; });
+    var missing = ['gainItem', 'relicDexHas', 'lootRng'].filter(function (n) {var __pi=__P.e(4810);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length) {
         console.warn('[AFK-relicaffix] 缺少核心函式（' + missing.join(',') + '），重複遺物詞綴停用（遊戲照常運作）。');
         delete window.__afkRelicAffix;
@@ -83,21 +83,21 @@
     // 所以只有在這裡（呼叫原函式之前）問得到真正的答案。
     if (!window.gainItem.__afkRelicAffix) {
         var _origGain = window.gainItem;
-        window.gainItem = function (id) {
+        window.gainItem = function (id) {var __pi=__P.e(4811);try{
             var prev = _dupRelic;
             try {
                 var d = DB.items[id];
                 _dupRelic = !!(d && d.relic && relicDexHas(id));
             } catch (e) { _dupRelic = false; }
             try { return _origGain.apply(this, arguments); } finally { _dupRelic = prev; }
-        };
+        }finally{__P.x(__pi)}};
         window.gainItem.__afkRelicAffix = true;
     }
 
     // 遺物收集冊頁首補一句——玩家正是在這裡看到「這隻已經收了」，不講他不會知道再打還有意義。
     if (typeof window.renderRelicBook === 'function' && !window.renderRelicBook.__afkRelicAffix) {
         var _origBook = window.renderRelicBook;
-        window.renderRelicBook = function () {
+        window.renderRelicBook = function () {var __pi=__P.e(4812);try{
             var ret = _origBook.apply(this, arguments);
             if (enabled()) {
                 try {
@@ -110,9 +110,9 @@
                 } catch (e) { /* 說明沒插上不影響功能本體 */ }
             }
             return ret;
-        };
+        }finally{__P.x(__pi)}};
         window.renderRelicBook.__afkRelicAffix = true;
     }
 
     console.log('[AFK-relicaffix] hooks OK — 已收錄的遺物再取得時可帶祝福／遠古系／屬性詞綴。');
-})();
+}finally{__P.x(__pi)}})();

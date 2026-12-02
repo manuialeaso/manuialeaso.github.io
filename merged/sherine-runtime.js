@@ -1,19 +1,19 @@
-(function(W){'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());(function(W){'use strict';var __pi=__P.e(18463);try{
  const C=W.LineageSherineCore,R=W.AFK_RELIC_RUNTIME,B=W.LineageClassCombat,SD=W.__afkSherineDream,states=new WeakMap(),seen=new WeakMap(),CRYSTAL='afk_dim_crystal';
  const N=x=>Number(x)||0,now=()=>N(state.ticks)/10,live=p=>p&&!p.dead&&!p._downed&&R.api.hp(p)>0;
- const mem=p=>{if(!states.has(p))states.set(p,{cd:{},next:{},casts:new Set(),hits:0,arrows:0,owned:new WeakMap(),dots:[]});return states.get(p);};
+ const mem=p=>{var __pi=__P.e(18446);try{if(!states.has(p))states.set(p,{cd:{},next:{},casts:new Set(),hits:0,arrows:0,owned:new WeakMap(),dots:[]});return states.get(p);}finally{__P.x(__pi)}};
  // 效能（11-11）：同一個 tick 內同一個角色只算一次（補跑時每次命中都會問，原本每次重掃裝備）
  const viewMemo=new WeakMap();
- function view(p){const live2=!!(typeof state!=='undefined'&&state&&(state.inTick||state.ff)),k=live2?N(state.ticks):-1,m=p&&typeof p==='object'?viewMemo.get(p):null;if(live2&&m&&m.k===k&&m.eq===p.eq)return m.v;const c=C.counts(p,DB.items,SD.setCut(p)),v={c,tiers:C.tiers(c),mix:C.active(p,c)};if(p&&typeof p==='object')viewMemo.set(p,{k,eq:p.eq,v});return v;}
- const has=(v,g,n)=>v.tiers[g]?.includes(n),oldActive=(p,g)=>{const a=mem(p),m=view(p).mix;return m?.old===g&&a.mixUntil>now();};
- const ready=(p,key,sec)=>{const a=mem(p);if(N(a.cd[key])>now())return false;a.cd[key]=now()+sec;return true;};
+ function view(p){var __pi=__P.e(18447);try{const live2=!!(typeof state!=='undefined'&&state&&(state.inTick||state.ff)),k=live2?N(state.ticks):-1,m=p&&typeof p==='object'?viewMemo.get(p):null;if(live2&&m&&m.k===k&&m.eq===p.eq)return m.v;const c=C.counts(p,DB.items,SD.setCut(p)),v={c,tiers:C.tiers(c),mix:C.active(p,c)};if(p&&typeof p==='object')viewMemo.set(p,{k,eq:p.eq,v});return v;}finally{__P.x(__pi)}}
+ const has=(v,g,n)=>v.tiers[g]?.includes(n),oldActive=(p,g)=>{var __pi=__P.e(18448);try{const a=mem(p),m=view(p).mix;return m?.old===g&&a.mixUntil>now();}finally{__P.x(__pi)}};
+ const ready=(p,key,sec)=>{var __pi=__P.e(18449);try{const a=mem(p);if(N(a.cd[key])>now())return false;a.cd[key]=now()+sec;return true;}finally{__P.x(__pi)}};
  const next=(p,key,mult,sec=6)=>mem(p).next[key]={mult,until:now()+sec};
- function hitBonus(p){const a=mem(p);return (a.next.mixArrow?.until>now()?25:0)+(oldActive(p,'白鳥')?25:0);}
- function suppression(t){return t?N(R.state(t,'_sherineBlock').until)>now()?N(R.state(t,'_sherineBlock').value):0:0;}
- function suppress(t,n,sec){if(!t)return;const s=R.state(t,'_sherineBlock');s.value=Math.max(N(s.until)>now()?N(s.value):0,n);s.until=now()+sec;}
- function shield(p,t,amount,seconds=6){if(live(t))R.api.shield(t,amount,{owner:p,source:'sherine:'+LineageIntegrityCore.identity(p),cap:p.mhp*.6,duration:seconds});}
+ function hitBonus(p){var __pi=__P.e(18450);try{const a=mem(p);return (a.next.mixArrow?.until>now()?25:0)+(oldActive(p,'白鳥')?25:0);}finally{__P.x(__pi)}}
+ function suppression(t){var __pi=__P.e(18451);try{return t?N(R.state(t,'_sherineBlock').until)>now()?N(R.state(t,'_sherineBlock').value):0:0;}finally{__P.x(__pi)}}
+ function suppress(t,n,sec){var __pi=__P.e(18452);try{if(!t)return;const s=R.state(t,'_sherineBlock');s.value=Math.max(N(s.until)>now()?N(s.value):0,n);s.until=now()+sec;}finally{__P.x(__pi)}}
+ function shield(p,t,amount,seconds=6){var __pi=__P.e(18453);try{if(live(t))R.api.shield(t,amount,{owner:p,source:'sherine:'+LineageIntegrityCore.identity(p),cap:p.mhp*.6,duration:seconds});}finally{__P.x(__pi)}}
  const partial=(p,t,n,dot=false)=>B.damage(p,t,n,{id:'sherine-extra',name:'席琳界約',plan:{channel:'melee'}},{kind:dot?'magic':'melee',element:dot?'fire':undefined,dot});
- function mixTrigger(p,kind,t){const m=view(p).mix;if(!m||m.new!==kind||!ready(p,'mix',20))return;const a=mem(p);a.mixUntil=now()+6;R.recalc(p);
+ function mixTrigger(p,kind,t){var __pi=__P.e(18454);try{const m=view(p).mix;if(!m||m.new!==kind||!ready(p,'mix',20))return;const a=mem(p);a.mixUntil=now()+6;R.recalc(p);
   if(kind==='潮誓'){const ally=B.team().filter(x=>x!==p&&live(x)).sort((x,y)=>R.api.hp(x)/x.mhp-R.api.hp(y)/y.mhp)[0];if(ally)shield(p,ally,Math.min(ally.mhp*.12,p.mhp*.2));}
   if(kind==='葬星')next(p,'mixExtra',1.2);
   if(kind==='裂鎧')suppress(t,10,8);
@@ -26,10 +26,10 @@
   if(kind==='界織'){const team=B.team().filter(live),total=team.reduce((n,x)=>n+x.mhp*.08,0),scale=Math.min(1,p.mhp*.6/Math.max(1,total));team.forEach(x=>shield(p,x,x.mhp*.08*scale));}
   if(kind==='祖誓')suppress(t,10,6);
   if(kind==='燼心'&&live(t)){a.dots=a.dots.filter(x=>x.t!==t);a.dots.push({t,left:4,next:now()+1,damage:B.baseline(p)*.3});}
- }
+ }finally{__P.x(__pi)}}
  const negatives=['stun','freeze','stone','sleep','paralysis','paralyze','blind','fear','magicseal','silence','slowAtk','slow','weaken','disease','confuse','poison','bind','curse','mrhalf'];
- function shorten(p,n){const z=p.statuses||p.st||{};for(const k of negatives)if(z[k]>0)z[k]=Math.ceil(z[k]*(1-n));}
- function signal(p,kind,t,extra={}){if(!live(p))return;const v=view(p),a=mem(p);
+ function shorten(p,n){var __pi=__P.e(18455);try{const z=p.statuses||p.st||{};for(const k of negatives)if(z[k]>0)z[k]=Math.ceil(z[k]*(1-n));}finally{__P.x(__pi)}}
+ function signal(p,kind,t,extra={}){var __pi=__P.e(18456);try{if(!live(p))return;const v=view(p),a=mem(p);
   if(kind==='healOther'){if(has(v,'潮誓',5)&&ready(p,'tide',10))next(p,'tide',.25);mixTrigger(p,'潮誓',t);}
   if(kind==='breach'){if(has(v,'裂鎧',5))suppress(t,10,8);mixTrigger(p,'裂鎧',t);}
   if(kind==='blood'){if(has(v,'冥契',5)&&ready(p,'blood',8))next(p,'blood',.3);if(extra.amount>=p.mhp*.05)mixTrigger(p,'冥契',t);}
@@ -39,9 +39,9 @@
   if(kind==='shieldBreak'){if(has(v,'界織',5)&&ready(p,'silence',30))a.silenceUntil=now()+3;mixTrigger(p,'界織',t);}
   if(kind==='resource'){if(has(v,'祖誓',5)&&ready(p,'resource',12))next(p,'resource',.3);mixTrigger(p,'祖誓',t);}
   if(kind==='cast'&&extra.id){a.casts.add(extra.id);if(a.casts.size>=3){a.casts.clear();if(has(v,'星祭',5)&&ready(p,'mp',12))p.mp=Math.min(p.mmp,p.mp+p.mmp*.06);mixTrigger(p,'星祭',t);}}
- }
+ }finally{__P.x(__pi)}}
  const handled=new Set(['battleEnd','onStats','beforeStatus','beforeHeal','onHeal','beforeCast','onCast','castPaid','onDodge','onStatusAttempt','shieldBreak','beforeHit','beforeSkill','beforeDot','beforeHurt','directHit','tick']);
- function event(name,c){if(!c?.actor||!handled.has(name))return;let s=seen.get(c);if(!s){s=new Set();seen.set(c,s);}if(s.has(name))return;s.add(name);const p=c.actor;
+ function event(name,c){var __pi=__P.e(18457);try{if(!c?.actor||!handled.has(name))return;let s=seen.get(c);if(!s){s=new Set();seen.set(c,s);}if(s.has(name))return;s.add(name);const p=c.actor;
   // Timers consume the effects already armed on the actor. They need no equipment scan.
   if(name==='tick'){
    const a=states.get(p);if(!a)return;
@@ -84,13 +84,13 @@
    if(R.api.hp(p)<p.mhp*.4)mixTrigger(p,'燼心',c.target);
    let leech=(has(v,'祖誓',2)&&c.kind!=='magic'?.05:0)+(oldActive(p,'龍血')?.03:0);if(leech&&ready(p,'leech',1))R.api.heal(p,Math.min(c.actualDamage*leech,p.mhp*(has(v,'祖誓',2)?.03:.02)),{owner:p,source:'sherine-leech'});
   }
- }
- const RC=W.AFK_RELIC_COMPANIONS,oldCapacity=RC?.equipmentCapacity;if(oldCapacity)RC.equipmentCapacity=function(p,cap){return oldCapacity.apply(this,arguments)+(has(view(p),'燼心',2)?500:0);};
- if(W.__afkMaxAdd?.add)W.__afkMaxAdd.add(p=>{const v=view(p);let bonus=0;if(has(v,'冥契',3))bonus+=.2;if(has(v,'燼心',3))bonus+=.5;p.mhp=Math.floor(p.mhp*(1+bonus)+(has(v,'燼心',2)?5000:0));});
- function erosionBack(p){if(!W.__afkDimRift?.on()||!view(p).mix||view(p).mix.new!=='星祭')return 0;const a=mem(p),e=N(W.__afkDimRift.rec(player).ero);if(!e)a.erosion=0;return Math.min(e,300,N(a.erosion));}
- function restoreErosion(p){if(!W.__afkDimRift?.on())return false;const a=mem(p),e=Math.min(300,N(W.__afkDimRift.rec(player).ero)),lost=Math.max(0,e-erosionBack(p));a.erosion=Math.min(e,N(a.erosion)+Math.min(40,lost*.15));R.recalc(p);return lost>0;}
+ }finally{__P.x(__pi)}}
+ const RC=W.AFK_RELIC_COMPANIONS,oldCapacity=RC?.equipmentCapacity;if(oldCapacity)RC.equipmentCapacity=function(p,cap){var __pi=__P.e(18458);try{return oldCapacity.apply(this,arguments)+(has(view(p),'燼心',2)?500:0);}finally{__P.x(__pi)}};
+ if(W.__afkMaxAdd?.add)W.__afkMaxAdd.add(p=>{var __pi=__P.e(18459);try{const v=view(p);let bonus=0;if(has(v,'冥契',3))bonus+=.2;if(has(v,'燼心',3))bonus+=.5;p.mhp=Math.floor(p.mhp*(1+bonus)+(has(v,'燼心',2)?5000:0));}finally{__P.x(__pi)}});
+ function erosionBack(p){var __pi=__P.e(18460);try{if(!W.__afkDimRift?.on()||!view(p).mix||view(p).mix.new!=='星祭')return 0;const a=mem(p),e=N(W.__afkDimRift.rec(player).ero);if(!e)a.erosion=0;return Math.min(e,300,N(a.erosion));}finally{__P.x(__pi)}}
+ function restoreErosion(p){var __pi=__P.e(18461);try{if(!W.__afkDimRift?.on())return false;const a=mem(p),e=Math.min(300,N(W.__afkDimRift.rec(player).ero)),lost=Math.max(0,e-erosionBack(p));a.erosion=Math.min(e,N(a.erosion)+Math.min(40,lost*.15));R.recalc(p);return lost>0;}finally{__P.x(__pi)}}
  W.LineageSherine={view,event,signal,mem,suppression,hitBonus,erosionBack,restoreErosion,
-  shieldMultiplier:p=>{const v=view(p);return 1+(has(v,'潮誓',3)?.2:0)+(has(v,'界織',2)?.1:0);},
+  shieldMultiplier:p=>{var __pi=__P.e(18462);try{const v=view(p);return 1+(has(v,'潮誓',3)?.2:0)+(has(v,'界織',2)?.1:0);}finally{__P.x(__pi)}},
   costMultiplier:p=>1-(has(view(p),'星祭',3)?.15:0)-(oldActive(p,'學徒')?.12:0),
   consumeSilence:p=>{mem(p).silenceUntil=0;},ignoreSilence:p=>has(view(p),'界織',5)&&mem(p).silenceUntil>now()};
-})(window);
+}finally{__P.x(__pi)}})(window);

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-diagreport.js — 回報角色狀態給管理員（Ping 11-17）
  *
  *   旅人頻道視窗下方多一顆「📮 回報狀態」：玩家按下、確認後才送。
@@ -7,32 +7,32 @@
  *   伺服器：POST /diag（要旅人身分；每人每小時 6 次；保留 7 天）；管理頁「狀態回報」分頁看。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19607);try{
   var W = window;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var N = function (x) { var n = Number(x); return isFinite(n) ? n : 0; };
+  var P = function () {var __pi=__P.e(19594);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var N = function (x) {var __pi=__P.e(19595);try{ var n = Number(x); return isFinite(n) ? n : 0; }finally{__P.x(__pi)}};
   // 最近 200 下打到怪的傷害（只記玩家自己）
   var hits = [];
-  var hook = function () {
+  var hook = function () {var __pi=__P.e(19597);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.damage.__afkDiag || C.__hkDiag) return;   // 只包一次（11-17 修：之前 load 後會被重複包好幾層）
     var o = C.damage;
-    var f = function (actor, target, amount, opt) {
+    var f = function (actor, target, amount, opt) {var __pi=__P.e(19596);try{
       var v = o.apply(this, arguments);
       try { if (actor && actor === P() && v >= 0) { hits.push([Math.floor(N(v)), (opt && opt.kind) || '', target && target.n || '']); if (hits.length > 200) hits.shift(); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkDiag = true; C.damage = f; C.__hkDiag = true;
-  };
+  }finally{__P.x(__pi)}};
   hook(); W.addEventListener('load', function () { hook(); setTimeout(hook, 4000); });
-  var nm = function (it) { if (!it || typeof it !== 'object') return ''; var d = (typeof DB !== 'undefined' && DB.items[it.id]) || {}; return ((it.en ? '+' + it.en + ' ' : '') + (d.n || it.id)).slice(0, 30); };
-  function collect() {
+  var nm = function (it) {var __pi=__P.e(19598);try{ if (!it || typeof it !== 'object') return ''; var d = (typeof DB !== 'undefined' && DB.items[it.id]) || {}; return ((it.en ? '+' + it.en + ' ' : '') + (d.n || it.id)).slice(0, 30); }finally{__P.x(__pi)}};
+  function collect() {var __pi=__P.e(19602);try{
     var p = P(); if (!p) throw new Error('請先進入遊戲（選好角色）。');
     var d = p.d || {}, eq = {};
-    Object.keys(p.eq || {}).forEach(function (k) { var s = nm(p.eq[k]); if (s) eq[k] = s; });
+    Object.keys(p.eq || {}).forEach(function (k) {var __pi=__P.e(19599);try{ var s = nm(p.eq[k]); if (s) eq[k] = s; }finally{__P.x(__pi)}});
     var pick = ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'magicDmg', 'magicHit', 'extraMp', 'ac', 'mr', 'dr', 'er', 'meleeCrit', 'rangedCrit', 'magicCrit', 'resFire', 'resWater', 'resWind', 'resEarth', 'weightPct', 'atkSpeed'];
-    var panel = {}; pick.forEach(function (k) { if (d[k] != null) panel[k] = Math.round(N(d[k]) * 100) / 100; });
+    var panel = {}; pick.forEach(function (k) {var __pi=__P.e(19600);try{ if (d[k] != null) panel[k] = Math.round(N(d[k]) * 100) / 100; }finally{__P.x(__pi)}});
     panel.mhp = N(p.mhp); panel.mmp = N(p.mmp); panel.hp = N(p.hp);
-    var sum = 0, mx = 0; hits.forEach(function (h) { sum += h[0]; if (h[0] > mx) mx = h[0]; });
+    var sum = 0, mx = 0; hits.forEach(function (h) {var __pi=__P.e(19601);try{ sum += h[0]; if (h[0] > mx) mx = h[0]; }finally{__P.x(__pi)}});
     var tail = [];
     if (window.__afkPerfFlushLogs) window.__afkPerfFlushLogs();
     try { var L = document.querySelectorAll('#combat-log > *, #log-combat > *'); for (var i = Math.max(0, L.length - 20); i < L.length; i++) tail.push(String(L[i].textContent || '').slice(0, 90)); } catch (e) {}
@@ -46,19 +46,19 @@
       recent: { hits: hits.length, avg: hits.length ? Math.round(sum / hits.length) : 0, max: mx, ones: hits.filter(function (h) { return h[0] <= 1; }).length, missLines: misses, last: hits.slice(-10) },
       log: tail
     };
-  }
-  W.__afkDiagReport = function (note) {
+  }finally{__P.x(__pi)}}
+  W.__afkDiagReport = function (note) {var __pi=__P.e(19606);try{
     var H = W.AFK_HEARTBEAT; if (!H || !H.api || !H.api()) return Promise.reject(new Error('旅人伺服器還沒開通。'));
     var data; try { data = collect(); } catch (e) { return Promise.reject(e); }
-    return H.ensureId().then(function (id) {
+    return H.ensureId().then(function (id) {var __pi=__P.e(19603);try{
       return fetch(H.api() + '/diag', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ uid: id.uid, token: id.token, name: data.ch.name, note: String(note || '').slice(0, 200), data: data }) });
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (d) {
+    }finally{__P.x(__pi)}}).then(function (r) {var __pi=__P.e(19605);try{
+      return r.json().catch(function () { return {}; }).then(function (d) {var __pi=__P.e(19604);try{
         if (r.status === 404) throw new Error('伺服器還沒更新到有這個功能，請告訴管理員。');
         if (!r.ok) throw new Error(d.error || ('送出失敗（' + r.status + '）'));
         return '已送給管理員，謝謝！（回報編號 #' + (d.id || '?') + '）';
-      });
-    });
-  };
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   W.__afkDiagCollect = collect;
-})();
+}finally{__P.x(__pi)}})();

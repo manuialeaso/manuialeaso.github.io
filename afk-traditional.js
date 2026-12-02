@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-traditional.js — 傳統模式(偽)／自動衝裝
  *
  * 玩家視角：某個角色開了這功能後，「打到的 / 製作的 / 潘朵拉來的」裝備會自帶隨機強化值
@@ -16,7 +16,7 @@
  * 開關：afk-toggles 的 'traditional'（整個功能總開關）＋ 每存檔位各自的開關（本檔）。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6761);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('traditional')) return;   // 🎚️ 總開關關掉→不提供鉤子，gainItem 回原版恆 +0
 
     // ── 隨機強化值權重表（1:1 沿用舊傳統模式；[強化值, 權重]）──────────
@@ -28,16 +28,16 @@
         arm0: [[15,1],[14,3],[13,5],[12,7],[11,8],[10,10],[9,12],[8,13],[7,15],[6,17],[5,18],[4,20],[3,22],[2,23],[1,25],[0,301]],
         acc0: [[5,1],[4,3],[3,5],[2,7],[1,8],[0,476]]
     };
-    function tableFor(d) {
+    function tableFor(d) {var __pi=__P.e(6744);try{
         if (!d) return null;
         var safe = d.safe || 0;
         if (d.type === 'wpn') return safe >= 6 ? TRAD_EN_TABLES.wpn6 : TRAD_EN_TABLES.wpn0;
         if (d.type === 'arm') return safe >= 6 ? TRAD_EN_TABLES.arm6 : (safe >= 4 ? TRAD_EN_TABLES.arm4 : TRAD_EN_TABLES.arm0);
         if (d.type === 'acc') return TRAD_EN_TABLES.acc0;
         return null;
-    }
-    function rnd() { return (typeof lootRng === 'function') ? lootRng('afktraden') : Math.random(); }   // 有 committed RNG 就用（防 SL 重抽）
-    function rollEnhance(d) {
+    }finally{__P.x(__pi)}}
+    function rnd() {var __pi=__P.e(6745);try{ return (typeof lootRng === 'function') ? lootRng('afktraden') : Math.random(); }finally{__P.x(__pi)}}   // 有 committed RNG 就用（防 SL 重抽）
+    function rollEnhance(d) {var __pi=__P.e(6746);try{
         var tbl = tableFor(d);
         if (!tbl) return 0;
         var total = 0, i;
@@ -46,33 +46,33 @@
         for (i = 0; i < tbl.length; i++) { acc += tbl[i][1]; if (r < acc) { lvl = tbl[i][0]; break; } }
         // 🔒 夾到該裝備的實際強化上限（使用者要求「不超過上限」）；capEn 是核心函式
         return (typeof capEn === 'function') ? capEn(lvl, d) : Math.min(lvl, 15);
-    }
+    }finally{__P.x(__pi)}}
 
     // 遺物的隨機強化值：+0 50%、+1 20%、+2 13%、+3 9%、+4 5%、+5 3%
     var RELIC_EN = [[5, 3], [4, 5], [3, 9], [2, 13], [1, 20], [0, 50]];
-    function rollRelic() {
+    function rollRelic() {var __pi=__P.e(6747);try{
         var total = 0, i; for (i = 0; i < RELIC_EN.length; i++) total += RELIC_EN[i][1];
         var r = rnd() * total, acc = 0;
         for (i = 0; i < RELIC_EN.length; i++) { acc += RELIC_EN[i][1]; if (r < acc) return RELIC_EN[i][0]; }
         return 0;
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 每存檔位開關 ──────────────────────────────────────────
-    function slotOf() { return (typeof currentSlot !== 'undefined' && currentSlot != null) ? currentSlot : null; }
+    function slotOf() {var __pi=__P.e(6748);try{ return (typeof currentSlot !== 'undefined' && currentSlot != null) ? currentSlot : null; }finally{__P.x(__pi)}}
     function key(slot) { return 'afk_trad_' + slot; }
     // 🚀 isOn 掛在 gainItem 熱路徑(每個掉落物問一次),快取避免同步 IO;本檔是唯一寫入者(比照 afk-bossring)
     var _onCache = {};
-    function isOn(slot) {
+    function isOn(slot) {var __pi=__P.e(6749);try{
         if (slot == null) slot = slotOf();
         if (slot == null) return false;
         if (slot in _onCache) return _onCache[slot];
         try { return (_onCache[slot] = localStorage.getItem(key(slot)) === '1'); } catch (e) { return false; }
-    }
-    function setOn(slot, on) { try { localStorage.setItem(key(slot), on ? '1' : '0'); } catch (e) {} _onCache[slot] = !!on; }
+    }finally{__P.x(__pi)}}
+    function setOn(slot, on) {var __pi=__P.e(6750);try{ try { localStorage.setItem(key(slot), on ? '1' : '0'); } catch (e) {} _onCache[slot] = !!on; }finally{__P.x(__pi)}}
 
     // ── 核心鉤子：gainItem 的 _tEn 由這裡決定 ────────────────────
     //   d=物品定義, forceNormal=商店等「不給強化」旗標, noAffix=寵物白板(仍給強化)
-    window.__afkTradRollEn = function (d, forceNormal, noAffix) {
+    window.__afkTradRollEn = function (d, forceNormal, noAffix) {var __pi=__P.e(6751);try{
         if (forceNormal) return 0;                                  // 🛒 商店/起始裝：不給
         if (!isOn()) return 0;                                      // 該角色沒開
         if (!d) return 0;
@@ -82,7 +82,7 @@
         if ((typeof isRelic === 'function' && isRelic(d)) || d.relic) return (window.__afkRelicData && window.__afkRelicData.enabled && window.__afkRelicData.enabled()) ? rollRelic() : 0;
         if (d.noEnhance) return 0;                                  // 無法強化的裝備（古老系列）恆 +0
         return rollEnhance(d);
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 遺物掉落機率（玩家 2026-11-06）：有開傳統的角色 ──
     //   1. 不算隊伍組合加成：核心的遺物機率會乘「有效隊伍人數」（partyDropRate），這裡除回去 → 一律當 1 人算
@@ -90,20 +90,20 @@
     //   2. 偷懶懲罰：再 ÷2
     //   兔腳等其他遺物掉落加成照舊。核心每次判定遺物都會問 __afkRelicDropMult，所以包在它外面。
     var TRAD_RELIC_LAZY = 0.5;
-    function partyNow() {
+    function partyNow() {var __pi=__P.e(6752);try{
         try {
             var p = (typeof player !== 'undefined') ? player : null; if (!p) return 1;
             var have = Math.max(1, Number(typeof partyRewardMult === 'function' ? partyRewardMult() : 1) || 1);
             if (p.sherineDream && p.sherineMad) return Math.min(8, 1 + (p.allies || []).filter(function (a) { return a && !a._downed; }).length);   // 夢域鏡：relicplus 已把隊伍倍率換成最多 ×8
             return have;
         } catch (e) { return 1; }
-    }
+    }finally{__P.x(__pi)}}
     var inRelicMult = false;
-    function wrapRelicMult() {
+    function wrapRelicMult() {var __pi=__P.e(6755);try{
         var o = window.__afkRelicDropMult;
         if (o && o.__afkTrad) return true;
-        var base = (typeof o === 'function') ? o : function () { return (typeof mainPlayerHasEquippedEffect === 'function' && mainPlayerHasEquippedEffect('relicDropX2')) ? 2 : 1; };
-        var w = function () {
+        var base = (typeof o === 'function') ? o : function () {var __pi=__P.e(6753);try{ return (typeof mainPlayerHasEquippedEffect === 'function' && mainPlayerHasEquippedEffect('relicDropX2')) ? 2 : 1; }finally{__P.x(__pi)}};
+        var w = function () {var __pi=__P.e(6754);try{
             if (inRelicMult) return base.apply(this, arguments);   // 被別的外掛（afk-rift2）夾在中間包了兩層時，只算一次
             inRelicMult = true;
             var m;
@@ -113,11 +113,11 @@
                 if (p && !p._allyName && isOn()) m = m / partyNow() * TRAD_RELIC_LAZY;
             } catch (e) {}
             return m;
-        };
+        }finally{__P.x(__pi)}};
         w.__afkTrad = true;
         window.__afkRelicDropMult = w;
         return true;
-    }
+    }finally{__P.x(__pi)}}
     wrapRelicMult();
     window.addEventListener('load', wrapRelicMult);   // 萬一 afk-relicplus 晚一步才定義，load 時再包一次
 
@@ -127,12 +127,12 @@
     // ── UI：選角卡片右上角「傳統」checkbox ──────────────────────
     //   卡片每次 renderLoadSelect 都 innerHTML 重建 → wrap 後每次重繪重注入（同 afk-slotinfo 手法）。
     //   只掛「有角色」的卡；點擊 stopPropagation，免得觸發選卡/雙擊進入。
-    function decorateCards() {
+    function decorateCards() {var __pi=__P.e(6758);try{
         var grid = document.getElementById('load-slot-grid');
         if (!grid) return;
         var cards = grid.querySelectorAll('.load-slot-card.filled');
         for (var i = 0; i < cards.length; i++) {
-            (function (card) {
+            (function (card) {var __pi=__P.e(6757);try{
                 var old = card.querySelector('.afk-trad-cb'); if (old) old.remove();
                 var slot = parseInt(card.getAttribute('data-slot'), 10);
                 if (!slot) return;
@@ -150,25 +150,25 @@
                 txt.textContent = '傳統';
                 lab.appendChild(cb); lab.appendChild(txt);
                 // 阻斷冒泡：不讓點擊變成「選卡/雙擊進入」；點文字也切換
-                lab.addEventListener('click', function (e) {
+                lab.addEventListener('click', function (e) {var __pi=__P.e(6756);try{
                     e.stopPropagation();
                     if (e.target !== cb) { cb.checked = !cb.checked; }
                     setOn(slot, cb.checked);
-                });
+                }finally{__P.x(__pi)}});
                 lab.addEventListener('dblclick', function (e) { e.stopPropagation(); });
                 card.appendChild(lab);
-            })(cards[i]);
+            }finally{__P.x(__pi)}})(cards[i]);
         }
-    }
-    function wrapRenderLoad() {
+    }finally{__P.x(__pi)}}
+    function wrapRenderLoad() {var __pi=__P.e(6760);try{
         if (typeof window.renderLoadSelect !== 'function' || window.renderLoadSelect.__afkTrad) return false;
         var orig = window.renderLoadSelect;
-        var wrapped = function () { orig.apply(this, arguments); try { decorateCards(); } catch (e) {} };
+        var wrapped = function () {var __pi=__P.e(6759);try{ orig.apply(this, arguments); try { decorateCards(); } catch (e) {} }finally{__P.x(__pi)}};
         wrapped.__afkTrad = true;
         window.renderLoadSelect = wrapped;
         return true;
-    }
+    }finally{__P.x(__pi)}}
     var okUi = wrapRenderLoad();
 
     try { console.log('[AFK-traditional] hooks OK — 傳統模式(偽)/自動衝裝已就緒（核心鉤子 __afkTradRollEn；選角卡 checkbox ' + (okUi ? '✓' : '✗') + '）。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

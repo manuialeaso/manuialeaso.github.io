@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-lore-main.js — 主線劇情「紅獅之誓」（Lv10～55）＋通緝犯 庫傑（玩家 2026-10-29；企劃 docs/lore-expansion-plan.md B1、C1）
  *
  *   「紅獅之誓」：說話之島 甘特 發派 7 章（企劃原本 5～7 章由各城特羅斯發派；特羅斯是血盟 NPC，改成甘特轉達，同一個視窗看完整條線）。
@@ -17,17 +17,17 @@
  *     掉落：懸賞金 5 萬金幣、庫傑的匕首 20%、強盜頭目的掉落表
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10273);try{
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore;
   if (T && T.register) T.register({ id: 'loremain', name: '主線劇情「紅獅之誓」與通緝犯庫傑', group: '遊戲內容',
     desc: '說話之島甘特發派的王族主線 Lv10～55（7 章，獎勵紅獅套裝）；說話之島周邊／北島每 30 分鐘出現通緝犯庫傑' });
   if (T && !T.enabled('loremain')) return;
   if (!L) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10250);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(10251);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(10252);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var IC = function (p) { return 'assets/icons/' + p + '.png'; };
+  var IC = function (p) {var __pi=__P.e(10253);try{ return 'assets/icons/' + p + '.png'; }finally{__P.x(__pi)}};
 
   // ── 獎勵裝備 ──
   var SET_TXT = '【紅獅套裝】2 件：最大 HP +60；3 件：再 額外命中 +2、魔防 +5；4 件：再 額外傷害 +2、最大 HP +80。';
@@ -38,7 +38,7 @@
     afk_lion_ring: { n: '紅獅王的指環', type: 'acc', slot: 'ring', ac: 2, mr: 5, mhp: 100, extraDmg: 2, extraHit: 2, safe: 5, req: 'all', img: IC('accessories/哈維戒指'), d: '杜克‧德比的王者指環，特羅斯把它交給了一路保護他的人。AC 2、魔防 +5、最大 HP +100、額外傷害 +2、額外命中 +2。' },
     afk_lion_crown: { n: '紅獅王冠', type: 'arm', slot: 'helm', ac: 5, mr: 10, mhp: 120, extraHit: 2, safe: 4, req: 'royal', img: IC('armors/騎士面甲'), d: '亞丁王族的王冠——只有真正的王族戴得上。王族專用：AC 5、魔防 +10、最大 HP +120、額外命中 +2。' }
   };
-  Object.keys(gear).forEach(function (id) { var g = gear[id]; g.c = 'text-red-300'; g.p = 50000; if (id !== 'afk_lion_crown') g.d += SET_TXT; L.addItem(id, g); });
+  Object.keys(gear).forEach(function (id) {var __pi=__P.e(10254);try{ var g = gear[id]; g.c = 'text-red-300'; g.p = 50000; if (id !== 'afk_lion_crown') g.d += SET_TXT; L.addItem(id, g); }finally{__P.x(__pi)}});
   L.defineSet({ name: '紅獅套裝', ids: ['afk_lion_cloak', 'afk_lion_badge', 'afk_lion_gloves', 'afk_lion_ring'], tiers: [[2, { mhp: 60 }], [3, { extraHit: 2, mr: 5 }], [4, { extraDmg: 2, mhp: 80 }]] });
   var GUARD = DB.items.afk_kurt_guard ? 'afk_kurt_guard' : null;
   // ── 職業武器「紅獅王的遺○」（第 7 章）：照同類武器複製型態欄位，再改數值 ──
@@ -50,16 +50,16 @@
     afk_lion_dual: { src: 'wpn_dual_silver', n: '紅獅王的遺刃', req: 'dark', img: IC('weapons/尖刺雙刀'), st: { dmgS: 13, dmgL: 11, hit: 3, dmgBonus: 2 }, txt: '雙刀，小／大傷 13／11、命中 +3、額外傷害 +2' }
   };
   var LW_CLS = { royal: 'afk_lion_sword', knight: 'afk_lion_sword', dragon: 'afk_lion_sword', warrior: 'afk_lion_axe', elf: 'afk_lion_bow', mage: 'afk_lion_wand', illusion: 'afk_lion_wand', dark: 'afk_lion_dual' };
-  Object.keys(LW).forEach(function (id) {
+  Object.keys(LW).forEach(function (id) {var __pi=__P.e(10255);try{
     var w = LW[id], src = DB.items[w.src]; if (DB.items[id] || !src) return;
     var d = JSON.parse(JSON.stringify(src));
     ['legend', 'relic', 'procSkill', 'procRate', 'procRateBase', 'procRatePerEn', 'spellProc', 'p', 'd', 'mpR', 'mpROverSafe', 'mdmg', 'int', 'str', 'dex', 'con', 'wis', 'cha', 'gachaWeight', 'dmgBonus'].forEach(function (k) { delete d[k]; });
     L.addItem(id, Object.assign(d, { n: w.n, req: w.req, safe: 6, p: 50000, gachaWeight: 0, img: w.img, c: 'text-red-300',
       d: '杜克‧德比與紅獅騎士團留下的武器，特羅斯在王子歸來那天交給你。' + w.txt + '。' }, w.st));
     try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[w.src] && !WEAPON_TAGS[id]) WEAPON_TAGS[id] = WEAPON_TAGS[w.src].slice ? WEAPON_TAGS[w.src].slice() : WEAPON_TAGS[w.src]; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   var lwRewards = { all: ['afk_lion_ring'] };
-  L.CLASSES.forEach(function (c) { lwRewards[c] = (c === 'royal' ? ['afk_lion_crown'] : []).concat(DB.items[LW_CLS[c]] ? [LW_CLS[c]] : []); });
+  L.CLASSES.forEach(function (c) {var __pi=__P.e(10256);try{ lwRewards[c] = (c === 'royal' ? ['afk_lion_crown'] : []).concat(DB.items[LW_CLS[c]] ? [LW_CLS[c]] : []); }finally{__P.x(__pi)}});
 
   // ── 紅獅之誓 ──
   L.defineLine({
@@ -92,21 +92,21 @@
   });
 
   // ── 補發紅獅王的遺○：2026-11-01 05:20 以前就完成第 7 章的角色，讀檔時補一把（每個角色一次）──
-  var lwBackfill = function () {
+  var lwBackfill = function () {var __pi=__P.e(10257);try{
     var p = P(); if (!p || typeof trialQStateFor !== 'function') return;
     var id = LW_CLS[QC(p)], k = 'afkL_redlion_7_' + QC(p);
     if (!id || !DB.items[id] || (p.afkLionWpn && p.afkLionWpn[QC(p)]) || trialQStateFor(p, k) !== 2) return;
     (p.afkLionWpn = p.afkLionWpn || {})[QC(p)] = 1;
     try { gainItem(id, 1, true); L.sys('<span class="text-amber-300">📜 劇情「紅獅之誓」新增第 7 章獎勵：補發「' + L.esc(DB.items[id].n) + '」。</span>'); } catch (e) { console.warn('[AFK-lore-main] backfill', e); }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.trialQComplete === 'function') {   // 交付第 7 章時記號，之後讀檔不會再補
     var oDoneLW = W.trialQComplete;
-    W.trialQComplete = function (key) { var r = oDoneLW.apply(this, arguments); try { var p = P(); if (p && key === 'afkL_redlion_7_' + QC(p) && trialQStateFor(p, key) === 2) (p.afkLionWpn = p.afkLionWpn || {})[QC(p)] = 1; } catch (e) {} return r; };
+    W.trialQComplete = function (key) {var __pi=__P.e(10258);try{ var r = oDoneLW.apply(this, arguments); try { var p = P(); if (p && key === 'afkL_redlion_7_' + QC(p) && trialQStateFor(p, key) === 2) (p.afkLionWpn = p.afkLionWpn || {})[QC(p)] = 1; } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('trialQComplete = window.trialQComplete'); } catch (e) {}
   }
   if (typeof W.loadGame === 'function') {
     var oLoadLW = W.loadGame;
-    W.loadGame = function () { var r = oLoadLW.apply(this, arguments); try { setTimeout(lwBackfill, 0); } catch (e) {} return r; };
+    W.loadGame = function () {var __pi=__P.e(10259);try{ var r = oLoadLW.apply(this, arguments); try { setTimeout(lwBackfill, 0); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   if (P()) setTimeout(lwBackfill, 0);
@@ -118,20 +118,20 @@
   L.addMob(KUZE, { n: KUZE_N, lv: 22, s: 'S', beh: '主動', race: '人形', boss: true, e: 'none', hp: 4000, ac: -25, mr: 25, exp: 1800, goldMin: 300, goldMax: 900,
     atkSpd: 1, dmg: [2, 18], db: 12, hit: 30, img: bb.img, afkKuze: true,
     mag: { skn: '飛刀', cd: 60, chance: 0.4, dmg: [2, 25], db: 20, ele: 'none' } }, '強盜頭目');
-  L.addItem('afk_kuze_dagger', (function () {
+  L.addItem('afk_kuze_dagger', (function () {var __pi=__P.e(10260);try{
     var s = DB.items.wpn_dagger_rasta || DB.items.wpn_dagger2 || {}, d = JSON.parse(JSON.stringify(s));
     ['legend', 'relic', 'p', 'd', 'gachaWeight'].forEach(function (k) { delete d[k]; });
     return Object.assign(d, { n: '庫傑的匕首', type: 'wpn', dmgS: 9, dmgL: 8, hit: 4, extraDmg: 2, spd: 0.6, req: 'all', safe: 6, p: 20000, c: 'text-amber-300', img: IC('weapons/拉斯塔巴德短劍'),
       d: '通緝犯庫傑的愛刀，刀柄上刻著黑騎士團的徽記——他果然是逃兵。小／大傷 9／8、命中 +4、額外傷害 +2。' });
-  })());
-  try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[KUZE_N]) MOB_DROPS[KUZE_N] = (MOB_DROPS['強盜頭目'] || []).filter(function (x) { return !/^ttmi_/.test(x[0]) && !((W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items) || []).some(function (id) { return id === x[0]; }); }).map(function (x) { return [x[0], x[1]]; }); } catch (e) {}   // 天堂透視鏡道具不複製
+  }finally{__P.x(__pi)}})());
+  try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[KUZE_N]) MOB_DROPS[KUZE_N] = (MOB_DROPS['強盜頭目'] || []).filter(function (x) {var __pi=__P.e(10261);try{ return !/^ttmi_/.test(x[0]) && !((W.AFK_TTMI_ITEMS && W.AFK_TTMI_ITEMS.items) || []).some(function (id) { return id === x[0]; }); }finally{__P.x(__pi)}}).map(function (x) { return [x[0], x[1]]; }); } catch (e) {}   // 天堂透視鏡道具不複製
   try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS.wpn_dagger_rasta && !WEAPON_TAGS.afk_kuze_dagger) WEAPON_TAGS.afk_kuze_dagger = WEAPON_TAGS.wpn_dagger_rasta.slice ? WEAPON_TAGS.wpn_dagger_rasta.slice() : WEAPON_TAGS.wpn_dagger_rasta; } catch (e) {}
-  var kuzeOn = function () { return (mapState.mobs || []).some(function (m) { return m && m.afkKuze && !m._dead && m.curHp > 0; }); };
-  var sched = function (p) { if (!p.afkKuze || typeof p.afkKuze !== 'object') p.afkKuze = { next: Date.now() + 5 * 60 * 1000, map: MAPS[Math.floor(Math.random() * MAPS.length)] }; return p.afkKuze; };
+  var kuzeOn = function () {var __pi=__P.e(10263);try{ return (mapState.mobs || []).some(function (m) {var __pi=__P.e(10262);try{ return m && m.afkKuze && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sched = function (p) {var __pi=__P.e(10264);try{ if (!p.afkKuze || typeof p.afkKuze !== 'object') p.afkKuze = { next: Date.now() + 5 * 60 * 1000, map: MAPS[Math.floor(Math.random() * MAPS.length)] }; return p.afkKuze; }finally{__P.x(__pi)}};
   var away = null;   // { hp, back }：逃跑中
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10265);try{
       var r = oSpawn.apply(this, arguments);
       try {
         var p = P(), cur = mapState.current, m = mapState.mobs && mapState.mobs[idx];
@@ -147,9 +147,9 @@
         }
       } catch (e) { console.warn('[AFK-lore-main] kuze', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var kzTick = function () {
+  var kzTick = function () {var __pi=__P.e(10267);try{
     var t = tk();
     if (away && t >= away.back) {
       if (MAPS.indexOf(mapState.current) >= 0) {
@@ -159,28 +159,28 @@
       }
       away = null;
     }
-    (mapState.mobs || []).forEach(function (m, i) {
+    (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(10266);try{
       if (!m || !m.afkKuze || m._dead || !(m.curHp > 0)) return;
       if (L.boss.halted(m)) { m._kzSmokeAt++; return; }
       if (t >= m._kzSmokeAt) { m._kzSmokeAt = t + 200; m._kzSmokeUntil = t + 50; L.clog('<span class="font-bold" style="color:#a3a3a3">【煙霧彈】</span>庫傑丟出煙霧彈——5 秒內很難打中他（傷害 −30%）。'); }
       if (!m._kzFled && m.curHp <= m.hp * 0.3) { away = { hp: m.curHp, back: t + 100 }; mapState.mobs[i] = null; L.clog('<span class="font-bold" style="color:#fbbf24">【逃跑】</span>庫傑一個翻滾鑽進了草叢——10 秒後他會回來。'); try { if (!S().ff) renderMobs(); } catch (e) {} }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { kzTick(); } catch (e) { console.warn('[AFK-lore-main] tick', e); } } return r; };
+    W.tick = function () {var __pi=__P.e(10268);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { kzTick(); } catch (e) { console.warn('[AFK-lore-main] tick', e); } } return r; }finally{__P.x(__pi)}};
   }
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return (mob && mob.afkKuze && mob._kzBorn != null && tk() - mob._kzBorn <= 30) ? 2 : 1; });
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(10269);try{ return (mob && mob.afkKuze && mob._kzBorn != null && tk() - mob._kzBorn <= 30) ? 2 : 1; }finally{__P.x(__pi)}});
   var hooked = false;
-  var hookDmg = function () {
+  var hookDmg = function () {var __pi=__P.e(10271);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return; hooked = true;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) { var v = o.apply(this, arguments); try { if (v > 0 && target && target.afkKuze && tk() < (target._kzSmokeUntil || 0)) v = Math.floor(v * 0.7); } catch (e) {} return v; };
-  };
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(10270);try{ var v = o.apply(this, arguments); try { if (v > 0 && target && target.afkKuze && tk() < (target._kzSmokeUntil || 0)) v = Math.floor(v * 0.7); } catch (e) {} return v; }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   hookDmg(); W.addEventListener('load', hookDmg);
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(10272);try{
       var m = mapState.mobs ? mapState.mobs[idx] : null, r = oKill.apply(this, arguments);
       try {
         if (m && m._dead && m.afkKuze && !m._kzPaid) {
@@ -191,7 +191,7 @@
         }
       } catch (e) { console.warn('[AFK-lore-main] kuze kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkLoreMain = { KUZE: KUZE, MAPS: MAPS, sched: sched, tick: kzTick, away: function () { return away; } };
-})();
+}finally{__P.x(__pi)}})();

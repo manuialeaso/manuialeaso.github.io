@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-storage.js — 首頁「設定」鈕 → 展開選單 → 檢查存檔大小
  *
  * 在首頁(#main-menu)加一顆小的「⚙ 設定」鈕,點開後展開一個小選單,目前放一項
@@ -12,23 +12,23 @@
  * 掛接:在 index.html 的 </body> 前加一行 <script src="afk-storage.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4227);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('storage')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(4198);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
+  }finally{__P.x(__pi)}}
 
   // 量到的字數 ÷ 1024 當 KB 顯示(localStorage 配額約以字元數計;實測這引擎約 5,200,000 字元上限)
   var CAP_CHARS = 5 * 1024 * 1024;   // ~5MB 參考上限
-  function fmtKB(chars) { return (chars / 1024).toFixed(chars < 102.4 ? 2 : 1) + ' KB'; }
+  function fmtKB(chars) {var __pi=__P.e(4199);try{ return (chars / 1024).toFixed(chars < 102.4 ? 2 : 1) + ' KB'; }finally{__P.x(__pi)}}
 
   // 儲存形態徽章文字(classifyForm 的分類 → 顯示標籤);empty 不標(空值不佔量、無意義)
   var FORM_BADGE = { lz: '壓縮', raw: '未壓縮', plain: '明文', empty: '' };
 
   // key → 給人看的說明(認得的標註,認不得就只顯示原始 key)
-  function friendlyLabel(key) {
+  function friendlyLabel(key) {var __pi=__P.e(4200);try{
     var m, sfx = /_trad$/.test(key) ? '（傳統模式）' : (/_classic$/.test(key) ? '（經典模式）' : '');   // 倉庫/收集冊依模式分桶,標出是哪一桶
     if ((m = /^lineage_idle_save_(\d+)_bak$/.exec(key))) return '存檔 ' + m[1] + ' 的匯入前備份';
     if ((m = /^lineage_idle_save_(\d+)$/.exec(key))) return '存檔 ' + m[1];
@@ -42,21 +42,21 @@
     if (/audit_watch/i.test(key)) return '統計追蹤清單';
     if (/^afk[-_]/i.test(key)) return '外掛設定';
     return '';
-  }
+  }finally{__P.x(__pi)}}
 
   // 判斷這個值在 localStorage 裡是哪種形態:
   //   lz    = 'LZ1:' 前綴 → 已壓縮(正常,體積小)
   //   raw   = 'SIG1:' 前綴 → 簽章存檔但「未壓縮」(異常:核心存完後應由背景 Worker 壓成 LZ1,
   //           若卡在這代表壓縮沒生效,體積比壓縮版大 ~10 倍 → 診斷爆滿的關鍵訊號)
   //   plain = 其餘明文(多為小設定/戰鬥暫存,本來就不壓,不算異常)
-  function classifyForm(v) {
+  function classifyForm(v) {var __pi=__P.e(4201);try{
     if (!v) return 'empty';
     if (v.slice(0, 4) === 'LZ1:') return 'lz';
     if (v.slice(0, 5) === 'SIG1:') return 'raw';
     return 'plain';
-  }
+  }finally{__P.x(__pi)}}
 
-  function collect() {
+  function collect() {var __pi=__P.e(4202);try{
     var rows = [], total = 0, rawChars = 0;
     for (var k in localStorage) {
       if (!Object.prototype.hasOwnProperty.call(localStorage, k)) continue;
@@ -70,11 +70,11 @@
     }
     rows.sort(function (a, b) { return b.chars - a.chars; });
     return { rows: rows, total: total, rawChars: rawChars };
-  }
+  }finally{__P.x(__pi)}}
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function esc(s) {var __pi=__P.e(4204);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4203);try{ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
-  function renderBody() {
+  function renderBody() {var __pi=__P.e(4206);try{
     var data = collect();
     var maxChars = data.rows.length ? data.rows[0].chars : 1;
     var pctCap = (data.total / CAP_CHARS * 100);
@@ -104,7 +104,7 @@
       html += '<div class="m-stg-empty">localStorage 目前是空的（沒有任何存檔）。</div>';
     } else {
       html += '<div class="m-stg-list">';
-      data.rows.forEach(function (r) {
+      data.rows.forEach(function (r) {var __pi=__P.e(4205);try{
         var lbl = friendlyLabel(r.key);
         var share = r.chars / data.total * 100;
         var barW = r.chars / maxChars * 100;
@@ -118,27 +118,27 @@
           '<div class="m-stg-bar"><div class="m-stg-bar-fill" style="width:' + barW.toFixed(1) + '%"></div></div>' +
           '<div class="m-stg-share">' + share.toFixed(1) + '% of 已用</div>' +
         '</div>';
-      });
+      }finally{__P.x(__pi)}});
       html += '</div>';
     }
     html += '<div class="m-stg-foot">純檢查、不會更動任何資料。存檔由原作者管理,本頁只是讓你看用量。</div>';
     return html;
-  }
+  }finally{__P.x(__pi)}}
 
   // 把目前用量整理成純文字(給玩家一鍵複製、貼給作者回報)
-  function buildReportText(data) {
+  function buildReportText(data) {var __pi=__P.e(4208);try{
     var lines = [];
     lines.push('存檔空間用量  總計 ' + fmtKB(data.total) + '（' + (data.total / CAP_CHARS * 100).toFixed(1) + '% of ~5MB）'
       + (data.rawChars > 0 ? '  未壓縮 ' + fmtKB(data.rawChars) : ''));
     lines.push('----');
-    data.rows.forEach(function (r) {
+    data.rows.forEach(function (r) {var __pi=__P.e(4207);try{
       var tag = FORM_BADGE[r.form] || r.form || '?';
       var lbl = friendlyLabel(r.key);
       lines.push('[' + tag + '] ' + fmtKB(r.chars) + '  ' + r.key + (lbl ? '  (' + lbl + ')' : ''));
-    });
+    }finally{__P.x(__pi)}});
     return lines.join('\n');
-  }
-  function _copyFallback(text) {
+  }finally{__P.x(__pi)}}
+  function _copyFallback(text) {var __pi=__P.e(4209);try{
     try {
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -146,37 +146,37 @@
       document.execCommand('copy'); ta.remove();
       return true;
     } catch (e) { return false; }
-  }
-  function copyReport() {
+  }finally{__P.x(__pi)}}
+  function copyReport() {var __pi=__P.e(4212);try{
     var text = buildReportText(collect());
     var btn = document.getElementById('m-stg-copy');
-    var flash = function (msg) { if (btn) { btn.textContent = msg; setTimeout(function () { btn.textContent = '📋 複製完整清單'; }, 1600); } };
+    var flash = function (msg) {var __pi=__P.e(4210);try{ if (btn) { btn.textContent = msg; setTimeout(function () { btn.textContent = '📋 複製完整清單'; }, 1600); } }finally{__P.x(__pi)}};
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { flash('✓ 已複製'); },
-        function () { flash(_copyFallback(text) ? '✓ 已複製' : '複製失敗,請手動選取'); });
+        function () {var __pi=__P.e(4211);try{ flash(_copyFallback(text) ? '✓ 已複製' : '複製失敗,請手動選取'); }finally{__P.x(__pi)}});
     } else {
       flash(_copyFallback(text) ? '✓ 已複製' : '複製失敗,請手動選取');
     }
-  }
+  }finally{__P.x(__pi)}}
 
   var _layer = null;
-  function openModal() {
+  function openModal() {var __pi=__P.e(4213);try{
     var m = document.getElementById('m-stg-modal'); if (!m) return;
     if (_layer) return;   // 已開著就別再壓一層歷史(舊 _layer 會被覆寫成孤兒、永遠關不掉)
     document.getElementById('m-stg-body').innerHTML = renderBody();
     var cb = document.getElementById('m-stg-copy'); if (cb) cb.addEventListener('click', copyReport);
     m.classList.add('open');
     _layer = window.AFK_UI ? AFK_UI.openLayer(hideModal) : null;   // 手機返回鍵 / ESC 可關
-  }
-  function hideModal() { var m = document.getElementById('m-stg-modal'); if (m) m.classList.remove('open'); _layer = null; }   // 實際收起,不自行動歷史
-  function closeModal() { if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }   // 主動關(✕ / 點背景)
+  }finally{__P.x(__pi)}}
+  function hideModal() {var __pi=__P.e(4214);try{ var m = document.getElementById('m-stg-modal'); if (m) m.classList.remove('open'); _layer = null; }finally{__P.x(__pi)}}   // 實際收起,不自行動歷史
+  function closeModal() {var __pi=__P.e(4215);try{ if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }finally{__P.x(__pi)}}   // 主動關(✕ / 點背景)
 
   // 將來要加別的設定項,往這裡加一筆 { label, onClick } 即可
   var MENU_ITEMS = [
     { label: '🔍 檢查存檔大小', onClick: openModal }
   ];
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(4217);try{
     if (document.getElementById('m-stg-modal')) return;
     var modal = document.createElement('div');
     modal.id = 'm-stg-modal';
@@ -190,11 +190,11 @@
       '</div>';
     document.body.appendChild(modal);
     document.getElementById('m-stg-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    modal.addEventListener('click', function (e) {var __pi=__P.e(4216);try{ if (e.target === modal) closeModal(); }finally{__P.x(__pi)}});
     // ESC / 手機返回鍵改由 AFK_UI 共用管理器處理(openModal 時已 openLayer)
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(4218);try{
     if (document.getElementById('m-stg-style')) return;
     var s = document.createElement('style');
     s.id = 'm-stg-style';
@@ -246,9 +246,9 @@
       '.m-stg-foot{color:#64748b;font-size:12px;text-align:center;margin-top:14px;line-height:1.6;}'
     ].join('');
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4226);try{
     var menu = document.getElementById('main-menu');
     if (!menu) { console.warn('[AFK-storage] 找不到 #main-menu,設定鈕停用。'); return; }
     if (document.getElementById('afk-stg-wrap')) return;
@@ -269,37 +269,37 @@
 
     // 開選單時才重建項目:合併外掛註冊的(AFK_SETTINGS,如「安裝成免網路遊玩」)＋本檔內建項;
     //   外掛項在前、內建項在後;帶 visible() 的條件項(安裝裝好後即隱藏)於此時求值。
-    function renderMenu() {
+    function renderMenu() {var __pi=__P.e(4220);try{
       var ext = (window.AFK_SETTINGS && AFK_SETTINGS._items) || [];
       list.innerHTML = '';
-      ext.concat(MENU_ITEMS).forEach(function (it) {
+      ext.concat(MENU_ITEMS).forEach(function (it) {var __pi=__P.e(4219);try{
         if (it.visible && !it.visible()) return;
         var b = document.createElement('button');
         b.type = 'button';
         b.textContent = it.label;
         b.addEventListener('click', function () { closeMenu(); it.onClick(); });
         list.appendChild(b);
-      });
-    }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
     var menuLayer = null;
-    function dismissMenu() { menuLayer = null; list.classList.remove('open'); gear.classList.remove('on'); wrap.appendChild(list); }
-    function closeMenu() { if (menuLayer && window.AFK_UI) AFK_UI.closeLayer(menuLayer); else dismissMenu(); }
-    function openMenu() {
+    function dismissMenu() {var __pi=__P.e(4221);try{ menuLayer = null; list.classList.remove('open'); gear.classList.remove('on'); wrap.appendChild(list); }finally{__P.x(__pi)}}
+    function closeMenu() {var __pi=__P.e(4222);try{ if (menuLayer && window.AFK_UI) AFK_UI.closeLayer(menuLayer); else dismissMenu(); }finally{__P.x(__pi)}}
+    function openMenu() {var __pi=__P.e(4223);try{
       renderMenu();
       var closeButton = document.createElement('button'); closeButton.id = 'afk-stg-close'; closeButton.type = 'button'; closeButton.textContent = '關閉選單'; closeButton.addEventListener('click', closeMenu); list.appendChild(closeButton);
       // Escape the login artwork's clipping and transformed containing block.
       document.body.appendChild(list); list.classList.add('open'); gear.classList.add('on');
       if (window.AFK_UI && AFK_UI.openLayer) menuLayer = AFK_UI.openLayer(dismissMenu);
-    }
-    gear.addEventListener('click', function (e) {
+    }finally{__P.x(__pi)}}
+    gear.addEventListener('click', function (e) {var __pi=__P.e(4224);try{
       e.stopPropagation();
       if (list.classList.contains('open')) closeMenu(); else openMenu();
-    });
+    }finally{__P.x(__pi)}});
     // 點選單外面就收起來
-    document.addEventListener('click', function (e) { if (!wrap.contains(e.target) && !list.contains(e.target)) closeMenu(); });
+    document.addEventListener('click', function (e) {var __pi=__P.e(4225);try{ if (!wrap.contains(e.target) && !list.contains(e.target)) closeMenu(); }finally{__P.x(__pi)}});
 
     console.log('[AFK-storage] hooks OK — 首頁設定鈕(檢查存檔大小)已啟用。');
-  }
+  }finally{__P.x(__pi)}}
 
   ready(init);
-})();
+}finally{__P.x(__pi)}})();

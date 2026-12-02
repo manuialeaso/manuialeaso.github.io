@@ -1,56 +1,56 @@
-let _recomputingAlly = false;   // 🌟 v3.0.100 recompute 對象是否為傭兵（buildAlly/_allyLevelRecompute 設 true）：true→跳過「傭兵來源幻覺攻擊光環注入玩家」段（傭兵走 alliesTick 逐回合注入·勿於此重複）
-function mainPlayerHasEquippedEffect(flag) {
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());let _recomputingAlly = false;   // 🌟 v3.0.100 recompute 對象是否為傭兵（buildAlly/_allyLevelRecompute 設 true）：true→跳過「傭兵來源幻覺攻擊光環注入玩家」段（傭兵走 alliesTick 逐回合注入·勿於此重複）
+function mainPlayerHasEquippedEffect(flag) {var __pi=__P.e(221);try{
     if (!flag || typeof player === 'undefined' || !player || player._allyName || _recomputingAlly || !player.eq) return false;
     for (let slot in player.eq) {
         let item = player.eq[slot], def = item && DB.items[item.id];
         if (def && def[flag]) return true;
     }
     return false;
-}
-function critFurySpeedMultiplier(active, percent) {
+}finally{__P.x(__pi)}}
+function critFurySpeedMultiplier(active, percent) {var __pi=__P.e(222);try{
     return active ? (1 / (1 + ((percent || 30) / 100))) : 1;
-}
-function golemMarkMrPenalty(active, equipped) {
+}finally{__P.x(__pi)}}
+function golemMarkMrPenalty(active, equipped) {var __pi=__P.e(223);try{
     return active && equipped ? -100 : 0;
-}
-function spellbladeMeleeBonus(tier) {
+}finally{__P.x(__pi)}}
+function spellbladeMeleeBonus(tier) {var __pi=__P.e(224);try{
     let bonuses = { 1:1, 2:2, 3:3, 4:6, 5:9, 6:12, 7:15, 8:18, 9:21, 10:25 };
     return bonuses[Math.max(1, Math.min(10, tier || 1))] || 1;
-}
+}finally{__P.x(__pi)}}
 function spellbladeDurationTicks() {
     return 100;
 }
 function golemMarkDurationTicks() {
     return 30;
 }
-function spellbladeSkillElement(element) {
+function spellbladeSkillElement(element) {var __pi=__P.e(225);try{
     return element && element !== 'none' ? element : '';
-}
-function statArrayBonus(value) {
+}finally{__P.x(__pi)}}
+function statArrayBonus(value) {var __pi=__P.e(226);try{
     return Math.floor((value || 0) / 5);
-}
-function relicDrPerErBonus(er, divisor) {
+}finally{__P.x(__pi)}}
+function relicDrPerErBonus(er, divisor) {var __pi=__P.e(227);try{
     return Math.floor(Math.max(0, er) / divisor);
-}
-function antHelperPrecisionBonus(level) {
+}finally{__P.x(__pi)}}
+function antHelperPrecisionBonus(level) {var __pi=__P.e(228);try{
     return Math.min(20, Math.floor((level || 0) * 0.05));
-}
-function antHelperDestroyBonus(value) {
+}finally{__P.x(__pi)}}
+function antHelperDestroyBonus(value) {var __pi=__P.e(229);try{
     return Math.min(20, Math.floor((value || 0) * 0.05));
-}
-function antHelperEarthResistanceBonus(value) {
+}finally{__P.x(__pi)}}
+function antHelperEarthResistanceBonus(value) {var __pi=__P.e(230);try{
     return Math.min(30, Math.floor(value || 0));
-}
-function antHelperGuardReductionPercent(magicResistance) {
+}finally{__P.x(__pi)}}
+function antHelperGuardReductionPercent(magicResistance) {var __pi=__P.e(231);try{
     return Math.min(20, Math.floor((magicResistance || 0) * 0.10));
-}
-function mercPermanentPotionFor(p,key) {
+}finally{__P.x(__pi)}}
+function mercPermanentPotionFor(p,key) {var __pi=__P.e(232);try{
     if(!p?._mercPermanentPotions)return false;
     if(key==='haste')return true;
     if(key==='brave')return ['knight','dragon','warrior','royal'].includes(p.cls);
     return (key==='elfcookie'&&p.cls==='elf')||(key==='cautious'&&p.cls==='mage');
-}
-function recomputeStats() {
+}finally{__P.x(__pi)}}
+function recomputeStats() {var __pi=__P.e(239);try{
     let p = player, d = p.d, b = p.base, a = p.alloc;
     if (typeof p.lv === 'number') p.lv = Math.max(1, Math.min((typeof window.__afkLvCap === 'function' ? window.__afkLvCap(p) : 100), Math.floor(p.lv) || 1));   /* 🔌 加掛版補丁:轉生等級上限 150 */   // 🛡️ 等級硬夾 [1,100]：即時中和「改 player.lv」的外掛，避免職業成長值被放大
 
@@ -149,7 +149,7 @@ function recomputeStats() {
     if (typeof equipCatComplete === 'function' && equipCatComplete('doll')) { d.str += 1; d.dex += 1; d.con += 1; d.int += 1; d.wis += 1; d.cha += 1; }
 
     // 🏺 v3.6.44 巨靈的三個願望（六維類願望）：掃裝備實體 gw 的 str1/dex1/int1/wis1/con1/cha1（非六維願望於防具迴圈套用·置於上限夾擠前）
-    if (p.eq) { for (let _gk in p.eq) { let _ge = p.eq[_gk]; if (_ge && _ge.gw && Array.isArray(_ge.gw)) _ge.gw.forEach(w => { if (w === 'str1') d.str += 1; else if (w === 'dex1') d.dex += 1; else if (w === 'int1') d.int += 1; else if (w === 'wis1') d.wis += 1; else if (w === 'con1') d.con += 1; else if (w === 'cha1') d.cha += 1; }); } }
+    if (p.eq) { for (let _gk in p.eq) { let _ge = p.eq[_gk]; if (_ge && _ge.gw && Array.isArray(_ge.gw)) _ge.gw.forEach(w => {var __pi=__P.e(233);try{ if (w === 'str1') d.str += 1; else if (w === 'dex1') d.dex += 1; else if (w === 'int1') d.int += 1; else if (w === 'wis1') d.wis += 1; else if (w === 'con1') d.con += 1; else if (w === 'cha1') d.cha += 1; }finally{__P.x(__pi)}}); } }
 
     // 🏺 遺物「百變的透明內衣」(highestAttrPlus)：目前最高的六維屬性 +1（並列最高皆 +1）。置於六維加總完、上限夾擠前→吃進衍生值(HP/近傷/命中等)。掃 p.eq(玩家或換身傭兵)。
     { let _hap = false; if (p.eq) { for (let _k in p.eq) { let _e = p.eq[_k]; if (_e) { let _hd = DB.items[_e.id]; if (_hd && _hd.highestAttrPlus) { _hap = Math.max(+_hap || 0, _hd.highestAttrPlus === true ? 1 : (Number(_hd.highestAttrPlus) || 1)); }   /* 🔌 加掛版補丁:強化遺物分級 */ } } }
@@ -265,13 +265,13 @@ function recomputeStats() {
     d.hpRegenMax = getConHpRegenMax(d.con);
 
     // MP消耗（技能實際消耗 = ceil(原始 x (1 - MP消耗減少)) ）
-    d.getMpCost = function(baseMp, tier) {
+    d.getMpCost = function(baseMp, tier) {var __pi=__P.e(234);try{
         let c = Math.max(1, Math.ceil(baseMp * (1 - d.mpReduce / 100)));
         if (p._setApprentice5 && p.mp < p.mmp * 0.3) c = Math.max(1, Math.ceil(c / 2));   // 🔮 學徒 5/5：MP 低於最大值 30% 時，所有技能耗魔減半
         if (d.fullHpMpHalf) { let _hpNow = (p.curHp != null) ? p.curHp : p.hp; if (_hpNow >= (p.mhp || 1)) c = Math.max(1, Math.ceil(c / 2)); }   // 🏺 v3.1.80 巫師的黑暗魔導書：滿血時技能消耗 MP 減半（玩家 p.hp／傭兵 p.curHp·recompute 共用）
         if ((typeof _afkM === 'function' ? _afkM(p, 'i_mana') : p.mastery === 'i_mana')) c *= 2;   // 🔮 魔力精通：所有技能MP消耗加倍（與 MP 上限加倍配套）
         return c;
-    };
+    }finally{__P.x(__pi)}};
 
     // HP / MP（職業等級1基礎 + (等級-1) x (職業加成 + 屬性加成)，依最終 CON / WIS）
     let hpBase   = p.cls === 'knight' ? 16 : (p.cls === 'elf' ? 15 : (p.cls === 'dark' ? 12 : (p.cls === 'illusion' ? 14 : (p.cls === 'dragon' ? 16 : (p.cls === 'warrior' ? 16 : (p.cls === 'royal' ? 14 : 12))))));
@@ -411,13 +411,13 @@ d.mr += (baseMr + bonusMr);
         if(!_recomputingAlly && !p._allyName && ed.bossEncounterPct) d.bossEncounterPct = Math.max(d.bossEncounterPct, ed.bossEncounterPct);   // 頭目遭遇率只計主操作玩家裝備
         if(ed.corrosiveJellySkin) d.corrosiveJellySkin = true;
         if(ed.charmOnHit) d.charmOnHit = true;
-        if(e.gw && Array.isArray(e.gw)) e.gw.forEach(w => {   // 🏺 v3.6.44 巨靈的三個願望（非六維願望·六維於 Phase 1 區塊套用）
+        if(e.gw && Array.isArray(e.gw)) e.gw.forEach(w => {var __pi=__P.e(235);try{   // 🏺 v3.6.44 巨靈的三個願望（非六維願望·六維於 Phase 1 區塊套用）
             if (w === 'hp60') p.mhp += 60; else if (w === 'mp30') p.mmp += 30;
             else if (w === 'md3') d.meleeDmg += 3; else if (w === 'rd3') d.rangedDmg += 3;
             else if (w === 'mdmg2') d.magicDmg += 2; else if (w === 'sp6') d.extraMp += 6;
             else if (w === 'hpr10') d.hpR += 10; else if (w === 'mpr5') d.mpR += 5;
             else if (w === 'dr3') d.dr += 3; else if (w === 'ac3') d.ac -= 3; else if (w === 'mr6') d.mr += 6;
-        });
+        }finally{__P.x(__pi)}});
         if(ed.poisonHealMult) d.poisonHealMult = Math.max(d.poisonHealMult, ed.poisonHealMult);   // 🏺 遺物 毒液化身：毒性 DoT 轉治癒倍率（取最高·不疊加）
         if(ed.dotCrit) d.dotCrit = true;                       // 🏺 v3.1.80 永不終止的夢魘：持續傷害可爆擊（js/06 _teamDotCrit）
         if(ed.dmgReflect) d.dmgReflect = Math.max(d.dmgReflect, ed.dmgReflect);   // 🏺 v3.1.80 魅魔女皇的誘惑：受一般攻擊 N% 反射＋免疫（取最高·不疊加）
@@ -445,10 +445,10 @@ d.mr += (baseMr + bonusMr);
         // 🔧 架構#4：移除 ed.skAdd 死碼 —— 全資料庫無任何物品使用此欄位，且其語意（永久寫入 player.skills、
         // 卸裝不回收）與 grantSkills（每次重算先回收、卸裝即消失）矛盾，留著只會誘發未來的 bug。授予技能一律走 grantSkills。
         if (ed.grantSkills) {
-            ed.grantSkills.forEach(sk => {
+            ed.grantSkills.forEach(sk => {var __pi=__P.e(236);try{
                 if (!player.grantedSkills.includes(sk)) player.grantedSkills.push(sk);
                 if (!player.skills.includes(sk)) player.skills.push(sk);
-            });
+            }finally{__P.x(__pi)}});
         }
     
         // ===== 妖精專屬裝備隱藏效果 =====
@@ -464,15 +464,15 @@ d.mr += (baseMr + bonusMr);
     
     // 騎士／王族／戰士：背包中持有的魔法頭盔也授予技能（擁有即可、不需裝備；背包與裝備都沒有對應頭盔時技能才會消失）
     if (p.cls === 'knight' || p.cls === 'royal' || p.cls === 'warrior') {
-        (p.inv || []).forEach(it => {
+        (p.inv || []).forEach(it => {var __pi=__P.e(238);try{
             let _gd = DB.items[it.id];
             if (_gd && _gd.grantSkills && !_gd.grantSkillsEquipOnly) {
-                _gd.grantSkills.forEach(sk => {
+                _gd.grantSkills.forEach(sk => {var __pi=__P.e(237);try{
                     if (!player.grantedSkills.includes(sk)) player.grantedSkills.push(sk);
                     if (!player.skills.includes(sk)) player.skills.push(sk);
-                });
+                }finally{__P.x(__pi)}});
             }
-        });
+        }finally{__P.x(__pi)}});
     }
     // ⚠️ 套裝效果唯一真相在此；DB.sets(js/00) 僅供 initSetTags 反向標記、不承載數值
     if (typeof window.__afkSetBoost === 'function') { try { window.__afkSetBoost(p, setCheck); } catch (e) {} }   /* 🔌 加掛版補丁:至高的支配套裝特效 */
@@ -813,35 +813,35 @@ d.mr += (baseMr + bonusMr);
     d.itemSp = Math.max(0, (d.extraMp || 0) - _rawIntSp);
     p.hp = Math.min(p.hp, p.mhp); /* relic-runtime:relic-stats-final */
     p.mp = Math.min(p.mp, p.mmp);
-}
+}finally{__P.x(__pi)}}
 
-function calcStats() {   // 🔧 架構#4：對外介面不變（重算 + UI 刷新）
+function calcStats() {var __pi=__P.e(240);try{   // 🔧 架構#4：對外介面不變（重算 + UI 刷新）
     recomputeStats();
     applyElfBorder();
     updateUI();
     applyDollCursor();   // 🪆 魔法娃娃：依 eq.doll 更新滑鼠游標（裝/卸/載入都會經過 calcStats）
-}
+}finally{__P.x(__pi)}}
 // 🪆 娃娃游標點擊熱點光點：在滑鼠座標(＝cursor hotspot 4,4，點擊實際發生處)顯示淡淡圓點光；顏色＝娃娃名稱顏色。
 let _dollGlow = null, _dollGlowColorCache = {};
-function _dollNameColor(cls) {   // Tailwind 文字色 class → 實際 rgb（快取；供 currentColor 用）
+function _dollNameColor(cls) {var __pi=__P.e(241);try{   // Tailwind 文字色 class → 實際 rgb（快取；供 currentColor 用）
     cls = cls || 'text-slate-200';
     if (_dollGlowColorCache[cls]) return _dollGlowColorCache[cls];
     let e = document.createElement('span'); e.className = cls; e.style.cssText = 'position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;';
     document.body.appendChild(e); let c = getComputedStyle(e).color || 'rgb(226,232,240)'; document.body.removeChild(e);
     _dollGlowColorCache[cls] = c; return c;
-}
-function _ensureDollGlow() {   // 單例：建立光點 div＋掛 mousemove/mouseleave（只掛一次）
+}finally{__P.x(__pi)}}
+function _ensureDollGlow() {var __pi=__P.e(244);try{   // 單例：建立光點 div＋掛 mousemove/mouseleave（只掛一次）
     if (_dollGlow || typeof document === 'undefined' || !document.body) return _dollGlow;
     _dollGlow = document.createElement('div'); _dollGlow.id = 'doll-cursor-glow'; _dollGlow.classList.add('offscreen');   // 起始隱藏，待首次移動才現身（不在 0,0 閃一下）
     document.body.appendChild(_dollGlow);
-    document.addEventListener('mousemove', function (ev) {
+    document.addEventListener('mousemove', function (ev) {var __pi=__P.e(242);try{
         if (!_dollGlow.classList.contains('active')) return;   // 未裝娃娃：零成本略過
         _dollGlow.style.left = ev.clientX + 'px'; _dollGlow.style.top = ev.clientY + 'px';
         if (_dollGlow.classList.contains('offscreen')) _dollGlow.classList.remove('offscreen');
-    }, { passive: true });
-    document.addEventListener('mouseleave', function () { if (_dollGlow) _dollGlow.classList.add('offscreen'); }, { passive: true });   // 滑鼠離開視窗：隱藏，避免光點卡在邊緣
+    }finally{__P.x(__pi)}}, { passive: true });
+    document.addEventListener('mouseleave', function () {var __pi=__P.e(243);try{ if (_dollGlow) _dollGlow.classList.add('offscreen'); }finally{__P.x(__pi)}}, { passive: true });   // 滑鼠離開視窗：隱藏，避免光點卡在邊緣
     return _dollGlow;
-}
+}finally{__P.x(__pi)}}
 // 🪆 魔法娃娃：裝備 slot:doll 時把滑鼠游標換成 assets/doll/<物品名稱>.png（可用 d.dollImg 自訂圖名）；未裝則回預設。游標圖需 ≤32×32 否則瀏覽器忽略→fallback auto
 // Known aliases use the same creature artwork; absent unique cursor art keeps the system pointer.
 const DOLL_CURSOR_ALIASES = Object.freeze({
@@ -860,7 +860,7 @@ const DOLL_CURSOR_ALIASES = Object.freeze({
   "騎士 帕克 魔法娃娃": null,
   "魔法娃娃：勝利的丹狄": null
 });
-function applyDollCursor() {
+function applyDollCursor() {var __pi=__P.e(245);try{
     if (typeof document === 'undefined' || !document.body) return;
     let e = player && player.eq && player.eq.doll;
     let ed = e ? DB.items[e.id] : null;
@@ -876,7 +876,7 @@ function applyDollCursor() {
         document.body.classList.remove('has-doll-cursor');  // 卸下娃娃：必須移除 class，否則全頁強制 inherit 'auto' 會失去手指提示
         if (_dollGlow) _dollGlow.classList.remove('active');   // 🪆 卸下娃娃：關閉光點
     }
-}
+}finally{__P.x(__pi)}}
 
 // ===== 變形卷軸：變身資料（依規格文件） =====
 // 欄位：md/mh=近距離傷害/命中, rd/rh=遠距離傷害/命中, ed/eh=額外傷害/命中,
@@ -1011,7 +1011,7 @@ const SHANNA_PROFILE_BY_AVATAR = {
     '男戰士':'warrior', '女戰士':'warrior'
 };
 const SHANNA_DAGGER_LONG_HITSTUN = new Set(['王子', '女騎士', '女妖精', '男法師', '男黑暗妖精', '女黑暗妖精']);
-function shannaSpeedForActor(p) {
+function shannaSpeedForActor(p) {var __pi=__P.e(246);try{
     let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '王子';
     let profile = SHANNA_APM_PROFILES[SHANNA_PROFILE_BY_AVATAR[av]] || SHANNA_APM_PROFILES.full;
     let wid = p && p.eq && p.eq.wpn ? p.eq.wpn.id : null;
@@ -1020,10 +1020,10 @@ function shannaSpeedForActor(p) {
     let apm = fam ? profile[fam] : null;
     let hitstun = apm == null ? null : ((fam === '匕首' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 4.2 : 3.3);
     return { avatar: av, family: fam, apm, hitstun };
-}
+}finally{__P.x(__pi)}}
 // 🧝 v3.5.21 真夏納逐武器 APM（用戶 CSV·全職業共用值·可用與否沿夏納 profile 形狀）
 const TRUE_SHANNA_APM = { '單手劍':124, '單手鈍器':107, '雙手鈍器':107, '弓':93, '十字弓':93, '單手矛':115, '雙手矛':115, '魔杖':124, '匕首':135, '雙手劍':107, '雙刀':124, '鋼爪':124, '奇古獸':124, '鎖鏈劍':111, '雙斧':124 };
-function trueShannaSpeedForActor(p) {
+function trueShannaSpeedForActor(p) {var __pi=__P.e(247);try{
     let av = (p && p.avatar) || ATK_AV_BY_CLS[(p && p.cls) || ''] || '王子';
     let allow = SHANNA_APM_PROFILES[SHANNA_PROFILE_BY_AVATAR[av]] || SHANNA_APM_PROFILES.full;   // 可用武器家族＝夏納同形狀（CSV 0 值欄位一致）·清單外（含武士刀/空手）不覆蓋→維持職業速度
     let wid = p && p.eq && p.eq.wpn ? p.eq.wpn.id : null;
@@ -1033,7 +1033,7 @@ function trueShannaSpeedForActor(p) {
     let hitstun = apm == null ? null : ((fam === '匕首' && SHANNA_DAGGER_LONG_HITSTUN.has(av)) ? 2.6 : 2.1);   // CSV 硬 0.21s·匕首長硬直職業 0.26s
     let wlk = (apm != null && fam === '單手劍') ? 15 : 16;   // CSV 走：單手劍 96/分→wlk15·其餘 90/分＝基準 16
     return { avatar: av, family: fam, apm, hitstun, wlk };
-}
+}finally{__P.x(__pi)}}
 
 // 遠距離變身白名單；POLY_TIERS 內其餘形態一律視為近距離變身。
 const RANGED_POLY_FORMS = new Set([
@@ -1041,16 +1041,16 @@ const RANGED_POLY_FORMS = new Set([
     "黑暗巡守", "銀光巡守", "黃金巡守", "白金巡守",
     "莉絲安"   // 🏹 v3.5.7 Lv80 遠距離變身
 ]);
-function hasRangedPolyWeapon() {
+function hasRangedPolyWeapon() {var __pi=__P.e(248);try{
     let w = player.eq && player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     return !!(w && (w.ranged || w.isBow));
-}
-function polyFormMatchesEquippedWeapon(form) {
+}finally{__P.x(__pi)}}
+function polyFormMatchesEquippedWeapon(form) {var __pi=__P.e(249);try{
     if (form && (form.keepClassAppearance || form.classMorph)) return true;   // 🧝 真夏納：職業式變身含遠近全武器動態→不受遠/近距類型閘限制
 
     return !!(form && RANGED_POLY_FORMS.has(form.n)) === hasRangedPolyWeapon();
-}
-function polyRandomCandidates() {
+}finally{__P.x(__pi)}}
+function polyRandomCandidates() {var __pi=__P.e(250);try{
     let lv = player.lv || 1;
     // 🎲 v3.5.6 隨機變身（無戒指）：抽「自身等級（含）以下·全部相符類型形態」（同變形控制戒指可選範圍·不再限當前等級帶或斷層只取最高等）。
     let pool = [];
@@ -1064,11 +1064,11 @@ function polyRandomCandidates() {
     for (const t of POLY_TIERS) for (const f of t.forms) if (polyFormMatchesEquippedWeapon(f)) matching.push(f);
     let firstLv = Math.min(...matching.map(f => f.lv));
     return matching.filter(f => f.lv === firstLv);
-}
+}finally{__P.x(__pi)}}
 
 // 玩家有效移動速度：未變身 wlk=16（90/分鐘）＝100%；回傳相對於基準 5 秒接敵／補怪時間的倍率。
 // 移動速度只依據主玩家；變身、加速、職業藥水、行走加速、移速技能與裝備移速共用此換算，供生成排程與資訊面板使用。
-function playerMoveDelayMultiplier() {
+function playerMoveDelayMultiplier() {var __pi=__P.e(251);try{
     let p = player || {};
     let buffs = p.buffs || {};
     let pfW = (p._setPoly && p._setPoly.wlk) ? p._setPoly.wlk
@@ -1086,21 +1086,21 @@ function playerMoveDelayMultiplier() {
     let equipPct = !p._allyName && !_recomputingAlly && p.d && p.d.moveSpeedPct ? Math.max(-95, p.d.moveSpeedPct) : 0;
     if (equipPct) mult *= 1 / (1 + equipPct / 100);            // 裝備移動速度
     return Math.max(0.001, mult);
-}
-function playerEffectiveMoveSpeedPct() {
+}finally{__P.x(__pi)}}
+function playerEffectiveMoveSpeedPct() {var __pi=__P.e(252);try{
     return Math.round(100 / playerMoveDelayMultiplier());
-}
+}finally{__P.x(__pi)}}
 
-function getPolyTier(lv) {
+function getPolyTier(lv) {var __pi=__P.e(253);try{
     for (const t of POLY_TIERS) if (lv >= t.min && lv <= t.max) return t;
     return POLY_TIERS[POLY_TIERS.length - 1];
-}
-function findPolyForm(name) {
+}finally{__P.x(__pi)}}
+function findPolyForm(name) {var __pi=__P.e(254);try{
     for (const t of POLY_TIERS) for (const f of t.forms) if (f.n === name) return { form: f, color: t.color };
     for (const f of CONTROL_ONLY_POLY_FORMS) if (f.n === name) return { form: f, color: f.c || "text-yellow-400" };
     return null;
-}
-function makePolyState(form, color) { return Object.assign({ c: color }, form); }
+}finally{__P.x(__pi)}}
+function makePolyState(form, color) {var __pi=__P.e(255);try{ return Object.assign({ c: color }, form); }finally{__P.x(__pi)}}
 // 🗼 套裝專屬變身（不進入隨機變形池）：死亡騎士套裝→真‧死亡騎士、克特套裝→真‧克特、惡魔套裝→惡魔
 // 🗼 v3.0.28 套裝變身改「速度覆蓋＋保留傷害加成」：套用對應速度型變身的速度（atk/wlk/cast/stun），並保留原本傷害/命中提升（ed/eh/rd/rh/mgd 等）。舊 spd% 由速度覆蓋取代故移除。
 const SET_POLY_FORMS = {
@@ -1114,21 +1114,21 @@ const DANTES_POLY_FORM = { n: "真死亡騎士 冥皇丹特斯", lv: 99, apm: { 
 
 // 是否持有「變形控制戒指」(acc_117)
 // 🔧 改為「背包攜帶即可觸發」：裝備中或背包內任一處有戒指都算持有，不需佔用戒指欄位
-function hasPolyRing() {
+function hasPolyRing() {var __pi=__P.e(256);try{
     // 🐾 v3.2.17 浣熊的變身葉（relic_raccoon_leaf·頭盔遺物）：「需裝備」才可選擇變身（不同於戒指的攜帶即可）
     let _leaf = false; try { for (let k in player.eq) { let e = player.eq[k]; if (e && equipmentBaseId(e) === 'relic_raccoon_leaf') { _leaf = true; break; } } } catch (e) {}
     return _leaf
         || [player.eq.ring1, player.eq.ring2, player.eq.ring3, player.eq.ring4].some(e => e && e.id === 'acc_117')
         || (player.inv && player.inv.some(i => i && i.id === 'acc_117' && (i.cnt || 0) > 0));
-}
+}finally{__P.x(__pi)}}
 // 是否持有傳送控制戒指 (acc_116)
 // 🔧 改為「背包攜帶即可觸發」：裝備中或背包內任一處有戒指都算持有，不需佔用戒指欄位
-function hasTeleportRing() {
+function hasTeleportRing() {var __pi=__P.e(257);try{
     return [player.eq.ring1, player.eq.ring2, player.eq.ring3, player.eq.ring4].some(e => e && e.id === 'acc_116')
         || (player.inv && player.inv.some(i => i && i.id === 'acc_116' && (i.cnt || 0) > 0));
-}
+}finally{__P.x(__pi)}}
 // 傳送：清空當前怪物並重置生怪排程；forceBoss=true 時讓下一次生怪必定為 BOSS
-function doTeleport(forceBoss, alreadyMoved = false) {
+function doTeleport(forceBoss, alreadyMoved = false) {var __pi=__P.e(258);try{
     if (typeof npcClanOnLeaveBattleArea === 'function') npcClanOnLeaveBattleArea();
     if (typeof giltasKeepOnLeave === 'function') giltasKeepOnLeave();   // 🌑 v3.4.16 受詛咒聖地內瞬移＝清空重生怪物（吉爾塔斯消失重生）→ 視同離開戰鬥·先做 HP 保留判定（消耗完整的召喚球＋提示·helper 自帶地圖 gate）
     if (typeof playTeleportFx === 'function') { try { playTeleportFx(); } catch (e) {} }   // 🌀 v3.0.102 傳送術特效＋玩家 sprite 暫隱（傳送術技能/手動+自動瞬移卷軸皆經此）
@@ -1139,14 +1139,14 @@ function doTeleport(forceBoss, alreadyMoved = false) {
     mapState.suppressSiegeBoss = !forceBoss;   // 無戒指傳送：必不出現城門/守護塔；持戒指：forceBoss 必定出現
     if(!alreadyMoved)window.GiranCombat?.field?.relocate();
     renderMobs();
-}
+}finally{__P.x(__pi)}}
 
 // 隱藏狩獵區可由母地圖的入口或手動施放傳送術進入。
 const HIDDEN_AREA_PARENT = { zone_37: 'hidden_lab_nolife', zone_38: 'hidden_lab_darkmagic', zone_39: 'hidden_seal_spirit', zone_40: 'hidden_seal_monster', zone_41: 'hidden_seal_demon', zone_33: 'hidden_antqueen' };
 const HIDDEN_AREA_NAMES = { hidden_lab_nolife: '無生物研究室', hidden_lab_darkmagic: '黑魔法研究室', hidden_seal_spirit: '惡靈封印室', hidden_seal_monster: '魔物封印室', hidden_seal_demon: '惡魔封印室', hidden_antqueen: '巨蟻女皇棲息地' };
 const HIDDEN_AREA_BG = { hidden_lab_nolife: '象牙塔4樓', hidden_lab_darkmagic: '象牙塔5樓', hidden_seal_spirit: '象牙塔6樓', hidden_seal_monster: '象牙塔7樓', hidden_seal_demon: '象牙塔8樓', hidden_antqueen: '螞蟻洞穴2樓' };   // 🏛️ 隱藏區域背景＝對應母地圖樓層同名圖；⚠️ v3.5.90 平面 assets/area/<樓層>.jpg 探測已移除（該目錄只剩 1920x1080 子夾）→ 現行走 AREA_1920 同名判定，這 6 個樓層名皆在表內；新增樓層背景須一併加進 AREA_1920 否則退回 SPECIAL_AREA_BG
-function isHiddenArea(m) { return !!(m && HIDDEN_AREA_NAMES[m]); }
-function enterHiddenArea(hiddenId) {
+function isHiddenArea(m) {var __pi=__P.e(259);try{ return !!(m && HIDDEN_AREA_NAMES[m]); }finally{__P.x(__pi)}}
+function enterHiddenArea(hiddenId) {var __pi=__P.e(260);try{
     if (typeof playTeleportFx === 'function') { try { playTeleportFx(); } catch (e) {} }   // 🌀 v3.0.102 隱藏區域傳送亦播傳送術特效＋玩家 sprite 暫隱
     let sel = document.getElementById('map-select');
     if (sel && !Array.from(sel.options).some(o => o.value === hiddenId)) {   // 隱藏地圖不在選單→臨時補一個 option 供 changeMap 讀值
@@ -1155,9 +1155,9 @@ function enterHiddenArea(hiddenId) {
     if (sel) sel.value = hiddenId;
     changeMap(true);   // force：繞過權限/鑰匙/受控限制；changeMap 讀 #map-select.value=hiddenId 進入並記入 lastBattleMap（供村莊「出發」一鍵返回）
     logCombat(`<span class="font-bold" style="color:#e879f9;text-shadow:0 0 8px #c026d3;">空間的裂隙在你眼前展開，你踏入了 ${HIDDEN_AREA_NAMES[hiddenId] || '隱藏狩獵區域'}。</span>`, 'magic');
-}
+}finally{__P.x(__pi)}}
 // 🌀 順移按鈕：v3.4.21 改為優先消耗 瞬間移動卷軸；沒有卷軸才判定手動施放傳送術（MP 足夠時）；皆無則提示
-function playerTeleport(scrollOnly = false) {
+function playerTeleport(scrollOnly = false) {var __pi=__P.e(261);try{
     let _it = player.inv.find(i => i.id === 'scroll_teleport' && i.cnt > 0)
         || player.inv.find(i => DB.items[i.id]?.eff === 'teleport_scroll' && i.cnt > 0);
     if (_it) { state._manualTpUntil = (state.ticks || 0) + 50; useItem(_it.uid, false); return; }   // 🕒 手動瞬移後 5 秒內抑制自動瞬移/自動購買
@@ -1167,33 +1167,33 @@ function playerTeleport(scrollOnly = false) {
         if (player.mp >= player.d.getMpCost(_sk.mp, _sk.tier)) { state._manualTpUntil = (state.ticks || 0) + 50; manualCast('sk_teleport'); return; }   // 🕒 手動瞬移後 5 秒內抑制自動瞬移/自動購買
     }
     logSys('<span class="text-slate-400">你尚未學會傳送術，也沒有瞬間移動卷軸。</span>');
-}
+}finally{__P.x(__pi)}}
 
 // 隨機變身（套裝強制變身沿用同一函式：isDKSet→死亡騎士、isKurtSet→克特）
-function getPolyState(isDKSet=false, isKurtSet=false) {
+function getPolyState(isDKSet=false, isKurtSet=false) {var __pi=__P.e(262);try{
     if (isDKSet)   { let r = findPolyForm("死亡騎士"); return makePolyState(r.form, r.color); }
     if (isKurtSet) { let r = findPolyForm("克特");     return makePolyState(r.form, r.color); }
     let pool = polyRandomCandidates();
     let form = pool[Math.floor(Math.random() * pool.length)];
     let found = findPolyForm(form.n);
     return makePolyState(form, found ? found.color : getPolyTier(player.lv).color);
-}
+}finally{__P.x(__pi)}}
 
 // 依名稱取得指定變身（變形控制戒指鎖定用）
-function getPolyStateByName(name) {
+function getPolyStateByName(name) {var __pi=__P.e(263);try{
     let r = findPolyForm(name);
     if (!r) return getPolyState();
     return makePolyState(r.form, r.color);
-}
+}finally{__P.x(__pi)}}
 
-function applyPolyForce(stateObj) {
+function applyPolyForce(stateObj) {var __pi=__P.e(264);try{
     player.poly = stateObj;
     player.buffs.poly = 1800;
-}
+}finally{__P.x(__pi)}}
 
 // 將變身能力整理成統一格式（給選單顯示）：
 // 攻擊間隔／施法速度（取攻擊施法間隔）／受擊硬直／移動速度；wlk=16 視為基準 100%。
-function polyFormDesc(f) {
+function polyFormDesc(f) {var __pi=__P.e(265);try{
     let p = [];
     const fmtSec = v => Math.max(0, Number(v) || 0).toFixed(2);
     const movePct = (f.wlk != null && f.wlk > 0) ? Math.round(100 * 16 / f.wlk) : null;
@@ -1233,10 +1233,10 @@ function polyFormDesc(f) {
     if (f.mr)  p.push(`MR+${f.mr}`);
     if (f.spd) p.push(`攻速+${f.spd}%`);
     return p.join('・');
-}
+}finally{__P.x(__pi)}}
 
 // 變形控制戒指：手動使用時開啟「指定變身」選單
-function openPolySelect(uid) {
+function openPolySelect(uid) {var __pi=__P.e(266);try{
     let modal = document.getElementById('poly-modal');
     if (!modal) {
         modal = document.createElement('div');
@@ -1268,13 +1268,13 @@ function openPolySelect(uid) {
         '</button>'
     ).join('');
     modal.classList.remove('hidden');
-}
-function closePolyModal() {
+}finally{__P.x(__pi)}}
+function closePolyModal() {var __pi=__P.e(267);try{
     let m = document.getElementById('poly-modal');
     if (m) m.classList.add('hidden');
-}
+}finally{__P.x(__pi)}}
 // 玩家在選單中選定變身：套用、鎖定、消耗卷軸
-function confirmPolySelect(uid, name) {
+function confirmPolySelect(uid, name) {var __pi=__P.e(268);try{
     let item = player.inv.find(i => i.uid === uid);
     if (!item) { closePolyModal(); return; }
     let found = findPolyForm(name);
@@ -1292,7 +1292,7 @@ function confirmPolySelect(uid, name) {
     closePolyModal();
     if (document.getElementById('item-modal').classList.contains('hidden') === false) closeModal();
     updateUI();
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🏛️ 底比斯·上鎖的歐西里斯寶箱：開啟（選擇數量，每個消耗 1 顆 龜裂之核，依機率獲得寶物；機率合計 100%＝每開 1 個必得 1 件） =====
 const OSIRIS_BOX_BASIC = [
@@ -1321,14 +1321,14 @@ const KUKULKAN_BOX_HIGH = [
     ['new_item_152', 8], ['new_item_155', 8], ['new_item_158', 8], ['new_item_161', 8]
 ];
 const BOX_LOOT_BY_ID = { item_osiris_box_basic: OSIRIS_BOX_BASIC, item_osiris_box_high: OSIRIS_BOX_HIGH, item_kukulkan_box_basic: KUKULKAN_BOX_BASIC, item_kukulkan_box_high: KUKULKAN_BOX_HIGH };
-function osirisBoxRoll(table) {
+function osirisBoxRoll(table) {var __pi=__P.e(269);try{
     let total = 0; for (let e of table) total += e[1];   // 總權重（一般情況=100）
     let r = lootRng('osiris') * total, acc = 0;   // 🎲 committed RNG（防 SL 重抽歐西里斯寶箱開到哪件）
     for (let e of table) { acc += e[1]; if (r < acc) return e[0]; }
     return table[table.length - 1][0];
-}
-function playerCoreCount() { return player.inv.filter(i => i.id === 'mat_crack_core').reduce((s, i) => s + (i.cnt || 0), 0); }
-function openOsirisBox(uid) {
+}finally{__P.x(__pi)}}
+function playerCoreCount() {var __pi=__P.e(270);try{ return player.inv.filter(i => i.id === 'mat_crack_core').reduce((s, i) => s + (i.cnt || 0), 0); }finally{__P.x(__pi)}}
+function openOsirisBox(uid) {var __pi=__P.e(271);try{
     let item = player.inv.find(i => i.uid === uid);
     if (!item) return;
     let d = DB.items[item.id]; if (!d) return;
@@ -1347,14 +1347,14 @@ function openOsirisBox(uid) {
         '</div>';
     modal.classList.remove('hidden');
     if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal();
-}
-function confirmOsirisBox(uid) {
+}finally{__P.x(__pi)}}
+function confirmOsirisBox(uid) {var __pi=__P.e(272);try{
     let inp = document.getElementById('osiris-box-qty');
     let n = Math.max(1, parseInt(inp && inp.value) || 1);
     doOpenOsirisBox(uid, n);
-}
-function closeOsirisBoxModal() { let m = document.getElementById('osiris-box-modal'); if (m) m.classList.add('hidden'); }
-function doOpenOsirisBox(uid, n) {
+}finally{__P.x(__pi)}}
+function closeOsirisBoxModal() {var __pi=__P.e(273);try{ let m = document.getElementById('osiris-box-modal'); if (m) m.classList.add('hidden'); }finally{__P.x(__pi)}}
+function doOpenOsirisBox(uid, n) {var __pi=__P.e(274);try{
     let item = player.inv.find(i => i.uid === uid);
     if (!item) { closeOsirisBoxModal(); return; }
     let d = DB.items[item.id];
@@ -1384,7 +1384,7 @@ function doOpenOsirisBox(uid, n) {
     }
     renderTabs(true); updateUI(); saveGame();
     closeOsirisBoxModal();
-}
+}finally{__P.x(__pi)}}
 
 // 主迴圈：依「真實經過的時間」補跑對應數量的邏輯 tick。
 // 這樣即使分頁切到背景被瀏覽器降速、或機器卡頓導致 setInterval 延遲，
@@ -1392,16 +1392,16 @@ function doOpenOsirisBox(uid, n) {
 
 // 11-30 Ping：次元裂縫在村莊裡 HP 會無故掉一截——重算時基礎層先用「還沒加完的最大 HP」把 HP 夾下去，外層加成後最大 HP 回升，HP 卻少了。
 //   所有外掛包裝都裝好之後，在最外層記下重算前的 HP／MP，重算後照最終上限還原（只防誤夾，不會補超過原本的量）。
-window.addEventListener('load', function () {
-    setTimeout(function () {
+window.addEventListener('load', function () {var __pi=__P.e(277);try{
+    setTimeout(function () {var __pi=__P.e(276);try{
         var inner = window.recomputeStats; if (typeof inner !== 'function' || inner.__hpKeep) return;
-        var outer = function () {
+        var outer = function () {var __pi=__P.e(275);try{
             var p = (typeof player !== 'undefined') ? player : null, hp0 = p ? p.hp : 0, mp0 = p ? p.mp : 0;
             var r = inner.apply(this, arguments);
             try { if (p && p === player && !p.dead) { if (hp0 > p.hp) p.hp = Math.min(hp0, p.mhp); if (mp0 > p.mp) p.mp = Math.min(mp0, p.mmp); } } catch (e) {}
             return r;
-        };
+        }finally{__P.x(__pi)}};
         outer.__hpKeep = true; window.recomputeStats = outer;
         try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
-    }, 0);
-});
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}});

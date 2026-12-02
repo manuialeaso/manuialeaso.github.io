@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-toggles.js — 外掛開關中樞（所有 afk-* 外掛的地基，必須「最先」載入）
  *
  * 融合版：正式功能、版型與操作修正統一啟用；玩家面板只保留介面微調及效能偏好。
@@ -13,7 +13,7 @@
  * 這支自己「不可被關」——它是逃生門。故意不包任何核心函式、不依賴任何其他外掛。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3098);try{
     var LS = 'afk_toggle_';
     var registry = [];   // {id,name,desc,group,def}
     var byId = {};       // id → registry 項目（enabled() 被多支外掛掛在每 tick/每擊殺的熱路徑上，不能線性掃）
@@ -40,17 +40,17 @@
         '資訊顯示': ['notip','killlog','nobanner'],
         '效能與省電': ['fpscap','lowend','autoreload','synccompress']   // 玩家 11-17：存檔即時壓縮開放勾選
     };
-    Object.keys(UI_SECTIONS).forEach(function (group) { UI_SECTIONS[group].forEach(function (id) { UI_GROUPS[id] = group; }); });
+    Object.keys(UI_SECTIONS).forEach(function (group) {var __pi=__P.e(3041);try{ UI_SECTIONS[group].forEach(function (id) { UI_GROUPS[id] = group; }); }finally{__P.x(__pi)}});
     // These legacy strips have been replaced by the unified HUD, status icon and hotbar.
     var RETIRED = { battlebuffs: 1, battlehud: 1, skillbar: 1, mapbar: 1, statusicon: 1 };
-    function adjustable(r) { return !!r && !!UI_GROUPS[r.id] && !r.locked; }
+    function adjustable(r) {var __pi=__P.e(3042);try{ return !!r && !!UI_GROUPS[r.id] && !r.locked; }finally{__P.x(__pi)}}
     // Preserve dependency aliases for integrated gameplay. There is no player-facing master off switch.
     // Default-off special rules retain their previous value; they are not silently enabled.
     var RIFT = 'riftpack', RIFT_GROUPS = { '遊戲內容': 1, '遊戲玩法': 1, '遊戲平衡': 1, '隱藏規則': 1, '劇情': 1, '成長': 1 };
 
     function find(id) { return byId[id] || null; }
     var memo = Object.create(null), memoOk = true;
-    function enabledRaw(id) {
+    function enabledRaw(id) {var __pi=__P.e(3043);try{
         var r = find(id), def = r ? r.def : true;
         if (r && r.locked || RETIRED[id]) return false;
         if (window.__afkTestAnyToggle) { var tv = lsCache[id]; if (tv == null) { try { tv = localStorage.getItem(LS + id); } catch (e) {} } if (tv === '0') return false; if (tv === '1') return !(r && r.parent && !api.enabled(r.parent)); }   // 測試環境：測試自己 set 過的開關以它為準（含併進夢域鏡、隱藏規則的那些）
@@ -63,7 +63,7 @@
         if (id in lsCache) v = lsCache[id];
         else { try { v = lsCache[id] = localStorage.getItem(LS + id); } catch (e) { memoOk = false; return def; } }
         return v === null ? def : v === '1';
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 次元封印（玩家 2026-10-30 18:45）：玩家自己改的外掛全部集中在面板最下面的「次元封印」分類 ──
     //   判準：開關第一次出現在 Ping 的提交（2026-10-20 起）。原本的分類（遊戲玩法、遊戲介面…）在次元封印底下當小標題保留。
@@ -86,7 +86,7 @@
 
     var api = {
         // 外掛自我登錄（重複 id 忽略）
-        register: function (spec) {
+        register: function (spec) {var __pi=__P.e(3044);try{
             if (!spec || !spec.id || find(spec.id)) return;
             var entry = {
                 id: spec.id,
@@ -103,19 +103,19 @@
             if (!entry.merged && entry.id !== RIFT && entry.def && !entry.locked && RIFT_GROUPS[entry.group]) { MERGED[entry.id] = RIFT; entry.merged = RIFT; }
             registry.push(entry); memo = Object.create(null);
             byId[entry.id] = entry;
-        },
+        }finally{__P.x(__pi)}},
         // 這支外掛現在是否啟用（讀 localStorage，未設過→用預設；讀不到 localStorage→啟用）
         // 結果只取決於 registry／lsCache，三者變動的地方（register、set、恢復預設）都會清掉 memo；
         // 讀 localStorage 失敗的那次不記（下次照舊再讀）。戰鬥中每 tick 會被問上千次。
-        enabled: function (id) {
+        enabled: function (id) {var __pi=__P.e(3045);try{
             var m = memo[id];
             if (m !== undefined) return m;
             memoOk = true;
             var r = enabledRaw(id);
             if (memoOk) memo[id] = r;
             return r;
-        },
-        set: function (id, on) { if (!adjustable(find(id)) && !window.__afkTestAnyToggle) return false; memo = Object.create(null); try { localStorage.setItem(LS + id, on ? '1' : '0'); lsCache[id] = on ? '1' : '0'; return true; } catch (e) { return false; } },
+        }finally{__P.x(__pi)}},
+        set: function (id, on) {var __pi=__P.e(3046);try{ if (!adjustable(find(id)) && !window.__afkTestAnyToggle) return false; memo = Object.create(null); try { localStorage.setItem(LS + id, on ? '1' : '0'); lsCache[id] = on ? '1' : '0'; return true; } catch (e) { return false; } }finally{__P.x(__pi)}},
 
         list: function () { return registry.slice(); },
         options: function () { return registry.filter(adjustable); },
@@ -129,7 +129,7 @@
     //   原本放在 afk-classic 的總閘只擋得到「進場後才問」的少數幾支。所以改成：
     //   這一頁用哪種模式開機記在 sessionStorage；按「進入遊戲」時先看角色存檔，模式不同就先重新整理成
     //   對的模式再自動進角色（角色還沒載入，離線時間不會被吃掉）。經典開機時，下面這些分組的外掛一開始就不載入。
-    (function () {
+    (function () {var __pi=__P.e(3058);try{
         var BOOT = 'afk_classic_boot', RES = 'afk_classic_resume';
         var boot = false;
         try { boot = sessionStorage.getItem(BOOT) === '1'; } catch (e) {}
@@ -140,11 +140,11 @@
          // 自由走動的核心腳本直接用到這兩支的資料（龍之工坊的蔑視水晶、席琳裝備容量），不載入會讓地圖畫不出來。
          // 它們的玩法本身要進席琳的世界才會出現，經典角色進不去。
          'dreamhell sherinedream').split(' ').forEach(function (k) { KEEP[k] = 1; });
-        var curP = function () { try { return (typeof player !== 'undefined' && player && player.cls) ? player : null; } catch (e) { return null; } };
-        var isClassic = function () { var p = curP(); return p ? !!p.classicMode : boot; };
+        var curP = function () {var __pi=__P.e(3047);try{ try { return (typeof player !== 'undefined' && player && player.cls) ? player : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+        var isClassic = function () {var __pi=__P.e(3048);try{ var p = curP(); return p ? !!p.classicMode : boot; }finally{__P.x(__pi)}};
         var oEnabled = api.enabled;
         var inner = 0;   // 併入夢域鏡開關的外掛，原本的 enabled 會再問一次 riftpack：那一層不擋，只看最外層的 id
-        api.enabled = function (id) {
+        api.enabled = function (id) {var __pi=__P.e(3049);try{
             if (inner) return oEnabled(id);
             var r;
             inner++; try { r = oEnabled(id); } finally { inner--; }
@@ -152,12 +152,12 @@
             var e = byId[id];
             if (!e || !GATE[e.group]) return r;
             return isClassic() ? false : r;
-        };
+        }finally{__P.x(__pi)}};
         api.classicBoot = function () { return boot; };
-        api.classicGated = function (id) { var e = byId[id]; return !!(e && GATE[e.group] && !KEEP[id]); };
+        api.classicGated = function (id) {var __pi=__P.e(3050);try{ var e = byId[id]; return !!(e && GATE[e.group] && !KEEP[id]); }finally{__P.x(__pi)}};
 
         var switching = false;
-        var cover = function (c) {
+        var cover = function (c) {var __pi=__P.e(3051);try{
             try {
                 if (document.getElementById('afk-classic-cover')) return;
                 var d = document.createElement('div'); d.id = 'afk-classic-cover';
@@ -166,46 +166,46 @@
                 (document.body || document.documentElement).appendChild(d);
                 setTimeout(function () { try { d.remove(); } catch (e) {} }, 20000);
             } catch (e) {}
-        };
+        }finally{__P.x(__pi)}};
         // 2026-11-29 Ping：經典角色只能玩自由走動（index.html），在舊版次元頁進經典角色就換頁過去
         var page = document.documentElement.dataset.playMode || '';
         var wrongPage = function (c) { return false; };   // 11-30 Ping：經典角色不再強制自由走動，兩種模式都能玩
-        var relaunch = function (slot, c) {
+        var relaunch = function (slot, c) {var __pi=__P.e(3053);try{
             if (switching) return; switching = true;
             try { sessionStorage.setItem(BOOT, c ? '1' : '0'); sessionStorage.setItem(RES, JSON.stringify({ slot: slot, at: Date.now(), c: c })); } catch (e) { switching = false; return false; }
             cover(c);
-            setTimeout(function () {
+            setTimeout(function () {var __pi=__P.e(3052);try{
                 if (wrongPage(c)) {
                     var u = new URL('index.html', location.href);
                     u.search = location.search; u.searchParams.delete('selectCharacter');
                     location.assign(u.href);
                 } else location.reload();
-            }, 50);
+            }finally{__P.x(__pi)}}, 50);
             return true;
-        };
+        }finally{__P.x(__pi)}};
         api.classicRelaunch = relaunch;
 
         // 按「進入遊戲」／手機換角／自動重整回角色：都走 loadGame → 先看存檔是不是經典
         if (typeof window.loadGame === 'function') {
             var oLoad = window.loadGame;
-            window.loadGame = function () {
+            window.loadGame = function () {var __pi=__P.e(3054);try{
                 try {
                     var slot = (typeof currentSlot !== 'undefined') ? currentSlot : null;
                     var sp = (slot && typeof _roleReadSavePlayer === 'function') ? _roleReadSavePlayer(slot) : null;
                     if (sp && (!!sp.classicMode !== boot || wrongPage(!!sp.classicMode)) && relaunch(slot, !!sp.classicMode)) return;
                 } catch (e) {}
                 return oLoad.apply(this, arguments);
-            };
+            }finally{__P.x(__pi)}};
         }
         // 保險：新建的經典角色（沒經過 loadGame）或其他路徑進來的 → 存檔後切換
-        setInterval(function () {
+        setInterval(function () {var __pi=__P.e(3055);try{
             if (switching) return;
             var p = curP(); if (!p || (!!p.classicMode === boot && !wrongPage(!!p.classicMode))) return;
             var gs = document.getElementById('game-screen'); if (!gs || gs.classList.contains('hidden')) return;
             try { if (typeof state !== 'undefined' && state && state.ff) return; } catch (e) {}
             try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
             relaunch(typeof currentSlot !== 'undefined' ? currentSlot : null, !!p.classicMode);
-        }, 1500);
+        }finally{__P.x(__pi)}}, 1500);
 
         // 切換後：自動進回同一格角色
         var raw = null;
@@ -214,10 +214,10 @@
         if (info && info.slot && Date.now() - info.at < 3 * 60 * 1000) {
             if (document.body) cover(info.c); else document.addEventListener('DOMContentLoaded', function () { cover(info.c); });
             var tries = 0;
-            var enter = function () {
+            var enter = function () {var __pi=__P.e(3057);try{
                 tries++;
                 var ready = typeof slotSummary === 'function' && document.readyState === 'complete';
-                var drop = function () { var d = document.getElementById('afk-classic-cover'); if (d) d.remove(); };
+                var drop = function () {var __pi=__P.e(3056);try{ var d = document.getElementById('afk-classic-cover'); if (d) d.remove(); }finally{__P.x(__pi)}};
                 if (!ready) { if (tries < 60) setTimeout(enter, 500); else drop(); return; }
                 try {
                     if (!slotSummary(info.slot)) { drop(); return; }
@@ -225,10 +225,10 @@
                     window.loadGame();
                 } catch (e) { try { console.warn('[AFK-toggles] 經典切換後進入角色失敗：', e); } catch (e2) {} }
                 setTimeout(drop, 600);
-            };
+            }finally{__P.x(__pi)}};
             setTimeout(enter, 800);
         }
-    })();
+    }finally{__P.x(__pi)}})();
     // 核心原始函式的原始碼快照（這支最先載入，其他外掛還沒包過）：有外掛要從核心原始碼讀資料時用這份（afk-trackinfo 讀套裝門檻；2026-10-30 QA）
     try { window.__afkCoreSrc = { recomputeStats: typeof recomputeStats === 'function' ? String(recomputeStats) : '' }; } catch (e) {}
 
@@ -335,7 +335,7 @@
         { id: 'skin', name: '首頁外掛入口/資訊', desc: '整理首頁的外掛入口，並顯示原作者連結與最後同步原版的時間', group: '系統與其他' },
         // 2026-11-01：手機預設開（橫幅在手機上吃掉一大塊畫面）——沒設過開關的手機玩家第一次進來會跳確認視窗（要讀過那句話、打「了解」才藏，取消就維持顯示、不再問）；電腦照舊預設關
         { id: 'nobanner', name: '隱藏非官方版本橫幅', desc: '藏掉頂端那條「非官方轉載版本」橫幅，把畫面空間讓回來（手機預設開，第一次會先確認）', group: '系統與其他',
-          def: (function () { try { return !!((window.matchMedia && matchMedia('(pointer:coarse)').matches) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')); } catch (e) { return false; } })() },
+          def: (function () {var __pi=__P.e(3059);try{ try { return !!((window.matchMedia && matchMedia('(pointer:coarse)').matches) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')); } catch (e) { return false; } }finally{__P.x(__pi)}})() },
         { id: 'offline', name: '離線快速結算', desc: '關掉遊戲回來自動結算掛機收益', group: '遊戲玩法' },
         { id: 'traditional', name: '傳統模式(偽)', desc: '打到或做出來的裝備自帶隨機強化值（在選角卡右上角逐角色開關）', group: '遊戲玩法' },
         { id: 'dograce', name: '賽狗場', desc: '賭哪隻狗第一，押金幣或龍鑽、中了自動入袋（自動化分頁開啟）', group: '遊戲玩法' },
@@ -349,15 +349,15 @@
 
     // 開啟彈窗當下：實測非官方橫幅(#_orig_pbar)高度,直接寫進 overlay 的 padding-top,讓卡片一定落在橫幅下方。
     //   不依賴 afk-mobile 非同步量測的 --orig-bar-h(橫幅由 gameLoop 晚注入、量測靠每秒 interval,面板開太早會讀到 0 而被蓋)。
-    function bannerPadPx() {
+    function bannerPadPx() {var __pi=__P.e(3060);try{
         try { var b = document.getElementById('_orig_pbar'); if (b) { var h = b.getBoundingClientRect().height; if (h > 0) return Math.ceil(h) + 14; } } catch (e) {}
         return 14;
-    }
-    function applyBannerPad(ov) { ov.style.paddingTop = bannerPadPx() + 'px'; }
+    }finally{__P.x(__pi)}}
+    function applyBannerPad(ov) {var __pi=__P.e(3061);try{ ov.style.paddingTop = bannerPadPx() + 'px'; }finally{__P.x(__pi)}}
     api.applyBannerPad = applyBannerPad;   // 供其他外掛面板(傳統/省電…)共用
 
     // ── 開關面板 ─────────────────────────────────────────────
-    function openPanel() {
+    function openPanel() {var __pi=__P.e(3086);try{
         if (document.getElementById('afk-toggles-overlay')) return;
         var ov = document.createElement('div');
         ov.id = 'afk-toggles-overlay';
@@ -373,15 +373,15 @@
         var groups = {}, options = api.options();
         // 次元封印的分組鍵＝「次元封印｜原分類」，排在所有一般分類後面（面板最下面）
         var gkey = function (r) { return UI_GROUPS[r.id]; };
-        options.forEach(function (r) { if (!r.parent && !r.merged) (groups[gkey(r)] = groups[gkey(r)] || []).push(r); });
-        options.forEach(function (r) {   // 子選項緊接排在自己的父項後面（同一組內）
+        options.forEach(function (r) {var __pi=__P.e(3062);try{ if (!r.parent && !r.merged) (groups[gkey(r)] = groups[gkey(r)] || []).push(r); }finally{__P.x(__pi)}});
+        options.forEach(function (r) {var __pi=__P.e(3063);try{   // 子選項緊接排在自己的父項後面（同一組內）
             if (!r.parent || r.merged) return;
             var pr = find(r.parent), g = groups[pr ? gkey(pr) : gkey(r)];
             if (!g) { (groups[gkey(r)] = groups[gkey(r)] || []).push(r); return; }
             var at = -1;
             for (var i = 0; i < g.length; i++) if (g[i].id === r.parent) { at = i; break; }
             if (at < 0) g.push(r); else g.splice(at + 1, 0, r);
-        });
+        }finally{__P.x(__pi)}});
 
         var html = '<div style="padding:16px 18px;border-bottom:1px solid #293c35;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;">'
             + '<div><div style="font-size:17px;font-weight:700;">🎚️ 介面設定</div>'
@@ -401,15 +401,15 @@
         if (!options.length) {
             html += '<div style="color:#b2bdad;padding:14px;text-align:center;">目前沒有可調整的介面選項。</div>';
         } else {
-            var sealRank = function (g) { var i = SEAL_ORDER.indexOf(g.slice(SEAL_NAME.length + 1)); return i < 0 ? SEAL_ORDER.length : i; };
-            var gks = Object.keys(groups), plain = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '｜') !== 0; }),
-                sealed = gks.filter(function (g) { return g.indexOf(SEAL_NAME + '｜') === 0; }).sort(function (a, b) { return sealRank(a) - sealRank(b); });
-            plain.concat(sealed).forEach(function (g) {
+            var sealRank = function (g) {var __pi=__P.e(3064);try{ var i = SEAL_ORDER.indexOf(g.slice(SEAL_NAME.length + 1)); return i < 0 ? SEAL_ORDER.length : i; }finally{__P.x(__pi)}};
+            var gks = Object.keys(groups), plain = gks.filter(function (g) {var __pi=__P.e(3065);try{ return g.indexOf(SEAL_NAME + '｜') !== 0; }finally{__P.x(__pi)}}),
+                sealed = gks.filter(function (g) {var __pi=__P.e(3066);try{ return g.indexOf(SEAL_NAME + '｜') === 0; }finally{__P.x(__pi)}}).sort(function (a, b) { return sealRank(a) - sealRank(b); });
+            plain.concat(sealed).forEach(function (g) {var __pi=__P.e(3068);try{
                 var isSeal = g.indexOf(SEAL_NAME + '｜') === 0;
                 if (isSeal && g === sealed[0]) html += '<div data-tgseal="1" style="margin:22px 2px 4px;padding:9px 12px;border-radius:2px;background:linear-gradient(90deg,#3b0764,#1e1b4b);border:1px solid #7c3aed;color:#e9d5ff;font-weight:800;font-size:15px;letter-spacing:2px;">🔮 ' + esc(SEAL_NAME) + '</div>';
                 html += isSeal ? '<div data-tggroup="' + esc(g) + '" style="font-size:11px;color:#c4b5fd;font-weight:700;margin:10px 4px 5px 8px;">・' + esc(g.slice(SEAL_NAME.length + 1)) + '</div>'
                     : '<div data-tggroup="' + esc(g) + '" style="font-size:12px;color:#d9c68e;font-weight:700;margin:12px 4px 6px;">' + esc(g) + '</div>';
-                groups[g].forEach(function (r) {
+                groups[g].forEach(function (r) {var __pi=__P.e(3067);try{
                     var on = api.enabled(r.id);
                     html += '<label data-tgrow="' + esc(r.id) + '" data-tggrp="' + esc(g) + '" data-tgchanged="' + (isChanged(r) ? '1' : '0') + '"'
                         + ' style="display:flex;align-items:center;gap:12px;padding:9px 10px;border:1px solid #293c35;border-radius:2px;margin-bottom:6px;background:#10201f;' + (r.parent ? 'margin-left:22px;' : '')
@@ -421,8 +421,8 @@
                         + (r.desc ? '<span style="display:block;font-size:11px;color:#b2bdad;margin-top:2px;">' + esc(r.desc) + '</span>' : '')
                         + (r.locked ? '<span style="display:block;font-size:11px;color:#fbbf24;margin-top:2px;">' + esc(r.locked) + '</span>' : '')
                         + '</span></label>';
-                });
-            });
+                }finally{__P.x(__pi)}});
+            }finally{__P.x(__pi)}});
         }
         html += '</div>'
             + '<div id="afk-tg-note" style="display:none;padding:10px 16px;color:#fbbf24;font-size:13px;border-top:1px solid #293c35;flex:0 0 auto;">已變更，按下方「重新整理」套用。</div>'
@@ -435,110 +435,110 @@
         document.body.appendChild(ov);
 
         var layer = null, previousFocus = document.activeElement;
-        function dismiss() { layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus(); }
-        function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }
+        function dismiss() {var __pi=__P.e(3069);try{ layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus(); }finally{__P.x(__pi)}}
+        function close() {var __pi=__P.e(3070);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }finally{__P.x(__pi)}}
         // The in-game phone shell owns its own Back layer; the login dialog uses native navigation.
         if (!document.body.classList.contains('m-unified') && window.AFK_UI && AFK_UI.openLayer) layer = AFK_UI.openLayer(dismiss);
         ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
         card.querySelector('#afk-tg-close').addEventListener('click', close);
         var note = card.querySelector('#afk-tg-note');
-        card.querySelectorAll('input[data-tgid]').forEach(function (cb) {
-            cb.addEventListener('change', function () { api.set(cb.getAttribute('data-tgid'), cb.checked); note.style.display = 'block'; });
-        });
-        card.querySelector('#afk-tg-reset').addEventListener('click', function () {
-            options.forEach(function (r) { try { localStorage.removeItem(LS + r.id); } catch (e) {} });
+        card.querySelectorAll('input[data-tgid]').forEach(function (cb) {var __pi=__P.e(3072);try{
+            cb.addEventListener('change', function () {var __pi=__P.e(3071);try{ api.set(cb.getAttribute('data-tgid'), cb.checked); note.style.display = 'block'; }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+        card.querySelector('#afk-tg-reset').addEventListener('click', function () {var __pi=__P.e(3075);try{
+            options.forEach(function (r) {var __pi=__P.e(3073);try{ try { localStorage.removeItem(LS + r.id); } catch (e) {} }finally{__P.x(__pi)}});
             lsCache = {}; memo = Object.create(null);
-            card.querySelectorAll('input[data-tgid]').forEach(function (cb) { cb.checked = api.enabled(cb.getAttribute('data-tgid')); });
+            card.querySelectorAll('input[data-tgid]').forEach(function (cb) {var __pi=__P.e(3074);try{ cb.checked = api.enabled(cb.getAttribute('data-tgid')); }finally{__P.x(__pi)}});
             note.style.display = 'block';
-        });
-        card.querySelector('#afk-tg-reload').addEventListener('click', function () { try { location.reload(); } catch (e) { close(); } });
+        }finally{__P.x(__pi)}});
+        card.querySelector('#afk-tg-reload').addEventListener('click', function () {var __pi=__P.e(3076);try{ try { location.reload(); } catch (e) { close(); } }finally{__P.x(__pi)}});
 
         // ── 篩選：搜尋 ＋ 只看我改過的（兩者同時生效，共用同一支 applyFilter）──
         // 勾選當下不重算（剛按到的東西會在眼前消失）；只有按鈕切換／打字才重算。
         var onlyChanged = false, query = '', ocBtn = card.querySelector('#afk-tg-onlychanged');
         var searchBox = card.querySelector('#afk-tg-search'), emptyEl = card.querySelector('#afk-tg-empty');
 
-        function matchQuery(r) {   // 空白分隔＝全部都要中；名稱／說明／分類／id 都算
+        function matchQuery(r) {var __pi=__P.e(3077);try{   // 空白分隔＝全部都要中；名稱／說明／分類／id 都算
             if (!query) return true;
             var hay = ((r.name || '') + ' ' + (r.desc || '') + ' ' + (r.group || '') + ' ' + (r.seal ? SEAL_NAME : '') + ' ' + r.id).toLowerCase();
             var toks = query.split(/\s+/);
             for (var i = 0; i < toks.length; i++) if (toks[i] && hay.indexOf(toks[i]) < 0) return false;
             return true;
-        }
-        function applyFilter() {
+        }finally{__P.x(__pi)}}
+        function applyFilter() {var __pi=__P.e(3083);try{
             var vis = {};
-            options.forEach(function (r) { vis[r.id] = (!onlyChanged || isChanged(r)) && matchQuery(r); });
+            options.forEach(function (r) {var __pi=__P.e(3078);try{ vis[r.id] = (!onlyChanged || isChanged(r)) && matchQuery(r); }finally{__P.x(__pi)}});
             // 子選項被搜到 → 父項一起顯示：縮排那列孤零零掛著看不出是誰的子項，也看不出「父項關掉它就失效」。
             //   只在搜尋時做——「只看我改過的」原本就刻意只列改過的，不能被這條拉回沒改過的父項。
-            if (query && !onlyChanged) options.forEach(function (r) { if (r.parent && vis[r.id]) vis[r.parent] = true; });
+            if (query && !onlyChanged) options.forEach(function (r) {var __pi=__P.e(3079);try{ if (r.parent && vis[r.id]) vis[r.parent] = true; }finally{__P.x(__pi)}});
             var n = 0;
-            card.querySelectorAll('label[data-tgrow]').forEach(function (row) {
+            card.querySelectorAll('label[data-tgrow]').forEach(function (row) {var __pi=__P.e(3080);try{
                 var show = !!vis[row.getAttribute('data-tgrow')];
                 row.style.display = show ? 'flex' : 'none';   // ⚠ 不可設成 ''：那會把行內樣式的 display:flex 一起清掉，整列版面散開
                 if (show) n++;
-            });
-            card.querySelectorAll('[data-tggroup]').forEach(function (h) {   // 整組都被濾掉就連標題一起收
+            }finally{__P.x(__pi)}});
+            card.querySelectorAll('[data-tggroup]').forEach(function (h) {var __pi=__P.e(3082);try{   // 整組都被濾掉就連標題一起收
                 var g = h.getAttribute('data-tggroup');
                 var any = [].slice.call(card.querySelectorAll('label[data-tggrp="' + g.replace(/"/g, '\\"') + '"]'))
-                    .some(function (row) { return row.style.display !== 'none'; });
+                    .some(function (row) {var __pi=__P.e(3081);try{ return row.style.display !== 'none'; }finally{__P.x(__pi)}});
                 h.style.display = any ? '' : 'none';
-            });
+            }finally{__P.x(__pi)}});
             var sealHead = card.querySelector('[data-tgseal]');   // 次元封印底下全被濾掉 → 大標題一起收
             if (sealHead) sealHead.style.display = [].slice.call(card.querySelectorAll('[data-tggroup^="' + SEAL_NAME + '｜"]')).some(function (h) { return h.style.display !== 'none'; }) ? '' : 'none';
             if (emptyEl) {
                 emptyEl.textContent = query ? '找不到符合的介面設定。' : '目前全部都是預設值。';
                 emptyEl.style.display = (options.length && n === 0) ? '' : 'none';
             }
-        }
+        }finally{__P.x(__pi)}}
 
-        ocBtn.addEventListener('click', function () {
+        ocBtn.addEventListener('click', function () {var __pi=__P.e(3084);try{
             onlyChanged = !onlyChanged;
             ocBtn.textContent = onlyChanged ? '看全部（改過 ' + changedCount() + ' 項）' : '只看我改過的（' + changedCount() + '）';
             ocBtn.style.background = onlyChanged ? '#0e7490' : '#293c35';
             ocBtn.style.color = onlyChanged ? '#e0f2fe' : '#cbd5e1';
             applyFilter();
-        });
-        if (searchBox) searchBox.addEventListener('input', function () {
+        }finally{__P.x(__pi)}});
+        if (searchBox) searchBox.addEventListener('input', function () {var __pi=__P.e(3085);try{
             query = String(searchBox.value || '').trim().toLowerCase();
             applyFilter();
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
     // 「改過」＝存過設定而且跟預設不同。用存進去的值判斷、不是用 enabled()：
     //   子選項在父項關掉時 enabled() 一律是 false，拿它比就會把玩家沒碰過的東西也算成改過。
-    function isChanged(r) {
+    function isChanged(r) {var __pi=__P.e(3087);try{
         if (!adjustable(r)) return false;
         var v = null;
         try { v = localStorage.getItem(LS + r.id); } catch (e) { return false; }
         if (v === null) return false;
         return (v === '1') !== !!r.def;
-    }
-    function changedCount() {
+    }finally{__P.x(__pi)}}
+    function changedCount() {var __pi=__P.e(3088);try{
         var n = 0;
         registry.forEach(function (r) { if (isChanged(r)) n++; });
         return n;
-    }
+    }finally{__P.x(__pi)}}
 
-    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function esc(s) {var __pi=__P.e(3090);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(3089);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
     // ── 永遠可達的入口（逃生門）：左上角固定小按鈕（首頁 + 遊戲內都在；本按鈕不可被關）──
     //   🚨 位置不可只靠 --orig-bar-h：那個變數是 afk-mobile 設的，而 afk-mobile 是「可以被玩家關掉」的外掛
     //      → 關掉後變數留在 0，本按鈕就縮到橫幅底下完全點不到（逃生門失效＝玩家再也開不了開關面板）。
     //      本函式自己量一次橫幅當保底，並持續跟著橫幅高度變化調整。
-    function bannerBottom() {
+    function bannerBottom() {var __pi=__P.e(3091);try{
         try {
             var bar = document.getElementById('_orig_pbar');
             if (bar) { var h = bar.getBoundingClientRect().height; if (h > 0) return Math.ceil(h) + 6; }
         } catch (e) {}
         return 0;
-    }
-    function syncEntryTop() {
+    }finally{__P.x(__pi)}}
+    function syncEntryTop() {var __pi=__P.e(3092);try{
         var btn = document.getElementById('afk-toggles-entry'); if (!btn) return;
         var varPx = 0;
         try { varPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--orig-bar-h')) || 0; } catch (e) {}
         btn.style.top = (Math.max(varPx, bannerBottom()) + 6) + 'px';   // 取兩者較大者：誰量到都不會被蓋
-    }
-    function injectEntry() {
+    }finally{__P.x(__pi)}}
+    function injectEntry() {var __pi=__P.e(3094);try{
         if (document.getElementById('afk-toggles-entry')) return true;
         if (!document.body) return false;
         var btn = document.createElement('button');
@@ -548,21 +548,21 @@
         btn.title = '外掛開關';
         btn.style.cssText = 'position:fixed;left:6px;top:calc(var(--orig-bar-h,0px) + 6px);z-index:100001;background:rgba(15,23,42,.92);border:1px solid #64748b;color:#e2ddc9;border-radius:2px;padding:4px 9px;font-size:14px;font-weight:700;line-height:1.35;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5);';
         // 再點一次=關閉(toggle):面板開著就收掉,沒開才開。
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function () {var __pi=__P.e(3093);try{
             var ov = document.getElementById('afk-toggles-overlay');
             if (ov) { if (ov.parentNode) ov.parentNode.removeChild(ov); }
             else openPanel();
-        });
+        }finally{__P.x(__pi)}});
         document.body.appendChild(btn);
         return true;
-    }
+    }finally{__P.x(__pi)}}
     injectEntry();
     // 🏠 小百科／掉落查詢的獨立分頁（?view=…）也要藏：那裡頁首有自己的導覽列（首頁／小百科／掉落查詢），
     //    這顆固定按鈕的位置正好蓋住第一顆「🏠 首頁」讓人點不到（玩家回報）。獨立分頁只看 location.search，
     //    不碰任何外掛設的變數／class（逃生門不可依賴可被關掉的東西）；回到首頁就看得到這顆鈕，逃生門仍在。
-    function inStandaloneView() { try { return !!new URLSearchParams(location.search).get('view'); } catch (e) { return false; } }
+    function inStandaloneView() {var __pi=__P.e(3095);try{ try { return !!new URLSearchParams(location.search).get('view'); } catch (e) { return false; } }finally{__P.x(__pi)}}
     // 只在首頁顯示：進遊戲（#game-screen 顯示 / #main-menu 隱藏）就把左上角開關鈕藏起來。
-    function syncEntryVisibility() {
+    function syncEntryVisibility() {var __pi=__P.e(3096);try{
         var btn = document.getElementById('afk-toggles-entry');
         if (!btn) { injectEntry(); btn = document.getElementById('afk-toggles-entry'); if (!btn) return; }
         // 以「遊戲畫面是否顯示」為準（最可靠）：game-screen 沒隱藏＝在遊戲中→藏開關鈕；否則(首頁/選角/創角)顯示。
@@ -571,8 +571,8 @@
         var hide = inGame || inStandaloneView();
         btn.style.display = hide ? 'none' : '';
         if (!hide) syncEntryTop();   // 藏起來時不必量（11-11 效能：遊戲中每秒一次 getComputedStyle 會強制重算樣式）   // 橫幅由遊戲 loop 晚注入、高度也會變（換行）→ 每秒跟著校正一次
-    }
+    }finally{__P.x(__pi)}}
     syncEntryVisibility();
-    setInterval(function () { if (!document.hidden) syncEntryVisibility(); }, 1000);   // 背景分頁看不到畫面，量測/校正純浪費
+    setInterval(function () {var __pi=__P.e(3097);try{ if (!document.hidden) syncEntryVisibility(); }finally{__P.x(__pi)}}, 1000);   // 背景分頁看不到畫面，量測/校正純浪費
     try { console.log('[AFK-toggles] ready'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

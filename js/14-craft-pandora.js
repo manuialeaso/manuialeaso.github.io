@@ -1,4 +1,4 @@
-// ========== 製作系統核心邏輯 ==========
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ========== 製作系統核心邏輯 ==========
 
 // 1. 定義製作配方
 const CRAFT_RECIPES = {
@@ -429,7 +429,7 @@ const CRAFT_RECIPES = {
 };
 
 // 製作數量選擇器 + 製作按鈕（預設數量 1）
-function craftActionHtml(npcId, idx) {
+function craftActionHtml(npcId, idx) {var __pi=__P.e(1864);try{
     // 🔮 席琳製作：成品為 武器/頭盔/盔甲/手套/長靴/斗篷/腰帶 時，於「製作」旁多一顆按鈕
     //（消耗相同材料＋每件 1 個席琳結晶，成品必定附帶隨機席琳套裝效果；其餘詞綴機率照舊）
     let _r = CRAFT_RECIPES[npcId] && CRAFT_RECIPES[npcId][idx];
@@ -441,15 +441,15 @@ function craftActionHtml(npcId, idx) {
         <button class="btn bg-blue-700 hover:bg-blue-600 border-blue-500 py-2 px-6 font-bold shadow" onclick="doCraft('${npcId}', ${idx})">製作</button>
         ${_shBtn}
     </div>`;
-}
+}finally{__P.x(__pi)}}
 
-function renderUniversalCraft(div, npcId) {
+function renderUniversalCraft(div, npcId) {var __pi=__P.e(1866);try{
     let recipes = CRAFT_RECIPES[npcId];
     if (!recipes) return;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
     let html = '';
     
-    recipes.forEach((r, idx) => {
+    recipes.forEach((r, idx) => {var __pi=__P.e(1865);try{
         let resItem = DB.items[r.result];
         let outCnt = r.yield || 1;
         // 如果產出大於 1，就在名稱後面標示數量 (例如: 箭 (x100))
@@ -475,13 +475,13 @@ function renderUniversalCraft(div, npcId) {
             ${craftActionHtml(npcId, idx)}
         </div>
         `;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = html;
     if (npcId === 'npc_flame_shadow') div.innerHTML += buildDemonKingCraftHTML();   // 👑 炎魔之影：在通用配方下方附加惡魔王武器客製製作區
     if (npcId === 'npc_lumiel') div.innerHTML += buildLumielCraftHTML();   // ⚔️ 琉米埃爾：在通用配方下方附加神聖執行團裝備客製製作區
     if (npcId === 'npc_mystic_mage') div.innerHTML += buildMysticWandCraftHTML();   // 🔷🔶 神秘的魔法師：鋼鐵瑪那魔杖客製製作區（該 NPC 無通用配方）
     if (npcId === 'npc_zeus_golem') div.innerHTML += buildSlayerCraftHTML();   // 🔥 宙斯之熔岩高崙：在通用配方下方附加滅魔裝備客製製作區
-}
+}finally{__P.x(__pi)}}
 
 // ===== 👑 惡魔王武器客製製作（炎魔之影）：消耗 +11 以上「指定」惡魔武器，繼承其強化值／詞綴／席琳套裝效果；不支援席琳製作 =====
 const DEMONKING_MATS = [{ id: 'mat_soulstone_shard', cnt: 300 }, { id: 'mat_blackmithril_plate', cnt: 5 }, { id: 'mat_death_head', cnt: 1 }, { id: 'mat_chaos_head', cnt: 1 }];
@@ -493,17 +493,17 @@ const DEMONKING_RECIPES = [
     { result: 'wpn_demonking_bow',     src: 'wpn_demon_xbow',  srcName: '惡魔十字弓' },
 ];
 // 背包＋倉庫中可作素材的 +11 以上指定惡魔武器：優先「有席琳套裝」者，其次「強化值最高」者；未鎖定
-function findDemonKingSource(srcId) {
+function findDemonKingSource(srcId) {var __pi=__P.e(1867);try{
     let cands = player.inv.filter(i => i.id === srcId && (i.en || 0) >= 11 && !i.lock);
     try { loadWarehouse().items.filter(i => i.id === srcId && (i.en || 0) >= 11 && !i.lock).forEach(i => cands.push(Object.assign({}, i, { _whSource: true }))); } catch (e) {}   // 🔧 倉庫中的 +11 惡魔武器亦可作素材（_whSource 標記：消耗時自倉庫精準扣除）
     if (!cands.length) return null;
     let withSet = cands.filter(i => i.seteff);
     let pool = (withSet.length ? withSet : cands).slice().sort((a, b) => (b.en || 0) - (a.en || 0));
     return pool[0];
-}
-function buildDemonKingCraftHTML() {
+}finally{__P.x(__pi)}}
+function buildDemonKingCraftHTML() {var __pi=__P.e(1869);try{
     let html = `<div class="text-amber-300 font-bold text-sm mt-4 mb-2 px-1 border-t border-slate-700 pt-3">👑 惡魔王武器（消耗 +11 以上指定惡魔武器，繼承其強化值／詞綴／席琳套裝效果；不支援席琳製作）</div>`;
-    DEMONKING_RECIPES.forEach((r, idx) => {
+    DEMONKING_RECIPES.forEach((r, idx) => {var __pi=__P.e(1868);try{
         let resItem = DB.items[r.result];
         let imgUrl = getIconUrl(resItem);
         let matsOk = DEMONKING_MATS.every(m => materialObtainable(m.id, m.cnt));   // 🔧 含「可遞迴合成」：黑色米索莉金屬板等中間物可自底層材料自動補製，不必先手動製作（與通用製作 doCraft 一致）
@@ -528,10 +528,10 @@ function buildDemonKingCraftHTML() {
                 <button class="btn ${canMake ? 'bg-blue-700 hover:bg-blue-600 border-blue-500' : 'bg-slate-700 border-slate-600 opacity-60'} py-2 px-6 font-bold shadow" ${canMake ? '' : 'disabled'} onclick="doDemonKingCraft(${idx})">製作</button>
             </div>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     return html;
-}
-function doDemonKingCraft(idx) {
+}finally{__P.x(__pi)}}
+function doDemonKingCraft(idx) {var __pi=__P.e(1870);try{
     let r = DEMONKING_RECIPES[idx];
     if (!r) return;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
@@ -550,23 +550,23 @@ function doDemonKingCraft(idx) {
     logSys(`<span class="text-amber-200 font-bold">炎魔之影</span> 製作完成：<span class="${getItemColor(inst)} font-bold">${getItemFullName(inst)}</span>${inherit.seteff ? '（繼承席琳套裝效果）' : ''}`);
     updateUI(); renderTabs(true); saveGame();
     renderUniversalCraft(document.getElementById('interaction-content'), 'npc_flame_shadow');
-}
+}finally{__P.x(__pi)}}
 // ===== ⚔️ 琉米埃爾（海音）神聖執行團裝備客製製作：消耗 +7 以上「戰士團」頭盔／斗篷，繼承其強化值／詞綴 =====
 const LUMIEL_RECIPES = [
     { result: 'hlm_holy_corps', src: 'hlm_warrior_corps', srcName: '戰士團頭盔', mats: [{ id: 'new_item_153', cnt: 1 }, { id: 'new_item_158', cnt: 5 }, { id: 'new_item_160', cnt: 30 }, { id: 'new_item_154', cnt: 30 }] },
     { result: 'clk_holy_corps', src: 'clk_warrior_corps', srcName: '戰士團斗篷', mats: [{ id: 'new_item_156', cnt: 1 }, { id: 'new_item_161', cnt: 5 }, { id: 'new_item_157', cnt: 30 }, { id: 'new_item_151', cnt: 30 }] },
 ];
-function findLumielSource(srcId) {
+function findLumielSource(srcId) {var __pi=__P.e(1871);try{
     let cands = player.inv.filter(i => i.id === srcId && (i.en || 0) >= 7 && !i.lock);
     try { loadWarehouse().items.filter(i => i.id === srcId && (i.en || 0) >= 7 && !i.lock).forEach(i => cands.push(Object.assign({}, i, { _whSource: true }))); } catch (e) {}   // 🔧 倉庫中的 +7 戰士團裝備亦可作素材
     if (!cands.length) return null;
     let withSet = cands.filter(i => i.seteff);
     let pool = (withSet.length ? withSet : cands).slice().sort((a, b) => (b.en || 0) - (a.en || 0));
     return pool[0];
-}
-function buildLumielCraftHTML() {
+}finally{__P.x(__pi)}}
+function buildLumielCraftHTML() {var __pi=__P.e(1873);try{
     let html = `<div class="text-amber-300 font-bold text-sm mt-4 mb-2 px-1 border-t border-slate-700 pt-3">⚔️ 神聖執行團裝備（消耗 +7 以上戰士團裝備，繼承其強化值／詞綴）</div>`;
-    LUMIEL_RECIPES.forEach((r, idx) => {
+    LUMIEL_RECIPES.forEach((r, idx) => {var __pi=__P.e(1872);try{
         let resItem = DB.items[r.result];
         let imgUrl = getIconUrl(resItem);
         let matsOk = r.mats.every(m => materialObtainable(m.id, m.cnt));   // 🔧 含可遞迴合成（與惡魔王武器/通用製作 doCraft 一致）
@@ -591,10 +591,10 @@ function buildLumielCraftHTML() {
                 <button class="btn ${canMake ? 'bg-blue-700 hover:bg-blue-600 border-blue-500' : 'bg-slate-700 border-slate-600 opacity-60'} py-2 px-6 font-bold shadow" ${canMake ? '' : 'disabled'} onclick="doLumielCraft(${idx})">製作</button>
             </div>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     return html;
-}
-function doLumielCraft(idx) {
+}finally{__P.x(__pi)}}
+function doLumielCraft(idx) {var __pi=__P.e(1874);try{
     let r = LUMIEL_RECIPES[idx];
     if (!r) return;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
@@ -613,7 +613,7 @@ function doLumielCraft(idx) {
     logSys(`<span class="text-amber-200 font-bold">琉米埃爾</span> 製作完成：<span class="${getItemColor(inst)} font-bold">${getItemFullName(inst)}</span>`);
     updateUI(); renderTabs(true); saveGame();
     renderUniversalCraft(document.getElementById('interaction-content'), 'npc_lumiel');
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔷🔶 鋼鐵瑪那魔杖客製製作（象牙塔・神秘的魔法師）：消耗 +7 以上的來源魔杖，成品恆為 +0 白板（不繼承強化值／屬性／詞綴） =====
 const MYSTICWAND_MATS = [{ id: 'new_item_150', cnt: 50 }, { id: 'new_item_180', cnt: 100 }];   // 魔法寶石 ×50 ＋ 金屬塊 ×100
@@ -622,16 +622,16 @@ const MYSTICWAND_RECIPES = [
     { result: 'wpn_steel_manawand_red',  src: 'wpn_strwand',  srcName: '力量魔法杖' },
 ];
 // 背包＋倉庫中可作素材的 +7 以上來源魔杖；未鎖定。成品為 +0 白板 → 挑「最不值錢」的那把：強化值最低者優先，同強化值再避開有詞綴／屬性／席琳套裝者。
-function findMysticWandSource(srcId) {
+function findMysticWandSource(srcId) {var __pi=__P.e(1875);try{
     let cands = player.inv.filter(i => i.id === srcId && (i.en || 0) >= 7 && !i.lock);
     try { loadWarehouse().items.filter(i => i.id === srcId && (i.en || 0) >= 7 && !i.lock).forEach(i => cands.push(Object.assign({}, i, { _whSource: true }))); } catch (e) {}   // 🔧 倉庫中的 +7 魔杖亦可作素材（_whSource 標記：消耗時自倉庫精準扣除）
     if (!cands.length) return null;
     let _extra = i => (i.seteff ? 4 : 0) + (i.bless ? 2 : 0) + (i.attr ? 1 : 0);   // 附加價值愈高愈晚被消耗
     return cands.slice().sort((a, b) => ((a.en || 0) - (b.en || 0)) || (_extra(a) - _extra(b)))[0];
-}
-function buildMysticWandCraftHTML() {
+}finally{__P.x(__pi)}}
+function buildMysticWandCraftHTML() {var __pi=__P.e(1877);try{
     let html = `<div class="text-amber-300 font-bold text-sm mt-4 mb-2 px-1 border-t border-slate-700 pt-3">🔮 鋼鐵瑪那魔杖（消耗 +7 以上的來源魔杖；成品為 +0）</div>`;
-    MYSTICWAND_RECIPES.forEach((r, idx) => {
+    MYSTICWAND_RECIPES.forEach((r, idx) => {var __pi=__P.e(1876);try{
         let resItem = DB.items[r.result];
         let imgUrl = getIconUrl(resItem);
         let matsOk = MYSTICWAND_MATS.every(m => materialObtainable(m.id, m.cnt));   // 🔧 含可遞迴合成（與惡魔王武器／琉米埃爾一致）
@@ -656,10 +656,10 @@ function buildMysticWandCraftHTML() {
                 <button class="btn ${canMake ? 'bg-blue-700 hover:bg-blue-600 border-blue-500' : 'bg-slate-700 border-slate-600 opacity-60'} py-2 px-6 font-bold shadow" ${canMake ? '' : 'disabled'} onclick="doMysticWandCraft(${idx})">製作</button>
             </div>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     return html;
-}
-function doMysticWandCraft(idx) {
+}finally{__P.x(__pi)}}
+function doMysticWandCraft(idx) {var __pi=__P.e(1878);try{
     let r = MYSTICWAND_RECIPES[idx];
     if (!r) return;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
@@ -675,7 +675,7 @@ function doMysticWandCraft(idx) {
     logSys(`<span class="text-amber-200 font-bold">神秘的魔法師</span> 製作完成：<span class="${getItemColor({ id: r.result })} font-bold">${DB.items[r.result].n}</span>`);
     updateUI(); renderTabs(true); saveGame();
     renderUniversalCraft(document.getElementById('interaction-content'), 'npc_mystic_mage');
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔥 滅魔裝備客製製作（威頓村・宙斯之熔岩高崙·依《滅魔裝備.md》）：消耗 +7 以上抗魔法鏈甲，成品恆為 +0（不繼承強化值／詞綴）=====
 //   來源鏈甲的挑選重用 findMysticWandSource（背包＋倉庫·+7 以上·未鎖定·挑最不值錢那件）。
@@ -686,9 +686,9 @@ const SLAYER_RECIPES = [
     { result: 'amr_slayer_vine',  mats: [{ id: 'amr_old_leather', cnt: 1 }, { id: 'gold', cnt: 10000000 }] },
     { result: 'amr_slayer_shawl', mats: [{ id: 'amr_old_robe',    cnt: 1 }, { id: 'gold', cnt: 10000000 }] },
 ];
-function buildSlayerCraftHTML() {
+function buildSlayerCraftHTML() {var __pi=__P.e(1880);try{
     let html = `<div class="text-amber-300 font-bold text-sm mt-4 mb-2 px-1 border-t border-slate-700 pt-3">🔥 滅魔裝備（消耗 +7 以上的抗魔法鏈甲；成品為 +0）</div>`;
-    SLAYER_RECIPES.forEach((r, idx) => {
+    SLAYER_RECIPES.forEach((r, idx) => {var __pi=__P.e(1879);try{
         let resItem = DB.items[r.result];
         let imgUrl = getIconUrl(resItem);
         let matsOk = r.mats.every(m => materialObtainable(m.id, m.cnt));
@@ -713,10 +713,10 @@ function buildSlayerCraftHTML() {
                 <button class="btn ${canMake ? 'bg-blue-700 hover:bg-blue-600 border-blue-500' : 'bg-slate-700 border-slate-600 opacity-60'} py-2 px-6 font-bold shadow" ${canMake ? '' : 'disabled'} onclick="doSlayerCraft(${idx})">製作</button>
             </div>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     return html;
-}
-function doSlayerCraft(idx) {
+}finally{__P.x(__pi)}}
+function doSlayerCraft(idx) {var __pi=__P.e(1881);try{
     let r = SLAYER_RECIPES[idx];
     if (!r) return;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
@@ -732,14 +732,14 @@ function doSlayerCraft(idx) {
     logSys(`<span class="text-amber-200 font-bold">宙斯之熔岩高崙</span> 製作完成：<span class="${getItemColor({ id: r.result })} font-bold">${DB.items[r.result].n}</span>`);
     updateUI(); renderTabs(true); saveGame();
     renderUniversalCraft(document.getElementById('interaction-content'), 'npc_zeus_golem');
-}
+}finally{__P.x(__pi)}}
 
 // 2. 渲染茉莉的製作介面
-function renderMoliCraft(div) {
+function renderMoliCraft(div) {var __pi=__P.e(1883);try{
     let recipes = CRAFT_RECIPES['npc_moli'];
     let html = '';
     
-    recipes.forEach((r, idx) => {
+    recipes.forEach((r, idx) => {var __pi=__P.e(1882);try{
         let resItem = DB.items[r.result];
         
         // 組合材料需求字串
@@ -763,15 +763,15 @@ function renderMoliCraft(div) {
             ${craftActionHtml('npc_moli', idx)}
         </div>
         `;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = html;
-}
+}finally{__P.x(__pi)}}
 // 渲染布拉伯的製作介面
-function renderBraboCraft(div) {
+function renderBraboCraft(div) {var __pi=__P.e(1885);try{
     let recipes = CRAFT_RECIPES['npc_brabo'];
     let html = '';
     
-    recipes.forEach((r, idx) => {
+    recipes.forEach((r, idx) => {var __pi=__P.e(1884);try{
         let resItem = DB.items[r.result];
         
         let reqHtml = craftReqHtml(r.req);
@@ -794,14 +794,14 @@ function renderBraboCraft(div) {
             ${craftActionHtml('npc_brabo', idx)}
         </div>
         `;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = html;
-}
-function renderFinnCraft(div, npcId) {
+}finally{__P.x(__pi)}}
+function renderFinnCraft(div, npcId) {var __pi=__P.e(1887);try{
     let recipes = CRAFT_RECIPES[npcId];
     let html = '';
     
-    recipes.forEach((r, idx) => {
+    recipes.forEach((r, idx) => {var __pi=__P.e(1886);try{
         let resItem = DB.items[r.result];
         
         let reqHtml = craftReqHtml(r.req);
@@ -824,14 +824,14 @@ function renderFinnCraft(div, npcId) {
             ${craftActionHtml(npcId, idx)}
         </div>
         `;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = html;
-}
-function renderJoelCraft(div, npcId) {
+}finally{__P.x(__pi)}}
+function renderJoelCraft(div, npcId) {var __pi=__P.e(1889);try{
     let recipes = CRAFT_RECIPES[npcId];
     let html = '';
     
-    recipes.forEach((r, idx) => {
+    recipes.forEach((r, idx) => {var __pi=__P.e(1888);try{
         let resItem = DB.items[r.result];
         
         let reqHtml = craftReqHtml(r.req);
@@ -854,9 +854,9 @@ function renderJoelCraft(div, npcId) {
             ${craftActionHtml(npcId, idx)}
         </div>
         `;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = html;
-}
+}finally{__P.x(__pi)}}
 // 3. 執行製作扣除材料與發放物品
 // ===== 🔧 製作材料配色：所有「非裝備」的製作需求材料，名字統一丁香紫 =====
 // 掃描全部配方的需求清單，物品類型不是 武器/防具/飾品 者套用 text-purple-300。
@@ -868,26 +868,26 @@ const QUEST_MATERIAL_IDS = [   // 試煉兌換材料＋卡瑞觸發道具（名�
     'item_blueflute', 'item_ancientkey', 'item_nightvision',
     'item_dragon_claw', 'item_lizard_horn', 'item_crystal_ball', 'item_orc_amulet'
 ];
-(function initCraftMaterialColors() {
+(function initCraftMaterialColors() {var __pi=__P.e(1891);try{
     let seen = new Set();
     for (let npc in CRAFT_RECIPES) {
-        (CRAFT_RECIPES[npc] || []).forEach(r => (r.req || []).forEach(q => {
+        (CRAFT_RECIPES[npc] || []).forEach(r => (r.req || []).forEach(q => {var __pi=__P.e(1890);try{
             if (q.id === 'gold' || q.id === 'sherine_crystal' || QUEST_MATERIAL_IDS.includes(q.id) || seen.has(q.id)) return;
             seen.add(q.id);
             let d = DB.items[q.id];
             if (d && d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc') d.c = 'text-purple-300';
-        }));
+        }finally{__P.x(__pi)}}));
     }
-})();
+}finally{__P.x(__pi)}})();
 
 // ===== 遞迴製作：前置材料足夠即可直接製作（自動補製中間物品，消耗最底層材料）=====
 let RECIPE_BY_RESULT = null;
-function buildRecipeIndex() {
+function buildRecipeIndex() {var __pi=__P.e(1892);try{
     RECIPE_BY_RESULT = {};
     for (let npc in CRAFT_RECIPES) for (let r of CRAFT_RECIPES[npc]) {
         if (!RECIPE_BY_RESULT[r.result]) RECIPE_BY_RESULT[r.result] = r;
     }
-}
+}finally{__P.x(__pi)}}
 // ===== 🔧 倉庫材料支援：製作與試煉兌換可動用共用倉庫的材料（背包優先、不足再扣倉庫；金幣僅算身上）=====
 // ⚡ v3.5.93 同步任務內倉庫快照：loadWarehouse() 單次 1.18ms（localStorage 讀 ×2＋LZ 解壓 ×2＋JSON.parse 最多 5000 筆），
 //    而製作面板一次渲染會呼叫 141 次（逐材料列的 invCountId/materialObtainable，加上 maxMakeRecipe 二分搜尋每步 buildPool）
@@ -902,7 +902,7 @@ let _whSyncCache = null;
 // ⚡ 11-28 效能：每殺一隻怪都會經 questCountId 讀一次倉庫（解壓＋JSON.parse＋外掛補欄位，約 1ms）。
 //    原始字串（倉庫桶＋墓碑桶）沒變就沿用上次讀出的唯讀副本；任何寫入（本分頁、別的分頁、還原備份）都會換掉字串而自動重讀。
 let _whRawCache = null;
-function _whReadCached() {
+function _whReadCached() {var __pi=__P.e(1893);try{
     if (_whSyncCache) return _whSyncCache;
     let key = whKey(), a = null, b = null;
     try { a = _lsGet(key); b = _lsGet(key + '_rm'); } catch (e) { a = null; }
@@ -914,12 +914,12 @@ function _whReadCached() {
     let clear = () => { _whSyncCache = null; };
     if (typeof queueMicrotask === 'function') queueMicrotask(clear); else Promise.resolve().then(clear);
     return w;
-}
-function whCountId(id) {
+}finally{__P.x(__pi)}}
+function whCountId(id) {var __pi=__P.e(1894);try{
     if (id === 'gold') return 0;   // 倉庫金幣不列入材料計算
     try { let w = _whReadCached(); return w.items.filter(i => i.id === id && !i.lock).reduce((s, i) => s + i.cnt, 0); } catch (e) { return 0; }   // 🔒 鎖定件不算可用材料（與 whConsumeId 同口徑，否則會「顯示可做卻材料不足」）
-}
-function whConsumeId(id, n) {   // 自倉庫扣除最多 n 個（白板/低強化優先），回傳實際扣除數
+}finally{__P.x(__pi)}}
+function whConsumeId(id, n) {var __pi=__P.e(1895);try{   // 自倉庫扣除最多 n 個（白板/低強化優先），回傳實際扣除數
     if (n <= 0) return 0;
     try {
         let w = loadWarehouse();
@@ -930,9 +930,9 @@ function whConsumeId(id, n) {   // 自倉庫扣除最多 n 個（白板/低強�
         saveWarehouse(w);
         return n - need;
     } catch (e) { return 0; }
-}
+}finally{__P.x(__pi)}}
 // 🔧 自倉庫精準移除指定 uid 的堆疊（n 預設 1）：強化/詞綴/席琳套裝武器作素材時，消耗該唯一實例
-function whRemoveStackByUid(uid, n) {
+function whRemoveStackByUid(uid, n) {var __pi=__P.e(1896);try{
     n = n || 1;
     try {
         let w = loadWarehouse();
@@ -943,9 +943,9 @@ function whRemoveStackByUid(uid, n) {
         saveWarehouse(w);
         return true;
     } catch (e) { return false; }
-}
+}finally{__P.x(__pi)}}
 // 試煉兌換用：背包＋倉庫合併計數 / 扣除
-function questCountId(id) { let s = 0, inv = player.inv; for (let k = 0; k < inv.length; k++) { const i = inv[k]; if (i.id === id && !i.lock) s += i.cnt; } return s + whCountId(id); }   // ⚡ 11-29：改成單一迴圈（背包上千件時不再每次建立暫存陣列）；結果相同   // 🔒 鎖定件不列入
+function questCountId(id) {var __pi=__P.e(1897);try{ let s = 0, inv = player.inv; for (let k = 0; k < inv.length; k++) { const i = inv[k]; if (i.id === id && !i.lock) s += i.cnt; } return s + whCountId(id); }finally{__P.x(__pi)}}   // ⚡ 11-29：改成單一迴圈（背包上千件時不再每次建立暫存陣列）；結果相同   // 🔒 鎖定件不列入
 // 🔒 v3.5.87 鎖定件另計（背包＋倉庫）：材料/任務道具「不足」時用來判斷是否因上鎖造成，
 //    讓玩家知道「明明背包看得到卻說不足」的原因，而不是靜默卡死（製作/試煉交付共用）。
 // ⚡ v3.5.89 倉庫端改「鎖定件索引＋500ms TTL 快取」：原本每次呼叫都整份 loadWarehouse()
@@ -953,7 +953,7 @@ function questCountId(id) { let s = 0, inv = player.inv; for (let k = 0; k < inv
 //    → 倉庫接近滿時開啟配方最多的製作 NPC（娜路帕 29 配方／94 材料列）可多出數百 ms 主執行緒阻塞。
 //    TTL 只影響「提示數字」的新鮮度（最壞慢 0.5 秒），完全不參與任何扣除/閘門判定，故安全。
 let _lkWhIdx = null, _lkWhIdxAt = -99999, _lkWhIdxKey = '';
-function _lkWhLockedIdx() {
+function _lkWhLockedIdx() {var __pi=__P.e(1898);try{
     let k = '';
     try { k = whKey(); } catch (e) { k = ''; }
     let now = Date.now();
@@ -962,38 +962,38 @@ function _lkWhLockedIdx() {
     try { for (let it of _whReadCached().items) if (it && it.lock) idx[it.id] = (idx[it.id] || 0) + (it.cnt || 1); } catch (e) {}
     _lkWhIdx = idx; _lkWhIdxAt = now; _lkWhIdxKey = k;
     return idx;
-}
-function _lkInvalidateWhCache() { _lkWhIdx = null; _whSyncCache = null; _whRawCache = null; }   // 倉庫寫入後由 js/12 saveWarehouse 呼叫，避免存/取後提示數字還是舊的（⚡ v3.5.93 同步快照一併清，否則同一區塊內先扣倉庫再重算會讀到扣除前的量）
-function lockedCountId(id) {
+}finally{__P.x(__pi)}}
+function _lkInvalidateWhCache() {var __pi=__P.e(1899);try{ _lkWhIdx = null; _whSyncCache = null; _whRawCache = null; }finally{__P.x(__pi)}}   // 倉庫寫入後由 js/12 saveWarehouse 呼叫，避免存/取後提示數字還是舊的（⚡ v3.5.93 同步快照一併清，否則同一區塊內先扣倉庫再重算會讀到扣除前的量）
+function lockedCountId(id) {var __pi=__P.e(1900);try{
     let n = player.inv.filter(i => i.id === id && i.lock).reduce((s, i) => s + (i.cnt || 1), 0);
     return n + (_lkWhLockedIdx()[id] || 0);
-}
+}finally{__P.x(__pi)}}
 // 🔒 產生「已上鎖不計」提示 HTML（無鎖定件回空字串）；ids 可傳單一 id 或陣列
-function lockHintHtml(ids) {
+function lockHintHtml(ids) {var __pi=__P.e(1901);try{
     let arr = Array.isArray(ids) ? ids : [ids];
     let hit = [];
     for (let id of arr) { if (id === 'gold') continue; let n = lockedCountId(id); if (n > 0) hit.push({ id: id, n: n }); }   // ⚡ 每個 id 只算一次（原本 filter 一次、map 又一次）
     if (!hit.length) return '';
     return `<span class="text-slate-400">（提示：${hit.map(h => `${(DB.items[h.id] || {}).n || h.id} 有 ${h.n} 個已上鎖`).join('、')}·上鎖物品不會被使用，可解鎖後再試）</span>`;
-}
-function questConsumeId(id, n) {
+}finally{__P.x(__pi)}}
+function questConsumeId(id, n) {var __pi=__P.e(1902);try{
     let need = n, _gone = new Set();
     for (let it of player.inv.filter(i => i.id === id && !i.lock)) { if (need <= 0) break; let d = Math.min(it.cnt, need); it.cnt -= d; need -= d; if (it.cnt <= 0) _gone.add(it.uid); }   // 🔒 鎖定件不得被任務兌換吃掉
     if (_gone.size) player.inv = player.inv.filter(i => !_gone.has(i.uid));   // ⚠️ uid 精準移除：舊寫法 filter(i=>i.cnt>0) 會把 cnt 未定義的舊存檔物品連同鎖定件一併靜默刪除
     if (need > 0) whConsumeId(id, need);
-}
+}finally{__P.x(__pi)}}
 
-function invCountId(id) {
+function invCountId(id) {var __pi=__P.e(1903);try{
     if (id === 'gold') return player.gold;
     return player.inv.filter(i => i.id === id && !i.lock).reduce((s, i) => s + i.cnt, 0) + whCountId(id);   // 🔧 含倉庫存量　🔒 鎖定件不列入
-}
-function buildPool() {
+}finally{__P.x(__pi)}}
+function buildPool() {var __pi=__P.e(1904);try{
     let pool = { gold: player.gold };
     for (let it of player.inv) if (!it.lock) pool[it.id] = (pool[it.id] || 0) + it.cnt;   // 🔒 與實際扣除口徑一致
     try { for (let it of _whReadCached().items) if (!it.lock) pool[it.id] = (pool[it.id] || 0) + it.cnt; } catch (e) {}   // 🔧 倉庫材料一併列入模擬池（⚡ 唯讀·pool 是每次新建的複本，不會動到快照）
     return pool;
-}
-function simulateMake(id, count, pool, depth) {
+}finally{__P.x(__pi)}}
+function simulateMake(id, count, pool, depth) {var __pi=__P.e(1905);try{
     if (count <= 0) return true;
     if (depth > 24) return false;
     let stock = pool[id] || 0, use = Math.min(stock, count);
@@ -1007,25 +1007,25 @@ function simulateMake(id, count, pool, depth) {
     for (let req of rec.req) if (!simulateMake(req.id, req.cnt * batches, pool, depth + 1)) return false;
     pool[id] = (pool[id] || 0) + (batches * y - remain);
     return true;
-}
-function simRecipe(recipe, count) {
+}finally{__P.x(__pi)}}
+function simRecipe(recipe, count) {var __pi=__P.e(1906);try{
     let pool = buildPool();
     for (let req of recipe.req) if (!simulateMake(req.id, req.cnt * count, pool, 0)) return false;
     return true;
-}
-function maxMakeRecipe(recipe) {
+}finally{__P.x(__pi)}}
+function maxMakeRecipe(recipe) {var __pi=__P.e(1907);try{
     if (!simRecipe(recipe, 1)) return 0;
     let lo = 1, hi = 2;
     while (simRecipe(recipe, hi)) { lo = hi; hi *= 2; if (hi > 1e6) return lo; }
     while (lo < hi) { let mid = Math.ceil((lo + hi) / 2); if (simRecipe(recipe, mid)) lo = mid; else hi = mid - 1; }
     return lo;
-}
-function materialObtainable(id, cnt) {
+}finally{__P.x(__pi)}}
+function materialObtainable(id, cnt) {var __pi=__P.e(1908);try{
     if (invCountId(id) >= cnt) return true;
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
     return simulateMake(id, cnt, buildPool(), 0);
-}
-function consumeMaterialById(id, n) {
+}finally{__P.x(__pi)}}
+function consumeMaterialById(id, n) {var __pi=__P.e(1909);try{
     if (id === 'gold') { player.gold -= n; return; }
     let need = n, stacks = player.inv.filter(i => i.id === id && !i.lock), _gone = new Set();   // 🔒 鎖定件不得當材料銷毀
     // ⚠️ 排序鍵須與 whConsumeId(倉庫) 完全一致，含 seteff（席琳套裝詞綴）權重 50，否則同一件裝備
@@ -1034,8 +1034,8 @@ function consumeMaterialById(id, n) {
     for (let st of stacks) { if (need <= 0) break; let d = Math.min(st.cnt, need); if (d > 0 && st.bless === true) _craftBlessCount += d; st.cnt -= d; need -= d; if (st.cnt <= 0) _gone.add(st.uid); }   // 🔧 v3.1.27 祝福裝備材料件數累加（供 doCraft 逐件強制祝福）
     if (_gone.size) player.inv = player.inv.filter(i => !_gone.has(i.uid));   // ⚠️ uid 精準移除（舊寫法 i.cnt>0 會誤刪 cnt 未定義的舊物品）
     if (need > 0) whConsumeId(id, need);   // 🔧 背包不足：自倉庫扣除
-}
-function ensureMaterial(id, count, depth) {
+}finally{__P.x(__pi)}}
+function ensureMaterial(id, count, depth) {var __pi=__P.e(1910);try{
     if (id === 'gold' || depth > 24) return;
     let have = invCountId(id);
     if (have >= count) return;
@@ -1049,11 +1049,11 @@ function ensureMaterial(id, count, depth) {
     //    若併進鎖定疊就會「底層材料被吃掉、中間物卻沒扣」（v3.5.85 修過的帳目錯亂）。殘量待下次載入合併回去。
     _lockMergeOff = true;
     try { gainItem(id, batches * y, true, true); } finally { _lockMergeOff = false; }
-}
+}finally{__P.x(__pi)}}
 // 計算製作 count 個某配方時，缺少的「最底層材料 / 金幣」與數量（遞迴展開中間物）
-function craftReqHtml(reqArr) {
+function craftReqHtml(reqArr) {var __pi=__P.e(1912);try{
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
-    return reqArr.map(req => {
+    return reqArr.map(req => {var __pi=__P.e(1911);try{
         if (req.id === 'gold') {
             let hasCnt = player.gold;
             let color = hasCnt >= req.cnt ? 'text-green-400' : 'text-red-400';   // 金幣無法合成
@@ -1068,12 +1068,12 @@ function craftReqHtml(reqArr) {
         let _lk = (hasCnt < req.cnt) ? lockedCountId(req.id) : 0;   // ⚡ v3.5.89 收成區域變數：原本同一行對同一 id 呼叫兩次（各自跑一趟倉庫）
         if (_lk > 0) extra += `<span class="text-slate-400 text-xs ml-0.5">(另有 ${_lk} 個已上鎖不計)</span>`;   // 🔒 v3.5.87 顯示口徑＝扣除口徑·但要讓玩家知道差額在鎖定件
         return `<span class="text-sm font-bold leading-none"><span class="${color}">${hasCnt}</span>/${req.cnt} ${reqItem.n}${extra}</span>`;
-    }).join('<span class="text-slate-500 mx-2 leading-none">+</span>');
-}
-function craftShortfall(recipe, count) {
+    }finally{__P.x(__pi)}}).join('<span class="text-slate-500 mx-2 leading-none">+</span>');
+}finally{__P.x(__pi)}}
+function craftShortfall(recipe, count) {var __pi=__P.e(1914);try{
     if (!RECIPE_BY_RESULT) buildRecipeIndex();
     let pool = buildPool(), lack = {};
-    function take(id, n) {
+    function take(id, n) {var __pi=__P.e(1913);try{
         if (n <= 0) return;
         let avail = pool[id] || 0, use = Math.min(avail, n);
         pool[id] = avail - use;
@@ -1084,11 +1084,11 @@ function craftShortfall(recipe, count) {
         let y = rec.yield || 1, b = Math.ceil(rem / y);
         for (let q of rec.req) take(q.id, q.cnt * b);
         pool[id] = (pool[id] || 0) + (b * y - rem);
-    }
+    }finally{__P.x(__pi)}}
     for (let q of recipe.req) take(q.id, q.cnt * count);
     return lack;
-}
-function doCraft(npcId, recipeIdx, sherine) {   // 🔮 sherine 參數保留簽章相容；⚠️v3.1.68 席琳製作已移除（詞綴不再附於裝備·改由遺骸承載）
+}finally{__P.x(__pi)}}
+function doCraft(npcId, recipeIdx, sherine) {var __pi=__P.e(1915);try{   // 🔮 sherine 參數保留簽章相容；⚠️v3.1.68 席琳製作已移除（詞綴不再附於裝備·改由遺骸承載）
     sherine = false;   // 🦴 v3.1.68 縱深防護：任何殘留呼叫都不再扣結晶/附詞綴（綠鈕已由 craftActionHtml _shOk=false 隱藏）
     let recipe = CRAFT_RECIPES[npcId][recipeIdx];
     if (!recipe) return;
@@ -1176,8 +1176,8 @@ function doCraft(npcId, recipeIdx, sherine) {   // 🔮 sherine 參數保留簽�
     if (qtyInput2) qtyInput2.value = (qty > maxCraftable) ? 1 : qty;
 
     saveGame();
-}
-function renderPandoraGacha(div) {
+}finally{__P.x(__pi)}}
+function renderPandoraGacha(div) {var __pi=__P.e(1916);try{
     // 🔧 潘朵拉黑市（取代舊抽獎機）：每 10 分鐘上架一件商品，可直接購買
     _pandoraDiv = div;
     refreshPandoraMarket(false);
@@ -1186,7 +1186,7 @@ function renderPandoraGacha(div) {
     try { renderPandoraBanner(); } catch (e) {}
     try { saveGame(); } catch (e) {}          // 🔧 點擊潘朵拉即自動存檔，鎖定當下商品與剩餘時間
     pandoraRenderMarket(div);
-}
+}finally{__P.x(__pi)}}
 
 
 
@@ -1199,7 +1199,7 @@ function renderPandoraGacha(div) {
 //    ③ 未標示＋非商店販賣物 → 0（要進抽獎池必須顯式標 >0）。
 //    ④ 遺物（relic:true）→ 一律 0（最後執行·蓋過標示·永不進黑市/抽獎/10連抽/血盟野外/裂痕池）。
 // ==========================================
-(function initGachaWeights() {
+(function initGachaWeights() {var __pi=__P.e(1917);try{
     let SHOP_SOLD = new Set();
     if (typeof SHOP_LISTS !== 'undefined') for (let _k in SHOP_LISTS) (SHOP_LISTS[_k] || []).forEach(_id => SHOP_SOLD.add(_id));
     for (let id in DB.items) {
@@ -1217,12 +1217,12 @@ function renderPandoraGacha(div) {
         }
         if (item.relic) item.gachaWeight = 0;   // 🏺 遺物一律 0（蓋過標示）
     }
-})();
+}finally{__P.x(__pi)}})();
 
 // ==========================================
 // 👇 新增：2. 根據權重抽獎的函數
 // ==========================================
-function getWeightedGachaResult(doubleNonRare, excludeCards) {
+function getWeightedGachaResult(doubleNonRare, excludeCards) {var __pi=__P.e(1918);try{
     let totalWeight = 0;
     let pool = [];
 
@@ -1250,7 +1250,7 @@ function getWeightedGachaResult(doubleNonRare, excludeCards) {
         }
     }
     return pool[pool.length - 1].id;
-}
+}finally{__P.x(__pi)}}
 
 // ==========================================
 // 🔧 潘朵拉黑市：一次陳列 24 件商品（桌面 3 欄 × 8 列；icon/名稱/價格/購買·能力走 tooltip）。
@@ -1264,31 +1264,31 @@ const PANDORA_LIFETIME_TICKS = PANDORA_SLOT_TICKS * PANDORA_SLOT_COUNT;   // 240
 const PANDORA_CARD_LIMIT = 5;       // 普卡／銀卡／金卡合計最多同時佔用 5 個黑市商品格（僅限制隨機輪換；玩家收購單上架的卡片不計入也不受限）
 let _pandoraDiv = null;            // 目前黑市面板容器（購買/輪換後重繪用）
 
-function pandoraMarketCardCount(market, replacingIndex) {
+function pandoraMarketCardCount(market, replacingIndex) {var __pi=__P.e(1920);try{
     if (!market || !Array.isArray(market.slots)) return 0;
-    return market.slots.reduce((count, slot, index) => {
+    return market.slots.reduce((count, slot, index) => {var __pi=__P.e(1919);try{
         if (index === replacingIndex || !slot || slot.buyOrder) return count;   // 收購單上架的卡片不計入上限（也讓健檢容許第 6 張收購卡）
         let d = DB.items[slot.id];
         return count + (d && d.eff === 'card' ? 1 : 0);
-    }, 0);
-}
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
 
-function pandoraCardPriceRange(d) {
+function pandoraCardPriceRange(d) {var __pi=__P.e(1921);try{
     if (!d || d.eff !== 'card') return null;
     if (d.cardTier === 1) return { min: 100000, max: 10000000 };
     if (d.cardTier === 2) return { min: 1000000, max: 100000000 };
     if (d.cardTier === 3) return { min: 10000000, max: 10000000000 };
     return null;
-}
+}finally{__P.x(__pi)}}
 
-function pandoraRollPriceRange(range, rngTag) {
+function pandoraRollPriceRange(range, rngTag) {var __pi=__P.e(1922);try{
     return range.min + Math.floor(lootRng(rngTag) * (range.max - range.min + 1));
-}
+}finally{__P.x(__pi)}}
 
 // 🔧 v3.0.81 售價公式（使用者規格）：權重 w 夾 [1,100]
 //   權重1：基準價＝max(原價,100000)，倍率 11~1000
 //   其他權重：基準價＝原價，倍率下限＝11−0.1×w（權重5→10.5、權重100→1）、上限＝下限×100（權重5→1050、權重100→100）
-function pandoraPrice(id) {
+function pandoraPrice(id) {var __pi=__P.e(1923);try{
     let d = DB.items[id]; if (!d) return 1;
     let cardRange = pandoraCardPriceRange(d);
     if (cardRange) return pandoraRollPriceRange(cardRange, 'pandoraPrice');
@@ -1299,26 +1299,26 @@ function pandoraPrice(id) {
     else { lo = Math.max(1, 11 - 0.1 * w); hi = lo * 100; }
     let mult = lo + lootRng('pandoraPrice') * (hi - lo);   // 🎲 committed RNG：同一次上架的商品抽選已走 lootRng，價格若用 Math.random 就能靠 SL 重讀洗出低價
     return Math.max(1, Math.round(base * mult));
-}
+}finally{__P.x(__pi)}}
 
 const PANDORA_BUY_EQUIP_SLOTS = new Set(['helm', 'armor', 'cloak', 'gloves', 'boots', 'tshirt', 'shield', 'ring', 'amulet', 'belt']);
 
-function pandoraIsEarring(id, d) {
+function pandoraIsEarring(id, d) {var __pi=__P.e(1924);try{
     let n = String((d && d.n) || '');
     let slot = String((d && d.slot) || '');
     return slot === 'ear' || slot === 'ear1' || slot === 'ear2' || /^acc_.*ear/.test(String(id || '')) || n.includes('耳環');
-}
+}finally{__P.x(__pi)}}
 
-function pandoraIsPlayerWearableEquip(id, d) {
+function pandoraIsPlayerWearableEquip(id, d) {var __pi=__P.e(1925);try{
     if (!d || d.relic || d.remains || d.doll || d.isArrow) return false;
     if (d.slot === 'petwpn' || d.slot === 'petarm') return false;
     if (d.type === 'wpn') return true;
     if (d.type === 'arm') return PANDORA_BUY_EQUIP_SLOTS.has(String(d.slot || ''));
     if (d.type === 'acc') return PANDORA_BUY_EQUIP_SLOTS.has(String(d.slot || '')) && !pandoraIsEarring(id, d);
     return false;
-}
+}finally{__P.x(__pi)}}
 
-function pandoraBuyOrderAllowed(id) {
+function pandoraBuyOrderAllowed(id) {var __pi=__P.e(1926);try{
     let d = DB.items[id];
     if (!d || !d.n || d.relic || d.remains || d.doll) return false;
     if (pandoraIsEarring(id, d)) return false;
@@ -1327,9 +1327,9 @@ function pandoraBuyOrderAllowed(id) {
     if (d.type === 'skillbk') return true;
     if (d.eff === 'panacea') return true;   // 💊 v3.5.67 萬能藥（六屬性）開放喊價收購：唯一獲准的消耗品例外
     return pandoraIsPlayerWearableEquip(id, d);
-}
+}finally{__P.x(__pi)}}
 
-function pandoraBuyOrderPriceProfile(id) {
+function pandoraBuyOrderPriceProfile(id) {var __pi=__P.e(1927);try{
     let d = DB.items[id] || {};
     let premium = d.type === 'skillbk' || (d.legend && pandoraIsPlayerWearableEquip(id, d));
     let minMult = premium ? 100 : 10;
@@ -1342,30 +1342,30 @@ function pandoraBuyOrderPriceProfile(id) {
         minMult: minMult,
         maxMult: maxMult
     };
-}
+}finally{__P.x(__pi)}}
 
-function pandoraBuyOrderPrice(id) {
+function pandoraBuyOrderPrice(id) {var __pi=__P.e(1928);try{
     let cardRange = pandoraCardPriceRange(DB.items[id]);
     if (cardRange) return pandoraRollPriceRange(cardRange, 'pandoraBuyOrder');
     let r = pandoraBuyOrderPriceProfile(id);
     let mult = r.minMult + Math.floor(lootRng('pandoraBuyOrder') * (r.maxMult - r.minMult + 1));   // 🎲 committed RNG：否則可 SL 重讀洗收購單命中
     return Math.max(1, Math.round(r.base * mult));
-}
+}finally{__P.x(__pi)}}
 
 // 黑市裝備在上架當下決定是否祝福，並將結果存入商品格。
 // 購買時只交付這個既定結果，不允許重新讀檔或在付款瞬間重抽。
-function pandoraStockBless(id) {
+function pandoraStockBless(id) {var __pi=__P.e(1929);try{
     let d = DB.items[id];
     if (!d || (typeof isRelic === 'function' ? isRelic(d) : d.relic)) return false;
     if (!((d.type === 'wpn' && !d.isArrow) || d.type === 'arm' || d.type === 'acc')) return false;
     let affix = (typeof rollAffixesNew === 'function') ? rollAffixesNew() : { bless: lootRng('affixb') < 0.01 };
     return affix.bless === true;
-}
+}finally{__P.x(__pi)}}
 
 // 上架一件新商品：若有收購單，先替指定物品擲一次市場價；市場價不高於喊價才命中，
 // 並以玩家喊價上架。失敗時不影響收購單，改走正常權重抽選。
 // 卡片上限只約束隨機輪換抽貨；收購單（含卡片）一律不受 PANDORA_CARD_LIMIT 影響。
-function _pandoraStock(nowT, market, replacingIndex) {
+function _pandoraStock(nowT, market, replacingIndex) {var __pi=__P.e(1930);try{
     let cardLimitReached = pandoraMarketCardCount(market, replacingIndex) >= PANDORA_CARD_LIMIT;
     let order = market && market.buyOrder;
     if (order && pandoraBuyOrderAllowed(order.id) && Number.isSafeInteger(order.price) && order.price > 0) {
@@ -1381,14 +1381,14 @@ function _pandoraStock(nowT, market, replacingIndex) {
     let id = getWeightedGachaResult(false, cardLimitReached);
     let d = DB.items[id] || {};
     return { id: id, price: pandoraPrice(id), weight: d.gachaWeight || 100, setTick: nowT, sold: false, bless: pandoraStockBless(id) };
-}
+}finally{__P.x(__pi)}}
 
-function _pandoraEsc(v) {
+function _pandoraEsc(v) {var __pi=__P.e(1931);try{
     return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-}
+}finally{__P.x(__pi)}}
 
 // 黑市共用收藏判定：只標示實際列在裝備、道具、遺物或怪物卡片圖鑑中的項目。
-function pandoraItemUncollected(id) {
+function pandoraItemUncollected(id) {var __pi=__P.e(1932);try{
     let d = DB.items[id];
     if (!d || typeof player === 'undefined' || !player) return false;
     if (typeof RELIC_ITEM_CAT !== 'undefined' && RELIC_ITEM_CAT[id]) return !(player.relicDex && player.relicDex[id]);
@@ -1399,24 +1399,24 @@ function pandoraItemUncollected(id) {
         return typeof cardDexTier === 'function' ? cardDexTier(d.cardMob) < needTier : !(player.cardDex && player.cardDex[d.cardMob]);
     }
     return false;
-}
-function pandoraUncollectedBadgeHTML(id) {
+}finally{__P.x(__pi)}}
+function pandoraUncollectedBadgeHTML(id) {var __pi=__P.e(1933);try{
     return pandoraItemUncollected(id) ? '<span class="pandora-collection-badge">未收藏</span>' : '';
-}
+}finally{__P.x(__pi)}}
 
-function _pandoraSetNotice(m, type, text) {
+function _pandoraSetNotice(m, type, text) {var __pi=__P.e(1934);try{
     if (m) m.notice = { type: type || 'info', text: String(text || '') };
-}
+}finally{__P.x(__pi)}}
 
-function _pandoraNoticeHTML(m) {
+function _pandoraNoticeHTML(m) {var __pi=__P.e(1935);try{
     let n = m && m.notice;
     if (!n || !n.text) return '';
     let c = n.type === 'success' ? 'text-green-400' : n.type === 'error' ? 'text-red-400' : 'text-amber-300';
     return `<span class="${c}">${_pandoraEsc(n.text)}</span>`;
-}
+}finally{__P.x(__pi)}}
 
 // 收購名稱自動提示：輸入至少 2 個連續字元後，搜尋可指定收購的魔法書、一般穿著裝備、萬能藥與怪物卡片。
-function pandoraSuggestBuyItems(value) {
+function pandoraSuggestBuyItems(value) {var __pi=__P.e(1938);try{
     let box = document.getElementById('pandora-buy-suggestions');
     if (!box) return;
     let q = String(value || '').trim();
@@ -1434,14 +1434,14 @@ function pandoraSuggestBuyItems(value) {
         }
     } catch (e) {}
     let seen = new Set();
-    let suggestions = Object.keys(DB.items).reduce((arr, id) => {
+    let suggestions = Object.keys(DB.items).reduce((arr, id) => {var __pi=__P.e(1936);try{
         let d = DB.items[id];
         if (!d || !d.n || !pandoraBuyOrderAllowed(id) || !d.n.includes(q) || seen.has(d.n)) return arr;
         seen.add(d.n); arr.push({ id: id, n: d.n }); return arr;
-    }, []).sort((a, b) => {
+    }finally{__P.x(__pi)}}, []).sort((a, b) => {var __pi=__P.e(1937);try{
         let ap = a.n.startsWith(q) ? 0 : 1, bp = b.n.startsWith(q) ? 0 : 1;
         return ap - bp || a.n.length - b.n.length || a.n.localeCompare(b.n, 'zh-Hant');
-    }).slice(0, 8);
+    }finally{__P.x(__pi)}}).slice(0, 8);
     if (!suggestions.length) {
         box.innerHTML = '<div class="pandora-buy-suggestion-empty">沒有可指定收購的相符物品</div>';
     } else {
@@ -1451,18 +1451,18 @@ function pandoraSuggestBuyItems(value) {
         ).join('');
     }
     box.classList.remove('hidden');
-}
+}finally{__P.x(__pi)}}
 
-function pandoraChooseBuyItem(name) {
+function pandoraChooseBuyItem(name) {var __pi=__P.e(1939);try{
     let el = document.getElementById('pandora-buy-name');
     let box = document.getElementById('pandora-buy-suggestions');
     try { if (typeof pandoraClearRelicSearchChoice === 'function') pandoraClearRelicSearchChoice(); } catch (e) {}
     if (el) { el.value = String(name || ''); el.focus(); }
     if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
-}
+}finally{__P.x(__pi)}}
 
 // 設定單一收購單：物品名稱必須完全吻合，且僅限魔法書、耳環以外的一般穿著裝備、萬能藥與怪物卡片。
-function pandoraSetBuyOrder() {
+function pandoraSetBuyOrder() {var __pi=__P.e(1940);try{
     let m = player && player.pandoraMarket2;
     if (!m) return;
     try {
@@ -1490,9 +1490,9 @@ function pandoraSetBuyOrder() {
         }
     }
     if (_pandoraDiv) pandoraRenderMarket(_pandoraDiv);
-}
+}finally{__P.x(__pi)}}
 
-function pandoraCancelBuyOrder() {
+function pandoraCancelBuyOrder() {var __pi=__P.e(1941);try{
     let m = player && player.pandoraMarket2;
     if (!m) return;
     if (m.buyOrder) {
@@ -1502,26 +1502,26 @@ function pandoraCancelBuyOrder() {
         try { saveGame(); } catch (e) {}
     }
     if (_pandoraDiv) pandoraRenderMarket(_pandoraDiv);
-}
+}finally{__P.x(__pi)}}
 
 // 物品系統日誌只保留「最新刷新」的上架訊息：先移除舊的上架列，再記一筆（補跑期間 logSys 自靜音）
-function _pandoraLogLatest(slot) {
+function _pandoraLogLatest(slot) {var __pi=__P.e(1943);try{
     let d = DB.items[slot.id]; if (!d) return;
     let inst = { id: slot.id, bless: slot.bless === true };
     window.__afkDiscardPendingStockLog?.();
-    try { document.querySelectorAll('#sys-log .pandora-stock-log').forEach(sp => { let le = sp.closest('.log-entry'); if (le) le.remove(); }); } catch (e) {}
+    try { document.querySelectorAll('#sys-log .pandora-stock-log').forEach(sp => {var __pi=__P.e(1942);try{ let le = sp.closest('.log-entry'); if (le) le.remove(); }finally{__P.x(__pi)}}); } catch (e) {}
     let rare = slot.weight === 1;
     let lead = slot.buyOrder ? '玩家收購物品上架了：' : (rare ? '珍稀商品 ' : '新上架 ');
     logSys(`<span class="pandora-stock-log"><span class="text-purple-300 font-bold">📢【潘朵拉黑市】</span>${lead}<span class="${getItemColor(inst)}">${getItemFullName(inst)}</span>（${slot.price.toLocaleString()} 金幣）${rare ? '！' : '。'}</span>`);
-}
-function _pandoraLogBuyOrder(slot) {
+}finally{__P.x(__pi)}}
+function _pandoraLogBuyOrder(slot) {var __pi=__P.e(1944);try{
     let d = slot && DB.items[slot.id]; if (!d) return;
     let inst = { id: slot.id, bless: slot.bless === true };
     logSys(`<span class="pandora-buyorder-log"><span class="text-amber-300 font-bold">📢【潘朵拉收購】</span>玩家收購物品上架了：<span class="${getItemColor(inst)}">${getItemFullName(inst)}</span>（${slot.price.toLocaleString()} 金幣）。</span>`);
-}
+}finally{__P.x(__pi)}}
 
 // 黑市輪換（js/03 每 10 秒呼叫一次；force＝全面換貨）。回傳本次是否有商品刷新。
-function refreshPandoraMarket(force) {
+function refreshPandoraMarket(force) {var __pi=__P.e(1945);try{
     if (typeof player === 'undefined' || !player) return false;
     let nowT = (typeof state !== 'undefined' && state) ? (state.ticks || 0) : 0;
     let m = player.pandoraMarket2;
@@ -1573,10 +1573,10 @@ function refreshPandoraMarket(force) {
     if (_pandoraDiv && document.body.contains(_pandoraDiv) && _pandoraDiv.querySelector('#pandora-msg')) { try { pandoraRenderMarket(_pandoraDiv); } catch (e) {} }   // 面板開著且仍是黑市→即時反映輪換
     else { _pandoraDiv = null; }
     return true;
-}
+}finally{__P.x(__pi)}}
 
 // 稀有(權重1)商品上架時的常駐橫幅：持續到商品輪換/售出或玩家點擊潘朵拉
-function renderPandoraBanner() {
+function renderPandoraBanner() {var __pi=__P.e(1946);try{
     let el = document.getElementById('pandora-banner');
     let annId = (typeof player !== 'undefined' && player) ? player.pandoraAnnounce : null;
     let annInst = annId ? { id: annId, bless: !!player.pandoraAnnounceBless } : null;
@@ -1592,10 +1592,10 @@ function renderPandoraBanner() {
     } else if (el) {
         el.style.display = 'none';
     }
-}
+}finally{__P.x(__pi)}}
 
 // 系統與物品日誌標題列右側：顯示黑市「最新上架」的商品（權重1＝亮紫，其餘＝白色）
-function renderSyslogPandora() {
+function renderSyslogPandora() {var __pi=__P.e(1947);try{
     let el = document.getElementById('syslog-pandora');
     if (!el) return;
     let m = (typeof player !== 'undefined' && player) ? player.pandoraMarket2 : null;
@@ -1607,10 +1607,10 @@ function renderSyslogPandora() {
     let nameClass = getItemColor(inst);
     let soldTxt = s.sold ? '<span class="text-xs ml-1" style="color:#64748b;">（已售出）</span>' : '';
     el.innerHTML = `<span class="text-xs" style="color:#94a3b8;">黑市最新上架：</span><span class="font-bold ${nameClass}" style="${nameStyle}">${getItemFullName(inst)}</span>${soldTxt}`;
-}
+}finally{__P.x(__pi)}}
 
 // ===== 黑市商品 tooltip（能力說明·跟隨滑鼠·掛 body 用視口座標，不受 #app-stage 縮放影響）=====
-function _pandoraTipEl() {
+function _pandoraTipEl() {var __pi=__P.e(1948);try{
     let el = document.getElementById('pandora-tooltip');
     if (!el) {
         el = document.createElement('div');
@@ -1619,8 +1619,8 @@ function _pandoraTipEl() {
         document.body.appendChild(el);
     }
     return el;
-}
-function pandoraTipShow(ev, i) {
+}finally{__P.x(__pi)}}
+function pandoraTipShow(ev, i) {var __pi=__P.e(1949);try{
     let m = player && player.pandoraMarket2; let s = m && m.slots && m.slots[i]; let d = s && DB.items[s.id]; if (!d) return;
     let inst = { id: s.id, bless: s.bless === true };
     let desc = ''; try { desc = buildItemDescHTML(inst); } catch (e) {}
@@ -1633,19 +1633,19 @@ function pandoraTipShow(ev, i) {
         <div class="text-slate-500 mt-1" style="font-size:11px;">此格約 ${mins} 分鐘後輪換新商品</div>`;
     el.style.display = 'block';
     pandoraTipMove(ev);
-}
-function pandoraTipMove(ev) {
+}finally{__P.x(__pi)}}
+function pandoraTipMove(ev) {var __pi=__P.e(1950);try{
     let el = document.getElementById('pandora-tooltip'); if (!el || el.style.display === 'none') return;
     let x = ev.clientX + 14, y = ev.clientY + 12;
     let r = el.getBoundingClientRect();
     if (x + r.width > window.innerWidth - 8)  x = Math.max(4, ev.clientX - r.width - 14);
     if (y + r.height > window.innerHeight - 8) y = Math.max(4, ev.clientY - r.height - 12);
     el.style.left = x + 'px'; el.style.top = y + 'px';
-}
-function pandoraTipHide() { let el = document.getElementById('pandora-tooltip'); if (el) el.style.display = 'none'; }
+}finally{__P.x(__pi)}}
+function pandoraTipHide() {var __pi=__P.e(1951);try{ let el = document.getElementById('pandora-tooltip'); if (el) el.style.display = 'none'; }finally{__P.x(__pi)}}
 
 // 繪製黑市面板：24 件商品（桌面 3×8）·只顯示 icon／名稱／價格／購買·能力用 tooltip
-function pandoraRenderMarket(div) {
+function pandoraRenderMarket(div) {var __pi=__P.e(1953);try{
     if (!div) return;
     _pandoraDiv = div;
     let m = player.pandoraMarket2;
@@ -1667,7 +1667,7 @@ function pandoraRenderMarket(div) {
         if (typeof pandoraRelicBalanceHTML === 'function') relicBalance = pandoraRelicBalanceHTML();
         if (typeof pandoraRelicBoardHTML === 'function') relicBoard = pandoraRelicBoardHTML();
     } catch (e) {}
-    let cards = m.slots.map((s, i) => {
+    let cards = m.slots.map((s, i) => {var __pi=__P.e(1952);try{
         let d = s && DB.items[s.id]; if (!d) return '';
         let inst = { id: s.id, bless: s.bless === true };
         let rare = s.weight === 1;
@@ -1689,7 +1689,7 @@ function pandoraRenderMarket(div) {
             </div>
             ${btn}
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     div.innerHTML = `
     <div class="pandora-market-panel flex flex-col h-full w-full overflow-y-auto">
         <h3 class="pandora-market-title text-center font-bold text-purple-400 drop-shadow-md leading-none shrink-0">潘朵拉黑市
@@ -1724,10 +1724,10 @@ function pandoraRenderMarket(div) {
         <p id="pandora-msg" class="font-bold text-center shrink-0 empty:hidden">${_pandoraNoticeHTML(m)}</p>
     </div>`;
     try { if (typeof pandoraRelicBindBoardCountdowns === 'function') pandoraRelicBindBoardCountdowns(); } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 
 // 購買指定格商品（上架時已決定祝福與否；售出格保持「已售出」直到該格輪換）
-function buyPandoraItem(i) {
+function buyPandoraItem(i) {var __pi=__P.e(1954);try{
     let m = player.pandoraMarket2;
     let s = m && m.slots && m.slots[i];
     let msgEl = () => document.getElementById('pandora-msg');
@@ -1756,11 +1756,11 @@ function buyPandoraItem(i) {
     pandoraRenderMarket(_pandoraDiv);
     try { renderSyslogPandora(); } catch (e) {}
     let e2 = msgEl(); if (e2) e2.innerHTML = '<span class="text-green-400">購買成功！</span>';
-}
+}finally{__P.x(__pi)}}
 
 
 /* ===== 玩家自訂名稱：點擊左上狀態欄名稱 → 輸入框 → 確認 ===== */
-function startEditName(el = document.getElementById('st-class')) {
+function startEditName(el = document.getElementById('st-class')) {var __pi=__P.e(1955);try{
     if (window._editingName || !player.cls) return;
     window._editingName = true;
     el.innerHTML = `<input id="name-edit-input" type="text" maxlength="12" aria-label="角色名稱" `
@@ -1772,8 +1772,8 @@ function startEditName(el = document.getElementById('st-class')) {
     input.value = player.name || '';
     input.addEventListener('input', () => input.setCustomValidity(''));
     input.focus(); input.select();
-}
-function confirmEditName() {
+}finally{__P.x(__pi)}}
+function confirmEditName() {var __pi=__P.e(1956);try{
     let input = document.getElementById('name-edit-input');
     if (!input) return false;
     const name = cleanRoleName(input.value);
@@ -1787,13 +1787,13 @@ function confirmEditName() {
     updateUI();
     saveGame();
     return true;
-}
-function cancelEditName() {
+}finally{__P.x(__pi)}}
+function cancelEditName() {var __pi=__P.e(1957);try{
     window._editingName = false;
     updateUI();
-}
+}finally{__P.x(__pi)}}
 
-window.onload = () => {
+window.onload = () => {var __pi=__P.e(1958);try{
     migrateSaves();
     try { _applyVfxPref(); } catch (e) {}   // 🎚️ 套用標題畫面的「戰鬥特效開關」偏好（持久化於 localStorage）
     const versionLabel = document.getElementById('login-version');
@@ -1803,25 +1803,25 @@ window.onload = () => {
             : GAME_VERSION;
     }
     try { if (typeof wireBuffEnders === 'function') wireBuffEnders(); } catch (e) {}   // 🔧 藥水/卷軸維持型增益勾選框：取消打勾即立即結束
-};
+}finally{__P.x(__pi)}};
 
 /* ===== 城鎮商店/製作介面：游標移到物品圖片上顯示物品資訊（tooltip） ===== */
-(function(){
+(function(){var __pi=__P.e(1968);try{
     let tipEl = null, ICON2ID = null;
     const TYPE_LABEL = { wpn:'武器', arm:'防具', acc:'飾品', scroll:'卷軸', pot:'藥水', skillbk:'魔法書', etc:'道具', material:'素材' };
     const STAT_LABEL = { ac:'AC', mr:'魔防(MR)', dr:'傷害減免', er:'迴避(ER)', str:'力量', dex:'敏捷', con:'體質', int:'智力', wis:'精神', cha:'魅力', mhp:'HP上限', mmp:'MP上限', hpR:'HP恢復', mpR:'MP恢復', resFire:'火屬性抗性', resWater:'水屬性抗性', resEarth:'地屬性抗性', resWind:'風屬性抗性', meleeHit:'近距離命中', rangedHit:'遠距離命中', meleeDmg:'近距離傷害', rangedDmg:'遠距離傷害', mdmg:'魔法傷害', extraHit:'額外命中', extraDmg:'額外傷害' };
     const EFF_LABEL = { moonburst:'月光爆裂', pierce:'穿透', dice_death:'即死', haste:'自我加速', immStone:'免疫石化', mp_drain:'命中恢復MP', crush:'重擊', cleave:'切割' };
     function sgn(v){ return (v>=0?'+':'') + v; }
     // ⚠️ 先定義者勝：多件物品可能共用同一張圖（例：沙哈之箭借用 箭.png），後者若覆蓋 key 會讓前者的 hover tooltip 顯示成後者。
-    function buildMap(){ ICON2ID = {}; for(let id in DB.items){ let d = DB.items[id]; if(d){ let k = getIconUrl(d); if(!(k in ICON2ID)) ICON2ID[k] = id; } } }
-    function getTip(){ if(!tipEl){ tipEl = document.createElement('div'); tipEl.className = 'game-tooltip'; document.body.appendChild(tipEl); } return tipEl; }
-    function hideTip(){ if(tipEl){ tipEl.style.display = 'none'; tipEl._id = null; } }   // ⚠️ 一併清單例快取鍵：鍵只含 uid，物品「原地」變動（強化 +N／碧恩屬性賦予）後 uid 不變 → 不清就會一直顯示改動前的舊內容
+    function buildMap(){var __pi=__P.e(1959);try{ ICON2ID = {}; for(let id in DB.items){ let d = DB.items[id]; if(d){ let k = getIconUrl(d); if(!(k in ICON2ID)) ICON2ID[k] = id; } } }finally{__P.x(__pi)}}
+    function getTip(){var __pi=__P.e(1960);try{ if(!tipEl){ tipEl = document.createElement('div'); tipEl.className = 'game-tooltip'; document.body.appendChild(tipEl); } return tipEl; }finally{__P.x(__pi)}}
+    function hideTip(){var __pi=__P.e(1961);try{ if(tipEl){ tipEl.style.display = 'none'; tipEl._id = null; } }finally{__P.x(__pi)}}   // ⚠️ 一併清單例快取鍵：鍵只含 uid，物品「原地」變動（強化 +N／碧恩屬性賦予）後 uid 不變 → 不清就會一直顯示改動前的舊內容
     // ===== 技能 tooltip（技能頁：游標移到技能上顯示能力）=====
     const SK_TYPE = { atk:'攻擊', heal:'治癒', buff:'增益', manual:'手動', convert:'轉換', summon:'召喚' };
     const SK_ELE = { fire:'火', water:'水', earth:'地', wind:'風', none:'無' };
     const SK_STAT2 = { ac:'AC', mr:'魔防', dr:'傷害減免', er:'迴避', str:'力量', dex:'敏捷', con:'體質', int:'智力', wis:'精神', cha:'魅力', extraDmg:'額外傷害', extraHit:'額外命中', magicDmg:'魔法傷害', extraMp:'額外MP', mpR:'MP恢復', hpR:'HP恢復', meleeHit:'近距命中', rangedHit:'遠距命中', meleeDmg:'近距傷害', rangedDmg:'遠距傷害', resFire:'火屬性抗性', resWater:'水屬性抗性', resEarth:'地屬性抗性', resWind:'風屬性抗性' };
     const SK_MEFF = { teleport:'瞬間移動', sense:'能量感測', recall:'回村', charm:'迷魅', barrier:'隔絕無敵（無法攻擊/施法/用道具・不受任何傷害・不自然恢復）' };
-    function buildSkillTipHTML(sid){
+    function buildSkillTipHTML(sid){var __pi=__P.e(1962);try{
         let sk = DB.skills[sid]; if(!sk) return '';
         let tc = sk.type==='atk'?'text-cyan-300':(sk.type==='heal'?'text-green-300':(sk.type==='manual'?'text-amber-300':'text-purple-300'));
         let parts = [];
@@ -1876,8 +1876,8 @@ window.onload = () => {
         if(eff.length) parts.push(`<div class="text-rose-300" style="font-size:12px;">${eff.join(' ／ ')}</div>`);
         if(sk.msg) parts.push(`<div class="text-slate-400" style="font-size:11px;margin-top:4px;">${sk.msg}</div>`);
         return parts.join('');
-    }
-    function buildItemTipHTML(id, hidePrice){
+    }finally{__P.x(__pi)}}
+    function buildItemTipHTML(id, hidePrice){var __pi=__P.e(1964);try{
         let d = DB.items[id]; if(!d) return '';
         let nameColor = getItemColor({ id });
         let parts = [];
@@ -1895,9 +1895,9 @@ window.onload = () => {
             if(ex.length) parts.push(`<div class="text-slate-300">${ex.join(' / ')}</div>`);
         } else if(d.type === 'arm' || d.type === 'acc'){
             let st = [];
-            ['ac','mr','dr','er','str','dex','con','int','wis','cha','mhp','mmp','hpR','mpR','resFire','resWater','resEarth','resWind','meleeHit','rangedHit','meleeDmg','rangedDmg','mdmg','extraHit','extraDmg'].forEach(k => {
+            ['ac','mr','dr','er','str','dex','con','int','wis','cha','mhp','mmp','hpR','mpR','resFire','resWater','resEarth','resWind','meleeHit','rangedHit','meleeDmg','rangedDmg','mdmg','extraHit','extraDmg'].forEach(k => {var __pi=__P.e(1963);try{
                 if(d[k] !== undefined && d[k] !== 0) st.push(`${STAT_LABEL[k]||k} ${sgn(k === 'ac' ? -d[k] : d[k])}`);   // 🔧 AC 顯示取負（ac:3 ＝ 防禦 AC-3，越低越好），與背包資訊欄一致
-            });
+            }finally{__P.x(__pi)}});
             if(st.length) parts.push(`<div class="text-slate-300">${st.join(' / ')}</div>`);
         } else if(d.type === 'skillbk' && d.sk && DB.skills[d.sk]){
             parts.push(`<div class="text-purple-300">習得技能：${DB.skills[d.sk].n}</div>`);
@@ -2004,20 +2004,20 @@ window.onload = () => {
         let _rawDesc = typeof tooltipItemDescription === 'function' ? tooltipItemDescription(d, id) : d.d;
         if(_rawDesc) parts.push(`<div class="text-slate-400" style="font-size:11px;margin-top:4px;">${_rawDesc}</div>`);
         return parts.join('');
-    }
+    }finally{__P.x(__pi)}}
     // 取出 hover 物品的實例（倉庫或背包），供倉庫等以實例顯示的清單使用
-    function findTipItem(src, uidv){
+    function findTipItem(src, uidv){var __pi=__P.e(1965);try{
         try {
             if(src === 'wh'){ let w = loadWarehouse(); return ((w && w.items) || []).find(x => x.uid === uidv) || null; }
             if(src === 'eq'){ let e = (typeof player !== 'undefined' && player && player.eq) || {}; for(let k in e){ if(e[k] && e[k].uid === uidv) return e[k]; } if(e.guard && e.guard.uid === uidv) return e.guard; /* 🔌 加掛版補丁:守護者格條列 */ return null; }   // 🖱️ 已裝備物品（裝備視窗格）：從 player.eq 找實例
             return (player.inv || []).find(x => x.uid === uidv) || null;
         } catch(e){ return null; }
-    }
+    }finally{__P.x(__pi)}}
     // 11-27 Ping：說明框只靠 mousemove 收起，捲動視窗、點按鈕、滑鼠離開畫面時會一直留著蓋住內容 → 這些情況一律收起
-    ['scroll','wheel','mousedown','touchstart'].forEach(function(t){ document.addEventListener(t, function(){ hideTip(); }, { capture:true, passive:true }); });
+    ['scroll','wheel','mousedown','touchstart'].forEach(function(t){var __pi=__P.e(1966);try{ document.addEventListener(t, function(){ hideTip(); }, { capture:true, passive:true }); }finally{__P.x(__pi)}});
     window.addEventListener('blur', function(){ hideTip(); });
     document.documentElement.addEventListener('mouseleave', function(){ hideTip(); });
-    document.addEventListener('mousemove', function(e){
+    document.addEventListener('mousemove', function(e){var __pi=__P.e(1967);try{
         let host = e.target && e.target.closest ? e.target.closest('.tip-host') : null;
         let ic = document.getElementById('interaction-content');
         let eb = document.getElementById('equip-book');
@@ -2074,6 +2074,6 @@ window.onload = () => {
         if(y + h > window.innerHeight - 6) y = e.clientY - pad - h;
         el.style.left = Math.max(4, x) + 'px';
         el.style.top = Math.max(4, y) + 'px';
-    });
+    }finally{__P.x(__pi)}});
     document.addEventListener('mousedown', hideTip);
-})();
+}finally{__P.x(__pi)}})();

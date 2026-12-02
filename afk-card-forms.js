@@ -1,14 +1,14 @@
-/* Diamond monster forms and original ascension appearances.
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Diamond monster forms and original ascension appearances.
  * Visual references: official Lineage Remastered classic-form showcase,
  * Lineage M mythic-form announcements, and Lineage W mythic Death Knight.
  * Tier names and combat bonuses below are this project's design, not official
  * R/M/W balance data. Existing project sprites and speed tables are reused.
  */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(8150);try{
   var W = window;
   if (typeof CARD_MOB_INFO === 'undefined' || typeof DB === 'undefined' || typeof findPolyForm !== 'function') return;
-  var copy = function (v) { return JSON.parse(JSON.stringify(v)); };
+  var copy = function (v) {var __pi=__P.e(8112);try{ return JSON.parse(JSON.stringify(v)); }finally{__P.x(__pi)}};
   var nativeFind = W.findPolyForm, cache = Object.create(null);
   var T=W.AFK_TOGGLES;
   if(T)T.register({id:'card-aura',name:'變身光環',desc:'顯示鑽石、神話、天上與時空變身的光環；關閉後保留全部能力。',group:'遊戲介面',parent:'card-ascension'});
@@ -42,20 +42,20 @@
   ];
   // 每個變身自己的效果：依戰鬥型態給主傷害／命中，再依序輪一項副加成（玩家 2026-10-23：每個變身都有自己效果）
   var MAGIC_FORMS = /法師|賢|夏納|伊詩蒂|陰陽|艾迪爾|巫|魔/;
-  var roleOf = function (name) { if (typeof RANGED_POLY_FORMS !== 'undefined' && RANGED_POLY_FORMS.has(name)) return 'ranged'; return MAGIC_FORMS.test(name) ? 'magic' : 'melee'; };
+  var roleOf = function (name) {var __pi=__P.e(8113);try{ if (typeof RANGED_POLY_FORMS !== 'undefined' && RANGED_POLY_FORMS.has(name)) return 'ranged'; return MAGIC_FORMS.test(name) ? 'magic' : 'melee'; }finally{__P.x(__pi)}};
   var SECOND = [['hpR','HP 自然恢復'],['mpR','MP 自然恢復'],['mr','魔法防禦'],['dr','傷害減免'],['er','遠距離迴避'],['extraMp','額外魔法點數'],['hitstunReduce','受擊硬直減少 %'],['moveSpeedPct','移動速度 %']];
   var SECOND_VAL = { hpR: 5, mpR: 3, mr: 5, dr: 2, er: 3, extraMp: 3, hitstunReduce: 5, moveSpeedPct: 5 };
   var MAIN = { melee: [['meleeDmg','近距離傷害'],['meleeHit','近距離命中']], ranged: [['rangedDmg','遠距離傷害'],['rangedHit','遠距離命中']], magic: [['magicDmg','魔法傷害'],['magicHit','魔法命中']] };
   var TIER_SCALE = { mythic: 1, celestial: 2, spacetime: 3 };
-  function bonusFor(tier, baseName, index) {
+  function bonusFor(tier, baseName, index) {var __pi=__P.e(8116);try{
     var k = TIER_SCALE[tier] || 1, role = roleOf(baseName), out = {}, txt = [];
-    MAIN[role].forEach(function (m) { out[m[0]] = 3 * k; txt.push(m[1] + ' +' + (3 * k)); });
+    MAIN[role].forEach(function (m) {var __pi=__P.e(8114);try{ out[m[0]] = 3 * k; txt.push(m[1] + ' +' + (3 * k)); }finally{__P.x(__pi)}});
     // 副加成：依序取 8 項裡的兩項組合（28 種組合，同階內每種都不同；超過 28 再多加一項）
     var pairs = []; for (var x = 0; x < SECOND.length; x++) for (var y = x + 1; y < SECOND.length; y++) pairs.push([x, y]);
     var pick = pairs[index % pairs.length].slice(); if (index >= pairs.length) pick.push((index - pairs.length) % SECOND.length);
-    pick.forEach(function (si) { var sec = SECOND[si]; out[sec[0]] = (out[sec[0]] || 0) + SECOND_VAL[sec[0]] * k; txt.push(sec[1] + ' +' + SECOND_VAL[sec[0]] * k); });
+    pick.forEach(function (si) {var __pi=__P.e(8115);try{ var sec = SECOND[si]; out[sec[0]] = (out[sec[0]] || 0) + SECOND_VAL[sec[0]] * k; txt.push(sec[1] + ' +' + SECOND_VAL[sec[0]] * k); }finally{__P.x(__pi)}});
     return { stats: out, text: '專屬效果：' + txt.join('、').replace(/ %/g, '%').replace(/% \+(\d+)/g, ' +$1%') + '。' };
-  }
+  }finally{__P.x(__pi)}}
   var tiers = {
     mythic:{name:'神話',stat:20,resist:100,mult:5,crit:0,critDamage:0,color:'#f6c766',className:'afk-card-mythic',lore:'金焰守住不滅的輪廓，古老傳說在第一擊甦醒。'},
     celestial:{name:'天上',stat:30,resist:150,mult:10,crit:10,critDamage:0,color:'#fff0b8',className:'afk-card-celestial',lore:'羽光展開，星冠垂落；一擊如晨曦穿透長夜。'},
@@ -78,25 +78,25 @@
     { key:'aquarius', z:'水瓶座', base:'陰陽師', sp:'絕對零度：直接擊殺 HP 低於 20% 的非首領怪物', bonus:{} },
     { key:'pisces', z:'雙魚座', base:'絲莉安', sp:'玫瑰之癒：每秒恢復自己 2% 最大 HP；每 10 秒全體隊友（傭兵、寵物、召喚物）恢復 2% 最大 HP', bonus:{} },
   ];
-  function description(tier) {
+  function description(tier) {var __pi=__P.e(8117);try{
     var t=tiers[tier],s='初擊之力：對每隻怪物的首次傷害 ×'+t.mult+'。六項能力各 +'+t.stat+'，火、水、風、地、無屬性抗性各 +'+t.resist+'。';
     if(tier==='spacetime')s='初擊之力：對每隻怪物的首次傷害 ×15（共用冷卻 30 秒）。六項能力各 +50，五屬性抗性各 +200。';
     if(t.crit)s+=' 近距離、遠距離、魔法爆擊率各 +'+t.crit+'%。';
     if(t.critDamage)s+=' 三種爆擊傷害各 +'+t.critDamage+'%。時之餘波：副本中每秒對所有敵人造成 500 點真實傷害。';
     return s;
-  }
+  }finally{__P.x(__pi)}}
   // Mythic cards upgrade the existing selectable Lv70+ forms. Equipment-only
   // transformations are not part of the scroll collection or its unlock gate.
   // 神話 32 種（玩家 2026-10-23）：選得到的變身裡等級最高的 32 種（原本只有 Lv70 以上的 14 種，ID 不變）
   var highForms=[],seenHigh=Object.create(null),pool=[];
-  function addHigh(f){if(!f||!(Number(f.lv)>0)||seenHigh[f.n])return;seenHigh[f.n]=true;pool.push(copy(f));}
+  function addHigh(f){var __pi=__P.e(8118);try{if(!f||!(Number(f.lv)>0)||seenHigh[f.n])return;seenHigh[f.n]=true;pool.push(copy(f));}finally{__P.x(__pi)}}
   if(typeof POLY_TIERS!=='undefined')POLY_TIERS.forEach(function(t){t.forms.forEach(addHigh);});
   if(typeof CONTROL_ONLY_POLY_FORMS!=='undefined')CONTROL_ONLY_POLY_FORMS.forEach(addHigh);
   (W.__afkPolyCatalog||[]).forEach(addHigh);
-  pool.sort(function(a,b){return b.lv-a.lv||a.n.localeCompare(b.n,'zh-Hant');});
+  pool.sort(function(a,b){var __pi=__P.e(8119);try{return b.lv-a.lv||a.n.localeCompare(b.n,'zh-Hant');}finally{__P.x(__pi)}});
   highForms=pool.slice(0,32);
-  highForms.sort(function(a,b){return a.lv-b.lv||a.n.localeCompare(b.n,'zh-Hant');});
-  highForms.forEach(function(base,hi){
+  highForms.sort(function(a,b){var __pi=__P.e(8120);try{return a.lv-b.lv||a.n.localeCompare(b.n,'zh-Hant');}finally{__P.x(__pi)}});
+  highForms.forEach(function(base,hi){var __pi=__P.e(8121);try{
     var id='mythic_'+Array.from(base.n).map(function(c){return c.codePointAt(0).toString(16);}).join('_');
     var f=copy(base),n='神話・'+base.n;
     f.n=n;f.c=tiers.mythic.className;f.cardAscensionId=id;f.cardAscensionTier='mythic';f.cardVisualBase=base.n;f.cardNativeLevel=base.lv;
@@ -105,11 +105,11 @@
     var ml='「'+base.n+'」的英靈被金焰重新鍛入卡中，第一擊便喚醒古老的傳說。';
     catalog.mythic.push({id:id,n:n,tier:'mythic',form:f,prototype:base.n,level:base.lv,role:'高階變身',lore:ml,bonus:bm.stats,desc:ml+' '+description('mythic')+' '+bm.text});
     if(typeof MORPH_BATTLE_ALIAS!=='undefined')MORPH_BATTLE_ALIAS[n]=MORPH_BATTLE_ALIAS[base.n]||base.n;
-  });
-  prototypes.forEach(function (p,pi) {
+  }finally{__P.x(__pi)}});
+  prototypes.forEach(function (p,pi) {var __pi=__P.e(8123);try{
     var found=nativeFind(p.name);
     if(!found){console.warn('[AFK-card-forms] 找不到變身原型：'+p.name);return;}
-    ['celestial','spacetime'].forEach(function (key) {
+    ['celestial','spacetime'].forEach(function (key) {var __pi=__P.e(8122);try{
       if(!p[key])return;
       var t=tiers[key],id=key+'_'+p.key,n=t.name+'・'+p[key],form=copy(found.form),bb=bonusFor(key,p.name,pi);
       form.n=n;form.c=t.className;form.cardAscensionId=id;form.cardAscensionTier=key;form.cardVisualBase=p.name;form.cardNativeLevel=found.form.lv;
@@ -117,9 +117,9 @@
       var pl=(key==='celestial'?CEL_LORE:ST_LORE)[p[key]]||t.lore;
       catalog[key].push({id:id,n:n,tier:key,form:form,prototype:p.name,role:p.role,lore:pl,bonus:bb.stats,desc:pl+' '+description(key)+' '+bb.text});
       if(typeof MORPH_BATTLE_ALIAS!=='undefined')MORPH_BATTLE_ALIAS[n]=MORPH_BATTLE_ALIAS[p.name]||p.name;
-    });
-  });
-  ZODIAC.forEach(function (z) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
+  ZODIAC.forEach(function (z) {var __pi=__P.e(8124);try{
     var found=nativeFind(z.base);
     if(!found){console.warn('[AFK-card-forms] 找不到聖衣外型：'+z.base);return;}
     var t=tiers.samsara,id='samsara_'+z.key,n=z.z+'聖衣',form=copy(found.form);
@@ -129,8 +129,8 @@
     catalog.samsara.push({id:id,n:n,tier:'samsara',form:form,prototype:z.base,role:'星座聖衣',lore:zl,zodiac:z.key,special:z.sp,specialBonus:copy(z.bonus),
       desc:zl+' 封印型態（沒有翅膀）：效果同時空變身，另有最終減傷 +100。解除封印（第二次取得，有翅膀）：六項能力各 +75、五屬性抗性各 +250、爆擊傷害 +100%、最終減傷 +500，並得到特殊能力「'+z.sp+'」。以解除封印的樣子穿上 5 次後失去光輝、回到封印型態，要用雅典娜祝福恢復。副本內一律回到封印型態、沒有特殊能力。缺點：沒回安全區連續戰鬥 30 分鐘會解除變身，冷卻 30 分鐘（期間不能變身聖衣）。'});
     if(typeof MORPH_BATTLE_ALIAS!=='undefined')MORPH_BATTLE_ALIAS[n]=MORPH_BATTLE_ALIAS['輪迴・'+n]=MORPH_BATTLE_ALIAS[z.base]||z.base;   // 舊存檔的「輪迴・X聖衣」照樣有外觀
-  });
-  function monsterForm(name) {
+  }finally{__P.x(__pi)}});
+  function monsterForm(name) {var __pi=__P.e(8125);try{
     var info=CARD_MOB_INFO[name],mob=info&&DB.mobs[info.id]||info&&info.mob;
     if(!mob||!(Number(mob.atkSpd)>0))return null;
     // Enemy attack scheduling uses floor(atkSpd * 10), not the ordinary
@@ -141,11 +141,11 @@
       cache[name]={sig:sig,form:{n:name,lv:1,c:'c-card-diamond',atkApm:600/attackTicks,cast:mob.castSpd==null?0:Math.max(0,Number(mob.castSpd)*10),stun:Number(mob.hitstun)>0?Number(mob.hitstun):10,wlk:16,cardMonster:name,cardMobId:info.id,cardNativeAttackTicks:attackTicks}};
     }
     return copy(cache[name].form);
-  }
+  }finally{__P.x(__pi)}}
   var F=W.AFK_CARD_FORMS={
     catalog:catalog,tiers:tiers,zodiac:ZODIAC,description:description,monsterForm:monsterForm,highForms:highForms,
     monsterNames:function(){return Object.keys(CARD_MOB_INFO);},
-    isMonsterName:function(name){return Object.prototype.hasOwnProperty.call(CARD_MOB_INFO,name);},
+    isMonsterName:function(name){var __pi=__P.e(8126);try{return Object.prototype.hasOwnProperty.call(CARD_MOB_INFO,name);}finally{__P.x(__pi)}},
     references:[
       'https://tw.beanfun.com/lineagenew/events/2019remastered/index.html',
       'https://tw-event.beanfun.com/LineageM/EventAD/EventAD.aspx?EventADID=468',
@@ -153,18 +153,18 @@
       'https://lineagew.plaync.com/tw/board/update/view?articleId=50162501'
     ]
   };
-  function activeForm(actor) {
+  function activeForm(actor) {var __pi=__P.e(8127);try{
     var A=W.AFK_CARD_ASCENSION;
     if(!A||(T&&!T.enabled('card-ascension'))||!actor||actor._setPoly||!actor.buffs||!(actor.buffs.poly>0))return null;
     var f=actor.poly;if(!f)return null;
     if(f.cardAscensionId)return A.active(actor)?f:null;
     if(f.cardMonster&&A.canUseForm&&A.canUseForm(f,actor))return f;
     return null;
-  }
+  }finally{__P.x(__pi)}}
   // Use each monster's existing battle animation when it has no normal
   // polymorph sprite. Static monsters keep their own portrait as a fallback.
   var oldBattle=W._actorBattleForm;
-  if(typeof oldBattle==='function')W._actorBattleForm=function(actor,allyGroup){
+  if(typeof oldBattle==='function')W._actorBattleForm=function(actor,allyGroup){var __pi=__P.e(8128);try{
     var f=activeForm(actor);
     if(f&&f.cardAscensionId&&f.classMorph&&typeof _classForm==='function')return _classForm(actor,!!allyGroup,f.cardVisualBase)||oldBattle.apply(this,arguments);
     if(!f||!f.cardMonster)return oldBattle.apply(this,arguments);
@@ -176,19 +176,19 @@
     }
     var info=CARD_MOB_INFO[name],mob=info&&DB.mobs[info.id]||{},fallback=oldBattle.apply(this,arguments);
     return{key:'diamond-static:'+name,domKey:'diamond-static:'+name,base:'',wpn:null,cardStaticUrl:mob.img||'assets/icons/monsters/'+encodeURIComponent(name)+'.png',cardFallbackForm:fallback};
-  };
+  }finally{__P.x(__pi)}};
   var oldProbe=W._battleSpriteProbe;
-  if(typeof oldProbe==='function')W._battleSpriteProbe=function(form){
+  if(typeof oldProbe==='function')W._battleSpriteProbe=function(form){var __pi=__P.e(8131);try{
     if(!form||!form.cardStaticUrl)return oldProbe.apply(this,arguments);
     if(typeof _morphBattleCache==='undefined')return;
     _morphBattleCache[form.key]='probing';var im=new Image();
-    im.onload=function(){_morphBattleCache[form.key]={idle:[im,im],shadow:{},weapon:{}};};
-    im.onerror=function(){
+    im.onload=function(){var __pi=__P.e(8129);try{_morphBattleCache[form.key]={idle:[im,im],shadow:{},weapon:{}};}finally{__P.x(__pi)}};
+    im.onerror=function(){var __pi=__P.e(8130);try{
       if(form.cardFallbackForm){var fb=Object.assign({},form.cardFallbackForm,{key:form.key,domKey:form.domKey});oldProbe.call(W,fb);}
       else _morphBattleCache[form.key]={idle:null,shadow:{},weapon:{}};
-    };
+    }finally{__P.x(__pi)}};
     im.src=form.cardStaticUrl;
-  };
+  }finally{__P.x(__pi)}};
   var style=document.createElement('style');style.id='afk-card-aura-style';
   style.textContent=`
 .afk-card-mythic{color:#f6c766;text-shadow:0 0 8px #9a651c}
@@ -229,17 +229,17 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
 @media(prefers-reduced-motion:reduce){.afk-trans-aura *{animation:none!important}}
 `;
   document.head.appendChild(style);
-  function visibility(){if(document.body)document.body.classList.toggle('afk-card-background',document.hidden);}
+  function visibility(){var __pi=__P.e(8132);try{if(document.body)document.body.classList.toggle('afk-card-background',document.hidden);}finally{__P.x(__pi)}}
   document.addEventListener('visibilitychange',visibility);visibility();
   var decorationState=new WeakMap(),geometryCache=Object.create(null);
   // 身體中線（玩家 2026-10-27：翅膀亂飄、離角色有點遠）：原本只看頭頂 18% 的像素，揮武器、頭髮飄動、披風都會把中線拉來拉去；
   //   改看頭頂往下 12%～55%（頭、肩、軀幹）的不透明像素取中位數，武器只佔少數像素，中線穩很多
-  function torsoXs(data,w,l,r,t,b){
+  function torsoXs(data,w,l,r,t,b){var __pi=__P.e(8133);try{
     var xs=[],h=b-t,y1=t+Math.round(h*.12),y2=Math.min(b,t+Math.max(6,Math.round(h*.55)));
     for(var yy=y1;yy<=y2;yy++)for(var xx=l;xx<=r;xx++)if(data[(yy*w+xx)*4+3]>32)xs.push(xx);
     return xs;
-  }
-  function auraGeometry(body,key){
+  }finally{__P.x(__pi)}}
+  function auraGeometry(body,key){var __pi=__P.e(8134);try{
     if(geometryCache[key])return geometryCache[key];
     if(!body||!body.complete||!body.naturalWidth||!body.naturalHeight)return null;
     var w=body.naturalWidth,h=body.naturalHeight,box={left:w*.25,right:w*.75,top:h*.25,bottom:h*.9};
@@ -261,25 +261,25 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     }catch(e){} // Cross-origin portraits keep a bounded geometric fallback.
     var bh=box.bottom-box.top,bw=box.right-box.left;
     return geometryCache[key]={rawHx:box.hx!=null?box.hx:(box.left+box.right)/2,rawBottom:h-box.bottom,hx:box.hx!=null?box.hx:(box.left+box.right)/2,left:box.hx!=null?box.hx:(box.left+box.right)/2,bottom:h-box.bottom+Math.max(3,bh*.04),width:Math.max(64,Math.min(180,bw*1.6)),height:Math.max(70,Math.min(220,bh*1.35))};
-  }
+  }finally{__P.x(__pi)}}
   // 特效跟著角色動（玩家 2026-10-26）：每一幀的身體位置（頭頂中線、腳底）跟量光環時那一幀比，差多少就把光環／背飾／動態特效一起平移
   //   每張幀圖只量一次（快取），不影響效能
   var frameCache=Object.create(null),frameN=0;
   // 第一次看到的幀圖不在當下逐像素分析（手機上一張要好幾毫秒、剛進遊戲會連著幾十張）：排到瀏覽器有空時再量，量好之前特效先不平移
-  var geoQueue=[],geoQueued=Object.create(null),geoSched=false,idle=typeof requestIdleCallback==='function'?requestIdleCallback:function(f){return setTimeout(function(){f({timeRemaining:function(){return 8;}});},50);};
-  function geoRun(dl){
+  var geoQueue=[],geoQueued=Object.create(null),geoSched=false,idle=typeof requestIdleCallback==='function'?requestIdleCallback:function(f){var __pi=__P.e(8136);try{return setTimeout(function(){var __pi=__P.e(8135);try{f({timeRemaining:function(){return 8;}});}finally{__P.x(__pi)}},50);}finally{__P.x(__pi)}};
+  function geoRun(dl){var __pi=__P.e(8137);try{
     geoSched=false;
     while(geoQueue.length&&(!dl||dl.timeRemaining()>2)){var x=geoQueue.shift();delete geoQueued[x.k];var im=x.img;if(im&&im.complete&&im.naturalWidth&&(im.currentSrc||im.src)===x.k&&frameCache[x.k]===undefined)frameGeoNow(im,x.k);}
     if(geoQueue.length&&!geoSched){geoSched=true;idle(geoRun,{timeout:1000});}
-  }
-  function frameGeo(img){
+  }finally{__P.x(__pi)}}
+  function frameGeo(img){var __pi=__P.e(8138);try{
     if(!img||!img.complete||!img.naturalWidth)return null;
     var k=img.currentSrc||img.src;if(!k)return null;if(frameCache[k]!==undefined)return frameCache[k];
     if(!geoQueued[k]&&geoQueue.length<200){geoQueued[k]=1;geoQueue.push({k:k,img:img});}
     if(!geoSched){geoSched=true;idle(geoRun,{timeout:1000});}
     return null;
-  }
-  function frameGeoNow(img,k){
+  }finally{__P.x(__pi)}}
+  function frameGeoNow(img,k){var __pi=__P.e(8139);try{
     var out=null,w=img.naturalWidth,h=img.naturalHeight;
     try{
       if(w*h<=1048576){
@@ -292,8 +292,8 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     }catch(e){}
     if(++frameN>1500){frameCache=Object.create(null);frameN=0;}
     return frameCache[k]=out;
-  }
-  function follow(el){
+  }finally{__P.x(__pi)}}
+  function follow(el){var __pi=__P.e(8140);try{
     if(!el)return;var base=el._afkFxBase;if(!base||!el.getAttribute('data-card-aura')){if(el._afkFxDx!==0||el._afkFxDy!==0){el.style.setProperty('--afk-fx-dx','0px');el.style.setProperty('--afk-fx-dy','0px');el._afkFxDx=el._afkFxDy=0;}return;}
     var g=frameGeo(el.querySelector('.pm-body'));if(!g)return;
     var tx=Math.max(-40,Math.min(40,g.hx-base.rawHx)),ty=Math.max(-40,Math.min(40,base.rawBottom-g.bottom));
@@ -303,11 +303,11 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     if(el._afkFxDx!=null&&Math.abs(dx-el._afkFxDx)<3&&Math.abs(dy-el._afkFxDy)<3)return;
     if(dx===el._afkFxDx&&dy===el._afkFxDy)return;el._afkFxDx=dx;el._afkFxDy=dy;
     el.style.setProperty('--afk-fx-dx',dx+'px');el.style.setProperty('--afk-fx-dy',dy+'px');
-  }
+  }finally{__P.x(__pi)}}
   // 聖衣背飾：12 星座各自不同、粗像素點陣（afk-cloth-art），只顯示在玩家自己身上
-  function clothWings(el,actor,tier,geometry){
+  function clothWings(el,actor,tier,geometry){var __pi=__P.e(8143);try{
     var w=el.querySelector(':scope > .afk-cloth-back'),P=typeof player!=='undefined'?player:null,ART=W.AFK_CLOTH_ART;
-    var row=tier==='samsara'&&W.AFK_CARD_ASCENSION&&actor&&actor.poly&&W.AFK_CARD_ASCENSION.catalog.samsara.filter(function(r){return r.id===actor.poly.cardAscensionId;})[0];
+    var row=tier==='samsara'&&W.AFK_CARD_ASCENSION&&actor&&actor.poly&&W.AFK_CARD_ASCENSION.catalog.samsara.filter(function(r){var __pi=__P.e(8141);try{return r.id===actor.poly.cardAscensionId;}finally{__P.x(__pi)}})[0];
     if(!row||!ART||!ART.strip||!P||actor!==P||el.id!=='player-morph-sprite'||W.__afkClothBaked){if(w)w.remove();return;}   // 2026-10-26：翅膀已畫進聖衣圖檔
     var A=W.AFK_CARD_ASCENSION,C=W.AFK_CARD_COMBAT,sealed=!!(A.sealed&&A.sealed(row.id,actor))||!!(C&&C.inDungeon&&C.inDungeon());
     if(!w||w.getAttribute('data-zodiac')!==row.zodiac){if(w)w.remove();w=document.createElement('span');w.className='afk-cloth-back is-pixel';w.setAttribute('aria-hidden','true');w.setAttribute('data-zodiac',row.zodiac);w.innerHTML='<i></i>';el.prepend(w);}
@@ -320,23 +320,23 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     var key=row.zodiac+'|'+ww+'x'+hh+'|'+(sealed?'s':'o')+'|'+(W.__afkClothPx||3);
     if(w.getAttribute('data-key')===key)return;
     w.setAttribute('data-key',key);
-    ART.strip(row.zodiac,ww,hh,sealed,function(o){
+    ART.strip(row.zodiac,ww,hh,sealed,function(o){var __pi=__P.e(8142);try{
       if(w.getAttribute('data-key')!==key||!o.url)return;
       var i=w.querySelector('i');if(!i)return;
       i.style.backgroundImage='url("'+o.url+'")';i.style.backgroundSize=(o.frames*100)+'% 100%';
       i.style.setProperty('--cbw',ww+'px');i.style.setProperty('--cbn',o.frames);
       i.style.animation=o.frames>1?'cb-frames '+o.dur+'s steps('+o.frames+') infinite':'none';
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 朝向：背對鏡頭（北、東北、西北）翅膀在身體前面；正東／正西側身收窄
-  function pixelFacing(el,actor){
+  function pixelFacing(el,actor){var __pi=__P.e(8144);try{
     var w=el&&el.querySelector(':scope > .afk-cloth-back.is-pixel');if(!w)return;
     // 只有變身圖本身有轉向（三方向變身的「背面」資料夾）時才跟著轉，否則角色沒轉身、翅膀卻跑到前面會很怪
     var d=actor&&actor._faceD!=null?actor._faceD:5,nm=typeof W._playerMorphName==='function'?W._playerMorphName():'',dir3=typeof MORPH_ANIM_3DIR!=='undefined'&&nm&&MORPH_ANIM_3DIR.has(nm);
     var mode=dir3&&d===1?'back':'front';
     if(w.getAttribute('data-face')!==mode){w.setAttribute('data-face',mode);if(mode==='back')el.appendChild(w);else el.prepend(w);}
-  }
-  function decorate(el,actor) {
+  }finally{__P.x(__pi)}}
+  function decorate(el,actor) {var __pi=__P.e(8146);try{
     if(!el)return;var f=(!T||T.enabled('card-aura'))&&activeForm(actor),tier=f&&(f.cardAscensionTier||'diamond');
     var down=!!(actor&&(actor.dead||actor._downed||(actor.curHp==null?actor.hp:actor.curHp)<=0));
     var visual=f&&(f.cardVisualBase||f.cardMonster||f.n)+'|'+(actor&&actor.avatar||''),body=tier&&el.querySelector('.pm-body');
@@ -352,14 +352,14 @@ body.afk-no-animation .afk-trans-aura *,body.afk-card-background .afk-trans-aura
     try{if(W.__afkCardFx)W.__afkCardFx(el,actor,f,tier,geometry,down);}catch(e){}
     if(!tier){el.removeAttribute('data-card-aura');el.classList.remove('afk-card-aura-downed');if(aura)aura.remove();return;}
     el.setAttribute('data-card-aura',tier);el.classList.toggle('afk-card-aura-downed',down);
-    if(!aura){aura=document.createElement('span');aura.className='afk-trans-aura';aura.setAttribute('aria-hidden','true');['ca-ring','ca-wings','ca-crown'].forEach(function(c){var x=document.createElement('i');x.className=c;aura.appendChild(x);});el.prepend(aura);}
+    if(!aura){aura=document.createElement('span');aura.className='afk-trans-aura';aura.setAttribute('aria-hidden','true');['ca-ring','ca-wings','ca-crown'].forEach(function(c){var __pi=__P.e(8145);try{var x=document.createElement('i');x.className=c;aura.appendChild(x);}finally{__P.x(__pi)}});el.prepend(aura);}
     if(geometry&&geometry.rawHx!=null)el._afkFxBase=geometry;
     if(geometry){aura.style.left=geometry.left+'px';aura.style.bottom=geometry.bottom+'px';aura.style.width=geometry.width+'px';aura.style.height=geometry.height+'px';}
     decorationState.get(el).aura=aura;
-  }
+  }finally{__P.x(__pi)}}
   var oldPlayer=W._playerMorphApply;
-  if(typeof oldPlayer==='function')W._playerMorphApply=function(){var v=oldPlayer.apply(this,arguments);var pel=document.getElementById('player-morph-sprite'),pp=typeof player!=='undefined'?player:null;decorate(pel,pp);pixelFacing(pel,pp);follow(pel);return v;};
+  if(typeof oldPlayer==='function')W._playerMorphApply=function(){var __pi=__P.e(8147);try{var v=oldPlayer.apply(this,arguments);var pel=document.getElementById('player-morph-sprite'),pp=typeof player!=='undefined'?player:null;decorate(pel,pp);pixelFacing(pel,pp);follow(pel);return v;}finally{__P.x(__pi)}};
   var oldParty=W._allySpritesApply;
-  if(typeof oldParty==='function')W._allySpritesApply=function(){var v=oldParty.apply(this,arguments);if(typeof _allySpriteStates!=='undefined'&&typeof player!=='undefined'&&player)(player.allies||[]).forEach(function(a){var s=_allySpriteStates[String(a._slot)];if(s){decorate(s.el,a);follow(s.el);}});return v;};
+  if(typeof oldParty==='function')W._allySpritesApply=function(){var __pi=__P.e(8149);try{var v=oldParty.apply(this,arguments);if(typeof _allySpriteStates!=='undefined'&&typeof player!=='undefined'&&player)(player.allies||[]).forEach(function(a){var __pi=__P.e(8148);try{var s=_allySpriteStates[String(a._slot)];if(s){decorate(s.el,a);follow(s.el);}}finally{__P.x(__pi)}});return v;}finally{__P.x(__pi)}};
   F.decorate=decorate;F.activeForm=activeForm;
-})();
+}finally{__P.x(__pi)}})();

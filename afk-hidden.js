@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-hidden.js — 隱藏條件（玩家 2026-10-29）
  *
  *   一、謀叛三人組：隊伍剛好三個人＝王子、男騎士、男法師（王族、騎士、法師各一，三人都是男性角色），
@@ -33,34 +33,34 @@
  *   開關：隱藏規則全部合併成一個開關 hiddenbonus「隱藏規則」（玩家 2026-10-30：以後新的隱藏規則也放進來；命運 afk-fate 也看這個開關）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9164);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'hiddenbonus', name: '隱藏規則', group: '隱藏規則',
     desc: '隊伍的組成、職業與性別、帶進副本的部隊……都可能左右戰局（內容不公開）。' });
   if (T && !T.enabled('hiddenbonus')) return;
   var KNIGHT_LOAD = 0.05, KNIGHT_CD = 100;
   var TRAITOR_MAP = 'afk_traitor_whisper', TRIO = ['royal', 'knight', 'mage'], FOES = { '反王肯恩': 1, '賽尼斯(首領)': 1 };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var male = function (a) { var v = String(a && a.avatar || ''); return v === '王子' || v.charAt(0) === '男'; };
-  var trio = function () {
+  var P = function () {var __pi=__P.e(9077);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var male = function (a) {var __pi=__P.e(9078);try{ var v = String(a && a.avatar || ''); return v === '王子' || v.charAt(0) === '男'; }finally{__P.x(__pi)}};
+  var trio = function () {var __pi=__P.e(9079);try{
     var p = P(); if (!p) return false;
     var party = [p].concat(GiranPartyView.combatAllies(p)).filter(Boolean);
     if (party.length !== 3 || !party.every(male)) return false;
     var cls = party.map(function (a) { return a.cls; }).sort();
     return cls.join(',') === TRIO.slice().sort().join(',');
-  };
-  var inTraitor = function () { return typeof mapState !== 'undefined' && mapState && mapState.current === TRAITOR_MAP; };
-  var isMember = function (a) { var p = P(); return !!(p && a && (a === p || GiranPartyView.combatAllies(p).indexOf(a) >= 0)); };
-  var kingFoe = function (actor, target) {
+  }finally{__P.x(__pi)}};
+  var inTraitor = function () {var __pi=__P.e(9080);try{ return typeof mapState !== 'undefined' && mapState && mapState.current === TRAITOR_MAP; }finally{__P.x(__pi)}};
+  var isMember = function (a) {var __pi=__P.e(9081);try{ var p = P(); return !!(p && a && (a === p || GiranPartyView.combatAllies(p).indexOf(a) >= 0)); }finally{__P.x(__pi)}};
+  var kingFoe = function (actor, target) {var __pi=__P.e(9082);try{
     if (!actor || !target || !FOES[target.n] || !male(actor) || TRIO.indexOf(actor.cls) < 0) return false;
     var m = typeof mapState !== 'undefined' && mapState ? String(mapState.current || '') : '';
     return m.indexOf('pride') === 0 || !!(typeof state !== 'undefined' && state && state.prideClimb);
-  };
+  }finally{__P.x(__pi)}};
   var hooked = false;   // 只包一次（之後別的外掛再包 C.damage，外層就沒有旗標了）
-  var hook = function () {
+  var hook = function () {var __pi=__P.e(9084);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function' || C.damage.__afkHidden) return; hooked = true;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(9083);try{
       try {   // 騎士的負重：每 10 秒一次，基礎傷害 + 負重上限×0.05
         var kd = opt && opt.kind;
         if (amount > 0 && actor && actor.cls === 'knight' && isMember(actor) && (kd === 'melee' || kd === 'ranged')) {
@@ -80,39 +80,39 @@
         if (v > 0 && wrath(target)) v = Math.floor(v * 0.5);   // 不動怒威：受到的傷害 −50%
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     C.damage.__afkHidden = true;
-  };
+  }finally{__P.x(__pi)}};
   hook(); W.addEventListener('load', hook);
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return (mob && isMember(ent) && inTraitor() && trio()) ? 0.5 : 1; });
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(9085);try{ return (mob && isMember(ent) && inTraitor() && trio()) ? 0.5 : 1; }finally{__P.x(__pi)}});
   (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return wrath(mob) ? 1.5 : 1; });   // 不動怒威：造成的傷害 +50%
 
   // ── 撼動：謀叛者的低語裡亞丁禁衛軍沒有作用（afk-castle-guards 問這個）──
-  W.__afkGuardShaken = function (g) { return !!(g && g.city === 'aden_elite' && inTraitor()); };
+  W.__afkGuardShaken = function (g) {var __pi=__P.e(9086);try{ return !!(g && g.city === 'aden_elite' && inTraitor()); }finally{__P.x(__pi)}};
   // ── 不動怒威 ──
   var WRATH = { '反王肯恩(謀叛)': 1, '魔女賽尼斯(謀叛)': 1 }, WRATH_T = 50;
-  var tk = function () { return (typeof state !== 'undefined' && state) ? Number(state.ticks) || 0 : 0; };
-  function wrath(m) { return !!(m && m._afkWrathUntil && tk() <= m._afkWrathUntil); }
+  var tk = function () {var __pi=__P.e(9087);try{ return (typeof state !== 'undefined' && state) ? Number(state.ticks) || 0 : 0; }finally{__P.x(__pi)}};
+  function wrath(m) {var __pi=__P.e(9088);try{ return !!(m && m._afkWrathUntil && tk() <= m._afkWrathUntil); }finally{__P.x(__pi)}}
   var shakeLog = false;
-  var step = function () {
+  var step = function () {var __pi=__P.e(9091);try{
     if (!inTraitor()) { shakeLog = false; return; }
     var p = P(); if (!p) return;
-    if (!shakeLog && (p.guardsV2 || []).some(function (g) { return g && g.city === 'aden_elite'; })) {
+    if (!shakeLog && (p.guardsV2 || []).some(function (g) {var __pi=__P.e(9089);try{ return g && g.city === 'aden_elite'; }finally{__P.x(__pi)}})) {
       shakeLog = true;
       try { if (typeof logCombat === 'function') logCombat('<span class="font-bold" style="color:#94a3b8">【撼動】</span>亞丁禁衛軍望著謀叛者的旗幟，遲遲沒有舉起武器……', 'magic'); } catch (e) {}
     }
-    (mapState.mobs || []).forEach(function (m) {
+    (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(9090);try{
       if (!m || m._dead || !WRATH[m.n] || m._afkWrathDone || !(m.curHp > 0) || m.curHp > (m.hp || 0) * 0.5) return;
       m._afkWrathDone = true; m._afkWrathUntil = tk() + WRATH_T;
       try { if (typeof logCombat === 'function') logCombat('<span class="font-bold" style="color:#f97316">【不動怒威】</span>' + m.n + ' 的怒氣化成了鎧甲——5 秒內造成的傷害 +50%、受到的傷害 −50%！', 'enemy'); } catch (e) {}
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // ── 觸發者 ──
   var TRIG = { n: 16, perCls: 2, k: 0.30, bossK: 0.10 }, CLS8 = ['royal', 'knight', 'elf', 'mage', 'dark', 'dragon', 'illusion', 'warrior'];
   var DG_PLUGIN = { afk_traitor_whisper: 1, afk_hardin_time: 1, afk_giltas_altar: 1, afk_flame_depth: 1, afk_halpas_nest: 1, afk_final_sea: 1 };
   var trigT = -1, trigOk = false;
-  var artOf = function (a) { var A = W.__afkArts && W.__afkArts.ARTS, id = a && a.rebirth > 0 && a.rebirthArt; return (id && A && A[id] && A[id].cls === a.cls) ? id : null; };
-  var trigger = function () {
+  var artOf = function (a) {var __pi=__P.e(9092);try{ var A = W.__afkArts && W.__afkArts.ARTS, id = a && a.rebirth > 0 && a.rebirthArt; return (id && A && A[id] && A[id].cls === a.cls) ? id : null; }finally{__P.x(__pi)}};
+  var trigger = function () {var __pi=__P.e(9093);try{
     var t = tk(); if (t === trigT) return trigOk;
     trigT = t; trigOk = false;
     var p = P(); if (!p) return false;
@@ -126,9 +126,9 @@
     }
     trigOk = CLS8.every(function (c) { return cnt[c] === TRIG.perCls; });
     return trigOk;
-  };
-  var dreamWorld = function () { var p = P(); return !!(p && !p.classicMode && p.sherineDream && p.sherineMad); };
-  var normalArea = function () {
+  }finally{__P.x(__pi)}};
+  var dreamWorld = function () {var __pi=__P.e(9094);try{ var p = P(); return !!(p && !p.classicMode && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
+  var normalArea = function () {var __pi=__P.e(9095);try{
     var key = (typeof mapState !== 'undefined' && mapState && mapState.current) || '';
     if (!key || /^town_/.test(key)) return false;
     if (dreamWorld()) return true;   // 2026-10-31 12:53：席琳夢域鏡裡全部區域都算（副本、時空裂痕、暗夢星迴、攀登、最終決戰）
@@ -136,78 +136,78 @@
     try { var C = W.AFK_CARD_COMBAT; if (C && C.inDungeon && C.inDungeon()) return false; } catch (e) {}
     try { if (state.riftRun || state.dreamStar || state.prideClimb) return false; } catch (e) {}
     return true;
-  };
-  var trigK = function (foe) { if (T && !T.enabled('hiddenbonus')) return 0; return (trigger() && normalArea()) ? (foe && foe.boss ? TRIG.bossK : TRIG.k) : 0; };
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { var k = isMember(ent) ? trigK(mob) : 0; return k ? 1 - k : 1; });
-  var hookTrig = function () {
+  }finally{__P.x(__pi)}};
+  var trigK = function (foe) {var __pi=__P.e(9096);try{ if (T && !T.enabled('hiddenbonus')) return 0; return (trigger() && normalArea()) ? (foe && foe.boss ? TRIG.bossK : TRIG.k) : 0; }finally{__P.x(__pi)}};
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(9097);try{ var k = isMember(ent) ? trigK(mob) : 0; return k ? 1 - k : 1; }finally{__P.x(__pi)}});
+  var hookTrig = function () {var __pi=__P.e(9099);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.damage.__afkTrig) return;
     var o = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(9098);try{
       var v = o.apply(this, arguments);
       try { if (v > 0 && isMember(actor) && !(opt && opt.kind === 'dot')) { var k = trigK(target); if (k) v = Math.floor(v * (1 + k)); } } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     C.damage.__afkTrig = true;
-  };
+  }finally{__P.x(__pi)}};
   hookTrig();
   var trigLog = null;
-  var trigStep = function () {
+  var trigStep = function () {var __pi=__P.e(9100);try{
     var key = (typeof mapState !== 'undefined' && mapState && mapState.current) || '', on2 = trigger() && normalArea();
     if (on2 && trigLog !== key) {
       trigLog = key;
       try { if (typeof logCombat === 'function' && !state.ff) logCombat('<span class="font-bold" style="color:#e879f9">【觸發者】</span>十六門技藝在隊伍裡共鳴，光環展開。', 'magic'); } catch (e) {}
     } else if (!on2) trigLog = null;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 戰士的臂力 ──
-  var mightyWarrior = function () { var p = P(); return !!(p && p.cls === 'warrior' && p.rebirth > 0 && !p.classicMode); };
+  var mightyWarrior = function () {var __pi=__P.e(9101);try{ var p = P(); return !!(p && p.cls === 'warrior' && p.rebirth > 0 && !p.classicMode); }finally{__P.x(__pi)}};
   // 八、轉生者的單手（2026-10-31 12:53）：所有轉生角色的雙手武器（含弓）都當單手用，可以另外裝盾牌或副手。
-  var rebornOneHand = function () { var p = P(); return !!(p && p.rebirth > 0 && !p.classicMode && (!T || T.enabled('hiddenbonus'))); };
+  var rebornOneHand = function () {var __pi=__P.e(9102);try{ var p = P(); return !!(p && p.rebirth > 0 && !p.classicMode && (!T || T.enabled('hiddenbonus'))); }finally{__P.x(__pi)}};
   if (typeof W.effTwoHanded === 'function') {
     var oTwo = W.effTwoHanded;
-    W.effTwoHanded = function (d, id) { if (rebornOneHand() && d && d.type === 'wpn' && !d.isArrow) return false; return oTwo.apply(this, arguments); };
+    W.effTwoHanded = function (d, id) {var __pi=__P.e(9103);try{ if (rebornOneHand() && d && d.type === 'wpn' && !d.isArrow) return false; return oTwo.apply(this, arguments); }finally{__P.x(__pi)}};
     try { effTwoHanded = W.effTwoHanded; } catch (e) {}
   }
   if (typeof W.warriorEquipOk === 'function') {
     var oWar = W.warriorEquipOk;
-    W.warriorEquipOk = function (d, id) {
+    W.warriorEquipOk = function (d, id) {var __pi=__P.e(9104);try{
       if (oWar.apply(this, arguments)) return true;
       return !!(mightyWarrior() && d && d.type === 'arm' && d.slot === 'shield' && !d.reqAvatar);
-    };
+    }finally{__P.x(__pi)}};
     try { warriorEquipOk = W.warriorEquipOk; } catch (e) {}
   }
 
   // ── 九、暗影雙刃：轉生黑暗妖精雙持匕首 ──
-  var isDagger = function (id) { try { return !!id && getWeaponTags(id).indexOf('匕首') >= 0; } catch (e) { return false; } };
-  var darkDual = function (a) { return !!(a && a.cls === 'dark' && a.rebirth > 0 && !a.classicMode && (!T || T.enabled('hiddenbonus'))); };
-  var wrapG = function (name, mk) { if (typeof W[name] !== 'function') return; var o = W[name]; W[name] = mk(o); try { (0, eval)(name + ' = window.' + name); } catch (e) {} };
-  wrapG('warriorDualWieldWpnOk', function (o) { return function (id) { var p = P(); if (p && p.cls === 'dark') return darkDual(p) && isDagger(id) && !(DB.items[id] && DB.items[id].relicMandatoryTwoHand); return o.apply(this, arguments); }; });
-  wrapG('dualWieldOffhandOk', function (o) { return function () { var p = P(); if (p && p.cls === 'dark') return !!(darkDual(p) && p.eq && p.eq.wpn && isDagger(p.eq.wpn.id)); return o.apply(this, arguments); }; });
-  wrapG('allyWarriorDualWieldWpnOk', function (o) { return function (a, id) { if (a && a.cls === 'dark') return darkDual(a) && isDagger(id) && !(DB.items[id] && DB.items[id].relicMandatoryTwoHand); return o.apply(this, arguments); }; });
-  wrapG('allyDualWieldOffhandOk', function (o) { return function (a) { if (a && a.cls === 'dark') return !!(darkDual(a) && a.eq && a.eq.wpn && isDagger(a.eq.wpn.id)); return o.apply(this, arguments); }; });
+  var isDagger = function (id) {var __pi=__P.e(9105);try{ try { return !!id && getWeaponTags(id).indexOf('匕首') >= 0; } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var darkDual = function (a) {var __pi=__P.e(9106);try{ return !!(a && a.cls === 'dark' && a.rebirth > 0 && !a.classicMode && (!T || T.enabled('hiddenbonus'))); }finally{__P.x(__pi)}};
+  var wrapG = function (name, mk) {var __pi=__P.e(9107);try{ if (typeof W[name] !== 'function') return; var o = W[name]; W[name] = mk(o); try { (0, eval)(name + ' = window.' + name); } catch (e) {} }finally{__P.x(__pi)}};
+  wrapG('warriorDualWieldWpnOk', function (o) {var __pi=__P.e(9109);try{ return function (id) {var __pi=__P.e(9108);try{ var p = P(); if (p && p.cls === 'dark') return darkDual(p) && isDagger(id) && !(DB.items[id] && DB.items[id].relicMandatoryTwoHand); return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('dualWieldOffhandOk', function (o) {var __pi=__P.e(9111);try{ return function () {var __pi=__P.e(9110);try{ var p = P(); if (p && p.cls === 'dark') return !!(darkDual(p) && p.eq && p.eq.wpn && isDagger(p.eq.wpn.id)); return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('allyWarriorDualWieldWpnOk', function (o) {var __pi=__P.e(9113);try{ return function (a, id) {var __pi=__P.e(9112);try{ if (a && a.cls === 'dark') return darkDual(a) && isDagger(id) && !(DB.items[id] && DB.items[id].relicMandatoryTwoHand); return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('allyDualWieldOffhandOk', function (o) {var __pi=__P.e(9115);try{ return function (a) {var __pi=__P.e(9114);try{ if (a && a.cls === 'dark') return !!(darkDual(a) && a.eq && a.eq.wpn && isDagger(a.eq.wpn.id)); return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
   // 戰鬥紀錄：黑暗妖精的副手追擊不叫「迅猛雙斧」（呼叫期間暫時換掉 logCombat，結束換回）
-  ['dualWieldOffhandAttack', 'allyDualWieldOffhandAttack'].forEach(function (fn, i) {
-    wrapG(fn, function (o) { return function () {
+  ['dualWieldOffhandAttack', 'allyDualWieldOffhandAttack'].forEach(function (fn, i) {var __pi=__P.e(9119);try{
+    wrapG(fn, function (o) {var __pi=__P.e(9118);try{ return function () {var __pi=__P.e(9117);try{
       var a = i ? arguments[0] : P(); if (!(a && a.cls === 'dark') || typeof W.logCombat !== 'function') return o.apply(this, arguments);
-      var oL = W.logCombat, sw = function (msg) { if (typeof msg === 'string') arguments[0] = msg.replace(/迅猛雙斧/g, '暗影雙刃'); return oL.apply(this, arguments); };
+      var oL = W.logCombat, sw = function (msg) {var __pi=__P.e(9116);try{ if (typeof msg === 'string') arguments[0] = msg.replace(/迅猛雙斧/g, '暗影雙刃'); return oL.apply(this, arguments); }finally{__P.x(__pi)}};
       W.logCombat = sw; try { (0, eval)('logCombat = window.logCombat'); } catch (e) {}
       try { return o.apply(this, arguments); } finally { if (W.logCombat === sw) { W.logCombat = oL; try { (0, eval)('logCombat = window.logCombat'); } catch (e) {} } }
-    }; });
-  });
+    }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
 
   // ── 十、法術的副目標與連發 ──
-  var hOn = function (a) { var p = P(); return !!(a && !a.classicMode && !(p && p.classicMode) && (!T || T.enabled('hiddenbonus'))); };
-  var EV = function (x) { try { return (0, eval)(x); } catch (e) { return undefined; } };
+  var hOn = function (a) {var __pi=__P.e(9120);try{ var p = P(); return !!(a && !a.classicMode && !(p && p.classicMode) && (!T || T.enabled('hiddenbonus'))); }finally{__P.x(__pi)}};
+  var EV = function (x) {var __pi=__P.e(9121);try{ try { return (0, eval)(x); } catch (e) { return undefined; } }finally{__P.x(__pi)}};
   var SPLASH = 0.9, AOE_CD_HIDDEN = 30;   // Ping 11-13 02:25：副目標 ×0.9 可以爆擊、範圍冷卻 3 秒
-  var isAoeSk = function (sk) { var b = W.__afkBalance1101; return b && b.isAoe ? b.isAoe(sk) : !!(sk && sk.type === 'atk' && sk.dmgType === 'magic' && sk.target === 'all'); };
-  var freeCast = function (a, ally) {
+  var isAoeSk = function (sk) {var __pi=__P.e(9122);try{ var b = W.__afkBalance1101; return b && b.isAoe ? b.isAoe(sk) : !!(sk && sk.type === 'atk' && sk.dmgType === 'magic' && sk.target === 'all'); }finally{__P.x(__pi)}};
+  var freeCast = function (a, ally) {var __pi=__P.e(9123);try{
     if (ally) return !!(a._echoing || EV('typeof _allyRoyalFreeCast !== "undefined" && _allyRoyalFreeCast'));
     return !!(EV('typeof _echoFree !== "undefined" && _echoFree') || EV('typeof _royalFreeCast !== "undefined" && _royalFreeCast'));
-  };
-  var runeCrit = function (a) { var R = W.__afkRuneFx; try { return !!(R && R.N(a, '雷') > 0 && R.N(a, '裂') > 0); } catch (e) { return false; } };
+  }finally{__P.x(__pi)}};
+  var runeCrit = function (a) {var __pi=__P.e(9124);try{ var R = W.__afkRuneFx; try { return !!(R && R.N(a, '雷') > 0 && R.N(a, '裂') > 0); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var ILLU_CUT = 0.7, illuSet = null;
-  var illuSk = function (sk) { if (!illuSet) { illuSet = new Set(); Object.keys(DB.skills).forEach(function (k) { var x = DB.skills[k]; if (/^sk_illu_/.test(k) && x && x.type === 'atk' && (x.dmgDice || x.multiDmg)) illuSet.add(x); }); } return illuSet.has(sk); };
-  W.__afkSpellRoll = function (a, t, sk, targets, ally) {
+  var illuSk = function (sk) {var __pi=__P.e(9126);try{ if (!illuSet) { illuSet = new Set(); Object.keys(DB.skills).forEach(function (k) {var __pi=__P.e(9125);try{ var x = DB.skills[k]; if (/^sk_illu_/.test(k) && x && x.type === 'atk' && (x.dmgDice || x.multiDmg)) illuSet.add(x); }finally{__P.x(__pi)}}); } return illuSet.has(sk); }finally{__P.x(__pi)}};
+  W.__afkSpellRoll = function (a, t, sk, targets, ally) {var __pi=__P.e(9127);try{
     if (!hOn(a) || !t || !sk) return null;
     var r = { mult: 1, noCrit: false };
     if (isAoeSk(sk) && targets && targets.length > 1) {
@@ -235,17 +235,17 @@
     }
     if (t._afkMagicRift && sk && ELE4[sk.ele]) r.mult *= 1 + RIFT_ELE / 1000;
     return r;
-  };
+  }finally{__P.x(__pi)}};
   var PAIN_STEP = 0.1, PAIN_MAX = 2, RIFT_MR = 100, RIFT_ELE = 100, ELE4 = { fire: 1, water: 1, wind: 1, earth: 1 };
   // 範圍魔法冷卻長度（afk-balance1101、afk-hotbar 問這裡）：規則開著 3.5 秒，沒開回傳 0＝照原本
-  W.__afkHiddenAoeCd = function (sk, a) { return (hOn(a || P()) && isAoeSk(sk)) ? AOE_CD_HIDDEN : 0; };
+  W.__afkHiddenAoeCd = function (sk, a) {var __pi=__P.e(9128);try{ return (hOn(a || P()) && isAoeSk(sk)) ? AOE_CD_HIDDEN : 0; }finally{__P.x(__pi)}};
 
   // ── 十七、共鳴魔擊（Ping 11-13 03:02）：法師（你與法師傭兵）有魔擊精通、拿共鳴武器時，
   //   共鳴光箭（智力÷60）與魔擊（力量÷60）各自判定、可以同時發動；任一個發動後可以再追擊一輪（兩個再各自判定），最多追擊 5 輪。
   var RESO_CHAIN = 5;
-  var resoMage = function (a, isAlly) { if (!a || a.cls !== 'mage' || a.classicMode || !hOn(a)) return false; var w = a.eq && a.eq.wpn; if (!w || typeof isResonanceWeapon !== 'function' || !isResonanceWeapon(w.id)) return false; return typeof _afkM === 'function' ? !!_afkM(a, 'm_strike') : a.mastery === 'm_strike'; };   // 11-17：轉生後全部專精生效
-  var pickT = function (t) { if (t && t.curHp > 0 && !t._dead) return t; var al = ((typeof mapState !== 'undefined' && mapState.mobs) || []).filter(function (m) { return m && m.curHp > 0 && !m._dead; }); return al.length ? al[Math.floor(Math.random() * al.length)] : null; };
-  wrapG('wandLightArrowProc', function (o) { return function (target) {
+  var resoMage = function (a, isAlly) {var __pi=__P.e(9129);try{ if (!a || a.cls !== 'mage' || a.classicMode || !hOn(a)) return false; var w = a.eq && a.eq.wpn; if (!w || typeof isResonanceWeapon !== 'function' || !isResonanceWeapon(w.id)) return false; return typeof _afkM === 'function' ? !!_afkM(a, 'm_strike') : a.mastery === 'm_strike'; }finally{__P.x(__pi)}};   // 11-17：轉生後全部專精生效
+  var pickT = function (t) {var __pi=__P.e(9131);try{ if (t && t.curHp > 0 && !t._dead) return t; var al = ((typeof mapState !== 'undefined' && mapState.mobs) || []).filter(function (m) {var __pi=__P.e(9130);try{ return m && m.curHp > 0 && !m._dead; }finally{__P.x(__pi)}}); return al.length ? al[Math.floor(Math.random() * al.length)] : null; }finally{__P.x(__pi)}};
+  wrapG('wandLightArrowProc', function (o) {var __pi=__P.e(9133);try{ return function (target) {var __pi=__P.e(9132);try{
     var p = P(); if (!resoMage(p)) return o.apply(this, arguments);
     var d = p.d || {};
     for (var round = 0; round <= RESO_CHAIN; round++) {
@@ -254,10 +254,10 @@
       if (Math.random() < (d.str || 0) / 60 && (t = pickT(target))) { procMagicStrike(t); fired = true; }
       if (!fired || p.dead) break;
     }
-  }; });
+  }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
   var strikeMark = 0;
-  wrapG('_allyMagicStrikeHit', function (o) { return function () { strikeMark++; return o.apply(this, arguments); }; });
-  wrapG('allyWeaponProcs', function (o) { return function (ally, target) {
+  wrapG('_allyMagicStrikeHit', function (o) {var __pi=__P.e(9135);try{ return function () {var __pi=__P.e(9134);try{ strikeMark++; return o.apply(this, arguments); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  wrapG('allyWeaponProcs', function (o) {var __pi=__P.e(9137);try{ return function (ally, target) {var __pi=__P.e(9136);try{
     if (!resoMage(ally, true)) return o.apply(this, arguments);
     var m0 = strikeMark, r = o.apply(this, arguments), d = ally.d || {}, t, wi = ally.eq.wpn, w = DB.items[wi.id];
     try {
@@ -270,85 +270,85 @@
       }
     } catch (e) {}
     return r;
-  }; });
+  }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
 
   // ── 十一、雅典娜之杖 ──
   var ATHENA = 'ttmi_5413', ATH_DEALT = 1.15, ATH_TAKEN = 0.7;
-  var carryAthena = function () {
+  var carryAthena = function () {var __pi=__P.e(9138);try{
     var p = P(); if (!p) return false;
     if ((p.inv || []).some(function (i) { return i && i.id === ATHENA; })) return true;
     var eq = p.eq || {}; for (var k in eq) { var e = eq[k]; if (e && e.id === ATHENA) return true; }
     return false;
-  };
+  }finally{__P.x(__pi)}};
   // 11-20 Ping：雅典娜之杖是隱藏道具，不列入裝備收藏冊（已登錄過的不會因此消失）
-  var athNoCol = function () { try { if (typeof EQUIP_CAT_ITEMS !== 'undefined') Object.keys(EQUIP_CAT_ITEMS).forEach(function (k) { var L = EQUIP_CAT_ITEMS[k]; if (Array.isArray(L)) for (var i = L.length - 1; i >= 0; i--) if (L[i] === ATHENA) L.splice(i, 1); }); } catch (e) {} };
+  var athNoCol = function () {var __pi=__P.e(9140);try{ try { if (typeof EQUIP_CAT_ITEMS !== 'undefined') Object.keys(EQUIP_CAT_ITEMS).forEach(function (k) {var __pi=__P.e(9139);try{ var L = EQUIP_CAT_ITEMS[k]; if (Array.isArray(L)) for (var i = L.length - 1; i >= 0; i--) if (L[i] === ATHENA) L.splice(i, 1); }finally{__P.x(__pi)}}); } catch (e) {} }finally{__P.x(__pi)}};
   athNoCol(); W.addEventListener('load', function () { setTimeout(athNoCol, 300); });
-  var noviceFight = function () { var s = (typeof state !== 'undefined' && state) || {}; return !!(s._afkFinal && s._afkFinalNovice && (s._afkFinalMode || 'first') === 'first'); };
-  var athOn = function () { var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('hiddenbonus')) && noviceFight() && carryAthena()); };
+  var noviceFight = function () {var __pi=__P.e(9141);try{ var s = (typeof state !== 'undefined' && state) || {}; return !!(s._afkFinal && s._afkFinalNovice && (s._afkFinalMode || 'first') === 'first'); }finally{__P.x(__pi)}};
+  var athOn = function () {var __pi=__P.e(9142);try{ var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('hiddenbonus')) && noviceFight() && carryAthena()); }finally{__P.x(__pi)}};
   var goddess = function (m) { return !!(m && m._afkFinal); };
-  var godSide = function (m) { return !!(m && (m._afkFinal || m._afkApostle)); };
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return (godSide(mob) && isMember(ent) && athOn()) ? ATH_TAKEN : 1; });
+  var godSide = function (m) {var __pi=__P.e(9143);try{ return !!(m && (m._afkFinal || m._afkApostle)); }finally{__P.x(__pi)}};
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(9144);try{ return (godSide(mob) && isMember(ent) && athOn()) ? ATH_TAKEN : 1; }finally{__P.x(__pi)}});
   // 女神的百分比招式（潮汐之嘆…）走 __afkIncomingMod
   var prevIn = W.__afkIncomingMod;
-  W.__afkIncomingMod = function (t, dmg) {
+  W.__afkIncomingMod = function (t, dmg) {var __pi=__P.e(9145);try{
     var v = typeof prevIn === 'function' ? prevIn.apply(this, arguments) : dmg;
     try { if (isMember(t) && athOn()) v = v * ATH_TAKEN; } catch (e) {}
     return v;
-  };
+  }finally{__P.x(__pi)}};
   var athHooked = { card: false, comp: false, rt: false };
-  var athHook = function () {
+  var athHook = function () {var __pi=__P.e(9149);try{
     var C = W.AFK_CARD_COMBAT;
     if (!athHooked.card && C && typeof C.damage === 'function' && !C.damage.__afkAthena) {
       athHooked.card = true; var oD = C.damage;
-      C.damage = function (actor, target) { var v = oD.apply(this, arguments); try { if (v > 0 && goddess(target) && athOn()) v = Math.floor(v * ATH_DEALT); } catch (e) {} return v; };
+      C.damage = function (actor, target) {var __pi=__P.e(9146);try{ var v = oD.apply(this, arguments); try { if (v > 0 && goddess(target) && athOn()) v = Math.floor(v * ATH_DEALT); } catch (e) {} return v; }finally{__P.x(__pi)}};
       C.damage.__afkAthena = true;
     }
     var R = W.AFK_RELIC_RUNTIME;
     if (!athHooked.rt && R && typeof R.companionDamage === 'function' && !R.companionDamage.__afkAthena) {
       athHooked.rt = true; var oCD = R.companionDamage;
-      R.companionDamage = function (owner, ent, target) { var v = oCD.apply(this, arguments); try { if (v > 0 && goddess(target) && athOn()) v = Math.floor(v * ATH_DEALT); } catch (e) {} return v; };
+      R.companionDamage = function (owner, ent, target) {var __pi=__P.e(9147);try{ var v = oCD.apply(this, arguments); try { if (v > 0 && goddess(target) && athOn()) v = Math.floor(v * ATH_DEALT); } catch (e) {} return v; }finally{__P.x(__pi)}};
       R.companionDamage.__afkAthena = true;
     }
     var M = W.AFK_RELIC_COMPANIONS;   // 寵物、召喚物受到的傷害
     if (!athHooked.comp && M && typeof M.incoming === 'function' && !M.incoming.__afkAthena) {
       athHooked.comp = true; var oIn = M.incoming;
-      M.incoming = function (e, amount, enemy) { var v = oIn.apply(this, arguments); try { if (v > 0 && godSide(enemy) && athOn()) v = Math.max(1, Math.floor(v * ATH_TAKEN)); } catch (x) {} return v; };
+      M.incoming = function (e, amount, enemy) {var __pi=__P.e(9148);try{ var v = oIn.apply(this, arguments); try { if (v > 0 && godSide(enemy) && athOn()) v = Math.max(1, Math.floor(v * ATH_TAKEN)); } catch (x) {} return v; }finally{__P.x(__pi)}};
       M.incoming.__afkAthena = true;
     }
-  };
+  }finally{__P.x(__pi)}};
   athHook(); W.addEventListener('load', athHook);
   // 警衛沒有受傷掛點：打完把多扣的 30% 退回（倒下的那一下照算）
-  ['enemyAttackGuard', 'applyMobMagicToGuard'].forEach(function (fn) {
-    wrapG(fn, function (o) { return function (mob) {
+  ['enemyAttackGuard', 'applyMobMagicToGuard'].forEach(function (fn) {var __pi=__P.e(9152);try{
+    wrapG(fn, function (o) {var __pi=__P.e(9151);try{ return function (mob) {var __pi=__P.e(9150);try{
       var g = arguments[arguments.length - 1];
       if (!godSide(mob) || !g || !athOn()) return o.apply(this, arguments);
       var before = Number(g.hp) || 0, r = o.apply(this, arguments);
       try { var lost = before - (Number(g.hp) || 0); if (lost > 0 && !g._downed && g.hp > 0) g.hp += Math.floor(lost * (1 - ATH_TAKEN)); } catch (e) {}
       return r;
-    }; });
-  });
+    }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
 
   // ── 十四、連射觸發的幻影箭 −50% ──
   var rapidDepth = 0;
-  W.__afkRapidPhantom = function () { return rapidDepth > 0 && (!T || T.enabled('hiddenbonus')) ? 0.5 : 1; };
-  ['rapidfireProc', 'allyRapidfire'].forEach(function (fn) { wrapG(fn, function (o) { return function () { rapidDepth++; try { return o.apply(this, arguments); } finally { rapidDepth--; } }; }); });
+  W.__afkRapidPhantom = function () {var __pi=__P.e(9153);try{ return rapidDepth > 0 && (!T || T.enabled('hiddenbonus')) ? 0.5 : 1; }finally{__P.x(__pi)}};
+  ['rapidfireProc', 'allyRapidfire'].forEach(function (fn) {var __pi=__P.e(9156);try{ wrapG(fn, function (o) {var __pi=__P.e(9155);try{ return function () {var __pi=__P.e(9154);try{ rapidDepth++; try { return o.apply(this, arguments); } finally { rapidDepth--; } }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
 
   // ── 十五、殷海薩眷屬：一般攻擊帶寵物、召喚物追擊 ──
   var EIN_CD = 50, einAt = -1e9;
-  var einOn = function (p) { return !!(p && p.rebirth > 0 && p.rebirthArt === 'e_einhasad' && p.cls === 'elf' && !p.classicMode && (!T || T.enabled('hiddenbonus'))); };
-  var einFollow = function () {
+  var einOn = function (p) {var __pi=__P.e(9157);try{ return !!(p && p.rebirth > 0 && p.rebirthArt === 'e_einhasad' && p.cls === 'elf' && !p.classicMode && (!T || T.enabled('hiddenbonus'))); }finally{__P.x(__pi)}};
+  var einFollow = function () {var __pi=__P.e(9160);try{
     var p = P(); if (!einOn(p) || tk() - einAt < EIN_CD) return 0;
     var n = 0;
-    try { if (typeof petsOutList === 'function') petsOutList().forEach(function (pt) { if (!pt || pt._downed) return; var d = petDerive(pt), t = _petPickTarget(pt); if (d && t) { petAttackOnce(pt, d, t); n++; } }); } catch (e) {}
-    try { if (typeof summonV2List === 'function') summonV2List().forEach(function (s) { if (!s || s._downed || !(s.hp > 0)) return; var t = typeof _petPickTarget === 'function' ? _petPickTarget(s) : getTarget(); if (!t) return; if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') spiritAttackOnce(s, t); else summonV2AttackOnce(s, _sumDeriveAny(s), t); n++; }); } catch (e) {}
+    try { if (typeof petsOutList === 'function') petsOutList().forEach(function (pt) {var __pi=__P.e(9158);try{ if (!pt || pt._downed) return; var d = petDerive(pt), t = _petPickTarget(pt); if (d && t) { petAttackOnce(pt, d, t); n++; } }finally{__P.x(__pi)}}); } catch (e) {}
+    try { if (typeof summonV2List === 'function') summonV2List().forEach(function (s) {var __pi=__P.e(9159);try{ if (!s || s._downed || !(s.hp > 0)) return; var t = typeof _petPickTarget === 'function' ? _petPickTarget(s) : getTarget(); if (!t) return; if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') spiritAttackOnce(s, t); else summonV2AttackOnce(s, _sumDeriveAny(s), t); n++; }finally{__P.x(__pi)}}); } catch (e) {}
     if (n) einAt = tk();
     return n;
-  };
-  wrapG('playerAttack', function (o) { return function () { var r = o.apply(this, arguments); try { einFollow(); } catch (e) {} return r; }; });
+  }finally{__P.x(__pi)}};
+  wrapG('playerAttack', function (o) {var __pi=__P.e(9162);try{ return function () {var __pi=__P.e(9161);try{ var r = o.apply(this, arguments); try { einFollow(); } catch (e) {} return r; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
 
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) {} try { trigStep(); } catch (e) {} } return r; };
+    W.tick = function () {var __pi=__P.e(9163);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) {} try { trigStep(); } catch (e) {} } return r; }finally{__P.x(__pi)}};
   }
   W.__afkHidden = { mightyWarrior: mightyWarrior, rebornOneHand: rebornOneHand, dreamWorld: dreamWorld, trigger: trigger, normalArea: normalArea, trigK: trigK, TRIG: TRIG, trio: trio, male: male, kingFoe: kingFoe, darkDual: darkDual, carryAthena: carryAthena, illuSk: illuSk, ILLU_CUT: ILLU_CUT, einFollow: einFollow, EIN_CD: EIN_CD, athOn: athOn, ATHENA: ATHENA, ATH_DEALT: ATH_DEALT, ATH_TAKEN: ATH_TAKEN, SPLASH: SPLASH, AOE_CD_HIDDEN: AOE_CD_HIDDEN, runeCrit: runeCrit, KNIGHT_LOAD: KNIGHT_LOAD, KNIGHT_CD: KNIGHT_CD, wrath: wrath, step: step, WRATH: WRATH };
-})();
+}finally{__P.x(__pi)}})();

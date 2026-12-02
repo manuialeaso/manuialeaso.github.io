@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-notip.js — 關閉物品懸停資訊框（給嫌 hover 資訊框擋路的玩家;預設不啟用）
  *
  * 核心(js/14)在 document 的 mousemove 對 .tip-host 顯示單一 .game-tooltip:
@@ -14,7 +14,7 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-notip.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6705);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -30,12 +30,12 @@
   try { mouseEnv = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
   if (!mouseEnv) { console.log('[AFK-notip] 非滑鼠環境(觸控),不動任何資訊框。'); return; }
 
-  document.addEventListener('mousemove', function () {
+  document.addEventListener('mousemove', function () {var __pi=__P.e(6704);try{
     var el = document.querySelector('.game-tooltip');
     if (!el || el.style.display === 'none') return;
     if (el._id && String(el._id).indexOf('SK:') === 0) return;   // 技能說明保留
     el.style.display = 'none';
-  });
+  }finally{__P.x(__pi)}});
 
   console.log('[AFK-notip] hooks OK — 物品懸停資訊框已關閉(技能說明保留)。');
-})();
+}finally{__P.x(__pi)}})();

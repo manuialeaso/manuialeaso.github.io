@@ -1,10 +1,10 @@
-// ===== 共用倉庫（存檔角色共用，獨立於存檔位的 localStorage 鍵）=====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 共用倉庫（存檔角色共用，獨立於存檔位的 localStorage 鍵）=====
 // 🎮 經典模式與非經典模式角色的倉庫不共通：依 player.classicMode 切換 localStorage 鍵（傭兵走存檔位、與倉庫無關，仍共通）。
 const WH_KEY = 'lineage_idle_warehouse';
 // 🎮 模式桶鍵後綴（倉庫桶／圖鑑桶／傭兵同模式招募共用·單一真相）：經典→'_classic'、一般→''。
 //   ⚠️v3.0.83 傳統模式已取消：t 參數忽略（一般+傳統→一般、經典+傳統→經典）；舊 '_tradonly'/'_trad' 桶由下方 _mergeTradBuckets 一次性併入。
 function modeSuffix(c, t){ return c ? '_classic' : ''; }
-function whKey(p){ let _p = (p !== undefined) ? p : player; return WH_KEY + modeSuffix(!!(_p && _p.classicMode), !!(_p && _p.traditionalMode)); }   // 🏛️🎮 依模式組合取對應倉庫桶
+function whKey(p){var __pi=__P.e(1622);try{ let _p = (p !== undefined) ? p : player; return WH_KEY + modeSuffix(!!(_p && _p.classicMode), !!(_p && _p.traditionalMode)); }finally{__P.x(__pi)}}   // 🏛️🎮 依模式組合取對應倉庫桶
 const WH_MAX = 20000; /* 🔌 加掛版補丁:倉庫兩萬格 */   // 倉庫格數上限（🔧 100 → 200 → 500 → 5000）
 const WH_NO_STORE = ['item_dk_insignia','item_mastery_proof',   // 🚫 v3.2.17 舊項圈 id 已隨項圈系統移除
     'item_pride_pass_11','item_pride_pass_21','item_pride_pass_31','item_pride_pass_41','item_pride_pass_51','item_pride_pass_61','item_pride_pass_71','item_pride_pass_81','item_pride_pass_91',
@@ -23,26 +23,26 @@ const WH_NO_STORE = ['item_dk_insignia','item_mastery_proof',   // 🚫 v3.2.17 
 let _whFilter = 'weapon';
 let _whQtyInput = '';   // 🔧 倉庫存取「數量」共用輸入（取代 prompt()；空字串或 0 ＝整疊全部）。以模組變數保存→面板每次重繪後數值不流失
 let _whSearchInput = '';   // 🔎 倉庫搜尋暫態：2 字以上啟用跨分類模糊篩選，不寫入存檔
-function _whQtyVal(){ let v = parseInt(_whQtyInput, 10); return (v > 0) ? v : 0; }   // 0 ＝全部
-function whSetQty(v){ _whQtyInput = (v == null) ? '' : String(v); }   // 由輸入框 oninput 呼叫（用具名函式而非 inline 指派 lexical let，與 whSetFilter 同模式·穩定）
-function _whEscAttr(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
-function _whStripHtml(s){ return String(s || '').replace(/<[^>]*>/g, ''); }
-function _whSearchNorm(s){ return String(s || '').toLowerCase().replace(/[\s\u3000\-\_\/\\'"`~!@#$%^&*()[\]{}|:;,.，。！？、＋+=＝<>《》「」『』【】（）]/g, ''); }
-function _whSearchActive(){ return _whSearchNorm(_whSearchInput).length >= 2; }
-function _whFuzzyIncludes(hay, needle){
+function _whQtyVal(){var __pi=__P.e(1623);try{ let v = parseInt(_whQtyInput, 10); return (v > 0) ? v : 0; }finally{__P.x(__pi)}}   // 0 ＝全部
+function whSetQty(v){var __pi=__P.e(1624);try{ _whQtyInput = (v == null) ? '' : String(v); }finally{__P.x(__pi)}}   // 由輸入框 oninput 呼叫（用具名函式而非 inline 指派 lexical let，與 whSetFilter 同模式·穩定）
+function _whEscAttr(s){var __pi=__P.e(1625);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }finally{__P.x(__pi)}}
+function _whStripHtml(s){var __pi=__P.e(1626);try{ return String(s || '').replace(/<[^>]*>/g, ''); }finally{__P.x(__pi)}}
+function _whSearchNorm(s){var __pi=__P.e(1627);try{ return String(s || '').toLowerCase().replace(/[\s\u3000\-\_\/\\'"`~!@#$%^&*()[\]{}|:;,.，。！？、＋+=＝<>《》「」『』【】（）]/g, ''); }finally{__P.x(__pi)}}
+function _whSearchActive(){var __pi=__P.e(1628);try{ return _whSearchNorm(_whSearchInput).length >= 2; }finally{__P.x(__pi)}}
+function _whFuzzyIncludes(hay, needle){var __pi=__P.e(1629);try{
     if(!needle) return true;
     if(hay.indexOf(needle) >= 0) return true;
     let j = 0;
     for(let i = 0; i < hay.length && j < needle.length; i++) if(hay[i] === needle[j]) j++;
     return j >= needle.length;
-}
-function whMatchSearch(it){
+}finally{__P.x(__pi)}}
+function whMatchSearch(it){var __pi=__P.e(1630);try{
     let q = _whSearchNorm(_whSearchInput);
     if(q.length < 2) return true;
     let d = DB.items[it.id] || {};
     let full = (typeof getItemFullName === 'function') ? _whStripHtml(getItemFullName(it)) : '';
     return _whFuzzyIncludes(_whSearchNorm([it.id, d.n || '', full].join(' ')), q);
-}
+}finally{__P.x(__pi)}}
 // 🀄 v3.6.04 注音／中文輸入法（IME）組字保護。
 //   問題：whSetSearch 會整塊重繪面板（innerHTML）→ 搜尋輸入框元素被換成新的。
 //   Chrome 在 IME 組字期間也會持續發 input 事件，於是每打一個注音符號就把「IME 正在編輯的那個元素」
@@ -51,7 +51,7 @@ function whMatchSearch(it){
 let _whComposing = false;     // IME 組字進行中
 let _whSearchDirty = false;   // 組字期間有輸入尚未套用
 function whSearchCompStart(){ _whComposing = true; }
-function whSearchCompEnd(v, pos){
+function whSearchCompEnd(v, pos){var __pi=__P.e(1632);try{
     _whComposing = false;
     _whSearchInput = (v == null) ? '' : String(v);
     _whSearchDirty = true;
@@ -59,9 +59,9 @@ function whSearchCompEnd(v, pos){
     //    input 在後（Chrome 現行）→ 由它渲染並清 dirty，此處的 timeout 就跳過；
     //    compositionend 在後（部分實作）→ input 當時 isComposing 仍為 true 沒渲染，改由此處補一次。
     //    setTimeout(0) 讓兩者都跑完再決定 → 保證「恰好渲染一次」，不重複也不遺漏。
-    setTimeout(() => { if(_whSearchDirty) whSetSearch(_whSearchInput, pos); }, 0);
-}
-function whSetSearch(v, pos, ev){
+    setTimeout(() => {var __pi=__P.e(1631);try{ if(_whSearchDirty) whSetSearch(_whSearchInput, pos); }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
+function whSetSearch(v, pos, ev){var __pi=__P.e(1633);try{
     _whSearchInput = (v == null) ? '' : String(v);
     if(_whComposing || (ev && ev.isComposing)){ _whSearchDirty = true; return; }   // 組字中：只記錄不重繪（重繪＝砍掉 IME 的編輯目標）
     _whSearchDirty = false;
@@ -71,36 +71,36 @@ function whSetSearch(v, pos, ev){
         el.focus();
         try { let p = Math.min((pos == null ? el.value.length : pos), el.value.length); el.setSelectionRange(p, p); } catch(e){}
     }
-}
-function whClearSearch(){ _whComposing = false; _whSearchDirty = false; whSetSearch('', 0); }   // 清除鈕：一併重置組字旗標，避免殘留 true 使後續不重繪
+}finally{__P.x(__pi)}}
+function whClearSearch(){var __pi=__P.e(1634);try{ _whComposing = false; _whSearchDirty = false; whSetSearch('', 0); }finally{__P.x(__pi)}}   // 清除鈕：一併重置組字旗標，避免殘留 true 使後續不重繪
 // ⚠️ composition 事件**沒有 inline handler 屬性**：HTML 規格的 GlobalEventHandlers 只涵蓋 oninput/onclick 那一批，
 //    `oncompositionstart=""` / `oncompositionend=""` 寫在標籤上瀏覽器會直接忽略（實測 handler 從未執行）→ 只能 addEventListener。
 //    又因面板每次重繪都會換掉輸入框元素，直接掛在元素上會隨重繪失效 → 改在 document 委派一次（composition 事件會冒泡），永久有效。
-document.addEventListener('compositionstart', e => { if (e.target && e.target.id === 'wh-search-input') whSearchCompStart(); });
-document.addEventListener('compositionend', e => { if (e.target && e.target.id === 'wh-search-input') whSearchCompEnd(e.target.value, e.target.selectionStart); });
-function whCategory(id){
+document.addEventListener('compositionstart', e => {var __pi=__P.e(1635);try{ if (e.target && e.target.id === 'wh-search-input') whSearchCompStart(); }finally{__P.x(__pi)}});
+document.addEventListener('compositionend', e => {var __pi=__P.e(1636);try{ if (e.target && e.target.id === 'wh-search-input') whSearchCompEnd(e.target.value, e.target.selectionStart); }finally{__P.x(__pi)}});
+function whCategory(id){var __pi=__P.e(1637);try{
     let d = DB.items[id];
     if(!d) return 'item';
     if(d.type === 'wpn') return 'weapon';                       // 武器
     if(d.type === 'arm' || d.type === 'acc') return 'armor';    // 防具（含飾品）
     return 'item';                                              // 其餘皆道具
-}
-function whSetFilter(v){ _whFilter = v; _whSubFilter = ''; renderWarehouseNPC(document.getElementById('interaction-content')); }   // 切主分類→重置子分類為「全部」
+}finally{__P.x(__pi)}}
+function whSetFilter(v){var __pi=__P.e(1638);try{ _whFilter = v; _whSubFilter = ''; renderWarehouseNPC(document.getElementById('interaction-content')); }finally{__P.x(__pi)}}   // 切主分類→重置子分類為「全部」
 // 🗄️ 倉庫「子分類」：武器/防具沿用裝備收集冊的圖鑑類型(equipCatKey/EQUIP_CATEGORIES)細分；道具分 卡片/技能/製作/任務/卷軸/其他。空字串 ''＝全部。
 let _whSubFilter = '';
-function whSetSubFilter(v){ _whSubFilter = v || ''; renderWarehouseNPC(document.getElementById('interaction-content')); }
+function whSetSubFilter(v){var __pi=__P.e(1639);try{ _whSubFilter = v || ''; renderWarehouseNPC(document.getElementById('interaction-content')); }finally{__P.x(__pi)}}
 // 製作材料 id 集合（掃所有配方的 req/mats·排除金幣）：用來把倉庫道具歸入「製作」子分類。延後到首次呼叫才建（確保 js/14 配方已載入）。
 let _whCraftMatIds = null;
-function _whBuildCraftMatIds(){
+function _whBuildCraftMatIds(){var __pi=__P.e(1641);try{
     _whCraftMatIds = {};
-    let _scan = coll => { if(!coll) return; let groups = Array.isArray(coll) ? [coll] : Object.values(coll);
-        for(let g of groups){ if(!Array.isArray(g)) continue; for(let r of g){ let ings = (r && (r.req || r.mats)) || []; for(let m of ings){ if(m && m.id && m.id !== 'gold') _whCraftMatIds[m.id] = true; } } } };
+    let _scan = coll => {var __pi=__P.e(1640);try{ if(!coll) return; let groups = Array.isArray(coll) ? [coll] : Object.values(coll);
+        for(let g of groups){ if(!Array.isArray(g)) continue; for(let r of g){ let ings = (r && (r.req || r.mats)) || []; for(let m of ings){ if(m && m.id && m.id !== 'gold') _whCraftMatIds[m.id] = true; } } } }finally{__P.x(__pi)}};
     try { _scan(typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES); } catch(e){}
     try { _scan(typeof DEMONKING_RECIPES !== 'undefined' && DEMONKING_RECIPES); } catch(e){}
     try { _scan(typeof LUMIEL_RECIPES !== 'undefined' && LUMIEL_RECIPES); } catch(e){}
-}
+}finally{__P.x(__pi)}}
 // 道具子分類判定：卡片(eff:'card')／技能書(skillbk)／卷軸(scroll)／任務(type:'quest' 或 quest_ 前綴)／製作(配方原料∪mat_前綴∪type:'etc' 材料)／其他(藥水/misc 消耗品等)
-function whItemSubCat(id){
+function whItemSubCat(id){var __pi=__P.e(1642);try{
     let d = DB.items[id]; if(!d) return 'other';
     if(d.eff === 'card') return 'card';
     if(d.type === 'skillbk') return 'skill';
@@ -109,9 +109,9 @@ function whItemSubCat(id){
     if(!_whCraftMatIds) _whBuildCraftMatIds();
     if(_whCraftMatIds[id] || /^mat_/.test(id) || d.type === 'etc') return 'craft';   // type:'etc' 幾乎全為製作材料(聖地遺物/黑血痕/黑魔法粉等)
     return 'other';
-}
+}finally{__P.x(__pi)}}
 // 子分類下拉選項（依主分類動態給）：武器/防具用圖鑑類型；道具用自訂六類
-function whSubCatOptions(){
+function whSubCatOptions(){var __pi=__P.e(1643);try{
     if(_whFilter === 'item') return [
         { key:'card', name:'卡片' }, { key:'skill', name:'技能' }, { key:'craft', name:'製作' },
         { key:'quest', name:'任務' }, { key:'scroll', name:'卷軸' }, { key:'other', name:'其他' }
@@ -120,15 +120,15 @@ function whSubCatOptions(){
     let options = (typeof EQUIP_CATEGORIES !== 'undefined' ? EQUIP_CATEGORIES : []).filter(c => grp.indexOf(c.group) >= 0).map(c => ({ key:c.key, name:c.name }));
     if(_whFilter === 'armor' && !options.some(c => c.key === 'tshirt')) options.splice(2, 0, { key:'tshirt', name:'內衣' });   // 🔧 v2.6.77 倉庫防具子分類補「內衣」（EQUIP_CATEGORIES 無此鍵→手動插入·參考用戶 2667 修正版）
     return options;
-}
+}finally{__P.x(__pi)}}
 // 倉庫物品是否符合「主分類＋子分類」：子分類空＝只看主分類
-function whMatchFilter(id){
+function whMatchFilter(id){var __pi=__P.e(1644);try{
     if(whCategory(id) !== _whFilter) return false;
     if(!_whSubFilter) return true;
     if(_whFilter === 'item') return whItemSubCat(id) === _whSubFilter;
     if(_whFilter === 'armor' && _whSubFilter === 'tshirt') { let d = DB.items[id]; return !!(d && d.type === 'arm' && d.slot === 'tshirt'); }   // 🔧 v2.6.77 內衣子分類：依 slot 直接比對
     return (typeof equipCatKey === 'function') ? (equipCatKey(id, DB.items[id]) === _whSubFilter) : true;
-}
+}finally{__P.x(__pi)}}
 // 🛡️ 倉庫資料安全網（防「不匯出匯入也會清空」）：
 //   _whLoadOk＝最近一次 loadWarehouse 是否成功解碼（桶存在卻解不開＝false → saveWarehouse 拒絕用空覆蓋，先把原始位元組備份）。
 //   _whLoadUids＝最近一次載入到的 uid 集合（多分頁加寫合併：寫入前比對，保留其他分頁在本快照之後新存入、而本次沒有的堆疊；本快照原有的 uid 不併→不會復活本次刻意取出的物品）。
@@ -139,9 +139,9 @@ let _whLoadUids = null;
 //   實測重現的複製路徑：分頁B 先載入快照（含物品X）→ 分頁A 領出X（桶已移除·X進A背包）→ B 拿舊快照做任何倉庫寫入 → X 被寫回倉庫＝背包+倉庫各一份。
 //   安全網 B 只防「新增遺失」防不了「移除復活」→ 墓碑補上：寫入/讀取時把「快照殘留的墓碑 uid」丟棄；
 //   合法回歸（領出後又存回同 uid＝本次新增·不在 _whLoadUids）→ 解除墓碑並保留，不會誤刪。上限 400 筆淘汰最舊（uid=隨機9碼不重用）。
-function _whTombsRead(){ try { let raw = _lzGet(whKey() + '_rm'); if (raw == null || raw === '') return {}; let o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } }
-function _whTombsWrite(t){ try { let ks = Object.keys(t); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => delete t[k]); _lzSet(whKey() + '_rm', JSON.stringify(t)); } catch(e){} }
-function loadWarehouse(){
+function _whTombsRead(){var __pi=__P.e(1645);try{ try { let raw = _lzGet(whKey() + '_rm'); if (raw == null || raw === '') return {}; let o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } }finally{__P.x(__pi)}}
+function _whTombsWrite(t){var __pi=__P.e(1646);try{ try { let ks = Object.keys(t); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => delete t[k]); _lzSet(whKey() + '_rm', JSON.stringify(t)); } catch(e){} }finally{__P.x(__pi)}}
+function loadWarehouse(){var __pi=__P.e(1647);try{
     _whLoadOk = true; _whLoadUids = null;
     let key = whKey();
     let raw;
@@ -157,8 +157,8 @@ function loadWarehouse(){
         _whLoadUids = new Set(items.map(it => it && it.uid).filter(u => u != null));
         return { items: items, gold: w.gold || 0 };
     } catch(e){ _whLoadOk = false; return { items: [], gold: 0 }; }   // JSON 毀損→不可當成空倉庫
-}
-function saveWarehouse(w){
+}finally{__P.x(__pi)}}
+function saveWarehouse(w){var __pi=__P.e(1651);try{
     let key = whKey();
     // 安全網 A：上一次讀取失敗（桶存在卻解不開）→ 絕不用可能是空的資料覆蓋還救得回的位元組；先一次性備份原始值再拒寫並警告。
     if(_whLoadOk === false){
@@ -171,11 +171,11 @@ function saveWarehouse(w){
     // 🪦 墓碑過濾：快照殘留的墓碑 uid（他分頁已領出）→ 丟棄防復活；本次新增（不在 _whLoadUids＝剛存入的合法回歸）→ 解除墓碑並保留。
     let tombs = _whTombsRead(); let tombsChanged = false;
     try {
-        items = items.filter(it => {
+        items = items.filter(it => {var __pi=__P.e(1648);try{
             if (!(it && it.uid != null && tombs[it.uid])) return true;
             if (!_whLoadUids || !_whLoadUids.has(it.uid)) { delete tombs[it.uid]; tombsChanged = true; return true; }   // 合法回歸（偏向保留＝防遺失）
             return false;   // 快照殘留＝已被領出→不寫回
-        });
+        }finally{__P.x(__pi)}});
     } catch(e){}
     // 安全網 B（多分頁）：寫入前重讀桶現值，併入「其他分頁在本快照之後新存入、本快照沒見過且本次也沒寫」的堆疊（以 uid 比對·只增不減·偏向重複而非遺失）。🪦 墓碑 uid 跳過（桶內殘留的已領出物）。
     try {
@@ -184,10 +184,10 @@ function saveWarehouse(w){
             if(cs != null && cs !== ''){
                 let cur = JSON.parse(cs);
                 let haveUid = new Set(items.map(it => it && it.uid).filter(u => u != null));
-                (cur.items || []).forEach(it => {
+                (cur.items || []).forEach(it => {var __pi=__P.e(1649);try{
                     if(window.GiranAtlas?.isRetired(it?.id)) { if(!tombs[it.uid])retired.push(it); }
                     else if(_whLoadUids && it && it.uid!=null && !tombs[it.uid] && !_whLoadUids.has(it.uid) && !haveUid.has(it.uid))items.push(it);
-                });
+                }finally{__P.x(__pi)}});
             }
         }
     } catch(e){}
@@ -196,22 +196,22 @@ function saveWarehouse(w){
     try {
         if (ok && _whLoadUids) {
             let now = new Set(items.map(it => it && it.uid).filter(u => u != null));
-            _whLoadUids.forEach(u => { if (!now.has(u)) { tombs[u] = 1; tombsChanged = true; } });
+            _whLoadUids.forEach(u => {var __pi=__P.e(1650);try{ if (!now.has(u)) { tombs[u] = 1; tombsChanged = true; } }finally{__P.x(__pi)}});
         }
         if (ok && tombsChanged) _whTombsWrite(tombs);
     } catch(e){}
     try { if (typeof _lkInvalidateWhCache === 'function') _lkInvalidateWhCache(); } catch(e){}   // ⚡ v3.5.89 倉庫已變 → 讓 js/14 的「鎖定件索引」快取立即失效（否則存/取後提示數字最多慢 0.5 秒）
     return ok;
-}
+}finally{__P.x(__pi)}}
 // ===== 🎴🗡️ 共用收集圖鑑（卡片 cardDex／裝備 equipDex）：同模式角色共用，獨立於存檔位的 localStorage 鍵（概念同共用倉庫）=====
 const CARDDEX_KEY = 'lineage_idle_carddex';
 const EQUIPDEX_KEY = 'lineage_idle_equipdex';
 const MISCDEX_KEY = 'lineage_idle_miscdex';   // 🧰 道具收集冊共用桶（同模式角色共用·布林聯集·見 js/18）
 const RELICDEX_KEY = 'lineage_idle_relicdex';   // 🏺 遺物收集冊共用桶（同模式角色共用·布林聯集·見 js/21）
-function _dexKey(base, p){ let _p = (p !== undefined) ? p : player; return base + modeSuffix(!!(_p && _p.classicMode), !!(_p && _p.traditionalMode)); }   // 🎮 一般/經典各自獨立桶（同 whKey 規則·見 modeSuffix）
-function _readDex(base){ try { let s = _lzGet(_dexKey(base)); if (s) { let o = JSON.parse(s); if (o && typeof o === 'object') return o; } } catch(e){} return {}; }
+function _dexKey(base, p){var __pi=__P.e(1652);try{ let _p = (p !== undefined) ? p : player; return base + modeSuffix(!!(_p && _p.classicMode), !!(_p && _p.traditionalMode)); }finally{__P.x(__pi)}}   // 🎮 一般/經典各自獨立桶（同 whKey 規則·見 modeSuffix）
+function _readDex(base){var __pi=__P.e(1653);try{ try { let s = _lzGet(_dexKey(base)); if (s) { let o = JSON.parse(s); if (o && typeof o === 'object') return o; } } catch(e){} return {}; }finally{__P.x(__pi)}}
 // 🔄 多開同步：回寫前先讀桶現值並合併（卡片取較高分、_v:2＝積分制；裝備布林聯集），避免用本分頁快照覆蓋其他分頁的進度（lost-update）
-function saveCardDex(){
+function saveCardDex(){var __pi=__P.e(1654);try{
     if (!player || !player.cardDex) return;
     try {
         let cur = _readDex(CARDDEX_KEY);
@@ -222,42 +222,42 @@ function saveCardDex(){
         for (let k in player.cardDex) { let v = player.cardDex[k] || 0; if (v > (out[k] || 0)) out[k] = v; }   // 取較高分（只增不減）
         _lzSet(_dexKey(CARDDEX_KEY), JSON.stringify(out));
     } catch(e){}
-}
-function saveEquipDex(){
+}finally{__P.x(__pi)}}
+function saveEquipDex(){var __pi=__P.e(1655);try{
     if (!player || !player.equipDex) return;
     try {
         let out = Object.assign({}, _readDex(EQUIPDEX_KEY));   // 桶現值（其他分頁可能剛寫入）
         for (let k in player.equipDex) if (player.equipDex[k]) out[k] = true;   // 布林聯集（只增不減）
         _lzSet(_dexKey(EQUIPDEX_KEY), JSON.stringify(out));
     } catch(e){}
-}
-function saveMiscDex(){   // 🧰 道具收集冊：布林聯集回寫共用桶（同 saveEquipDex）
+}finally{__P.x(__pi)}}
+function saveMiscDex(){var __pi=__P.e(1656);try{   // 🧰 道具收集冊：布林聯集回寫共用桶（同 saveEquipDex）
     if (!player || !player.miscDex) return;
     try {
         let out = Object.assign({}, _readDex(MISCDEX_KEY));
         for (let k in player.miscDex) if (player.miscDex[k]) out[k] = true;
         _lzSet(_dexKey(MISCDEX_KEY), JSON.stringify(out));
     } catch(e){}
-}
-function saveRelicDex(){   // 🏺 遺物收集冊：布林聯集回寫共用桶（同 saveEquipDex）
+}finally{__P.x(__pi)}}
+function saveRelicDex(){var __pi=__P.e(1657);try{   // 🏺 遺物收集冊：布林聯集回寫共用桶（同 saveEquipDex）
     if (!player || !player.relicDex) return;
     try {
         let out = Object.assign({}, _readDex(RELICDEX_KEY));
         for (let k in player.relicDex) if (player.relicDex[k]) out[k] = true;
         _lzSet(_dexKey(RELICDEX_KEY), JSON.stringify(out));
     } catch(e){}
-}
+}finally{__P.x(__pi)}}
 // 🏛️ v3.0.83 傳統模式取消：一次性把舊傳統桶併入對應模式桶（一般+傳統 '_tradonly'→一般 ''、經典+傳統 '_trad'→'_classic'）。
 //   倉庫：items 以 uid 去重串接（重跑不重複）＋gold 相加；圖鑑：卡片取較高分、裝備/道具布林聯集（天然冪等）。
 //   安全網（比照 saveWarehouse 拒寫政策）：來源桶解不開→原樣保留不刪不覆蓋；目標桶存在卻解不開→跳過該對，來源桶保留待修復後重試；併入寫入成功才移除來源桶。
 //   於 DOMContentLoaded 執行（全 js 已載入→cardTierToScore 可用；早於任何讀檔/創角的桶存取）。
-function _mergeTradBuckets(){
+function _mergeTradBuckets(){var __pi=__P.e(1660);try{
     let PAIRS = [['_tradonly', ''], ['_trad', '_classic']];
-    let _read = key => {   // {miss:true}=不存在、{bad:true}=存在但解不開、{obj}=解碼成功
+    let _read = key => {var __pi=__P.e(1658);try{   // {miss:true}=不存在、{bad:true}=存在但解不開、{obj}=解碼成功
         let raw; try { raw = _lsGet(key); } catch(e){ return { bad: true }; }
         if (raw == null) return { miss: true };
         try { let s = _lzGet(key); if (s == null || s === '') return { bad: true }; return { obj: JSON.parse(s) }; } catch(e){ return { bad: true }; }
-    };
+    }finally{__P.x(__pi)}};
     for (let pair of PAIRS) {
         let src = pair[0], dst = pair[1];
         // ① 倉庫桶：items uid 去重串接＋gold 相加
@@ -268,7 +268,7 @@ function _mergeTradBuckets(){
                 let d = dw.obj || { items: [], gold: 0 };
                 let items = d.items || [];
                 let have = new Set(items.map(it => it && it.uid).filter(u => u != null));
-                (sw.obj.items || []).forEach(it => { if (it && !(it.uid != null && have.has(it.uid))) items.push(it); });
+                (sw.obj.items || []).forEach(it => {var __pi=__P.e(1659);try{ if (it && !(it.uid != null && have.has(it.uid))) items.push(it); }finally{__P.x(__pi)}});
                 if (_lzSet(WH_KEY + dst, JSON.stringify({ items: items, gold: (d.gold || 0) + (sw.obj.gold || 0) }))) _lsRemove(WH_KEY + src);
             }
         }
@@ -293,10 +293,10 @@ function _mergeTradBuckets(){
             if (_lzSet(base + dst, JSON.stringify(out))) _lsRemove(base + src);
         }
     }
-}
-if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('DOMContentLoaded', function(){ try { _mergeTradBuckets(); } catch(e){} });
+}finally{__P.x(__pi)}}
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('DOMContentLoaded', function(){var __pi=__P.e(1661);try{ try { _mergeTradBuckets(); } catch(e){} }finally{__P.x(__pi)}});
 // 讀檔／創角時呼叫：把共用桶併進 player.cardDex/equipDex（卡片取較高分·裝備取聯集·只增不減），並回寫共用桶（種子化＋遷移舊存檔 per-character 資料·不丟失）
-function loadSharedCollections(){
+function loadSharedCollections(){var __pi=__P.e(1662);try{
     if (!player) return;
     let shRaw = _readDex(CARDDEX_KEY), shEquip = _readDex(EQUIPDEX_KEY), shMisc = _readDex(MISCDEX_KEY), shRelic = _readDex(RELICDEX_KEY);
     // 🎴 卡片積分制遷移（一次性）：舊階級(1/2/3)→積分(1/10/100)。共用桶以 _v 標記、玩家存檔以 cardDexV 標記。
@@ -312,9 +312,9 @@ function loadSharedCollections(){
     player.miscDex = Object.assign({}, shMisc, player.miscDex || {});      // 🧰 道具：布林聯集
     player.relicDex = Object.assign({}, shRelic, player.relicDex || {});   // 🏺 遺物：布林聯集
     saveCardDex(); saveEquipDex(); saveMiscDex(); saveRelicDex();
-}
+}finally{__P.x(__pi)}}
 // 🔄 多開同步：把「同模式」共用桶併回本分頁 player.cardDex/equipDex（只增不減）；回傳是否有變更。不回寫桶（避免分頁間 ping-pong）。which: 'card'|'equip'|undefined(兩者)
-function mergeSharedIntoPlayer(which){
+function mergeSharedIntoPlayer(which){var __pi=__P.e(1663);try{
     if (!player) return false;
     let changed = false;
     if (which !== 'equip' && which !== 'misc' && which !== 'relic') {
@@ -339,42 +339,42 @@ function mergeSharedIntoPlayer(which){
         for (let k in cur) if (cur[k] && !player.relicDex[k]) { player.relicDex[k] = true; changed = true; }
     }
     return changed;
-}
-function _refreshAfterDexSync(){
+}finally{__P.x(__pi)}}
+function _refreshAfterDexSync(){var __pi=__P.e(1664);try{
     if (typeof calcStats === 'function') calcStats();   // 重算地區完成加成並刷新角色面板（calcStats=recompute+updateUI）
     // ⚠️ 不呼叫 renderTabs：dex 不在 renderTabs._sig 簽章內、分頁內容不因 dex 改變；且 renderTabs(true) 會繞過 _tabPointerDown 延後保護→外部 storage 事件若落在玩家按住分頁鈕時會把按鈕重繪掉而吃掉點擊
     if (typeof _cardBookOpen !== 'undefined' && _cardBookOpen && typeof renderCardBook === 'function') renderCardBook();
     if (typeof _equipBookOpen !== 'undefined' && _equipBookOpen && typeof renderEquipBook === 'function') renderEquipBook();
     if (typeof _miscBookOpen !== 'undefined' && _miscBookOpen && typeof renderMiscBook === 'function') renderMiscBook();   // 🧰 道具收集冊開啟中→同步重繪
     if (typeof _relicBookOpen !== 'undefined' && _relicBookOpen && typeof renderRelicBook === 'function') renderRelicBook();   // 🏺 遺物收集冊開啟中→同步重繪
-}
+}finally{__P.x(__pi)}}
 // storage 事件：其他分頁更新了「同模式」桶 → 立即併回並刷新（一般/經典_classic 各自獨立，互不同步）。
 //  ⚠️ file:// 跨分頁不保證觸發 storage 事件→另在 openCardBook/openEquipBook 開頭 re-merge 作兜底。
-function _syncSharedFromStorage(ev){
+function _syncSharedFromStorage(ev){var __pi=__P.e(1665);try{
     if (!ev || !player || !player.cls) return;   // player 在標題/載入畫面是 cls:null 的 stub（js/01 createBase 前）→尚未開始遊戲，不對空 player 跑 merge/recompute/render
     let ck = _dexKey(CARDDEX_KEY), ek = _dexKey(EQUIPDEX_KEY), mk = _dexKey(MISCDEX_KEY), rk = _dexKey(RELICDEX_KEY);
     if (ev.key !== ck && ev.key !== ek && ev.key !== mk && ev.key !== rk) return;
     if (mergeSharedIntoPlayer(ev.key === ck ? 'card' : (ev.key === ek ? 'equip' : (ev.key === rk ? 'relic' : 'misc')))) _refreshAfterDexSync();
-}
+}finally{__P.x(__pi)}}
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('storage', _syncSharedFromStorage);
 // 🔧 架構#3：統一簽章比對。
 // 🔒 v3.6.92 改為「可併入鎖定堆疊」（與背包端 gainItem 同口徑·用戶拍板「再次獲得直接合併同一格」）：
 //    同簽章永遠只有一格，任一方鎖定→合併後整疊鎖定（旗標傳遞統一走 _whStackAbsorb）。
 // ⚠️ 巨靈願望戒指(gw)每只的三個願望各自獨立，而 itemSig 不含 gw → 必須顯式排除，
 //    否則存入/取出會把兩只不同願望的戒指併成一疊、其中一份願望資料就此消失。
-function _whStackFind(arr, it){ return (!it.gw) ? arr.find(x => !x.gw && sameItemSig(x, it)) : null; }
-function _whStackAbsorb(stack, src, n){ stack.cnt += n; if(src && src.lock){ stack.lock = true; stack.junk = false; } }   // 合併時保護狀態只會擴散、不會遺失
+function _whStackFind(arr, it){var __pi=__P.e(1666);try{ return (!it.gw) ? arr.find(x => !x.gw && sameItemSig(x, it)) : null; }finally{__P.x(__pi)}}
+function _whStackAbsorb(stack, src, n){var __pi=__P.e(1667);try{ stack.cnt += n; if(src && src.lock){ stack.lock = true; stack.junk = false; } }finally{__P.x(__pi)}}   // 合併時保護狀態只會擴散、不會遺失
 // 🗑️ 自動販賣暫態旗標不屬於倉庫（那是每次背包工作階段的狀態）。存入與取出都清掉，否則
 //    帶著早已過期 junkSince 的物品一回到背包就會被下一次 10 秒掃描直接賣掉＝零寬限期。
 //    取出時一併清，可順便治好既有存檔中已經帶著舊旗標躺在倉庫裡的物品。
-function _whClearJunkState(it){ if(it){ delete it.junk; delete it.junkSince; delete it._autoSellQty; delete it._ruleJunk; } return it; }
+function _whClearJunkState(it){var __pi=__P.e(1668);try{ if(it){ delete it.junk; delete it.junkSince; delete it._autoSellQty; delete it._ruleJunk; } return it; }finally{__P.x(__pi)}}
 // 物品完整簽章：名字(id)+強化值(en)+詞綴(祝福/遠古/屬性)；一鍵存入用來比對「完全相同」
 function whSig(it){ return itemSig(it); }   // 🔧 架構#3：委派給單一事實來源 itemSig
 // 倉庫與角色是兩個獨立儲存桶。每次轉移先保存角色，再保存倉庫；任一步失敗就還原記憶體中的背包/金幣，
 // 避免角色存檔失敗但倉庫成功寫入後，重新整理造成物品複製。
-function whTxnSnapshot(){ return { inv: JSON.parse(JSON.stringify(player.inv || [])), gold: player.gold || 0 }; }
-function whTxnRestore(s){ if(!s) return; player.inv = s.inv; player.gold = s.gold; }
-function whTxnCommit(w, snap){
+function whTxnSnapshot(){var __pi=__P.e(1669);try{ return { inv: JSON.parse(JSON.stringify(player.inv || [])), gold: player.gold || 0 }; }finally{__P.x(__pi)}}
+function whTxnRestore(s){var __pi=__P.e(1670);try{ if(!s) return; player.inv = s.inv; player.gold = s.gold; }finally{__P.x(__pi)}}
+function whTxnCommit(w, snap){var __pi=__P.e(1671);try{
     if(typeof saveGame !== 'function' || !saveGame()) {
         whTxnRestore(snap);
         // ⚠️ v3.5.92 saveGame() 回 false ≠「什麼都沒寫」：js/13 saveGame 是「角色存檔先 _lzSet 落地 → 再寫寵物名冊」，
@@ -393,9 +393,9 @@ function whTxnCommit(w, snap){
         return false;
     }
     return true;
-}
+}finally{__P.x(__pi)}}
 // 一鍵存入：背包中「與倉庫現有物品 詞綴+名字+強化值 完全相同」者自動存入（鎖定物品保護、不可存物品略過）
-function whOneClickDeposit(){
+function whOneClickDeposit(){var __pi=__P.e(1672);try{
     // 🏦 縱深守衛：倉庫只能在安全區使用（浮動視窗曾可被帶進狩獵區；closeNpcInteraction 已補關閉，這裡再擋一層）
     if (typeof mapState === 'undefined' || !mapState.current || !String(mapState.current).startsWith('town_')) { if (typeof logSys === 'function') logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
     let w = loadWarehouse();
@@ -420,17 +420,17 @@ function whOneClickDeposit(){
     renderWarehouseNPC(document.getElementById('interaction-content'));
     if(deposited > 0) logSys(`<span class="text-cyan-300 font-bold">一鍵存入：已存入 ${deposited} 項與倉庫現有物品相同的物品${full ? '（倉庫已滿，部分未存入）' : ''}。</span>`);
     else logSys(full ? `<span class="text-red-400">倉庫已滿，無法存入。</span>` : `背包中沒有與倉庫現有物品完全相同的可存入物品。`);
-}
+}finally{__P.x(__pi)}}
 // 🔧 倉庫一鍵排列：規則與背包「一鍵排列」完全相同（共用 invSortCmp）
-function sortWarehouse(){
+function sortWarehouse(){var __pi=__P.e(1673);try{
     let w = loadWarehouse();
     if(!w.items.length){ logSys('<span class="text-slate-400">倉庫沒有物品可排列。</span>'); return; }
     w.items.sort(invSortCmp);
     saveWarehouse(w);
     logSys('<span class="text-cyan-300 font-bold">倉庫已重新排列。</span>');
     let el = document.getElementById('interaction-content'); if(el) renderWarehouseNPC(el);
-}
-function whDeposit(uidv, qty){
+}finally{__P.x(__pi)}}
+function whDeposit(uidv, qty){var __pi=__P.e(1674);try{
     // 🏦 縱深守衛：倉庫只能在安全區使用（浮動視窗曾可被帶進狩獵區；closeNpcInteraction 已補關閉，這裡再擋一層）
     if (typeof mapState === 'undefined' || !mapState.current || !String(mapState.current).startsWith('town_')) { if (typeof logSys === 'function') logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
     let w = loadWarehouse();
@@ -457,8 +457,8 @@ function whDeposit(uidv, qty){
     if(!whTxnCommit(w, _txn)){ renderTabs(true); updateUI(); renderWarehouseNPC(document.getElementById('interaction-content')); return; }
     renderTabs(true); updateUI();
     renderWarehouseNPC(document.getElementById('interaction-content'));
-}
-function whWithdraw(uidv, qty){
+}finally{__P.x(__pi)}}
+function whWithdraw(uidv, qty){var __pi=__P.e(1675);try{
     // 🏦 縱深守衛：倉庫只能在安全區使用（浮動視窗曾可被帶進狩獵區；closeNpcInteraction 已補關閉，這裡再擋一層）
     if (typeof mapState === 'undefined' || !mapState.current || !String(mapState.current).startsWith('town_')) { if (typeof logSys === 'function') logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
     let w = loadWarehouse();
@@ -489,8 +489,8 @@ function whWithdraw(uidv, qty){
     if (typeof registerRelicObtained === 'function') registerRelicObtained(it.id);
     renderTabs(true); updateUI();
     renderWarehouseNPC(document.getElementById('interaction-content'));
-}
-function whGold(dir){
+}finally{__P.x(__pi)}}
+function whGold(dir){var __pi=__P.e(1676);try{
     // 🏦 縱深守衛：倉庫只能在安全區使用（浮動視窗曾可被帶進狩獵區；closeNpcInteraction 已補關閉，這裡再擋一層）
     if (typeof mapState === 'undefined' || !mapState.current || !String(mapState.current).startsWith('town_')) { if (typeof logSys === 'function') logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
     let amt = parseInt(document.getElementById('wh-gold-amt').value) || 0;
@@ -502,8 +502,8 @@ function whGold(dir){
     if(!whTxnCommit(w, _txn)){ updateUI(); renderWarehouseNPC(document.getElementById('interaction-content')); return; }
     updateUI();
     renderWarehouseNPC(document.getElementById('interaction-content'));
-}
-function renderWarehouseNPC(div){
+}finally{__P.x(__pi)}}
+function renderWarehouseNPC(div){var __pi=__P.e(1677);try{
     if (typeof warehouseWindowIsOpen === 'function' && warehouseWindowIsOpen()) { let floating = document.getElementById('warehouse-window-content'); if (floating) div = floating; }
     if (!div) return;
     _activePanel = null;   // 倉庫不需自動刷新
@@ -561,11 +561,11 @@ function renderWarehouseNPC(div){
     div.scrollTop = _divScroll;
     let _ni = document.getElementById('wh-inv-list'); if(_ni) _ni.scrollTop = _whInvScroll;
     let _ns = document.getElementById('wh-store-list'); if(_ns) _ns.scrollTop = _whStoreScroll;
-}
+}finally{__P.x(__pi)}}
 // 🚫 v3.2.17 舊「包武項圈保管」(PET_STORAGE_MAX=8/petStoreDeposit/petStoreWithdraw/renderPetStorageNPC) 已隨項圈系統移除——
 // 新寵物保管（上限＝PET_STORAGE_MAX·同模式共通·出戰/鎖定/放生/進化）＝js/22-pets.js 的 renderPetStorageNPC（同名接手·js/11 路由不變）。
 // ===== 血盟 NPC：由玩家創立的盟主提供攻城入口 =====
-function renderPledgeNPC(div, faction) {
+function renderPledgeNPC(div, faction) {var __pi=__P.e(1678);try{
     _activePanel = null;
     let info = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
     if (!info || info.faction !== faction || (typeof clanCanSiege === 'function' && !clanCanSiege(player))) {
@@ -573,7 +573,7 @@ function renderPledgeNPC(div, faction) {
         return;
     }
     if (typeof openSiegeSelect === 'function') openSiegeSelect(faction, div);
-}
+}finally{__P.x(__pi)}}
 
 // ===== 試煉兌換鈕（全寬單鈕）=====
 // 🗑️ v3.5.94 「席琳兌換」管線正式退役：sherineCall 第三參數移除。
@@ -581,17 +581,17 @@ function renderPledgeNPC(div, faction) {
 //    綠鈕早已不產生、trialRun 的 sherine 分支也同批刪除，留著參數只會讓維護者誤以為管線還活著。
 //    席琳結晶仍有用途：可於本檔向 NPC 伊奧兌換席琳遺骸。
 //    （函式名沿用 sherineExBtns 以免動到各兌換介面的既有呼叫點；語意＝單顆全寬兌換鈕。）
-function sherineExBtns(label, normalCall) {
+function sherineExBtns(label, normalCall) {var __pi=__P.e(1679);try{
     return `<div class="flex gap-2 w-full">
         <button class="btn flex-1 bg-blue-800 py-3 text-base font-bold" onclick="${normalCall}">兌換：${label}</button>
     </div>`;
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.5.83 移除 sherineExCheck()／sherineExGain()：兩者零呼叫點（同上，v3.1.68 席琳兌換管線已廢）。
 
 // ===== 🔧 試煉兌換數量：可一次兌換多個（共用 UI＋核心）=====
 //  trialQtyBar()：數量選擇器（−/＋/全部，id=trial-qty），各試煉的兌換按鈕前放一次。
 //  trialRun(reqs, rewardId)：扣材料×qty、發獎勵×qty；qty 取「輸入值」與「可負擔上限」較小者。回傳實際次數。
-function trialQtyBar() {
+function trialQtyBar() {var __pi=__P.e(1680);try{
     return `<div class="flex items-center justify-center gap-2 mb-3">
         <span class="text-slate-400 text-sm">兌換數量</span>
         <button class="btn px-3 py-1 text-base font-bold bg-slate-700 border-slate-500" onclick="trialQtyAdj(-1)">−</button>
@@ -599,13 +599,13 @@ function trialQtyBar() {
         <button class="btn px-3 py-1 text-base font-bold bg-slate-700 border-slate-500" onclick="trialQtyAdj(1)">＋</button>
         <button class="btn px-3 py-1 text-sm font-bold bg-amber-800 border-amber-600 text-amber-100" onclick="document.getElementById('trial-qty').value=999" title="設為最大；兌換時自動以可負擔上限為準">全部</button>
     </div>`;
-}
-function trialQtyAdj(d) { let el = document.getElementById('trial-qty'); if (!el) return; el.value = Math.max(1, (parseInt(el.value) || 1) + d); }
-function trialQtyVal() { let el = document.getElementById('trial-qty'); let v = el ? parseInt(el.value) : 1; return (!v || v < 1) ? 1 : v; }
+}finally{__P.x(__pi)}}
+function trialQtyAdj(d) {var __pi=__P.e(1681);try{ let el = document.getElementById('trial-qty'); if (!el) return; el.value = Math.max(1, (parseInt(el.value) || 1) + d); }finally{__P.x(__pi)}}
+function trialQtyVal() {var __pi=__P.e(1682);try{ let el = document.getElementById('trial-qty'); let v = el ? parseInt(el.value) : 1; return (!v || v < 1) ? 1 : v; }finally{__P.x(__pi)}}
 // 🗑️ v3.5.94 第三參數 sherine 移除：原本函式一進來就 sherine=false，扣結晶＋_forceSherineSet 兩個分支永遠跑不到
 //    （席琳詞綴 v3.1.68 起改由遺骸系統承載·gainItem 也已不讀 _forceSherineSet）→ 整段連同參數一併刪除，
 //    避免維護者照著這段死碼推論「席琳兌換還在運作」。既有呼叫點多傳的引數 JS 會自動忽略，無相容性問題。
-function trialRun(reqs, rewardId) {
+function trialRun(reqs, rewardId) {var __pi=__P.e(1683);try{
     let norm = reqs.map(r => Array.isArray(r) ? r : [r, 1]);
     let maxN = Math.min.apply(null, norm.map(p => Math.floor(questCountId(p[0]) / (p[1] || 1))));
     if (!isFinite(maxN)) maxN = 0;
@@ -619,16 +619,16 @@ function trialRun(reqs, rewardId) {
         }
     } finally { _tradLootCtx = _savedTrad; }
     return qty;
-}
-function trialExName(n, rewardId) { return `${DB.items[rewardId].n}${n > 1 ? ` ×${n}` : ''}`; }
+}finally{__P.x(__pi)}}
+function trialExName(n, rewardId) {var __pi=__P.e(1684);try{ return `${DB.items[rewardId].n}${n > 1 ? ` ×${n}` : ''}`; }finally{__P.x(__pi)}}
 
 // ===== 🦴 v3.1.68 席琳遺骸 NPC（席琳神殿）=====
 // 伊奧：席琳結晶 1 顆 → 兌換指定部位遺骸（8 選 1·必附隨機一種席琳詞綴·committed lootRng 防 SL 重抽）
 // 版型比照「製作」(renderUniversalCraft js/14)：左＝遺骸圖示＋名稱＋兌換材料(craftReqHtml)，右＝數量輸入＋兌換鈕。
-function renderIoExchange(div) {
+function renderIoExchange(div) {var __pi=__P.e(1686);try{
     let html = `<div class="text-slate-300 text-sm mb-1 px-1">伊奧：「席琳的力量凝於遺骸之中。獻上結晶，選擇你要的部位吧——至於它承載哪一種祝福，由席琳決定。」</div>
         <div class="text-slate-400 text-xs mb-3 px-1">每件消耗 <span class="c-sherine font-bold">席琳結晶 ×1</span>（背包優先，不足扣共用倉庫）。兌換出的遺骸必附<span class="c-sherine">隨機一種席琳套裝詞綴</span>；集齊相同套裝名的遺骸（裝備欄底部 8 格）即可發動套裝效果。</div>`;
-    SHERINE_REMAINS.forEach(r => {
+    SHERINE_REMAINS.forEach(r => {var __pi=__P.e(1685);try{
         let d = DB.items[r.id];
         let reqHtml = craftReqHtml([{ id: 'sherine_crystal', cnt: 1 }]);   // 🔧 共用製作的需求列（顏色/數量/含倉庫存量判定一致）
         html += `
@@ -649,10 +649,10 @@ function renderIoExchange(div) {
                 <button class="btn bg-green-900 hover:bg-green-800 border-green-600 py-2 px-6 font-bold shadow" onclick="doIoExchange('${r.id}')"><span class="c-sherine">兌換</span></button>
             </div>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     div.innerHTML = `<div class="p-2">${html}</div>`;
-}
-function doIoExchange(remId) {
+}finally{__P.x(__pi)}}
+function doIoExchange(remId) {var __pi=__P.e(1687);try{
     if (!SHERINE_REMAINS.some(r => r.id === remId)) return;
     let qtyInput = document.getElementById(`io-qty-${remId}`);
     let qty = Math.max(1, parseInt(qtyInput && qtyInput.value) || 1);
@@ -670,16 +670,16 @@ function doIoExchange(remId) {
     logSys(`<span class="c-sherine font-bold">✦ 伊奧的兌換</span>：${parts.join('、')}（消耗 席琳結晶 ×${n}）`);
     saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderIoExchange(_c);   // 就地重渲染（更新結晶持有數，可連續兌換）
-}
+}finally{__P.x(__pi)}}
 // 菈克希絲：把「身上穿著、帶席琳詞綴」的裝備拆分＝裝備保留其他詞綴/強化值（僅席琳詞綴消失）＋獲得同詞綴的對應部位遺骸。
 //   部位映射＝SHERINE_REMAINS.eqSlot（武器→之爪…盔甲→之鱗）；⚔️ 戰士副手武器欄(offwpn)視同武器→之爪。
-function renderLachesisSplit(div) {
+function renderLachesisSplit(div) {var __pi=__P.e(1689);try{
     let html = `<div class="p-4">
         <div class="text-slate-300 text-sm mb-1">菈克希絲：「命運的絲線纏在你的裝備上……讓我為你解開。裝備還是那件裝備，席琳的祝福則化為遺骸歸你。」</div>
         <div class="text-slate-400 text-xs mb-3">拆分「身上穿著」帶<span class="c-sherine">席琳套裝詞綴</span>的裝備：裝備保留強化值與其他詞綴（僅席琳詞綴消失），並獲得<span class="c-sherine">相同詞綴</span>的對應部位遺骸（如 +12 魔女 祝福的 闊劍 → +12 祝福的闊劍＋魔女之爪）。</div>`;
     let _rows = '';
     let _slots = SHERINE_REMAINS.map(r => ({ slot: r.eqSlot, remId: r.id, remN: r.n })).concat([{ slot: 'offwpn', remId: 'rem_claw', remN: '之爪' }]);
-    _slots.forEach(m => {
+    _slots.forEach(m => {var __pi=__P.e(1688);try{
         let e = player.eq && player.eq[m.slot];
         if (!e || !e.seteff) return;
         let _g = e.seteff.slice(0, 2);
@@ -687,12 +687,12 @@ function renderLachesisSplit(div) {
             <span class="flex-1 ${getItemColor(e)} font-bold text-sm">${getItemFullName(e)}</span>
             <button class="btn bg-purple-900 hover:bg-purple-800 border-purple-600 py-2 px-4 text-sm font-bold" onclick="doLachesisSplit('${m.slot}')">拆分 → <span class="c-sherine">${_g}${m.remN}</span></button>
         </div>`;
-    });
+    }finally{__P.x(__pi)}});
     html += _rows || `<div class="text-slate-500 text-sm py-6 text-center">你身上沒有穿著帶席琳套裝詞綴的裝備。</div>`;
     html += `</div>`;
     div.innerHTML = html;
-}
-function doLachesisSplit(slotKey) {
+}finally{__P.x(__pi)}}
+function doLachesisSplit(slotKey) {var __pi=__P.e(1690);try{
     let e = player.eq && player.eq[slotKey];
     if (!e || !e.seteff) return;
     let _map = (slotKey === 'offwpn') ? SHERINE_REMAINS.find(r => r.eqSlot === 'wpn') : SHERINE_REMAINS.find(r => r.eqSlot === slotKey);
@@ -703,7 +703,7 @@ function doLachesisSplit(slotKey) {
     logSys(`<span class="c-sherine font-bold">✦ 菈克希絲拆下了裝備上的席琳詞綴：獲得 ${_g}${_map.n}！</span>`);
     calcStats(); renderTabs(true); saveGame();
     let _c = document.getElementById('interaction-content'); if (_c) renderLachesisSplit(_c);   // 就地重渲染（清單更新，可連續拆分）
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔥 v3.0.78 試煉接取制（15/30/45 級）：須達等級向 NPC 接取 → 試煉道具才開始掉落（100%·達需求即停·禁倉庫）→ 一次性完成領「全部」獎勵 =====
 //   狀態：player.trialQ[key] = 0/undefined 未接取、1 進行中、2 已完成（完成後無法再接取、道具不再掉落）。
@@ -735,7 +735,7 @@ const TRIAL_Q = {
     royal45:    { cls:'royal',    lv:45, npc:'馬沙',         reqs:[['item_lost_soul',1]], rewards:['acc_royal_guard'] },
 };
 const TRIAL_ITEM_Q = {};   // 試煉道具 id → 所屬試煉 key 陣列（古代鑰匙＝knight45+elf45 共用）
-Object.keys(TRIAL_Q).forEach(k => TRIAL_Q[k].reqs.forEach(p => { (TRIAL_ITEM_Q[p[0]] = TRIAL_ITEM_Q[p[0]] || []).push(k); }));
+Object.keys(TRIAL_Q).forEach(k => TRIAL_Q[k].reqs.forEach(p => {var __pi=__P.e(1691);try{ (TRIAL_ITEM_Q[p[0]] = TRIAL_ITEM_Q[p[0]] || []).push(k); }finally{__P.x(__pi)}}));
 // 50級試煉道具狀態閘（stage=指定收集階段道具／ex=最終兌換材料·need 預設 1）；時空裂痕碎片為通用素材不管制
 const TRIAL50_ITEM = {
     new_item_219:      { cls:'warrior',  stage:1, need:5 },
@@ -748,10 +748,10 @@ const TRIAL50_ITEM = {
     mat_flame_heart:   { cls:'royal',    ex:1 },
     item_fallen_key:   { cls:'dark',     ex:1 }
 };
-function trialQState(key) { return (player && player.trialQ && player.trialQ[key]) || 0; }
-function trialQStateFor(owner, key) { return (owner && owner.trialQ && owner.trialQ[key]) || 0; }
+function trialQState(key) {var __pi=__P.e(1692);try{ return (player && player.trialQ && player.trialQ[key]) || 0; }finally{__P.x(__pi)}}
+function trialQStateFor(owner, key) {var __pi=__P.e(1693);try{ return (owner && owner.trialQ && owner.trialQ[key]) || 0; }finally{__P.x(__pi)}}
 // 隊員快照也需要用同一套試煉判定；assignedOnly=true 時只認隊長存檔內分配給該隊員的進度帳。
-function questCountForOwner(owner, id, pending, assignedOnly) {
+function questCountForOwner(owner, id, pending, assignedOnly) {var __pi=__P.e(1694);try{
     if (!owner) return 0;
     if (assignedOnly) return Math.max(0, Math.floor(Number(pending) || 0));
     let inv = (owner.inv || []).filter(i => i && i.id === id && !i.lock).reduce((s, i) => s + (i.cnt || 0), 0);
@@ -761,9 +761,9 @@ function questCountForOwner(owner, id, pending, assignedOnly) {
             && !!owner.classicMode === !!player.classicMode && !!owner.traditionalMode === !!player.traditionalMode) wh = whCountId(id);
     } catch (e) {}
     return inv + wh + Math.max(0, Math.floor(Number(pending) || 0));
-}
+}finally{__P.x(__pi)}}
 // 主玩家沿用「背包實際持有」口徑；隊員則只看隊長端分配進度，避免來源角色背包阻擋掉落。
-function trialStageItemHeldActiveFor(owner, id, pending, assignedOnly) {
+function trialStageItemHeldActiveFor(owner, id, pending, assignedOnly) {var __pi=__P.e(1695);try{
     if (!owner) return false;
     let cfg = (typeof TRIAL_50_CFG !== 'undefined') && TRIAL_50_CFG[questCls(owner)];
     let st = Math.floor(Number(owner.trialStage) || 0);
@@ -771,17 +771,17 @@ function trialStageItemHeldActiveFor(owner, id, pending, assignedOnly) {
     if (!stage || stage.id !== id) return false;
     let held = assignedOnly ? 0 : (owner.inv || []).filter(i => i && i.id === id).reduce((s, i) => s + (i.cnt || 0), 0);
     return held + Math.max(0, Math.floor(Number(pending) || 0)) < (stage.cnt || 1);
-}
+}finally{__P.x(__pi)}}
 // 試煉道具目前是否「可取得」：主玩家看持有量；隊員看隊長端分配進度。
-function trialItemActiveFor(owner, id, pending, assignedOnly) {
+function trialItemActiveFor(owner, id, pending, assignedOnly) {var __pi=__P.e(1697);try{
     if (!owner) return false;
     let ks = TRIAL_ITEM_Q[id];
-    if (ks) return ks.some(k => {
+    if (ks) return ks.some(k => {var __pi=__P.e(1696);try{
         let c = TRIAL_Q[k];
         if (questCls(owner) !== c.cls || trialQStateFor(owner, k) !== 1) return false;
         let r = c.reqs.find(p => p[0] === id);
         return questCountForOwner(owner, id, pending, assignedOnly) < r[1];
-    });
+    }finally{__P.x(__pi)}});
     let t = TRIAL50_ITEM[id];
     if (t) {
         if (questCls(owner) !== t.cls) return false;
@@ -791,14 +791,14 @@ function trialItemActiveFor(owner, id, pending, assignedOnly) {
         return st === t.stage && questCountForOwner(owner, id, pending, assignedOnly) < n;                             // 指定收集階段
     }
     return true;   // 非管制道具
-}
+}finally{__P.x(__pi)}}
 // 🩹 11-16（Ping）：覺醒職業（雷神、神聖劍士…）的職業試煉照「本職」算：轉職成雷神後，法師的試煉一樣可以接、可以交
-function questCls(p) { return (p && p.awkFrom && typeof p.awkFrom === 'string') ? p.awkFrom : (p && p.cls); }
-function trialItemActive(id) { return trialItemActiveFor(player, id, 0); }
-function trialForced100(id) { return !!(TRIAL_ITEM_Q[id] || TRIAL50_ITEM[id]); }   // 管制試煉道具通過閘門後 100% 掉落
-function _trialRerender(rr) { let _c = document.getElementById('interaction-content'); let f = rr && window[rr]; if (_c && typeof f === 'function') f(_c); else closeNpcInteraction(); }
+function questCls(p) {var __pi=__P.e(1698);try{ return (p && p.awkFrom && typeof p.awkFrom === 'string') ? p.awkFrom : (p && p.cls); }finally{__P.x(__pi)}}
+function trialItemActive(id) {var __pi=__P.e(1699);try{ return trialItemActiveFor(player, id, 0); }finally{__P.x(__pi)}}
+function trialForced100(id) {var __pi=__P.e(1700);try{ return !!(TRIAL_ITEM_Q[id] || TRIAL50_ITEM[id]); }finally{__P.x(__pi)}}   // 管制試煉道具通過閘門後 100% 掉落
+function _trialRerender(rr) {var __pi=__P.e(1701);try{ let _c = document.getElementById('interaction-content'); let f = rr && window[rr]; if (_c && typeof f === 'function') f(_c); else closeNpcInteraction(); }finally{__P.x(__pi)}}
 // 產生單一試煉區塊 HTML（rr＝重繪函式名）
-function trialQHTML(key, rr) {
+function trialQHTML(key, rr) {var __pi=__P.e(1703);try{
     let c = TRIAL_Q[key]; if (!c || questCls(player) !== c.cls) return '';
     let st = trialQState(key);
     let h = `<div class="mb-2 p-3 bg-slate-800/60 rounded border border-slate-700"><div class="text-amber-300 font-bold text-sm">⚔️ ${c.lv} 級試煉</div>`;
@@ -810,14 +810,14 @@ function trialQHTML(key, rr) {
         return h + `<button class="btn bg-amber-800 hover:bg-amber-700 py-2 px-4 font-bold" onclick="trialQAccept('${key}','${rr}')">接取試煉任務</button></div>`;
     }
     let ok = c.reqs.every(p => questCountId(p[0]) >= p[1]);
-    h += `<div class="text-xs text-slate-400 mt-1 mb-2">收集進度：${c.reqs.map(p => { let hv = questCountId(p[0]), _lk = lockedCountId(p[0]); return `<b class="${hv >= p[1] ? 'text-emerald-300' : 'text-amber-200'}">${DB.items[p[0]].n}</b> ${Math.min(hv, p[1])}/${p[1]}${(hv < p[1] && _lk > 0) ? `<span class="text-slate-500">（另 ${_lk} 個已上鎖不計）</span>` : ''}`; }).join('、')}</div>`;   // 🔒 v3.5.87 鎖定件不列入交付口徑·但要明講差額原因（防「鎖住任務道具→試煉看似卡死」）
+    h += `<div class="text-xs text-slate-400 mt-1 mb-2">收集進度：${c.reqs.map(p => {var __pi=__P.e(1702);try{ let hv = questCountId(p[0]), _lk = lockedCountId(p[0]); return `<b class="${hv >= p[1] ? 'text-emerald-300' : 'text-amber-200'}">${DB.items[p[0]].n}</b> ${Math.min(hv, p[1])}/${p[1]}${(hv < p[1] && _lk > 0) ? `<span class="text-slate-500">（另 ${_lk} 個已上鎖不計）</span>` : ''}`; }finally{__P.x(__pi)}}).join('、')}</div>`;   // 🔒 v3.5.87 鎖定件不列入交付口徑·但要明講差額原因（防「鎖住任務道具→試煉看似卡死」）
     h += `<div class="text-xs text-slate-400 mb-2">完成獎勵（全數獲得）：${c.rewards.map(id => `<b class="text-sky-300">${DB.items[id].n}</b>`).join('＋')}</div>`;
     if (!ok) return h + `<div class="text-red-400 text-xs">尚未備齊。${c.reqs.some(p => questCountId(p[0]) < p[1] && lockedCountId(p[0]) > 0) ? '<span class="text-slate-400">（有道具已上鎖·解鎖後才會列入計數）</span>' : ''}</div></div>`;
     h += `<div class="flex flex-wrap gap-2"><button class="btn bg-emerald-800 hover:bg-emerald-700 py-2 px-4 font-bold" onclick="trialQComplete('${key}','${rr}')">完成試煉（獲得全部獎勵）</button>`;
     // 🚫 v3.2.16 用戶明令移除：試煉「席琳完成」選項（耗結晶必附套裝詞綴）——結晶用途回歸伊奧兌換/席琳製作等非試煉管道
     return h + `</div></div>`;
-}
-function trialQAccept(key, rr) {
+}finally{__P.x(__pi)}}
+function trialQAccept(key, rr) {var __pi=__P.e(1704);try{
     let c = TRIAL_Q[key];
     if (!c || questCls(player) !== c.cls || (player.lv || 1) < c.lv || trialQState(key) !== 0) return;
     if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) { logSys('<span class="text-amber-300">此角色正在擔任傭兵，請由隊長在傭兵公會接取試煉。</span>'); return; }
@@ -825,8 +825,8 @@ function trialQAccept(key, rr) {
     player.trialQ[key] = 1;
     logSys(`<span class="text-amber-300 font-bold">${c.npc}：試煉開始！</span>去收集 ${c.reqs.map(p => DB.items[p[0]].n + '×' + p[1]).join('、')}（擊殺指定怪物必定掉落）。`);
     saveGame(); _trialRerender(rr);
-}
-function trialQComplete(key, rr) {   // 🚫 v3.2.16 移除席琳完成：原第 3 參 sherine（耗結晶必附套裝詞綴）廢止
+}finally{__P.x(__pi)}}
+function trialQComplete(key, rr) {var __pi=__P.e(1705);try{   // 🚫 v3.2.16 移除席琳完成：原第 3 參 sherine（耗結晶必附套裝詞綴）廢止
     let c = TRIAL_Q[key];
     if (!c || questCls(player) !== c.cls || trialQState(key) !== 1) return;
     if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) { logSys('<span class="text-amber-300">此角色正在擔任傭兵，請由隊長在傭兵公會交付試煉道具並領取獎勵。</span>'); return; }
@@ -839,16 +839,16 @@ function trialQComplete(key, rr) {   // 🚫 v3.2.16 移除席琳完成：原第
     player.trialQ[key] = 2;
     logSys(`<span class="c-legend font-bold">${c.npc}：試煉通過！</span><span class="text-amber-200">你獲得了 ${c.rewards.map(id => DB.items[id].n).join('、')}。（此試煉已完成，無法再次接取）</span>`);
     saveGame(); renderTabs(); _trialRerender(rr);
-}
+}finally{__P.x(__pi)}}
 
-function renderRickyQuest(div) {
+function renderRickyQuest(div) {var __pi=__P.e(1706);try{
     if (questCls(player) !== 'knight') { div.innerHTML = `<div class="p-6 text-red-400">瑞奇：這是專屬於騎士的榮耀試煉，請回吧。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🛡️ 瑞奇的試煉</div>` + trialQHTML('knight15', 'renderRickyQuest') + `</div>`;
-}
-function renderJamesQuest(div) {
+}finally{__P.x(__pi)}}
+function renderJamesQuest(div) {var __pi=__P.e(1707);try{
     if (questCls(player) !== 'mage') { div.innerHTML = `<div class="p-6 text-red-400">詹姆：這是不死族的黑暗試煉，只有法師能夠參與。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🔮 詹姆的試煉</div>` + trialQHTML('mage15', 'renderJamesQuest') + `</div>`;
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🛡️ 尤麗婭（說話之島）：以歐林的日記本兌換臂甲（三選一，每件消耗 1 本）=====
 const YURIA_REWARDS = [
@@ -865,13 +865,13 @@ const YURIA_HATIN_REWARDS = [
     { id: 'wpn_demon_chain_hidden', nm: '隱藏的魔族鎖鏈劍' },
     { id: 'wpn_demon_qigu_hidden',  nm: '隱藏的魔族奇古獸' }
 ];
-function renderYuriaQuest(div) {
+function renderYuriaQuest(div) {var __pi=__P.e(1710);try{
     let have = questCountId('item_olin_diary');
     let html = `<div class="p-4 text-slate-300 leading-relaxed">尤麗婭：帶來<b class="text-amber-300">歐林的日記本</b>，我便為你打造一件臂甲（裝於<b class="text-amber-300">副手</b>，可與雙手武器並用）。<br>持有歐林的日記本：<b class="${have >= 1 ? 'text-green-400' : 'text-red-400'}">${have}</b><br><span class="text-slate-400 text-sm">每件消耗 1 本，三選一。</span></div>`;   // 🗑️ v3.5.87 移除「席琳兌換」宣傳字串：v3.1.68 起裝備不再附席琳詞綴·sherineExBtns 也早已不產生該按鈕（假承諾）
     if (have >= 1 || questCountId('item_hatin_diary') >= 1) html += `<div class="px-4 pt-2 pb-0">${trialQtyBar()}</div>`;   // 🔧 共用兌換數量列（歐林臂甲＋哈汀魔族武器兩兌換共用 trial-qty）
     if (have >= 1) {
         html += `<div class="grid grid-cols-1 gap-3 p-4">`;
-        YURIA_REWARDS.forEach(r => { html += sherineExBtns(`${r.nm}（需 歐林的日記本 ×1）`, `doYuriaExchange('${r.id}')`); });   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役（套裝效果改由席琳遺骸承載）
+        YURIA_REWARDS.forEach(r => {var __pi=__P.e(1708);try{ html += sherineExBtns(`${r.nm}（需 歐林的日記本 ×1）`, `doYuriaExchange('${r.id}')`); }finally{__P.x(__pi)}});   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役（套裝效果改由席琳遺骸承載）
         html += `</div>`;
     } else {
         html += `<div class="px-4 pb-4 text-red-400 text-sm">你沒有歐林的日記本。</div>`;
@@ -881,14 +881,14 @@ function renderYuriaQuest(div) {
     html += `<div class="p-4 pt-2 text-slate-300 leading-relaxed border-t border-slate-700/60">尤麗婭：你身上那本<b class="text-purple-300">黑暗哈汀的日記本</b>……裡頭的禁咒，我能據以打造一件<b class="text-purple-300">隱藏的魔族武器</b>。<br>持有黑暗哈汀的日記本：<b class="${have2 >= 1 ? 'text-green-400' : 'text-red-400'}">${have2}</b><br><span class="text-slate-400 text-sm">每件消耗 1 本，六選一。</span></div>`;   // 🗑️ v3.5.87 移除「席琳兌換」宣傳字串（同上·功能已不存在）
     if (have2 >= 1) {
         html += `<div class="grid grid-cols-1 gap-3 p-4 pt-0">`;
-        YURIA_HATIN_REWARDS.forEach(r => { html += sherineExBtns(r.nm, `doYuriaHatinExchange('${r.id}')`); });   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役（同上）
+        YURIA_HATIN_REWARDS.forEach(r => {var __pi=__P.e(1709);try{ html += sherineExBtns(r.nm, `doYuriaHatinExchange('${r.id}')`); }finally{__P.x(__pi)}});   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役（同上）
         html += `</div>`;
     } else {
         html += `<div class="px-4 pb-4 text-red-400 text-sm">你沒有黑暗哈汀的日記本（可由 惡靈／魔物封印室 的 哈汀之影 取得）。</div>`;
     }
     div.innerHTML = html;
-}
-function doYuriaExchange(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線 v3.1.68 已廢·套裝效果改由席琳遺骸承載）
+}finally{__P.x(__pi)}}
+function doYuriaExchange(rewardId) {var __pi=__P.e(1711);try{   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線 v3.1.68 已廢·套裝效果改由席琳遺骸承載）
     if (!YURIA_REWARDS.some(r => r.id === rewardId)) return;
     let n = trialRun(['item_olin_diary'], rewardId);   // 🔧 可選數量批量兌換
     if (!n) return;
@@ -896,7 +896,7 @@ function doYuriaExchange(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sherine �
     logSys(`<span class="text-amber-200">尤麗婭：拿去吧，這是你的 <b>${trialExName(n, rewardId)}</b>。</span>`);
     renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderYuriaQuest(_c);   // 🔮 就地重渲染（更新日記本持有數，可連續兌換）
-}
+}finally{__P.x(__pi)}}
 
 // 🏴‍☠️ 希米哲（海賊島村莊）：兒子的信＋兒子的遺骸＋兒子的肖像畫 各 1 → 藍海賊裝備五選一（無兌換次數限制·可用 trialQtyBar 批量兌換）
 //  ⚠️ 本兌換無「席琳兌換」分支：套裝效果自 v3.1.68 起改由席琳遺骸承載，兌換一律產出一般裝備；
@@ -904,34 +904,34 @@ function doYuriaExchange(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sherine �
 //     傳統模式亦已取消（traditionalActive() 恆 false），故無自帶強化值一說。
 const SHIMIZHE_COST = [['item_son_letter', 1], ['item_son_remains', 1], ['item_son_portrait', 1]];
 const SHIMIZHE_REWARDS = ['arm_bluepirate_helm', 'arm_bluepirate_boots', 'arm_bluepirate_gloves', 'arm_bluepirate_armor', 'arm_bluepirate_cloak'];
-function _shimizheCostHtml() {
+function _shimizheCostHtml() {var __pi=__P.e(1712);try{
     return SHIMIZHE_COST.map(([id, cnt]) => `${DB.items[id].n}×${cnt}（持有 ${questCountId(id)}）`).join('、');
-}
-function _shimizheEnough() { return SHIMIZHE_COST.every(([id, cnt]) => questCountId(id) >= cnt); }
-function renderShimizheExchange(div) {
+}finally{__P.x(__pi)}}
+function _shimizheEnough() {var __pi=__P.e(1713);try{ return SHIMIZHE_COST.every(([id, cnt]) => questCountId(id) >= cnt); }finally{__P.x(__pi)}}
+function renderShimizheExchange(div) {var __pi=__P.e(1715);try{
     let ok = _shimizheEnough();
     let h = `<div class="p-4 text-slate-300 leading-relaxed">希米哲：若你尋回我兒子的遺物，我便將他生前的藍海賊裝備擇一贈予你，聊表謝意。<br><span class="text-slate-400 text-sm">每次兌換消耗 ${_shimizheCostHtml()}（五選一・無次數限制）</span>`;
     h += `</div>`;   // 🗑️ v3.5.87 移除「席琳兌換」宣傳字串（功能已不存在·結晶用途＝向伊奧兌換席琳遺骸）
     if (ok) {
         h += `<div class="px-4 pt-0 pb-1">${trialQtyBar()}</div>`;   // 🔧 共用兌換數量列
         h += `<div class="grid grid-cols-1 gap-3 p-4 pt-0">`;
-        SHIMIZHE_REWARDS.forEach(id => { h += sherineExBtns(DB.items[id].n, `shimizheEx('${id}')`); });   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役
+        SHIMIZHE_REWARDS.forEach(id => {var __pi=__P.e(1714);try{ h += sherineExBtns(DB.items[id].n, `shimizheEx('${id}')`); }finally{__P.x(__pi)}});   // 🗑️ v3.5.94 席琳兌換鈕與參數已退役
         h += `</div>`;
     } else {
         h += `<div class="px-4 pb-4 text-red-400 text-sm">尚未備齊三件遺物（兒子的信、兒子的遺骸、兒子的肖像畫）。</div>`;
     }
     div.innerHTML = h;
-}
-function shimizheEx(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線已廢）
+}finally{__P.x(__pi)}}
+function shimizheEx(rewardId) {var __pi=__P.e(1716);try{   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線已廢）
     if (SHIMIZHE_REWARDS.indexOf(rewardId) === -1) return;
     let n = trialRun(SHIMIZHE_COST, rewardId);   // 🔧 可選數量批量兌換
     if (!n) return;
     logSys(`<span class="text-amber-200">希米哲：謝謝你……這是 ${trialExName(n, rewardId)}，就交給你了。</span>`);
     saveGame(); renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderShimizheExchange(_c);
-}
+}finally{__P.x(__pi)}}
 
-function doYuriaHatinExchange(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線已廢）
+function doYuriaHatinExchange(rewardId) {var __pi=__P.e(1717);try{   // 🗑️ v3.5.94 原第 2 參 sherine 移除（席琳兌換管線已廢）
     if (!YURIA_HATIN_REWARDS.some(r => r.id === rewardId)) return;
     let n = trialRun(['item_hatin_diary'], rewardId);   // 🔧 可選數量批量兌換
     if (!n) return;
@@ -939,7 +939,7 @@ function doYuriaHatinExchange(rewardId) {   // 🗑️ v3.5.94 原第 2 參 sher
     logSys(`<span class="text-fuchsia-200">尤麗婭：成了……這是你的 <b>${trialExName(n, rewardId)}</b>，小心別讓它反噬了你。</span>`);
     renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderYuriaQuest(_c);   // 🔮 就地重渲染（更新日記本持有數，可連續兌換）
-}
+}finally{__P.x(__pi)}}
 
 // ===== 雷德的復仇（全職業）：集齊魔法寶石×100＋五枚部下證明戒指，兌換召喚控制戒指 =====
 const RED_QUEST_REQS = [
@@ -950,13 +950,13 @@ const RED_QUEST_REQS = [
     ['quest_ring_summoner', 1],
     ['quest_ring_darkmage', 1]
 ];
-function renderRedQuest(div) {
+function renderRedQuest(div) {var __pi=__P.e(1719);try{
     let hasAll = RED_QUEST_REQS.every(([id, n]) => questCountId(id) >= n);
-    let listHtml = RED_QUEST_REQS.map(([id, n]) => {
+    let listHtml = RED_QUEST_REQS.map(([id, n]) => {var __pi=__P.e(1718);try{
         let have = questCountId(id);
         let ok = have >= n;
         return `<div class="flex justify-between gap-3"><span class="text-slate-300">${DB.items[id].n}</span><span class="${ok ? 'text-green-400' : 'text-red-400'} font-bold">${have}/${n}</span></div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     let html = `<div class="p-4 text-slate-300 leading-relaxed">
         雷德：為了向<b class="text-red-300">蕾雅</b>復仇，我需要她那些部下的證明物。帶齊下列材料，我便將<b class="text-amber-300">召喚控制戒指</b>交給你。<br><br>
         <div class="bg-slate-900/60 border border-slate-700 rounded p-3 text-sm space-y-1">${listHtml}</div>
@@ -967,21 +967,21 @@ function renderRedQuest(div) {
         html += `<div class="px-4 pb-4 text-red-400 text-sm">材料不足。</div>`;
     }
     div.innerHTML = html;
-}
-function doRedExchange() {
+}finally{__P.x(__pi)}}
+function doRedExchange() {var __pi=__P.e(1720);try{
     let n = trialRun(RED_QUEST_REQS, 'acc_summon_ctrl');   // 🔧 可選數量批量兌換（魔法寶石×100/件＋五戒指各 1/件；trialRun 自動算可負擔上限）·🗑️ v3.5.94 退役的第 3 參 sherine 已移除
     if (!n) return;
     saveGame();
     logSys(`雷德：這是你應得的——${trialExName(n, 'acc_summon_ctrl')}。願它助你向蕾雅討回公道。`);
     renderTabs();
     let _c = document.getElementById('interaction-content'); if (_c) renderRedQuest(_c);   // 就地重渲染（可連續兌換、更新材料數）
-}
+}finally{__P.x(__pi)}}
 
 // 🔧 黑暗妖精限定試煉（v3.0.78 接取制）：倫得=30級/康=15級（v3.1.39 交換·key 名 dark15/dark30 未動故與 lv 不對應屬正常）/布魯迪卡=45級＋50級試煉
 const DARK_TRIAL_NPC = { npc_runde: { npc: '倫得', key: 'dark15' }, npc_kang: { npc: '康', key: 'dark30' }, npc_brudica: { npc: '布魯迪卡', key: 'dark45' } };
 let _darkTrialNpc = 'npc_runde';   // 供重繪用（renderDarkTrial 需第二參數）
-function renderDarkTrialR(div) { renderDarkTrial(div, _darkTrialNpc); }
-function renderDarkTrial(div, npcId) {
+function renderDarkTrialR(div) {var __pi=__P.e(1721);try{ renderDarkTrial(div, _darkTrialNpc); }finally{__P.x(__pi)}}
+function renderDarkTrial(div, npcId) {var __pi=__P.e(1722);try{
     let cfg = DARK_TRIAL_NPC[npcId];
     if (!cfg) return;
     _darkTrialNpc = npcId;
@@ -992,7 +992,7 @@ function renderDarkTrial(div, npcId) {
     let html = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🗡️ ${cfg.npc}的試煉</div>` + trialQHTML(cfg.key, 'renderDarkTrialR');
     if (npcId === 'npc_brudica') html += `<div class="mt-3">` + build50TrialHTML('布魯迪卡') + `</div>`;   // 🔥 布魯迪卡：追加黑暗妖精 50 級試煉（等級檢查由 build50TrialHTML 處理）
     div.innerHTML = html + `</div>`;
-}
+}finally{__P.x(__pi)}}
 // ===== 🔥 各職業 50 級試煉系統（迪嘉勒廷＝騎士/妖精/法師；布魯迪卡＝黑暗妖精）=====
 const TRIAL_50_CFG = {
     knight: { npc: '迪嘉勒廷',
@@ -1023,7 +1023,7 @@ const TRIAL_50_CFG = {
         stages: [ {id:'mat_rift_shard', nm:'時空裂痕碎片', cnt:100, hint:'底比斯地區怪物掉落'} ],
         exMat:'item_soulfire_ash', exMatNm:'靈魂之火灰燼', rewards:[{id:'wpn_chain_annihilator',nm:'消滅者鎖鏈劍'}] }
 };
-function build50TrialHTML(npcName) {
+function build50TrialHTML(npcName) {var __pi=__P.e(1723);try{
     let cfg = TRIAL_50_CFG[questCls(player)];
     if (!cfg || cfg.npc !== npcName) return `<div class="p-4 text-slate-400">${npcName}：這場試煉與你的職業無關。</div>`;
     if ((player.lv||1) < 50) return `<div class="p-4 text-red-400">${npcName}：等級達到 50 才能參加此試煉。</div>`;
@@ -1049,13 +1049,13 @@ function build50TrialHTML(npcName) {
     h += `<button class="btn bg-emerald-800 hover:bg-emerald-700 py-3 px-4 font-bold" onclick="trial50Complete()">完成試煉（獲得全部獎勵）</button>`;
     // 🚫 v3.2.16 用戶明令移除：50 級試煉「席琳完成」選項與說明列
     return h + `</div></div>`;
-}
-function renderDigallatin(div) {
+}finally{__P.x(__pi)}}
+function renderDigallatin(div) {var __pi=__P.e(1724);try{
     let cfg = TRIAL_50_CFG[questCls(player)];
     if (!cfg || cfg.npc !== '迪嘉勒廷') { div.innerHTML = `<div class="p-6 text-red-400">迪嘉勒廷：這場試煉只屬於騎士、妖精、法師與王族。</div>`; return; }
     div.innerHTML = build50TrialHTML('迪嘉勒廷');
-}
-function trial50Accept() {
+}finally{__P.x(__pi)}}
+function trial50Accept() {var __pi=__P.e(1725);try{
     let cfg = TRIAL_50_CFG[questCls(player)];
     if (!cfg) return;
     if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) { logSys('<span class="text-amber-300">此角色正在擔任傭兵，請由隊長在傭兵公會接取試煉。</span>'); return; }
@@ -1064,16 +1064,16 @@ function trial50Accept() {
     player.trialStage = 1; saveGame();
     logSys(`<span class="text-amber-300 font-bold">${cfg.npc}：試煉開始！去取得 ${cfg.stages[0].nm} 吧。</span>`);
     closeNpcInteraction();
-}
+}finally{__P.x(__pi)}}
 // 🔥 精靈的私語：騎士「交付精靈的私語」階段完成後（trialStage>2，即已通過第二階段交付）
 //   自動清除身上剩餘的精靈的私語（含載入舊存檔的補救、以及曾超收的情況）。回傳清除數量。
-function purgeCompletedElfWhisper() {
+function purgeCompletedElfWhisper() {var __pi=__P.e(1726);try{
     if (!player || questCls(player) !== 'knight' || (player.trialStage || 0) <= 2) return 0;
     let n = (player.inv || []).reduce((s, i) => s + (i.id === 'item_elf_whisper' ? (i.cnt || 0) : 0), 0);
     if (n > 0) player.inv = player.inv.filter(i => i.id !== 'item_elf_whisper');
     return n;
-}
-function trial50TurnIn() {
+}finally{__P.x(__pi)}}
+function trial50TurnIn() {var __pi=__P.e(1727);try{
     let cfg = TRIAL_50_CFG[questCls(player)];
     if (!cfg) return;
     if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) { logSys('<span class="text-amber-300">此角色正在擔任傭兵，請由隊長在傭兵公會交付試煉道具。</span>'); return; }
@@ -1086,8 +1086,8 @@ function trial50TurnIn() {
     else { player.trialStage = nStages + 1; player.demonTempleOpen = true; logSys(`<span class="c-legend font-bold">${cfg.npc}：你通過了試煉！魔族神殿的大門已對你開啟。</span>`); }
     purgeCompletedElfWhisper();   // 🔥 交付精靈的私語階段完成 → 自動清除剩餘的精靈的私語
     saveGame(); closeNpcInteraction();
-}
-function trial50Complete() {   // 🔥 v3.0.78 最終兌換一次性·全拿；🚫 v3.2.16 移除席琳完成（原參數 sherine 廢止）
+}finally{__P.x(__pi)}}
+function trial50Complete() {var __pi=__P.e(1728);try{   // 🔥 v3.0.78 最終兌換一次性·全拿；🚫 v3.2.16 移除席琳完成（原參數 sherine 廢止）
     let cfg = TRIAL_50_CFG[questCls(player)];
     if (!cfg) return;
     if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) { logSys('<span class="text-amber-300">此角色正在擔任傭兵，請由隊長在傭兵公會完成試煉並領取獎勵。</span>'); return; }
@@ -1104,45 +1104,45 @@ function trial50Complete() {   // 🔥 v3.0.78 最終兌換一次性·全拿；�
     saveGame();
     logSys(`<span class="c-legend font-bold">${cfg.npc}：你完成了 50 級試煉的全部考驗！</span><span class="text-amber-200">獲得 ${cfg.rewards.map(r => r.nm).join('、')}。（此試煉已完成，無法再次兌換）</span>`);
     closeNpcInteraction(); renderTabs();
-}
+}finally{__P.x(__pi)}}
 // 🔮 希蓮恩（希培利亞村莊）：幻術士的試煉道具兌換 + 50 級試煉（時空裂痕碎片→魔族神殿、翼龍之血→藍寶石奇古獸）
 // 🔮 希蓮恩（希培利亞村莊）：幻術士 15/30/45 級試煉（接取制）＋ 50 級試煉（統一走 TRIAL_50_CFG）
-function renderShenien(div) {
+function renderShenien(div) {var __pi=__P.e(1729);try{
     if (questCls(player) !== 'illusion') { div.innerHTML = `<div class="p-6 text-red-400">希蓮恩：這場試煉只屬於幻術士。</div>`; return; }
     let h = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🔮 希蓮恩的試煉</div>`;
     h += trialQHTML('illusion15', 'renderShenien') + trialQHTML('illusion30', 'renderShenien') + trialQHTML('illusion45', 'renderShenien');
     h += `<div class="mt-3">` + build50TrialHTML('希蓮恩') + `</div></div>`;
     div.innerHTML = h;
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 多文（海音）：戰士 15/30/45 級試煉（接取制）＋ 50 級試煉（統一走 TRIAL_50_CFG）
-function renderDuwen(div) {
+function renderDuwen(div) {var __pi=__P.e(1730);try{
     if (questCls(player) !== 'warrior') { div.innerHTML = `<div class="p-6 text-red-400">多文：這場試煉只屬於戰士。</div>`; return; }
     let h = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">⚔️ 多文的試煉</div>`;
     h += trialQHTML('warrior15', 'renderDuwen') + trialQHTML('warrior30', 'renderDuwen') + trialQHTML('warrior45', 'renderDuwen');
     h += `<div class="mt-3">` + build50TrialHTML('多文') + `</div></div>`;
     div.innerHTML = h;
-}
+}finally{__P.x(__pi)}}
 // 🐉 普洛凱爾（貝希摩斯）：龍騎士 15/30/45 級試煉（接取制）＋ 50 級試煉（統一走 TRIAL_50_CFG）
-function renderProcel(div) {
+function renderProcel(div) {var __pi=__P.e(1731);try{
     if (questCls(player) !== 'dragon') { div.innerHTML = `<div class="p-6 text-red-400">普洛凱爾：這場試煉只屬於龍騎士。</div>`; return; }
     let h = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🐉 普洛凱爾的試煉</div>`;
     h += trialQHTML('dragon15', 'renderProcel') + trialQHTML('dragon30', 'renderProcel') + trialQHTML('dragon45', 'renderProcel');
     h += `<div class="mt-3">` + build50TrialHTML('普洛凱爾') + `</div></div>`;
     div.innerHTML = h;
-}
+}finally{__P.x(__pi)}}
 // 🏹 歐斯：妖精 15 級試煉（接取制）
-function renderOsQuest(div) {
+function renderOsQuest(div) {var __pi=__P.e(1732);try{
     if (questCls(player) !== 'elf') { div.innerHTML = `<div class="p-6 text-red-400">歐斯：我有點事想找妖精幫忙，不相關者請離開。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🏹 歐斯的試煉</div>` + trialQHTML('elf15', 'renderOsQuest') + `</div>`;
-}
+}finally{__P.x(__pi)}}
 // 🔮 塔拉斯（象牙塔）：法師 30/45 級試煉（接取制）
-function renderTarasQuest(div) {
+function renderTarasQuest(div) {var __pi=__P.e(1733);try{
     if (questCls(player) !== 'mage') { div.innerHTML = `<div class="p-6 text-red-400">塔拉斯：亡者的學識只向法師敞開。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🔮 塔拉斯的試煉</div>`
         + trialQHTML('mage30', 'renderTarasQuest') + trialQHTML('mage45', 'renderTarasQuest') + `</div>`;
-}
+}finally{__P.x(__pi)}}
 // 🛡️👑 甘特：騎士 30 級試煉／王族 15、30 級試煉（接取制）
-function renderGunterQuest(div) {
+function renderGunterQuest(div) {var __pi=__P.e(1734);try{
     if (questCls(player) === 'knight') {
         div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🛡️ 甘特的試煉</div>` + trialQHTML('knight30', 'renderGunterQuest') + `</div>`;
     } else if (questCls(player) === 'royal') {
@@ -1151,15 +1151,15 @@ function renderGunterQuest(div) {
     } else {
         div.innerHTML = `<div class="p-6 text-red-400">甘特：這是騎士與王族的試煉，請回吧。</div>`;
     }
-}
+}finally{__P.x(__pi)}}
 // 🏹 迷幻森林之母：妖精 30 級試煉（接取制）
-function renderMotherQuest(div) {
+function renderMotherQuest(div) {var __pi=__P.e(1735);try{
     if (questCls(player) !== 'elf') { div.innerHTML = `<div class="p-6 text-red-400">迷幻森林之母：只有妖精聽得見森林的低語。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">🏹 迷幻森林之母的試煉</div>` + trialQHTML('elf30', 'renderMotherQuest') + `</div>`;
-}
+}finally{__P.x(__pi)}}
 // 🛡️🏹👑 馬沙（威頓村）：騎士 45／妖精 45／王族 45 級試煉（接取制）
-function renderMashaQuest(div) {
+function renderMashaQuest(div) {var __pi=__P.e(1736);try{
     let key = questCls(player) === 'knight' ? 'knight45' : questCls(player) === 'elf' ? 'elf45' : questCls(player) === 'royal' ? 'royal45' : null;
     if (!key) { div.innerHTML = `<div class="p-6 text-red-400">馬沙：這是騎士、妖精與王族的試煉。</div>`; return; }
     div.innerHTML = `<div class="p-4 text-slate-300 leading-relaxed"><div class="text-amber-300 font-bold mb-3">⚔️ 馬沙的試煉</div>` + trialQHTML(key, 'renderMashaQuest') + `</div>`;
-}
+}finally{__P.x(__pi)}}

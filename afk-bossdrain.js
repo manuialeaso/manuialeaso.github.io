@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bossdrain.js — 副本裡王倒下時吸走全隊 MP（玩家 2026-11-03；外掛開關 bossdrain，預設開；經典模式不套用）
  *                    ＋隱藏規則：不死系屍爆（開關 hiddenbonus；不寫進小百科、遊戲裡不出現說明）
  *
@@ -15,18 +15,18 @@
  *     Ping 11-15：原本只有不死系、5%；改成全部怪物（建築與暗夢星迴自爆的那隻除外）、3%。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(13393);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'bossdrain', name: '王的殘響（副本）', group: '遊戲玩法', seal: true,
     desc: '副本與時空裂痕裡王倒下時，全隊失去最大 MP 10%（MP 不到 10% 的人改失去最大 HP 10%）' });
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var drainOn = function () { var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('bossdrain'))); };
-  var hiddenOn = function () { if (W.__afkTestNoCorpse) return false; var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('hiddenbonus'))); };   // 測試瀏覽器預設關（只有 test-fixb 打開）
-  var dreamOn = function () { try { return !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) { return false; } };
+  var P = function () {var __pi=__P.e(13376);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(13377);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var drainOn = function () {var __pi=__P.e(13378);try{ var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('bossdrain'))); }finally{__P.x(__pi)}};
+  var hiddenOn = function () {var __pi=__P.e(13379);try{ if (W.__afkTestNoCorpse) return false; var p = P(); return !!(p && !p.classicMode && (!T || T.enabled('hiddenbonus'))); }finally{__P.x(__pi)}};   // 測試瀏覽器預設關（只有 test-fixb 打開）
+  var dreamOn = function () {var __pi=__P.e(13380);try{ try { return !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var CFG = { mp: 0.10, hp: 0.10, corpse: 0.03 };
   var SANCT = ['dark_elf_sanctuary', 'cursed_dark_elf_sanctuary', 'collapsed_elder_council_hall'];
-  var instance = function () {
+  var instance = function () {var __pi=__P.e(13381);try{
     try {
       var st = S(), c = (typeof mapState !== 'undefined' && mapState) ? String(mapState.current || '') : '';
       if (!c || c.indexOf('town_') === 0) return false;
@@ -36,29 +36,29 @@
       if (SANCT.indexOf(c) >= 0) return true;
       return /^afk_/.test(c) && c !== 'afk_dummy';
     } catch (e) { return false; }
-  };
-  var members = function () {
+  }finally{__P.x(__pi)}};
+  var members = function () {var __pi=__P.e(13383);try{
     var p = P(), out = []; if (!p) return out;
     if (!p.dead && p.hp > 0) out.push(p);
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); });
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(13382);try{ if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); }finally{__P.x(__pi)}});
     return out;
-  };
-  var clog = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var clog = function (h) {var __pi=__P.e(13384);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
 
-  var drain = function () {
+  var drain = function () {var __pi=__P.e(13386);try{
     var p = P(), n = 0;
-    members().forEach(function (t) {
+    members().forEach(function (t) {var __pi=__P.e(13385);try{
       var self = t === p, mmp = Math.max(0, Number(t.mmp) || 0), mp = Math.max(0, Number(t.mp) || 0);
       if (mmp > 0 && mp >= mmp * CFG.mp) { t.mp = Math.max(0, mp - Math.floor(mmp * CFG.mp)); n++; return; }
       var mhp = Math.max(1, Number(t.mhp) || 1), cut = Math.floor(mhp * CFG.hp);
       if (self) p.hp = Math.max(1, (Number(p.hp) || 1) - cut); else t.curHp = Math.max(1, (Number(t.curHp) || 1) - cut);
       n++;
-    });
+    }finally{__P.x(__pi)}});
     if (n) clog('<span class="font-bold" style="color:#a78bfa">【王的殘響】</span>王倒下的餘波掃過全隊：失去最大 MP 的 ' + Math.round(CFG.mp * 100) + '%（MP 不夠的人改失去最大 HP 的 ' + Math.round(CFG.hp * 100) + '%）。');
-  };
-  var corpse = function (pct) {
+  }finally{__P.x(__pi)}};
+  var corpse = function (pct) {var __pi=__P.e(13388);try{
     var p = P(), dead = false; pct = pct || CFG.corpse;
-    members().forEach(function (t) {
+    members().forEach(function (t) {var __pi=__P.e(13387);try{
       if (dead) return;
       var dmg = Math.max(1, Math.floor((Number(t.mhp) || 1) * pct));
       if (typeof W.__afkTrueCut === 'function') { try { dmg = W.__afkTrueCut(t, dmg); } catch (e) {} }
@@ -66,26 +66,26 @@
       if (!(dmg > 0)) return;
       if (t === p) { p.hp -= dmg; if (p.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); dead = true; } }
       else { t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; } }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // 11-20（Ping 13:50）：屍爆改成「2 秒內倒下的合成一次、分 5 秒扣完、每秒最多 3%」——打得快不會被一下炸光
   //   一次的量：第一隻 3%，每多一隻 +0.5%，最多 6%；照樣會倒下、照樣先扣護盾、吃符文「骸」。回村或離開夢域鏡就清掉。
   var CB = { win: 20, dur: 50, first: 0.03, inc: 0.005, cap: 0.06, dps: 0.03, n: 0, until: 0, cur: [] };
-  var cbTick = function () {
+  var cbTick = function () {var __pi=__P.e(13390);try{
     var t = Number(S().ticks) || 0;
     if (!hiddenOn() || !dreamOn() || (typeof mapState !== 'undefined' && /^town_/.test(String(mapState.current || '')))) { CB.n = 0; CB.cur.length = 0; return; }
     if (CB.n && t >= CB.until) { var tot = Math.min(CB.cap, CB.first + CB.inc * (CB.n - 1)); CB.cur.push({ ps: tot * 10 / CB.dur, until: t + CB.dur }); CB.n = 0; }
     if (!CB.cur.length || t % 10) return;
-    var sum = 0; CB.cur = CB.cur.filter(function (e) { if (e.until > t) { sum += e.ps; return true; } return false; });
+    var sum = 0; CB.cur = CB.cur.filter(function (e) {var __pi=__P.e(13389);try{ if (e.until > t) { sum += e.ps; return true; } return false; }finally{__P.x(__pi)}});
     var d = Math.min(CB.dps, sum); if (d > 0 && P() && !P().dead) { corpse(d); CB.pct = (CB.pct || 0) + d; }
-  };
-  var bindCb = function () { var X = W.__afkProc; if (X && X.on && !bindCb.done) { X.on('tick', cbTick); bindCb.done = true; } };
+  }finally{__P.x(__pi)}};
+  var bindCb = function () {var __pi=__P.e(13391);try{ var X = W.__afkProc; if (X && X.on && !bindCb.done) { X.on('tick', cbTick); bindCb.done = true; } }finally{__P.x(__pi)}};
   bindCb(); W.addEventListener('load', function () { setTimeout(bindCb, 200); });
 
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(13392);try{
       var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null, was = !!(m && m._dead);
       var r = oKill.apply(this, arguments);
       try {
@@ -100,7 +100,7 @@
         }
       } catch (e) { console.warn('[AFK-bossdrain]', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkBossDrain = { CFG: CFG, CB: CB, instance: instance, drain: drain, corpse: corpse };
-})();
+}finally{__P.x(__pi)}})();

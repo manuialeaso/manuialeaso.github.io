@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-perf.js — 卡頓修正（量測驅動；核心不動，全部以覆寫全域函式完成）
  *
  * 基準量測（8 人隊伍＠底比斯歐西里斯祭壇，背包 2,662 件，2 分鐘 ×3 輪中位數）：
@@ -25,7 +25,7 @@
  *          讓它們包住的是本檔的版本、行為疊加不打架。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3319);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('perf')) return;
   var on = function (id) { return !T || T.enabled(id); };
@@ -37,7 +37,7 @@
     var queues = {};          // elementId → { html: [], locked: fn, max: fn }
     var scheduled = false;
 
-    var flushOne = function (id) {
+    var flushOne = function (id) {var __pi=__P.e(3237);try{
       var q = queues[id];
       if (!q || !q.html.length) return;
       var el = document.getElementById(id);
@@ -49,18 +49,18 @@
       var extra = el.children.length - max;
       while (extra-- > 0 && el.children.length > 1) el.removeChild(el.firstChild);
       return q.locked() ? null : el;
-    };
+    }finally{__P.x(__pi)}};
     // 看不到的日誌框（手機收起來的日誌、別的分頁）不量 scrollHeight：量一次就是一次強制排版。
     //   用 IntersectionObserver 記可見與否（不會觸發排版）；重新看得到時，若沒被玩家往上捲住就捲到底一次。
     var logVis = {}, logPend = {}, logIO = null;
-    var hiddenJournal = function (id) {
+    var hiddenJournal = function (id) {var __pi=__P.e(3238);try{
       if(logVis[id]!==false||!document.body.classList.contains('giran-running'))return false;
       if(id==='world-log')return document.body.classList.contains('m-unified');
       return (id==='combat-log'||id==='sys-log')&&!!window.GiranJournal;
-    };
+    }finally{__P.x(__pi)}};
     try {
-      if (typeof IntersectionObserver === 'function') logIO = new IntersectionObserver(function (ents) {
-        ents.forEach(function (en) {
+      if (typeof IntersectionObserver === 'function') logIO = new IntersectionObserver(function (ents) {var __pi=__P.e(3240);try{
+        ents.forEach(function (en) {var __pi=__P.e(3239);try{
           var id = en.target.id; logVis[id] = en.isIntersecting;
           if (en.isIntersecting && logPend[id]) {
             logPend[id] = false;
@@ -68,10 +68,10 @@
             if (q && q.html.length) flushOne(id);
             if (!q || !q.locked()) en.target.scrollTop = 0x7fffffff;
           }
-        });
-      });
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     } catch (e) { logIO = null; }
-    var flushAll = function (force) {
+    var flushAll = function (force) {var __pi=__P.e(3241);try{
       scheduled = false;
       var scroll = [];
       // Finish every channel's DOM writes before reading any layout. Otherwise
@@ -89,8 +89,8 @@
         scroll.push({ el: el });
       } } catch (e) {} }
       for (var i = 0; i < scroll.length; i++) { try { scroll[i].el.scrollTop = 0x7fffffff; } catch (e) {} }
-    };
-    var schedule = function () {
+    }finally{__P.x(__pi)}};
+    var schedule = function () {var __pi=__P.e(3242);try{
       if (scheduled) return;
       scheduled = true;
       // 前景：下一幀寫入。背景分頁 rAF 會停 → 退回 timer（瀏覽器會節流到約每秒一次，佇列有上限不怕堆）
@@ -98,20 +98,20 @@
       if (document.hidden) setTimeout(flushAll, 250);
       else if (on('perf-render')) setTimeout(function () { requestAnimationFrame(flushAll); }, 200);
       else requestAnimationFrame(flushAll);
-    };
-    var enqueue = function (id, html, locked, max) {
+    }finally{__P.x(__pi)}};
+    var enqueue = function (id, html, locked, max) {var __pi=__P.e(3243);try{
       var q = queues[id] || (queues[id] = { html: [], locked: locked, max: max });
       q.html.push(window.GiranJournal ? window.GiranJournal.markup(id,html) : html);
       var cap = max();
       if (q.html.length > cap) q.html.splice(0, q.html.length - cap);
       if (hiddenJournal(id)) logPend[id] = true;
       else schedule();
-    };
-    window.__afkDiscardPendingStockLog = function () {
+    }finally{__P.x(__pi)}};
+    window.__afkDiscardPendingStockLog = function () {var __pi=__P.e(3245);try{
       var q = queues['sys-log'];
-      if (q) q.html = q.html.filter(function (row) { return !row.includes('class="pandora-stock-log"'); });
-    };
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && !scheduled) { scheduled = true; requestAnimationFrame(flushAll); } });
+      if (q) q.html = q.html.filter(function (row) {var __pi=__P.e(3244);try{ return !row.includes('class="pandora-stock-log"'); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}};
+    document.addEventListener('visibilitychange', function () {var __pi=__P.e(3246);try{ if (!document.hidden && !scheduled) { scheduled = true; requestAnimationFrame(flushAll); } }finally{__P.x(__pi)}});
 
     // 與核心 js/01 logCombat 同一套分類（顏色 class／左色條／來源），只改「寫入 DOM 的時機」
     var COLOR = {
@@ -122,21 +122,21 @@
       'magic': ['text-cyan-300', ''], 'heal': ['text-green-300', ''], 'miss': ['text-slate-200', ''],
       'dodge': ['text-slate-200', ''], 'evade': ['text-teal-300', '']
     };
-    var combatLocked = function () { return typeof _combatLogLocked !== 'undefined' && _combatLogLocked; };
-    var combatMax = function () { return combatLocked() ? COMBAT_LOG_MAX_LOCKED : COMBAT_LOG_MAX; };
-    var sysLocked = function () { return typeof _sysLogLocked !== 'undefined' && _sysLogLocked; };
-    var sysMax = function () { return sysLocked() ? SYS_LOG_MAX_LOCKED : SYS_LOG_MAX; };
-    var worldLocked = function () { return typeof _worldLogLocked !== 'undefined' && _worldLogLocked; };
-    var worldMax = function () { return worldLocked() ? WORLD_LOG_MAX_LOCKED : WORLD_LOG_MAX; };
+    var combatLocked = function () {var __pi=__P.e(3247);try{ return typeof _combatLogLocked !== 'undefined' && _combatLogLocked; }finally{__P.x(__pi)}};
+    var combatMax = function () {var __pi=__P.e(3248);try{ return combatLocked() ? COMBAT_LOG_MAX_LOCKED : COMBAT_LOG_MAX; }finally{__P.x(__pi)}};
+    var sysLocked = function () {var __pi=__P.e(3249);try{ return typeof _sysLogLocked !== 'undefined' && _sysLogLocked; }finally{__P.x(__pi)}};
+    var sysMax = function () {var __pi=__P.e(3250);try{ return sysLocked() ? SYS_LOG_MAX_LOCKED : SYS_LOG_MAX; }finally{__P.x(__pi)}};
+    var worldLocked = function () {var __pi=__P.e(3251);try{ return typeof _worldLogLocked !== 'undefined' && _worldLogLocked; }finally{__P.x(__pi)}};
+    var worldMax = function () {var __pi=__P.e(3252);try{ return worldLocked() ? WORLD_LOG_MAX_LOCKED : WORLD_LOG_MAX; }finally{__P.x(__pi)}};
 
-    var perfLogCombat = function (msg, type, src) {
+    var perfLogCombat = function (msg, type, src) {var __pi=__P.e(3253);try{
       if (type === undefined) type = 'player';
       if (state.ff) return;   // 補跑期間不洗版（同核心）
       var c = COLOR[type] || ['text-white', ''];
       var _src = src || (typeof _combatSrc !== 'undefined' && _combatSrc) || (type === 'enemy' ? 'enemy' : 'player');
       enqueue('combat-log', '<div class="log-entry ' + c[0] + ' ' + c[1] + '" data-src="' + _src + '">' + msg + '</div>', combatLocked, combatMax);
-    };
-    var perfLogSys = function (msg, rare) {
+    }finally{__P.x(__pi)}};
+    var perfLogSys = function (msg, rare) {var __pi=__P.e(3254);try{
       if (state.ff) return;
       if (!document.getElementById('sys-log')) return;
       enqueue('sys-log', '<div class="log-entry text-slate-100">' + msg + '</div>', sysLocked, sysMax);
@@ -144,12 +144,12 @@
         var d = document.getElementById('logtab-dot-sys');
         if (d) { d.classList.remove('hidden', 'logtab-dot-legend', 'logtab-dot-relic'); d.classList.add('logtab-dot-' + rare); }
       }
-    };
-    var perfLogWorld = function (msg, cls) {
+    }finally{__P.x(__pi)}};
+    var perfLogWorld = function (msg, cls) {var __pi=__P.e(3255);try{
       if (state.ff) return;
       if (!document.getElementById('world-log')) return;
       enqueue('world-log', '<div class="log-entry ' + (cls || '') + '">' + msg + '</div>', worldLocked, worldMax);
-    };
+    }finally{__P.x(__pi)}};
     perfLogCombat.__afkPerf = perfLogSys.__afkPerf = perfLogWorld.__afkPerf = true;
     window.logCombat = perfLogCombat;
     window.logSys = perfLogSys;
@@ -168,22 +168,22 @@
     var origTabs = window.renderTabs;
     var inCall = false;
 
-    var visibleTab = function () {
+    var visibleTab = function () {var __pi=__P.e(3256);try{
       for (var k = 0; k < ALL_TABS.length; k++) {
         var el = document.getElementById('tab-' + ALL_TABS[k]);
         if (el && !el.classList.contains('hidden')) return ALL_TABS[k];
       }
       return null;
-    };
-    var tabOfItem = function (i) {   // 與核心 renderTabs 的分流規則一致：wpn→武器；arm/acc→防具；其餘→道具
+    }finally{__P.x(__pi)}};
+    var tabOfItem = function (i) {var __pi=__P.e(3257);try{   // 與核心 renderTabs 的分流規則一致：wpn→武器；arm/acc→防具；其餘→道具
       var d = DB.items[i.id];
       if (!d) return null;
       if (d.type === 'wpn') return 'weapons';
       if (d.type === 'arm' || d.type === 'acc') return 'armors';
       return 'items';
-    };
+    }finally{__P.x(__pi)}};
 
-    var perfRenderTabs = function (force) {
+    var perfRenderTabs = function (force) {var __pi=__P.e(3261);try{
       // 重入（核心內部再呼叫）或補跑期間：交給原版處理
       if (inCall || state.ff || (typeof catchupActive === 'function' && catchupActive())) return origTabs.apply(this, arguments);
       var vis = visibleTab();
@@ -199,14 +199,14 @@
       // ⚠️ 不替換 player.inv：快速強化表頭用 player.inv.find 查祝福卷數量（卷軸在道具類）、快速廢品用 filter——
       //    換成「只有該類」的陣列會讓它們讀到 0。改為只在這次呼叫期間，給真正的背包陣列掛一個自己的 forEach，
       //    只走訪該類物品（核心 renderTabs 內「逐列建立」是唯一的 player.inv.forEach）；find/filter/some/map/length 全是完整背包。
-      var keep = function (i) { return !!only && tabOfItem(i) === only; };
+      var keep = function (i) {var __pi=__P.e(3258);try{ return !!only && tabOfItem(i) === only; }finally{__P.x(__pi)}};
       // ②-b 可視範圍：該頁物品很多時，只建「看得到的列＋上下各約兩個畫面」，其餘用等高的空白撐住捲動高度
       var win = only ? planWindow(only) : null;
       var tabDiv = only ? document.getElementById('tab-' + only) : null;
       var pageHost = phoneWindow() ? document.getElementById('game-screen') : null;
       var pageTop = pageHost ? pageHost.scrollTop : 0;
       Object.defineProperty(inv, 'forEach', { configurable: true, enumerable: false, writable: true,
-        value: function (fn, thisArg) {
+        value: function (fn, thisArg) {var __pi=__P.e(3259);try{
           var idx = 0, topDone = false;
           for (var k = 0; k < this.length; k++) {
             var it = this[k]; if (!keep(it)) continue;
@@ -215,7 +215,7 @@
             fn.call(thisArg, it, k, this); idx++;
           }
           if (win && tabDiv && win.totalRows > win.endRow) tabDiv.appendChild(makeSpacer(win.totalRows - win.endRow, win));
-        } });
+        }finally{__P.x(__pi)}} });
       inCall = true;
       try { return origTabs.call(this, force, vis); }
       finally {
@@ -226,11 +226,11 @@
         if (win && only && !uneven[only]) try {
           var vpu = vpOf(only), rs = vpu ? vpu.querySelectorAll(':scope > .list-item') : [], want = win.pitch - win.gap, bad = false;
           for (var q = 0; q < rs.length && q < 40; q++) { var hh = rs[q].offsetHeight; if (hh && Math.abs(hh - want) > 2) { bad = true; break; } }
-          if (bad) { uneven[only] = true; winState[only] = null; setTimeout(function () { try { window.renderTabs(true); } catch (e) {} }, 0); }
+          if (bad) { uneven[only] = true; winState[only] = null; setTimeout(function () {var __pi=__P.e(3260);try{ try { window.renderTabs(true); } catch (e) {} }finally{__P.x(__pi)}}, 0); }
         } catch (e) {}
         if (pageHost && pageHost.scrollTop !== pageTop) pageHost.scrollTop = pageTop;
       }
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 可視範圍（虛擬捲動）──────────────────────────────────────────
     //  量測（8 人＠BOSS 房，停在防具頁 1,669 列）：每分鐘真的重建 18 次、每次中位 166ms（最慢 456ms），
@@ -243,27 +243,27 @@
     //  非合併手機版且背包不是自己捲動的版面、還沒量到列高。
     var winState = {}, geom = {}, uneven = {};
     var MIN_ITEMS = 150;
-    var countOf = function (tab) { var n = 0, inv = player.inv; for (var i = 0; i < inv.length; i++) if (tabOfItem(inv[i]) === tab) n++; return n; };
-    var vpOf = function (tab) { var el = document.getElementById('tab-' + tab); return el && el.querySelector('.classic-inventory-viewport'); };
-    var fullBuildReason = function (tab) {
+    var countOf = function (tab) {var __pi=__P.e(3262);try{ var n = 0, inv = player.inv; for (var i = 0; i < inv.length; i++) if (tabOfItem(inv[i]) === tab) n++; return n; }finally{__P.x(__pi)}};
+    var vpOf = function (tab) {var __pi=__P.e(3263);try{ var el = document.getElementById('tab-' + tab); return el && el.querySelector('.classic-inventory-viewport'); }finally{__P.x(__pi)}};
+    var fullBuildReason = function (tab) {var __pi=__P.e(3264);try{
       var q = document.getElementById('afk-isearch-input'); if (q && q.value.trim()) return '搜尋中';
       var ty = tab === 'weapons' ? 'wpn' : tab === 'armors' ? 'arm' : 'item';
       if (typeof quickEnh !== 'undefined' && quickEnh[ty] && quickEnh[ty].active) return '快速強化';
       if (typeof quickJunk !== 'undefined' && quickJunk[ty] && quickJunk[ty].active) return '快速廢品';
       return '';
-    };
+    }finally{__P.x(__pi)}};
     // The merged phone uses #game-screen as its only scroll container.
     // Its 56px rows plus 2px gaps match merged/mobile-shell.css; details keep the full name.
-    var phoneWindow = function () { return document.body.classList.contains('m-unified') && document.body.classList.contains('afk-invlist') && !document.body.classList.contains('giran-chrome'); };
-    var scrollInfo = function (tab) {
+    var phoneWindow = function () {var __pi=__P.e(3265);try{ return document.body.classList.contains('m-unified') && document.body.classList.contains('afk-invlist') && !document.body.classList.contains('giran-chrome'); }finally{__P.x(__pi)}};
+    var scrollInfo = function (tab) {var __pi=__P.e(3266);try{
       var vp = vpOf(tab);
       if (!phoneWindow()) return { top: vp ? vp.scrollTop : 0, height: vp ? vp.clientHeight : 400 };
       var host = document.getElementById('game-screen');
       var offset = vp ? vp.getBoundingClientRect().top - host.getBoundingClientRect().top + host.scrollTop : 0;
       var requested = window.LineageMobile && LineageMobile.pendingScroll ? LineageMobile.pendingScroll() : null;
       return { top: Math.max(0, (requested == null ? host.scrollTop : requested) - offset), height: host.clientHeight };
-    };
-    var planWindow = function (tab) {
+    }finally{__P.x(__pi)}};
+    var planWindow = function (tab) {var __pi=__P.e(3267);try{
       if (window.__afkPerfNoWindow) return null;   // 測試用：強制完整建立（逐列比對內容）
       var g = phoneWindow() ? { pitch: 58, cols: 1, scrolls: true, gap: 2, grid: false } : geom[tab];
       if (!g || !g.pitch || !g.cols || !g.scrolls) return null;
@@ -275,15 +275,15 @@
       var firstRow = Math.floor(top / g.pitch);
       var startRow = Math.max(0, firstRow - over), endRow = Math.min(totalRows, firstRow + visRows + over);
       return { start: startRow * g.cols, end: Math.min(total, endRow * g.cols), startRow: startRow, endRow: endRow, totalRows: totalRows, visRows: visRows, cols: g.cols, pitch: g.pitch, gap: g.gap, grid: g.grid, total: total };
-    };
-    var makeSpacer = function (rows, w) {
+    }finally{__P.x(__pi)}};
+    var makeSpacer = function (rows, w) {var __pi=__P.e(3268);try{
       var d = document.createElement('div');
       d.className = 'afk-vspacer'; d.setAttribute('aria-hidden', 'true');
       d.style.cssText = 'grid-column:1 / -1;flex:0 0 auto;width:100%;margin:0;padding:0;border:0;background:transparent;pointer-events:none;content-visibility:visible;'
         + (w.grid ? 'grid-row:span ' + rows + ';' : 'height:' + Math.max(0, rows * w.pitch - w.gap) + 'px;');
       return d;
-    };
-    var measureGeom = function (tab) {
+    }finally{__P.x(__pi)}};
+    var measureGeom = function (tab) {var __pi=__P.e(3269);try{
       var vp = vpOf(tab); if (!vp) return;
       if (phoneWindow()) { geom[tab] = { cols: 1, pitch: 58, gap: 2, grid: false, scrolls: true, viewH: document.getElementById('game-screen').clientHeight }; return; }
       var cs = getComputedStyle(vp), scrolls = /auto|scroll/.test(cs.overflowY);
@@ -292,15 +292,15 @@
       if (cols >= rows.length) return;
       var pitch = rows[cols].offsetTop - t0; if (!(pitch > 4)) return;
       geom[tab] = { cols: cols, pitch: pitch, gap: Math.max(0, pitch - rows[0].offsetHeight), grid: cs.display === 'grid', scrolls: scrolls, viewH: vp.clientHeight };
-    };
+    }finally{__P.x(__pi)}};
     // 捲到接近已建範圍的邊緣 → 補建（滑鼠按著捲軸時等放開再建）
     var pendingRewin = false;
-    var rewin = function () {
+    var rewin = function () {var __pi=__P.e(3270);try{
       pendingRewin = false;
       if (typeof _tabPointerDown !== 'undefined' && _tabPointerDown) { window.addEventListener('pointerup', function () { setTimeout(rewin, 0); }, { once: true }); return; }
       try { window.renderTabs(true); } catch (e) {}
-    };
-    document.addEventListener('scroll', function (ev) {
+    }finally{__P.x(__pi)}};
+    document.addEventListener('scroll', function (ev) {var __pi=__P.e(3271);try{
       var vp = ev.target, pageScroll = phoneWindow() && vp && vp.id === 'game-screen';
       if (!pageScroll && (!vp || !vp.classList || !vp.classList.contains('classic-inventory-viewport'))) return;
       var tabEl = pageScroll ? null : vp.closest('[id^="tab-"]');
@@ -309,32 +309,32 @@
       var nearTop = w.startRow > 0 && firstRow < w.startRow + margin;
       var nearBottom = w.endRow < w.totalRows && firstRow + w.visRows > w.endRow - margin;
       if ((nearTop || nearBottom) && !pendingRewin) { pendingRewin = true; requestAnimationFrame(function () { if (pendingRewin) rewin(); }); setTimeout(function () { if (pendingRewin) rewin(); }, 120); }   // rAF 在背景/被遮住的頁面會延遲 → 加計時器保底
-    }, true);
+    }finally{__P.x(__pi)}}, true);
     // 回到前景：若畫面落在未建立的範圍（例如捲動後馬上切走），立刻補建
-    document.addEventListener('visibilitychange', function () {
+    document.addEventListener('visibilitychange', function () {var __pi=__P.e(3272);try{
       if (document.hidden) return;
       var vis = visibleTab(), w = vis && winState[vis], vp = vis && vpOf(vis); if (!w || !vp) return;
       var firstRow = Math.floor(scrollInfo(vis).top / w.pitch);
       if (firstRow < w.startRow || firstRow + w.visRows > w.endRow) rewin();
-    });
-    window.addEventListener('resize', function () {
+    }finally{__P.x(__pi)}});
+    window.addEventListener('resize', function () {var __pi=__P.e(3273);try{
       var vis = visibleTab(); if (vis && winState[vis]) requestAnimationFrame(rewin);
-    }, { passive: true });
+    }finally{__P.x(__pi)}}, { passive: true });
     // 搜尋框一有變動：先把目前分頁完整建立，再讓搜尋外掛過濾（document 捕獲階段＝比搜尋外掛自己的 input 事件先跑）
-    document.addEventListener('input', function (ev) {
+    document.addEventListener('input', function (ev) {var __pi=__P.e(3274);try{
       if (!ev.target || ev.target.id !== 'afk-isearch-input') return;
       var vis = visibleTab(); if (vis && winState[vis]) { try { window.renderTabs(true); } catch (e) {} }
-    }, true);
-    window.__afkPerfInvWindow = function () { var o = {}; for (var t in winState) o[t] = winState[t] ? { 建立: (winState[t].end - winState[t].start) + '/' + winState[t].total, 列: winState[t].startRow + '~' + winState[t].endRow + '/' + winState[t].totalRows } : '完整建立'; return o; };
+    }finally{__P.x(__pi)}}, true);
+    window.__afkPerfInvWindow = function () {var __pi=__P.e(3275);try{ var o = {}; for (var t in winState) o[t] = winState[t] ? { 建立: (winState[t].end - winState[t].start) + '/' + winState[t].total, 列: winState[t].startRow + '~' + winState[t].endRow + '/' + winState[t].totalRows } : '完整建立'; return o; }finally{__P.x(__pi)}};
     perfRenderTabs.__afkPerf = true;
     window.renderTabs = perfRenderTabs;
 
     var origSwitch = window.switchTab;
-    window.switchTab = function (t, btn) {
+    window.switchTab = function (t, btn) {var __pi=__P.e(3276);try{
       var r = origSwitch.apply(this, arguments);
       try { if (dirty[t]) { dirty[t] = false; window.renderTabs(true); } } catch (e) {}   // 走 window.renderTabs＝外層外掛（搜尋過濾）一起套用
       return r;
-    };
+    }finally{__P.x(__pi)}};
     window.__afkPerfTabsDirty = function () { return Object.assign({}, dirty); };
   }
 
@@ -348,19 +348,19 @@
   //    此時元素內沒有任何子元素，不會有事件監聽或狀態被保留的副作用。
   // ──────────────────────────────────────────────────────────────────────
   if (on('perf-dom')) {
-    var hookText = function (proto, prop) {
+    var hookText = function (proto, prop) {var __pi=__P.e(3278);try{
       var d = Object.getOwnPropertyDescriptor(proto, prop);
       if (!d || !d.set) return;
       Object.defineProperty(proto, prop, {
         configurable: true, enumerable: d.enumerable, get: d.get,
-        set: function (v) {
+        set: function (v) {var __pi=__P.e(3277);try{
           if (typeof v !== 'string' && typeof v !== 'number') return d.set.call(this, v);
           var s = String(v), fc = this.firstChild;
           if (s.indexOf('\n') < 0 && fc && fc === this.lastChild && fc.nodeType === 3 && fc.data === s) return;   // 同值：跳過
           return d.set.call(this, v);
-        }
+        }finally{__P.x(__pi)}}
       });
-    };
+    }finally{__P.x(__pi)}};
     hookText(HTMLElement.prototype, 'innerText');
     hookText(Node.prototype, 'textContent');
     // innerHTML 刻意不攔：「重寫 HTML 後再對新按鈕 addEventListener」的寫法，跳過重寫會讓舊按鈕被掛兩次監聽。
@@ -372,7 +372,7 @@
   //     先畫到一個隱藏的暫存節點，跟畫面上的比對，有差才把內容換上去。必須在所有外掛都包好之後才裝
   //     （window load 之後），本層才會是最外層。
   if (on('perf-dom')) {
-    var installBuffStage = function () {
+    var installBuffStage = function () {var __pi=__P.e(3282);try{
       var orig = window.renderStatusEffects;
       if (typeof orig !== 'function' || orig.__afkPerfStage) return;
       var stage = document.createElement('div');
@@ -380,12 +380,12 @@
       // 11-29 量測：次元每秒被呼叫約 16 次（每拍、每次受傷、每個增益變動都叫），每次約 0.8 毫秒。
       //   改成最多每 0.2 秒畫一次；期間再被叫就排一次補畫，最後的狀態一定會畫上去。
       var lastRun = 0, trail = 0;
-      var throttled = function () {
+      var throttled = function () {var __pi=__P.e(3280);try{
         var now = performance.now();
         if (now - lastRun >= 200 || (typeof state !== 'undefined' && state.ff)) { lastRun = now; return staged.apply(this, arguments); }
-        if (!trail) trail = setTimeout(function () { trail = 0; lastRun = performance.now(); try { staged(); } catch (e) {} }, 200 - (now - lastRun));
-      };
-      var staged = function () {
+        if (!trail) trail = setTimeout(function () {var __pi=__P.e(3279);try{ trail = 0; lastRun = performance.now(); try { staged(); } catch (e) {} }finally{__P.x(__pi)}}, 200 - (now - lastRun));
+      }finally{__P.x(__pi)}};
+      var staged = function () {var __pi=__P.e(3281);try{
         var real = document.getElementById('dt-buffs');
         if ((typeof state !== 'undefined' && state.ff) || !real || !real.parentNode) return orig.apply(this, arguments);
         if (window.__afkBuffTextTarget) return orig.apply(this, arguments);
@@ -400,10 +400,10 @@
           delete window.__afkBuffTextTarget;
         }
         return r;
-      };
+      }finally{__P.x(__pi)}};
       throttled.__afkPerfStage = true;
       window.renderStatusEffects = throttled;
-    };
+    }finally{__P.x(__pi)}};
     if (document.readyState === 'complete') setTimeout(installBuffStage, 0);
     else window.addEventListener('load', function () { setTimeout(installBuffStage, 0); });
   }
@@ -420,17 +420,17 @@
   if (on('perf-mem')) {
     var BUDGET = 200 * 1048576;   // 11-28 Ping：192→200MB
       // 不在畫面上的動畫圖片，最多保留這麼多（解碼後估計）
-    window.AFK_PERF_MEM = { setBudget: function (b) { b = Number(b); if (b > 16 * 1048576) BUDGET = b; }, budget: function () { return BUDGET; } };   // 🔋 afk-lowend：低階裝置縮小預算
+    window.AFK_PERF_MEM = { setBudget: function (b) {var __pi=__P.e(3283);try{ b = Number(b); if (b > 16 * 1048576) BUDGET = b; }finally{__P.x(__pi)}}, budget: function () { return BUDGET; } };   // 🔋 afk-lowend：低階裝置縮小預算
     var GET = {
-      mob: function () { return typeof _mobAnimCache !== 'undefined' ? _mobAnimCache : null; },
-      mob8: function () { return typeof _mob8Cache !== 'undefined' ? _mob8Cache : null; },
-      morph: function () { return typeof _morphBattleCache !== 'undefined' ? _morphBattleCache : null; },
-      pet8: function () { return typeof _pet8Cache !== 'undefined' ? _pet8Cache : null; },
-      spell: function () { return typeof _spellFxCache !== 'undefined' ? _spellFxCache : null; },
-      death: function () { return typeof _deathFxCache !== 'undefined' ? _deathFxCache : null; }
+      mob: function () {var __pi=__P.e(3284);try{ return typeof _mobAnimCache !== 'undefined' ? _mobAnimCache : null; }finally{__P.x(__pi)}},
+      mob8: function () {var __pi=__P.e(3285);try{ return typeof _mob8Cache !== 'undefined' ? _mob8Cache : null; }finally{__P.x(__pi)}},
+      morph: function () {var __pi=__P.e(3286);try{ return typeof _morphBattleCache !== 'undefined' ? _morphBattleCache : null; }finally{__P.x(__pi)}},
+      pet8: function () {var __pi=__P.e(3287);try{ return typeof _pet8Cache !== 'undefined' ? _pet8Cache : null; }finally{__P.x(__pi)}},
+      spell: function () {var __pi=__P.e(3288);try{ return typeof _spellFxCache !== 'undefined' ? _spellFxCache : null; }finally{__P.x(__pi)}},
+      death: function () {var __pi=__P.e(3289);try{ return typeof _deathFxCache !== 'undefined' ? _deathFxCache : null; }finally{__P.x(__pi)}}
     };
     var sizeMemo = new WeakMap(), lastUsed = new Map(), memStats = { evicted: 0, evictedMB: 0, keptMB: 0, protectedMB: 0, runs: 0 };
-    var imagesOf = function (v, out, depth) {
+    var imagesOf = function (v, out, depth) {var __pi=__P.e(3290);try{
       if (!v || depth > 6) return out;
       if (v instanceof HTMLImageElement) { out.push(v); return out; }
       if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) imagesOf(v[i], out, depth + 1); return out; }
@@ -440,16 +440,16 @@
         if ('value' in descriptor) imagesOf(descriptor.value,out,depth+1);
       }
       return out;
-    };
-    var bytesOf = function (v, imgs) {
+    }finally{__P.x(__pi)}};
+    var bytesOf = function (v, imgs) {var __pi=__P.e(3291);try{
       if (sizeMemo.has(v)) return sizeMemo.get(v);
       var b = 0; for (var i = 0; i < imgs.length; i++) b += (imgs[i].naturalWidth || 0) * (imgs[i].naturalHeight || 0) * 4;
       var allDone = imgs.every(function (im) { return im.complete; });
       if (allDone) sizeMemo.set(v, b);   // 還在載入的下一輪再算
       return b;
-    };
-    var groupOf = function (key) { var s = String(key), i = s.lastIndexOf('#'); return i > 0 ? s.slice(0, i) : s; };
-    var trimMem = function () {
+    }finally{__P.x(__pi)}};
+    var groupOf = function (key) {var __pi=__P.e(3292);try{ var s = String(key), i = s.lastIndexOf('#'); return i > 0 ? s.slice(0, i) : s; }finally{__P.x(__pi)}};
+    var trimMem = function () {var __pi=__P.e(3295);try{
       try {
         if (typeof state !== 'undefined' && state.ff) return;
         var now = Date.now(), srcs = new Set();
@@ -473,7 +473,7 @@
           else { total += en.bytes; free.push(en); }
         }
         if (total > BUDGET) {
-          free.sort(function (a, b) { return lastUsed.get(a.id) - lastUsed.get(b.id); });
+          free.sort(function (a, b) {var __pi=__P.e(3293);try{ return lastUsed.get(a.id) - lastUsed.get(b.id); }finally{__P.x(__pi)}});
           for (var f = 0; f < free.length && total > BUDGET; f++) {
             var x = free[f];
             if (x.c[x.key] === undefined || x.c[x.key] === 'probing') continue;
@@ -482,11 +482,11 @@
           }
         }
         memStats.keptMB = Math.round(total / 1048576); memStats.protectedMB = Math.round(prot / 1048576); memStats.runs++;
-        if (lastUsed.size > 4000) lastUsed.forEach(function (t, k) { if (now - t > 3600000) lastUsed.delete(k); });
+        if (lastUsed.size > 4000) lastUsed.forEach(function (t, k) {var __pi=__P.e(3294);try{ if (now - t > 3600000) lastUsed.delete(k); }finally{__P.x(__pi)}});
       } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     setInterval(trimMem, 10000);
-    window.__afkPerfMem = function () { return { 預算MB: BUDGET / 1048576, 畫面中MB: memStats.protectedMB, 保留MB: memStats.keptMB, 已淘汰組數: memStats.evicted, 已淘汰MB: Math.round(memStats.evictedMB) }; };
+    window.__afkPerfMem = function () {var __pi=__P.e(3296);try{ return { 預算MB: BUDGET / 1048576, 畫面中MB: memStats.protectedMB, 保留MB: memStats.keptMB, 已淘汰組數: memStats.evicted, 已淘汰MB: Math.round(memStats.evictedMB) }; }finally{__P.x(__pi)}};
   }
 
   // ──────────────────────────────────────────────────────────────────────
@@ -499,37 +499,37 @@
   //    飄字位置照舊是怪物圖層的實際位置，只是晚最多一幀（約 16 毫秒）出現。
   // ──────────────────────────────────────────────────────────────────────
   if (on('perf-vfx')) {
-    var raf = function (fn) { if (document.hidden) setTimeout(fn, 0); else requestAnimationFrame(fn); };
+    var raf = function (fn) {var __pi=__P.e(3297);try{ if (document.hidden) setTimeout(fn, 0); else requestAnimationFrame(fn); }finally{__P.x(__pi)}};
     var pickRect = { on: false, at: 0, m: {} };
     // 11-29 量測（次元、7 傭兵）：怪物格每秒被整個重建約 7 次，每次重建後量位置都逼瀏覽器重排版面，
     //   getBoundingClientRect 每秒約 69 毫秒。次元的怪物站位固定，同一隻怪的位置 1.5 秒內沿用（怪物站位不動，只差上下晃動的幾個像素）；視窗大小改變就清掉。
     var SLOT_TTL = 1500, slotMem = new Map();
-    var rcopy = function (r) { return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top }; };
-    var slotGet = function (uid) { var m = slotMem.get(uid); return (m && performance.now() - m.at < SLOT_TTL) ? rcopy(m.r) : null; };
-    var slotPut = function (uid, r) {
+    var rcopy = function (r) {var __pi=__P.e(3298);try{ return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.left + r.width, bottom: r.top + r.height, x: r.left, y: r.top }; }finally{__P.x(__pi)}};
+    var slotGet = function (uid) {var __pi=__P.e(3299);try{ var m = slotMem.get(uid); return (m && performance.now() - m.at < SLOT_TTL) ? rcopy(m.r) : null; }finally{__P.x(__pi)}};
+    var slotPut = function (uid, r) {var __pi=__P.e(3300);try{
       if (!r || !(r.width > 0)) return;
       if (slotMem.size > 300) slotMem.clear();
       slotMem.set(uid, { r: rcopy(r), at: performance.now() });
-    };
+    }finally{__P.x(__pi)}};
     window.addEventListener('resize', function () { slotMem.clear(); });
-    window.__afkSlotRectCached = function (uid) { return uid == null ? null : slotGet(uid); };
+    window.__afkSlotRectCached = function (uid) {var __pi=__P.e(3301);try{ return uid == null ? null : slotGet(uid); }finally{__P.x(__pi)}};
     window.__afkSlotRectPut = slotPut;
     if (typeof window._vfxBodyRect === 'function' && !window._vfxBodyRect.__afkPerf) {
       var oBody = window._vfxBodyRect;
-      window._vfxBodyRect = function (uid, list) {
+      window._vfxBodyRect = function (uid, list) {var __pi=__P.e(3302);try{
         var proj = window.GiranCombat && window.GiranCombat.field && window.GiranCombat.field.mobRect(uid, 'body');
         if (proj) return proj;   // 自由走動：本來就不量網頁
         var c = slotGet(uid); if (c) return c;
         var r = oBody.apply(this, arguments);
         slotPut(uid, r);
         return r;
-      };
+      }finally{__P.x(__pi)}};
       window._vfxBodyRect.__afkPerf = true;
       try { (0, eval)('_vfxBodyRect = window._vfxBodyRect'); } catch (e) {}
     }
     if (typeof window._vfxSlotRect === 'function') {
       var oRect = window._vfxSlotRect, rectCache = null;
-      window._vfxSlotRect = function (uid) {
+      window._vfxSlotRect = function (uid) {var __pi=__P.e(3303);try{
         if (pickRect.on) {   // 寵物／守衛挑「最近的敵人」：怪物格的位置 0.5 秒內沿用，不為了挑目標逼瀏覽器重新排版
           var pr0 = pickRect.m[uid];
           if (!pr0) { pr0 = oRect(uid); if (pr0 && pr0.width) pickRect.m[uid] = pr0 = { left: pr0.left, top: pr0.top, width: pr0.width, height: pr0.height }; }
@@ -543,38 +543,38 @@
         }
         var r = rectCache[uid];
         return r ? { left: r.left, top: r.top, width: r.width, height: r.height } : null;
-      };
+      }finally{__P.x(__pi)}};
     }
     // 隊伍成員的特效錨點（治療、增益特效疊在誰身上）：同一幀內同一個人只量一次（11-15）
     if (typeof window._partyMemberRect === 'function' && !window._partyMemberRect.__afkPerf) {
       var oPmr = window._partyMemberRect, pmrCache = null;
-      window._partyMemberRect = function (who) {
+      window._partyMemberRect = function (who) {var __pi=__P.e(3304);try{
         if (!who || typeof who !== 'object') return oPmr.apply(this, arguments);
         try { if (typeof window.__afkOfflineNow === 'function' && window.__afkOfflineNow()) return null; } catch (e) {}   // 離線／背景補跑中不播特效，不必量位置（回 null＝沒有可見的錨點，呼叫端本來就會處理）
         if (!pmrCache) { pmrCache = new Map(); raf(function () { pmrCache = null; }); }
         if (!pmrCache.has(who)) { var r0 = oPmr.apply(this, arguments); pmrCache.set(who, r0 ? { left: r0.left, top: r0.top, width: r0.width, height: r0.height, right: r0.right, bottom: r0.bottom, x: r0.x, y: r0.y } : null); }
         var r = pmrCache.get(who); return r ? { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom, x: r.x, y: r.y } : null;
-      };
+      }finally{__P.x(__pi)}};
       window._partyMemberRect.__afkPerf = true;
       try { (0, eval)('_partyMemberRect = window._partyMemberRect'); } catch (e) {}
     }
     // 角色朝向：原版每一幀每個角色都量自己與目標的位置（8 人隊伍＝每幀 8 次強制排版）；改成同一目標 0.2 秒內沿用上次朝向
     if (typeof window._classFacing8 === 'function') {
       var oFace = window._classFacing8, faceMemo = new WeakMap();   // WeakMap：不在角色物件上加欄位（不會進存檔）
-      window._classFacing8 = function (who, el) {
+      window._classFacing8 = function (who, el) {var __pi=__P.e(3305);try{
         if (!who || typeof who !== 'object') return oFace.apply(this, arguments);
         var now = Date.now(), m = faceMemo.get(who);
         if (m && who._faceD != null && m.uid === who._faceTgtUid && now - m.at < 3000) return who._faceD;   // 11-29：1 秒→3 秒（次元每次重算都要逼整頁重排，約 5 毫秒）   // 11-11：同一目標 1 秒內沿用（原 0.2 秒；目標不動時朝向不會變）
         var r = oFace.apply(this, arguments);
         faceMemo.set(who, { uid: who._faceTgtUid, at: now });
         return r;
-      };
+      }finally{__P.x(__pi)}};
     }
     // 寵物／召喚／守衛挑目標：原版每拍每隻都量一次畫面位置找「最近的敵人」（滿隊＋守衛＝每拍十幾次強制排版）；
     //   改成同一隻沿用上次挑到的目標 5 拍，目標死亡、消失或換地圖就立刻重挑。指定目標（流派、遺物指令）包在更外層，不受影響
     if (typeof window._petPickTarget === 'function' && !window._petPickTarget.__afkPerf) {
       var oPick = window._petPickTarget, pickMemo = new WeakMap();
-      window._petPickTarget = function (pet) {
+      window._petPickTarget = function (pet) {var __pi=__P.e(3306);try{
         // Walking-map targeting uses tile positions already maintained by the battlefield.
         if (window.GiranCombat?.inWorld() || window.GiranRoam?.manual()) return oPick.apply(this, arguments);
         if (!pet || typeof pet !== 'object' || typeof state === 'undefined' || typeof mapState === 'undefined' || !mapState.mobs) return oPick.apply(this, arguments);
@@ -592,27 +592,27 @@
         pickRect.on = true; try { r = oPick.apply(this, arguments); } finally { pickRect.on = false; if (host) { try { delete host.getBoundingClientRect; } catch (e) {} } }
         if (r) pickMemo.set(pet, { tgt: r, at: t, map: mapState.current }); else pickMemo.delete(pet);
         return r;
-      };
+      }finally{__P.x(__pi)}};
       window._petPickTarget.__afkPerf = true;
     }
     var bvMem = { el: null, r: null, at: 0 };
     var bvRo = (typeof ResizeObserver === 'function') ? new ResizeObserver(function () { bvMem.r = null; }) : null;
     window.addEventListener('resize', function () { bvMem.r = null; });
-    window.__afkBattleViewRect = function () {
+    window.__afkBattleViewRect = function () {var __pi=__P.e(3307);try{
       var bv = document.getElementById('battle-view'); if (!bv) return null;
       var now = performance.now();
       if (bvMem.el !== bv) { bvMem.el = bv; bvMem.r = null; if (bvRo) { try { bvRo.disconnect(); bvRo.observe(bv); } catch (e) {} } }
       if (!bvMem.r || now - bvMem.at > 1000) { var r0 = bv.getBoundingClientRect(); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
       return rcopy(bvMem.r);
-    };
+    }finally{__P.x(__pi)}};
     var hostSize = new WeakMap();
-    var ro = (typeof ResizeObserver === 'function') ? new ResizeObserver(function (ents) { ents.forEach(function (e) { hostSize.delete(e.target); }); }) : null;
-    window.__afkHostRect = function (host) {
+    var ro = (typeof ResizeObserver === 'function') ? new ResizeObserver(function (ents) {var __pi=__P.e(3308);try{ ents.forEach(function (e) { hostSize.delete(e.target); }); }finally{__P.x(__pi)}}) : null;
+    window.__afkHostRect = function (host) {var __pi=__P.e(3309);try{
       if (!ro) return host.getBoundingClientRect();
       var c = hostSize.get(host);
       if (!c) { var r = host.getBoundingClientRect(); c = { width: r.width, height: r.height }; hostSize.set(host, c); try { ro.observe(host); } catch (e) {} }
       return c;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ──────────────────────────────────────────────────────────────────────
@@ -622,16 +622,16 @@
   //    改成：治癒藥水（紅／橙／白／濃縮…、安特的水果）使用期間跳過那一次 calcStats；其餘消耗品照舊。
   // ──────────────────────────────────────────────────────────────────────
   if (on('perf-pot') && typeof window.useItem === 'function') {
-    var isHeal = function (id) { return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); };
+    var isHeal = function (id) {var __pi=__P.e(3310);try{ return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); }finally{__P.x(__pi)}};
     var noop = function () {};
     var oUseItem = window.useItem;
-    window.useItem = function (u) {
+    window.useItem = function (u) {var __pi=__P.e(3311);try{
       var it = (typeof player !== 'undefined' && player && player.inv) ? player.inv.find(function (i) { return i.uid === u; }) : null;
       if (!it || !isHeal(it.id)) return oUseItem.apply(this, arguments);
       var cs = window.calcStats;
       window.calcStats = noop;
       try { return oUseItem.apply(this, arguments); } finally { window.calcStats = cs; }
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ─────────────────────────────────────────────────────────────────
@@ -647,12 +647,12 @@
   if (on('perf-dex') && typeof window.equipCatCount === 'function' && typeof window.miscCatCount === 'function') {
     var dexVer = 1, dexBooks = new WeakMap();
     var bump = function () { dexVer++; };
-    ['registerEquipObtained', 'ensureEquipBook', 'registerMiscObtained', 'ensureMiscDex', '_miscModeAutoComplete', 'mergeSharedIntoPlayer', 'openEquipBook', 'openMiscBook'].forEach(function (fn) {
+    ['registerEquipObtained', 'ensureEquipBook', 'registerMiscObtained', 'ensureMiscDex', '_miscModeAutoComplete', 'mergeSharedIntoPlayer', 'openEquipBook', 'openMiscBook'].forEach(function (fn) {var __pi=__P.e(3313);try{
       var o = window[fn]; if (typeof o !== 'function') return;
-      window[fn] = function () { bump(); try { return o.apply(this, arguments); } finally { bump(); } };
+      window[fn] = function () {var __pi=__P.e(3312);try{ bump(); try { return o.apply(this, arguments); } finally { bump(); } }finally{__P.x(__pi)}};
       try { (0, eval)(fn + ' = window.' + fn); } catch (e) {}
-    });
-    var cached = function (book, kind, ck, items, has) {   // book＝收集冊物件；快取必要收藏的 got / total
+    }finally{__P.x(__pi)}});
+    var cached = function (book, kind, ck, items, has) {var __pi=__P.e(3314);try{   // book＝收集冊物件；快取必要收藏的 got / total
       var b = dexBooks.get(book);
       if (!b || b.ver !== dexVer) { b = { ver: dexVer, equip: Object.create(null), misc: Object.create(null) }; dexBooks.set(book, b); }
       var slot = b[kind], hit = slot[ck];
@@ -663,22 +663,22 @@
         total++; if (has(items[i])) got++;
       }
       slot[ck] = { items: items, n: items.length, got: got, total: total }; return slot[ck];
-    };
+    }finally{__P.x(__pi)}};
     var oEquipCat = window.equipCatCount, oMiscCat = window.miscCatCount;
-    window.equipCatCount = function (ck) {
+    window.equipCatCount = function (ck) {var __pi=__P.e(3315);try{
       var book = typeof player !== 'undefined' && player && player.equipDex;
       if (!book || typeof book !== 'object' || typeof EQUIP_CAT_ITEMS === 'undefined') return oEquipCat.apply(this, arguments);
       var arr = EQUIP_CAT_ITEMS[ck] || [];
       var count = cached(book, 'equip', ck, arr, equipDexHas);
       return { got: count.got, total: count.total };
-    };
-    window.miscCatCount = function (ck) {
+    }finally{__P.x(__pi)}};
+    window.miscCatCount = function (ck) {var __pi=__P.e(3316);try{
       var book = typeof player !== 'undefined' && player && player.miscDex;
       if (!book || typeof book !== 'object' || typeof MISC_CAT_ITEMS === 'undefined') return oMiscCat.apply(this, arguments);
       var arr = MISC_CAT_ITEMS[ck] || [];
       var count = cached(book, 'misc', ck, arr, miscDexHas);
       return { got: count.got, total: count.total };
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('equipCatCount = window.equipCatCount; miscCatCount = window.miscCatCount'); } catch (e) {}
     window.__afkDexCacheBump = bump;
   }
@@ -704,14 +704,14 @@
     } catch (e) {}
     // 登入／讀檔／創角畫面的動畫迴圈（核心補丁 28）：進遊戲後改成每 0.5 秒看一次，不再每一幀空轉
     var gameScreen = null;
-    window.__afkIdleRaf = function (fn) {
+    window.__afkIdleRaf = function (fn) {var __pi=__P.e(3317);try{
       if (!gameScreen) gameScreen = document.getElementById('game-screen');
       if (gameScreen && !gameScreen.classList.contains('hidden')) setTimeout(function () { requestAnimationFrame(fn); }, 500);
       else requestAnimationFrame(fn);
-    };
+    }finally{__P.x(__pi)}};
     if (typeof window._vfxBlood === 'function') {
       var oBlood = window._vfxBlood, bloodLive = null;
-      window._vfxBlood = function (cx, cy, big, layer, fieldReady) {
+      window._vfxBlood = function (cx, cy, big, layer, fieldReady) {var __pi=__P.e(3318);try{
         try {
           if (fieldReady === undefined) fieldReady = !!window.GiranCombat?.field?.ready();
           if (fieldReady) {
@@ -722,11 +722,11 @@
           }
         } catch (e) {}
         return oBlood(cx, cy, big, layer, fieldReady);
-      };
+      }finally{__P.x(__pi)}};
     }
   }
 
   // ⑨ 11-21 補跑時傭兵重算不連帶重算玩家——同日 20:25 Ping 要求整個拿掉（玩家回報能力值掉約 40%，疑似相關）
 
   console.log('[AFK-perf] 已啟用：' + [on('perf-render') ? '畫面重繪減量' : '', on('perf-log') ? '日誌批次寫入' : '', on('perf-tabs') ? '背包分頁按需重建' : '', on('perf-dom') ? '同值不重寫' : '', on('perf-mem') ? '動畫快取記憶體上限' : '', on('perf-vfx') ? '特效讀位置合併' : '', on('perf-pot') ? '治癒藥水不重算' : '', on('perf-dex') ? '收集冊完成度快取' : ''].filter(Boolean).join('、'));
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-relicplus.js — 遺物合成（武器／防具 +1～+15、飾品 +1～+10；燃柳村 NPC「哈瑪大師」，玩家 2026-10-20／21 指定）
  *
  * 合成規則
@@ -29,10 +29,10 @@
  *   註冊時機：啟動時（記錄＋掃描所有存檔／倉庫）、讀檔與招募傭兵之前、每次合成成功當下。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(5623);try{
   var T = window.AFK_TOGGLES;
-  var enabled = function () { return !T || T.enabled('relicplus'); };
-  var disabled = function () { return { ok: false, msg: '遺物合成功能已關閉。' }; };
+  var enabled = function () {var __pi=__P.e(5321);try{ return !T || T.enabled('relicplus'); }finally{__P.x(__pi)}};
+  var disabled = function () {var __pi=__P.e(5322);try{ return { ok: false, msg: '遺物合成功能已關閉。' }; }finally{__P.x(__pi)}};
   if (typeof DB === 'undefined' || !DB.items || typeof isRelic !== 'function') { try { console.warn('[AFK-relicplus] 找不到物品資料，未啟用'); } catch (e) {} return; }
 
   var MAX = 15;
@@ -49,37 +49,37 @@
     'relicCatalogId', 'relicStage', 'relicRuntime', 'relicLore', 'relicAsc', 'relicEvo', 'relicFxRes', 'noAscUp', 'gmOnly', 'relicChase', 'fxResonance', 'fxMagicStrike',
     'relicSourceId', 'relicWeaponStage', 'relicHealingCd', 'relicFx3', 'relicInheritedEffects',
     'allLures', 'hardskinFireProc']);   // hardskinFireProc（業火鍛造鎚的剩餘 HP 1%）：不能被第二、第三詞綴繼承（平衡 2026-11-13）   // allLures（馴獸師的飼料袋）：要裝著那件遺物本身才有效，第二、第三詞綴抽到不繼承（玩家 2026-11-03）
-  try { ['relic_tamer_petarm', 'relic_imp_fang'].forEach(function (id) { var d = DB.items[id]; if (d && d.d) d.d = d.d.replace('寵物專用，無法強化。', '寵物專用，可以在哈瑪大師合成、昇華。'); }); } catch (e) {}
+  try { ['relic_tamer_petarm', 'relic_imp_fang'].forEach(function (id) {var __pi=__P.e(5323);try{ var d = DB.items[id]; if (d && d.d) d.d = d.d.replace('寵物專用，無法強化。', '寵物專用，可以在哈瑪大師合成、昇華。'); }finally{__P.x(__pi)}}); } catch (e) {}
   var RES4 = ['resFire', 'resWater', 'resWind', 'resEarth'];
   var ASC_RES = 2, FX_RES = 3, CHASE_FX = 2.5;
   // 沒有可繼承的特效：武器給追擊 2.5%（11-18 18:24）；防具、飾品照舊四屬性抗性 +3（全身都給追擊會疊到 30～40%，只限武器）
-  var noFx = function (d) { if (d.type === 'wpn') d.relicChase = (Number(d.relicChase) || 0) + CHASE_FX; else RES4.forEach(function (f) { d[f] = (Number(d[f]) || 0) + FX_RES; }); };
-  var mechTxt = function (k, st) { try { return W2().__afkRelicMechTxt(k, st) || ''; } catch (e) { return ''; } }; var W2 = function () { return window; };
-  var noFxTxt = function (d) { return d && d.type === 'wpn' ? '追擊 2.5%' : '四屬性抗性 +3'; };   // 玩家 2026-10-25 抗性下修：昇華每 +1 四抗 +2；第二、第三詞綴保底四抗 +3（全身昇華 +5 約 500）
-  var KIND_OK = function (d) { return !!(d && isRelic(d) && !d.gmOnly && !d.relicNoStack && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'doll'].indexOf(d.slot) < 0); };   // 寵物的武器、盔甲遺物也能合成、昇華（Ping 11-15）
+  var noFx = function (d) {var __pi=__P.e(5325);try{ if (d.type === 'wpn') d.relicChase = (Number(d.relicChase) || 0) + CHASE_FX; else RES4.forEach(function (f) {var __pi=__P.e(5324);try{ d[f] = (Number(d[f]) || 0) + FX_RES; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var mechTxt = function (k, st) {var __pi=__P.e(5326);try{ try { return W2().__afkRelicMechTxt(k, st) || ''; } catch (e) { return ''; } }finally{__P.x(__pi)}}; var W2 = function () { return window; };
+  var noFxTxt = function (d) {var __pi=__P.e(5327);try{ return d && d.type === 'wpn' ? '追擊 2.5%' : '四屬性抗性 +3'; }finally{__P.x(__pi)}};   // 玩家 2026-10-25 抗性下修：昇華每 +1 四抗 +2；第二、第三詞綴保底四抗 +3（全身昇華 +5 約 500）
+  var KIND_OK = function (d) {var __pi=__P.e(5328);try{ return !!(d && isRelic(d) && !d.gmOnly && !d.relicNoStack && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'doll'].indexOf(d.slot) < 0); }finally{__P.x(__pi)}};   // 寵物的武器、盔甲遺物也能合成、昇華（Ping 11-15）
   var PET_SLOT = { petwpn: 1, petarm: 1 };
   // 戒指／耳環／項鍊／腰帶等強化上限 +5 的飾品：新增 +6～+10 的設計里程碑
   //   判斷依原作者的強化上限（enhanceCap）：上限 +5 的道具都算這一類
   // 第二詞綴在第幾級抽：飾品 +5、武器防具 +10（玩家 2026-10-23）
-  var fxAt = function (base) { var d = DB.items[base]; return d && d.type === 'acc' ? 5 : 10; };
-  var maxOf = function (base) { var d = DB.items[base]; if (!d) return 15; var cap = 15; try { cap = enhanceCap(d); } catch (e) { cap = d.type === 'acc' ? 5 : 15; } return cap <= 5 ? 10 : 15; };
+  var fxAt = function (base) {var __pi=__P.e(5329);try{ var d = DB.items[base]; return d && d.type === 'acc' ? 5 : 10; }finally{__P.x(__pi)}};
+  var maxOf = function (base) {var __pi=__P.e(5330);try{ var d = DB.items[base]; if (!d) return 15; var cap = 15; try { cap = enhanceCap(d); } catch (e) { cap = d.type === 'acc' ? 5 : 15; } return cap <= 5 ? 10 : 15; }finally{__P.x(__pi)}};
 
-  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  var clone = function (o) {var __pi=__P.e(5331);try{ return JSON.parse(JSON.stringify(o)); }finally{__P.x(__pi)}};
   // A trigger and its conditions form one effect. Copying only procOnHit or
   // a cooldown can disable the host without granting the donor's skill.
   var FX_GROUPS = [
     ['procSkill', 'spellProc', 'procRateBase', 'procRatePerEn', 'procOnHit'],
     ['onDmgHeal', 'onDmgHealCd']
   ];
-  function inheritEffects(d, b, donor) {
+  function inheritEffects(d, b, donor) {var __pi=__P.e(5335);try{
     var blocked = new Set(), fields = [];
-    FX_GROUPS.forEach(function (group) {
+    FX_GROUPS.forEach(function (group) {var __pi=__P.e(5332);try{
       if (group.some(function (f) { return f in b || f in d; })) group.forEach(function (f) { blocked.add(f); });
-    });
-    Object.keys(donor).forEach(function (f) {
+    }finally{__P.x(__pi)}});
+    Object.keys(donor).forEach(function (f) {var __pi=__P.e(5333);try{
       if (NOT_FX.has(f) || blocked.has(f) || f in b || f in d) return;
       d[f] = clone(donor[f]); fields.push(f);
-    });
+    }finally{__P.x(__pi)}});
     // Preserve the established +10 inherited-poison rule, without retiering
     // the donor or letting the host's tier erase the new effect afterwards.
     if (d.relicPlus >= 10 && fields.indexOf('procPoison') >= 0 && d.procPoison && typeof d.procPoison.rate === 'number') d.procPoison.rate = 100;
@@ -88,14 +88,14 @@
     // 平衡 2026-11-13：繼承來的攻擊施法，觸發率減半
     if (fields.indexOf('procRateBase') >= 0 && typeof d.procRateBase === 'number') d.procRateBase = d.procRateBase / 2;
     if (fields.indexOf('procSkill2') >= 0 && d.procSkill2 && typeof d.procSkill2.rate === 'number') d.procSkill2.rate = d.procSkill2.rate / 2;
-    ['procFireSkillRate', 'windSpellProcRate'].forEach(function (f) { if (fields.indexOf(f) >= 0 && typeof d[f] === 'number') d[f] = d[f] / 2; });
+    ['procFireSkillRate', 'windSpellProcRate'].forEach(function (f) {var __pi=__P.e(5334);try{ if (fields.indexOf(f) >= 0 && typeof d[f] === 'number') d[f] = d[f] / 2; }finally{__P.x(__pi)}});
     return fields;
-  }
+  }finally{__P.x(__pi)}}
   // ── 共鳴、魔擊、第二個攻擊施法也能繼承（Ping 11-18 18:01；機率都減半）──
   //   共鳴：抽到共鳴魔杖 → fxResonance（afk-relicmix 讓這把也算共鳴武器，觸發機率減半）
   //   魔擊：抽到 eff:'magicstrike' → relicMagicStrike＋fxMagicStrike（機率減半）
   //   攻擊施法：本身已經有攻擊施法時，抽到的攻擊施法放進第二觸發槽 procSkill2（機率減半）
-  function inheritMix(d, b, donorId, donor) {
+  function inheritMix(d, b, donorId, donor) {var __pi=__P.e(5336);try{
     var out = [];
     try { if (d.type === 'wpn' && typeof isResonanceWeapon === 'function' && isResonanceWeapon(donorId) && !isResonanceWeapon(d.relicBase || '') && !d.fxResonance) { d.fxResonance = 0.5; out.push('fxResonance'); } } catch (e) {}
     if (donor.eff === 'magicstrike' && b.eff !== 'magicstrike' && !d.relicMagicStrike) { d.relicMagicStrike = true; d.fxMagicStrike = 0.5; out.push('fxMagicStrike'); }
@@ -104,55 +104,55 @@
       d.procSkill2 = { skId: dsk, rate: Math.max(1, Math.round(((Number(donor.procRateBase) || (donor.spellProc && Number(donor.spellProc.rate)) || 5) / 2) * 10) / 10) }; out.push('procSkill2');
     }
     return out;
-  }
-  var parseId = function (id) {
+  }finally{__P.x(__pi)}}
+  var parseId = function (id) {var __pi=__P.e(5337);try{
     var m = /^((?:relic_|wpn_)[a-z0-9_]+)~r(\d{1,2})(?:~((?:relic_|wpn_)[a-z0-9_]+))?(?:~a(\d))?(?:~e(\d))?(?:~g((?:relic_|wpn_)[a-z0-9_]+))?(?:~u(\d)(\d))?$/.exec(String(id || ''));
     if (!m) return null;
     // 11-30：~uXY＝第二、第三詞綴的提升階段（0 未解放、1 已解放 +0、2 +5、3 +10、4 昇華支配、5 昇華支配 +5；afk-affixup）
     return { base: m[1], n: Math.min(MAX, parseInt(m[2], 10)), fx: m[3] || null, asc: m[4] != null ? Math.min(5, parseInt(m[4], 10)) : null, evo: m[5] != null ? parseInt(m[5], 10) : null, fx3: m[6] || null,
       u2: m[7] != null ? Math.min(5, parseInt(m[7], 10)) : 0, u3: m[8] != null ? Math.min(5, parseInt(m[8], 10)) : 0 };
-  };
-  var baseOf = function (id) { var p = parseId(id); return p ? p.base : id; };
-  var levelOf = function (id) { var p = parseId(id); return p ? p.n : 0; };
-  var fxOf = function (id) { var p = parseId(id); return p ? p.fx : null; };
-  var ascOf = function (id) { var p = parseId(id); return p ? p.asc : null; };
-  var evoOf = function (id) { var p = parseId(id); return p ? p.evo : null; };
-  var fx3Of = function (id) { var p = parseId(id); return p ? p.fx3 : null; };
-  var makeId = function (base, n, fx, asc, evo, fx3, u2, u3) { if (n <= 0) return base; var id = base + '~r' + n + (fx ? '~' + fx : '') + (asc != null ? '~a' + asc : '') + (evo != null && asc === 5 ? '~e' + evo : '') + (fx3 && evo != null && asc === 5 ? '~g' + fx3 : ''); u2 = fx ? (u2 | 0) : 0; u3 = (fx3 && evo != null && asc === 5) ? (u3 | 0) : 0; if (u2 || u3) id += '~u' + Math.min(5, u2) + Math.min(5, u3); return id; };
+  }finally{__P.x(__pi)}};
+  var baseOf = function (id) {var __pi=__P.e(5338);try{ var p = parseId(id); return p ? p.base : id; }finally{__P.x(__pi)}};
+  var levelOf = function (id) {var __pi=__P.e(5339);try{ var p = parseId(id); return p ? p.n : 0; }finally{__P.x(__pi)}};
+  var fxOf = function (id) {var __pi=__P.e(5340);try{ var p = parseId(id); return p ? p.fx : null; }finally{__P.x(__pi)}};
+  var ascOf = function (id) {var __pi=__P.e(5341);try{ var p = parseId(id); return p ? p.asc : null; }finally{__P.x(__pi)}};
+  var evoOf = function (id) {var __pi=__P.e(5342);try{ var p = parseId(id); return p ? p.evo : null; }finally{__P.x(__pi)}};
+  var fx3Of = function (id) {var __pi=__P.e(5343);try{ var p = parseId(id); return p ? p.fx3 : null; }finally{__P.x(__pi)}};
+  var makeId = function (base, n, fx, asc, evo, fx3, u2, u3) {var __pi=__P.e(5344);try{ if (n <= 0) return base; var id = base + '~r' + n + (fx ? '~' + fx : '') + (asc != null ? '~a' + asc : '') + (evo != null && asc === 5 ? '~e' + evo : '') + (fx3 && evo != null && asc === 5 ? '~g' + fx3 : ''); u2 = fx ? (u2 | 0) : 0; u3 = (fx3 && evo != null && asc === 5) ? (u3 | 0) : 0; if (u2 || u3) id += '~u' + Math.min(5, u2) + Math.min(5, u3); return id; }finally{__P.x(__pi)}};
   // 至高的支配（昇華支配 +5 進化）：8 種特效，9＝遺物・司祭苦行套裝（全部 8 種）
   var EVO = [null, '克特套裝', '死亡騎士套裝', '惡魔套裝', '四大軍王套裝', '真．冥皇套裝', '全能力 +30', '面板能力 +50', '四屬性抗性 +100', '全部八種特效'];
   // 武器的至高的支配（玩家 2026-10-27 二改）：不給八種特效，進化時直接附上第三詞綴（10/25 的第三詞綴規則）
   //   evo 0＝武器專用「無特效」（id 為 ~e0）；防具、飾品維持八種特效
   var EVO_WPN_NONE = 0;
-  var evoTag = function (e) { return EVO[e] ? '【' + EVO[e] + '】' : ''; };
-  var isWpnBase = function (base) { var d = DB.items[base]; return !!(d && d.type === 'wpn'); };
-  var catOf = function (id) { try { return equipCatKey(id, DB.items[id]); } catch (e) { return null; } };
+  var evoTag = function (e) {var __pi=__P.e(5345);try{ return EVO[e] ? '【' + EVO[e] + '】' : ''; }finally{__P.x(__pi)}};
+  var isWpnBase = function (base) {var __pi=__P.e(5346);try{ var d = DB.items[base]; return !!(d && d.type === 'wpn'); }finally{__P.x(__pi)}};
+  var catOf = function (id) {var __pi=__P.e(5347);try{ try { return equipCatKey(id, DB.items[id]); } catch (e) { return null; } }finally{__P.x(__pi)}};
 
   // ── 11-30 詞綴提升（afk-affixup）：第二／第三詞綴照原遺物在某個強化階段的版本繼承 ──
   //   階段 0、1＝原遺物 +0（原規則）；2＝+5；3＝+10；4＝昇華支配；5＝昇華支配 +5。
   //   強化、昇華的「基本成長」（大小傷、白字、AC、MR、全屬性、四抗、HP/MP 恢復）不跟著過來，只拿特效和分段效果。
   var GROWTH = new Set(['dmgS', 'dmgL', 'ac', 'mr', 'er', 'dr', 'hpR', 'mpR', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'resFire', 'resWater', 'resWind', 'resEarth', 'relicBleedBonus', 'petDmg', 'petHit', 'petAc', 'petMr', 'petDmgReduce']);
   var STAGE_N = ['+0', '+0', '+5', '+10', '昇華支配', '昇華支配 +5'];
-  var stageArgs = function (fx, st) { var mx = maxOf(fx); return st <= 1 ? null : st === 2 ? [5, null] : st === 3 ? [10, null] : st === 4 ? [mx, 0] : [mx, 5]; };
-  var tierDonor = function (fx, st, orig) {
+  var stageArgs = function (fx, st) {var __pi=__P.e(5348);try{ var mx = maxOf(fx); return st <= 1 ? null : st === 2 ? [5, null] : st === 3 ? [10, null] : st === 4 ? [mx, 0] : [mx, 5]; }finally{__P.x(__pi)}};
+  var tierDonor = function (fx, st, orig) {var __pi=__P.e(5350);try{
     var a = stageArgs(fx, st); if (!a || !KIND_OK(DB.items[fx])) return { d: orig, txt: '' };
     var t; try { t = buildDef(fx, a[0], null, a[1], null, null); } catch (e) { return { d: orig, txt: '' }; }
     var out = {};
-    Object.keys(t).forEach(function (k) { if (GROWTH.has(k) && !(k in orig)) return; out[k] = t[k]; });
+    Object.keys(t).forEach(function (k) {var __pi=__P.e(5349);try{ if (GROWTH.has(k) && !(k in orig)) return; out[k] = t[k]; }finally{__P.x(__pi)}});
     var bd = String(orig.d || ''), td = String(t.d || ''), txt = td.indexOf(bd) === 0 ? td.slice(bd.length).split(' 〔遺物合成')[0].trim() : '';
     return { d: out, txt: txt };
-  };
+  }finally{__P.x(__pi)}};
   // 宿主本身已經有分段命中效果（rfx）時，詞綴帶來的分段命中效果併進去（不覆蓋）
-  var mergeRfx = function (d, t) {
+  var mergeRfx = function (d, t) {var __pi=__P.e(5353);try{
     if (!t || !t.rfx || !d.rfx || d.rfx === t.rfx) return;
     (t.rfx.hit || []).forEach(function (h) { d.rfx.hit.push(clone(h)); });
-    Object.keys(t.rfx.dmg || {}).forEach(function (k) { if (!(k in d.rfx.dmg)) d.rfx.dmg[k] = clone(t.rfx.dmg[k]); });
-    Object.keys(t.rfx).forEach(function (k) { if (k !== 'hit' && k !== 'dmg' && !(k in d.rfx)) d.rfx[k] = clone(t.rfx[k]); });
-  };
-  var mechStage = function (st) { return st >= 5 ? 4 : st === 4 ? 3 : st === 3 ? 2 : 1; };
+    Object.keys(t.rfx.dmg || {}).forEach(function (k) {var __pi=__P.e(5351);try{ if (!(k in d.rfx.dmg)) d.rfx.dmg[k] = clone(t.rfx.dmg[k]); }finally{__P.x(__pi)}});
+    Object.keys(t.rfx).forEach(function (k) {var __pi=__P.e(5352);try{ if (k !== 'hit' && k !== 'dmg' && !(k in d.rfx)) d.rfx[k] = clone(t.rfx[k]); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var mechStage = function (st) {var __pi=__P.e(5354);try{ return st >= 5 ? 4 : st === 4 ? 3 : st === 3 ? 2 : 1; }finally{__P.x(__pi)}};
 
   // ── 衍生物品定義 ──
-  function buildDef(base, n, fx, asc, evo, fx3, u2, u3) {
+  function buildDef(base, n, fx, asc, evo, fx3, u2, u3) {var __pi=__P.e(5361);try{
     u2 = u2 | 0; u3 = u3 | 0;
     var b = (window.AFK_RELIC_RUNTIME && window.AFK_RELIC_RUNTIME.originalBase(base)) || DB.items[base];
     var d = clone(b);
@@ -168,7 +168,7 @@
       // 武器：每 +1 大小傷 +1；每 +3 白字各 +1
       d.dmgS = (Number(b.dmgS) || 0) + n;
       d.dmgL = (Number(b.dmgL) || 0) + n;
-      if (k3) WHITE.forEach(function (f) { if (typeof b[f] === 'number' && b[f] !== 0) d[f] = b[f] + k3; });
+      if (k3) WHITE.forEach(function (f) {var __pi=__P.e(5355);try{ if (typeof b[f] === 'number' && b[f] !== 0) d[f] = b[f] + k3; }finally{__P.x(__pi)}});
     } else {
       // 防具／飾品：每 +1 AC-1、MR+1；每 +3 ER+1；每 +5 傷害減免+1
       d.ac = (Number(b.ac) || 0) + n;
@@ -177,18 +177,18 @@
       if (k5) d.dr = (Number(b.dr) || 0) + k5;
     }
     // HP／MP 自然恢復：每 +1 多 +1；本身 ≥50 的每 +1 多 +10
-    ['hpR', 'mpR'].forEach(function (f) { if (typeof b[f] === 'number' && b[f] > 0) d[f] = b[f] + n * (b[f] >= 50 ? 10 : 1); });
+    ['hpR', 'mpR'].forEach(function (f) {var __pi=__P.e(5356);try{ if (typeof b[f] === 'number' && b[f] > 0) d[f] = b[f] + n * (b[f] >= 50 ? 10 : 1); }finally{__P.x(__pi)}});
     if (k5) {
       {
         // 每 +5：遺物特效 +5%（沒有特效的遺物這一步沒有東西可加）
-        Object.keys(b).forEach(function (f) {
+        Object.keys(b).forEach(function (f) {var __pi=__P.e(5357);try{
           var v = b[f];
           if (typeof v === 'number' && RATE_TOP.test(f)) d[f] = Math.min(100, v + r);
           else if (v && typeof v === 'object' && !Array.isArray(v) && /^proc/.test(f)) {
             if (typeof v.rate === 'number') d[f].rate = Math.min(100, v.rate + r);
             else if (typeof v.pct === 'number') d[f].pct = Math.min(100, v.pct + r);
           }
-        });
+        }finally{__P.x(__pi)}});
         // 特殊效果：每 +5 強化一級
         if (b.highestAttrPlus) d.highestAttrPlus = 1 + k5;                 // 主屬性 +1 → +2 → +3 → +4
         if (b.fireNullify) d.fireNullifyTicks = n >= 10 ? 1 : 50;          // 火焰化解每 10 秒 → +5 每 5 秒 → +10 完全免疫
@@ -238,24 +238,24 @@
       var A = asc;
       if (b.type === 'wpn') {
         d.dmgS += 10 * A; d.dmgL += 10 * A;
-        WHITE.forEach(function (f) { if (typeof b[f] === 'number' && b[f] !== 0) d[f] = (Number(d[f]) || 0) + 5 * A; });
+        WHITE.forEach(function (f) {var __pi=__P.e(5358);try{ if (typeof b[f] === 'number' && b[f] !== 0) d[f] = (Number(d[f]) || 0) + 5 * A; }finally{__P.x(__pi)}});
       } else {
         if (b.type === 'arm') { d.hpR = (Number(d.hpR) || 0) + 50 * A; d.mpR = (Number(d.mpR) || 0) + 50 * A; }
         ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (f) { d[f] = (Number(d[f]) || 0) + A; });
         d.er = (Number(d.er) || 0) + A; d.ac = (Number(d.ac) || 0) + A; d.mr = (Number(d.mr) || 0) + A; d.dr = (Number(d.dr) || 0) + A;
-        RES4.forEach(function (f) { d[f] = (Number(d[f]) || 0) + ASC_RES * A; });   // 玩家 2026-10-25：每 +1 四抗 +10 → +2
+        RES4.forEach(function (f) {var __pi=__P.e(5359);try{ d[f] = (Number(d[f]) || 0) + ASC_RES * A; }finally{__P.x(__pi)}});   // 玩家 2026-10-25：每 +1 四抗 +10 → +2
       }
     }
     d.d = (d.d || b.d || '') + ' 〔遺物合成 +' + n + '〕' + (asc != null ? '〔昇華支配 +' + asc + '〕' : '') + (fxName ? (d.relicFxMech ? '〔第二詞綴：繼承「' + fxName + '」：' + mechTxt(d.relicFxMech, d.relicFxMechS) + '〕' : d.relicFxRes ? '〔第二詞綴：抽到「' + fxName + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第二詞綴：繼承「' + fxName + '」的特效〕') : '') + (asc != null && asc >= 5 ? (d.relicEvo != null ? (EVO[d.relicEvo] ? '〔至高的支配：' + EVO[d.relicEvo] + '〕' : '〔至高的支配〕') : '〔可進化：至高的支配〕') : '');
     if (fx3Name) d.d += fx3Mech ? '〔第三詞綴：繼承「' + fx3Name + '」：' + mechTxt(d.relicFx3Mech, d.relicFx3MechS) + '〕' : fx3Res ? '〔第三詞綴：抽到「' + fx3Name + '」（沒有新特效）→ ' + noFxTxt(d) + '〕' : '〔第三詞綴：繼承「' + fx3Name + '」的特效〕';
     // 11-30：詞綴提升的階段寫進說明
-    var stg = function (lab, st, tt) { if (!st) return; var nm = st === 1 ? '已解放（+0）' : '已提升到 ' + STAGE_N[st]; d.d = d.d.replace('〔' + lab + '：', '〔' + lab + '（' + nm + '）：'); if (tt) d.d += '〔' + lab + ' ' + STAGE_N[st] + ' 分段效果：' + tt + '〕'; };
+    var stg = function (lab, st, tt) {var __pi=__P.e(5360);try{ if (!st) return; var nm = st === 1 ? '已解放（+0）' : '已提升到 ' + STAGE_N[st]; d.d = d.d.replace('〔' + lab + '：', '〔' + lab + '（' + nm + '）：'); if (tt) d.d += '〔' + lab + ' ' + STAGE_N[st] + ' 分段效果：' + tt + '〕'; }finally{__P.x(__pi)}};
     stg('第二詞綴', u2, d.relicFxTierTxt); stg('第三詞綴', u3, d.relicFx3TierTxt);
     if (d.fxResonance) d.d += '〔繼承：共鳴（機率減半）〕';
     if (d.fxMagicStrike) d.d += '〔繼承：魔擊（機率減半）〕';
     return d;
-  }
-  function ensure(id) {
+  }finally{__P.x(__pi)}}
+  function ensure(id) {var __pi=__P.e(5362);try{
     var p = parseId(id), current = DB.items[id], on = enabled();
     if (current && (!p || current._relicDataEnabled === on)) return true;
     if (!p || !KIND_OK(DB.items[p.base]) || p.n > maxOf(p.base)) return false;
@@ -274,40 +274,40 @@
         Object.defineProperty(WEAPON_TAGS, id, { value: WEAPON_TAGS[p.base], writable: true, configurable: true, enumerable: false });
     } catch (e) {}
     return true;
-  }
-  var registry = function () { try { var a = JSON.parse(localStorage.getItem(REG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-  var remember = function (id) {
+  }finally{__P.x(__pi)}}
+  var registry = function () {var __pi=__P.e(5363);try{ try { var a = JSON.parse(localStorage.getItem(REG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var remember = function (id) {var __pi=__P.e(5364);try{
     var a = registry(); if (a.indexOf(id) >= 0) return;
     a.push(id); try { localStorage.setItem(REG_KEY, JSON.stringify(a.slice(-2000))); } catch (e) {}
-  };
-  var scanText = function (s) { if (!s || s.indexOf('~r') < 0) return; var m = String(s).match(ID_RE); if (m) m.forEach(function (id) { if (ensure(id)) remember(id); }); };
-  var scanKey = function (key) {
+  }finally{__P.x(__pi)}};
+  var scanText = function (s) {var __pi=__P.e(5365);try{ if (!s || s.indexOf('~r') < 0) return; var m = String(s).match(ID_RE); if (m) m.forEach(function (id) { if (ensure(id)) remember(id); }); }finally{__P.x(__pi)}};
+  var scanKey = function (key) {var __pi=__P.e(5366);try{
     try { scanText(localStorage.getItem(key)); } catch (e) {}
     try { if (typeof _lsGet === 'function') scanText(_lsGet(key)); } catch (e) {}
     try { var raw = (typeof _lzGet === 'function') ? _lzGet(key) : null; if (raw) { var u = _saveUnwrap(raw); scanText(u && u.ok !== false && u.payload ? u.payload : raw); } } catch (e) {}
-  };
-  var scanAll = function () {
+  }finally{__P.x(__pi)}};
+  var scanAll = function () {var __pi=__P.e(5367);try{
     registry().forEach(ensure);
     try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/lineage|wh|warehouse|pet_roster/i.test(k)) scanKey(k); } } catch (e) {}
-  };
-  function ensureItems(items) { (items || []).forEach(function (it) { if (it && it.id) ensure(it.id); }); }
-  function ensureActor(actor) {
+  }finally{__P.x(__pi)}};
+  function ensureItems(items) {var __pi=__P.e(5368);try{ (items || []).forEach(function (it) { if (it && it.id) ensure(it.id); }); }finally{__P.x(__pi)}}
+  function ensureActor(actor) {var __pi=__P.e(5370);try{
     if (!actor) return;
-    [actor].concat(actor.allies || []).forEach(function (p) { if (!p) return; ensureItems(p.inv); ensureItems(Object.keys(p.eq || {}).map(function (k) { return p.eq[k]; })); });
-  }
-  function refreshData() {
+    [actor].concat(actor.allies || []).forEach(function (p) {var __pi=__P.e(5369);try{ if (!p) return; ensureItems(p.inv); ensureItems(Object.keys(p.eq || {}).map(function (k) { return p.eq[k]; })); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function refreshData() {var __pi=__P.e(5371);try{
     Object.getOwnPropertyNames(DB.items).forEach(function (id) { if (parseId(id)) ensure(id); });
     scanAll();
     var R = window.AFK_RELIC_RUNTIME; if (R && R.invalidate) R.invalidate();
-  }
+  }finally{__P.x(__pi)}}
   // This read/identity API is infrastructure, even when crafting is disabled.
   // It is intentionally separate from __afkRelicPlus, which signals availability
   // to the encyclopedia and other feature UIs.
   // 舊存檔：遺物本體帶著一般強化值（en>0，例如測試工具或舊版留下的「+15」），改成遺物合成等級，才能套用分階特效（玩家 2026-10-23）
-  function migrateEn(items) {
+  function migrateEn(items) {var __pi=__P.e(5373);try{
     var n = 0;
     if (!enabled()) return 0;   // 遺物合成關掉時不動玩家的物品
-    (items || []).forEach(function (it) {
+    (items || []).forEach(function (it) {var __pi=__P.e(5372);try{
       if (!it || !it.id) return;
       if (String(it.id).indexOf('~') >= 0) {   // 已是合成等級但 +10 以上沒有第二詞綴（前一版轉換留下的）→ 補抽
         var pp = parseId(it.id);
@@ -326,28 +326,28 @@
       var id = makeId(it.id, lv, fx);
       ensure(id); if (!DB.items[id]) return;
       it.id = id; it.en = 0; n++;
-    });
+    }finally{__P.x(__pi)}});
     return n;
-  }
-  function migrateActor(actor) {
+  }finally{__P.x(__pi)}}
+  function migrateActor(actor) {var __pi=__P.e(5375);try{
     if (!actor) return 0;
     var n = 0;
-    [actor].concat(actor.allies || []).forEach(function (p) { if (!p) return; n += migrateEn(p.inv); n += migrateEn(Object.keys(p.eq || {}).map(function (k) { return p.eq[k]; })); });
+    [actor].concat(actor.allies || []).forEach(function (p) {var __pi=__P.e(5374);try{ if (!p) return; n += migrateEn(p.inv); n += migrateEn(Object.keys(p.eq || {}).map(function (k) { return p.eq[k]; })); }finally{__P.x(__pi)}});
     return n;
-  }
-  var migrateNow = function () {
+  }finally{__P.x(__pi)}}
+  var migrateNow = function () {var __pi=__P.e(5376);try{
     try {
       var p = (typeof player !== 'undefined' && player && player.cls) ? player : null; if (!p) return;
       if (migrateActor(p) > 0) { try { calcStats(); } catch (e) {} try { updateUI(); } catch (e) {} try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   setInterval(migrateNow, 3000);
   // ── 11-30 Ping：道具說明要把每個詞綴給了什麼都寫出來 ──
   //   第二／第三詞綴繼承的是一般特效時，說明只寫「繼承「X」的特效」。這裡把繼承到的欄位單獨拿去給遊戲自己的說明產生器，
   //   取出「特效：」那一段，改寫成「繼承「X」：……」。沒取到就維持原樣。
-  (function () {
+  (function () {var __pi=__P.e(5386);try{
     var PEEK = '__afk_fx_peek', busy = false, memo = {};
-    var peek = function (d, fields) {
+    var peek = function (d, fields) {var __pi=__P.e(5379);try{
       var t = { n: '', type: d.type, slot: d.slot, relic: true };
       fields.forEach(function (f) { if (f in d) t[f] = d[f]; });
       var html = '';
@@ -357,24 +357,24 @@
       var fxm = /特效：([\s\S]*?)<\/span>/.exec(html);
       if (fxm) { var one = fxm[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); if (one) return one; }
       var lines = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '\n').replace(/<[^>]+>/g, '').split('\n')
-        .map(function (l) { return l.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().replace(/^特效：/, ''); })
-        .filter(function (l) { return l && !/^(適用職業|重量|道具情報|標籤卡|◆|×|關閉|請至|已達|可進化|安定值|攻擊速度: 每分鐘|硬直|小型傷害)/.test(l) && l.indexOf('undefined') < 0; });
+        .map(function (l) {var __pi=__P.e(5377);try{ return l.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().replace(/^特效：/, ''); }finally{__P.x(__pi)}})
+        .filter(function (l) {var __pi=__P.e(5378);try{ return l && !/^(適用職業|重量|道具情報|標籤卡|◆|×|關閉|請至|已達|可進化|安定值|攻擊速度: 每分鐘|硬直|小型傷害)/.test(l) && l.indexOf('undefined') < 0; }finally{__P.x(__pi)}});
       return lines.join('；');
-    };
-    var detail = function (id, d, key, fields) {
+    }finally{__P.x(__pi)}};
+    var detail = function (id, d, key, fields) {var __pi=__P.e(5380);try{
       var k = id + '|' + key;
       if (memo[k] == null) memo[k] = peek(d, fields);
       return memo[k];
-    };
-    var hook = function () {
+    }finally{__P.x(__pi)}};
+    var hook = function () {var __pi=__P.e(5385);try{
       var o = window.buildItemDescHTML; if (typeof o !== 'function' || o.__afkFxDetail) return;
-      var f = function (it) {
+      var f = function (it) {var __pi=__P.e(5384);try{
         var r = o.apply(this, arguments);
         if (busy || typeof r !== 'string' || !it || !it.id) return r;
         try {
           var d = DB.items[it.id], inh = d && d.relicInheritedEffects;
           if (!inh || !inh.length || r.indexOf('」的特效〕') < 0) return r;
-          inh.forEach(function (x) {
+          inh.forEach(function (x) {var __pi=__P.e(5383);try{
             var nm = (DB.items[x.key] || {}).n; if (!nm || !x.fields || !x.fields.length) return;
             var txt = detail(it.id, d, x.key, x.fields), tail;
             if (txt) tail = '：' + txt + '〕';
@@ -385,51 +385,51 @@
               tail = '的特效（原遺物說明：' + esc(dd) + '）〕';
             }
             var nmRe = nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            ['第二詞綴', '第三詞綴'].forEach(function (lab) {
-              r = r.replace(new RegExp('〔' + lab + '((?:（[^）]*）)?)：繼承「' + nmRe + '」的特效〕', 'g'), function (_, st) { return '〔' + lab + st + '：繼承「' + nm + '」' + tail; });
-            });
-          });
+            ['第二詞綴', '第三詞綴'].forEach(function (lab) {var __pi=__P.e(5382);try{
+              r = r.replace(new RegExp('〔' + lab + '((?:（[^）]*）)?)：繼承「' + nmRe + '」的特效〕', 'g'), function (_, st) {var __pi=__P.e(5381);try{ return '〔' + lab + st + '：繼承「' + nm + '」' + tail; }finally{__P.x(__pi)}});
+            }finally{__P.x(__pi)}});
+          }finally{__P.x(__pi)}});
         } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       f.__afkFxDetail = true; f.__afkDL = o.__afkDL; f.__afkTagDesc = o.__afkTagDesc;
       window.buildItemDescHTML = f;
       try { (0, eval)('buildItemDescHTML = window.buildItemDescHTML'); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     hook();
-  })();
+  }finally{__P.x(__pi)}})();
   window.__afkRelicData = { migrateEn: migrateEn, migrateNow: migrateNow, ensure: ensure, buildDef: buildDef, makeId: makeId, parseId: parseId, scanAll: scanAll, refresh: refreshData, enabled: enabled };
   scanAll();
   // 讀檔／招募傭兵／載入倉庫之前再補一次（匯入其他電腦的存檔時用得到）
-  ['loadGame', 'toggleAlly'].forEach(function (fn) {
+  ['loadGame', 'toggleAlly'].forEach(function (fn) {var __pi=__P.e(5388);try{
     var o = window[fn]; if (typeof o !== 'function') return;
-    window[fn] = function () { try { scanAll(); if (typeof currentSlot !== 'undefined') scanKey('lineage_idle_save_' + currentSlot); ensureActor(typeof player !== 'undefined' ? player : null); } catch (e) {} return o.apply(this, arguments); };
-  });
+    window[fn] = function () {var __pi=__P.e(5387);try{ try { scanAll(); if (typeof currentSlot !== 'undefined') scanKey('lineage_idle_save_' + currentSlot); ensureActor(typeof player !== 'undefined' ? player : null); } catch (e) {} return o.apply(this, arguments); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   if (typeof window.loadWarehouse === 'function') {
     var oWh = window.loadWarehouse;
-    window.loadWarehouse = function () { var w = oWh.apply(this, arguments); try { var mig = migrateEn(w && w.items); ensureItems(w && w.items); if (mig > 0 && typeof player !== 'undefined' && player && player.cls && typeof window.saveWarehouse === 'function') window.saveWarehouse(w); } catch (e) {} return w; };   // 倉庫轉換後立刻存回，第二詞綴不會每次重抽
+    window.loadWarehouse = function () {var __pi=__P.e(5389);try{ var w = oWh.apply(this, arguments); try { var mig = migrateEn(w && w.items); ensureItems(w && w.items); if (mig > 0 && typeof player !== 'undefined' && player && player.cls && typeof window.saveWarehouse === 'function') window.saveWarehouse(w); } catch (e) {} return w; }finally{__P.x(__pi)}};   // 倉庫轉換後立刻存回，第二詞綴不會每次重抽
   }
   if (typeof window.purgeOrphanItems === 'function') {
     var oPurge = window.purgeOrphanItems;
-    window.purgeOrphanItems = function (warehouse) { ensureActor(typeof player !== 'undefined' ? player : null); ensureItems(warehouse && warehouse.items); return oPurge.apply(this, arguments); };
+    window.purgeOrphanItems = function (warehouse) {var __pi=__P.e(5390);try{ ensureActor(typeof player !== 'undefined' ? player : null); ensureItems(warehouse && warehouse.items); return oPurge.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (T && typeof T.set === 'function') {
     var oToggle = T.set;
-    T.set = function (id, on) {
+    T.set = function (id, on) {var __pi=__P.e(5392);try{
       var prior = enabled(), out = oToggle.apply(this, arguments);
       if (id === 'relicplus' && prior !== enabled()) {
         refreshData();
         var p = typeof player !== 'undefined' ? player : null, R = window.AFK_RELIC_RUNTIME;
         if (p && p.cls && R && R.recalc) [p].concat(p.allies || []).forEach(function (actor) { R.recalc(actor); });
-        if (!enabled()) { doClose(); ['rp-open','m-afk-nav-relicplus'].forEach(function (key) { var el = document.getElementById(key); if (el) el.remove(); }); }
+        if (!enabled()) { doClose(); ['rp-open','m-afk-nav-relicplus'].forEach(function (key) {var __pi=__P.e(5391);try{ var el = document.getElementById(key); if (el) el.remove(); }finally{__P.x(__pi)}}); }
       }
       return out;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 名稱前加 +N
   if (typeof window.getItemFullName === 'function') {
     var oName = window.getItemFullName;
-    window.getItemFullName = function (item) {
+    window.getItemFullName = function (item) {var __pi=__P.e(5393);try{
       if (item && item.id) ensure(item.id);
       var s = oName.apply(this, arguments);
       try {
@@ -449,15 +449,15 @@
         }
       } catch (e) {}
       return s;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 成本 ──
   var CRYSTAL = 'sherine_crystal';
   // +11～+15 保底（玩家 2026-10-29 晚）：同一個目標強化值每失敗一次 +2%，最高 50%（本身 10% 再加 40%）；成功就歸零
   var PITY = { step: 0.02, max: 0.50 };
-  var pityOf = function (target) { var p = typeof P === 'function' ? P() : null; var m = p && p.afkRelicPity; return m && m[target] > 0 ? Math.floor(m[target]) : 0; };
-  function costOf(target, base) {   // 做出 +target 的成本
+  var pityOf = function (target) {var __pi=__P.e(5394);try{ var p = typeof P === 'function' ? P() : null; var m = p && p.afkRelicPity; return m && m[target] > 0 ? Math.floor(m[target]) : 0; }finally{__P.x(__pi)}};
+  function costOf(target, base) {var __pi=__P.e(5395);try{   // 做出 +target 的成本
     var c;
     if (target <= 6) c = { dia: 500, gold: 50000000, merge: true, rate: 1 };
     else if (target <= 10) c = { dia: 500 + 100 * (target - 6), gold: 50000000 + 10000000 * (target - 6), merge: true, rate: 1 };
@@ -475,9 +475,9 @@
       c.need = 1; c.matNeed = 3; c.matLv = target === 10 ? 5 : 1; c.rate = [0.8, 0.7, 0.6, 0.5, 1][target - 6];
     }
     return c;
-  }
-  var crystals = function () { var p = P(); return p ? (p.inv || []).reduce(function (s, i) { return s + (i && i.id === CRYSTAL && !i.lock ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }, 0) : 0; };
-  function takeCrystals(k) {   // 回傳還原函式；不夠回 null
+  }finally{__P.x(__pi)}}
+  var crystals = function () {var __pi=__P.e(5397);try{ var p = P(); return p ? (p.inv || []).reduce(function (s, i) {var __pi=__P.e(5396);try{ return s + (i && i.id === CRYSTAL && !i.lock ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  function takeCrystals(k) {var __pi=__P.e(5399);try{   // 回傳還原函式；不夠回 null
     var p = P(); if (crystals() < k) return null;
     var snap = p.inv.slice(), cnts = p.inv.map(function (x) { return x && x.cnt; });
     for (var i = p.inv.length - 1; i >= 0 && k > 0; i--) {
@@ -485,114 +485,114 @@
       var c = Math.max(1, Math.floor(Number(it.cnt) || 1)), use = Math.min(c, k);
       k -= use; if (c - use <= 0) p.inv.splice(i, 1); else it.cnt = c - use;
     }
-    return function () { p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); };
-  }
-  function donorsFor(base) {
+    return function () {var __pi=__P.e(5398);try{ p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}}
+  function donorsFor(base) {var __pi=__P.e(5401);try{
     var ck = catOf(base), b = DB.items[base];
-    return Object.keys(DB.items).filter(function (id) {
+    return Object.keys(DB.items).filter(function (id) {var __pi=__P.e(5400);try{
       var d = DB.items[id];
       return id !== base && !!d && isRelic(d) && !d.dimRelic && d.dimDragon == null && d.type === b.type && catOf(id) === ck;   // 次元遺物不當詞綴來源（Ping 11-18 18:24）   // 同部位所有遺物都可能抽到（沒有特效的 → 四屬性抗性 +3）
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // ── 背包資料 ──
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var attrTier = function (it) { try { var a = (typeof getAttrAffix === 'function') ? getAttrAffix(it.attr) : null; return a ? a.tier : (it.attr ? 1 : 0); } catch (e) { return it.attr ? 1 : 0; } };
-  var affixScore = function (it) {
+  var P = function () {var __pi=__P.e(5402);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var attrTier = function (it) {var __pi=__P.e(5403);try{ try { var a = (typeof getAttrAffix === 'function') ? getAttrAffix(it.attr) : null; return a ? a.tier : (it.attr ? 1 : 0); } catch (e) { return it.attr ? 1 : 0; } }finally{__P.x(__pi)}};
+  var affixScore = function (it) {var __pi=__P.e(5404);try{
     return (it.bless ? 1 + (Number(it.blessLv) || 1) : 0) + (it.anc ? 1 : 0) + attrTier(it) + (it.attrMagic ? 1 + (Number(it.attrMagicStar) || 1) : 0)
       + (it.will ? 2 : 0) + (it.dmark ? 1 + (Number(it.dmarkStar) || 0) : 0) + (it.dscar ? 1 + (Number(it.dscarStar) || 0) : 0) + (it.tree ? 1 : 0) + (it.dres ? 1 : 0);
-  };
+  }finally{__P.x(__pi)}};
   // 合成／強化／昇華／進化時，做出來的那件要繼承本體「身上所有的詞綴」（玩家 2026-10-27：屬性階與星數、至高的祝福、
   //   不屈者意志、龍的印記／傷痕與星數、神樹者的讚禮、闇龍的抵抗者…）。不列舉欄位，除了身分與堆疊欄位以外整包照抄，
   //   之後再加新詞綴也不會漏。
   var NO_COPY = { id: 1, uid: 1, cnt: 1, lock: 1, junk: 1, _rpEq: 1 };
-  var copyAff = function (it) { var o = {}; for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k) && !NO_COPY[k]) o[k] = it[k]; return o; };
+  var copyAff = function (it) {var __pi=__P.e(5405);try{ var o = {}; for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k) && !NO_COPY[k]) o[k] = it[k]; return o; }finally{__P.x(__pi)}};
   // 同款、指定強化值、沒昇華的那一組（加料制的材料）
-  function matGroup(g, lv) { return groups(true).filter(function (x) { return x.base === g.base && x.n === lv && x.asc == null && x.key !== g.key; }).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null; }
-  var keyOf = function (it) {
+  function matGroup(g, lv) {var __pi=__P.e(5407);try{ return groups(true).filter(function (x) {var __pi=__P.e(5406);try{ return x.base === g.base && x.n === lv && x.asc == null && x.key !== g.key; }finally{__P.x(__pi)}}).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null; }finally{__P.x(__pi)}}
+  var keyOf = function (it) {var __pi=__P.e(5408);try{
     var base = baseOf(it.id), n = levelOf(it.id), asc = ascOf(it.id), evo = evoOf(it.id);
     return base + '|' + n + '|' + (fxOf(it.id) || '') + '|' + (asc != null ? asc : '') + '|' + (evo != null ? evo : '') + '|' + (fx3Of(it.id) || '') + (/~u\d\d$/.test(it.id) ? '|' + it.id.slice(-2) : '');
-  };
+  }finally{__P.x(__pi)}};
   // 身上裝備中、沒有鎖定的遺物（玩家 2026-10-27：裝備在身上的也要能直接強化，而且排前面）
   // 穿在身上的遺物：你自己、傭兵、寵物（寵物武器、盔甲）都算（Ping 11-15：傭兵身上的箭筒、寵物裝備原本找不到）
   //   h＝那件裝備所在的欄位物件（p.eq／傭兵.eq／寵物.eq），k＝欄位名稱；pet＝寵物本身（改完要寫回寵物名冊）
-  var petList = function () { try { var r = (0, eval)('typeof _petRoster !== "undefined" ? _petRoster : null'); return Array.isArray(r) ? r : []; } catch (e) { return []; } };
-  var eqRelics = function (p) {
+  var petList = function () {var __pi=__P.e(5409);try{ try { var r = (0, eval)('typeof _petRoster !== "undefined" ? _petRoster : null'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var eqRelics = function (p) {var __pi=__P.e(5413);try{
     var out = [];
-    var scan = function (eq, who, pet) {
-      Object.keys(eq || {}).forEach(function (k) { var it = eq[k]; if (it && !it.lock && it.id && KIND_OK(DB.items[baseOf(it.id)])) out.push({ slot: who + k, it: it, h: eq, k: k, pet: pet || null }); });
-    };
+    var scan = function (eq, who, pet) {var __pi=__P.e(5411);try{
+      Object.keys(eq || {}).forEach(function (k) {var __pi=__P.e(5410);try{ var it = eq[k]; if (it && !it.lock && it.id && KIND_OK(DB.items[baseOf(it.id)])) out.push({ slot: who + k, it: it, h: eq, k: k, pet: pet || null }); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}};
     if (!p) return out;
     scan(p.eq, '');
     // 11-23 20:18 Ping：傭兵身上的裝備不再列進來（要強化傭兵的遺物，切換到那位傭兵的角色再來）
-    petList().forEach(function (pt, i) { if (pt && pt.eq) scan(pt.eq, 'pet' + i + ':', pt); });
+    petList().forEach(function (pt, i) {var __pi=__P.e(5412);try{ if (pt && pt.eq) scan(pt.eq, 'pet' + i + ':', pt); }finally{__P.x(__pi)}});
     return out;
-  };
+  }finally{__P.x(__pi)}};
   // 一組遺物最多動到「一個人」身上的：你自己穿的全算（例如兩手同款戒指）；你沒穿才算一件傭兵或寵物身上的（同款穿在好幾隻寵物身上時，只拿第一隻的來合，其他的不動）
   var withDepth = 0;   // 合成進行中：身上那件已經暫時放回背包，其他人身上的不再算進來（不然數量對不上）
-  var usableEq = function (p) {
+  var usableEq = function (p) {var __pi=__P.e(5416);try{
     var all = eqRelics(p), own = {}, other = {};
     if (withDepth > 0) return all.filter(function (e) { return e.h === p.eq; });
-    all.forEach(function (e) { if (e.h === p.eq) own[keyOf(e.it)] = 1; });
-    return all.filter(function (e) {
+    all.forEach(function (e) {var __pi=__P.e(5414);try{ if (e.h === p.eq) own[keyOf(e.it)] = 1; }finally{__P.x(__pi)}});
+    return all.filter(function (e) {var __pi=__P.e(5415);try{
       if (e.h === p.eq) return true;
       var k = keyOf(e.it); if (own[k] || other[k]) return false;
       other[k] = 1; return true;
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // 清單排序（玩家 2026-10-27）：裝備在身上的 → 強化過的（+1 以上、昇華支配、至高的支配）→ 其他；同一層再照昇華、強化值、名稱
-  function groups(invOnly) {
+  function groups(invOnly) {var __pi=__P.e(5421);try{
     var p = P(); if (!p) return [];
     var map = {};
-    var add = function (it, slot) {
+    var add = function (it, slot) {var __pi=__P.e(5417);try{
       var base = baseOf(it.id), d = DB.items[base];
       if (!KIND_OK(d)) return;
       var key = keyOf(it);
       var g = map[key] || (map[key] = { key: key, base: base, n: levelOf(it.id), fx: fxOf(it.id), asc: ascOf(it.id), evo: evoOf(it.id), fx3: fx3Of(it.id), cnt: 0, stacks: [], eqSlots: [] });
       g.cnt += slot ? 1 : Math.max(1, Math.floor(Number(it.cnt) || 1));
       if (slot) g.eqSlots.push(slot); else g.stacks.push(it);
-    };
-    (p.inv || []).forEach(function (it) { if (it && !it.lock && it.id) add(it, null); });
+    }finally{__P.x(__pi)}};
+    (p.inv || []).forEach(function (it) {var __pi=__P.e(5418);try{ if (it && !it.lock && it.id) add(it, null); }finally{__P.x(__pi)}});
     if (!invOnly) usableEq(p).forEach(function (e) { add(e.it, e.slot); });
-    var tier = function (g) { return (g.eqSlots.length ? 2 : 0) + ((g.n > 0 || g.asc != null || g.evo != null) ? 1 : 0); };
+    var tier = function (g) {var __pi=__P.e(5419);try{ return (g.eqSlots.length ? 2 : 0) + ((g.n > 0 || g.asc != null || g.evo != null) ? 1 : 0); }finally{__P.x(__pi)}};
     return Object.keys(map).map(function (k) { return map[k]; })
-      .sort(function (a, b) { return (tier(b) - tier(a)) || ((b.asc != null ? b.asc + 1 : 0) - (a.asc != null ? a.asc + 1 : 0)) || (b.n - a.n) || ((DB.items[a.base].n || '') < (DB.items[b.base].n || '') ? -1 : 1); });
-  }
+      .sort(function (a, b) {var __pi=__P.e(5420);try{ return (tier(b) - tier(a)) || ((b.asc != null ? b.asc + 1 : 0) - (a.asc != null ? a.asc + 1 : 0)) || (b.n - a.n) || ((DB.items[a.base].n || '') < (DB.items[b.base].n || '') ? -1 : 1); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 對「含身上裝備」的那一組動手前，先把那幾件暫時放回背包；做完再穿回去（被合成掉的部位改穿新做出來的那件）
-  function withEq(fn) {
-    return function (key) {
+  function withEq(fn) {var __pi=__P.e(5425);try{
+    return function (key) {var __pi=__P.e(5424);try{
       var p = P(); if (!p || !p.eq || !p.inv) return fn.apply(this, arguments);
       var moved = usableEq(p).filter(function (e) { return keyOf(e.it) === key; });
       if (!moved.length) return fn.apply(this, arguments);
-      moved.forEach(function (e) { e.h[e.k] = null; e.it._rpEq = 1; p.inv.push(e.it); });
+      moved.forEach(function (e) {var __pi=__P.e(5422);try{ e.h[e.k] = null; e.it._rpEq = 1; p.inv.push(e.it); }finally{__P.x(__pi)}});
       var r;
       withDepth++;
       try { r = fn.apply(this, arguments); }
       finally {
         withDepth--;
         var newer = (r && r.ok && r.id) ? p.inv.filter(function (x) { return x && x.id === r.id; }) : [];
-        moved.forEach(function (e) {
+        moved.forEach(function (e) {var __pi=__P.e(5423);try{
           delete e.it._rpEq;
           var i = p.inv.indexOf(e.it);
           if (i >= 0) { p.inv.splice(i, 1); e.h[e.k] = e.it; }
           else { var nx = newer.pop(); if (nx) { p.inv.splice(p.inv.indexOf(nx), 1); e.h[e.k] = nx; } }
           if (e.pet) { try { e.pet.eqV = (typeof _petNowStamp === 'function') ? _petNowStamp() : Date.now(); } catch (x) {} }
-        });
+        }finally{__P.x(__pi)}});
         if (moved.some(function (e) { return e.pet; })) { try { if (typeof petMarkDirty === 'function') petMarkDirty(); if (typeof petRosterSave === 'function') petRosterSave(); } catch (x) {} }
         try { if (typeof recomputeStats === 'function') recomputeStats(); } catch (e) {}
         if (r && r.ok) { try { saveGame(); } catch (e) {} }
         try { if (typeof renderTabs === 'function') renderTabs(true); if (typeof updateUI === 'function') updateUI(); } catch (e) {}
       }
       return r;
-    };
-  }
-  var diamonds = function () { try { return Math.max(0, Math.floor(Number(window.pandoraGetSharedDiamonds()) || 0)); } catch (e) { return 0; } };
-  var gold = function () { var p = P(); return p ? Math.max(0, Math.floor(Number(p.gold) || 0)) : 0; };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}}
+  var diamonds = function () {var __pi=__P.e(5426);try{ try { return Math.max(0, Math.floor(Number(window.pandoraGetSharedDiamonds()) || 0)); } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var gold = function () {var __pi=__P.e(5427);try{ var p = P(); return p ? Math.max(0, Math.floor(Number(p.gold) || 0)) : 0; }finally{__P.x(__pi)}};
 
   // 從某組拿走 k 件，回傳拿到的件（附詞綴）與還原函式
-  function take(g, k) {
+  function take(g, k) {var __pi=__P.e(5430);try{
     var p = P(), got = [], snap = p.inv.slice(), cnts = p.inv.map(function (x) { return x && x.cnt; });
-    var stacks = g.stacks.slice().sort(function (a, b) { return ((b._rpEq ? 1 : 0) - (a._rpEq ? 1 : 0)) || (affixScore(b) - affixScore(a)); });   // 身上那件先用（做出來的穿回去）
+    var stacks = g.stacks.slice().sort(function (a, b) {var __pi=__P.e(5428);try{ return ((b._rpEq ? 1 : 0) - (a._rpEq ? 1 : 0)) || (affixScore(b) - affixScore(a)); }finally{__P.x(__pi)}});   // 身上那件先用（做出來的穿回去）
     for (var i = 0; i < stacks.length && got.length < k; i++) {
       var it = stacks[i];
       while (got.length < k && Math.max(1, Math.floor(Number(it.cnt) || 1)) > 0 && p.inv.indexOf(it) >= 0) {
@@ -601,9 +601,9 @@
         if (c <= 0) { p.inv.splice(p.inv.indexOf(it), 1); break; } else it.cnt = c;
       }
     }
-    return { got: got, restore: function () { p.inv = snap; snap.forEach(function (x, i) { if (x) x.cnt = cnts[i]; }); } };
-  }
-  function pushResult(id, aff) {
+    return { got: got, restore: function () {var __pi=__P.e(5429);try{ p.inv = snap; snap.forEach(function (x, i) { if (x) x.cnt = cnts[i]; }); }finally{__P.x(__pi)}} };
+  }finally{__P.x(__pi)}}
+  function pushResult(id, aff) {var __pi=__P.e(5431);try{
     var p = P();
     var it = { cnt: 1, en: 0, bless: false, anc: false, attr: false, seteff: false };
     for (var k in (aff || {})) if (!NO_COPY[k]) it[k] = aff[k];
@@ -611,20 +611,20 @@
     it.id = id; it.uid = (typeof uid === 'function' ? uid() : String(Math.random()).slice(2)); it.cnt = 1; it.lock = false; it.junk = false;
     p.inv.push(it);
     try { if (window.__afkAcStamp) window.__afkAcStamp(it); } catch (e) {}   // 正規合成做出來的 S 級：蓋正當來源印記（本體已經有印記就沿用，重抽、強化不再重算時數）
-  }
-  var saveOk = function () { try { return typeof saveGame === 'function' && saveGame() === true; } catch (e) { return false; } };
+  }finally{__P.x(__pi)}}
+  var saveOk = function () {var __pi=__P.e(5432);try{ try { return typeof saveGame === 'function' && saveGame() === true; } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 11-23 21:10 Ping：飾品 +6～+10 的第二件不用同一個第二詞綴——同款同強化值、沒昇華的任一件都行；做出來的照本體（選的那件）的詞綴
   //   本體那一組只有 1 件時，改成「本體＋1 件同款同強化值的別組」，失敗時兩件都還在（照原本飾品規則）
-  var pairFix = function (g, c) {
+  var pairFix = function (g, c) {var __pi=__P.e(5433);try{
     if (!c || !c.pairAny || !g || g.cnt >= c.need) return c;
     var o = {}; for (var k in c) o[k] = c[k];
     o.need = 1; o.matNeed = 1; o.matLv = g.n; o.keepMat = true; return o;
-  };
-  var adjustDia = function (delta) { try { var r = window.pandoraAdjustSharedDiamonds(delta) || {}; return r.ok ? { ok: true } : { ok: false, error: r.error || '龍之鑽石不足。' }; } catch (e) { return { ok: false, error: '龍之鑽石系統未就緒。' }; } };
+  }finally{__P.x(__pi)}};
+  var adjustDia = function (delta) {var __pi=__P.e(5434);try{ try { var r = window.pandoraAdjustSharedDiamonds(delta) || {}; return r.ok ? { ok: true } : { ok: false, error: r.error || '龍之鑽石不足。' }; } catch (e) { return { ok: false, error: '龍之鑽石系統未就緒。' }; } }finally{__P.x(__pi)}};
 
   // 執行一次合成／強化；回傳 { ok, success, msg }
   var quiet = 0;   // >0：一鍵／自動合成進行中——每一步不寫日誌、不重畫、不存檔（整批結束統一處理）
-  function upgrade(key) {
+  function upgrade(key) {var __pi=__P.e(5436);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -662,7 +662,7 @@
     if (success) {
       tk = take(g, c.need);
       if (tk.got.length < c.need) { tk.restore(); if (restoreMats) restoreMats(); if (undoCrystal) undoCrystal(); p.gold = gold0; adjustDia(c.dia); return { ok: false, msg: '背包資料變動，什麼都沒有改變。' }; }
-      var best = tk.got.sort(function (a, b) { return affixScore(b) - affixScore(a); })[0];
+      var best = tk.got.sort(function (a, b) {var __pi=__P.e(5435);try{ return affixScore(b) - affixScore(a); }finally{__P.x(__pi)}})[0];
       pushResult(newId, best);
       remember(newId);
     }
@@ -687,7 +687,7 @@
       : '火花熄滅，' + nm + ' 仍停在 +' + g.n + '。（遺物安然無損）' + (!c.merge ? '下一次衝 +' + target + ' 的成功率 ' + Math.round(costOf(target, g.base).rate * 100) + '%。' : '');
     if (!quiet) { try { logSys('<span class="' + (success ? 'text-amber-300 font-bold' : 'text-slate-300') + '">' + msg + '</span>'); } catch (e) {} }
     return { ok: true, success: success, msg: msg, id: success ? newId : null, dia: c.dia, gold: c.gold, crystal: c.crystal || 0 };
-  }
+  }finally{__P.x(__pi)}}
 
 
   // ── 昇華支配（+15 之後；飾品為 +10 之後，保留舊 +5 昇華物品）──────
@@ -699,14 +699,14 @@
   var CONTEMPT = ['afk_contempt_earth', 'afk_contempt_water', 'afk_contempt_wind', 'afk_contempt_fire'];
   var DRAGON_ARMORS = ['古代地龍鱗盔甲', '古代水龍鱗盔甲', '古代火龍鱗盔甲', '古代風龍鱗盔甲'];
   var mingNames = null;
-  function mingSet() {
+  function mingSet() {var __pi=__P.e(5438);try{
     if (mingNames) return mingNames;
     var seen = {};
-    Object.keys(DB.items).forEach(function (id) { var d = DB.items[id]; if (d && /^真．冥皇/.test(d.n || '') && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && !d.relic) seen[d.n] = 1; });
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(5437);try{ var d = DB.items[id]; if (d && /^真．冥皇/.test(d.n || '') && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && !d.relic) seen[d.n] = 1; }finally{__P.x(__pi)}});
     mingNames = Object.keys(seen);
     return mingNames;
-  }
-  function ascCost(A) {
+  }finally{__P.x(__pi)}}
+  function ascCost(A) {var __pi=__P.e(5439);try{
     var c = { dia: 0, items: {}, equip: [], rate: 1 };
     if (A === 0) {
       c.dia = 100000;
@@ -721,12 +721,12 @@
       c.items = { afk_dark_stardust: 50, afk_abyss_key: 1 };
     }
     return c;
-  }
+  }finally{__P.x(__pi)}}
   var DUST = 'afk_dream_dust';
-  var invCnt = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (s2, i) { return s2 + (i && i.id === id && !i.lock ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }, 0) : 0; };
-  var nameCnt = function (nm) { var p = P(); return p ? (p.inv || []).filter(function (i) { return i && !i.lock && DB.items[i.id] && DB.items[i.id].n === nm; }).length : 0; };
-  function snapInv() { var p = P(), snap = p.inv.slice(), cnts = p.inv.map(function (x) { return x && x.cnt; }); return function () { p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); }; }
-  function takeId(id, k) {
+  var invCnt = function (id) {var __pi=__P.e(5441);try{ var p = P(); return p ? (p.inv || []).reduce(function (s2, i) {var __pi=__P.e(5440);try{ return s2 + (i && i.id === id && !i.lock ? Math.max(1, Math.floor(Number(i.cnt) || 1)) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var nameCnt = function (nm) {var __pi=__P.e(5443);try{ var p = P(); return p ? (p.inv || []).filter(function (i) {var __pi=__P.e(5442);try{ return i && !i.lock && DB.items[i.id] && DB.items[i.id].n === nm; }finally{__P.x(__pi)}}).length : 0; }finally{__P.x(__pi)}};
+  function snapInv() {var __pi=__P.e(5445);try{ var p = P(), snap = p.inv.slice(), cnts = p.inv.map(function (x) { return x && x.cnt; }); return function () {var __pi=__P.e(5444);try{ p.inv = snap; snap.forEach(function (x, j) { if (x) x.cnt = cnts[j]; }); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}}
+  function takeId(id, k) {var __pi=__P.e(5446);try{
     var p = P();
     for (var i = p.inv.length - 1; i >= 0 && k > 0; i--) {
       var it = p.inv[i]; if (!it || it.id !== id || it.lock) continue;
@@ -734,27 +734,27 @@
       k -= use; if (c2 - use <= 0) p.inv.splice(i, 1); else it.cnt = c2 - use;
     }
     return k <= 0;
-  }
-  function takeName(nm) {   // 同名裝備拿走 1 件：先拿沒詞綴、強化值低的
+  }finally{__P.x(__pi)}}
+  function takeName(nm) {var __pi=__P.e(5449);try{   // 同名裝備拿走 1 件：先拿沒詞綴、強化值低的
     var p = P();
-    var cand = p.inv.filter(function (i) { return i && !i.lock && DB.items[i.id] && DB.items[i.id].n === nm; })
-      .sort(function (a, b) { return (affixScore(a) - affixScore(b)) || ((Number(a.en) || 0) - (Number(b.en) || 0)); });
+    var cand = p.inv.filter(function (i) {var __pi=__P.e(5447);try{ return i && !i.lock && DB.items[i.id] && DB.items[i.id].n === nm; }finally{__P.x(__pi)}})
+      .sort(function (a, b) {var __pi=__P.e(5448);try{ return (affixScore(a) - affixScore(b)) || ((Number(a.en) || 0) - (Number(b.en) || 0)); }finally{__P.x(__pi)}});
     if (!cand.length) return false;
     var it = cand[0], c2 = Math.max(1, Math.floor(Number(it.cnt) || 1));
     if (c2 > 1) it.cnt = c2 - 1; else p.inv.splice(p.inv.indexOf(it), 1);
     return true;
-  }
-  function ascMissing(c) {
+  }finally{__P.x(__pi)}}
+  function ascMissing(c) {var __pi=__P.e(5452);try{
     var miss = [];
     if (c.dia && diamonds() < c.dia) miss.push('龍之鑽石 ' + diamonds().toLocaleString() + '/' + c.dia.toLocaleString());
-    Object.keys(c.items).forEach(function (id) { var h = invCnt(id); if (h < c.items[id]) miss.push(((DB.items[id] || {}).n || id) + ' ' + h + '/' + c.items[id]); });
-    c.equip.forEach(function (nm) { if (nameCnt(nm) < 1) miss.push(nm + '（背包沒有）'); });
+    Object.keys(c.items).forEach(function (id) {var __pi=__P.e(5450);try{ var h = invCnt(id); if (h < c.items[id]) miss.push(((DB.items[id] || {}).n || id) + ' ' + h + '/' + c.items[id]); }finally{__P.x(__pi)}});
+    c.equip.forEach(function (nm) {var __pi=__P.e(5451);try{ if (nameCnt(nm) < 1) miss.push(nm + '（背包沒有）'); }finally{__P.x(__pi)}});
     return miss;
-  }
+  }finally{__P.x(__pi)}}
   var dustUse = 0, stoneUse = false;
   var STONE = { wpn: 'afk_asc_stone_wpn', arm: 'afk_asc_stone_arm', acc: 'afk_asc_stone_acc' };
-  var stoneOf = function (base) { var d = DB.items[base]; return d ? STONE[d.type] : null; };
-  function ascend(key, dust, useStone) {
+  var stoneOf = function (base) {var __pi=__P.e(5453);try{ var d = DB.items[base]; return d ? STONE[d.type] : null; }finally{__P.x(__pi)}};
+  function ascend(key, dust, useStone) {var __pi=__P.e(5454);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -798,9 +798,9 @@
                       : '黑光退散，' + nm + ' 拒絕了支配；材料已化為灰燼。（成功率 ' + Math.round(rate * 100) + '%）';
     try { logSys('<span class="' + (success ? 'text-fuchsia-300 font-bold' : 'text-slate-300') + '">' + msg + '</span>'); } catch (e) {}
     return { ok: true, success: success, msg: msg, rate: rate, id: success ? newId : null };
-  }
+  }finally{__P.x(__pi)}}
   // 至暗星塵：地獄精華 20 個合成 1 個，成功率 70%
-  function craftStardust(times) {
+  function craftStardust(times) {var __pi=__P.e(5455);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     times = Math.max(1, Math.floor(Number(times) || 1));
@@ -815,24 +815,24 @@
     var msg = '哈瑪大師熔煉了 ' + (20 * times) + ' 個地獄精華：成功 ' + ok + ' 次、失敗 ' + (times - ok) + ' 次，獲得至暗星塵 × ' + ok + '。';
     try { logSys('<span class="text-violet-300">' + msg + '</span>'); } catch (e) {}
     return { ok: true, made: ok, tries: times, msg: msg };
-  }
+  }finally{__P.x(__pi)}}
 
 
   // ── 至高的支配：昇華支配 +5 進化（材料＝六種時空材料各 1，100% 成功）──
   var TS_MATS = ['afk_ts_contempt_earth', 'afk_ts_contempt_water', 'afk_ts_contempt_wind', 'afk_ts_contempt_fire', 'afk_ts_dark_stardust', 'afk_ts_dream_dust'];
   var EVO_MAX_EQUIP = 6;
-  var equippedEvo = function (who) {
+  var equippedEvo = function (who) {var __pi=__P.e(5457);try{
     if (!enabled()) return [];
     var out = []; var eq = (who || P() || {}).eq || {};
-    Object.keys(eq).forEach(function (k) { var e = eq[k]; var d = e && DB.items[e.id]; if (d && d.relicEvo != null) out.push(d.relicEvo); });
+    Object.keys(eq).forEach(function (k) {var __pi=__P.e(5456);try{ var e = eq[k]; var d = e && DB.items[e.id]; if (d && d.relicEvo != null) out.push(d.relicEvo); }finally{__P.x(__pi)}});
     return out;
-  };
+  }finally{__P.x(__pi)}};
   // 武器進化：抽一個第三詞綴（同 10/25 第三詞綴規則：隨機另一件同部位遺物，避開第二詞綴）
-  var rollFx3Id = function (base, fx) {
+  var rollFx3Id = function (base, fx) {var __pi=__P.e(5458);try{
     var pool = donorsFor(base).filter(function (id) { return id !== fx && !/~/.test(id); });
     return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-  };
-  function evolve(key) {
+  }finally{__P.x(__pi)}};
+  function evolve(key) {var __pi=__P.e(5461);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -841,14 +841,14 @@
     if (g.asc !== 5 || g.evo != null) return { ok: false, msg: '只有「+5 昇華支配」才能進化。' };
     if (typeof window.__afkRelicNoUp === 'function' && window.__afkRelicNoUp(makeId(g.base, g.n, g.fx, g.asc))) return { ok: false, msg: '這件遺物無法進化。' };
     var miss = TS_MATS.filter(function (id) { return invCnt(id) < 1; });
-    if (miss.length) return { ok: false, msg: '材料不足：' + miss.map(function (id) { return (DB.items[id] || {}).n || id; }).join('、') };
+    if (miss.length) return { ok: false, msg: '材料不足：' + miss.map(function (id) {var __pi=__P.e(5459);try{ return (DB.items[id] || {}).n || id; }finally{__P.x(__pi)}}).join('、') };
     var bd = DB.items[g.base], evo;
     var fx3w = null;
     if (bd && bd.type === 'wpn') { evo = EVO_WPN_NONE; fx3w = rollFx3Id(g.base, g.fx); }   // 武器：沒有特效，直接附第三詞綴
     else if (bd && bd.set === 'priest') evo = 9;   // 遺物・司祭苦行套裝：直接擁有全部八種
     else {
       var have = {}; equippedEvo(p).forEach(function (e) { have[e] = 1; });
-      (p.inv || []).forEach(function (it) { var d = it && DB.items[it.id]; if (d && d.relicEvo != null) have[d.relicEvo] = 1; });
+      (p.inv || []).forEach(function (it) {var __pi=__P.e(5460);try{ var d = it && DB.items[it.id]; if (d && d.relicEvo != null) have[d.relicEvo] = 1; }finally{__P.x(__pi)}});
       var all8 = [1, 2, 3, 4, 5, 6, 7, 8];
       var pool = all8.filter(function (e) { return !have[e]; });
       if (!pool.length) pool = all8;
@@ -868,19 +868,19 @@
     // 11-19 23:39 Ping：武器成為至高的支配時，用劇情提醒會被席琳封印、要去席琳神殿解開
     if (bd && bd.type === 'wpn') try { logSys('<span class="text-sky-300">天空裂開一道細縫，有道目光嫉妒地落在' + esc(bd.n) + '上……冰冷的水之鎖從冥界垂下，席琳的封印纏上了它——它現在是「至高支配・封」。帶它去席琳神殿找「次元的鍛造師」，才能解開封印。</span>'); } catch (e) {}
     return { ok: true, id: newId, evo: evo, msg: msg };
-  }
+  }finally{__P.x(__pi)}}
   // 特效套用（核心補丁 24 的兩個掛點＋重算後）
-  var evoSet = function (p) {
+  var evoSet = function (p) {var __pi=__P.e(5464);try{
     var s2 = {}, eqv = (p || P() || {}).eq || {};
     // 11-18：做成次元遺物（第二版，it.dimV）的那件，「至高的支配」的套裝特效換成次元遺物 → 不算
-    Object.keys(eqv).map(function (k) { var e = eqv[k], d = e && DB.items[e.id]; return d && d.relicEvo != null && !e.dimV && enabled() ? d.relicEvo : null; }).filter(function (e) { return e != null; }).forEach(function (e) { if (e === 9) [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (x) { s2[x] = 1; }); else s2[e] = 1; });
+    Object.keys(eqv).map(function (k) {var __pi=__P.e(5462);try{ var e = eqv[k], d = e && DB.items[e.id]; return d && d.relicEvo != null && !e.dimV && enabled() ? d.relicEvo : null; }finally{__P.x(__pi)}}).filter(function (e) { return e != null; }).forEach(function (e) {var __pi=__P.e(5463);try{ if (e === 9) [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (x) { s2[x] = 1; }); else s2[e] = 1; }finally{__P.x(__pi)}});
     return s2;
-  };
+  }finally{__P.x(__pi)}};
   // 克特／死亡騎士／惡魔套裝會強制套裝變身；身上已是變身卡（神話以上）的型態時不蓋掉它，只給套裝本身的數值（玩家 2026-10-24 模擬發現）
-  var hiForm = function (p) {
+  var hiForm = function (p) {var __pi=__P.e(5465);try{
     try { var A = window.AFK_CARD_ASCENSION; if (!A || !p) return false; var keep = p._setPoly; p._setPoly = null; try { return !!A.active(p); } finally { p._setPoly = keep; } } catch (e) { return false; }
-  };
-  window.__afkSetBoost = function (p, setCheck) {
+  }finally{__P.x(__pi)}};
+  window.__afkSetBoost = function (p, setCheck) {var __pi=__P.e(5466);try{
     var e = evoSet(p), keepForm = (e[1] || e[2] || e[3]) && hiForm(p);
     p._afkEvoFlat = null;
     if (keepForm) {
@@ -896,44 +896,44 @@
     }
     if (e[4]) setCheck.kinglord = Math.max(setCheck.kinglord || 0, 4);
     if (e[5]) setCheck.emperor = Math.max(setCheck.emperor || 0, 5);
-  };
-  window.__afkAttrBoost = function (p, d) {
+  }finally{__P.x(__pi)}};
+  window.__afkAttrBoost = function (p, d) {var __pi=__P.e(5467);try{
     if (!evoSet(p)[6]) return;
     ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(function (f) { d[f] = (Number(d[f]) || 0) + 30; });
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.recomputeStats === 'function') {
     var oRecomp = window.recomputeStats;
-    window.recomputeStats = function () {
+    window.recomputeStats = function () {var __pi=__P.e(5470);try{
       var r = oRecomp.apply(this, arguments);
       try {
         var p = P(), e = p && evoSet(p);
         if (p && !p._afkImmortalSeen && equippedEvo(p).length >= EVO_MAX_EQUIP) p._afkImmortalSeen = true;   // 湊滿 6 件 → 開放防具第三詞綴
         if (p && p.d && p._afkEvoFlat) { p.d.ac = (Number(p.d.ac) || 0) + p._afkEvoFlat.ac; p.d.hpR = (Number(p.d.hpR) || 0) + p._afkEvoFlat.hpR; }
         if (e && p.d) {
-          if (e[7]) { ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'magicDmg', 'magicHit', 'extraMp', 'resFire', 'resWater', 'resWind', 'resEarth', 'mr', 'er'].forEach(function (k) { p.d[k] = (Number(p.d[k]) || 0) + 50; }); p.d.ac = (Number(p.d.ac) || 0) - 50; }
-          if (e[8]) RES4.forEach(function (k) { p.d[k] = (Number(p.d[k]) || 0) + 100; });
+          if (e[7]) { ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'magicDmg', 'magicHit', 'extraMp', 'resFire', 'resWater', 'resWind', 'resEarth', 'mr', 'er'].forEach(function (k) {var __pi=__P.e(5468);try{ p.d[k] = (Number(p.d[k]) || 0) + 50; }finally{__P.x(__pi)}}); p.d.ac = (Number(p.d.ac) || 0) - 50; }
+          if (e[8]) RES4.forEach(function (k) {var __pi=__P.e(5469);try{ p.d[k] = (Number(p.d[k]) || 0) + 100; }finally{__P.x(__pi)}});
         }
       } catch (e2) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 最多同時裝備 6 件至高的支配
   if (typeof window.equipItem === 'function') {
     var oEquip = window.equipItem;
-    window.equipItem = function (item) {
+    window.equipItem = function (item) {var __pi=__P.e(5471);try{
       var d = item && DB.items[item.id];
       if (d && d.relicEvo != null && equippedEvo().length >= EVO_MAX_EQUIP) {
         try { logSys('<span class="text-amber-300">至高的支配最多同時裝備 ' + EVO_MAX_EQUIP + ' 件，請先卸下一件。</span>'); } catch (e) {}
         return;
       }
       return oEquip.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // 至暗支配：裝滿 6 件 → 席琳的永生（免疫死亡一次，冷卻 30 秒）
   var immortalAt = 0;
   if (typeof window.killPlayer === 'function') {
     var oKillP = window.killPlayer;
-    window.killPlayer = function () {
+    window.killPlayer = function () {var __pi=__P.e(5472);try{
       try {
         var t = (typeof state !== 'undefined' && state) ? state.ticks : 0;
         if (equippedEvo().length >= EVO_MAX_EQUIP && t >= immortalAt && !player.dead) {
@@ -945,11 +945,11 @@
         }
       } catch (e) {}
       return oKillP.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 滅魔蔑視水晶碎片 100 → 指定屬性水晶 1；昇華支配碎片 100 → 自選強化石 1；相消術卷軸 10 龍鑽 1 張
-  function exchange(kind, arg, times) {
+  function exchange(kind, arg, times) {var __pi=__P.e(5473);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -980,18 +980,18 @@
     var msg = '哈瑪大師用 ' + (per * times) + ' 個' + DB.items[from].n + '換成了 ' + nmTo + ' × ' + times + '。';
     try { logSys('<span class="text-fuchsia-300">' + msg + '</span>'); } catch (e) {}
     return { ok: true, msg: msg };
-  }
+  }finally{__P.x(__pi)}}
 
   // ── +15 以上遺物武器的屬性卷軸（象牙塔的碧恩；玩家 2026-10-29 晚從哈瑪大師搬過去；裝備在武器欄的那一把）────────────
   //   規則沿用碧恩：每張 7%、同屬性升階、第 5 階同屬性卷軸 1% 附加／重抽魔法；遺物免強化值門檻、原本有觸發特效的也能附加魔法。
   //   昇華支配的遺物魔法最高 5 星（一般 3 星）；5 星時轉換成新魔法（見 __afkAttr5）。
   var inHama = false;
-  function relicWpnForAttr() {
+  function relicWpnForAttr() {var __pi=__P.e(5474);try{
     var p = P(); var it = p && p.eq && p.eq.wpn; var d = it && DB.items[it.id];
     if (!d || !d.relicPlus || d.type !== 'wpn' || d.relicPlus < 15) return null;
     return it;
-  }
-  function hamaAttr(ele) {
+  }finally{__P.x(__pi)}}
+  function hamaAttr(ele) {var __pi=__P.e(5477);try{
     if (!enabled()) return disabled();
     var it = relicWpnForAttr(); if (!it) return { ok: false, msg: '請先在武器欄裝備 +15 以上的遺物武器。' };
     if (typeof doBianAttr !== 'function') return { ok: false, msg: '找不到屬性卷軸功能。' };
@@ -999,44 +999,44 @@
     // 3 星以上（只有昇華支配、至高的支配能到 4、5 星）：11-18 起改用洗的（washOne）
     try { var ca = getAttrAffix(it.attr), cm = getAttrMagicProc(it); if (ca && ca.ele === ele && ca.tier >= 5 && cm && cm.star >= 3) return cm.star >= starCap(it) ? { ok: false, msg: '屬性魔法已經是最高星數。' } : washOne(it, ele); } catch (e) {}
     var oRel = window.isRelic, oTrig = window.weaponHasBaseTriggeredSkill, oRender = window.renderBianAttr;
-    window.isRelic = function (x) { return x === d ? false : oRel.apply(this, arguments); };
-    window.weaponHasBaseTriggeredSkill = function (x) { return x === d ? false : oTrig.apply(this, arguments); };
+    window.isRelic = function (x) {var __pi=__P.e(5475);try{ return x === d ? false : oRel.apply(this, arguments); }finally{__P.x(__pi)}};
+    window.weaponHasBaseTriggeredSkill = function (x) {var __pi=__P.e(5476);try{ return x === d ? false : oTrig.apply(this, arguments); }finally{__P.x(__pi)}};
     window.renderBianAttr = function () {};
     inHama = true;
     try { doBianAttr('wpn', ele); } finally { inHama = false; window.isRelic = oRel; window.weaponHasBaseTriggeredSkill = oTrig; window.renderBianAttr = oRender; }
     return { ok: true };
-  }
+  }finally{__P.x(__pi)}}
   // ── 一鍵衝星（玩家 2026-10-27）：同屬性卷軸連續使用，先把屬性衝到第 5 階，再衝屬性魔法星數，到目標或卷軸用完就停 ──
   //   規則與碧恩／單張使用完全相同：每張獨立 7% 升一階；第 5 階後每張 1% 抽一種該屬性魔法，
   //   抽到同一種 +1 星、抽到別種變成那種的 1 星。星數上限：昇華支配、至高的支配 5 星；+15 沒昇華 3 星。
   //   一次跑完才重算能力、存檔一次（不會一張一張刷新畫面）。
-  var starCap = function (it) { var d = it && DB.items[it.id]; return d && d.relicAsc != null ? 5 : 3; };
+  var starCap = function (it) {var __pi=__P.e(5478);try{ var d = it && DB.items[it.id]; return d && d.relicAsc != null ? 5 : 3; }finally{__P.x(__pi)}};
   // 11-18（Ping 14:01）：3 星以上改用洗的——★3 每張 1%、★4 每張 0.5% 抽一種該屬性魔法：
   //   抽到同一種 +1 星；抽到別種＝失敗：★3 維持 3 星但魔法換成抽到的那種，★4 跌回 3 星、魔法不換（4 星起鎖住魔法）。5 星不能再洗。
   var WASH = { 3: 0.01, 4: 0.005 };
-  var washRoll = function (st, mg, pool) {   // 回傳 { star, mg, kind: 'up'|'change'|'fall'|null }
+  var washRoll = function (st, mg, pool) {var __pi=__P.e(5479);try{   // 回傳 { star, mg, kind: 'up'|'change'|'fall'|null }
     if (!(Math.random() < (WASH[st] || 0))) return { star: st, mg: mg, kind: null };
     var pk = pool[Math.floor(Math.random() * pool.length)].skId;
     if (pk === mg) return { star: st + 1, mg: mg, kind: 'up' };
     if (st === 3) return { star: 3, mg: pk, kind: 'change' };
     return { star: 3, mg: mg, kind: 'fall' };
-  };
-  function washOne(it, ele) {
+  }finally{__P.x(__pi)}};
+  function washOne(it, ele) {var __pi=__P.e(5481);try{
     var sc = ATTR_SCROLLS[ele], pool = ATTR_MAGIC_SKILLS[ele] || [], cm = getAttrMagicProc(it);
     if (!sc || !pool.length || !cm) return { ok: false, msg: '找不到屬性卷軸功能。' };
     if (cm.star >= starCap(it)) return { ok: false, msg: '屬性魔法已經是最高星數。' };
     if (!takeId(sc.id, 1)) return { ok: false, msg: '沒有' + sc.n + '。' };
-    var r = washRoll(cm.star, cm.skId, pool), nm = function (id) { return (DB.skills[id] && DB.skills[id].n) || id; };
+    var r = washRoll(cm.star, cm.skId, pool), nm = function (id) {var __pi=__P.e(5480);try{ return (DB.skills[id] && DB.skills[id].n) || id; }finally{__P.x(__pi)}};
     it.attrMagic = r.mg; it.attrMagicStar = r.star;
     try { if (typeof calcStats === 'function') calcStats(); } catch (e) {}
     saveOk();
     var msg = r.kind === 'up' ? nm(r.mg) + ' 升為 ' + '★'.repeat(r.star) + '！' : r.kind === 'change' ? '洗到別種：魔法換成 ★★★ ' + nm(r.mg) + '。' : r.kind === 'fall' ? '洗到別種：' + nm(r.mg) + ' 跌回 ★★★。' : '沒有反應（' + '★'.repeat(cm.star) + ' ' + nm(cm.skId) + ' 不變）。';
     try { logSys('<span class="' + (r.kind === 'up' ? 'text-yellow-300 font-bold' : r.kind ? 'text-amber-300' : 'text-slate-300') + '">碧恩用了 1 張' + esc(sc.n) + '：' + esc(msg) + '</span>'); } catch (e) {}
     return { ok: true, msg: msg };
-  }
+  }finally{__P.x(__pi)}}
   // 星數規則：1～3 星照碧恩抽（每張 1%，同一種 +1 星、別種從 1 星重來）；
   //   3 星以上（只有昇華支配、至高的支配能到 4、5 星）11-18 起改用洗的：見 WASH／washRoll（原本固定 3,000／5,000 張必定成功）
-  function autoAttr(target) {
+  function autoAttr(target) {var __pi=__P.e(5483);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -1073,7 +1073,7 @@
     try { if (typeof calcStats === 'function') calcStats(); } catch (e) {}
     saveOk();
     try { if (typeof renderTabs === 'function') renderTabs(true); if (typeof updateUI === 'function') updateUI(); } catch (e) {}
-    var skN = function (id) { return (DB.skills[id] && DB.skills[id].n) || id; };
+    var skN = function (id) {var __pi=__P.e(5482);try{ return (DB.skills[id] && DB.skills[id].n) || id; }finally{__P.x(__pi)}};
     var done = tier >= 5 && mg && star >= target;
     var msg = '碧恩一口氣用了 ' + used.toLocaleString() + ' 張' + sc.n + '：'
       + (tierUps ? '屬性第 ' + tier0 + ' 階 → 第 ' + tier + ' 階；' : '屬性第 ' + tier + ' 階；')
@@ -1083,8 +1083,8 @@
       + (done ? '。達成目標 ' + '★'.repeat(target) + '！' : '。卷軸用完了，目前 ' + '★'.repeat(star) + '。');
     try { logSys('<span class="' + (done ? 'text-yellow-300 font-bold' : 'text-slate-300') + '">' + esc(msg) + '</span>'); } catch (e) {}
     return { ok: true, done: done, used: used, tier: tier, magic: mg, star: star, msg: msg };
-  }
-  function askAutoAttr(target) {
+  }finally{__P.x(__pi)}}
+  function askAutoAttr(target) {var __pi=__P.e(5485);try{
     var it = relicWpnForAttr(), cur = it && typeof getAttrAffix === 'function' ? getAttrAffix(it.attr) : null;
     if (!it || !cur) { var r0 = autoAttr(target); if (!r0.ok) { try { logSys('<span class="text-red-400">' + esc(r0.msg) + '</span>'); } catch (e) {} } return refreshAttr(); }
     var sc = ATTR_SCROLLS[cur.ele], have = invCnt(sc.id);
@@ -1092,45 +1092,45 @@
       + (cur.tier < 5 ? '會先把屬性衝到第 5 階（每張 7%），' : '') + '1～3 星每張 1% 抽一種屬性魔法（抽到同一種 +1 星、抽到別種從 1 星重來）'
       + (target > 3 ? '；3 星以上改用洗的：★3 每張 1%、★4 每張 0.5% 抽一種，抽到同一種 +1 星；抽到別種時 ★3 會換魔法（維持 3 星）、★4 會跌回 3 星（魔法不換）' : '') + '。'
       + '\n到達目標或卷軸用完就停；最多用掉全部 ' + have.toLocaleString() + ' 張。';
-    var go = function () { var r = autoAttr(target); refreshAttr(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5484);try{ var r = autoAttr(target); refreshAttr(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '一鍵 ' + target + ' 星', message: msg, okText: '開始', cancelText: '取消', onOk: go });
     else if (confirm(msg)) go();
-  }
+  }finally{__P.x(__pi)}}
   var ATTR5 = {
     fire: { n: '爆炎流星雨', sk: ['sk_meteor'] },
     water: { n: '寒冬冰雪暴', sk: ['sk_fire_storm', 'sk_blizzard'] },
     wind: { n: '靈魂風暴', sk: ['sk_thunder_storm', 'sk_tornado'] },
     earth: { n: '陷陣岩崩', sk: ['sk_earthquake', 'sk_blaze'] }   // 遊戲裡沒有「炎爆術」，以烈炎術代替
   };
-  window.__afkAttr5 = function (target, inst, wpn, proc) {
+  window.__afkAttr5 = function (target, inst, wpn, proc) {var __pi=__P.e(5490);try{
     if (!enabled()) return;
     if (Math.random() * 100 >= 25) return;   // 5% × 5 星
     var cfg = ATTR5[proc.ele]; if (!cfg) return;
     try { logCombat('<span class="font-bold" style="color:#f0abfc;text-shadow:0 0 6px #a21caf">【' + cfg.n + '】</span>支配之力自遺物中奔湧而出。', 'player-special'); } catch (e) {}
     var prev = window.__afkSpellMult; window.__afkSpellMult = 1.5;
     try {
-      for (var k = 0; k < 3; k++) cfg.sk.forEach(function (skId) {
+      for (var k = 0; k < 3; k++) cfg.sk.forEach(function (skId) {var __pi=__P.e(5488);try{
         var sk = DB.skills[skId]; if (!sk) return;
-        var alive = mapState.mobs.filter(function (m) { return m && m.curHp > 0 && !m._dead; });
+        var alive = mapState.mobs.filter(function (m) {var __pi=__P.e(5486);try{ return m && m.curHp > 0 && !m._dead; }finally{__P.x(__pi)}});
         if (!alive.length) return;
         if (sk.target === 'all') procFreeMagicSkill(alive[0], skId, 0, false, wpn);
-        else alive.forEach(function (m) { procFreeMagicSkill(m, skId, 0, true, wpn); });
-      });
+        else alive.forEach(function (m) {var __pi=__P.e(5487);try{ procFreeMagicSkill(m, skId, 0, true, wpn); }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     } finally { window.__afkSpellMult = prev; }
     // 11-18（Ping）：5 星大招打到的敵人，該屬性易傷 +8%（5 秒；自成一類，跟其他來源合計仍受 50% 上限）
-    try { var H = window.LineageHybrid; if (H && H.addVuln) mapState.mobs.forEach(function (m) { if (m && m.curHp > 0 && !m._dead) H.addVuln(m, proc.ele, 'attr5', ATTR5_VULN); }); } catch (e) {}
-  };
+    try { var H = window.LineageHybrid; if (H && H.addVuln) mapState.mobs.forEach(function (m) {var __pi=__P.e(5489);try{ if (m && m.curHp > 0 && !m._dead) H.addVuln(m, proc.ele, 'attr5', ATTR5_VULN); }finally{__P.x(__pi)}}); } catch (e) {}
+  }finally{__P.x(__pi)}};
   var ATTR5_VULN = 0.08;
-  window.__afkAttr5Text = function (ele) {
+  window.__afkAttr5Text = function (ele) {var __pi=__P.e(5492);try{
     var c = ATTR5[ele]; if (!c) return '';
-    var nm = function (id) { return (DB.skills[id] && DB.skills[id].n) || id; };
+    var nm = function (id) {var __pi=__P.e(5491);try{ return (DB.skills[id] && DB.skills[id].n) || id; }finally{__P.x(__pi)}};
     return '★★★★★ 屬性附加魔法：攻擊時 25% 機率發動【' + c.n + '】（' + c.sk.map(nm).join('＋') + '連放 3 輪、傷害 ×1.5；打到的敵人' + ({ fire: '火', water: '水', wind: '風', earth: '地' })[ele] + '屬性易傷 +8%，5 秒）';
-  };
+  }finally{__P.x(__pi)}};
   // 物品說明：5 星那一行改成大招（原本還寫抽到的魔法與 5 倍機率，跟實際不符）
-  (function () {
-    var hook = function () {
+  (function () {var __pi=__P.e(5495);try{
+    var hook = function () {var __pi=__P.e(5494);try{
       var o = window.buildItemDescHTML; if (typeof o !== 'function' || o.__afkAttr5) return;
-      var f = function (it) {
+      var f = function (it) {var __pi=__P.e(5493);try{
         var r = o.apply(this, arguments);
         try {
           if (typeof r === 'string' && it && typeof it === 'object' && r.indexOf('★★★★★ 屬性附加魔法') >= 0) {
@@ -1139,41 +1139,41 @@
           }
         } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       f.__afkAttr5 = true; f.__afkDL = o.__afkDL; window.buildItemDescHTML = f;
       try { (0, eval)('buildItemDescHTML = window.buildItemDescHTML'); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     hook(); try { window.addEventListener('load', function () { setTimeout(hook, 2500); }); } catch (e) {}
-  })();
+  }finally{__P.x(__pi)}})();
 
   // ── 能力預覽 ──
-  function statLine(d, base) {
+  function statLine(d, base) {var __pi=__P.e(5499);try{
     var b = DB.items[base], out = b.type === 'wpn' ? ['小型／大型傷害 ' + d.dmgS + '／' + d.dmgL] : ['防禦 ' + (-(d.ac || 0)) + '、魔法防禦 ' + (d.mr || 0)];
-    ['er', 'dr', 'hpR', 'mpR'].forEach(function (f) { if ((d[f] || 0) !== (b[f] || 0)) out.push(f + ' ' + (b[f] || 0) + '→' + d[f]); });
+    ['er', 'dr', 'hpR', 'mpR'].forEach(function (f) {var __pi=__P.e(5496);try{ if ((d[f] || 0) !== (b[f] || 0)) out.push(f + ' ' + (b[f] || 0) + '→' + d[f]); }finally{__P.x(__pi)}});
     if ((d.resFire || 0) !== (b.resFire || 0) && !d.relicFxRes) out.push('四屬性抗性 +' + ((d.resFire || 0) - (b.resFire || 0)));
     if (d.highestAttrPlus && d.highestAttrPlus !== b.highestAttrPlus && d.highestAttrPlus !== true) out.push('主屬性強化 +' + d.highestAttrPlus);
     if (d.fireNullifyTicks) out.push(d.fireNullifyTicks <= 1 ? '火焰化解：完全免疫' : '火焰化解每 ' + d.fireNullifyTicks / 10 + ' 秒');
-    if (b.type === 'wpn') WHITE.forEach(function (f) { if (typeof b[f] === 'number' && b[f] !== 0 && d[f] !== b[f]) out.push(f + ' ' + b[f] + '→' + d[f]); });
-    Object.keys(b).forEach(function (f) {
+    if (b.type === 'wpn') WHITE.forEach(function (f) {var __pi=__P.e(5497);try{ if (typeof b[f] === 'number' && b[f] !== 0 && d[f] !== b[f]) out.push(f + ' ' + b[f] + '→' + d[f]); }finally{__P.x(__pi)}});
+    Object.keys(b).forEach(function (f) {var __pi=__P.e(5498);try{
       var v = b[f];
       if (typeof v === 'number' && RATE_TOP.test(f) && d[f] !== v) out.push(f + ' ' + v + '%→' + d[f] + '%');
       else if (v && typeof v === 'object' && /^proc/.test(f)) {
         if (d[f] && typeof v.rate === 'number' && d[f].rate !== v.rate) out.push(f + ' ' + v.rate + '%→' + d[f].rate + '%');
         else if (d[f] && typeof v.pct === 'number' && d[f].pct !== v.pct) out.push(f + ' ' + v.pct + '%→' + d[f].pct + '%');
       }
-    });
+    }finally{__P.x(__pi)}});
     if (d.relicBleedBonus) out.push('出血 20%→' + (20 + d.relicBleedBonus) + '%');
     return out.join('、');
-  }
+  }finally{__P.x(__pi)}}
   var LABEL = { er: '遠距迴避', dr: '傷害減免', hpR: '生命自然恢復', mpR: '魔力自然恢復', hit: '近距命中', dmgBonus: '近距傷害', bowHit: '遠距命中', bowDmg: '遠距傷害', magicHit: '魔法命中', mdmg: '魔法傷害', extraDmg: '額外傷害',
     str: '力量', dex: '敏捷', con: '體質', int: '智力', wis: '精神', cha: '魅力', mr: '魔法防禦', extraMp: '額外魔力',
     comboRate: '連擊率', pierceChance: '穿透率', procRateBase: '技能觸發率', procPoison: '中毒率', procStatusSkill: '異常觸發率', procBonusDmg: '追加傷害率', procBurn: '灼燒率', procPoisonPct: '劇毒率', dblStrikeRate: '雙重破壞率', missGrazeRate: '擦傷率', heavyRatePct: '重擊率', windSpellProcRate: '風系法術觸發率', procFireSkillRate: '火系法術觸發率', procPoisonRate: '中毒率' };
-  var pretty = function (s) { return s.replace(/([a-zA-Z]+)(?= )/g, function (k) { return LABEL[k] || k; }); };
+  var pretty = function (s) {var __pi=__P.e(5500);try{ return s.replace(/([a-zA-Z]+)(?= )/g, function (k) { return LABEL[k] || k; }); }finally{__P.x(__pi)}};
 
   // ── 視窗 ──
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var esc = function (s) {var __pi=__P.e(5502);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(5501);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var layer = null;
-  function css() {
+  function css() {var __pi=__P.e(5503);try{
     if (document.getElementById('rp-css')) return;
     var st = document.createElement('style'); st.id = 'rp-css';
     st.textContent = [
@@ -1215,11 +1215,11 @@
       '.rp-bgo{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #b45309;background:#78350f;color:#fef3c7;font-weight:800;cursor:pointer;font-size:13px;font-family:inherit}.rp-bgo[disabled]{opacity:.45;cursor:not-allowed}.rp-bnote{font-size:13px;color:#fca5a5}'
     ].join('\n');
     document.head.appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
   // 介面（玩家 2026-10-29 晚：比照艾格尼絲——上面材料列、①選遺物（分類＋搜尋＋清單）、選中的那件在下面顯示詳細與按鈕、②其他服務一列一列）
   var ui = { filter: 'all', q: '', sel: '', more: 0, bt: {} }, PAGE = 60;
   var KIND_N = { all: '全部', wpn: '武器', arm: '防具', acc: '飾品' };
-  function build() {
+  function build() {var __pi=__P.e(5511);try{
     css(); if (window.__afkNpcKit) window.__afkNpcKit.css();
     var m = document.createElement('div'); m.id = 'rp-modal';
     m.innerHTML = '<div class="rp-box" role="dialog" aria-modal="true" aria-label="哈瑪大師・遺物強化"><div class="rp-head">🔨 哈瑪大師・遺物強化<span class="rp-bal" id="rp-bal"></span><button class="rp-x" type="button" id="rp-x" aria-label="關閉遺物強化">✕</button></div>'
@@ -1251,7 +1251,7 @@
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
     document.getElementById('rp-x').onclick = close;
     var listEl = document.getElementById('rp-list'), qT = 0;
-    listEl.addEventListener('click', function (e) {
+    listEl.addEventListener('click', function (e) {var __pi=__P.e(5504);try{
       var f = e.target.closest('[data-rpf]'); if (f) { ui.filter = f.getAttribute('data-rpf'); ui.more = 0; render(); return; }
       if (e.target.closest('[data-rpmore]')) { ui.more++; render(); return; }
       var pk = e.target.closest('[data-rppick]'); if (pk) { ui.sel = pk.getAttribute('data-rppick'); render(); return; }
@@ -1261,33 +1261,33 @@
       if (b.classList.contains('rp-evo')) askEvo(b.getAttribute('data-k'));
       if (b.classList.contains('rp-fx3')) askFx3(b.getAttribute('data-k'));
       else if (b.classList.contains('rp-asc')) askAsc(b.getAttribute('data-k')); else ask(b.getAttribute('data-k'));
-    });
-    listEl.addEventListener('change', function (e) {
+    }finally{__P.x(__pi)}});
+    listEl.addEventListener('change', function (e) {var __pi=__P.e(5505);try{
       var t = e.target;
       if (t.id === 'rp-bt') { ui.bt[t.getAttribute('data-rpbtk')] = Number(t.value) || 0; render(); }
       else if (t.hasAttribute && t.hasAttribute('data-rpex')) { setExclude(t.getAttribute('data-rpex'), !!t.checked); render(); }
-    });
-    document.getElementById('rp-auto').addEventListener('change', function (e) {
+    }finally{__P.x(__pi)}});
+    document.getElementById('rp-auto').addEventListener('change', function (e) {var __pi=__P.e(5506);try{
       if (e.target.id === 'rp-auto-on') askAuto(!!e.target.checked);
       else if (e.target.id === 'rp-auto-cap') { setAuto(null, Number(e.target.value) || 5); render(); }
-    });
-    listEl.addEventListener('input', function (e) {
+    }finally{__P.x(__pi)}});
+    listEl.addEventListener('input', function (e) {var __pi=__P.e(5508);try{
       if (e.target.id !== 'rp-q') return;
       ui.q = e.target.value; ui.more = 0; clearTimeout(qT);
-      qT = setTimeout(function () { render(); var q = document.getElementById('rp-q'); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e2) {} } }, 250);
-    });
-    document.getElementById('rp-tools').addEventListener('click', function (e) {
+      qT = setTimeout(function () {var __pi=__P.e(5507);try{ render(); var q = document.getElementById('rp-q'); if (q) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e2) {} } }finally{__P.x(__pi)}}, 250);
+    }finally{__P.x(__pi)}});
+    document.getElementById('rp-tools').addEventListener('click', function (e) {var __pi=__P.e(5509);try{
       var b = e.target.closest('button[data-rpsvc]'); if (!b || b.disabled) return;
       var v = b.getAttribute('data-rpsvc').split(':'), r;
       if (v[0] === 'craft') r = craftStardust(Number(v[1]));
       else if (v[0] === 'ex') r = exchange(v[1], v[2] || null, Number(v[3]) || 1);
       if (r && !r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e2) {} }
       render();
-    });
-    document.getElementById('rp-tools').addEventListener('change', function (e) { if (e.target.id === 'rp-dust') { dustUse = Number(e.target.value) || 0; render(); } if (e.target.id === 'rp-stone') { stoneUse = !!e.target.checked; render(); } });
-  }
+    }finally{__P.x(__pi)}});
+    document.getElementById('rp-tools').addEventListener('change', function (e) {var __pi=__P.e(5510);try{ if (e.target.id === 'rp-dust') { dustUse = Number(e.target.value) || 0; render(); } if (e.target.id === 'rp-stone') { stoneUse = !!e.target.checked; render(); } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 一組遺物的下一步：按鈕、說明、清單上的短標籤、材料夠不夠
-  function info(g) {
+  function info(g) {var __pi=__P.e(5518);try{
     var bd = DB.items[g.base], cur = DB.items[makeId(g.base, g.n, g.fx, g.asc)] || bd;
     var mx = maxOf(g.base), t = g.n + 1, c = g.asc == null && t <= mx ? costOf(t, g.base) : null, btn, ascTxt = '', label = '', ready = false;
     if (!c) {
@@ -1299,7 +1299,7 @@
       else if (A > 5 && g.evo != null) {
         var lk = fx3Lock(g), f3m = TS_MATS.filter(function (id) { return invCnt(id) < 1; }).length || invCnt('afk_dark_stardust') < FX3_COST.stardust;
         ready = !lk && !f3m; label = lk ? '至高的支配' : (g.fx3 ? '重抽第三詞綴' : '抽第三詞綴');
-        if (!lk && f3m) { var f3l = TS_MATS.filter(function (id) { return invCnt(id) < 1; }).map(function (id) { return (DB.items[id] || {}).n || id; }); if (invCnt('afk_dark_stardust') < FX3_COST.stardust) f3l.push('至暗星塵 ' + invCnt('afk_dark_stardust') + '/' + FX3_COST.stardust); label += '｜缺 ' + f3l.join('、'); }
+        if (!lk && f3m) { var f3l = TS_MATS.filter(function (id) { return invCnt(id) < 1; }).map(function (id) {var __pi=__P.e(5512);try{ return (DB.items[id] || {}).n || id; }finally{__P.x(__pi)}}); if (invCnt('afk_dark_stardust') < FX3_COST.stardust) f3l.push('至暗星塵 ' + invCnt('afk_dark_stardust') + '/' + FX3_COST.stardust); label += '｜缺 ' + f3l.join('、'); }
         btn = lk ? '<button class="rp-go" disabled>至高的支配<br><span style="font-weight:600;font-size:13px">' + esc(EVO[g.evo] || '第三詞綴') + '</span></button>'
           : '<button class="rp-go rp-fx3" type="button" data-k="' + esc(g.key) + '"' + (f3m ? ' disabled' : '') + '>' + (g.fx3 ? '重抽' : '抽取') + '<br><span style="font-weight:600;font-size:13px">第三詞綴</span></button>';
         ascTxt = '<div class="rp-sub" style="color:#fde047">至高的支配' + esc(evoTag(g.evo)) + (g.fx3 ? '；第三詞綴：' + esc((DB.items[g.fx3] || {}).n || g.fx3) : '') + '</div>'
@@ -1307,10 +1307,10 @@
       }
       else if (A > 5) {
         var evMiss = TS_MATS.filter(function (id) { return invCnt(id) < 1; });
-        ready = !evMiss.length; label = '進化：至高的支配' + (evMiss.length ? '｜缺 ' + evMiss.map(function (id) { return (DB.items[id] || {}).n || id; }).join('、') : '');
+        ready = !evMiss.length; label = '進化：至高的支配' + (evMiss.length ? '｜缺 ' + evMiss.map(function (id) {var __pi=__P.e(5513);try{ return (DB.items[id] || {}).n || id; }finally{__P.x(__pi)}}).join('、') : '');
         btn = '<button class="rp-go rp-evo" type="button" data-k="' + esc(g.key) + '"' + (evMiss.length ? ' disabled' : '') + '>進化<br><span style="font-weight:600;font-size:13px">至高的支配 100%</span></button>';
         ascTxt = '<div class="rp-sub" style="color:#fde047">進化：隨機獲得一種至高的支配特效（' + (bd.type === 'wpn' ? '武器沒有八種特效，改成進化時直接附上「第三詞綴」：隨機繼承另一件遺物的能力，之後可在這裡重洗；進化後會被席琳封印成「至高支配・封」，要到席琳神殿「次元的鍛造師」解開' : '克特／死亡騎士／惡魔／四大軍王／真．冥皇套裝、全能力 +30、面板能力 +50、四屬性抗性 +100，不跟你已有的重複') + '）' + (bd.set === 'priest' ? '；遺物・司祭苦行套裝直接擁有全部八種' : '') + '</div>'
-          + '<div class="rp-sub">需要：' + TS_MATS.map(function (id) { var h = invCnt(id); return '<span class="' + (h ? '' : 'rp-miss') + '">' + esc((DB.items[id] || {}).n || id) + ' ' + h + '/1</span>'; }).join('、') + '</div>';
+          + '<div class="rp-sub">需要：' + TS_MATS.map(function (id) {var __pi=__P.e(5514);try{ var h = invCnt(id); return '<span class="' + (h ? '' : 'rp-miss') + '">' + esc((DB.items[id] || {}).n || id) + ' ' + h + '/1</span>'; }finally{__P.x(__pi)}}).join('、') + '</div>';
       }
       else {
         var ac = ascCost(A), rate = Math.min(1, ac.rate + 0.1 * dustUse);
@@ -1321,8 +1321,8 @@
         var need = [];
         // 11-14：龍鑽也標出持有量；裝備要放在背包、沒上鎖才算（穿在身上的不算），缺的標紅並寫出來
         if (ac.dia) { var dh = diamonds(); need.push('<span class="' + (dh >= ac.dia ? '' : 'rp-miss') + '">龍鑽 ' + dh.toLocaleString() + '/' + ac.dia.toLocaleString() + '</span>'); }
-        Object.keys(ac.items).forEach(function (id) { var h = invCnt(id), ok = h >= ac.items[id]; need.push('<span class="' + (ok ? '' : 'rp-miss') + '">' + esc((DB.items[id] || {}).n || id) + ' ' + h + '/' + ac.items[id] + '</span>'); });
-        ac.equip.forEach(function (nm) { var hc = nameCnt(nm); need.push('<span class="' + (hc ? '' : 'rp-miss') + '">' + esc(nm) + (hc ? '' : '（背包沒有）') + '</span>'); });
+        Object.keys(ac.items).forEach(function (id) {var __pi=__P.e(5515);try{ var h = invCnt(id), ok = h >= ac.items[id]; need.push('<span class="' + (ok ? '' : 'rp-miss') + '">' + esc((DB.items[id] || {}).n || id) + ' ' + h + '/' + ac.items[id] + '</span>'); }finally{__P.x(__pi)}});
+        ac.equip.forEach(function (nm) {var __pi=__P.e(5516);try{ var hc = nameCnt(nm); need.push('<span class="' + (hc ? '' : 'rp-miss') + '">' + esc(nm) + (hc ? '' : '（背包沒有）') + '</span>'); }finally{__P.x(__pi)}});
         if (miss.length) need.push('<br><span class="rp-miss">還缺：' + esc(miss.join('、')) + '。裝備要放在背包裡、沒有上鎖才算，穿在身上的不算。</span>');
         var nd2 = buildDef(g.base, g.n, g.fx, A);
         ascTxt = '<div class="rp-sub" style="color:#f0abfc">昇華支配 +' + A + '：' + esc(pretty(statLine(nd2, g.base))) + '</div><div class="rp-sub">需要：' + need.join('、') + '</div>';
@@ -1335,7 +1335,7 @@
       ready = enough || apOk; label = (c.merge ? '合成 +' : '強化 +') + t;
       // 2026-11-03：材料不夠時寫清楚缺什麼（玩家：不要只是灰色）
       var nm0 = esc(bd.n), needL = [], shortL = [];
-      var addNeed = function (label, have, want) { var ok = have >= want; needL.push('<span class="' + (ok ? '' : 'rp-miss') + '">' + label + ' ' + have.toLocaleString() + '/' + want.toLocaleString() + (ok ? '' : '（還差 ' + (want - have).toLocaleString() + '）') + '</span>'); if (!ok) shortL.push(label + ' 還差 ' + (want - have).toLocaleString()); };
+      var addNeed = function (label, have, want) {var __pi=__P.e(5517);try{ var ok = have >= want; needL.push('<span class="' + (ok ? '' : 'rp-miss') + '">' + label + ' ' + have.toLocaleString() + '/' + want.toLocaleString() + (ok ? '' : '（還差 ' + (want - have).toLocaleString() + '）') + '</span>'); if (!ok) shortL.push(label + ' 還差 ' + (want - have).toLocaleString()); }finally{__P.x(__pi)}};
       if (c.keepMat) addNeed('同款 +' + g.n + ' ' + nm0 + '（第二詞綴不限）', g.cnt + matHave, 2);
       else {
       addNeed((c.matNeed ? '本體 +' : '同款 +') + g.n + ' ' + nm0, g.cnt, c.need);
@@ -1352,10 +1352,10 @@
     var nextTxt = '';
     if (c) { var nid = makeId(g.base, t, g.fx); var nd = DB.items[nid] || buildDef(g.base, t, g.fx); nextTxt = '下一級：' + pretty(statLine(nd, g.base)) + (t === fxAt(g.base) && !g.fx && mx >= t ? '、獲得第二詞綴（隨機同部位遺物特效）' : ''); }
     return { bd: bd, cur: cur, btn: btn, ascTxt: ascTxt, nextTxt: nextTxt, label: label, ready: ready };
-  }
-  var gName = function (g, bd) { return g.asc != null ? '+' + g.asc + ' ' + esc(bd.n) + '昇華支配' : (g.n ? '+' + g.n + ' ' : '') + esc(bd.n); };
-  var gImg = function (bd) { var img = ''; try { img = getIconUrl(bd); } catch (e) {} return img; };
-  function render() {
+  }finally{__P.x(__pi)}}
+  var gName = function (g, bd) {var __pi=__P.e(5519);try{ return g.asc != null ? '+' + g.asc + ' ' + esc(bd.n) + '昇華支配' : (g.n ? '+' + g.n + ' ' : '') + esc(bd.n); }finally{__P.x(__pi)}};
+  var gImg = function (bd) {var __pi=__P.e(5520);try{ var img = ''; try { img = getIconUrl(bd); } catch (e) {} return img; }finally{__P.x(__pi)}};
+  function render() {var __pi=__P.e(5528);try{
     var K = window.__afkNpcKit;
     var bal = document.getElementById('rp-bal'); if (bal) bal.innerHTML = '';
     var mats = document.getElementById('rp-mats');
@@ -1367,7 +1367,7 @@
       if (dustUse > Math.min(5, dustHave)) dustUse = Math.min(5, dustHave);
       var opts = ''; for (var di = 0; di <= Math.min(5, dustHave); di++) opts += '<option value="' + di + '"' + (di === dustUse ? ' selected' : '') + '>夢域塵 ' + di + ' 顆</option>';
       var shard = invCnt('afk_contempt_shard'), ascS = invCnt('afk_asc_shard'), cancel = invCnt('afk_cancel_scroll');
-      var ico = function (id) { return DB.items[id] ? K.itemIco(id) : K.icoTag('', '', false); };
+      var ico = function (id) {var __pi=__P.e(5521);try{ return DB.items[id] ? K.itemIco(id) : K.icoTag('', '', false); }finally{__P.x(__pi)}};
       tools.innerHTML = [
         { ico: ico('afk_dark_stardust'), name: '熔煉至暗星塵', color: '#c4b5fd', desc: '20 個地獄精華熔成 1 個至暗星塵，成功率 70%（失敗精華照扣）。', note: '至暗星塵 ' + invCnt('afk_dark_stardust').toLocaleString(),
           req: K.reqTxt(ess, 20, '地獄精華'), btns: [['craft:1', '熔煉 ×1', ess >= 20], ['craft:10', '熔煉 ×10', ess >= 200]] },
@@ -1375,11 +1375,11 @@
           note: '強化石：武器 ' + invCnt(STONE.wpn) + '、防具 ' + invCnt(STONE.arm) + '、飾品 ' + invCnt(STONE.acc),
           pick: '<select id="rp-dust" aria-label="昇華支配使用夢域塵">' + opts + '</select><label class="rp-chk"><input type="checkbox" id="rp-stone"' + (stoneUse ? ' checked' : '') + '><span>改用昇華支配強化石</span></label>', btns: [] },
         { ico: ico('afk_contempt_shard'), name: '滅魔蔑視水晶', color: '#67e8f9', desc: '100 個滅魔蔑視水晶碎片換 1 個指定屬性的蔑視水晶。',
-          req: K.reqTxt(shard, 100, '滅魔蔑視水晶碎片'), btns: [['earth', '地'], ['water', '水'], ['wind', '風'], ['fire', '火']].map(function (x) { return ['ex:shard:' + x[0] + ':1', x[1], shard >= 100]; }) },
+          req: K.reqTxt(shard, 100, '滅魔蔑視水晶碎片'), btns: [['earth', '地'], ['water', '水'], ['wind', '風'], ['fire', '火']].map(function (x) {var __pi=__P.e(5522);try{ return ['ex:shard:' + x[0] + ':1', x[1], shard >= 100]; }finally{__P.x(__pi)}}) },
         { ico: ico('afk_asc_shard'), name: '昇華支配強化石', color: '#f0abfc', desc: '100 個昇華支配碎片換 1 顆指定部位的昇華支配強化石。',
-          req: K.reqTxt(ascS, 100, '昇華支配碎片'), btns: [['wpn', '武器'], ['arm', '防具'], ['acc', '飾品']].map(function (x) { return ['ex:ascshard:' + x[0] + ':1', x[1], ascS >= 100]; }) },
+          req: K.reqTxt(ascS, 100, '昇華支配碎片'), btns: [['wpn', '武器'], ['arm', '防具'], ['acc', '飾品']].map(function (x) {var __pi=__P.e(5523);try{ return ['ex:ascshard:' + x[0] + ':1', x[1], ascS >= 100]; }finally{__P.x(__pi)}}) },
         { ico: ico('afk_cancel_scroll'), name: '相消術卷軸', color: '#fde68a', desc: '每張 10 龍之鑽石。帶在身上時，暗夢星迴頭目張開聖結界會自動用掉 1 張。', note: '持有 ' + cancel.toLocaleString(),
-          btns: [1, 10, 100].map(function (n) { return ['ex:cancel::' + n, '買 ' + n, diamonds() >= 10 * n]; }) }
+          btns: [1, 10, 100].map(function (n) {var __pi=__P.e(5524);try{ return ['ex:cancel::' + n, '買 ' + n, diamonds() >= 10 * n]; }finally{__P.x(__pi)}}) }
       ].map(function (sv) { return K.rowHtml(sv, 'data-rpsvc'); }).join('')
         + '<div class="ax-note">武器屬性卷軸（+15 以上遺物武器的屬性與屬性魔法星數）改到象牙塔的碧恩那裡。</div>';
     }
@@ -1387,18 +1387,18 @@
     var gs = groups();
     if (!gs.length) { list.innerHTML = '<div class="rp-empty">背包和身上都沒有可合成的遺物。請從倉庫取出，並確認物品未鎖定。</div>'; return; }
     var q = String(ui.q || '').trim();
-    var shown = gs.filter(function (g) { var bd = DB.items[g.base]; return (ui.filter === 'all' || bd.type === ui.filter) && (!q || String(bd.n).indexOf(q) >= 0 || gName(g, bd).indexOf(q) >= 0); });
+    var shown = gs.filter(function (g) {var __pi=__P.e(5525);try{ var bd = DB.items[g.base]; return (ui.filter === 'all' || bd.type === ui.filter) && (!q || String(bd.n).indexOf(q) >= 0 || gName(g, bd).indexOf(q) >= 0); }finally{__P.x(__pi)}});
     if (!gs.some(function (g) { return g.key === ui.sel; })) ui.sel = (shown[0] || gs[0]).key;
     var lim = PAGE * (1 + ui.more), part = shown.slice(0, lim), acfg = autoArmed() ? autoCfg() : null, exAuto = (acfg && acfg.ex) || {};
     var lst = list.querySelector('.ax-list'), lt = lst ? lst.scrollTop : 0;
-    var h = '<div class="ax-filter">' + Object.keys(KIND_N).map(function (k) { return '<button type="button" data-rpf="' + k + '"' + (ui.filter === k ? ' class="on"' : '') + '>' + KIND_N[k] + '</button>'; }).join('')
+    var h = '<div class="ax-filter">' + Object.keys(KIND_N).map(function (k) {var __pi=__P.e(5526);try{ return '<button type="button" data-rpf="' + k + '"' + (ui.filter === k ? ' class="on"' : '') + '>' + KIND_N[k] + '</button>'; }finally{__P.x(__pi)}}).join('')
       + '<input id="rp-q" type="search" placeholder="搜尋遺物名稱" aria-label="搜尋遺物名稱" value="' + esc(ui.q) + '" style="flex:1 1 140px;min-width:120px;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:6px;padding:4px 8px;font-size:13px"></div>';
-    h += '<div class="ax-list">' + (part.length ? part.map(function (g) {
+    h += '<div class="ax-list">' + (part.length ? part.map(function (g) {var __pi=__P.e(5527);try{
       var f = info(g);
       return '<div class="ax-eq' + (g.key === ui.sel ? ' on' : '') + '" data-rppick="' + esc(g.key) + '">' + (K ? K.icoTag(gImg(f.bd), '', false) : '')
         + '<div style="min-width:0"><div class="rp-nm">' + gName(g, f.bd) + ' <span style="color:#94a3b8;font-weight:600">× ' + g.cnt + '</span>' + (g.eqSlots && g.eqSlots.length ? ' <span class="rp-eqtag">裝備中</span>' : '') + '</div>'
         + '<div class="ax-where">' + (f.label ? '下一步：<span class="' + (f.ready ? 'ok' : 'no') + '">' + esc(f.label) + (f.label === '已達終階' ? '' : f.ready ? '（可以做）' : (/｜/.test(f.label) ? '' : '（材料不足）')) + '</span>' : '') + (g.fx && DB.items[g.fx] ? '　・第二詞綴：' + esc(DB.items[g.fx].n) : '') + (exAuto[g.base] ? '　・不自動合成' : '') + '</div></div></div>';
-    }).join('') + (shown.length > lim ? '<div class="ax-eq ax-where" data-rpmore="1" style="justify-content:center;color:#fde68a">還有 ' + (shown.length - lim).toLocaleString() + ' 組，點這裡多顯示 ' + PAGE + ' 組，或用搜尋縮小範圍</div>' : '') : '<div class="ax-eq ax-where">沒有符合的遺物。</div>') + '</div>';
+    }finally{__P.x(__pi)}}).join('') + (shown.length > lim ? '<div class="ax-eq ax-where" data-rpmore="1" style="justify-content:center;color:#fde68a">還有 ' + (shown.length - lim).toLocaleString() + ' 組，點這裡多顯示 ' + PAGE + ' 組，或用搜尋縮小範圍</div>' : '') : '<div class="ax-eq ax-where">沒有符合的遺物。</div>') + '</div>';
     var g = gs.filter(function (x) { return x.key === ui.sel; })[0];
     if (g) {
       var f = info(g);
@@ -1409,25 +1409,25 @@
     }
     list.innerHTML = h;
     var nl = list.querySelector('.ax-list'); if (nl) nl.scrollTop = lt;
-  }
+  }finally{__P.x(__pi)}}
   // ── 自動補料（玩家 2026-10-27：例如要 +2 但只有一件 +1，背包有 +0 就自動先合成 +1，材料不夠才變灰）──
   //   只用「沒有第二詞綴、沒昇華」的低階同款，且只走成功率 100% 的合成步驟（武器／防具 +5 以下、飾品 +4 以下），
   //   不會動到身上穿的、鎖定的；總花費（龍鑽、金幣、席琳結晶）連同最後一步一起算，夠才亮。
-  var plainCnt = function (base) {
+  var plainCnt = function (base) {var __pi=__P.e(5530);try{
     var p = P(), out = {};
-    (p && p.inv || []).forEach(function (it) {
+    (p && p.inv || []).forEach(function (it) {var __pi=__P.e(5529);try{
       if (!it || it.lock || !it.id || baseOf(it.id) !== base || fxOf(it.id) || ascOf(it.id) != null || evoOf(it.id) != null) return;
       var n = levelOf(it.id); out[n] = (out[n] || 0) + Math.max(1, Math.floor(Number(it.cnt) || 1));
-    });
+    }finally{__P.x(__pi)}});
     return out;
-  };
-  function autoPlan(g) {
+  }finally{__P.x(__pi)}};
+  function autoPlan(g) {var __pi=__P.e(5532);try{
     if (!g || g.asc != null || g.evo != null) return null;
     var mx = maxOf(g.base), t = g.n + 1; if (t > mx) return null;
     var c = costOf(t, g.base); if (!c.merge) return null;
     var avail = plainCnt(g.base), steps = [], cost = { dia: c.dia, gold: c.gold, crystal: c.crystal || 0 };
     var safeLv = fxAt(g.base) - 1;   // 做到這一級以內不會跑出第二詞綴
-    var produce = function (lv, m) {   // 做出 m 件新的 +lv（沒有詞綴）
+    var produce = function (lv, m) {var __pi=__P.e(5531);try{   // 做出 m 件新的 +lv（沒有詞綴）
       if (m <= 0) return true;
       if (lv <= 0 || lv > safeLv) return false;
       var cc = costOf(lv, g.base);
@@ -1438,7 +1438,7 @@
       for (var i = 0; i < m; i++) { steps.push(lv); cost.dia += cc.dia; cost.gold += cc.gold; cost.crystal += cc.crystal || 0; }
       avail[lv] = (avail[lv] || 0) + m;
       return true;
-    };
+    }finally{__P.x(__pi)}};
     var ok = true;
     if (c.matNeed) {
       var mg = matGroup(g, c.matLv), have = mg ? mg.cnt : 0, miss = c.matNeed - have;
@@ -1450,16 +1450,16 @@
     if (!ok || !steps.length) return null;
     cost.afford = diamonds() >= cost.dia && gold() >= cost.gold && (!cost.crystal || crystals() >= cost.crystal);
     return { steps: steps, cost: cost, final: c };
-  }
-  function runPlan(g, plan) {
+  }finally{__P.x(__pi)}}
+  function runPlan(g, plan) {var __pi=__P.e(5534);try{
     for (var i = 0; i < plan.steps.length; i++) {
-      var lv = plan.steps[i], low = groups(true).filter(function (x) { return x.base === g.base && x.n === lv - 1 && !x.fx && x.asc == null && x.evo == null; })[0];
+      var lv = plan.steps[i], low = groups(true).filter(function (x) {var __pi=__P.e(5533);try{ return x.base === g.base && x.n === lv - 1 && !x.fx && x.asc == null && x.evo == null; }finally{__P.x(__pi)}})[0];
       if (!low) return { ok: false, msg: '自動補料中斷：找不到 +' + (lv - 1) + '。' };
       var r = rawUpgrade(low.key);
       if (!r.ok) return { ok: false, msg: '自動補料中斷：' + r.msg };
     }
     return upgrade(g.key);
-  }
+  }finally{__P.x(__pi)}}
   // ── 一鍵合成／自動合成（玩家 2026-11-04 核准）──────────────────────────────────────
   //   一鍵合成：選中那一列「合到 +N」→ 只用背包裡（沒上鎖、沒穿在身上）的同款，從最低階開始照一般合成規則
   //     一步一步做出 1 件 +N；材料或費用只夠比較低的強化值就做到那裡。+6～+10 有機率的那一步失敗就停
@@ -1472,48 +1472,48 @@
   //   兩者每一步都直接呼叫一般合成（rawUpgrade），費用、成功率、詞綴繼承與失敗規則完全相同；只差在 quiet：
   //     整批結束才存一次檔，存檔失敗整批退回（背包、金幣、龍鑽）。
   var BATCH_MAX = 10, AUTO_STEP = 20, AUTO_DELAY = 2000, AUTO_FLUSH = 30000;
-  var batchOn = function () { return enabled() && (!T || T.enabled('relicauto')); };
-  var classicNow = function () { var p = P(); return !!(p && p.classicMode); };
+  var batchOn = function () {var __pi=__P.e(5535);try{ return enabled() && (!T || T.enabled('relicauto')); }finally{__P.x(__pi)}};
+  var classicNow = function () {var __pi=__P.e(5536);try{ var p = P(); return !!(p && p.classicMode); }finally{__P.x(__pi)}};
   // 鏈的上限：武器／防具 +10；飾品 +5 以下那條到 +5（+5 會抽第二詞綴），+5 以上依第二詞綴分鏈、到 +10
   // 12-02 Ping：一鍵合成的飾品不看第二詞綴——同款同強化值的都能當材料（跟 11-23 手動合成的規則一致），做出來的照選中那件的詞綴。
   //   anyFx 只在一鍵合成（面板預覽、確認、執行）期間為 true；自動合成不受影響，照舊依第二詞綴分鏈。
   var anyFx = false;
-  var withAnyFx = function (fn) { var o = anyFx; anyFx = true; try { return fn(); } finally { anyFx = o; } };
-  var chainTop = function (base, fx) { var d = DB.items[base]; if (!d) return 0; var mx = Math.min(BATCH_MAX, maxOf(base)); return d.type === 'acc' && !fx && !anyFx ? Math.min(mx, fxAt(base)) : mx; };
-  function canMake(base, fx, lv) {
+  var withAnyFx = function (fn) {var __pi=__P.e(5537);try{ var o = anyFx; anyFx = true; try { return fn(); } finally { anyFx = o; } }finally{__P.x(__pi)}};
+  var chainTop = function (base, fx) {var __pi=__P.e(5538);try{ var d = DB.items[base]; if (!d) return 0; var mx = Math.min(BATCH_MAX, maxOf(base)); return d.type === 'acc' && !fx && !anyFx ? Math.min(mx, fxAt(base)) : mx; }finally{__P.x(__pi)}};
+  function canMake(base, fx, lv) {var __pi=__P.e(5539);try{
     var d = DB.items[base]; if (!d || lv < 1 || lv > chainTop(base, fx)) return false;
     if (!costOf(lv, base).merge) return false;
     if (anyFx && d.type === 'acc') return true;
     return fx ? (d.type === 'acc' && lv > fxAt(base)) : true;
-  }
+  }finally{__P.x(__pi)}}
   // 背包裡這條鏈各強化值有幾件（不含上鎖、穿在身上、昇華過的）
-  function chainCnt(base, fx) {
+  function chainCnt(base, fx) {var __pi=__P.e(5541);try{
     var p = P(), out = {};
-    (p && p.inv || []).forEach(function (it) {
+    (p && p.inv || []).forEach(function (it) {var __pi=__P.e(5540);try{
       if (!it || it.lock || !it.id) return;
       var pp = parseId(it.id);
       var _any = anyFx && DB.items[base] && DB.items[base].type === 'acc';
       if ((pp ? pp.base : it.id) !== base || (pp && (pp.asc != null || pp.evo != null || pp.fx3)) || (!_any && ((pp && pp.fx) || null) !== (fx || null))) return;
       var n = pp ? pp.n : 0; out[n] = (out[n] || 0) + Math.max(1, Math.floor(Number(it.cnt) || 1));
-    });
+    }finally{__P.x(__pi)}});
     return out;
-  }
-  var chainGroup = function (base, fx, lv) { return groups(true).filter(function (x) { return x.base === base && x.n === lv && (x.fx || null) === (fx || null) && x.asc == null && x.evo == null && !x.fx3; })[0] || null; };
+  }finally{__P.x(__pi)}}
+  var chainGroup = function (base, fx, lv) {var __pi=__P.e(5543);try{ return groups(true).filter(function (x) {var __pi=__P.e(5542);try{ return x.base === base && x.n === lv && (x.fx || null) === (fx || null) && x.asc == null && x.evo == null && !x.fx3; }finally{__P.x(__pi)}})[0] || null; }finally{__P.x(__pi)}};
   // 做出 1 件 +T 的步驟（每個數字＝做出那個強化值一次；低階先做）。材料不夠回 null。
-  function planTo(base, fx, T, have) {
+  function planTo(base, fx, T, have) {var __pi=__P.e(5546);try{
     var avail = {}, steps = [], used = 0;
     Object.keys(have || {}).forEach(function (k) { avail[k] = have[k]; });
-    var need = function (lv, m) {
+    var need = function (lv, m) {var __pi=__P.e(5544);try{
       var h = avail[lv] || 0, u = Math.min(h, m); avail[lv] = h - u; used += u;
       return m - u <= 0 ? true : canMake(base, fx, lv) && make(lv, m - u);
-    };
-    var make = function (lv, m) {
+    }finally{__P.x(__pi)}};
+    var make = function (lv, m) {var __pi=__P.e(5545);try{
       var c = costOf(lv, base);
       if (!need(lv - 1, c.need * m)) return false;
       if (c.matNeed && !need(c.matLv, c.matNeed * m)) return false;
       for (var i = 0; i < m; i++) steps.push(lv);
       return true;
-    };
+    }finally{__P.x(__pi)}};
     if (!canMake(base, fx, T) || !make(T, 1)) return null;
     // 照順序模擬一遍：每一步做的時候材料都在背包裡（防呆，不該發生）
     var sim = {}; Object.keys(have || {}).forEach(function (k) { sim[k] = have[k]; });
@@ -1523,21 +1523,21 @@
       sim[lv - 1] -= c.need; if (c.matNeed) sim[c.matLv] -= c.matNeed; sim[lv] = (sim[lv] || 0) + 1;
     }
     return { steps: steps, used: used };
-  }
+  }finally{__P.x(__pi)}}
   // 費用：max＝每一步都成功（花最多）；exp＝失敗就停的期望值；reach＝一路成功的機率
-  function planCost(base, steps) {
+  function planCost(base, steps) {var __pi=__P.e(5549);try{
     var mx = { dia: 0, gold: 0, crystal: 0 }, ex = { dia: 0, gold: 0, crystal: 0 }, reach = 1, risky = false;
-    steps.forEach(function (lv) {
+    steps.forEach(function (lv) {var __pi=__P.e(5548);try{
       var c = costOf(lv, base);
-      ['dia', 'gold', 'crystal'].forEach(function (k) { mx[k] += c[k] || 0; ex[k] += reach * (c[k] || 0); });
+      ['dia', 'gold', 'crystal'].forEach(function (k) {var __pi=__P.e(5547);try{ mx[k] += c[k] || 0; ex[k] += reach * (c[k] || 0); }finally{__P.x(__pi)}});
       if (c.rate < 1) { risky = true; reach *= c.rate; }
-    });
+    }finally{__P.x(__pi)}});
     ['dia', 'gold', 'crystal'].forEach(function (k) { ex[k] = Math.round(ex[k]); });
     return { max: mx, exp: ex, reach: reach, risky: risky };
-  }
-  var affords = function (c) { return diamonds() >= (c.dia || 0) && gold() >= (c.gold || 0) && (!c.crystal || crystals() >= c.crystal); };
+  }finally{__P.x(__pi)}}
+  var affords = function (c) {var __pi=__P.e(5550);try{ return diamonds() >= (c.dia || 0) && gold() >= (c.gold || 0) && (!c.crystal || crystals() >= c.crystal); }finally{__P.x(__pi)}};
   // 從 +from 往上，T 做不到就往下找：材料與「最多花費」都夠的最高強化值
-  function bestPlan(base, fx, from, T) {
+  function bestPlan(base, fx, from, T) {var __pi=__P.e(5551);try{
     var have = chainCnt(base, fx);
     for (var L = Math.min(T, chainTop(base, fx)); L > from; L--) {
       var pl = planTo(base, fx, L, have); if (!pl) continue;
@@ -1545,19 +1545,19 @@
       return { L: L, T: T, steps: pl.steps, used: pl.used, cost: cs };
     }
     return null;
-  }
+  }finally{__P.x(__pi)}}
   // 整批交易：先記下背包、金幣、龍鑽；做完存一次檔（不印「遊戲進度已儲存」），存不了整批退回
-  function batchTx(fn) {
+  function batchTx(fn) {var __pi=__P.e(5554);try{
     var p = P(), undo = snapInv(), gold0 = p.gold, dia0 = diamonds();
     var acc = { done: 0, made: {}, failAt: 0, top: 0, spent: { dia: 0, gold: 0, crystal: 0 }, err: '', lastId: null, rolled: false };
-    var rollback = function () { undo(); p.gold = gold0; var back = dia0 - diamonds(); if (back > 0) adjustDia(back); acc.rolled = true; };
+    var rollback = function () {var __pi=__P.e(5552);try{ undo(); p.gold = gold0; var back = dia0 - diamonds(); if (back > 0) adjustDia(back); acc.rolled = true; }finally{__P.x(__pi)}};
     quiet++;
     try { fn(acc); }
     catch (e) { try { console.warn('[AFK-relicplus] 一鍵／自動合成', e); } catch (e2) {} rollback(); acc.err = '合成中斷，什麼都沒有改變。'; }
     finally { quiet--; }
     if (acc.done && !acc.rolled) {
       var lg = window.logSys, ok;
-      try { window.logSys = function (m) { if (String(m).indexOf('遊戲進度已儲存') < 0 && typeof lg === 'function') return lg.apply(this, arguments); }; ok = saveOk(); }
+      try { window.logSys = function (m) {var __pi=__P.e(5553);try{ if (String(m).indexOf('遊戲進度已儲存') < 0 && typeof lg === 'function') return lg.apply(this, arguments); }finally{__P.x(__pi)}}; ok = saveOk(); }
       finally { window.logSys = lg; }
       if (!ok) { rollback(); try { saveGame(); } catch (e) {} acc.err = '存檔失敗，什麼都沒有改變（龍鑽與金幣已退回）。'; }
       else if (!(typeof state !== 'undefined' && state && state.ff)) {
@@ -1567,12 +1567,12 @@
     }
     if (acc.rolled) { acc.done = 0; acc.made = {}; acc.failAt = 0; acc.spent = { dia: 0, gold: 0, crystal: 0 }; }
     return acc;
-  }
+  }finally{__P.x(__pi)}}
   // 做一步（做出 +lv）；回傳一般合成的結果
-  function stepTo(base, fx, lv, acc) {
+  function stepTo(base, fx, lv, acc) {var __pi=__P.e(5556);try{
     var g = chainGroup(base, fx, lv - 1);
     if (!g && anyFx && DB.items[base] && DB.items[base].type === 'acc')   // 選中那件的詞綴沒有這一階 → 用同款同階的任一組（件數多的先）
-      g = groups(true).filter(function (x) { return x.base === base && x.n === lv - 1 && x.asc == null && x.evo == null && !x.fx3; }).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null;
+      g = groups(true).filter(function (x) {var __pi=__P.e(5555);try{ return x.base === base && x.n === lv - 1 && x.asc == null && x.evo == null && !x.fx3; }finally{__P.x(__pi)}}).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null;
     if (!g) return { ok: false, msg: '找不到 +' + (lv - 1) + '。' };
     var r = rawUpgrade(g.key);
     if (r && r.ok) {
@@ -1580,9 +1580,9 @@
       if (r.success) { acc.made[lv] = (acc.made[lv] || 0) + 1; acc.top = Math.max(acc.top, lv); acc.lastId = r.id; }
     }
     return r || { ok: false, msg: '合成中斷。' };
-  }
-  function batchRun(key, T) { return withAnyFx(function () { return batchRun0(key, T); }); }
-  function batchRun0(key, T) {
+  }finally{__P.x(__pi)}}
+  function batchRun(key, T) {var __pi=__P.e(5557);try{ return withAnyFx(function () { return batchRun0(key, T); }); }finally{__P.x(__pi)}}
+  function batchRun0(key, T) {var __pi=__P.e(5559);try{
     if (!batchOn()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (classicNow()) return { ok: false, msg: '經典模式不能一鍵合成。' };
@@ -1591,13 +1591,13 @@
     if (!g || g.asc != null || g.evo != null || g.fx3) return { ok: false, msg: '找不到這個遺物，可能已經被移動。' };
     var pl = bestPlan(g.base, g.fx, g.n, T);
     if (!pl) return { ok: false, msg: '材料或費用不足，合不到 +' + (g.n + 1) + '。' };
-    var acc = batchTx(function (a) {
+    var acc = batchTx(function (a) {var __pi=__P.e(5558);try{
       for (var i = 0; i < pl.steps.length; i++) {
         var r = stepTo(g.base, g.fx, pl.steps[i], a);
         if (!r.ok) { a.err = r.msg; break; }
         if (!r.success) { a.failAt = pl.steps[i]; break; }
       }
-    });
+    }finally{__P.x(__pi)}});
     var nm = (DB.items[g.base] || {}).n, fee = feeTxt(acc.spent);
     var msg = acc.rolled ? acc.err
       : acc.failAt ? '一鍵合成：' + nm + ' 衝 +' + acc.failAt + ' 失敗，已停下（合成 ' + acc.done + ' 次，花費 ' + fee + '）。'
@@ -1606,9 +1606,9 @@
     if (acc.lastId) ui.sel = keyOf({ id: acc.lastId });
     try { logSys('<span class="' + (acc.failAt || acc.err ? 'text-slate-300' : 'text-amber-300 font-bold') + '">' + esc(msg) + '</span>'); } catch (e) {}
     return { ok: !acc.rolled && !(acc.err && !acc.done), msg: msg, done: acc.done, failAt: acc.failAt, top: acc.top, spent: acc.spent, plan: pl, id: acc.lastId };
-  }
-  var feeTxt = function (c) { return (c.dia || 0).toLocaleString() + ' 龍鑽＋' + (c.gold || 0).toLocaleString() + ' 金幣' + (c.crystal ? '＋席琳結晶 ' + c.crystal.toLocaleString() + ' 顆' : ''); };
-  function batchMsg(g, pl) {
+  }finally{__P.x(__pi)}}
+  var feeTxt = function (c) {var __pi=__P.e(5560);try{ return (c.dia || 0).toLocaleString() + ' 龍鑽＋' + (c.gold || 0).toLocaleString() + ' 金幣' + (c.crystal ? '＋席琳結晶 ' + c.crystal.toLocaleString() + ' 顆' : ''); }finally{__P.x(__pi)}};
+  function batchMsg(g, pl) {var __pi=__P.e(5561);try{
     var nm = DB.items[g.base].n, cs = pl.cost, out = [];
     out.push((pl.L < pl.T ? '材料或費用只夠合到 +' + pl.L + '。' : '') + '把 ' + nm + ' 合到 +' + pl.L + '：共合成 ' + pl.steps.length + ' 次，最多用掉背包裡 ' + pl.used + ' 件同款遺物。');
     out.push('最多花費 ' + feeTxt(cs.max) + (cs.risky ? '；預期花費約 ' + feeTxt(cs.exp) : '') + '。');
@@ -1616,31 +1616,31 @@
     if (!g.fx && pl.L >= fxAt(g.base)) out.push('合到 +' + fxAt(g.base) + ' 時會隨機繼承一種同部位遺物的特效。');
     if (DB.items[g.base].type === 'acc' && pl.L > fxAt(g.base)) out.push('飾品不看第二詞綴：同款同強化值的都會拿來當材料，做出來的保留' + (g.fx ? '選中這件' : '本體') + '的第二詞綴。想留下的請先上鎖。');
     return out.join('\n');
-  }
-  function askBatch(key, T) {
+  }finally{__P.x(__pi)}}
+  function askBatch(key, T) {var __pi=__P.e(5564);try{
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
-    var pl = withAnyFx(function () { return bestPlan(g.base, g.fx, g.n, T); });
+    var pl = withAnyFx(function () {var __pi=__P.e(5562);try{ return bestPlan(g.base, g.fx, g.n, T); }finally{__P.x(__pi)}});
     if (!pl) { try { logSys('<span class="text-red-400">材料或費用不足，合不到 +' + (g.n + 1) + '。</span>'); } catch (e) {} return render(); }
-    var go = function () { var r = batchRun(key, T); render(); if (!r.ok && !r.done) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5563);try{ var r = batchRun(key, T); render(); if (!r.ok && !r.done) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '一鍵合成', message: batchMsg(g, pl), okText: '開始', cancelText: '取消', onOk: go });
     else if (confirm(batchMsg(g, pl))) go();
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 自動合成 ──
-  var autoCfg = function (p) {
+  var autoCfg = function (p) {var __pi=__P.e(5565);try{
     p = p || P(); if (!p) return null;
     var c = p.afkRelicAuto;
     if (!c || typeof c !== 'object') return { on: false, cap: 5, ex: {} };
     if (!c.ex || typeof c.ex !== 'object') c.ex = {};
     return c;
-  };
-  var ensureCfg = function () { var p = P(); if (!p) return null; if (!p.afkRelicAuto || typeof p.afkRelicAuto !== 'object') p.afkRelicAuto = { on: false, cap: 5, ex: {} }; return autoCfg(p); };
-  var capOf = function (c) { var n = Math.floor(Number(c && c.cap) || 5); return Math.max(1, Math.min(BATCH_MAX, n)); };
-  var autoArmed = function () { var p = P(), c = p && p.afkRelicAuto; return !!(c && c.on && !p.classicMode && batchOn()); };
+  }finally{__P.x(__pi)}};
+  var ensureCfg = function () {var __pi=__P.e(5566);try{ var p = P(); if (!p) return null; if (!p.afkRelicAuto || typeof p.afkRelicAuto !== 'object') p.afkRelicAuto = { on: false, cap: 5, ex: {} }; return autoCfg(p); }finally{__P.x(__pi)}};
+  var capOf = function (c) {var __pi=__P.e(5567);try{ var n = Math.floor(Number(c && c.cap) || 5); return Math.max(1, Math.min(BATCH_MAX, n)); }finally{__P.x(__pi)}};
+  var autoArmed = function () {var __pi=__P.e(5568);try{ var p = P(), c = p && p.afkRelicAuto; return !!(c && c.on && !p.classicMode && batchOn()); }finally{__P.x(__pi)}};
   // 這條鏈現在就能做的下一步（回傳要做出的強化值），沒有回 0
-  function autoStepFor(base, fx, cnt, cap) {
+  function autoStepFor(base, fx, cnt, cap) {var __pi=__P.e(5570);try{
     var top = Math.min(cap, chainTop(base, fx)), lead = -1;
-    Object.keys(cnt).forEach(function (k) { var lv = Number(k); if (cnt[k] > 0 && lv < top && lv > lead) lead = lv; });
+    Object.keys(cnt).forEach(function (k) {var __pi=__P.e(5569);try{ var lv = Number(k); if (cnt[k] > 0 && lv < top && lv > lead) lead = lv; }finally{__P.x(__pi)}});
     if (lead < 0) return 0;
     var rsv = {}, lc = canMake(base, fx, lead + 1) ? costOf(lead + 1, base) : null;
     if (lc && lc.matNeed) rsv[lc.matLv] = lc.matNeed;   // 最高那件下一步要的材料先留著
@@ -1651,10 +1651,10 @@
     }
     if (lc && lc.matNeed && (cnt[lead] || 0) >= lc.need && (cnt[lc.matLv] || 0) >= lc.matNeed) return lead + 1;
     return 0;
-  }
-  function autoChains(ex) {
+  }finally{__P.x(__pi)}}
+  function autoChains(ex) {var __pi=__P.e(5572);try{
     var p = P(), map = {};
-    (p && p.inv || []).forEach(function (it) {
+    (p && p.inv || []).forEach(function (it) {var __pi=__P.e(5571);try{
       if (!it || it.lock || !it.id) return;
       var pp = parseId(it.id), base = pp ? pp.base : it.id;
       if (ex[base] || (pp && (pp.asc != null || pp.evo != null || pp.fx3))) return;
@@ -1663,23 +1663,23 @@
       if (fx && (d.type !== 'acc' || n < fxAt(base))) return;
       var k = base + '|' + (fx || ''), ch = map[k] || (map[k] = { base: base, fx: fx, cnt: {} });
       ch.cnt[n] = (ch.cnt[n] || 0) + Math.max(1, Math.floor(Number(it.cnt) || 1));
-    });
+    }finally{__P.x(__pi)}});
     return Object.keys(map).map(function (k) { return map[k]; });
-  }
+  }finally{__P.x(__pi)}}
   var autoT = 0, autoDirty = false, autoPend = {}, autoPendAt = 0, autoFails = 0;
-  function autoKick(delay) { autoDirty = true; if (!autoT) autoT = setTimeout(autoRun, delay == null ? AUTO_DELAY : delay); }
+  function autoKick(delay) {var __pi=__P.e(5573);try{ autoDirty = true; if (!autoT) autoT = setTimeout(autoRun, delay == null ? AUTO_DELAY : delay); }finally{__P.x(__pi)}}
   // 一輪：最多 budget 次合成。回傳 { done, more, acc }
-  function autoPass(budget) {
+  function autoPass(budget) {var __pi=__P.e(5576);try{
     var cfg = autoCfg(), cap = capOf(cfg), ex = cfg.ex || {}, blocked = {}, more = false;
-    var acc = batchTx(function (a) {
+    var acc = batchTx(function (a) {var __pi=__P.e(5575);try{
       while (a.done < budget) {
         var pick = null;
-        autoChains(ex).some(function (ch) {
+        autoChains(ex).some(function (ch) {var __pi=__P.e(5574);try{
           var k = ch.base + '|' + (ch.fx || ''); if (blocked[k]) return false;
           var t = autoStepFor(ch.base, ch.fx, ch.cnt, cap); if (!t) return false;
           if (!affords(costOf(t, ch.base))) { blocked[k] = 1; return false; }   // 費用不夠：安靜跳過
           pick = { k: k, base: ch.base, fx: ch.fx, t: t }; return true;
-        });
+        }finally{__P.x(__pi)}});
         if (!pick) return;
         var r = stepTo(pick.base, pick.fx, pick.t, a);
         if (!r.ok) { blocked[pick.k] = 1; continue; }
@@ -1687,16 +1687,16 @@
         if (r.success) pe.ok++; else pe.fail++;
       }
       more = true;
-    });
+    }finally{__P.x(__pi)}});
     if (acc.rolled) autoPend = {};
     return { done: acc.done, more: more && !acc.rolled, acc: acc };
-  }
-  function autoFlush() {
-    var parts = Object.keys(autoPend).map(function (nm) { var e = autoPend[nm]; return [e.ok ? esc(nm) + ' ×' + e.ok : '', e.fail ? esc(nm) + ' 失敗 ×' + e.fail : ''].filter(Boolean).join('、'); }).filter(Boolean);
+  }finally{__P.x(__pi)}}
+  function autoFlush() {var __pi=__P.e(5578);try{
+    var parts = Object.keys(autoPend).map(function (nm) {var __pi=__P.e(5577);try{ var e = autoPend[nm]; return [e.ok ? esc(nm) + ' ×' + e.ok : '', e.fail ? esc(nm) + ' 失敗 ×' + e.fail : ''].filter(Boolean).join('、'); }finally{__P.x(__pi)}}).filter(Boolean);
     autoPend = {}; autoPendAt = 0;
     if (parts.length) { try { logSys('<span class="text-amber-300">自動合成：' + parts.join('、') + '</span>'); } catch (e) {} }
-  }
-  function autoRun() {
+  }finally{__P.x(__pi)}}
+  function autoRun() {var __pi=__P.e(5579);try{
     autoT = 0;
     if (!autoDirty) return;
     var p = P();
@@ -1712,42 +1712,42 @@
     if (!res.more || (autoPendAt && Date.now() - autoPendAt >= AUTO_FLUSH)) autoFlush();
     if (res.done) { try { var mm = document.getElementById('rp-modal'); if (mm && mm.style.display !== 'none' && document.getElementById('rp-list')) render(); } catch (e) {} }
     return res;
-  }
+  }finally{__P.x(__pi)}}
   // 遺物進背包（掉落、戰利品、獎勵）→ 排一輪
   if (typeof window.gainItem === 'function') {
     var oGainAuto = window.gainItem;
-    window.gainItem = function (id) {
+    window.gainItem = function (id) {var __pi=__P.e(5580);try{
       var r = oGainAuto.apply(this, arguments);
       try { if (typeof id === 'string' && (id.indexOf('relic_') === 0 || id.indexOf('wpn_') === 0) && autoArmed() && KIND_OK(DB.items[id])) autoKick(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  function setAuto(on, cap) {
+  function setAuto(on, cap) {var __pi=__P.e(5581);try{
     var c = ensureCfg(); if (!c) return;
     if (cap != null) c.cap = Math.max(1, Math.min(BATCH_MAX, Math.floor(Number(cap) || 5)));
     if (on != null) c.on = !!on;
     if (c.on) autoKick();
-  }
-  function setExclude(base, ex) { var c = ensureCfg(); if (!c) return; if (ex) c.ex[base] = 1; else { delete c.ex[base]; if (c.on) autoKick(); } }
-  function askAuto(on) {
+  }finally{__P.x(__pi)}}
+  function setExclude(base, ex) {var __pi=__P.e(5582);try{ var c = ensureCfg(); if (!c) return; if (ex) c.ex[base] = 1; else { delete c.ex[base]; if (c.on) autoKick(); } }finally{__P.x(__pi)}}
+  function askAuto(on) {var __pi=__P.e(5583);try{
     if (!on) { setAuto(false); return render(); }
     var cap = capOf(autoCfg());
     var msg = '背包裡和之後撿到的同款遺物，會自動合到 +' + cap + '，龍鑽與金幣照扣（' + (cap >= 6 ? '+6 以上有失敗機率，失敗規則照常' : '不夠就先不合') + '）。\n不想被合的遺物，選它勾「不要自動合成」或上鎖。';
     var go = function () { setAuto(true); render(); };
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '自動合成', message: msg, okText: '開啟', cancelText: '取消', onOk: go, onCancel: render, onDismiss: render });
     else if (confirm(msg)) go(); else render();
-  }
+  }finally{__P.x(__pi)}}
   // 面板：上方的自動合成設定、選中那一列的一鍵合成
-  function autoHtml() {
+  function autoHtml() {var __pi=__P.e(5584);try{
     if (!batchOn() || classicNow() || !P()) return '';
     var c = autoCfg(), cap = capOf(c), opts = '';
     for (var i = 1; i <= BATCH_MAX; i++) opts += '<option value="' + i + '"' + (i === cap ? ' selected' : '') + '>合到 +' + i + '</option>';
     return '<div class="rp-autobar"><label class="rp-chk"><input type="checkbox" id="rp-auto-on"' + (c.on ? ' checked' : '') + '><span>撿到遺物時自動合成</span></label>'
       + '<select id="rp-auto-cap" aria-label="自動合成的上限">' + opts + '</select>'
       + '<div class="rp-sub">同款同階的遺物自動往上合，費用照扣、不夠就先不合；上鎖和穿在身上的不會動。</div></div>';
-  }
-  function batchHtml(g) { return withAnyFx(function () { return batchHtml0(g); }); }
-  function batchHtml0(g) {
+  }finally{__P.x(__pi)}}
+  function batchHtml(g) {var __pi=__P.e(5585);try{ return withAnyFx(function () { return batchHtml0(g); }); }finally{__P.x(__pi)}}
+  function batchHtml0(g) {var __pi=__P.e(5586);try{
     if (!batchOn() || classicNow() || !g || g.asc != null || g.evo != null || g.fx3) return '';
     var c = autoCfg(), h = '', top = chainTop(g.base, g.fx);
     if (g.stacks.length && g.n < top) {
@@ -1761,9 +1761,9 @@
     }
     if (c && c.on && chainTop(g.base, null) > 0) h += '<label class="rp-chk"><input type="checkbox" data-rpex="' + esc(g.base) + '"' + (c.ex[g.base] ? ' checked' : '') + '><span>不要自動合成</span></label>';
     return h ? '<div class="rp-batch">' + h + '</div>' : '';
-  }
+  }finally{__P.x(__pi)}}
 
-  function ask(key) {
+  function ask(key) {var __pi=__P.e(5589);try{
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
     var t = g.n + 1, c = pairFix(g, costOf(t, g.base)), nm = DB.items[g.base].n;
     var msg = c.merge
@@ -1772,14 +1772,14 @@
     var direct = g.cnt >= c.need && (!c.matNeed || ((matGroup(g, c.matLv) || {}).cnt || 0) >= c.matNeed), plan = direct ? null : autoPlan(g);
     if (plan) {
       var cnt = {}; plan.steps.forEach(function (lv) { cnt[lv] = (cnt[lv] || 0) + 1; });
-      msg = '材料不夠，先自動補料：' + Object.keys(cnt).map(function (lv) { return '合成 +' + lv + ' ×' + cnt[lv]; }).join('、') + '（都是 100%，用背包裡沒詞綴的低階同款）。\n'
+      msg = '材料不夠，先自動補料：' + Object.keys(cnt).map(function (lv) {var __pi=__P.e(5587);try{ return '合成 +' + lv + ' ×' + cnt[lv]; }finally{__P.x(__pi)}}).join('、') + '（都是 100%，用背包裡沒詞綴的低階同款）。\n'
         + msg + '\n全部合計：' + plan.cost.dia.toLocaleString() + ' 龍鑽＋' + plan.cost.gold.toLocaleString() + ' 金幣' + (plan.cost.crystal ? '＋席琳結晶 ' + plan.cost.crystal.toLocaleString() + ' 顆' : '') + '。';
     }
-    var go = function () { var r = plan ? runPlan(g, plan) : upgrade(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5588);try{ var r = plan ? runPlan(g, plan) : upgrade(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '遺物合成', message: msg, okText: '確定', cancelText: '取消', onOk: go });
     else if (confirm(msg)) go();
-  }
-  function attrPanel() {
+  }finally{__P.x(__pi)}}
+  function attrPanel() {var __pi=__P.e(5591);try{
     var it = relicWpnForAttr();
     if (!it) return '';
     var cur = (typeof getAttrAffix === 'function') ? getAttrAffix(it.attr) : null, mg = (typeof getAttrMagicProc === 'function') ? getAttrMagicProc(it) : null;
@@ -1788,24 +1788,24 @@
       + (mg ? '<span>屬性魔法 <b>' + '★'.repeat(mg.star) + ' ' + esc(mg.star >= 5 && ATTR5[mg.ele] ? ATTR5[mg.ele].n : ((DB.skills[mg.skId] || {}).n || mg.skId)) + '</b></span>' : '') + '</div>';
     var cap = starCap(it), sc0 = cur ? ATTR_SCROLLS[cur.ele] : null, h0 = sc0 ? cnt(sc0.id) : 0, st0 = mg ? mg.star : 0;
     html += '<div class="rp-kv"><span>一鍵衝星（沿用目前屬性，到目標或卷軸用完就停）</span></div><div class="rp-btns">'
-      + [[3, '一鍵 3 星'], [4, '洗到 4 星'], [5, '一鍵 5 星']].map(function (x) {
+      + [[3, '一鍵 3 星'], [4, '洗到 4 星'], [5, '一鍵 5 星']].map(function (x) {var __pi=__P.e(5590);try{
         var n = x[0], up = n === 4, at5 = cur && cur.tier >= 5;
         var why = !cur ? '先賦予屬性' : n > cap ? '要昇華支配' : (at5 && st0 >= n) ? '已達成' : !h0 ? '沒有卷軸' : '';
         var sub = up ? '★3 每張 1%' : (sc0 ? esc(sc0.n.replace('武器強化卷軸', '')) + ' ' + h0.toLocaleString() : '');
         return '<button type="button" data-autostar="' + n + '"' + (why ? ' disabled title="' + why + '"' : '') + '>' + x[1] + '<small>' + (why ? why + (up && sub ? '・' + sub : '') : sub) + '</small></button>';
-      }).join('') + '</div>'
+      }finally{__P.x(__pi)}}).join('') + '</div>'
       + '<p class="rp-note">先衝到屬性第 5 階才開始加星。1～3 星每張 1% 抽（同一種 +1 星、別種從 1 星重來）；3 星以上改用洗的：★3 每張 1%、★4 每張 0.5% 抽一種，抽到同一種 +1 星；抽到別種時 ★3 會換成那種魔法（維持 3 星），★4 跌回 3 星（4 星起魔法鎖住不換）。5 星把魔法換成該屬性的大招，不能再洗。4、5 星只有昇華支配、至高的支配能升（+15 沒昇華最高 3 星）。昇華、進化時屬性階、星數與其他詞綴都會保留。</p>';
     return html;
-  }
+  }finally{__P.x(__pi)}}
   // 碧恩：裝備 +15 以上遺物武器時，上面原本的四顆屬性按鈕直接改走遺物規則；下面多一塊「遺物武器：一鍵衝星」
-  var refreshAttr = function () {
+  var refreshAttr = function () {var __pi=__P.e(5592);try{
     try { if (document.getElementById('rp-list')) render(); } catch (e) {}
     var el = document.getElementById('interaction-content');
     if (el && el.querySelector('#rp-bian') && typeof window.renderBianAttr === 'function') { try { window.renderBianAttr(el); } catch (e) {} }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.doBianAttr === 'function') {
     var oDoBian = window.doBianAttr;
-    window.doBianAttr = function (slotKey, ele) {
+    window.doBianAttr = function (slotKey, ele) {var __pi=__P.e(5593);try{
       var p = P();
       if (!inHama && enabled() && slotKey === 'wpn' && p && p.eq && p.eq.wpn && relicWpnForAttr() === p.eq.wpn) {
         var r = hamaAttr(ele);
@@ -1814,11 +1814,11 @@
         return;
       }
       return oDoBian.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.renderBianAttr === 'function') {
     var oRenderBian = window.renderBianAttr;
-    window.renderBianAttr = function (el) {
+    window.renderBianAttr = function (el) {var __pi=__P.e(5595);try{
       var r = oRenderBian.apply(this, arguments);
       try {
         if (!enabled() || !el || !P()) return r;
@@ -1831,26 +1831,26 @@
             : '<p class="rp-note">遺物武器要先在哈瑪大師那裡強化到 +15，才能在這裡賦予屬性' + (wd && wd.relicPlus ? '（你的主手目前 +' + wd.relicPlus + '）' : '') + '。昇華支配、至高的支配的屬性魔法最高 5 星。</p>')
           + '</section>';
         host.appendChild(box);
-        box.addEventListener('click', function (e) {
+        box.addEventListener('click', function (e) {var __pi=__P.e(5594);try{
           var aa = e.target.closest('[data-autostar]'); if (aa && !aa.disabled) { askAutoAttr(Number(aa.getAttribute('data-autostar'))); return; }
           var ab = e.target.closest('[data-attr]'); if (ab && !ab.disabled) { var ar = hamaAttr(ab.getAttribute('data-attr')); if (!ar.ok) { try { logSys('<span class="text-red-400">' + esc(ar.msg) + '</span>'); } catch (e3) {} } refreshAttr(); }
-        });
+        }finally{__P.x(__pi)}});
       } catch (e) { console.warn('[AFK-relicplus] bian', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── 至高的支配：第三詞綴（玩家 2026-10-25）──
   //   武器：至高的支配就能抽；防具：要先湊滿 6 件至高的支配、發動過「席琳的永生」才開放；飾品（戒指／耳環／項鍊／腰帶）沒有第三詞綴
   //   每次消耗六種時空材料各 1 ＋ 至暗星塵 20，抽到的會取代原本的第三詞綴（可重抽）
   var FX3_COST = { stardust: 20 };
-  var fx3Lock = function (g) {
+  var fx3Lock = function (g) {var __pi=__P.e(5596);try{
     var d = DB.items[g.base], p = P();
     if (!g || g.evo == null) return '只有至高的支配才能抽第三詞綴。';
     if (!d || d.type === 'acc') return '飾品（戒指、耳環、項鍊、腰帶）沒有第三詞綴，最高就是昇華支配。';
     if (d.type === 'arm' && !(p && p._afkImmortalSeen)) return '防具的第三詞綴：先湊滿 6 件至高的支配、發動過「席琳的永生」才會開放。';
     return null;
-  };
-  function rollFx3(key) {
+  }finally{__P.x(__pi)}};
+  function rollFx3(key) {var __pi=__P.e(5599);try{
     if (!enabled()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (typeof state !== 'undefined' && state && state.ff) return { ok: false, msg: '補跑中，請稍候再試。' };
@@ -1858,8 +1858,8 @@
     var lock = fx3Lock(g); if (lock) return { ok: false, msg: lock };
     var miss = TS_MATS.filter(function (id) { return invCnt(id) < 1; });
     if (invCnt('afk_dark_stardust') < FX3_COST.stardust) miss.push('至暗星塵 ×' + FX3_COST.stardust);
-    if (miss.length) return { ok: false, msg: '材料不足：' + miss.map(function (id) { return (DB.items[id] || {}).n || id; }).join('、') };
-    var pool = donorsFor(g.base).filter(function (id) { return id !== g.fx && id !== g.fx3 && !/~/.test(id); });
+    if (miss.length) return { ok: false, msg: '材料不足：' + miss.map(function (id) {var __pi=__P.e(5597);try{ return (DB.items[id] || {}).n || id; }finally{__P.x(__pi)}}).join('、') };
+    var pool = donorsFor(g.base).filter(function (id) {var __pi=__P.e(5598);try{ return id !== g.fx && id !== g.fx3 && !/~/.test(id); }finally{__P.x(__pi)}});
     if (!pool.length) return { ok: false, msg: '沒有可以繼承的遺物。' };
     var fx3 = pool[Math.floor(Math.random() * pool.length)];
     var gu = /\|(\d)(\d)$/.exec(g.key || ''); var newId = makeId(g.base, g.n, g.fx, 5, g.evo, fx3, gu ? +gu[1] : 0, 0);   // 11-30：重抽第三詞綴＝它的提升階段歸零，第二詞綴的階段保留
@@ -1874,37 +1874,37 @@
     var msg = DB.items[g.base].n + '的第三詞綴甦醒了：繼承「' + DB.items[fx3].n + '」' + (DB.items[newId] && DB.items[newId].relicFx3Mech ? '的新機制' : DB.items[newId] && DB.items[newId].d && DB.items[newId].d.indexOf('沒有新特效') >= 0 ? '（沒有新特效 → ' + noFxTxt(DB.items[newId]) + '）' : '的特效') + '。';
     try { logSys('<span class="text-yellow-300 font-bold">' + esc(msg) + '</span>'); } catch (e) {}
     return { ok: true, id: newId, fx3: fx3, msg: msg };
-  }
-  function askFx3(key) {
+  }finally{__P.x(__pi)}}
+  function askFx3(key) {var __pi=__P.e(5601);try{
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
     var nm = DB.items[g.base].n;
     var msg = '為「' + nm + '至高的支配」抽第三詞綴：隨機繼承一件同部位遺物的特效（沒有新特效時改為四屬性抗性 +3）。\n消耗六種時空材料各 1 個、至暗星塵 ' + FX3_COST.stardust + ' 個。' + (g.fx3 ? '\n目前的第三詞綴「' + ((DB.items[g.fx3] || {}).n || g.fx3) + '」會被取代。' : '');
-    var go = function () { var r = rollFx3(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5600);try{ var r = rollFx3(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '第三詞綴', message: msg, okText: '抽取', cancelText: '取消', onOk: go });
     else if (confirm(msg)) go();
-  }
-  function askEvo(key) {
+  }finally{__P.x(__pi)}}
+  function askEvo(key) {var __pi=__P.e(5603);try{
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
     var nm = DB.items[g.base].n;
     var msg = DB.items[g.base].type === 'wpn'
       ? '把「+5 ' + nm + '昇華支配」進化為「' + nm + '至高的支配」，成功率 100%。\n消耗六種時空材料各 1 個，進化時直接附上「第三詞綴」。\n\n⚠ 凡鐵褪去的那一刻，它的光芒會直達天上——有神祇嫉妒這股力量，沉睡在冥界的席琳也會察覺。武器一成為至高的支配，就會被纏上席琳的封印，成為「' + nm + '至高支配・封」：在次元裂縫裡造成的傷害 −10%。\n要解開封印，得帶著它去席琳神殿，找「次元的鍛造師」。'
       : '把「+5 ' + nm + '昇華支配」進化為「' + nm + '至高的支配」，成功率 100%。\n消耗六種時空材料各 1 個，隨機獲得一種至高的支配特效。\n裝滿 6 件至高的支配：發動「至暗支配・席琳的永生」（免疫死亡一次，冷卻 30 秒）。';
-    var go = function () { var r = evolve(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5602);try{ var r = evolve(key); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '至高的支配', message: msg, okText: '進化', cancelText: '取消', onOk: go });
     else if (confirm(msg)) go();
-  }
-  function askAsc(key) {
+  }finally{__P.x(__pi)}}
+  function askAsc(key) {var __pi=__P.e(5605);try{
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
     var A = g.asc == null ? 0 : g.asc + 1, c = ascCost(A), rate = Math.min(1, c.rate + 0.1 * dustUse), nm = DB.items[g.base].n;
     var st = stoneUse && A >= 1 && stoneOf(g.base);
     if (st) { c = { dia: 0, items: {}, equip: [], rate: 1 }; rate = 1; }
     var msg = (A === 0 ? '把 +' + g.n + ' ' + nm + ' 昇華為「+0 ' + nm + '昇華支配」' : '強化為「+' + A + ' ' + nm + '昇華支配」') + '，成功率 ' + Math.round(rate * 100) + '%'
       + (st ? '（使用 1 顆' + DB.items[stoneOf(g.base)].n + '，不需要其他材料）' : (dustUse ? '（使用夢域塵 ' + dustUse + ' 顆）' : '')) + '。\n會消耗清單上的全部材料' + (c.equip.length ? '（包含四大古代龍鱗盔甲與真．冥皇套裝各 1 件）' : '') + '；失敗時材料消耗、遺物不會消失。';
-    var go = function () { var r = ascend(key, dustUse, !!st); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
+    var go = function () {var __pi=__P.e(5604);try{ var r = ascend(key, dustUse, !!st); render(); if (!r.ok) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '昇華支配', message: msg, okText: '確定', cancelText: '取消', danger: true, onOk: go });
     else if (confirm(msg)) go();
-  }
-  function open() {
+  }finally{__P.x(__pi)}}
+  function open() {var __pi=__P.e(5606);try{
     if (!enabled() || !P()) return;
     if (!document.getElementById('rp-modal')) build();
     var mm = document.getElementById('rp-modal');
@@ -1913,21 +1913,21 @@
     render();
     layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(doClose) : null;
     document.getElementById('rp-x').focus();
-  }
-  function close() {
+  }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(5607);try{
     var mm = document.getElementById('rp-modal');
     if (mm && mm.classList.contains('rp-embed')) { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); return; }
     if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose();
-  }
+  }finally{__P.x(__pi)}}
   // 從燃柳村 NPC 進來：放進遊戲本身的 NPC 對話框（標題、關閉鈕、字體與其他 NPC 一致）
-  function embed(div) {
+  function embed(div) {var __pi=__P.e(5608);try{
     if (!enabled() || !P() || !div) return;
     if (!document.getElementById('rp-modal')) build();
     var mm = document.getElementById('rp-modal');
     mm.classList.add('rp-embed'); div.innerHTML = ''; div.appendChild(mm); mm.style.display = 'block';
     render();
-  }
-  function doClose() { layer = null; var m = document.getElementById('rp-modal'); if (m) m.style.display = 'none'; }
+  }finally{__P.x(__pi)}}
+  function doClose() {var __pi=__P.e(5609);try{ layer = null; var m = document.getElementById('rp-modal'); if (m) m.style.display = 'none'; }finally{__P.x(__pi)}}
 
   // 入口只剩燃柳村 NPC「哈瑪大師」（玩家 2026-10-26：遺物收集冊只保留「整理重複遺物」，強化與昇華一律到 NPC）
   // 燃柳村 NPC「哈瑪大師」：點了直接打開遺物強化視窗
@@ -1944,11 +1944,11 @@
   } catch (e) {}
   if (typeof window.interactNPC === 'function') {
     var oNpc = window.interactNPC;
-    window.interactNPC = function (npcId) {
+    window.interactNPC = function (npcId) {var __pi=__P.e(5610);try{
       var r = oNpc.apply(this, arguments);
       if (enabled() && npcId === 'npc_hama') { try { embed(document.getElementById('interaction-content')); } catch (e) {} }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
 
@@ -1959,7 +1959,7 @@
   //    昇華支配遺物不再跳過，改成上限 ×1.5
   //    2026-11-02 16:41：面板 ×3 → ×2；全隊共用一份額度（玩家：降低存檔壓力、削弱傷害）；額度記在 WeakMap，不寫進怪物物件（不進存檔）
   var DOTB = new WeakMap(), DOT_PANEL = 2, DOT_HP = 0.005;   // 2026-11-02 17:20：最大 HP 1% → 0.5%
-  window.__afkDotGate = function (m, dmg, attacker, asc) {
+  window.__afkDotGate = function (m, dmg, attacker, asc) {var __pi=__P.e(5611);try{
     if (!m || typeof m !== 'object' || !(dmg > 0)) return Math.max(0, dmg || 0);
     var sec = Math.floor(((typeof state !== 'undefined' && state && state.ticks) || 0) / 10);
     var mhp = Number(m.hp) || Number(m.maxHp) || Number(m.mhp) || Number(m.curHp) || 0;
@@ -1974,24 +1974,24 @@
     var allow = Math.max(0, Math.min(dmg, cap - b.used));
     b.used += allow;
     return allow;
-  };
-  window.__afkDotCap = function (m, dmg) {
+  }finally{__P.x(__pi)}};
+  window.__afkDotCap = function (m, dmg) {var __pi=__P.e(5612);try{
     if (!enabled()) return dmg;
     try {
       if (!m || !(dmg > 0)) return dmg;
       return window.__afkDotGate(m, dmg, null, !!m._afkAscDot);
     } catch (e) { return dmg; }
-  };
+  }finally{__P.x(__pi)}};
 
   // 11-23 17:27 Ping：這一秒的持續傷害額度已經被別的出血層／中毒用完時，核心還是會印「受到出血傷害 0 點（5 層）」→ 0 點的不印
   if (typeof window.logCombat === 'function') {
     var oLogCombat = window.logCombat;
-    window.logCombat = function (h, kind) { if (kind === 'dot' && typeof h === 'string' && (/受到(出血|中毒)傷害 0 點/.test(h) || /受到出血傷害 1 點（(?:[2-9]|\d\d) 層）/.test(h))) return;   /* 多層卻只有 1 點＝額度用完後的保底，也不印 */ return oLogCombat.apply(this, arguments); };
+    window.logCombat = function (h, kind) {var __pi=__P.e(5613);try{ if (kind === 'dot' && typeof h === 'string' && (/受到(出血|中毒)傷害 0 點/.test(h) || /受到出血傷害 1 點（(?:[2-9]|\d\d) 層）/.test(h))) return;   /* 多層卻只有 1 點＝額度用完後的保底，也不印 */ return oLogCombat.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('logCombat = window.logCombat'); } catch (e) {}
   }
 
   // 幸運暴走兔腳：可以戴兩個，遺物掉落判定 ×2 → 兩個 ×4（核心補丁 16 讀這個函式）
-  window.__afkRelicDropMult = function () {
+  window.__afkRelicDropMult = function () {var __pi=__P.e(5614);try{
     if (!enabled()) return 1;
     try {
       if (typeof player === 'undefined' || !player || player._allyName || (typeof _recomputingAlly !== 'undefined' && _recomputingAlly) || !player.eq) return 1;
@@ -2005,26 +2005,26 @@
       }
       return mult;
     } catch (e) { return 1; }
-  };
+  }finally{__P.x(__pi)}};
 
   var rawUpgrade = upgrade;
   upgrade = withEq(upgrade); ascend = withEq(ascend); evolve = withEq(evolve); rollFx3 = withEq(rollFx3);
-  var featureApi = { autoAttr: autoAttr, rollFx3: rollFx3, fx3Lock: fx3Lock, hamaAttr: hamaAttr, ascend: ascend, ascCost: ascCost, craftStardust: craftStardust, open: open, upgrade: upgrade, groups: groups, ensure: ensure, exchange: exchange, embed: embed, evolve: evolve, equippedEvo: equippedEvo, EVO: EVO, buildDef: buildDef, costOf: costOf, donorsFor: donorsFor, makeId: makeId, parseId: parseId, remember: remember, fxAt: fxAt, kindOk: KIND_OK, planBatch: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0]; return g ? bestPlan(g.base, g.fx, g.n, T) : null; }, batch: batchRun, askBatch: askBatch, batchMsg: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0], pl = g && bestPlan(g.base, g.fx, g.n, T); return pl ? batchMsg(g, pl) : ''; }, autoSet: setAuto, autoExclude: setExclude, autoNow: function () { autoDirty = true; if (autoT) { clearTimeout(autoT); autoT = 0; } return autoRun(); }, autoFlush: autoFlush, autoPending: function () { return !!autoT; }, select: function (key) { ui.sel = key; render(); }, ui: ui };
-  Object.defineProperty(window, '__afkRelicPlus', { configurable: true, get: function () { return enabled() ? featureApi : null; } });
+  var featureApi = { autoAttr: autoAttr, rollFx3: rollFx3, fx3Lock: fx3Lock, hamaAttr: hamaAttr, ascend: ascend, ascCost: ascCost, craftStardust: craftStardust, open: open, upgrade: upgrade, groups: groups, ensure: ensure, exchange: exchange, embed: embed, evolve: evolve, equippedEvo: equippedEvo, EVO: EVO, buildDef: buildDef, costOf: costOf, donorsFor: donorsFor, makeId: makeId, parseId: parseId, remember: remember, fxAt: fxAt, kindOk: KIND_OK, planBatch: function (key, T) {var __pi=__P.e(5615);try{ var g = groups().filter(function (x) { return x.key === key; })[0]; return g ? bestPlan(g.base, g.fx, g.n, T) : null; }finally{__P.x(__pi)}}, batch: batchRun, askBatch: askBatch, batchMsg: function (key, T) {var __pi=__P.e(5616);try{ var g = groups().filter(function (x) { return x.key === key; })[0], pl = g && bestPlan(g.base, g.fx, g.n, T); return pl ? batchMsg(g, pl) : ''; }finally{__P.x(__pi)}}, autoSet: setAuto, autoExclude: setExclude, autoNow: function () {var __pi=__P.e(5617);try{ autoDirty = true; if (autoT) { clearTimeout(autoT); autoT = 0; } return autoRun(); }finally{__P.x(__pi)}}, autoFlush: autoFlush, autoPending: function () { return !!autoT; }, select: function (key) { ui.sel = key; render(); }, ui: ui };
+  Object.defineProperty(window, '__afkRelicPlus', { configurable: true, get: function () {var __pi=__P.e(5618);try{ return enabled() ? featureApi : null; }finally{__P.x(__pi)}} });
   // ── 遺物・司祭苦行套裝（玩家 2026-10-24）：名稱標上遺物；墮落的司祭一～五階每殺一隻判定一次 0.0001%，中了從五件裡隨機給一件 ──
-  (function () {
+  (function () {var __pi=__P.e(5622);try{
     var PIECES = ['relic_priest_hood', 'relic_priest_gloves', 'relic_priest_collar', 'relic_priest_robe', 'relic_priest_sandals'];
-    PIECES.forEach(function (id) { var d = DB.items[id]; if (d && typeof d.d === 'string' && d.d.indexOf('遺物・司祭苦行套裝') < 0) d.d = d.d.replace('司祭苦行套裝', '遺物・司祭苦行套裝'); });
+    PIECES.forEach(function (id) {var __pi=__P.e(5619);try{ var d = DB.items[id]; if (d && typeof d.d === 'string' && d.d.indexOf('遺物・司祭苦行套裝') < 0) d.d = d.d.replace('司祭苦行套裝', '遺物・司祭苦行套裝'); }finally{__P.x(__pi)}});
     try {
       if (typeof MOB_DROPS === 'undefined') return;
-      ['一', '二', '三', '四', '五'].forEach(function (k) {
+      ['一', '二', '三', '四', '五'].forEach(function (k) {var __pi=__P.e(5621);try{
         var key = '墮落的司祭(' + k + '階)', list = MOB_DROPS[key]; if (!list) return;
         var rate = 0;
         for (var i = list.length - 1; i >= 0; i--) { var e = list[i], id = Array.isArray(e) ? e[0] : e; if (PIECES.indexOf(id) >= 0) { rate = Math.max(rate, Number(e[1]) || 0); list.splice(i, 1); } }
         if (!rate) return;
-        PIECES.forEach(function (id) { if (DB.items[id]) list.push([id, rate / PIECES.length]); });   // 五件均分＝一次判定、隨機一件
-      });
+        PIECES.forEach(function (id) {var __pi=__P.e(5620);try{ if (DB.items[id]) list.push([id, rate / PIECES.length]); }finally{__P.x(__pi)}});   // 五件均分＝一次判定、隨機一件
+      }finally{__P.x(__pi)}});
     } catch (e) { console.warn('[AFK-relicplus] 司祭苦行掉落', e); }
-  })();
+  }finally{__P.x(__pi)}})();
   if (enabled()) console.log('[AFK-relicplus] 已啟用：遺物合成（武器 +1～+15）');
-})();
+}finally{__P.x(__pi)}})();

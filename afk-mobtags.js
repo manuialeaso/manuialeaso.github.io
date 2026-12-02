@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mobtags.js — 怪物標籤（Ping 11-17：全部怪物貼標籤，之後用 RO 的方式「對某標籤增加傷害」）
  *
  *   標籤由怪物資料自動判斷（種族、體型、頭目旗標、名字），每隻怪可以有好幾個：
@@ -12,7 +12,7 @@
  *   顯示：怪物／掉落查詢的怪物卡多一行「標籤」。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19593);try{
   var W = window;
   var TAGS = {
     boss: { n: '頭目' }, god: { n: '神族' }, human: { n: '人形' }, undead: { n: '不死' }, wolf: { n: '狼人' },
@@ -33,13 +33,13 @@
     element: ['元素', '四色', '地靈'],
     construct: ['高崙', '星之守衛', '寶箱', '魔法生物', '史萊姆']
   };
-  var BY = {}; Object.keys(RACE).forEach(function (k) { RACE[k].forEach(function (r) { (BY[r] = BY[r] || []).push(k); }); });
+  var BY = {}; Object.keys(RACE).forEach(function (k) {var __pi=__P.e(19585);try{ RACE[k].forEach(function (r) { (BY[r] = BY[r] || []).push(k); }); }finally{__P.x(__pi)}});
   var GOD_NAME = /女神|殷海薩|瑪普勒|帕格里奧|沙哈|葛蘭肯|伊娃|終焉的席琳|席琳伴身|席琳幻影|死亡女神/;
   var cache = typeof WeakMap === 'function' ? new WeakMap() : null;
-  var of = function (m) {
+  var of = function (m) {var __pi=__P.e(19587);try{
     if (!m || typeof m !== 'object') return [];
     if (cache && cache.has(m)) return cache.get(m);
-    var out = [], add = function (k) { if (out.indexOf(k) < 0) out.push(k); };
+    var out = [], add = function (k) {var __pi=__P.e(19586);try{ if (out.indexOf(k) < 0) out.push(k); }finally{__P.x(__pi)}};
     var race = String(m.race || ''), n = String(m.n || '');
     if (m.boss) add('boss');
     (BY[race] || []).forEach(add);
@@ -50,21 +50,21 @@
     if (m.s === 'L') add('large'); else if (m.s === 'S') add('small');
     if (cache) cache.set(m, out);
     return out;
-  };
+  }finally{__P.x(__pi)}};
   var has = function (m, k) { return of(m).indexOf(k) >= 0; };
   var name = function (k) { return (TAGS[k] && TAGS[k].n) || k; };
   // ── 對標籤增加傷害 ──
   var bonus = [];
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var gearPct = function (actor, tags) {
+  var P = function () {var __pi=__P.e(19588);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var gearPct = function (actor, tags) {var __pi=__P.e(19590);try{
     var s = 0, eq = actor && actor.eq; if (!eq || typeof DB === 'undefined') return 0;
-    Object.keys(eq).forEach(function (k) { var it = eq[k], d = it && DB.items[it.id], v = d && d.vsTag; if (!v) return; tags.forEach(function (t) { s += Number(v[t]) || 0; }); });
+    Object.keys(eq).forEach(function (k) {var __pi=__P.e(19589);try{ var it = eq[k], d = it && DB.items[it.id], v = d && d.vsTag; if (!v) return; tags.forEach(function (t) { s += Number(v[t]) || 0; }); }finally{__P.x(__pi)}});
     return s;
-  };
-  var hook = function () {
+  }finally{__P.x(__pi)}};
+  var hook = function () {var __pi=__P.e(19592);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.damage.__afkTags || C.__hkTags) return;   // 只包一次（11-17 修：之前 load 後會被重複包好幾層）
     var o = C.damage;
-    var f = function (actor, target, amount, opt) {
+    var f = function (actor, target, amount, opt) {var __pi=__P.e(19591);try{
       var v = o.apply(this, arguments);
       try {
         if (!(v > 0) || !actor || !actor.cls || !target || target._isAlly) return v;
@@ -74,9 +74,9 @@
         if (pct) v = Math.max(0, Math.floor(v * (1 + pct / 100)));
       } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkTags = true; C.damage = f; C.__hkTags = true;
-  };
+  }finally{__P.x(__pi)}};
   hook(); W.addEventListener('load', function () { hook(); setTimeout(hook, 3000); });
   W.LineageMobTags = { TAGS: TAGS, RACE: RACE, of: of, has: has, name: name, isGod: function (m) { return has(m, 'god'); }, bonus: bonus, names: function (m) { return of(m).map(name); } };
-})();
+}finally{__P.x(__pi)}})();

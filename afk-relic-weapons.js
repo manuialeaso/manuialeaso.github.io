@@ -1,9 +1,9 @@
-/* 武器遺物：逐件階段設定與戰鬥事件。所有時間以秒表示，傷害複本不反覆觸發。
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* 武器遺物：逐件階段設定與戰鬥事件。所有時間以秒表示，傷害複本不反覆觸發。
  * Source: approved 2026-10-22 relic catalog. Runtime contract: afk-relic-runtime.js.
  * Player-facing prose is separate from executable numeric rules; never parse prose for combat.
  */
 (function(){
-  'use strict';
+  'use strict';var __pi=__P.e(5048);try{
   var META = [
     {"id":1,"key":"relic_shadow_stinger","name":"來自陰影的刺劍","lore":"影魔自陰影中遞出的刺劍，專取殘喘者性命。","texts":["即死 100%（命中生命低於 10% 目標時發動）；出血（命中疊加 8 秒流血，每秒造成該次傷害 20%）","即死 100%（命中生命低於 15% 的目標時發動）；出血（命中疊加 8 秒流血，每秒造成該次傷害 25%）","即死 100%（命中生命低於 20% 的目標時發動）；出血（命中疊加 8 秒流血，每秒造成該次傷害 30%）","即死 100%（命中生命低於 20% 的目標時發動）；命中時 50% 機率使全體敵人各附加 8 層流血，每層每秒造成該次普通攻擊傷害的 50%，持續 8 秒。","即死 100%（命中生命低於 20% 的目標時發動）；命中時 100% 使全體敵人各附加 10 層流血，每層每秒造成該次普通攻擊傷害的 100%，持續 15 秒。"]},
     {"id":2,"key":"relic_thorn_needle","name":"刺針","lore":"名為「刺針」的匕首，專為獵殺蛛類而鑄。","texts":["不死／狼人加成（額外造成 1D20 傷害）；貫穿（無視硬皮額外減傷）；出血（命中疊加 8 秒流血，每秒造成該次傷害 20%）；蜘蛛剋星（對蜘蛛傷害 ×3）","不死／狼人加成（額外造成 1D20 傷害）；貫穿（無視硬皮額外減傷）；出血（命中疊加 8 秒流血，每秒造成該次傷害 25%）；蜘蛛剋星（對蜘蛛傷害 ×4）","不死／狼人加成（額外造成 1D20 傷害）；貫穿（無視硬皮額外減傷）；出血（命中疊加 8 秒流血，每秒造成該次傷害 30%）；蜘蛛剋星（對蜘蛛傷害 ×5）","不死／狼人加成（額外造成 1D20 傷害）；貫穿（無視硬皮額外減傷）；出血（命中疊加 8 秒流血，每秒造成該次傷害 30%）；蜘蛛剋星（對蜘蛛傷害 ×8）；全體追擊 50%（命中時 50% 機率對全體敵人各追加一次該次普通攻擊傷害 100% 的攻擊）","不死／狼人加成（額外造成 1D20 傷害）；貫穿（無視硬皮額外減傷）；出血（命中疊加 8 秒流血，每秒造成該次傷害 30%）；蜘蛛剋星（對蜘蛛傷害 ×10）；全體追擊 100%（每次命中對全體敵人各追加一次該次普通攻擊傷害 50% 的攻擊）"]},
@@ -139,17 +139,17 @@
   ];
   var BY_KEY = {}, BY_ID = {};
   META.forEach(function(m){BY_KEY[m.key]=m;BY_ID[m.id]=m;});
-  var clone=function(x){return x==null?x:JSON.parse(JSON.stringify(x));};
-  var tier=function(n,a){return a!=null?(a>=5?4:3):n>=10?2:n>=5?1:0;};
-  var choose=function(s,a,b,c,d){return [null,a,b,c===undefined?b:c,d===undefined?(c===undefined?b:c):d][s];};
-  var four=function(d,n){['resFire','resWater','resWind','resEarth'].forEach(function(k){d[k]=(Number(d[k])||0)+n;});};
+  var clone=function(x){var __pi=__P.e(4982);try{return x==null?x:JSON.parse(JSON.stringify(x));}finally{__P.x(__pi)}};
+  var tier=function(n,a){var __pi=__P.e(4983);try{return a!=null?(a>=5?4:3):n>=10?2:n>=5?1:0;}finally{__P.x(__pi)}};
+  var choose=function(s,a,b,c,d){var __pi=__P.e(4984);try{return [null,a,b,c===undefined?b:c,d===undefined?(c===undefined?b:c):d][s];}finally{__P.x(__pi)}};
+  var four=function(d,n){var __pi=__P.e(4985);try{['resFire','resWater','resWind','resEarth'].forEach(function(k){d[k]=(Number(d[k])||0)+n;});}finally{__P.x(__pi)}};
   var rate=function(d,k,n){if(d[k])d[k].rate=n;};
-  var setRapid=function(d,p,count,pct){d.rapidfire=p;if(count){d.rapidCount=count;d.rapidFixed=true;}if(pct)d.rapidArrowPct=pct;};
+  var setRapid=function(d,p,count,pct){var __pi=__P.e(4986);try{d.rapidfire=p;if(count){d.rapidCount=count;d.rapidFixed=true;}if(pct)d.rapidArrowPct=pct;}finally{__P.x(__pi)}};
   var setProc=function(d,p){d.procRateBase=p;d.procRatePerEn=0;};
   var setStatus=function(d,p){rate(d,'procStatusSkill',p);};
-  var setCleave=function(d,s,a,b){d.relicCleavePct=choose(s,a||35,b||60,b||60,b||60);d.relicCleaveDuration=choose(s,4,6,6,6);};
+  var setCleave=function(d,s,a,b){var __pi=__P.e(4987);try{d.relicCleavePct=choose(s,a||35,b||60,b||60,b||60);d.relicCleaveDuration=choose(s,4,6,6,6);}finally{__P.x(__pi)}};
   var serial=0;
-  function configure(d,b,n,asc){
+  function configure(d,b,n,asc){var __pi=__P.e(4988);try{
     var m=BY_KEY[d.relicBase]||BY_KEY[b.relicBase]||META.filter(function(x){return x.name===b.n;})[0];
     if(!m)return false;
     var s=tier(n,asc),v=choose.bind(null,s),id=m.id;
@@ -298,10 +298,10 @@
     d.relicEffectText=m.texts[s];
     d.d='【遺物】'+m.lore+'\n'+m.texts[s];
     return true;
-  }
+  }finally{__P.x(__pi)}}
   var HANDLED_EVENTS=Object.create(null);
   'onStats battleEnd battleStart beforeAttack beforeHit hit beforeCastCost beforeSkill skill resonance magicStrike counter beforeCounter beforeHurt hurt kill tick markConsumed elementHit pierce combo doubleBlade shieldBreak petHit directHit'.split(' ').forEach(function(event){HANDLED_EVENTS[event]=true;});
-  function dispatch(event,c,api){
+  function dispatch(event,c,api){var __pi=__P.e(5047);try{
     if(!HANDLED_EVENTS[event])return;
     var item=c.item||c.source||{},m=BY_KEY[c.sourceId||item.relicSourceId||item.relicBase]||BY_ID[c.catalogId||item.relicCatalogId];
     if(!m)return;
@@ -309,41 +309,41 @@
     if(!s)return;
     var a=c.actor,t=c.target,now=Number(c.now)||0,st=api.state(a,m.key),v=choose.bind(null,s);
     var ts=t?api.state(t,m.key):{},D=Math.max(0,Number(c.snapshot==null?c.damage:c.snapshot)||0),actual=Math.max(0,Number(c.actualDamage)||0);
-    var hp=function(x){return api.hp?api.hp(x):Number(x&&((x.curHp!=null)?x.curHp:x.hp))||0;};
-    var maxhp=function(x){return api.mhp?api.mhp(x):Number(x&&(x.mhp||x.hp))||1;};
+    var hp=function(x){var __pi=__P.e(4989);try{return api.hp?api.hp(x):Number(x&&((x.curHp!=null)?x.curHp:x.hp))||0;}finally{__P.x(__pi)}};
+    var maxhp=function(x){var __pi=__P.e(4990);try{return api.mhp?api.mhp(x):Number(x&&(x.mhp||x.hp))||1;}finally{__P.x(__pi)}};
     var ratio=function(x){return hp(x)/Math.max(1,maxhp(x));};
     var tr=t?(c.targetHpBefore==null?ratio(t):c.targetHpBefore/Math.max(1,maxhp(t))):1;
-    var chance=function(p){return (api.random?api.random():Math.random())*100<p;};
+    var chance=function(p){var __pi=__P.e(4991);try{return (api.random?api.random():Math.random())*100<p;}finally{__P.x(__pi)}};
     var cd=function(k,d){return api.cooldown(a,m.key,k,d);};
-    var cnt=function(k,n,threshold){st[k]=(st[k]||0)+(n||1);if(st[k]>=threshold){st[k]-=threshold;return true;}return false;};
-    var targets=function(){return api.targets().filter(function(x){return x&&hp(x)>0&&!x._dead;});};
-    var others=function(){return targets().filter(function(x){return x!==t;});};
-    var team=function(){return (api.team?api.team():[a]).filter(function(x){return x&&!x.dead&&!x._downed&&hp(x)>0;});};
-    var partners=function(){return (api.pets?api.pets():[]).concat(api.summons?api.summons():[]).filter(function(x){return x&&!x.dead&&!x._downed&&hp(x)>0;});};
-    var has=function(x,k){return api.hasStatus?api.hasStatus(x,k):!!(x&&x.st&&x.st[k]>0);};
-    var nativeHard=function(x){return !!(x&&(x.hard||x._nativeHard||x.hardSkinMax>0));};
-    var hard=function(x){return !!(x&&((x.hardSkin!=null?x.hardSkin:x._hardSkin)>0||x.hard&&!x._hardSkinBroken));};
-    var undead=function(x){return !!(x&&(x.un||x.undead||/不死|骷髏|殭屍|亡靈/.test(x.race||'')));};
-    var wolf=function(x){return !!(x&&(x.isWolf||/狼人/.test(x.race||x.n||'')));};
-    var dragon=function(x){return !!(x&&(x.dragon||/龍/.test(x.race||'')));};
-    var weak=function(ele,x){return typeof elementCounterMult==='function'?elementCounterMult(ele,x.e)>1:({fire:'earth',water:'fire',wind:'water',earth:'wind'}[ele]===x.e);};
-    var mult=function(n){c.damage=Math.max(0,(Number(c.damage)||0)*n);};
-    var add=function(n){c.damage=Math.max(0,(Number(c.damage)||0)+n);};
-    var hit=function(x,n,ele,type){if(!x||hp(x)<=0)return 0;var r=api.damage(x,n,{source:m.key,actor:a,ascended:s>=3,element:ele||'none',type:type||'physical',react:false,snapshotCopy:true});return typeof r==='number'?r:Number(r&&r.actualDamage)||0;};
-    var aoe=function(n,ele,type,exclude){var sum=0;targets().forEach(function(x){if(x!==exclude)sum+=hit(x,n,ele,type);});return sum;};
-    var dot=function(x,k,l,p,d,cap,flat){if(!x||hp(x)<=0)return;api.dot(x,k,{damage:flat==null?D*p:flat,layers:l,duration:d==null?8:d,owner:a,cap:(k==='poison'||k==='bleed')?50:(cap||1),source:m.key,ascended:s>=3});};
+    var cnt=function(k,n,threshold){var __pi=__P.e(4992);try{st[k]=(st[k]||0)+(n||1);if(st[k]>=threshold){st[k]-=threshold;return true;}return false;}finally{__P.x(__pi)}};
+    var targets=function(){var __pi=__P.e(4993);try{return api.targets().filter(function(x){return x&&hp(x)>0&&!x._dead;});}finally{__P.x(__pi)}};
+    var others=function(){var __pi=__P.e(4994);try{return targets().filter(function(x){return x!==t;});}finally{__P.x(__pi)}};
+    var team=function(){var __pi=__P.e(4996);try{return (api.team?api.team():[a]).filter(function(x){var __pi=__P.e(4995);try{return x&&!x.dead&&!x._downed&&hp(x)>0;}finally{__P.x(__pi)}});}finally{__P.x(__pi)}};
+    var partners=function(){var __pi=__P.e(4998);try{return (api.pets?api.pets():[]).concat(api.summons?api.summons():[]).filter(function(x){var __pi=__P.e(4997);try{return x&&!x.dead&&!x._downed&&hp(x)>0;}finally{__P.x(__pi)}});}finally{__P.x(__pi)}};
+    var has=function(x,k){var __pi=__P.e(4999);try{return api.hasStatus?api.hasStatus(x,k):!!(x&&x.st&&x.st[k]>0);}finally{__P.x(__pi)}};
+    var nativeHard=function(x){var __pi=__P.e(5000);try{return !!(x&&(x.hard||x._nativeHard||x.hardSkinMax>0));}finally{__P.x(__pi)}};
+    var hard=function(x){var __pi=__P.e(5001);try{return !!(x&&((x.hardSkin!=null?x.hardSkin:x._hardSkin)>0||x.hard&&!x._hardSkinBroken));}finally{__P.x(__pi)}};
+    var undead=function(x){var __pi=__P.e(5002);try{return !!(x&&(x.un||x.undead||/不死|骷髏|殭屍|亡靈/.test(x.race||'')));}finally{__P.x(__pi)}};
+    var wolf=function(x){var __pi=__P.e(5003);try{return !!(x&&(x.isWolf||/狼人/.test(x.race||x.n||'')));}finally{__P.x(__pi)}};
+    var dragon=function(x){var __pi=__P.e(5004);try{return !!(x&&(x.dragon||/龍/.test(x.race||'')));}finally{__P.x(__pi)}};
+    var weak=function(ele,x){var __pi=__P.e(5005);try{return typeof elementCounterMult==='function'?elementCounterMult(ele,x.e)>1:({fire:'earth',water:'fire',wind:'water',earth:'wind'}[ele]===x.e);}finally{__P.x(__pi)}};
+    var mult=function(n){var __pi=__P.e(5006);try{c.damage=Math.max(0,(Number(c.damage)||0)*n);}finally{__P.x(__pi)}};
+    var add=function(n){var __pi=__P.e(5007);try{c.damage=Math.max(0,(Number(c.damage)||0)+n);}finally{__P.x(__pi)}};
+    var hit=function(x,n,ele,type){var __pi=__P.e(5008);try{if(!x||hp(x)<=0)return 0;var r=api.damage(x,n,{source:m.key,actor:a,ascended:s>=3,element:ele||'none',type:type||'physical',react:false,snapshotCopy:true});return typeof r==='number'?r:Number(r&&r.actualDamage)||0;}finally{__P.x(__pi)}};
+    var aoe=function(n,ele,type,exclude){var __pi=__P.e(5010);try{var sum=0;targets().forEach(function(x){var __pi=__P.e(5009);try{if(x!==exclude)sum+=hit(x,n,ele,type);}finally{__P.x(__pi)}});return sum;}finally{__P.x(__pi)}};
+    var dot=function(x,k,l,p,d,cap,flat){var __pi=__P.e(5011);try{if(!x||hp(x)<=0)return;api.dot(x,k,{damage:flat==null?D*p:flat,layers:l,duration:d==null?8:d,owner:a,cap:(k==='poison'||k==='bleed')?50:(cap||1),source:m.key,ascended:s>=3});}finally{__P.x(__pi)}};
     var bleed=function(l,p,d,x,cap){dot(x||t,'bleed',l,p,d,cap);};
     var poison=function(l,p,d,x,cap){dot(x||t,'poison',l,p,d,cap);};
     var burn=function(n,d,x){dot(x||t,'burn',1,0,d,1,n);};
-    var heal=function(x,n,seconds,extra){return api.heal(x,n,Object.assign({owner:a,source:m.key,cd:seconds||10,group:c.actionId||('w'+id+'@'+now)},extra||{}));};
-    var healGroup=function(xs,amount,seconds){var entries=xs.map(function(x){return{actor:x,amount:typeof amount==='function'?amount(x):amount};});if(api.healGroup)return api.healGroup(entries,{owner:a,source:m.key,cd:seconds||10,group:c.actionId||('w'+id+'@'+now)});entries.forEach(function(x){heal(x.actor,x.amount,seconds);});};
-    var shield=function(x,n,cap,seconds){api.shield(x,n,{owner:a,source:m.key,cap:cap,duration:seconds});};
+    var heal=function(x,n,seconds,extra){var __pi=__P.e(5012);try{return api.heal(x,n,Object.assign({owner:a,source:m.key,cd:seconds||10,group:c.actionId||('w'+id+'@'+now)},extra||{}));}finally{__P.x(__pi)}};
+    var healGroup=function(xs,amount,seconds){var __pi=__P.e(5014);try{var entries=xs.map(function(x){var __pi=__P.e(5013);try{return{actor:x,amount:typeof amount==='function'?amount(x):amount};}finally{__P.x(__pi)}});if(api.healGroup)return api.healGroup(entries,{owner:a,source:m.key,cd:seconds||10,group:c.actionId||('w'+id+'@'+now)});entries.forEach(function(x){heal(x.actor,x.amount,seconds);});}finally{__P.x(__pi)}};
+    var shield=function(x,n,cap,seconds){var __pi=__P.e(5015);try{api.shield(x,n,{owner:a,source:m.key,cap:cap,duration:seconds});}finally{__P.x(__pi)}};
     var buff=function(x,key,vals,dur){api.buff(x,m.key+':'+key,vals,dur);};
-    var _icd=null,icdOk=function(){if(event!=='hit')return true;if(_icd===null)_icd=!!cd('castIcd',.5);return _icd;};
-    var cast=function(x,k,multiplier,count,extra){if(!x||hp(x)<=0)return 0;if(!icdOk())return 0;return api.cast(x,k,Object.assign({actor:a,source:m.key,mult:multiplier||1,count:count||1,spell:item.spellProc},extra||{}));};
+    var _icd=null,icdOk=function(){var __pi=__P.e(5016);try{if(event!=='hit')return true;if(_icd===null)_icd=!!cd('castIcd',.5);return _icd;}finally{__P.x(__pi)}};
+    var cast=function(x,k,multiplier,count,extra){var __pi=__P.e(5017);try{if(!x||hp(x)<=0)return 0;if(!icdOk())return 0;return api.cast(x,k,Object.assign({actor:a,source:m.key,mult:multiplier||1,count:count||1,spell:item.spellProc},extra||{}));}finally{__P.x(__pi)}};
     var status=function(x,k,d,p){api.status(x,k,d,p);};
-    var cleanse=function(x,ks){ks.forEach(function(k){api.removeStatus(x,k);});};
-    var execute=function(x,bossAllowed){if(x&&(!x.boss||bossAllowed)&&hp(x)>0){api.damage(x,hp(x),{source:m.key,actor:a,ascended:s>=3,element:'none',type:'true',react:false,execute:true,allowBoss:!!bossAllowed,settle:true,reflect:true,origin:'execute'});c.executed=true;return true;}return false;};
+    var cleanse=function(x,ks){var __pi=__P.e(5018);try{ks.forEach(function(k){api.removeStatus(x,k);});}finally{__P.x(__pi)}};
+    var execute=function(x,bossAllowed){var __pi=__P.e(5019);try{if(x&&(!x.boss||bossAllowed)&&hp(x)>0){api.damage(x,hp(x),{source:m.key,actor:a,ascended:s>=3,element:'none',type:'true',react:false,execute:true,allowBoss:!!bossAllowed,settle:true,reflect:true,origin:'execute'});c.executed=true;return true;}return false;}finally{__P.x(__pi)}};
     var direct=c.direct!==false,primary=c.main!==false,normal=c.origin==='normal'||c.origin==='auto',slaughter=c.skillId==='sk_dragon_slaughter';
     if(event==='onStats'){if(id===26&&c.stats)c.stats.aspd*=item.relicAttackIntervalMult||v(2,3);return;}
     if(event==='battleEnd'){Object.keys(st).forEach(function(k){delete st[k];});return;}
@@ -406,7 +406,7 @@
       if(id===86&&s>=3&&st.oathUntil>now)mult(s===4?3:2);
       if(id===87&&s===4&&ts.soulUntil>now&&c.doubleBlade)mult(2);
       if(id===89&&s<3&&st.reboundUntil>now)add(v(100,250));
-      if(id===91){var armor=Object.keys(a.eq||{}).filter(function(k){var e=a.eq[k];return e&&typeof DB!=='undefined'&&DB.items[e.id]&&DB.items[e.id].type==='arm';}).length;add(armor*v(10,25,50,80));if(st.releaseUntil>now)mult(3);}
+      if(id===91){var armor=Object.keys(a.eq||{}).filter(function(k){var __pi=__P.e(5020);try{var e=a.eq[k];return e&&typeof DB!=='undefined'&&DB.items[e.id]&&DB.items[e.id].type==='arm';}finally{__P.x(__pi)}}).length;add(armor*v(10,25,50,80));if(st.releaseUntil>now)mult(3);}
       if(id===94){if(t.s!=='L')mult(v(1.5,1.5,1.5,1.8));else if(s===4)mult(1.5);}
       if(id===95&&s>=3&&ts.prey&&!hard(t))mult(s===4?8:5);
       if(id===96&&s>=3&&t.boss&&tr<v(0,0,.25,.35))mult(s===4?3:2);
@@ -423,22 +423,22 @@
       st.mainCount=(st.mainCount||0)+1;st.lastD=D;st.lastTarget=t;
       if([1,2,3,4,5,6].indexOf(id)>=0&&!(s>=3&&(id===1||id===4)))bleed(1,v(.25,.3),8);
       switch(id){
-        case 1:if(s>=3&&chance(s===4?100:50))targets().forEach(function(x){bleed(s===4?10:8,s===4?1:.5,s===4?15:8,x);});break;
+        case 1:if(s>=3&&chance(s===4?100:50))targets().forEach(function(x){var __pi=__P.e(5021);try{bleed(s===4?10:8,s===4?1:.5,s===4?15:8,x);}finally{__P.x(__pi)}});break;
         case 2:if(s>=3&&chance(s===4?100:50))aoe(D*(s===4?.5:1));break;
         case 3:if(s>=3){poison(1,s===4?5:2,s===4?5:10,t,1);hit(t,D*(s===4?.2:.5));}break;
-        case 4:if(s>=3){poison(1,5,5,t,1);bleed(10,5,3);if(s===4&&api.delay){var poisonEnd=now+5;ts.scorpionEnd=poisonEnd;api.delay(5,function(){if(hp(t)>0&&ts.scorpionEnd===poisonEnd)cast(t,'@auto',1.5);});}}break;
+        case 4:if(s>=3){poison(1,5,5,t,1);bleed(10,5,3);if(s===4&&api.delay){var poisonEnd=now+5;ts.scorpionEnd=poisonEnd;api.delay(5,function(){var __pi=__P.e(5022);try{if(hp(t)>0&&ts.scorpionEnd===poisonEnd)cast(t,'@auto',1.5);}finally{__P.x(__pi)}});}}break;
         case 7:bleed(s>=3?10:1,v(.3,.4,1,1),s===4?1e9:s===3?10:8);break;
         case 8:if(s>=3&&!t.boss&&(undead(t)||wolf(t))&&chance(30))execute(t);break;
         case 9:if(s===4)bleed(1,.2,1e9);break;
         case 10:if(s>=3){bleed(s===4?3:1,.2,8);poison(s===4?3:1,.2,10);if(chance(s===4?20:5))cast(t,'sk_vampire');}break;
         case 11:poison(v(1,3),.2,10);break;
         case 12:heal(a,actual*v(.1,.15,.15,.3));if(s===4)cast(t,'sk_vampire',1,2,{ignoreMr:true});break;
-        case 13:if(s>=3&&chance(s===4?25:15)){targets().forEach(function(x){cast(x,'sk_earthquake',1.5,1);cast(x,'sk_blaze',1.5,1);});}break;
+        case 13:if(s>=3&&chance(s===4?25:15)){targets().forEach(function(x){var __pi=__P.e(5023);try{cast(x,'sk_earthquake',1.5,1);cast(x,'sk_blaze',1.5,1);}finally{__P.x(__pi)}});}break;
         case 14:if(s===4&&c.hasteBefore&&a.buffs)a.buffs.haste=Math.max(a.buffs.haste||0,c.hasteBefore);break;
         case 16:if(chance(v(5,10)))status(t,'slow',6);if(s>=3&&chance(s===4?30:15))cast(t,'sk_blizzard');break;
         case 21:if(s>=3&&chance(s===4?30:15)){cast(t,'sk_elf_muddywater');if(s===4)cast(t,'sk_elf_groundtrap');}break;
         case 22:if(chance(v(15,35,35,55)))hit(t,100,'fire','magic');break;
-        case 23:if(s>=3){var group=team(),entries=[];group.forEach(function(x){entries.push({actor:x,amount:maxhp(x)*.2});});if(s===4&&group.length){var lowest=group.reduce(function(x,y){return ratio(x)<=ratio(y)?x:y;});entries.forEach(function(x){if(x.actor===lowest)x.amount=Math.max(x.amount,maxhp(lowest)-hp(lowest));});}if(api.healGroup)api.healGroup(entries,{owner:a,source:m.key,cd:s===4?20:10});else entries.forEach(function(x){heal(x.actor,x.amount,s===4?20:10);});}break;
+        case 23:if(s>=3){var group=team(),entries=[];group.forEach(function(x){var __pi=__P.e(5024);try{entries.push({actor:x,amount:maxhp(x)*.2});}finally{__P.x(__pi)}});if(s===4&&group.length){var lowest=group.reduce(function(x,y){return ratio(x)<=ratio(y)?x:y;});entries.forEach(function(x){var __pi=__P.e(5025);try{if(x.actor===lowest)x.amount=Math.max(x.amount,maxhp(lowest)-hp(lowest));}finally{__P.x(__pi)}});}if(api.healGroup)api.healGroup(entries,{owner:a,source:m.key,cd:s===4?20:10});else entries.forEach(function(x){heal(x.actor,x.amount,s===4?20:10);});}break;
         case 24:burn(v(50,100,500),6);if(s===4)status(t,'healReduction',10,.5);break;
         case 25:if(chance(v(15,25,25,100)))hit(t,s===4?100:50,'fire','magic');if(s>=3)burn(500,1e9);break;
         case 26:if(s>=3&&chance(s===4?15:5))status(t,'attackDelay',1);break;
@@ -452,13 +452,13 @@
         case 44:if(s===4&&!ts.firstStrike){ts.firstStrike=true;hit(t,D*2,'none','true');}break;
         case 45:if(s>=2)poison(3,.3,10);if(s===4&&ts.huntUntil>now)hit(t,D);break;
         case 46:if(s>=3&&cnt('swordSpell',1,s===4?2:3))cast(t,'@auto',s===4?2:1.5);break;
-        case 47:if(s>=3&&api.delay){var snapshot=D,original=t,echoes=s===4?2:1;st.echoes=st.echoes||[];for(var ei=1;ei<=echoes;ei++){var entry={damage:snapshot,target:original,done:false};st.echoes.push(entry);(function(e,sec){api.delay(sec,function(){if(e.done)return;e.done=true;hit(hp(e.target)>0?e.target:(st.lastTarget&&hp(st.lastTarget)>0?st.lastTarget:targets()[0]),e.damage,'fire','magic');});})(entry,ei);}}break;
+        case 47:if(s>=3&&api.delay){var snapshot=D,original=t,echoes=s===4?2:1;st.echoes=st.echoes||[];for(var ei=1;ei<=echoes;ei++){var entry={damage:snapshot,target:original,done:false};st.echoes.push(entry);(function(e,sec){var __pi=__P.e(5027);try{api.delay(sec,function(){var __pi=__P.e(5026);try{if(e.done)return;e.done=true;hit(hp(e.target)>0?e.target:(st.lastTarget&&hp(st.lastTarget)>0?st.lastTarget:targets()[0]),e.damage,'fire','magic');}finally{__P.x(__pi)}});}finally{__P.x(__pi)}})(entry,ei);}}break;
         case 49:if(s>=3){bleed(c.critical?(s===4?10:5):(s===4?3:1),s===4?.6:.4,8);if(c.critical)hit(t,D*(s===4?2:1));}break;
         case 50:burn(s>=3?Math.max(s===4?600:300,D*(s===4?2:1)):v(100,150),s>=3?1e9:6);ts.burnSnapshot=s>=3?Math.max(s===4?600:300,D*(s===4?2:1)):v(100,150);break;
         case 51:if(s>=3&&tr<(s===4?.3:.2)){if(!t.boss)execute(t);else if(s===4)hit(t,D,'none','true');}break;
         case 52:if(s>=2)bleed(s>=3?5:3,.3,8);break;
         case 53:ts.sharpen=Math.min(s===1?5:10,(ts.sharpen||0)+(s===4?10:1));ts.sharpenUntil=s>=3?1e12:now+10;if(s===4&&ts.sharpen>=10)status(t,'physicalDamageDown',5,.2);break;
-        case 54:var sweep=others().slice(0,s>=3?999:v(1,2));sweep.forEach(function(x){hit(x,D*v(.5,.75,1,1.5)*(s===4&&(undead(x)||wolf(x))?3:1));if(s>=3)bleed(s===4?5:3,.4,8,x);});bleed(v(1,1,5,10),v(.25,.4),8);break;
+        case 54:var sweep=others().slice(0,s>=3?999:v(1,2));sweep.forEach(function(x){var __pi=__P.e(5028);try{hit(x,D*v(.5,.75,1,1.5)*(s===4&&(undead(x)||wolf(x))?3:1));if(s>=3)bleed(s===4?5:3,.4,8,x);}finally{__P.x(__pi)}});bleed(v(1,1,5,10),v(.25,.4),8);break;
         case 55:bleed(1,v(.25,.3),8);if(s>=2)poison(s===4?5:3,v(0,.3,.5,1),10);if(s===4)status(t,'magicDamageDown',5,.4);break;
         case 56:bleed(s===4?5:1,v(.25,.35),8);status(t,'fireVulnerability',8,v(.4,.6,.75,1));if(s>=2)burn(100,6);if(s>=3){hit(t,D,'fire','magic');ts.fireD=D;ts.fireUntil=now+8;}break;
         case 57:if(s>=3&&c.heavy)aoe(D*(s===4?2:1),'earth','magic');break;
@@ -474,7 +474,7 @@
         case 67:if(s>=2)burn(s===4?Math.max(150,D):150,s===4?10:6);if(s>=3&&has(t,'burn')){api.mp(a,s===4?60:30);heal(a,s===4?300:150);}break;
         case 68:if(s>=3){hit(t,D*(s===4?2:1),'fire','magic');status(t,'healReduction',5,.5);var rd=hit(t,D*(s===4?2:1),'fire','magic');heal(a,rd*.2);if(s===4)bleed(3,1,10);}break;
         case 69:if(chance(s===1?75:100))poison(v(1,3,5,10),v(.3,.5,.5,1),10);if(s>=3&&api.dotLayers&&api.dotLayers(t,'poison',m.key)>=20){if(t.immParalyze||t.paralyzeImmune)hit(t,D*(s===4?2:1));else status(t,'paralyze',s===4?3:2);}break;
-        case 70:st.tidal=(st.tidal||0)+1;if(s>=3&&st.tidal>=(s===4?3:5)){if(healGroup(team(),function(x){return x===a?Math.max(100,maxhp(x)*(s===4?.15:.1)):maxhp(x)*(s===4?.15:.1);})!==false){st.tidal=0;team().forEach(function(x){cleanse(x,s===4?['poison','bleed']:['poison']);});}}else if(s>=2&&c.graze)heal(a,100);if(s===4)status(t,'waterVulnerability',5,.5);break;
+        case 70:st.tidal=(st.tidal||0)+1;if(s>=3&&st.tidal>=(s===4?3:5)){if(healGroup(team(),function(x){var __pi=__P.e(5029);try{return x===a?Math.max(100,maxhp(x)*(s===4?.15:.1)):maxhp(x)*(s===4?.15:.1);}finally{__P.x(__pi)}})!==false){st.tidal=0;team().forEach(function(x){var __pi=__P.e(5030);try{cleanse(x,s===4?['poison','bleed']:['poison']);}finally{__P.x(__pi)}});}}else if(s>=2&&c.graze)heal(a,100);if(s===4)status(t,'waterVulnerability',5,.5);break;
         case 71:if(s===4&&c.critical)buff(a,'evasion',{evadeNextNormal:true},1e9);break;
         case 72:if(s>=2){if(s<3&&st.chainTarget!==t)st.chain=0;st.chainTarget=t;if(api.dot)api.dot(t,'bleed',{damage:10,layers:1,duration:6,cap:50,source:m.key,ascended:s>=3});if(cnt('chain',1,s===4?3:5))hit(t,D*v(0,1,3,4),'wind','magic');}if(s>=3)for(var gf=0;gf<(s===4?5:3);gf++)hit(t,D*(s===4?.6:.5),'wind','magic');if(s===4)buff(a,'swift',{moveSpdPct:50},5);break;
         case 73:if(c.critical||s===4){ts.slowUntil=now+v(3,5);status(t,'attackSlow',v(3,5),v(.15,.3));}break;
@@ -485,14 +485,14 @@
         case 78:poison(v(1,3,5,10),v(1,.5,1),s===4?1e9:s>=3?10:6,t,s===1?1:50);break;
         case 79:if(s>=3){for(var sf=0;sf<4;sf++)hit(t,D*(s===4?.7:.4));heal(a,Math.max(250,maxhp(a)*(s===4?.1:.05)));}break;
         case 80:if(s>=3&&cnt('pressure',1,s===4?3:4))cast(t,'sk_fireball',1.2,s===4?2:1);break;
-        case 84:if(s>=3&&cnt('phantom',1,s===4?2:3)&&api.delay){var snap=D,phantomEnd=now+3;st.phantomUntil=Math.max(st.phantomUntil||0,phantomEnd);for(var ph=1;ph<=3;ph++)api.delay(ph,(function(n){return function(){var x=st.lastTarget&&hp(st.lastTarget)>0?st.lastTarget:targets()[0];hit(x,n,'water','magic');};})(snap*(s===4?1:.6)));}break;
+        case 84:if(s>=3&&cnt('phantom',1,s===4?2:3)&&api.delay){var snap=D,phantomEnd=now+3;st.phantomUntil=Math.max(st.phantomUntil||0,phantomEnd);for(var ph=1;ph<=3;ph++)api.delay(ph,(function(n){var __pi=__P.e(5032);try{return function(){var __pi=__P.e(5031);try{var x=st.lastTarget&&hp(st.lastTarget)>0?st.lastTarget:targets()[0];hit(x,n,'water','magic');}finally{__P.x(__pi)}};}finally{__P.x(__pi)}})(snap*(s===4?1:.6)));}break;
         case 85:var gr=st.grudge||0;if(s>=3&&gr>=(s===4?5:10)){var burst=hit(t,D*(s===4?gr*.5:3));if(s===4)heal(a,burst*.2);st.grudge=0;}else if(s<3)st.grudge=0;break;
         case 86:heal(a,10+actual*v(.08,.15,.15,.3));if(s>=3)bleed(s===4?10:5,s===4?.8:.4,s===4?10:8);break;
         case 88:if(s>=2)poison(s===4?10:3,s===4?.6:.4,10);if(s>=3&&api.dotLayers&&api.dotLayers(t,'poison',m.key)>=20)hit(t,D*(s===4?2:1),'earth','magic');break;
         case 89:if(s>=3&&st.elastic>0){var elastic=st.elastic;st.elastic=0;hit(t,elastic);if(s===4){shield(a,elastic*.5,maxhp(a)*.5,5);c.forceDoubleBlade=true;}}st.reboundUntil=0;break;
         case 90:if(s===4){if(t&&hp(t)>0)api.dot(t,'bleed',{damage:D*.25,layers:3,duration:10,owner:a,cap:50,srcCap:30,refresh:true,source:m.key,ascended:true});}else bleed(v(2,5,8,10),v(.25,.4,.4,.8),8);break;   /* 2026-11-02 平衡 A：最終階段 3 層、最多 30 層、每層 25%、10 秒刷新 */
         case 92:var element=s>=3?['fire','water','wind','earth'][(st.mainCount-1)%4]:['fire','water','wind','earth'][Math.floor((api.random?api.random():Math.random())*4)];hit(t,(s>=3?D*v(0,0,1,1.5):v(100,250))*(s===2&&ts.lastElement&&ts.lastElement!==element?2:1),element,'magic');ts.lastElement=element;if(s>=3&&st.mainCount%4===0){hit(t,D*(s===4?5:3),'none','true');if(s===4)buff(a,'fourWings',{resFire:50,resWater:50,resWind:50,resEarth:50},8);}break;
-        case 93:if(s>=3&&c.heavy)team().concat(partners()).forEach(function(x){buff(x,'warOrder',{atkSpdPct:s===4?60:30},s===4?10:6);});break;
+        case 93:if(s>=3&&c.heavy)team().concat(partners()).forEach(function(x){var __pi=__P.e(5033);try{buff(x,'warOrder',{atkSpdPct:s===4?60:30},s===4?10:6);}finally{__P.x(__pi)}});break;
         case 94:if(s>=3&&c.heavy)targets().forEach(function(x){hit(x,D*(s===4?.5:.3));});break;
         case 95:if(s>=3&&nativeHard(t))ts.prey=true;if(s>=2&&(hard(t)||ts.prey)){bleed(s>=3?5:3,s===4?.6:.3,8);if(s===4&&cnt('crocRoll',1,3))hit(t,D*2);}break;
         case 96:if(!t.boss&&tr<v(.08,.15,.25,.35)){var killed=execute(t);if(killed){if(s>=3)aoe(D*(s===4?2:1),'none','physical',t);if(s>=2)heal(a,maxhp(a)*(s===4?.15:.05));}}break;
@@ -501,7 +501,7 @@
         case 99:if(s>=2&&c.hardSkinBefore>0)hit(t,200,'fire','magic');if(s>=3){status(t,'fireVulnerability',10,s===4?1:.5);if(!hard(t)){hit(t,D*(s===4?2:1),'fire','magic');if(s===4)status(t,'physicalVulnerability',10,.3);}}break;
         case 100:if(s>=3&&dragon(t)){bleed(s===4?10:5,1,10);if(s===4&&tr<(t.boss?.05:.3))execute(t,true);}break;
         case 102:if(s===4&&st.mainCount%3===0)aoe(D);break;
-        case 103:if(s>=3&&(has(t,'freeze')||t.boss&&(t.immFreeze||t.freezeImmune)||(c.consumedMark==='scorch'||(c.consumedMarks||[]).indexOf('scorch')>=0))){hit(t,D*(s===4?4:2),'water','magic');if(s===4)others().forEach(function(x){hit(x,D,'water','magic');status(x,'freeze',1);});}break;
+        case 103:if(s>=3&&(has(t,'freeze')||t.boss&&(t.immFreeze||t.freezeImmune)||(c.consumedMark==='scorch'||(c.consumedMarks||[]).indexOf('scorch')>=0))){hit(t,D*(s===4?4:2),'water','magic');if(s===4)others().forEach(function(x){var __pi=__P.e(5034);try{hit(x,D,'water','magic');status(x,'freeze',1);}finally{__P.x(__pi)}});}break;
         case 104:if(c.heavy){if(s>=3)aoe(D*(s===4?3:1.5));else hit(t,v(100,300));}if(s>=3&&has(t,'broken'))status(t,'directDamageDown',10,s===4?.5:.3);break;
         case 105:if(c.heavy){heal(a,maxhp(a)*v(.03,.05,.05,.1));if(s>=3)hit(t,maxhp(a)*(s===4?.2:.1));}break;
         case 106:if(s>=3&&c.critical)status(t,'flatReductionDown',8,s===4?200:100);if(s===4&&c.critical&&c.heavy){hit(t,D*2);heal(a,maxhp(a)*.05);}break;
@@ -510,7 +510,7 @@
         case 109:if(s===3&&st.brokenUntil>now)st.brokenHits=(st.brokenHits||0)+1;if(s===4&&st.mainCount%5===0)aoe(D*.5,'earth','magic');break;   /* 2026-11-02 17:20：每 3 擊 200% → 每 5 擊 50% */
         case 110:if(s>=3)shield(a,Math.max(s===4?500:250,maxhp(a)*(s===4?.1:.05)),Math.max(s===4?500:250,maxhp(a)*(s===4?1:.5)),8);else if(c.heavy)shield(a,v(100,250),v(100,250),v(5,8));break;
         case 111:if(c.graze)ts.grazes=(ts.grazes||0)+1;else if(c.relicGuaranteed)ts.grazes=0;break;
-        case 113:if(s>=3&&(st.inscriptions||0)>=(s===4?3:5)){st.inscriptions=0;targets().forEach(function(x){hit(x,D*(s===4?5:3)*(undead(x)?(s===4?3:2):1),'wind','magic');});if(s===4)team().forEach(function(x){cleanse(x,['poison','bleed']);});}if(c.heavy){hit(t,v(150,350),'wind','magic');if(s>=2)st.inscriptions=Math.min(5,(st.inscriptions||0)+1);}break;
+        case 113:if(s>=3&&(st.inscriptions||0)>=(s===4?3:5)){st.inscriptions=0;targets().forEach(function(x){var __pi=__P.e(5035);try{hit(x,D*(s===4?5:3)*(undead(x)?(s===4?3:2):1),'wind','magic');}finally{__P.x(__pi)}});if(s===4)team().forEach(function(x){cleanse(x,['poison','bleed']);});}if(c.heavy){hit(t,v(150,350),'wind','magic');if(s>=2)st.inscriptions=Math.min(5,(st.inscriptions||0)+1);}break;
         case 114:if(s>=3&&(c.hardSkinBefore>0&&!hard(t)||s===4&&!ts.first&&c.hardSkinBefore===0)){st.duelUntil=now+10;buff(a,'duel',{atkSpdPct:80},10);}ts.first=true;if(s===4&&st.duelUntil>now)heal(a,maxhp(a)*.05);break;
         case 115:if(s>=3)cast(t,'@weapon',1.5,1);break;
         case 116:if(s>=3&&cnt('foxFire',1,9)){cast(t,'sk_fireball',.3,9);if(s===4)cast(t,'sk_fire_storm',1.5);}break;
@@ -588,19 +588,19 @@
       if(id===121&&s>=3&&normal&&sk2==='sk_chill'&&cnt('frostBreaths',1,s===4?1:3)){if(t.boss||t.immFreeze||t.freezeImmune)hit(t,D*(s===4?2:1),'water','magic');else status(t,'freeze',s===4?3:2);}
       if(id===122&&resonance){api.mp(a,v(5,10));if(s>=3){var total=actual;for(var orb=0;orb<(s===4?4:2);orb++)total+=hit(t,D,'water','magic');healGroup(team(),total*(s===4?.2:.1));if(s===4)team().forEach(function(x){api.mp(x,15);});}}
       if(id===123&&s>=3&&sk2==='sk_hell_fang'){status(t,'earthResistanceDown',10,30);hit(t,D*.25,'none','magic');if(s===4&&st.collapsePending){st.collapsePending=false;aoe(D,'earth','magic');}}
-      if(id===125&&s>=3&&(c.dualSpell||spellName==='熾焰地裂術')){status(t,'earthResistanceDown',10,20);status(t,'fireResistanceDown',10,20);if(s===4&&!c.generated)others().slice(0,2).forEach(function(x){cast(x,'@dual',3,1,{parts:item.procDualSkill&&item.procDualSkill.parts});});}
+      if(id===125&&s>=3&&(c.dualSpell||spellName==='熾焰地裂術')){status(t,'earthResistanceDown',10,20);status(t,'fireResistanceDown',10,20);if(s===4&&!c.generated)others().slice(0,2).forEach(function(x){var __pi=__P.e(5036);try{cast(x,'@dual',3,1,{parts:item.procDualSkill&&item.procDualSkill.parts});}finally{__P.x(__pi)}});}
       if(id===128&&sk2==='sk_thunder')api.mp(a,5);
       if(id===131&&s>=3&&normal){st.study=Math.min(s===4?20:10,(st.study||0)+1);if(s===4)heal(a,maxhp(a)*.01);}
       return;
     }
     if(event==='counter'&&t){
       var iai=c.origin==='iai';
-      if(id===45&&s>=3){var hunted=s===4?targets():[t];hunted.forEach(function(x){api.state(x,m.key).huntUntil=now+(s===4?8:5);status(x,'attackSlow',s===4?8:5,s===4?.5:.3);});}
+      if(id===45&&s>=3){var hunted=s===4?targets():[t];hunted.forEach(function(x){var __pi=__P.e(5037);try{api.state(x,m.key).huntUntil=now+(s===4?8:5);status(x,'attackSlow',s===4?8:5,s===4?.5:.3);}finally{__P.x(__pi)}});}
       if(id===46&&iai){api.mp(a,v(30,60));if(s===4)cast(t,'@auto',1.5);}
       if(id===48){var healing=v(100,250);if(s===4&&st.lastStandUntil>now)healing=Math.max(250,maxhp(a)*.2);heal(a,healing);}
       if(id===49)hit(t,D*v(.3,.6));
       if(id===50&&s>=3)cast(t,'@weapon',s===4?2:1);
-      if(id===101&&c.barrier){if(s>=2)heal(a,s===4?Math.max(200,maxhp(a)*.1):200);if(s>=3)team().forEach(function(x){buff(x,'holdLine',{physicalReduction:.2},5);});}
+      if(id===101&&c.barrier){if(s>=2)heal(a,s===4?Math.max(200,maxhp(a)*.1):200);if(s>=3)team().forEach(function(x){var __pi=__P.e(5038);try{buff(x,'holdLine',{physicalReduction:.2},5);}finally{__P.x(__pi)}});}
       return;
     }
     if(event==='beforeCounter'&&t){
@@ -619,7 +619,7 @@
       if(id===111&&s===4&&source===st.lastTarget)mult(.7);
       if((id===20&&s>=3||[47,48,79].indexOf(id)>=0&&s===4)&&!st.deathSaved&&(Number(c.damage)||0)>=hp(a)){
         st.deathSaved=true;c.damage=Math.max(0,hp(a)-1);c.preventDeath=true;
-        if(id===47){(st.echoes||[]).forEach(function(e){if(!e.done){e.done=true;hit(hp(e.target)>0?e.target:targets()[0],e.damage,'fire','magic');}});heal(a,maxhp(a)*.3,30);}
+        if(id===47){(st.echoes||[]).forEach(function(e){var __pi=__P.e(5039);try{if(!e.done){e.done=true;hit(hp(e.target)>0?e.target:targets()[0],e.damage,'fire','magic');}}finally{__P.x(__pi)}});heal(a,maxhp(a)*.3,30);}
         if(id===48)st.lastStandUntil=now+5;
         if(id===79){cleanse(a,['poison','bleed']);shield(a,maxhp(a)*.5,maxhp(a)*.5,10);}
       }
@@ -627,8 +627,8 @@
     }
     if(event==='hurt'){
       var enemy=c.attacker||t,physical=c.damageType==='physical'||c.kind==='physical',mainHit=c.normalAttack||c.origin==='normal';
-      if(id===43&&s===4&&c.isDot&&(c.dotKind==='poison'||c.dotKind==='bleed')){st.selfVenom=(st.selfVenom||0)+actual;if(st.selfVenom>=5000){st.selfVenom-=5000;targets().forEach(function(x){if(!x.boss&&(has(x,'poison')||has(x,'bleed')))execute(x);});}}
-      if(id===64&&s>=3&&mainHit&&enemy&&cd('guardLine',1)){var guardD=st.lastD||D||((item.dmgS||1)+(item.dmgBonus||0));hit(enemy,guardD*(s===4?2:1));if(s===4){dot(enemy,'bleed',5,.4,8);team().forEach(function(x){api.mp(x,50);buff(x,'guardLine',{directReduction:.15},5);});}}
+      if(id===43&&s===4&&c.isDot&&(c.dotKind==='poison'||c.dotKind==='bleed')){st.selfVenom=(st.selfVenom||0)+actual;if(st.selfVenom>=5000){st.selfVenom-=5000;targets().forEach(function(x){var __pi=__P.e(5040);try{if(!x.boss&&(has(x,'poison')||has(x,'bleed')))execute(x);}finally{__P.x(__pi)}});}}
+      if(id===64&&s>=3&&mainHit&&enemy&&cd('guardLine',1)){var guardD=st.lastD||D||((item.dmgS||1)+(item.dmgBonus||0));hit(enemy,guardD*(s===4?2:1));if(s===4){dot(enemy,'bleed',5,.4,8);team().forEach(function(x){var __pi=__P.e(5041);try{api.mp(x,50);buff(x,'guardLine',{directReduction:.15},5);}finally{__P.x(__pi)}});}}
       if(id===66&&(mainHit||s===4&&direct))st.pressure=true;
       if(id===73&&s>=3&&mainHit&&enemy)hit(enemy,s===4?Math.max(200,st.lastD||0):200,'water','magic');
       if(id===85&&direct){st.grudge=Math.min(s===1?5:10,(st.grudge||0)+(s===4?2:1));}
@@ -649,7 +649,7 @@
       if(id===96&&s>=2)heal(a,maxhp(a)*(s===4&&c.executed?.15:.05));
       if(id===97&&s>=2)st.souls=Math.min(10,(st.souls||0)+(s===4?5:3));
       if(id===108&&s>=2){st.frenzyUntil=now+(s>=3?10:5);if(s===4)cleanse(a,['slow']);}
-      if(id===112&&s>=3&&c.executed){heal(a,maxhp(a)*.1);if(s===4)targets().forEach(function(x){if(x.boss)hit(x,D);else if(nativeHard(x)&&chance(20))execute(x);});}
+      if(id===112&&s>=3&&c.executed){heal(a,maxhp(a)*.1);if(s===4)targets().forEach(function(x){var __pi=__P.e(5042);try{if(x.boss)hit(x,D);else if(nativeHard(x)&&chance(20))execute(x);}finally{__P.x(__pi)}});}
       return;
     }
     if(event==='tick'){
@@ -658,13 +658,13 @@
       if((id===24&&s>=3||id===25&&s===3)&&cd('selfBurn',1)){if(api.selfDamage)api.selfDamage(a,id===24?100:200,{source:m.key,element:'fire',kind:'dot'});}
       if(id===43&&s===4&&st.selfDots&&st.selfDots.length&&cd('selfVenomTick',1)){
         var lim={poison:0,bleed:0};st.selfDots=st.selfDots.filter(function(x){return x.until>now;});
-        var per=0;st.selfDots.slice().reverse().forEach(function(x){var room=Math.max(0,50-lim[x.k]);var use=Math.min(room,x.l);lim[x.k]+=use;per+=use*x.dmg;});
+        var per=0;st.selfDots.slice().reverse().forEach(function(x){var __pi=__P.e(5043);try{var room=Math.max(0,50-lim[x.k]);var use=Math.min(room,x.l);lim[x.k]+=use;per+=use*x.dmg;}finally{__P.x(__pi)}});
         if(per>0&&api.selfDamage){var got=api.selfDamage(a,per,{source:m.key,element:'none',kind:'dot'});var took=typeof got==='number'?got:Number(got&&got.actualDamage)||per;
-          st.selfVenom=(st.selfVenom||0)+took;while(st.selfVenom>=5000){st.selfVenom-=5000;targets().forEach(function(x){if(!x.boss&&(has(x,'poison')||has(x,'bleed')))execute(x);});}}
+          st.selfVenom=(st.selfVenom||0)+took;while(st.selfVenom>=5000){st.selfVenom-=5000;targets().forEach(function(x){var __pi=__P.e(5044);try{if(!x.boss&&(has(x,'poison')||has(x,'bleed')))execute(x);}finally{__P.x(__pi)}});}}
       }
-      if(id===32&&s===4){['sk_berserk','sk_greater_haste'].forEach(function(k){if(!(a.buffs&&a.buffs[k]>0)&&api.selfCast)api.selfCast(a,k,{source:m.key});});}
+      if(id===32&&s===4){['sk_berserk','sk_greater_haste'].forEach(function(k){var __pi=__P.e(5045);try{if(!(a.buffs&&a.buffs[k]>0)&&api.selfCast)api.selfCast(a,k,{source:m.key});}finally{__P.x(__pi)}});}
       if(id===50&&s===4&&current&&cd('hellSpread',5)){var sourceBurn=api.state(current,m.key).burnSnapshot;if(sourceBurn)targets().forEach(function(x){burn(sourceBurn,1e9,x);});}
-      if(id===53)targets().forEach(function(x){var z=api.state(x,m.key);if(z.sharpenUntil<=now)z.sharpen=0;});
+      if(id===53)targets().forEach(function(x){var __pi=__P.e(5046);try{var z=api.state(x,m.key);if(z.sharpenUntil<=now)z.sharpen=0;}finally{__P.x(__pi)}});
       if(id===66&&s===4&&!(a.eq&&a.eq.shield))buff(a,'unburdened',{atkSpdPct:60},1);
       if(id===81){if(s===4&&cd('periodicCharge',20))st.chargeUntil=now+8;if(st.chargeUntil>now){buff(a,'charge',{atkSpdPct:v(30,60),directReduction:v(.15,.25),immuneStun:s>=3,immuneParalyze:s>=3,immuneSlow:s>=3},1);}}
       if(id===84&&s===4&&st.phantomUntil>now)buff(a,'phantomVeil',{evade:20},1);
@@ -710,6 +710,6 @@
     if(event==='directHit'&&t&&id===62&&(ts.curse||0)>0&&(c.actor===a||s>=3)){
       var spend=Math.min(ts.curse,s>=3?2:1);ts.curse-=spend;var curseD=hit(t,spend*(ts.curseUnit||v(150,300,500,800)),'water','magic');if(s===4&&c.actor===a)heal(a,curseD*.2);
     }
-  }
+  }finally{__P.x(__pi)}}
   window.AFK_RELIC_WEAPONS={version:1,entries:META,byKey:BY_KEY,byId:BY_ID,tier:tier,configure:configure,dispatch:dispatch,handles:function(event){return !!HANDLED_EVENTS[event];}};   // handles＝dispatch 對這個事件會不會做事（runtime 用來略過一定立刻 return 的呼叫）
-})();
+}finally{__P.x(__pi)}})();

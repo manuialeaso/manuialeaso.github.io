@@ -1,4 +1,4 @@
-// ============================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ============================================================
 // js/23-summons.js — 🧙 玩家召喚術 v2（v3.2.19 依「召喚怪物.md」全面改版）
 //   ・sk_summon 改為「多實體召喚物」：每隻有固定 HP、可被怪物攻擊、死亡會消失
 //   ・召喚控制戒指（acc_summon_ctrl）不再附加效果：單純決定「能否開選單挑選特定召喚物」＋28~48階上限5→6
@@ -65,17 +65,17 @@ const SUMMON_TIERS = [
 ];
 const SUMMON_NO_RING_MAX_LV = 52;   // 無戒指：固定召喚「已解鎖最高階」預設怪，上限 52 魔熊階
 
-function _sumTierOf(name) { for (const t of SUMMON_TIERS) { const m = t.mobs.find(x => x.n === name); if (m) return { tier: t, mob: m }; } return null; }
+function _sumTierOf(name) {var __pi=__P.e(2186);try{ for (const t of SUMMON_TIERS) { const m = t.mobs.find(x => x.n === name); if (m) return { tier: t, mob: m }; } return null; }finally{__P.x(__pi)}}
 // 🩸 v3.3.23 owner 參數化（預設玩家·傭兵召喚術傳 ally）：選怪/數量/傷害/命中皆依 owner 的等級·魅力·召喚控制戒指。
-function _sumQualified(name, owner) {   // owner 目前可召喚此怪？（等級＋魅力＋戒指）
+function _sumQualified(name, owner) {var __pi=__P.e(2187);try{   // owner 目前可召喚此怪？（等級＋魅力＋戒指）
     owner = owner || player;
     const e = _sumTierOf(name); if (!e) return false;
     if ((owner.lv || 1) < e.tier.reqLv) return false;
     if (e.tier.reqCha && ((owner.d && owner.d.cha) || 0) < e.tier.reqCha) return false;
     if (e.mob.ring && !hasSummonCtrlRing(owner)) return false;
     return true;
-}
-function _sumDefaultForm(owner) {   // 無戒指（或未選擇）的預設：已解鎖最高階（≤52）的第一隻
+}finally{__P.x(__pi)}}
+function _sumDefaultForm(owner) {var __pi=__P.e(2188);try{   // 無戒指（或未選擇）的預設：已解鎖最高階（≤52）的第一隻
     owner = owner || player;
     let best = null;
     for (const t of SUMMON_TIERS) {
@@ -83,8 +83,8 @@ function _sumDefaultForm(owner) {   // 無戒指（或未選擇）的預設：�
         if ((owner.lv || 1) >= t.reqLv) best = t.mobs[0].n;
     }
     return best;
-}
-function _sumCountFor(name, owner) {   // 數量：floor((魅力+6)/div)·上限 cap（28~48 階有戒指 ringCap=6）；68/72 階固定 1
+}finally{__P.x(__pi)}}
+function _sumCountFor(name, owner) {var __pi=__P.e(2189);try{   // 數量：floor((魅力+6)/div)·上限 cap（28~48 階有戒指 ringCap=6）；68/72 階固定 1
     owner = owner || player;
     const e = _sumTierOf(name); if (!e) return 0;
     if (e.tier.fixedCount) return e.tier.fixedCount;
@@ -92,7 +92,7 @@ function _sumCountFor(name, owner) {   // 數量：floor((魅力+6)/div)·上限
     const n = Math.floor((cha + 6) / e.tier.div);
     const cap = hasSummonCtrlRing(owner) ? e.tier.ringCap : e.tier.cap;
     return Math.max(0, Math.min(cap, n));
-}
+}finally{__P.x(__pi)}}
 // 傷害設計：整隊基準 DPS 由「魅力×玩家等級」連續成長，再由召喚階級按比例逐階增加。
 //   同階以中位 HP 為基準套用溫和反向曲線：(中位HP/自身HP)^0.35；血越少 DPS 越高、血越多 DPS 越低。
 //   🧙 v3.2.23 混合制（用戶拍板）：每隻單價＝隊伍基準 ÷ 該階數量上限（固定·不隨實際隻數變）
@@ -104,28 +104,28 @@ function _sumCountFor(name, owner) {   // 數量：floor((魅力+6)/div)·上限
 //   🧙 v3.2.27 魅力曲線：隊伍基準=(39+0.09×魅力×玩家等級)×(1+階級×6%)。
 //   → 50級滿編無精通召喚略勝無精靈精通的強力精靈；階級倍率同時保證 68級單隻仍高於所有低階滿編（含第6隻）。
 // 🏺 v3.7.20 珍藏的巨大胡蘿蔔（summonMdmg）：掃 owner 全裝備欄的「召喚物魔法傷害+N」，併入 dmgMult 的 magicDmg 基底
-function _sumOwnerMdBonus(owner) { let s = 0; if (owner && owner.eq) { for (let k in owner.eq) { let e = owner.eq[k]; if (!e) continue; let d = DB.items[e.id]; if (d && d.summonMdmg) s += d.summonMdmg; } } return s; }
-function _sumScaledHit(mobLv, tierIdx, mastery, owner) {
+function _sumOwnerMdBonus(owner) {var __pi=__P.e(2190);try{ let s = 0; if (owner && owner.eq) { for (let k in owner.eq) { let e = owner.eq[k]; if (!e) continue; let d = DB.items[e.id]; if (d && d.summonMdmg) s += d.summonMdmg; } } return s; }finally{__P.x(__pi)}}
+function _sumScaledHit(mobLv, tierIdx, mastery, owner) {var __pi=__P.e(2191);try{
     owner = owner || player;
     const lv = Math.max(1, owner.lv || 1);
     const cha = Math.max(0, (owner.d && owner.d.cha) || 0);
     return lv + Math.floor(lv * 0.75 + cha * 0.35)
         + Math.floor((mobLv || 1) / 8) + Math.max(0, tierIdx || 0) + (mastery ? 5 : 0);
-}
-function _sumSkillPower(s, owner) {
+}finally{__P.x(__pi)}}
+function _sumSkillPower(s, owner) {var __pi=__P.e(2192);try{
     owner = owner || player;
     const e = _sumTierOf(s && s.form);
     const tierIdx = e ? Math.max(0, SUMMON_TIERS.indexOf(e.tier)) : 0;
     const cha = Math.max(0, (owner.d && owner.d.cha) || 0);
     return Math.max(1, Math.floor((s && s.lv || 1) + (owner.lv || 1) * 0.35 + tierIdx * 2 + cha * 0.5));
-}
-function _sumHpDpsMult(t, m) {   // 同階生存力換輸出：低血較痛、高血較坦；0.35 次方避免血量差距被放大成失衡
+}finally{__P.x(__pi)}}
+function _sumHpDpsMult(t, m) {var __pi=__P.e(2193);try{   // 同階生存力換輸出：低血較痛、高血較坦；0.35 次方避免血量差距被放大成失衡
     const hps = ((t && t.mobs) || []).map(x => Math.max(1, x.hp || 1)).sort((a, b) => a - b);
     if (!hps.length) return 1;
     const refHp = hps[Math.floor(hps.length / 2)];
     return Math.pow(refHp / Math.max(1, (m && m.hp) || refHp), 0.35);
-}
-function _sumDerive(mob, owner) {
+}finally{__P.x(__pi)}}
+function _sumDerive(mob, owner) {var __pi=__P.e(2194);try{
     owner = owner || player;
     const e = _sumTierOf(mob.form || mob.n) || _sumTierOf(mob.n);
     if (!e) return { flat: 0, dice: 1, aspd: 20, dmgMult: 1, hit: 0, ac: 10, dr: 0 };   // 🛡️ v3.2.40 防呆：未知 form（改名/殘留實體）回安全預設，不 null-deref（js/04 呼叫端無 try/catch）
@@ -145,7 +145,7 @@ function _sumDerive(mob, owner) {
         ac: 10 - Math.floor(m.lv / 4),   // 被打時的防禦（越低越難被命中）
         dr: Math.floor(m.lv / 10)
     };
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 一之二、造屍術 v2＋屬性精靈 v2（v3.2.21）----------
 // 🧟 造屍術：玩家等級決定殭屍階級（用戶指定 HP 表）；妖精 48 級以上固定最低階（Lv10/HP100）。
@@ -159,14 +159,14 @@ const ZOMBIE_TIERS = [
     { reqLv: 52, lv: 20, hp: 800 }
 ];
 const ZOMBIE_ASPD = 12;   // 人形殭屍 attack 4 幀 ×1.25＋7（summon-frames 實測）
-function _zmbTierForPlayer(owner) {
+function _zmbTierForPlayer(owner) {var __pi=__P.e(2195);try{
     owner = owner || player;   // 🩸 v3.3.24 owner 參數化（傭兵造屍術傳 ally）
     if (owner.cls === 'elf') return (owner.lv || 1) >= 48 ? ZOMBIE_TIERS[0] : null;   // 妖精：48+ 固定 Lv10/HP100
     let best = null;
     for (const t of ZOMBIE_TIERS) if ((owner.lv || 1) >= t.reqLv) best = t;
     return best;
-}
-function _zmbDerive(s, owner) {
+}finally{__P.x(__pi)}}
+function _zmbDerive(s, owner) {var __pi=__P.e(2196);try{
     owner = owner || player;
     const t = ZOMBIE_TIERS.find(x => x.lv === s.lv) || ZOMBIE_TIERS[0];
     const tierIdx = Math.max(0, ZOMBIE_TIERS.indexOf(t));
@@ -182,7 +182,7 @@ function _zmbDerive(s, owner) {
         ac: 10 - Math.floor(s.lv / 4),
         dr: Math.floor(s.lv / 10)
     };
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 死靈之書：骷髏復生（v3.8.12）----------
 // 執行期清單刻意不掛在 player 上，避免戰鬥實體進入角色存檔；切換角色時以物件參照自動清空。
@@ -200,37 +200,37 @@ const NECRO_SKELETON_HIT_BONUS = 5;
 let _necroSkeletonsV2 = [];
 let _necroPlayerRef = null;
 
-function _necroSyncPlayerRef() {
+function _necroSyncPlayerRef() {var __pi=__P.e(2197);try{
     let cur = (typeof player !== 'undefined') ? player : null;
     if (_necroPlayerRef !== cur) { _necroPlayerRef = cur; _necroSkeletonsV2 = []; }
-}
-function necroSkeletonList() {
+}finally{__P.x(__pi)}}
+function necroSkeletonList() {var __pi=__P.e(2198);try{
     _necroSyncPlayerRef();
     return _necroSkeletonsV2;
-}
-function necroBookEquipped(owner) {
+}finally{__P.x(__pi)}}
+function necroBookEquipped(owner) {var __pi=__P.e(2199);try{
     return !!(owner && owner.eq && owner.eq.shield && equipmentBaseId(owner.eq.shield) === 'relic_necro_book');
-}
-function _necroOwnerKey(owner) {
+}finally{__P.x(__pi)}}
+function _necroOwnerKey(owner) {var __pi=__P.e(2200);try{
     if (!owner || typeof player === 'undefined') return '';
     if (owner === player) return 'player';
     return owner._slot ? 'ally:' + owner._slot : '';
-}
-function _necroOwnerByKey(key) {
+}finally{__P.x(__pi)}}
+function _necroOwnerByKey(key) {var __pi=__P.e(2201);try{
     if (key === 'player') return player;
     if (!key || !key.startsWith('ally:')) return null;
     let slot = key.slice(5);
     return GiranPartyView.combatAllies().find(a => a && String(a._slot) === slot) || null;
-}
-function _necroOwnerAlive(owner) {
+}finally{__P.x(__pi)}}
+function _necroOwnerAlive(owner) {var __pi=__P.e(2202);try{
     if (!owner) return false;
     if (owner === player) return !player.dead && (player.hp || 0) > 0;
     return !owner._downed && (owner.curHp || 0) > 0;
-}
-function _necroKnows(owner) {
+}finally{__P.x(__pi)}}
+function _necroKnows(owner) {var __pi=__P.e(2203);try{
     return !!(owner && (((owner.skills || []).includes('sk_zombie')) || ((owner.grantedSkills || []).includes('sk_zombie'))));
-}
-function _necroAutoEnabled(owner) {
+}finally{__P.x(__pi)}}
+function _necroAutoEnabled(owner) {var __pi=__P.e(2204);try{
     if (!owner) return false;
     if (owner === player) {
         let chk = (typeof document !== 'undefined') ? document.getElementById('auto-sk-sk_zombie') : null;
@@ -238,15 +238,15 @@ function _necroAutoEnabled(owner) {
         return !!(owner.config && owner.config.autoBuffSkills && owner.config.autoBuffSkills.sk_zombie);
     }
     return (typeof _mercAutoOn === 'function') ? _mercAutoOn(owner, 'sk_zombie') : !!(owner.config && owner.config.autoBuffSkills && owner.config.autoBuffSkills.sk_zombie);
-}
-function necroBookPassiveEnabled(owner) {
+}finally{__P.x(__pi)}}
+function necroBookPassiveEnabled(owner) {var __pi=__P.e(2205);try{
     return _necroOwnerAlive(owner) && necroBookEquipped(owner) && _necroKnows(owner) && _necroAutoEnabled(owner);
-}
-function _necroTierForOwner(owner) {
+}finally{__P.x(__pi)}}
+function _necroTierForOwner(owner) {var __pi=__P.e(2206);try{
     let lv = Math.max(1, (owner && owner.lv) || 1);
     return NECRO_SKELETON_TIERS.find(t => lv >= t.min && lv <= t.max) || null;
-}
-function _necroSkeletonDerive(s, owner) {
+}finally{__P.x(__pi)}}
+function _necroSkeletonDerive(s, owner) {var __pi=__P.e(2207);try{
     owner = owner || _necroOwnerByKey(s && s._necroOwnerKey) || player;
     let tier = NECRO_SKELETON_TIERS.find(t => t.lv === (s && s.lv)) || _necroTierForOwner(owner) || NECRO_SKELETON_TIERS[0];
     let ref = _sumDerive({ form: tier.ref, n: tier.ref }, owner);
@@ -261,64 +261,64 @@ function _necroSkeletonDerive(s, owner) {
         hit: _sumScaledHit(tier.lv, Math.max(0, NECRO_SKELETON_TIERS.indexOf(tier)), mastery, owner) + NECRO_SKELETON_HIT_BONUS,
         ac: 10 - Math.floor(tier.lv / 4), dr: Math.floor(tier.lv / 10)
     };
-}
-function necroDismissOwner(owner) {
+}finally{__P.x(__pi)}}
+function necroDismissOwner(owner) {var __pi=__P.e(2208);try{
     let key = _necroOwnerKey(owner);
     if (!key) return;
     let before = _necroSkeletonsV2.length;
     _necroSkeletonsV2 = _necroSkeletonsV2.filter(s => s && s._necroOwnerKey !== key);
     if (_necroSkeletonsV2.length !== before) renderSummonPanel(true);
-}
-function necroDismissAll() {
+}finally{__P.x(__pi)}}
+function necroDismissAll() {var __pi=__P.e(2209);try{
     if (!_necroSkeletonsV2.length) return;
     _necroSkeletonsV2 = [];
     renderSummonPanel(true);
-}
-function _necroTeamHeal(holders) {
+}finally{__P.x(__pi)}}
+function _necroTeamHeal(holders) {var __pi=__P.e(2213);try{
     if (!holders.length || typeof healBeneficiaries !== 'function' || typeof _supHeal !== 'function' || typeof _supMhp !== 'function') return;
-    let pct = holders.reduce((m, owner) => {
+    let pct = holders.reduce((m, owner) => {var __pi=__P.e(2210);try{
         let d = DB.items[owner.eq.shield.id] || {};
         return Math.max(m, Number(d.killTeamHealPct) || 0);
-    }, 0);
+    }finally{__P.x(__pi)}}, 0);
     if (!(pct > 0)) return;
     let targets = healBeneficiaries().slice();
-    necroSkeletonList().forEach(s => { if (s && !s._downed && (s.hp || 0) > 0 && !targets.includes(s)) targets.push(s); });
-    targets.forEach(t => {
+    necroSkeletonList().forEach(s => {var __pi=__P.e(2211);try{ if (s && !s._downed && (s.hp || 0) > 0 && !targets.includes(s)) targets.push(s); }finally{__P.x(__pi)}});
+    targets.forEach(t => {var __pi=__P.e(2212);try{
         let maxHp = _supMhp(t);
         _supHeal(t, Math.max(1, Math.floor(maxHp * pct / 100)));
-    });
-}
-function necroBookOnKill(mob) {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function necroBookOnKill(mob) {var __pi=__P.e(2218);try{
     if (!mob || mob.race === '建築' || typeof player === 'undefined' || !player) return;
     _necroSyncPlayerRef();
     let holders = [];
     if (_necroOwnerAlive(player) && necroBookEquipped(player)) holders.push(player);
-    GiranPartyView.combatAllies().forEach(a => { if (_necroOwnerAlive(a) && necroBookEquipped(a)) holders.push(a); });
+    GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(2214);try{ if (_necroOwnerAlive(a) && necroBookEquipped(a)) holders.push(a); }finally{__P.x(__pi)}});
     if (!holders.length) return;
     _necroTeamHeal(holders);   // 遺物效果不是治癒法術，故骷髏亦可取得這 1% 回復
 
     let changed = false;
     let active = holders.filter(owner => necroBookPassiveEnabled(owner));
-    active.forEach(owner => {
+    active.forEach(owner => {var __pi=__P.e(2216);try{
         let tier = _necroTierForOwner(owner);
         let key = _necroOwnerKey(owner);
         if (!tier || !key) return;
         let live = _necroSkeletonsV2.filter(s => s && s._necroOwnerKey === key && !s._downed && (s.hp || 0) > 0);
-        live.forEach(s => {
+        live.forEach(s => {var __pi=__P.e(2215);try{
             if (s.lv === tier.lv && s.mhp === tier.hp) return;
             let ratio = Math.max(0, Math.min(1, (s.hp || 0) / Math.max(1, s.mhp || 1)));
             s.lv = tier.lv; s.mhp = tier.hp; s.hp = Math.max(1, Math.round(tier.hp * ratio));
             changed = true;
-        });
-    });
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     let liveAll = _necroSkeletonsV2.filter(s => s && !s._downed && (s.hp || 0) > 0);
     if (active.length && liveAll.length < NECRO_SKELETON_MAX) {
-        let owner = active.reduce((best, cur) => {
+        let owner = active.reduce((best, cur) => {var __pi=__P.e(2217);try{
             let curKey = _necroOwnerKey(cur), bestKey = _necroOwnerKey(best);
             let curCount = liveAll.filter(s => s._necroOwnerKey === curKey).length;
             let bestCount = liveAll.filter(s => s._necroOwnerKey === bestKey).length;
             return curCount < bestCount ? cur : best;
-        });
+        }finally{__P.x(__pi)}});
         let tier = _necroTierForOwner(owner), key = _necroOwnerKey(owner);
         if (tier && key) {
             _necroSkeletonsV2.push({
@@ -335,18 +335,18 @@ function necroBookOnKill(mob) {
         if ((weakest.hp || 0) < (weakest.mhp || 0)) { weakest.hp = weakest.mhp; changed = true; }
     }
     if (changed) renderSummonPanel(true);
-}
-function necroSkeletonTick() {
+}finally{__P.x(__pi)}}
+function necroSkeletonTick() {var __pi=__P.e(2220);try{
     _necroSyncPlayerRef();
     if (!_necroSkeletonsV2.length) return;
     if (!player || player.dead) { _necroSkeletonsV2 = []; renderSummonPanel(true); return; }
     let now = Date.now(), changed = false;
-    _necroSkeletonsV2 = _necroSkeletonsV2.filter(s => {
+    _necroSkeletonsV2 = _necroSkeletonsV2.filter(s => {var __pi=__P.e(2219);try{
         if (!s) return false;
         let owner = _necroOwnerByKey(s._necroOwnerKey);
         if (!necroBookPassiveEnabled(owner)) { changed = true; return false; }
         return !s._downed || (now - (s._diedAt || 0)) < 2200;
-    });
+    }finally{__P.x(__pi)}});
     let alive = _necroSkeletonsV2.filter(s => !s._downed && (s.hp || 0) > 0);
     for (const s of alive) {
         let owner = _necroOwnerByKey(s._necroOwnerKey);
@@ -360,7 +360,7 @@ function necroSkeletonTick() {
         else summonV2AttackOnce(s, d, t, owner);
     }
     if (changed) renderSummonPanel(true);
-}
+}finally{__P.x(__pi)}}
 // 🧝 屬性精靈：v3.2.26 四屬性獨立表走 spiritAttackOnce（骰/縮放逐屬性·攻速 16~18 ticks 依 _spiritDerive）；HP/等級為實體設計值。
 // 👑 v3.2.25 精靈精通改版（用戶拍板）：不再增加數量（一律 1 隻）——有精靈精通時，
 //    「召喚強力屬性精靈」改為召喚更強大的「<屬性>精靈王」（SPIRIT_KING 獨立參數·使用原強力精靈的動態）；
@@ -389,62 +389,62 @@ const SPIRIT_KING = { lv: 60, mrPenBase: 30, hitLvOff: 25, dmgMult: 1.30,
         earth: { hp: 1300, aspd: 16, dice: [4, 45], scale: 4.6 },
         wind:  { hp: 1440, aspd: 18, dice: [4, 48], scale: 4.4 } } };
 const SPIRIT_ELE_ZH = { fire: '火', water: '水', wind: '風', earth: '地' };
-function _spiritSpec(skId, ele, king) {   // 實體規格（依技能/屬性/是否精靈王合併）
+function _spiritSpec(skId, ele, king) {var __pi=__P.e(2221);try{   // 實體規格（依技能/屬性/是否精靈王合併）
     const base = king ? SPIRIT_KING : (SPIRIT_DEF[skId] || SPIRIT_DEF.sk_elf_summon);
     const e = (base.ele && (base.ele[ele] || base.ele.water)) || {};
     return { lv: base.lv, mrPenBase: base.mrPenBase, hitLvOff: base.hitLvOff, dmgMult: base.dmgMult, aoe: king ? SPIRIT_KING.aoe : null, hp: e.hp || 400, aspd: e.aspd || 16, dice: e.dice || [1, 40], scale: e.scale || 20 };
-}
-function _spiritIsKing(skId) { return skId === 'sk_elf_summon2' && player && (typeof _afkM === 'function' ? _afkM(player, 'e_spirit') : player.mastery === 'e_spirit'); }
-function _spiritFormName(skId, ele) {
+}finally{__P.x(__pi)}}
+function _spiritIsKing(skId) {var __pi=__P.e(2222);try{ return skId === 'sk_elf_summon2' && player && (typeof _afkM === 'function' ? _afkM(player, 'e_spirit') : player.mastery === 'e_spirit'); }finally{__P.x(__pi)}}
+function _spiritFormName(skId, ele) {var __pi=__P.e(2223);try{
     if (_spiritIsKing(skId)) return (SPIRIT_ELE_ZH[ele] || '') + '之精靈王';   // 🏷️ v3.2.27 更名：〈屬〉之精靈系（圖檔資料夾仍為 X屬性精靈·由 formGfx 對應）
     return (SPIRIT_DEF[skId].strong ? '強力' : '') + (SPIRIT_ELE_ZH[ele] || '') + '之精靈';
-}
-function _spiritDerive(s) {
+}finally{__P.x(__pi)}}
+function _spiritDerive(s) {var __pi=__P.e(2224);try{
     const spec = _spiritSpec(s.skId, s.ele, !!s._king);
     return {
         aspd: spec.aspd,   // 🧝 v3.2.26 攻速＝動態幀數×1.25＋7（水/風 18 ticks·火/地 16 ticks）
         ac: 10 - Math.floor(spec.lv / 4),
         dr: Math.floor(spec.lv / 10)
     };
-}
+}finally{__P.x(__pi)}}
 // 依實體所屬技能分派衍生數值（攻速/防禦；召喚術另含傷害）
-function _sumDeriveAny(s, owner) {
+function _sumDeriveAny(s, owner) {var __pi=__P.e(2225);try{
     if (s && s._necroSkeleton) return _necroSkeletonDerive(s, owner);
     if (s.skId === 'sk_zombie') return _zmbDerive(s, owner);
     if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') return _spiritDerive(s);
     return _sumDerive(s, owner);   // 🧙 v3.2.24 單價恆定＝基準/cap·與在場隻數無關（_squadSize 已停用）
-}
+}finally{__P.x(__pi)}}
 const SUMMON_V2_SKILLS = ['sk_summon', 'sk_zombie', 'sk_elf_summon', 'sk_elf_summon2'];
 const SUMMON_V2_TITLES = { sk_summon: '召喚物', sk_zombie: '殭屍隨從', sk_elf_summon: '精靈', sk_elf_summon2: '精靈' };
-function summonV2ActiveSk() { return (player && player._summonV2Sk) || 'sk_summon'; }
+function summonV2ActiveSk() {var __pi=__P.e(2226);try{ return (player && player._summonV2Sk) || 'sk_summon'; }finally{__P.x(__pi)}}
 
 // ---------- 二、施放／解散／自動重施 ----------
 // 執行期實體：player.summonsV2 = [{ uid, form, lv, hp, mhp, _atkCd, _animAct, _px.. }]（不入存檔；讀檔後 buff 仍在→自動重施）
 // 玩家選擇：player.summonChoice（入存檔·僅有戒指且資格符合時生效）
-function summonV2List() { return (player && player.summonsV2) || []; }
+function summonV2List() {var __pi=__P.e(2227);try{ return (player && player.summonsV2) || []; }finally{__P.x(__pi)}}
 // 🧱 v3.4.50 傭兵召喚物清單（可被攻擊的抽象實體·無 sprite）：ally.summon 帶 hp/mhp(由 js/06 _mercSummonAttachEntity 附加)→進 js/04 受害者池。
 //   只收「有血量欄位且存活」者（舊存檔未遷移的召喚物自然排除·到期重召後補齊）；玩家迷魅(player.summon)不在此（維持無敵抽象）。
-function mercSummonList() {
+function mercSummonList() {var __pi=__P.e(2228);try{
     if (typeof player === 'undefined' || !player || !player.allies || !player.allies.length) return [];
     let out = [];
     for (let a of GiranPartyView.combatAllies()) { let s = a && !a._downed && a.summon; if (s && !(s.endTick <= state.ticks) && (s.mhp || 0) > 0 && !s._downed && (s.hp || 0) > 0) out.push(s); }
     return out;
-}
-function summonV2Knows(skId) { skId = skId || 'sk_summon'; return ((player.skills || []).includes(skId) || (player.grantedSkills || []).includes(skId)); }   // 已習得（比照 castSkillInner 的 grantedSkills 旁路）
-function summonRenderList() {   // 供 js/22 寵物圖層渲染（含死亡殘影 2 秒）
+}finally{__P.x(__pi)}}
+function summonV2Knows(skId) {var __pi=__P.e(2229);try{ skId = skId || 'sk_summon'; return ((player.skills || []).includes(skId) || (player.grantedSkills || []).includes(skId)); }finally{__P.x(__pi)}}   // 已習得（比照 castSkillInner 的 grantedSkills 旁路）
+function summonRenderList() {var __pi=__P.e(2230);try{   // 供 js/22 寵物圖層渲染（含死亡殘影 2 秒）
     if (typeof player === 'undefined' || !player || !player.cls) return [];
     const now = Date.now();
     return summonV2List().concat(necroSkeletonList(), mercSummonList()).filter(s => !s._downed || (now - (s._diedAt || 0)) < 2000);
-}
-function summonV2ActiveForm(owner) {   // 本次施放要召的怪（owner 預設玩家·傭兵召喚術傳 ally）
+}finally{__P.x(__pi)}}
+function summonV2ActiveForm(owner) {var __pi=__P.e(2231);try{   // 本次施放要召的怪（owner 預設玩家·傭兵召喚術傳 ally）
     owner = owner || player;
     let form = null;
     if (hasSummonCtrlRing(owner) && owner.summonChoice && _sumQualified(owner.summonChoice, owner) && _sumCountFor(owner.summonChoice, owner) > 0) form = owner.summonChoice;   // v3.2.39 稽核修：數量0（魅力不足）的選擇回退預設，避免施放卡死＋每秒紅字
     if (!form) form = _sumDefaultForm(owner);
     return form;
-}
+}finally{__P.x(__pi)}}
 // 🧙 v3.3.23 傭兵召喚術 v2 抽象輸出計畫：依傭兵（owner）等級＋召喚控制戒指選怪·回 { form, count, lv }（純供傷害計算·不生成戰場實體/血條/面板）；無法召喚回 null（呼叫端落回舊分階模型）。
-function mercSummonV2Plan(owner) {
+function mercSummonV2Plan(owner) {var __pi=__P.e(2232);try{
     owner = owner || player;
     const form = summonV2ActiveForm(owner);
     if (!form) return null;
@@ -452,8 +452,8 @@ function mercSummonV2Plan(owner) {
     if (cnt <= 0) return null;
     const e = _sumTierOf(form);
     return { form: form, count: cnt, lv: (e && e.mob && e.mob.lv) || 1 };
-}
-function summonV2CastFor(skId, silent) {   // castSkill 分流入口（sk_summon/sk_zombie/sk_elf_summon/sk_elf_summon2）：true=成功（MP 由 castSkillInner 扣）
+}finally{__P.x(__pi)}}
+function summonV2CastFor(skId, silent) {var __pi=__P.e(2234);try{   // castSkill 分流入口（sk_summon/sk_zombie/sk_elf_summon/sk_elf_summon2）：true=成功（MP 由 castSkillInner 扣）
     if (typeof _petInWild === 'function' && !_petInWild()) { if (!silent) logSys('安全區內無法召喚（請到狩獵區再施放）。'); return false; }
     let ents = [], castMsg = '';
     if (skId === 'sk_summon') {
@@ -483,7 +483,7 @@ function summonV2CastFor(skId, silent) {   // castSkill 分流入口（sk_summon
             : `你召喚了 <span class="text-purple-300">${form}</span>。`;
     } else return false;
     // 同時只能有一種召喚：清除其他召喚 buff＋舊管線殘留（比照 setupSummon 的清除迴圈）
-    (player.skills || []).forEach(s => { const d = DB.skills[s]; if (d && d.summon) player.buffs[s] = 0; });
+    (player.skills || []).forEach(s => {var __pi=__P.e(2233);try{ const d = DB.skills[s]; if (d && d.summon) player.buffs[s] = 0; }finally{__P.x(__pi)}});
     if (player.summon && player.summon.skId !== 'sk_charm') player.summon = null;
     player.buffs[skId] = (DB.skills[skId].dur || 3600);
     player.summonsV2 = ents;
@@ -492,23 +492,23 @@ function summonV2CastFor(skId, silent) {   // castSkill 分流入口（sk_summon
     logCombat(castMsg, 'magic', 'summon');
     renderSummonPanel(true);
     return true;
-}
-function summonV2Cast(silent) { return summonV2CastFor('sk_summon', silent); }   // 相容舊呼叫點
-function summonV2DismissAll(quiet) {
+}finally{__P.x(__pi)}}
+function summonV2Cast(silent) {var __pi=__P.e(2235);try{ return summonV2CastFor('sk_summon', silent); }finally{__P.x(__pi)}}   // 相容舊呼叫點
+function summonV2DismissAll(quiet) {var __pi=__P.e(2236);try{
     if (player.summonsV2 && player.summonsV2.length && !quiet) logCombat('召喚物解散了。', 'magic', 'summon');
     player.summonsV2 = [];
     player._summonV2On = false;
     player.buffs[summonV2ActiveSk()] = 0;
     renderSummonPanel(true);
-}
-function summonV2Recast() {   // 隊伍面板「重新施放」鈕：走正規 castSkill（檢查 MP/沉默）
+}finally{__P.x(__pi)}}
+function summonV2Recast() {var __pi=__P.e(2237);try{   // 隊伍面板「重新施放」鈕：走正規 castSkill（檢查 MP/沉默）
     const skId = summonV2ActiveSk();
     if (!summonV2Knows(skId)) return;
     if (typeof castSkill === 'function') castSkill(skId);
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 三、tick（js/03 召喚階段呼叫）----------
-function summonV2Tick() {
+function summonV2Tick() {var __pi=__P.e(2239);try{
     if (typeof player === 'undefined' || !player || !player.cls) return;
     necroSkeletonTick();
     const skId = summonV2ActiveSk();
@@ -548,7 +548,7 @@ function summonV2Tick() {
         const d = _sumDeriveAny(s);
         s._atkCd = d.aspd;
         // 🎯 v3.7.97 仇恨：召喚物攻擊傷害（含 proc/AOE 波及）→記給該召喚物實體
-        if (typeof threatWrap === 'function') threatWrap(s, () => { if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') spiritAttackOnce(s, t); else summonV2AttackOnce(s, d, t); });
+        if (typeof threatWrap === 'function') threatWrap(s, () => {var __pi=__P.e(2238);try{ if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') spiritAttackOnce(s, t); else summonV2AttackOnce(s, d, t); }finally{__P.x(__pi)}});
         else if (s.skId === 'sk_elf_summon' || s.skId === 'sk_elf_summon2') spiritAttackOnce(s, t);   // 🧝 屬性精靈：玩家／傭兵共用公式（傭兵呼叫點見 js/07）
         else summonV2AttackOnce(s, d, t);   // 召喚術/造屍術：flat＋1D骰 模型（殭屍無 proc·由 _sumTierOf 守衛跳過）
     }
@@ -557,13 +557,13 @@ function summonV2Tick() {
     const before = (player.summonsV2 || []).length;
     player.summonsV2 = (player.summonsV2 || []).filter(s => !s._downed || (now - (s._diedAt || 0)) < 2200);
     if ((player.summonsV2 || []).length !== before) renderSummonPanel(true);
-}
+}finally{__P.x(__pi)}}
 // 已由主人面板計入的巫妖不重算。由另一名隊員維持時，夥伴在實際攻擊時計入。
-function summonMissingLich(owner) {
+function summonMissingLich(owner) {var __pi=__P.e(2240);try{
     if (owner.buffs?.sk_illu_lich > 0) return 0;
     return teamIlluAura(owner, true)?.md || 0;
-}
-function summonV2AttackOnce(s, d, t, owner) {
+}finally{__P.x(__pi)}}
+function summonV2AttackOnce(s, d, t, owner) {var __pi=__P.e(2244);try{
     if(window.GiranCombat && !GiranCombat.permits(s,t,'basic'))return;
     owner = owner || player;   // 🩸 v3.3.23 owner 參數化：傭兵召喚術抽象輸出共用（讀 owner 裝備/精通；killMob 仍歸真隊長·不換身）
     const _ownerDmgMult = (owner !== player && typeof royalAllyMult === 'function') ? royalAllyMult() : 1;   // 👑 傭兵召喚物比照傭兵本體吃隊長魅力；玩家召喚固定1
@@ -598,30 +598,30 @@ function summonV2AttackOnce(s, d, t, owner) {
                 logCombat(`<span class="text-purple-300">${s.form}</span> 發動 <span class="text-green-300 font-bold">${pr.name}</span>，<span class="${getMobColor(t.lv)}">${t.n}</span> 中毒了！`, 'magic');
             } else if (pr.kind === 'poisonAll') {   // 全體中毒
                 const all = mapState.mobs.filter(m => m && m.curHp > 0);
-                all.filter(m => (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(m))).forEach(m => { /* 🔌 加掛版補丁:負面效果抵抗 */ m.st = m.st || newMobStatus(); m.st.poison = 150; m.st.poisonDmg = Math.max(1, Math.floor(skillPower / 2 * _ownerDmgMult)); m.st.poisonStacks = 1; m.st.poisonUnit = m.st.poisonDmg; m.st.poisonTick = 30; m.st.poisonSrc = 'summon'; });   // 🎯 DPS：召喚全體中毒歸召喚
+                all.filter(m => (window.__afkDebuffAllOff || typeof abnormalMagicHit !== 'function' || abnormalMagicHit(m))).forEach(m => {var __pi=__P.e(2241);try{ /* 🔌 加掛版補丁:負面效果抵抗 */ m.st = m.st || newMobStatus(); m.st.poison = 150; m.st.poisonDmg = Math.max(1, Math.floor(skillPower / 2 * _ownerDmgMult)); m.st.poisonStacks = 1; m.st.poisonUnit = m.st.poisonDmg; m.st.poisonTick = 30; m.st.poisonSrc = 'summon'; }finally{__P.x(__pi)}});   // 🎯 DPS：召喚全體中毒歸召喚
                 if (all.length) logCombat(`<span class="text-purple-300">${s.form}</span> 發動 <span class="text-green-300 font-bold">${pr.name}</span>，敵方全體中毒！`, 'magic');
             } else {   // magic / magicAll：屬性魔法傷害（吃魔抗/DR/屬性剋制·summonElementDamage）
                 const targets = (pr.kind === 'magicAll') ? mapState.mobs.filter(m => m && m.curHp > 0) : [t];
                 const texts = [];
-                targets.forEach(m => {
+                targets.forEach(m => {var __pi=__P.e(2242);try{
                     let pd = summonElementDamage([2, Math.max(2, Math.ceil(s.lv * 0.6))], pr.ele || 'none', m, skillPower, _attackMult * (pr.heavy || 1), 0);
                     pd = Math.max(1, Math.floor(pd * _ownerDmgMult));
                     if (window.AFK_RELIC_RUNTIME) pd=window.AFK_RELIC_RUNTIME.companionDamage(owner||player,s,m,pd,{kind:'summon',skillId:pr.name,element:pr.ele||'none',main:false}); m.curHp -= (pd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner||player,m,pd,{nativeRefund:'terror',kind:'magic'}):pd)); /* relic-companion:summon-proc */ if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, pd, 'magic'); m.justHit = (pr.ele && pr.ele !== 'none') ? pr.ele : 'magic'; mobWake(m);   // 🌅 巨大骷髏：召喚物技能視為魔法
                     texts.push(`<span class="${getMobColor(m.lv)}">${m.n}</span> ${pd}`);
                     if (pr.slow && Math.random() * 100 < Math.max(0, (100 - (m.mr || 0)) / 2)) { m.st = m.st || newMobStatus(); m.st.slow = Math.max(m.st.slow || 0, 80); }
                     if (pr.stun && Math.random() * 100 < Math.max(0, (100 - (m.mr || 0)) / 2)) { m.st = m.st || newMobStatus(); m.st.stun = Math.max(m.st.stun || 0, 30); }
-                });
+                }finally{__P.x(__pi)}});
                 if (texts.length) logCombat(`<span class="text-purple-300">${s.form}</span> 發動 <span class="text-pink-300 font-bold">${pr.name}</span> → ${texts.join('、')}`, 'magic');
-                targets.forEach(m => { if (m.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
+                targets.forEach(m => {var __pi=__P.e(2243);try{ if (m.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } }finally{__P.x(__pi)}});
             }
         }
     }
     if (t.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); }
     else { try { renderMobs(); } catch (e2) {} }
-}
+}finally{__P.x(__pi)}}
 // 🧝 屬性精靈攻擊（v3.4.11 玩家實體／傭兵無敵抽象召喚共用）：
 //   固定值＝owner魅力×owner等級/elemScale、魔抗穿透＝mrPenBase＋魅力/10；吃 owner 裝備/精通、魔抗/剋制/DR、幻覺光環，傭兵另吃王族隊長倍率。
-function spiritAttackOnce(s, t, owner) {
+function spiritAttackOnce(s, t, owner) {var __pi=__P.e(2247);try{
     if (window.GiranCombat && !GiranCombat.permits(s,t,'basic')) return;
     owner = owner || player;   // 🧝 玩家實體／傭兵無敵抽象精靈共用同一傷害公式
     const spec = _spiritSpec(s.skId, s.ele, !!s._king);   // 🧝 v3.2.26 四屬性獨立參數（dice/scale/攻速依屬性·王含 AOE）
@@ -645,20 +645,20 @@ function spiritAttackOnce(s, t, owner) {
         const spellN = (spec.aoe.names && spec.aoe.names[s.ele]) || '元素風暴';
         const targets = mapState.mobs.filter(m => m && m.curHp > 0);
         const texts = [];
-        targets.forEach(m => {
+        targets.forEach(m => {var __pi=__P.e(2245);try{
             let pd = summonElementDamage( /* relic-companion:spirit-proc-mutable */[2, spec.dice[1]], s.ele, m, Math.floor(flat / 2), mult, mrPen);
             if (window.AFK_RELIC_RUNTIME) pd=window.AFK_RELIC_RUNTIME.companionDamage(owner||player,s,m,pd,{kind:'summon',skillId:spellN,element:s.ele||'none',main:false}); m.curHp -= (pd=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(owner||player,m,pd,{nativeRefund:'terror',kind:'magic'}):pd)); /* relic-companion:spirit-proc */ if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(m, pd, 'magic'); m.justHit = s.ele; mobWake(m);   // 🌅 巨大骷髏：精靈王範圍技能視為魔法
             texts.push(`<span class="${getMobColor(m.lv)}">${m.n}</span> ${pd}`);
-        });
+        }finally{__P.x(__pi)}});
         if (texts.length) logCombat(`<span class="text-purple-300 font-bold">${s.form}</span> 釋放 <span class="text-cyan-300 font-bold">${spellN}</span> → ${texts.join('、')}`, 'magic');
         _petAnimAct(s, 'skill');
-        targets.forEach(m => { if (m.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } });
+        targets.forEach(m => {var __pi=__P.e(2246);try{ if (m.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === m.uid); if (i !== -1) killMob(i); } }finally{__P.x(__pi)}});
     }
     if (t.curHp <= 0) { const i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); }
     else { try { renderMobs(); } catch (e2) {} }
-}
+}finally{__P.x(__pi)}}
 // 怪物一般攻擊打召喚物（js/04 受害者池·權重 召喚術/造屍術＝4·屬性精靈＝3·見 js/04 summonAggroWeight·v3.2.21 含殭屍/屬性精靈）
-function enemyAttackSummon(mob, s) {
+function enemyAttackSummon(mob, s) {var __pi=__P.e(2248);try{
     if(window.GiranCombat && !GiranCombat.permits(mob,s,'basic'))return;
     if (!mob || mob.curHp <= 0 || !s || s._downed || (s.hp || 0) <= 0) return;
     if (typeof _mobAnimTrigger === 'function') _mobAnimTrigger(mob, 'attack');
@@ -688,9 +688,9 @@ function enemyAttackSummon(mob, s) {
         logCombat(`<span class="text-purple-300">${s.form}</span> 倒下消散了。`, 'magic', 'summon');
     }
     renderSummonPanel();
-}
+}finally{__P.x(__pi)}}
 // 🧙 v3.2.82 怪物攻擊型魔法作用於召喚物（applyMobMagicToPet 的精簡鏡像）：召喚物無狀態系統→只吃「傷害型」魔法(sk.dmg)·純 CC/DoT 狀態技對其無效（守衛 !sk.dmg 直接 return，故 castMobMagic 全體 AOE 分支對召喚物呼叫此函式時純狀態自然略過）。
-function applyMobMagicToSummon(mob, sk, s) {
+function applyMobMagicToSummon(mob, sk, s) {var __pi=__P.e(2249);try{
     if (!mob || mob.curHp <= 0 || !sk || !sk.dmg || !s || s._downed || (s.hp || 0) <= 0) return;
     const d = _sumDeriveAny(s) || {};
     const mr = d.mr || 0, dr = d.dr || 0;
@@ -707,11 +707,11 @@ function applyMobMagicToSummon(mob, sk, s) {
     if (sk.vamp || sk.vampFull) { let heal = sk.vampFull ? dmg : roll(sk.vamp[0], sk.vamp[1]); mob.curHp = Math.min(mob.hp, mob.curHp + heal); }
     if (s.hp <= 0) { s.hp = 0; s._downed = true; s._diedAt = Date.now(); _petAnimAct(s, 'death'); logCombat(`<span class="text-purple-300">${s.form}</span> 倒下消散了。`, 'magic', 'summon'); }
     renderSummonPanel();
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 四、隊伍面板召喚物清單（每隻血量＋重新施放）----------
 let _sumPanelSig = '';
-function summonTeamSignature() {
+function summonTeamSignature() {var __pi=__P.e(2250);try{
     try {
         const list = summonV2List().filter(s => s && !s._downed && (s.hp || 0) > 0);
         const necro = necroSkeletonList().filter(s => s && !s._downed && (s.hp || 0) > 0);
@@ -724,9 +724,9 @@ function summonTeamSignature() {
             + '#N:' + necro.map(s => [s.uid, s._necroOwnerKey, s.lv || 1].join(':')).join('|')
             + '#M:' + ((typeof mercSummonList === 'function') ? mercSummonList().map(s => [s.uid, s.form].join(':')).join('|') : '');   // 🧱 v3.4.51 傭兵召喚物血量(5%階)入簽章→掉血/死亡/重施 500ms 內刷新 team 分頁
     } catch (e) { return ''; }
-}
+}finally{__P.x(__pi)}}
 
-function renderSummonTeamHTML() {
+function renderSummonTeamHTML() {var __pi=__P.e(2252);try{
     try {
         const regular = summonV2List().filter(s => s && !s._downed && (s.hp || 0) > 0);
         const necro = necroSkeletonList().filter(s => s && !s._downed && (s.hp || 0) > 0);
@@ -736,7 +736,7 @@ function renderSummonTeamHTML() {
         if (!show) return '';
         const remain = Math.max(0, Math.ceil((player && player.buffs && player.buffs[skId]) || 0));
         const time = Math.floor(remain / 60) + ':' + String(remain % 60).padStart(2, '0');
-        const rows = list.map(s => {
+        const rows = list.map(s => {var __pi=__P.e(2251);try{
             const hpPct = Math.max(0, Math.min(100, Math.floor((s.hp || 0) / Math.max(1, s.mhp || 1) * 100)));
             let owner = s._necroSkeleton ? _necroOwnerByKey(s._necroOwnerKey) : null;
             let label = s._necroSkeleton && owner && owner !== player ? `${owner._allyName}·${s.form}` : s.form;
@@ -747,7 +747,7 @@ function renderSummonTeamHTML() {
                     <div class="bar-text text-white" data-live-hptxt="${s.uid}" style="font-size:10px;line-height:12px;">${s.hp || 0}/${s.mhp || 0}</div>
                 </div>
             </div>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         let title = regular.length ? (SUMMON_V2_TITLES[skId] || '召喚物') : '骷髏隨從';
         return `<div class="flex items-center justify-between gap-2 pt-1 border-t border-purple-900/70">
                 <span class="text-purple-300 font-bold text-xs">${title}${list.length ? `（${list.length}）` : ''}</span>
@@ -756,10 +756,10 @@ function renderSummonTeamHTML() {
             ${rows || '<div class="bg-slate-800/80 border border-purple-900 rounded px-2 py-1 text-xs text-slate-400">等待重新召喚</div>'}
             ${regular.length ? '<button onclick="summonV2Recast()" class="btn w-full text-xs font-bold" style="padding:3px 0;background:linear-gradient(135deg,#4c1d95,#6d28d9);border:1px solid #7c3aed;color:#ddd6fe;border-radius:4px;">重新施放</button>' : ''}`;
     } catch (e) { return ''; }
-}
+}finally{__P.x(__pi)}}
 // 🧱 v3.4.51 傭兵召喚物 HP 卡（比照玩家召喚物呈現·接在其後）：v3.4.50 起傭兵召喚物無 sprite 但有血量·此為唯一血量可視化。
 //   標示「協力名·召喚物名」＋同款血條；無「重新施放」鈕（被打死由 allyMaintainBuffs 自動重施·扣該傭兵 MP）、無倒數（到期同樣自動重施）。
-function renderMercSummonTeamHTML() {
+function renderMercSummonTeamHTML() {var __pi=__P.e(2253);try{
     try {
         if (typeof player === 'undefined' || !player || !player.allies || !player.allies.length) return '';
         const rows = [];
@@ -780,9 +780,9 @@ function renderMercSummonTeamHTML() {
                 <span class="text-purple-300 font-bold text-xs">傭兵召喚物（${rows.length}）</span>
             </div>` + rows.join('');
     } catch (e) { return ''; }
-}
+}finally{__P.x(__pi)}}
 
-function renderSummonPanel(force) {
+function renderSummonPanel(force) {var __pi=__P.e(2254);try{
     try {
         // 🗑️ v3.5.83 移除 #summon-panel 的殘留清理：專案內沒有任何地方建立這個 id（召喚面板是由
         //    renderSquadPanel 畫進隊伍分頁），查找恆為 null。
@@ -792,11 +792,11 @@ function renderSummonPanel(force) {
         if (force && typeof _squadSigTeam !== 'undefined') _squadSigTeam = '';   // 🩹 v3.2.74 召喚物 HP 條在 team 分頁→強制重建 team（skill 分頁不受影響·下拉不被關）
         if (typeof renderSquadPanel === 'function') renderSquadPanel();
     } catch (e) {}
-}
-setInterval(() => { try { renderSummonPanel(); } catch (e) {} }, 500);
+}finally{__P.x(__pi)}}
+setInterval(() => {var __pi=__P.e(2255);try{ try { renderSummonPanel(); } catch (e) {} }finally{__P.x(__pi)}}, 500);
 
 // ---------- 五、召喚選單（有召喚控制戒指才可開）----------
-function openSummonSelect() {
+function openSummonSelect() {var __pi=__P.e(2258);try{
     if (!hasSummonCtrlRing(player)) { logSys('<span class="text-red-400">需要裝備「召喚控制戒指」才能挑選召喚物。</span>'); return; }
     let ov = document.getElementById('summon-select-overlay');
     if (ov) { ov.remove(); return; }
@@ -805,8 +805,8 @@ function openSummonSelect() {
     ov.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;';
     ov.addEventListener('click', ev => { if (ev.target === ov) ov.remove(); });
     const cur = player.summonChoice || '';
-    const rows = SUMMON_TIERS.map(t => {
-        const mobs = t.mobs.map(m => {
+    const rows = SUMMON_TIERS.map(t => {var __pi=__P.e(2257);try{
+        const mobs = t.mobs.map(m => {var __pi=__P.e(2256);try{
             const ok = _sumQualified(m.n);
             const cnt = ok ? _sumCountFor(m.n) : 0;
             const usable = ok && cnt > 0;   // v3.2.39 稽核修：已解鎖但數量0（魅力不足）也不可選，否則施放永遠失敗
@@ -816,9 +816,9 @@ function openSummonSelect() {
                 <span><b class="${sel ? 'text-purple-200' : 'text-slate-200'}">${m.n}</b> <span class="text-slate-400" style="font-size:11px;">Lv.${m.lv}·HP${m.hp}</span></span>
                 <span class="text-slate-400" style="font-size:11px;white-space:nowrap;">${usable ? `×${cnt}·攻1D${d.dice}+${d.flat}·${(m.aspd / 10).toFixed(1)}s` : (ok ? `魅力不足（數量 0·需(魅力+6)/${t.div}≥1）` : (t.reqCha && (player.d.cha || 0) < t.reqCha ? `需魅力${t.reqCha}` : '未解鎖'))}</span>
             </button>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         return `<div style="margin-bottom:6px;"><div class="text-amber-300 font-bold" style="font-size:12px;">${t.reqLv} 級以上${t.reqCha ? '·魅力 ' + t.reqCha : ''}<span class="text-slate-500">（數量 ${t.fixedCount ? '固定 1 隻' : `(魅力+6)/${t.div}·最多 ${t.cap}${t.ringCap > t.cap ? '（戒指 ' + t.ringCap + '）' : ''} 隻`}）</span></div>${mobs}</div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     ov.innerHTML = `<div style="width:460px;max-height:82vh;overflow-y:auto;background:#0b1220;border:1px solid #6d28d9;border-radius:8px;padding:12px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span class="text-purple-300 font-bold" style="font-size:15px;">🧙 召喚術：選擇召喚物</span>
@@ -828,8 +828,8 @@ function openSummonSelect() {
         ${rows}
     </div>`;
     document.body.appendChild(ov);
-}
-function chooseSummon(name) {
+}finally{__P.x(__pi)}}
+function chooseSummon(name) {var __pi=__P.e(2259);try{
     player.summonChoice = name || null;
     logSys(name ? `召喚術目標已設定為 <span class="text-purple-300 font-bold">${name}</span>。` : '召喚術已改回預設（已解鎖最高階）。');
     const ov = document.getElementById('summon-select-overlay'); if (ov) ov.remove();
@@ -837,4 +837,4 @@ function chooseSummon(name) {
     // 已有「召喚術」召喚物在場且選擇改變 → 立即重施一次（消耗 MP）
     // v3.2.40 稽核修：明確施放 sk_summon——原 summonV2Recast() 施的是當前技能，造屍術/屬性精靈在場時會誤重施它白花 MP
     if (player._summonV2On && summonV2ActiveSk() === 'sk_summon' && summonV2List().some(s => !s._downed && s.form !== (name || summonV2ActiveForm())) && typeof castSkill === 'function') castSkill('sk_summon');
-}
+}finally{__P.x(__pi)}}

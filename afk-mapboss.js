@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mapboss.js — 地圖王、副本王（設計稿 rift-zodiac-plan 第六節；Ping 11-07 05:18「全部製作」）
  *
  *   地圖王（野外）：在那張地圖打倒 300 隻一般怪後出現；倒下後要再打 300 隻。離開地圖時牠會回去，回來就再出現。
@@ -13,13 +13,13 @@
  *   經典模式沒有；外掛開關 mapboss。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14423);try{
   var W = window, T = W.AFK_TOGGLES, L = W.__afkLore;
   if (T && T.register) T.register({ id: 'mapboss', name: '地圖王、副本王', group: '遊戲內容', desc: '在牠的地圖打倒一般怪會遇到地圖王、副本王；掉王之徽章' });
   if (T && !T.enabled('mapboss')) return;
   if (!L || typeof DB === 'undefined' || !DB.mobs || !DB.maps) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(14375);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(14376);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
   var esc = L.esc, sys = L.sys, clog = L.clog;
   var REF = 65, KILLS = 300, DUR_MAX = 18000;
@@ -118,22 +118,22 @@
   };
 
   // ── 怪物資料 ──
-  var protoOf = function (n) { var hit = null; for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n) { hit = k; if (!DB.mobs[k].afkTtmi) break; } return hit; };
-  var mobIdByName = function (n) { for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n && !DB.mobs[k].boss) return k; return null; };
+  var protoOf = function (n) {var __pi=__P.e(14377);try{ var hit = null; for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n) { hit = k; if (!DB.mobs[k].afkTtmi) break; } return hit; }finally{__P.x(__pi)}};
+  var mobIdByName = function (n) {var __pi=__P.e(14378);try{ for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === n && !DB.mobs[k].boss) return k; return null; }finally{__P.x(__pi)}};
   var BADGE = 'afk_mb_badge', BYMAP = {}, BY = {};
   L.addItem(BADGE, { n: '王之徽章', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/法令軍王徽印.png', p: 0, noSell: true,
     d: '打倒地圖王、副本王得到的徽章。在「收藏 → 怪物」卡片收集冊的王者分頁可以換卡片：30 個換普卡、300 個換銀卡（只能換打倒過的王）。' });
   // 玩家 11-11 13:58：79 隻都有自己的圖了（assets/anim/<名稱>/idle、attack、hurt、death），不再借原型怪的動畫；裂縫版（名稱加「（裂縫）」）共用同一套
-  var GETG = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
-  var ownArt = function (b) {
+  var GETG = function (n) {var __pi=__P.e(14379);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var ownArt = function (b) {var __pi=__P.e(14380);try{
     try {
       var names = GETG('MOB_ANIM_NAMES'), alias = GETG('MOB_ANIM_ALIAS'); if (!names) return;
       names.add(b.n); names.add(b.n + '（裂縫）');
       if (alias) { delete alias[b.n]; alias[b.n + '（裂縫）'] = b.n; }
       var pk = protoOf(b.proto); if (pk && DB.mobs[pk] && DB.mobs[pk].img && !DB.mobs[b.mobId].img) DB.mobs[b.mobId].img = DB.mobs[pk].img;   // 圖鑑小圖照舊用原型怪的
     } catch (e) {}
-  };
-  K.forEach(function (b) {
+  }finally{__P.x(__pi)}};
+  K.forEach(function (b) {var __pi=__P.e(14382);try{
     b.mobId = 'afk_mb_' + b.id;
     var pk = protoOf(b.proto), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
     ['n', 'afkTtmi', 'hard', 'img', 'boss', 'mag', 'mag2', 'mag3', 'transformTo'].forEach(function (k) { delete base[k]; });
@@ -141,41 +141,41 @@
       atkSpd: 1.6, dmg: [3, 40], db: 40, hit: 80, afkMb: b.id,
       mag: { skn: b.n.split(' ').pop() + '的重擊', cd: 70, chance: 0.4, dmg: [4, 60], db: 80, ele: b.e, alwaysHit: true } }));
     ownArt(b);
-    try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[b.n] && MOB_DROPS[b.proto]) MOB_DROPS[b.n] = MOB_DROPS[b.proto].filter(function (x) { return !(DB.items[x[0]] && DB.items[x[0]].questItem); }).map(function (x) { return x.slice(); }); } catch (e) {}
+    try { if (typeof MOB_DROPS !== 'undefined' && !MOB_DROPS[b.n] && MOB_DROPS[b.proto]) MOB_DROPS[b.n] = MOB_DROPS[b.proto].filter(function (x) {var __pi=__P.e(14381);try{ return !(DB.items[x[0]] && DB.items[x[0]].questItem); }finally{__P.x(__pi)}}).map(function (x) { return x.slice(); }); } catch (e) {}
     b.maps.forEach(function (m) { BYMAP[m] = b; });
     BY[b.id] = b;
-  });
-  var mapMaxLv = function (id) { var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.max.apply(null, ls) : 30; };
-  var scale = function (base, Lv, hpMult) {
+  }finally{__P.x(__pi)}});
+  var mapMaxLv = function (id) {var __pi=__P.e(14383);try{ var ls = (DB.maps[id] || []).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && !m.boss; }).map(function (m) { return Number(m.lv) || 1; }); return ls.length ? Math.max.apply(null, ls) : 30; }finally{__P.x(__pi)}};
+  var scale = function (base, Lv, hpMult) {var __pi=__P.e(14385);try{
     var k = Lv / REF, m = JSON.parse(JSON.stringify(base));
     m.lv = Lv; m.hp = Math.max(1, Math.round(base.hp * Math.pow(k, 2.5) * (hpMult || 1)));
     if (Array.isArray(base.dmg)) m.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k))];
     m.db = Math.max(0, Math.round((base.db || 0) * Math.pow(k, 1.3))); m.hit = Math.round((base.hit || 0) * k); m.ac = Math.round((base.ac || 0) * k); m.mr = Math.round((base.mr || 0) * k);
-    ['mag', 'mag2'].forEach(function (f) { var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } });
+    ['mag', 'mag2'].forEach(function (f) {var __pi=__P.e(14384);try{ var s = m[f]; if (!s) return; if (Array.isArray(s.dmg)) { s.dmg = [s.dmg[0], Math.max(2, Math.round(s.dmg[1] * k))]; s.db = Math.round((s.db || 0) * Math.pow(k, 1.3)); } }finally{__P.x(__pi)}});
     m.exp = Math.round((base.exp || 0) * k * k * 3); m.goldMin = Math.round((base.goldMin || 0) * k * 3); m.goldMax = Math.round((base.goldMax || 0) * k * 3);
     return m;
-  };
-  var allyCount = function () { var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; };
+  }finally{__P.x(__pi)}};
+  var allyCount = function () {var __pi=__P.e(14386);try{ var p = P(); return p ? (p.allies || []).filter(Boolean).length : 0; }finally{__P.x(__pi)}};
 
   // ── 狀態 ──
   var act = null;
-  var store = function () { var p = P(); if (!p) return { kills: {}, next: {}, stats: {} }; var s = p.afkMb && typeof p.afkMb === 'object' ? p.afkMb : (p.afkMb = {}); s.kills = s.kills || {}; s.next = s.next || {}; s.stats = s.stats || {}; return s; };
-  var stat = function (id) { var s = store().stats; return s[id] || (s[id] = { met: 0, kills: 0 }); };
-  var classic = function () { var p = P(); return !!(p && p.classicMode); };
-  var busy = function () {
+  var store = function () {var __pi=__P.e(14387);try{ var p = P(); if (!p) return { kills: {}, next: {}, stats: {} }; var s = p.afkMb && typeof p.afkMb === 'object' ? p.afkMb : (p.afkMb = {}); s.kills = s.kills || {}; s.next = s.next || {}; s.stats = s.stats || {}; return s; }finally{__P.x(__pi)}};
+  var stat = function (id) {var __pi=__P.e(14388);try{ var s = store().stats; return s[id] || (s[id] = { met: 0, kills: 0 }); }finally{__P.x(__pi)}};
+  var classic = function () {var __pi=__P.e(14389);try{ var p = P(); return !!(p && p.classicMode); }finally{__P.x(__pi)}};
+  var busy = function () {var __pi=__P.e(14390);try{
     try { if (W.__afkWorldEvents && W.__afkWorldEvents.active && W.__afkWorldEvents.active()) return true; } catch (e) {}
     try { if (W.__afkRegionBoss && W.__afkRegionBoss.active && W.__afkRegionBoss.active()) return true; } catch (e) {}
     try { if (typeof W.__afkOfflineNow === 'function' && W.__afkOfflineNow()) return true; } catch (e) {}
     var s = S(); return !!(s.riftRun || s._afkFinal || s.antharas || s.prideClimb);
-  };
-  var onField = function (role) { return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) { var m = x[0]; return m && act && m._afkMb === act.id && !m._dead && m.curHp > 0 && (role === 'boss' ? m._mbBoss : role === 'minion' ? m._mbMinion : true); }); };
+  }finally{__P.x(__pi)}};
+  var onField = function (role) {var __pi=__P.e(14392);try{ return (mapState.mobs || []).map(function (m, i) { return [m, i]; }).filter(function (x) {var __pi=__P.e(14391);try{ var m = x[0]; return m && act && m._afkMb === act.id && !m._dead && m.curHp > 0 && (role === 'boss' ? m._mbBoss : role === 'minion' ? m._mbMinion : true); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   // 11-16（Ping）：地圖王、副本王的招式（含格擋）只有夢域鏡以上才有；一般、席琳、瘋狂席琳的王不放招式
-  var dreamUp = function () { try { return !!((W.__afkDreamHell && W.__afkDreamHell.on && W.__afkDreamHell.on()) || riftOn()); } catch (e) { return false; } };
-  var has = function (k) { if (!dreamUp()) return false; return act && (BY[act.id].mech.indexOf(k) >= 0 || act.extra === k); };
+  var dreamUp = function () {var __pi=__P.e(14393);try{ try { return !!((W.__afkDreamHell && W.__afkDreamHell.on && W.__afkDreamHell.on()) || riftOn()); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var has = function (k) {var __pi=__P.e(14394);try{ if (!dreamUp()) return false; return act && (BY[act.id].mech.indexOf(k) >= 0 || act.extra === k); }finally{__P.x(__pi)}};
   var ALL_MECH = ['summon', 'enrage', 'quake', 'regen', 'shieldM', 'shieldP', 'root', 'block', 'ambush', 'adds', 'poison', 'invuln', 'curse'];
-  var riftOn = function () { try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } };
-  var slotFor = function () { var ms = mapState.mobs || [], i; for (i = 0; i < ms.length; i++) if (!ms[i] || ms[i]._dead) return i; for (i = 0; i < ms.length; i++) if (ms[i] && !ms[i].boss) return i; return -1; };
-  var start = function (b, slot) {
+  var riftOn = function () {var __pi=__P.e(14395);try{ try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var slotFor = function () {var __pi=__P.e(14396);try{ var ms = mapState.mobs || [], i; for (i = 0; i < ms.length; i++) if (!ms[i] || ms[i]._dead) return i; for (i = 0; i < ms.length; i++) if (ms[i] && !ms[i].boss) return i; return -1; }finally{__P.x(__pi)}};
+  var start = function (b, slot) {var __pi=__P.e(14397);try{
     var idx = slot == null ? slotFor() : slot; if (idx < 0) return false;
     var Lv = Math.max(10, Math.min(130, mapMaxLv(mapState.current) + 5));
     var m = scale(DB.mobs[b.mobId], Lv, 1.5 * (1 + 0.15 * allyCount()));
@@ -190,24 +190,24 @@
     try { if (!S().ff) renderMobs(); } catch (e) {}
     sys('<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 8px #000">👑 ' + (b.type === 'field' ? '地圖王' : '副本王') + '「' + esc(b.n) + '」出現了！</span><span class="text-slate-300">（Lv' + Lv + (dreamUp() ? '，' + b.mech.concat(act.extra ? [act.extra] : []).map(function (k) { return MECH_N[k]; }).join('、') + (act.extra ? '；次元裂縫：多了一種機制' : '') : '') + '）</span>');
     return true;
-  };
-  var giveBack = function () { var p = P(); if (p && act && act.stolen > 0) { p.gold = (Number(p.gold) || 0) + act.stolen; sys('<span class="text-amber-200">拿回被偷走的金幣 ' + act.stolen.toLocaleString() + '。</span>'); act.stolen = 0; } };
-  var end = function (why) {
+  }finally{__P.x(__pi)}};
+  var giveBack = function () {var __pi=__P.e(14398);try{ var p = P(); if (p && act && act.stolen > 0) { p.gold = (Number(p.gold) || 0) + act.stolen; sys('<span class="text-amber-200">拿回被偷走的金幣 ' + act.stolen.toLocaleString() + '。</span>'); act.stolen = 0; } }finally{__P.x(__pi)}};
+  var end = function (why) {var __pi=__P.e(14400);try{
     if (!act) return;
     var b = BY[act.id];
-    onField().forEach(function (x) { if (why !== 'kill' || !x[0]._mbBoss) mapState.mobs[x[1]] = null; });
+    onField().forEach(function (x) {var __pi=__P.e(14399);try{ if (why !== 'kill' || !x[0]._mbBoss) mapState.mobs[x[1]] = null; }finally{__P.x(__pi)}});
     try { if (!S().ff) renderMobs(); } catch (e) {}
     if (why === 'kill') giveBack();
     if (why === 'leave') { sys('<span style="color:#fcd34d">👑 ' + esc(b.n) + ' 回到了巢穴。</span>'); if (late(b)) lateRec().lucky[b.id] = 1; else store().kills[b.id] = KILLS; }
     if (why === 'time') sys('<span style="color:#fcd34d">👑 ' + esc(b.n) + ' 不再理會你們，回到了巢穴。</span>');
     act = null;
-  };
+  }finally{__P.x(__pi)}};
 
   // 野外：打倒一般怪計數
   // 累計打倒數、機率階段的計數與「骰中了」（野外、地監同一套）
-  var lateRec = function () { var s = store(); s.life = s.life || {}; s.roll = s.roll || {}; s.lucky = s.lucky || {}; return s; };
-  var late = function (b) { return (lateRec().life[b.id] || 0) >= LATE_KILLS; };
-  var countKill = function (m) {
+  var lateRec = function () {var __pi=__P.e(14401);try{ var s = store(); s.life = s.life || {}; s.roll = s.roll || {}; s.lucky = s.lucky || {}; return s; }finally{__P.x(__pi)}};
+  var late = function (b) {var __pi=__P.e(14402);try{ return (lateRec().life[b.id] || 0) >= LATE_KILLS; }finally{__P.x(__pi)}};
+  var countKill = function (m) {var __pi=__P.e(14403);try{
     if (!m || m.boss || m._afkMb || classic()) return;
     var b = BYMAP[mapState.current]; if (!b) return;
     var s = lateRec();
@@ -218,27 +218,27 @@
     }
     s.life[b.id] = (s.life[b.id] || 0) + 1;
     s.kills[b.id] = Math.min(KILLS, (s.kills[b.id] || 0) + 1);
-  };
-  var tryStart = function () {
+  }finally{__P.x(__pi)}};
+  var tryStart = function () {var __pi=__P.e(14404);try{
     if (act || classic() || busy()) return;
     var p = P(); if (!p || p.dead) return;
     var b = BYMAP[mapState.current]; if (!b) return;
     var s = lateRec();
     if (late(b)) { if (s.lucky[b.id] && start(b)) s.lucky[b.id] = 0; return; }
     if ((s.kills[b.id] || 0) >= KILLS && start(b)) s.kills[b.id] = 0;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 招式 ──
-  var party = function () { return L.boss.party().filter(function (x) { return x && !x.dead && !x._downed; }); };
-  var mhpOf = function (x) { return x === P() ? (x.mhp || 1) : (x.mhp || x.curHp || 1); };
-  var stun = function (x, ticks) { try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(x, 'stun', ticks, null); else if (x.statuses) x.statuses.stun = ticks; } catch (e) {} };
-  var skills = function (m) {
+  var party = function () {var __pi=__P.e(14405);try{ return L.boss.party().filter(function (x) { return x && !x.dead && !x._downed; }); }finally{__P.x(__pi)}};
+  var mhpOf = function (x) {var __pi=__P.e(14406);try{ return x === P() ? (x.mhp || 1) : (x.mhp || x.curHp || 1); }finally{__P.x(__pi)}};
+  var stun = function (x, ticks) {var __pi=__P.e(14407);try{ try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(x, 'stun', ticks, null); else if (x.statuses) x.statuses.stun = ticks; } catch (e) {} }finally{__P.x(__pi)}};
+  var skills = function (m) {var __pi=__P.e(14411);try{
     var t = tk(), b = BY[act.id];
     if (L.boss.halted(m)) { ['summonAt', 'quakeAt', 'regenAt', 'shieldAt', 'rootAt', 'ambushAt', 'stealAt', 'poisonAt', 'invulnAt', 'curseAt'].forEach(function (k) { act[k]++; }); return; }
     if (has('enrage') && !act.enraged && m.curHp <= m.hp * 0.3) { act.enraged = true; m._mbEnraged = true; m.atkSpd = Math.max(0.3, (Number(m.atkSpd) || 1.6) / 1.5); clog('<span class="font-bold" style="color:#f87171">【狂暴】</span>' + esc(m.n) + ' 怒吼起來——攻擊速度 ×1.5、傷害 ×1.3！'); }
     if (has('summon') && t >= act.summonAt) { act.summonAt = t + 450; var mid = mobIdByName(b.minion); if (mid && onField('minion').length < 2) { var n = L.boss.summon(mid, 2, { _afkMb: act.id, _mbMinion: true }); if (n) clog('<span class="font-bold" style="color:#fcd34d">【召喚】</span>' + esc(m.n) + ' 叫來了 ' + n + ' 名' + esc(b.minion) + '。'); } }
-    if (has('quake') && t >= act.quakeAt) { act.quakeAt = t + 300; party().forEach(function (x) { L.boss.hurt(x, mhpOf(x) * 0.06, true, m); }); clog('<span class="font-bold" style="color:#fb923c">【震地】</span>' + esc(m.n) + '——全隊受到最大 HP 6% 的傷害。'); }
-    if (has('curse') && t >= act.curseAt) { act.curseAt = t + 200; party().forEach(function (x) { L.boss.hurt(x, mhpOf(x) * 0.08, true, m); }); clog('<span class="font-bold" style="color:#c084fc">【詛咒】</span>' + esc(m.n) + '——全隊受到最大 HP 8% 的傷害。'); }
+    if (has('quake') && t >= act.quakeAt) { act.quakeAt = t + 300; party().forEach(function (x) {var __pi=__P.e(14408);try{ L.boss.hurt(x, mhpOf(x) * 0.06, true, m); }finally{__P.x(__pi)}}); clog('<span class="font-bold" style="color:#fb923c">【震地】</span>' + esc(m.n) + '——全隊受到最大 HP 6% 的傷害。'); }
+    if (has('curse') && t >= act.curseAt) { act.curseAt = t + 200; party().forEach(function (x) {var __pi=__P.e(14409);try{ L.boss.hurt(x, mhpOf(x) * 0.08, true, m); }finally{__P.x(__pi)}}); clog('<span class="font-bold" style="color:#c084fc">【詛咒】</span>' + esc(m.n) + '——全隊受到最大 HP 8% 的傷害。'); }
     if (has('regen') && t >= act.regenAt) { act.regenAt = t + 100; if (m.curHp < m.hp) m.curHp = Math.min(m.hp, m.curHp + Math.ceil(m.hp * 0.02)); }
     if ((has('shieldM') || has('shieldP')) && t >= act.shieldAt) {
       act.shieldAt = t + 400; var kinds = ['shieldM', 'shieldP'].filter(has), k = kinds[act.shieldKind++ % kinds.length], magic = k === 'shieldM';
@@ -253,28 +253,28 @@
     if (has('steal') && t >= act.stealAt) { act.stealAt = t + 600; var p = P(), g = Math.min(1000000, Math.floor((Number(p.gold) || 0) * 0.02)); if (g > 0) { p.gold -= g; act.stolen += g; clog('<span class="font-bold" style="color:#fcd34d">【偷竊】</span>' + esc(m.n) + ' 摸走了 ' + g.toLocaleString() + ' 金幣（打倒牠就拿得回來）。'); } }
     if (has('poison')) {
       if (t >= act.poisonAt) { act.poisonAt = t + 100; act.layers = Math.min(10, act.layers + 1); }
-      if (act.layers && t % 10 === 0) party().forEach(function (x) { L.boss.hurt(x, mhpOf(x) * 0.003 * act.layers, true, m); });
+      if (act.layers && t % 10 === 0) party().forEach(function (x) {var __pi=__P.e(14410);try{ L.boss.hurt(x, mhpOf(x) * 0.003 * act.layers, true, m); }finally{__P.x(__pi)}});
     }
     if (has('invuln') && t >= act.invulnAt) { act.invulnAt = t + 300; act.invulnUntil = t + 30; clog('<span class="font-bold" style="color:#94a3b8">【遁形】</span>' + esc(m.n) + ' 遁形了——3 秒內不受傷害。'); }
-  };
-  var step = function () {
+  }finally{__P.x(__pi)}};
+  var step = function () {var __pi=__P.e(14412);try{
     if (!act) { if (tk() % 10 === 0) tryStart(); return; }
     if (mapState.current !== act.map) { end('leave'); return; }
     var bb = onField('boss')[0]; if (!bb) { end('leave'); return; }
     if (tk() - act.born > DUR_MAX) { end('time'); return; }
     skills(bb[0]);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-mapboss] tick', e); } } return r; };
+    W.tick = function () {var __pi=__P.e(14413);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-mapboss] tick', e); } } return r; }finally{__P.x(__pi)}};
   }
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) { return mob && mob._mbEnraged && mob._afkMb ? 1.3 : 1; });
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {var __pi=__P.e(14414);try{ return mob && mob._mbEnraged && mob._afkMb ? 1.3 : 1; }finally{__P.x(__pi)}});
   // 對王造成的傷害：格擋、護衛、遁形、伏擊中
   var hooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(14416);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return hooked;
     var o = C.damage; hooked = true;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(14415);try{
       try {
         if (target && target._mbBoss && act && target._afkMb === act.id && amount > 0) {
           var t = tk();
@@ -286,14 +286,14 @@
         }
       } catch (e) {}
       return o.call(this, actor, target, Math.max(1, Math.floor(amount)), opt);
-    };
+    }finally{__P.x(__pi)}};
     return true;
-  };
+  }finally{__P.x(__pi)}};
   if (!hookDamage()) { try { document.addEventListener('DOMContentLoaded', hookDamage); } catch (e) {} }
   // 擊殺
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(14417);try{
       var m = mapState.mobs ? mapState.mobs[idx] : null, wasDead = !!(m && m._dead);
       if (m && !wasDead && m._mbBoss && act && m._afkMb === act.id && has('revive') && !act.revived) {
         act.revived = true; m.curHp = Math.ceil(m.hp * 0.3);
@@ -311,17 +311,17 @@
         }
       } catch (e) { console.warn('[AFK-mapboss] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
-  (W.LineageAbsoluteDamageGates=W.LineageAbsoluteDamageGates||[]).push(function(a,t,n){return t&&t._mbBoss&&act&&t._afkMb===act.id&&((act.invulnUntil||0)>tk()||(act.hideUntil||0)>tk())?0:n;});
+  (W.LineageAbsoluteDamageGates=W.LineageAbsoluteDamageGates||[]).push(function(a,t,n){var __pi=__P.e(14418);try{return t&&t._mbBoss&&act&&t._afkMb===act.id&&((act.invulnUntil||0)>tk()||(act.hideUntil||0)>tk())?0:n;}finally{__P.x(__pi)}});
   // 11-17：靈魂石訓練所叫出地圖王／副本王時，照牠原本地圖的等級放大（跟在原地圖出現時一樣，單人＝不加傭兵倍率）
-  var scaledFor = function (mobId) {
-    var b = null; K.some(function (x) { if (x.mobId === mobId) { b = x; return true; } return false; });
+  var scaledFor = function (mobId) {var __pi=__P.e(14420);try{
+    var b = null; K.some(function (x) {var __pi=__P.e(14419);try{ if (x.mobId === mobId) { b = x; return true; } return false; }finally{__P.x(__pi)}});
     if (!b || !DB.mobs[mobId]) return null;
     var lv = 0; (b.maps || []).forEach(function (mp) { lv = Math.max(lv, mapMaxLv(mp)); });
     return scale(DB.mobs[mobId], Math.max(10, Math.min(130, (lv || REF) + 5)), 1.5);
-  };
-  W.__afkMapBoss = { scaledFor: scaledFor, LIST: K, BY: BY, BYMAP: BYMAP, MECH_N: MECH_N, MECH_D: MECH_D, KILLS: KILLS, spawnAt: function (id,slot) { return !!(!act && BY[id] && start(BY[id],slot)); }, active: function () { return act; }, store: store, stats: stat, start: function (id) { var b = BY[id]; return b ? start(b) : false; }, end: end, step: step };
+  }finally{__P.x(__pi)}};
+  W.__afkMapBoss = { scaledFor: scaledFor, LIST: K, BY: BY, BYMAP: BYMAP, MECH_N: MECH_N, MECH_D: MECH_D, KILLS: KILLS, spawnAt: function (id,slot) {var __pi=__P.e(14421);try{ return !!(!act && BY[id] && start(BY[id],slot)); }finally{__P.x(__pi)}}, active: function () { return act; }, store: store, stats: stat, start: function (id) {var __pi=__P.e(14422);try{ var b = BY[id]; return b ? start(b) : false; }finally{__P.x(__pi)}}, end: end, step: step };
   try { console.log('[AFK-mapboss] 已載入：地圖王 ' + K.filter(function (x) { return x.type === 'field'; }).length + ' 隻、副本王 ' + K.filter(function (x) { return x.type === 'dungeon'; }).length + ' 隻'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

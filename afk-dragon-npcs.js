@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dragon-npcs.js — 四龍 NPC 分村、米米製作改版、四龍盔甲（玩家 2026-10-26 指定）
  *
  * 一、四龍副本入口改到「該龍所在區域的村莊」：
@@ -24,11 +24,11 @@
  *   林德拜爾（風）：受到攻擊時 5% 施展「林德拜爾的魔力守護」：恢復 3% 最大 MP＋20（+7～+9 每 +1 再 +1%）
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9035);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.towns || !DB.items) return;
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var S = function () {var __pi=__P.e(8963);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(8965);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(8964);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   // ── 一、NPC 分村 ──
   var VILLAGE = { antharas: 'town_silent', valakas: 'town_witon', fafurion: 'town_heine', lindvior: 'town_aden' };
@@ -37,33 +37,33 @@
     fafurion: { id: 'npc_dragon_fafurion', town: 'town_heine', n: '破滅守望者 瑪琳', pos: [40, 60], d: '海音港口的守望者瑪琳，夜夜聽著海底傳來的龍吟。由此進入「破滅的法利昂巢穴」（每個角色每日通關 1 次）。' },
     lindvior: { id: 'npc_dragon_lindvior', town: 'town_aden', n: '災厄守望者 希爾芙', pos: [54, 58], d: '從風之谷來到王都的守望者希爾芙，衣角總被看不見的風拉扯著。由此進入「災厄的林德拜爾巢穴」（每個角色每日通關 1 次）。' }
   };
-  var moveNpc = function (id, from, to, pos, d) {
+  var moveNpc = function (id, from, to, pos, d) {var __pi=__P.e(8966);try{
     var a = DB.towns[from], b = DB.towns[to]; if (!a || !b) return;
     var i = (a.npcs || []).findIndex(function (x) { return x.id === id; }); if (i < 0) return;
     var npc = a.npcs.splice(i, 1)[0]; if (d) npc.d = d;
     b.npcs = b.npcs || []; if (!b.npcs.some(function (x) { return x.id === id; })) b.npcs.push(npc);
     if (pos && typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE[to] = TOWN_NPC_POS_OVERRIDE[to] || {})[id] = pos;
-  };
+  }finally{__P.x(__pi)}};
   moveNpc('npc_doruga_bell', 'town_witon', 'town_silent', [47, 68], '多魯嘉家族的守望者，世代看守著被侵蝕的地龍巢穴。可由此進入「侵蝕的安塔瑞斯巢穴」（每個角色每日通關 1 次）；助戰者設定四座龍之巢穴共用。');
   moveNpc('npc_riley_aide', 'town_witon', 'town_silent', [80, 84]);
-  Object.keys(GUARD).forEach(function (k) {
+  Object.keys(GUARD).forEach(function (k) {var __pi=__P.e(8967);try{
     var g = GUARD[k], t = DB.towns[g.town]; if (!t) return;
     t.npcs = t.npcs || [];
     if (!t.npcs.some(function (x) { return x.id === g.id; })) t.npcs.push({ id: g.id, n: g.n, title: '副本', type: 'dungeon', d: g.d });
     if (typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE[g.town] = TOWN_NPC_POS_OVERRIDE[g.town] || {})[g.id] = g.pos;
     try { if (typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED[g.id]) NPC_SPR_FIXED[g.id] = NPC_SPR_FIXED.npc_doruga_bell || '7618'; } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
 
   // 入口畫面：多魯嘉貝爾只剩安塔瑞斯；三位守望者只列自己那條龍
   var npcKey = null;
   if (typeof W.renderDorugaBell === 'function') {
     var oBell = W.renderDorugaBell;
-    W.renderDorugaBell = function (div) {
+    W.renderDorugaBell = function (div) {var __pi=__P.e(8969);try{
       var r = oBell.apply(this, arguments);
       try {
         var key = npcKey || 'antharas', box = div.querySelector('.text-sm.space-y-3') || div;
         var cb = box.querySelectorAll('button[onclick^="afkCorruptEnter"]'), cBox = cb.length ? cb[0].parentElement : null, mine = null;
-        cb.forEach(function (b) { if ((b.getAttribute('onclick') || '').indexOf("'" + key + "'") >= 0) mine = b; });
+        cb.forEach(function (b) {var __pi=__P.e(8968);try{ if ((b.getAttribute('onclick') || '').indexOf("'" + key + "'") >= 0) mine = b; }finally{__P.x(__pi)}});
         if (key !== 'antharas') {
           var ant = box.querySelector('button[onclick^="antharasEnter"]');
           if (ant && mine) ant.replaceWith(mine);
@@ -74,11 +74,11 @@
         if (cBox && cBox !== box) cBox.remove();
       } catch (e) { console.warn('[AFK-dragon-npcs] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(8970);try{
       var r = oNpc.apply(this, arguments);
       var key = Object.keys(GUARD).filter(function (k) { return GUARD[k].id === npcId; })[0];
       if (key) {
@@ -86,28 +86,28 @@
         if (div && typeof W.renderDorugaBell === 'function') { npcKey = key; try { div.innerHTML = ''; W.renderDorugaBell(div); } finally { npcKey = null; } }
       }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 通關／放棄後回到該龍的村莊（原本一律回威頓村）
   var retTown = null;
   if (typeof W.setMapSelectors === 'function') {
     var oSel = W.setMapSelectors;
-    W.setMapSelectors = function (k) { if (k === 'town_witon' && retTown) { arguments[0] = retTown; } return oSel.apply(this, arguments); };
+    W.setMapSelectors = function (k) {var __pi=__P.e(8971);try{ if (k === 'town_witon' && retTown) { arguments[0] = retTown; } return oSel.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   // 通關訊息裡寫死的「威頓村」也換成實際回去的村莊（玩家 2026-10-26：每個副本要對應正確的村莊）
   var TOWN_N = { town_silent: '沉默洞穴', town_witon: '威頓村', town_heine: '海音', town_aden: '亞丁' };
   if (typeof W.logSys === 'function') {
     var oLogSys = W.logSys;
-    W.logSys = function (h) { if (retTown && retTown !== 'town_witon' && typeof h === 'string' && h.indexOf('威頓村') >= 0) arguments[0] = h.replace(/威頓村/g, TOWN_N[retTown] || '村莊'); return oLogSys.apply(this, arguments); };
+    W.logSys = function (h) {var __pi=__P.e(8972);try{ if (retTown && retTown !== 'town_witon' && typeof h === 'string' && h.indexOf('威頓村') >= 0) arguments[0] = h.replace(/威頓村/g, TOWN_N[retTown] || '村莊'); return oLogSys.apply(this, arguments); }finally{__P.x(__pi)}};
   }
-  var dragonNow = function () { var s = S(); return s._afkDragon || (s.antharas ? 'antharas' : null); };
-  ['antharasOnBossKill', 'killMob'].forEach(function (fn) {
+  var dragonNow = function () {var __pi=__P.e(8973);try{ var s = S(); return s._afkDragon || (s.antharas ? 'antharas' : null); }finally{__P.x(__pi)}};
+  ['antharasOnBossKill', 'killMob'].forEach(function (fn) {var __pi=__P.e(8975);try{
     var o = W[fn]; if (typeof o !== 'function') return;
-    W[fn] = function () {
+    W[fn] = function () {var __pi=__P.e(8974);try{
       var k = dragonNow(), keep = retTown; retTown = k ? VILLAGE[k] : null;
       try { return o.apply(this, arguments); } finally { retTown = keep; }
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
   // ── 三、四龍盔甲 ──
   var ANT = { power: 'arm_antharas_power', charm: 'arm_antharas_charm', spring: 'arm_antharas_spring', majesty: 'arm_antharas_majesty' };
@@ -116,13 +116,13 @@
   var VAL_ID = { power: 'ttmi_9657', charm: 'ttmi_9658', spring: 'ttmi_9659', majesty: 'ttmi_9660' };
   var VAL_STAT = { power: ['str', 'con'], charm: ['int', 'wis'], spring: ['dex', 'str'], majesty: ['str', 'cha'] };
   var STAT_N = { str: '力量', dex: '敏捷', con: '體質', int: '智力', wis: '精神', cha: '魅力' };
-  var tmpl = function (piece) { var a = DB.items[ANT[piece]]; return a ? JSON.parse(JSON.stringify(a)) : null; };
-  var statTxt = function (d) { return ['str', 'dex', 'con', 'int', 'wis', 'cha'].filter(function (k) { return d[k]; }).map(function (k) { return STAT_N[k] + ' +' + d[k]; }).join('；'); };
-  var regenTxt = function (d) { return 'HP 自然恢復量 +' + (d.hpR || 0) + (d.mpR ? '；MP 自然恢復量 +' + d.mpR : ''); };
+  var tmpl = function (piece) {var __pi=__P.e(8976);try{ var a = DB.items[ANT[piece]]; return a ? JSON.parse(JSON.stringify(a)) : null; }finally{__P.x(__pi)}};
+  var statTxt = function (d) {var __pi=__P.e(8977);try{ return ['str', 'dex', 'con', 'int', 'wis', 'cha'].filter(function (k) { return d[k]; }).map(function (k) { return STAT_N[k] + ' +' + d[k]; }).join('；'); }finally{__P.x(__pi)}};
+  var regenTxt = function (d) {var __pi=__P.e(8978);try{ return 'HP 自然恢復量 +' + (d.hpR || 0) + (d.mpR ? '；MP 自然恢復量 +' + d.mpR : ''); }finally{__P.x(__pi)}};
   var DR_TXT = '傷害減免 +3（強化 +7 起每 +1 再增加 1，最高 +6）';
-  Object.keys(ANT).forEach(function (piece) {
+  Object.keys(ANT).forEach(function (piece) {var __pi=__P.e(8980);try{
     var a = tmpl(piece); if (!a) return;
-    var base = function () { var d = tmpl(piece); delete d.resEarth; delete d.immPoison; d.legend = true; d.gachaWeight = 0; return d; };
+    var base = function () {var __pi=__P.e(8979);try{ var d = tmpl(piece); delete d.resEarth; delete d.immPoison; d.legend = true; d.gachaWeight = 0; return d; }finally{__P.x(__pi)}};
     // 法利昂
     var f = base(), hm = FAF_HPMP[piece]; f.n = '法利昂的' + PIECE_N[piece]; f.resWater = 50; if (hm[0]) f.mhp = hm[0]; if (hm[1]) f.mmp = hm[1]; f.afkDragonGuard = 'fafurion';
     try { f.img = getIconUrl(DB.items[ANT[piece]]); } catch (e) {}
@@ -141,11 +141,11 @@
     if (!v.img) try { v.img = getIconUrl(DB.items[ANT[piece]]); } catch (e) {}
     v.d = '以巴拉卡斯的烈焰鍛成的' + (piece === 'charm' ? '長袍' : '盔甲') + '，餘溫久久不散。火屬性抗性 +50；免疫灼燒；' + regenTxt(v) + '；' + statTxt(v) + '；' + DR_TXT + '。';
     DB.items[vid] = v; VAL_ID[piece] = vid;
-  });
+  }finally{__P.x(__pi)}});
   // 守護特效：受到傷害後判定（核心補丁 46 的 __afkTaken 掛點）
-  var guardOf = function (ent) { var e = ent && ent.eq && ent.eq.armor, d = e && DB.items[e.id]; return d && d.afkDragonGuard ? { kind: d.afkDragonGuard, en: Number(e.en) || 0, n: d.n } : null; };
+  var guardOf = function (ent) {var __pi=__P.e(8981);try{ var e = ent && ent.eq && ent.eq.armor, d = e && DB.items[e.id]; return d && d.afkDragonGuard ? { kind: d.afkDragonGuard, en: Number(e.en) || 0, n: d.n } : null; }finally{__P.x(__pi)}};
   var GUARD_RATE = 0.05;
-  var guardProc = function (ent) {
+  var guardProc = function (ent) {var __pi=__P.e(8982);try{
     var g = guardOf(ent); if (!g || Math.random() >= GUARD_RATE) return;
     var isP = typeof player !== 'undefined' && ent === player, bonus = Math.max(0, Math.min(3, g.en - 6)) / 100;
     if (g.kind === 'fafurion') {
@@ -157,10 +157,10 @@
       if (isP) player.mp = Math.min(player.mmp, player.mp + w); else ent.mp = Math.min(ent.mmp, (ent.mp || 0) + w);
       try { if (!S().ff && isP) logCombat('<span class="font-bold" style="color:#4ade80;">【林德拜爾的魔力守護】</span>疾風捲起魔力，恢復 ' + w + ' MP。', 'heal'); } catch (e) {}
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.__afkTaken === 'function') {
     var oTaken = W.__afkTaken;
-    W.__afkTaken = function (ent, dmg) { var v = oTaken.apply(this, arguments); try { if (v > 0) guardProc(ent); } catch (e) {} return v; };
+    W.__afkTaken = function (ent, dmg) {var __pi=__P.e(8983);try{ var v = oTaken.apply(this, arguments); try { if (v > 0) guardProc(ent); } catch (e) {} return v; }finally{__P.x(__pi)}};
   }
 
   // ── 四、三大龍的魔眼（玩家 2026-10-26 二）：比照地龍之魔眼（被石化時觸發），裝在同一個魔眼欄 ──
@@ -171,29 +171,29 @@
     fire: { dragon: 'valakas', n: '火龍之魔眼', kind: 'burn', kindN: '灼燒', c: '#f97316', bonus: { extraDmg: 5, dr: 3 }, bonusTxt: '額外傷害 +5、傷害減免 +3', lore: '封印著火龍魔力的魔眼，摸上去還是燙的。' },
     wind: { dragon: 'lindvior', n: '風龍之魔眼', kind: 'stun', kindN: '暈眩', c: '#4ade80', bonus: { er: 10, extraHit: 5 }, bonusTxt: '遠距離迴避 +10、額外命中 +5', lore: '封印著風龍魔力的魔眼，裡頭的風從未停過。' }
   };
-  var eyeImg = (function () { try { return getIconUrl(DB.items.acc_earth_dragon_eye); } catch (e) { return ''; } })();
-  var sealImg = (function () { try { return getIconUrl(DB.items.item_sealed_earth_eye); } catch (e) { return ''; } })();
-  Object.keys(EYES).forEach(function (k) {
+  var eyeImg = (function () {var __pi=__P.e(8984);try{ try { return getIconUrl(DB.items.acc_earth_dragon_eye); } catch (e) { return ''; } }finally{__P.x(__pi)}})();
+  var sealImg = (function () {var __pi=__P.e(8985);try{ try { return getIconUrl(DB.items.item_sealed_earth_eye); } catch (e) { return ''; } }finally{__P.x(__pi)}})();
+  Object.keys(EYES).forEach(function (k) {var __pi=__P.e(8986);try{
     var E = EYES[k], sid = 'item_sealed_' + k + '_eye', aid = 'acc_' + k + '_dragon_eye';
     if (!DB.items[sid]) DB.items[sid] = { n: '受封印 ' + E.n, type: 'etc', p: 1000, c: 'text-purple-300', noUse: true, gachaWeight: 0, img: sealImg, d: E.lore + '帶去威頓村找「米米」，支付 100 萬金幣便能解開封印。' };
     if (!DB.items[aid]) DB.items[aid] = { n: E.n, type: 'acc', slot: 'eye', relic: false, noEnhance: true, req: 'all', safe: 0, p: 100000, gachaWeight: 0, img: eyeImg, afkDragonEye: k,
       d: '解開封印的' + E.n + '，裝備於魔眼欄。裝備者陷入' + E.kindN + '時觸發：立即解除' + E.kindN + '，接下來 10 分鐘內免疫' + E.kindN + '，並且' + E.bonusTxt + '。每 1 小時最多觸發 1 次。' };
     E.sealed = sid; E.item = aid;
-  });
+  }finally{__P.x(__pi)}});
   // 掉落：三座龍巢穴的最終龍
   try {
-    if (typeof MOB_DROPS !== 'undefined') Object.keys(EYES).forEach(function (k) {
-      var E = EYES[k], fid = Object.keys(DB.mobs).filter(function (id) { return id.indexOf(E.dragon) >= 0 && /d7$/.test(id); })[0], fn = fid && DB.mobs[fid].n;
+    if (typeof MOB_DROPS !== 'undefined') Object.keys(EYES).forEach(function (k) {var __pi=__P.e(8988);try{
+      var E = EYES[k], fid = Object.keys(DB.mobs).filter(function (id) {var __pi=__P.e(8987);try{ return id.indexOf(E.dragon) >= 0 && /d7$/.test(id); }finally{__P.x(__pi)}})[0], fn = fid && DB.mobs[fid].n;
       if (fn && MOB_DROPS[fn] && !MOB_DROPS[fn].some(function (x) { return x[0] === E.sealed; })) MOB_DROPS[fn].push([E.sealed, 8]);
-    });
+    }finally{__P.x(__pi)}});
   } catch (e) {}
-  var eyeOf = function () { try { var e = player && player.eq && player.eq.eye, d = e && DB.items[e.id]; return d && d.afkDragonEye ? EYES[d.afkDragonEye] : null; } catch (e) { return null; } };
-  var eyeState = function () { var p = (typeof player !== 'undefined') ? player : null; if (!p) return null; if (!p._afkEye || typeof p._afkEye !== 'object') p._afkEye = {}; return p._afkEye; };
+  var eyeOf = function () {var __pi=__P.e(8989);try{ try { var e = player && player.eq && player.eq.eye, d = e && DB.items[e.id]; return d && d.afkDragonEye ? EYES[d.afkDragonEye] : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var eyeState = function () {var __pi=__P.e(8990);try{ var p = (typeof player !== 'undefined') ? player : null; if (!p) return null; if (!p._afkEye || typeof p._afkEye !== 'object') p._afkEye = {}; return p._afkEye; }finally{__P.x(__pi)}};
   var tnow = function () { return Number(S().ticks) || 0; };
-  var eyeActive = function (k) { var st = eyeState(); return !!(st && st[k] && st[k].until > tnow() && st[k].until - tnow() <= 6000); };
-  var eyeTick = function () {
+  var eyeActive = function (k) {var __pi=__P.e(8991);try{ var st = eyeState(); return !!(st && st[k] && st[k].until > tnow() && st[k].until - tnow() <= 6000); }finally{__P.x(__pi)}};
+  var eyeTick = function () {var __pi=__P.e(8993);try{
     var E = eyeOf(), p = player; if (!p || !p.statuses) return;
-    Object.keys(EYES).forEach(function (k) {
+    Object.keys(EYES).forEach(function (k) {var __pi=__P.e(8992);try{
       var X = EYES[k], cur = p.statuses[X.kind] || 0; if (!(cur > 0)) return;
       if (eyeActive(k)) { p.statuses[X.kind] = 0; return; }   // 觸發期間免疫
       if (E !== X) return;
@@ -203,40 +203,40 @@
       st[k].until = tnow() + 6000; st[k].cd = tnow() + 36000;
       try { if (typeof calcStats === 'function') calcStats(); } catch (e) {}
       try { if (!S().ff) logCombat('<span class="font-bold" style="color:' + X.c + ';text-shadow:0 0 6px ' + X.c + ';">【' + X.n + '】</span>魔眼睜開，' + X.kindN + '瞬間崩解！10 分鐘內免疫' + X.kindN + '，' + X.bonusTxt + '。', 'player-special'); } catch (e) {}
-    });
-  };
-  if (typeof W.tick === 'function') { var oTickE = W.tick; W.tick = function () { var r = oTickE.apply(this, arguments); try { eyeTick(); } catch (e) {} return r; }; }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  if (typeof W.tick === 'function') { var oTickE = W.tick; W.tick = function () {var __pi=__P.e(8994);try{ var r = oTickE.apply(this, arguments); try { eyeTick(); } catch (e) {} return r; }finally{__P.x(__pi)}}; }
   if (typeof W.recomputeStats === 'function') {
     var oReE = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(8997);try{
       var r = oReE.apply(this, arguments);
-      try { var p = player; if (p && p.d) Object.keys(EYES).forEach(function (k) { if (eyeActive(k)) { var b = EYES[k].bonus; Object.keys(b).forEach(function (f) { p.d[f] = (Number(p.d[f]) || 0) + b[f]; }); } }); } catch (e) {}
+      try { var p = player; if (p && p.d) Object.keys(EYES).forEach(function (k) {var __pi=__P.e(8996);try{ if (eyeActive(k)) { var b = EYES[k].bonus; Object.keys(b).forEach(function (f) {var __pi=__P.e(8995);try{ p.d[f] = (Number(p.d[f]) || 0) + b[f]; }finally{__P.x(__pi)}}); } }finally{__P.x(__pi)}}); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 五、龍副本第七階段（玩家 2026-10-26 三）：最後一隻龍（第 7 階）上場時把小怪清掉、之後不再出怪，場上只剩那隻龍 ──
   // 2026-10-28：七階只在席琳夢域鏡；其他時候第 3 階就是最後一隻龍
-  var isFinalStage = function (m) { if (!m) return false; if (m._afkDragonStage === 7) return true; var dream = false; try { dream = !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) {} return m._afkDragonStage === 3 && !dream && !m.transformTo; };
-  var finalDragonUp = function () { try { return (mapState.mobs || []).some(function (m) { return m && !m._dead && m.curHp > 0 && isFinalStage(m); }); } catch (e) { return false; } };
+  var isFinalStage = function (m) {var __pi=__P.e(8998);try{ if (!m) return false; if (m._afkDragonStage === 7) return true; var dream = false; try { dream = !!(W.__afkDreamHell && W.__afkDreamHell.on()); } catch (e) {} return m._afkDragonStage === 3 && !dream && !m.transformTo; }finally{__P.x(__pi)}};
+  var finalDragonUp = function () {var __pi=__P.e(9000);try{ try { return (mapState.mobs || []).some(function (m) {var __pi=__P.e(8999);try{ return m && !m._dead && m.curHp > 0 && isFinalStage(m); }finally{__P.x(__pi)}}); } catch (e) { return false; } }finally{__P.x(__pi)}};
   if (typeof W.doMobTransform === 'function') {
     var oTransF = W.doMobTransform;
-    W.doMobTransform = function (idx) {
+    W.doMobTransform = function (idx) {var __pi=__P.e(9002);try{
       var r = oTransF.apply(this, arguments);
       try {
         var m = mapState.mobs[idx];
         if (m && isFinalStage(m) && !m._afkFinalClear) {
           m._afkFinalClear = true; var n = 0;
-          mapState.mobs.forEach(function (x, i) { if (i !== idx && x && !x._dead) { mapState.mobs[i] = null; n++; } });
+          mapState.mobs.forEach(function (x, i) {var __pi=__P.e(9001);try{ if (i !== idx && x && !x._dead) { mapState.mobs[i] = null; n++; } }finally{__P.x(__pi)}});
           try { if (!S().ff) { logCombat('<span class="font-bold" style="color:#f472b6;">' + m.n + ' 的咆哮震碎了整座巢穴——' + (n ? '其餘的魔物全數退散，' : '') + '只剩牠與你們對峙。</span>', 'enemy'); renderMobs(); } } catch (e) {}
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.spawnMob === 'function') {
     var oSpawnF = W.spawnMob;
-    W.spawnMob = function (idx) { if (finalDragonUp()) { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; } return oSpawnF.apply(this, arguments); };
+    W.spawnMob = function (idx) {var __pi=__P.e(9003);try{ if (finalDragonUp()) { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; } return oSpawnF.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 二、米米配方 ──
@@ -253,10 +253,10 @@
   };
   var EYE_TIER = { 2: { p: '夢域', perm: 1, trig: 2, cd: 18000, resist: 30 }, 3: { p: '次元', perm: 2, trig: 3, cd: 9000, resist: 30, rift: 0.5, floor: 100 } };
   var FOUR = { id: 'afk_eye_four', n: '四龍之瞳', mult: 1.2, rift: 1, floor: 100 };
-  var tierId = function (k, lv) { return EYE4[k].base + (lv === 2 ? '_dream' : '_dim'); };
-  Object.keys(EYE4).forEach(function (k) {
+  var tierId = function (k, lv) {var __pi=__P.e(9004);try{ return EYE4[k].base + (lv === 2 ? '_dream' : '_dim'); }finally{__P.x(__pi)}};
+  Object.keys(EYE4).forEach(function (k) {var __pi=__P.e(9006);try{
     var E = EYE4[k], bd = DB.items[E.base]; if (!bd) return;
-    [2, 3].forEach(function (lv) {
+    [2, 3].forEach(function (lv) {var __pi=__P.e(9005);try{
       var T = EYE_TIER[lv], id = tierId(k, lv); if (DB.items[id]) return;
       var it = Object.assign({}, bd, { n: T.p + ' ' + E.n, c: lv === 2 ? 'text-fuchsia-300' : 'text-cyan-300', afkDragonEye: (k === 'earth' || lv === 3) ? undefined : k, eyeLv: lv, eyeKey: k, p: 0, noSell: true });
       if (k === 'earth' && lv === 2) it.eyePetrify = true;   // 次元魔眼不走原本的觸發（觸發會給 10 分鐘免疫），改成「擋下一次」
@@ -264,40 +264,40 @@
         + (lv === 2 ? '受到' + E.kindN + '的抵抗 +30%；陷入' + E.kindN + '時觸發：立即解除，10 分鐘內免疫並再得到一倍的增益（共 ×2），每 30 分鐘最多觸發 1 次。'
           : '受到' + E.kindN + '的抵抗 +30%；怪物想讓你' + E.kindN + '時擋下一次，同時 10 分鐘內增益 ×3（每 15 分鐘一次）。次元裂縫裡：地圖侵蝕的扣血每秒少 0.5%，' + { earth: '地', water: '水', fire: '火', wind: '風' }[k] + '屬性抗性被侵蝕時最低保留多 100。');
       DB.items[id] = it;
-    });
-  });
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
   if (!DB.items[FOUR.id] && DB.items.acc_earth_dragon_eye) DB.items[FOUR.id] = Object.assign({}, DB.items.acc_earth_dragon_eye, { n: FOUR.n, c: 'text-amber-300', eyePetrify: undefined, eyeFour: true, eyeLv: 3, p: 0, noSell: true, noTrade: true,
     d: '四種次元魔眼合而為一的龍瞳，裝備於魔眼欄。每個角色只能擁有一個。石化、冰凍、灼燒、暈眩各擋下一次（各自每 15 分鐘一次）；常駐四種魔眼的增益加總 ×1.2。次元裂縫裡：地圖侵蝕的扣血每秒少 1%，四屬性抗性被侵蝕時最低保留各多 100。' });
-  var eyeEq = function (p) { try { var e = p && p.eq && p.eq.eye, d = e && DB.items[e.id]; return d && d.eyeLv ? d : null; } catch (e) { return null; } };
-  var eyeCovers = function (d, kind) { if (!d) return null; if (d.eyeFour) return 3; var E = EYE4[d.eyeKey]; return E && E.kind === kind ? d.eyeLv : null; };
-  var trigActive = function (k) { if (k === 'earth') { try { return (player._eyePetrifyUntil || 0) > tnow(); } catch (e) { return false; } } return eyeActive(k); };
+  var eyeEq = function (p) {var __pi=__P.e(9007);try{ try { var e = p && p.eq && p.eq.eye, d = e && DB.items[e.id]; return d && d.eyeLv ? d : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var eyeCovers = function (d, kind) {var __pi=__P.e(9008);try{ if (!d) return null; if (d.eyeFour) return 3; var E = EYE4[d.eyeKey]; return E && E.kind === kind ? d.eyeLv : null; }finally{__P.x(__pi)}};
+  var trigActive = function (k) {var __pi=__P.e(9009);try{ if (k === 'earth') { try { return (player._eyePetrifyUntil || 0) > tnow(); } catch (e) { return false; } } return eyeActive(k); }finally{__P.x(__pi)}};
   // 數值：常駐增益＋觸發時多出來的倍數
   if (typeof W.recomputeStats === 'function') {
     var oReT = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(9012);try{
       var r = oReT.apply(this, arguments);
       try {
         var p = player, d = eyeEq(p); if (!p || !p.d || !d) return r;
-        var add = function (b, m) { Object.keys(b).forEach(function (f) { p.d[f] = (Number(p.d[f]) || 0) + b[f] * m; }); };
+        var add = function (b, m) {var __pi=__P.e(9011);try{ Object.keys(b).forEach(function (f) {var __pi=__P.e(9010);try{ p.d[f] = (Number(p.d[f]) || 0) + b[f] * m; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
         if (d.eyeFour) Object.keys(EYE4).forEach(function (k) { add(EYE4[k].bonus, FOUR.mult); });
         else { var T = EYE_TIER[d.eyeLv], E = EYE4[d.eyeKey]; if (T && E) { add(E.bonus, T.perm); var on3 = d.eyeLv === 3 ? (p._afkEyeBuff && p._afkEyeBuff.k === d.eyeKey && p._afkEyeBuff.until > tnow()) : trigActive(d.eyeKey); if (on3) add(E.bonus, T.trig - T.perm); } }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 冷卻：觸發後把 1 小時改成 30／15 分鐘
-  var cdFix = function () {
+  var cdFix = function () {var __pi=__P.e(9013);try{
     var p = (typeof player !== 'undefined') ? player : null, d = eyeEq(p); if (!d || d.eyeFour) return;
     var T = EYE_TIER[d.eyeLv]; if (!T) return;
     if (d.eyeKey === 'earth') { var u = p._eyePetrifyUntil || 0; if (u && p._afkEyeAdj !== u) { p._afkEyeAdj = u; p._eyePetrifyCdUntil = u - 6000 + T.cd; } return; }
     var st = p._afkEye && p._afkEye[d.eyeKey]; if (st && st.until && st._adj !== st.until) { st._adj = st.until; st.cd = st.until - 6000 + T.cd; }
-  };
-  if (typeof W.tick === 'function') { var oTickT = W.tick; W.tick = function () { var r = oTickT.apply(this, arguments); try { cdFix(); } catch (e) {} return r; }; }
+  }finally{__P.x(__pi)}};
+  if (typeof W.tick === 'function') { var oTickT = W.tick; W.tick = function () {var __pi=__P.e(9014);try{ var r = oTickT.apply(this, arguments); try { cdFix(); } catch (e) {} return r; }finally{__P.x(__pi)}}; }
   // 抵抗（Ping 11-18 18:50 改）：夢域、次元都是對應狀態抵抗 +30%；次元魔眼與四龍之瞳「擋下一次」——
   //   冷卻好的時候，怪物想上那個狀態會被擋掉一次（次元魔眼：同時 10 分鐘增益 ×3），之後冷卻 15 分鐘；冷卻中照一般規則（次元裂縫裡照強制異常的規則）。
   //   擋下的那一次之後不再免疫。afk-abnforce（次元裂縫的強制異常）會先問 __afkEyeBlock。
-  var BLOCK_CD = 9000, blockAt = function (p) { if (!p._afkEyeBlk || typeof p._afkEyeBlk !== 'object') p._afkEyeBlk = {}; return p._afkEyeBlk; };
-  W.__afkEyeBlock = function (kind) {
+  var BLOCK_CD = 9000, blockAt = function (p) {var __pi=__P.e(9015);try{ if (!p._afkEyeBlk || typeof p._afkEyeBlk !== 'object') p._afkEyeBlk = {}; return p._afkEyeBlk; }finally{__P.x(__pi)}};
+  W.__afkEyeBlock = function (kind) {var __pi=__P.e(9016);try{
     try {
       var p = player, d = eyeEq(p), lv = eyeCovers(d, kind); if (lv !== 3) return false;
       var b = blockAt(p), t = tnow(); if ((b[kind] || 0) > t && b[kind] - t <= BLOCK_CD) return false;
@@ -307,67 +307,67 @@
       try { if (!S().ff) logCombat('<span class="font-bold" style="color:#67e8f9;">【' + (d.eyeFour ? '四龍之瞳' : d.n) + '】</span>魔眼擋下了這一次' + (E ? E.kindN + '！10 分鐘內增益 ×3' : '') + '（15 分鐘後才能再擋）。', 'player-special'); } catch (e) {}
       return true;
     } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.playerStatusResisted === 'function') {
     var oPSR = W.playerStatusResisted;
-    W.playerStatusResisted = function (kind) {
+    W.playerStatusResisted = function (kind) {var __pi=__P.e(9017);try{
       try { if (W.__afkEyeBlock(kind)) return true; var lv = eyeCovers(eyeEq(player), kind); if (lv >= 2 && Math.random() * 100 < EYE_TIER[2].resist) return true; } catch (e) {}
       return oPSR.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); } catch (e) {}
   }
   // 次元裂縫：侵蝕扣血減免、對應屬性的最低保留（afk-dimrift 讀 REDUCE 與 __afkEroFloorEle）
-  W.__afkEroFloorEle = function (p, k) { var d = eyeEq(p); if (!d) return 0; if (d.eyeFour) return FOUR.floor; var T = EYE_TIER[d.eyeLv], E = EYE4[d.eyeKey]; return T && T.floor && E && E.res === k ? T.floor : 0; };
-  var riftHook = function () {
+  W.__afkEroFloorEle = function (p, k) {var __pi=__P.e(9018);try{ var d = eyeEq(p); if (!d) return 0; if (d.eyeFour) return FOUR.floor; var T = EYE_TIER[d.eyeLv], E = EYE4[d.eyeKey]; return T && T.floor && E && E.res === k ? T.floor : 0; }finally{__P.x(__pi)}};
+  var riftHook = function () {var __pi=__P.e(9021);try{
     var DR = W.__afkDimRift; if (!DR || !DR.REDUCE || DR.REDUCE.__afkEye) return;
     DR.REDUCE.__afkEye = true;
-    DR.REDUCE.push(['次元魔眼', 0.5, function (p) { var d = eyeEq(p); return !!(d && !d.eyeFour && d.eyeLv === 3); }]);
-    DR.REDUCE.push(['四龍之瞳', 1, function (p) { var d = eyeEq(p); return !!(d && d.eyeFour); }]);
-  };
+    DR.REDUCE.push(['次元魔眼', 0.5, function (p) {var __pi=__P.e(9019);try{ var d = eyeEq(p); return !!(d && !d.eyeFour && d.eyeLv === 3); }finally{__P.x(__pi)}}]);
+    DR.REDUCE.push(['四龍之瞳', 1, function (p) {var __pi=__P.e(9020);try{ var d = eyeEq(p); return !!(d && d.eyeFour); }finally{__P.x(__pi)}}]);
+  }finally{__P.x(__pi)}};
   W.addEventListener('load', riftHook); setTimeout(riftHook, 3000);
   // 四龍之瞳：每個角色只能擁有一個（背包、身上、倉庫一起算）
-  var fourOwned = function () {
+  var fourOwned = function () {var __pi=__P.e(9022);try{
     try {
       var p = player, n = 0; (p.inv || []).forEach(function (it) { if (it && it.id === FOUR.id) n++; }); if (p.eq && p.eq.eye && p.eq.eye.id === FOUR.id) n++;
       var wh = typeof loadWarehouse === 'function' ? loadWarehouse() : null; if (wh && Array.isArray(wh.items)) wh.items.forEach(function (it) { if (it && it.id === FOUR.id) n++; });
       return n;
     } catch (e) { return 0; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.doCraft === 'function') {
     var oDoCraft = W.doCraft;   // 11-18：不能叫 oCraft（下面 renderUniversalCraft 也用 var oCraft，同一個函式範圍會互相蓋掉 → 每個 NPC 都不能製作）
-    W.doCraft = function (npcId, idx) {
+    W.doCraft = function (npcId, idx) {var __pi=__P.e(9023);try{
       try { var rc = CRAFT_RECIPES[npcId] && CRAFT_RECIPES[npcId][idx]; if (rc && rc.result === FOUR.id && fourOwned() > 0) { if (typeof logSys === 'function') logSys('<span class="text-amber-300">四龍之瞳每個角色只能擁有一個。</span>'); return; } } catch (e) {}
       return oDoCraft.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('doCraft = window.doCraft'); } catch (e) {}
   }
   var SECTIONS = [];
   if (typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES.npc_mimi) {
-    var old = CRAFT_RECIPES.npc_mimi, keep = old.filter(function (r) { return r.result === 'acc_earth_dragon_eye' || /^arm_ancient_dragonscale_/.test(r.result); });
-    var eye = keep.filter(function (r) { return r.result === 'acc_earth_dragon_eye'; }), scales = keep.filter(function (r) { return r.result !== 'acc_earth_dragon_eye'; });
+    var old = CRAFT_RECIPES.npc_mimi, keep = old.filter(function (r) {var __pi=__P.e(9024);try{ return r.result === 'acc_earth_dragon_eye' || /^arm_ancient_dragonscale_/.test(r.result); }finally{__P.x(__pi)}});
+    var eye = keep.filter(function (r) {var __pi=__P.e(9025);try{ return r.result === 'acc_earth_dragon_eye'; }finally{__P.x(__pi)}}), scales = keep.filter(function (r) {var __pi=__P.e(9026);try{ return r.result !== 'acc_earth_dragon_eye'; }finally{__P.x(__pi)}});
     var list = [];
     SECTIONS.push([list.length, '魔眼解封']); list.push.apply(list, eye);
-    Object.keys(EYES).forEach(function (k) { var E = EYES[k]; list.push({ result: E.item, req: [{ id: E.sealed, cnt: 1 }, { id: 'gold', cnt: 1000000 }] }); });
+    Object.keys(EYES).forEach(function (k) {var __pi=__P.e(9027);try{ var E = EYES[k]; list.push({ result: E.item, req: [{ id: E.sealed, cnt: 1 }, { id: 'gold', cnt: 1000000 }] }); }finally{__P.x(__pi)}});
     SECTIONS.push([list.length, '魔眼升級：夢域 → 次元 → 四龍之瞳']);
-    Object.keys(EYE4).forEach(function (k) {
+    Object.keys(EYE4).forEach(function (k) {var __pi=__P.e(9028);try{
       if (!DB.items[tierId(k, 2)]) return;
       list.push({ result: tierId(k, 2), req: [{ id: EYE4[k].base, cnt: 1 }, { id: 'afk_dream_crystal', cnt: 200 }, { id: 'afk_hell_essence', cnt: 20 }, { id: 'afk_contempt_' + k, cnt: 1 }, { id: 'gold', cnt: 100000000 }] });
-    });
-    Object.keys(EYE4).forEach(function (k) {
+    }finally{__P.x(__pi)}});
+    Object.keys(EYE4).forEach(function (k) {var __pi=__P.e(9029);try{
       if (!DB.items[tierId(k, 3)]) return;
       list.push({ result: tierId(k, 3), req: [{ id: tierId(k, 2), cnt: 1 }, { id: 'afk_guard_dimcrystal', cnt: 3000 }, { id: 'afk_guard_rift_glim', cnt: 500 }, { id: 'afk_guard_oath_' + k, cnt: 3 }, { id: 'afk_blood_dia', cnt: 500 }] });
-    });
-    if (DB.items[FOUR.id]) list.push({ result: FOUR.id, req: Object.keys(EYE4).map(function (k) { return { id: tierId(k, 3), cnt: 1 }; }) });
+    }finally{__P.x(__pi)}});
+    if (DB.items[FOUR.id]) list.push({ result: FOUR.id, req: Object.keys(EYE4).map(function (k) {var __pi=__P.e(9030);try{ return { id: tierId(k, 3), cnt: 1 }; }finally{__P.x(__pi)}}) });
     SECTIONS.push([list.length, '古代龍鱗盔甲（四龍盔甲的底材）']); list.push.apply(list, scales);
-    DRAGON_ORDER.forEach(function (x) {
+    DRAGON_ORDER.forEach(function (x) {var __pi=__P.e(9032);try{
       var key = x[0];
       SECTIONS.push([list.length, x[1] + '的盔甲']);
-      Object.keys(PIECE_N).forEach(function (piece) {
+      Object.keys(PIECE_N).forEach(function (piece) {var __pi=__P.e(9031);try{
         var id = key === 'antharas' ? ANT[piece] : key === 'valakas' ? VAL_ID[piece] : 'arm_' + key + '_' + piece;
         if (!DB.items[id]) return;
         list.push({ result: id, req: [{ id: 'arm_ancient_dragonscale_' + x[2], cnt: 1 }, { id: 'mat_' + key + '_heart', cnt: 2 }, { id: 'mat_' + key + '_scale', cnt: 5 }, { id: 'mat_' + key + '_bone', cnt: 5 }, { id: 'mat_' + key + '_blood', cnt: 5 }, { id: 'gold', cnt: 10000000 }] });
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     CRAFT_RECIPES.npc_mimi = list;
     try { if (typeof RECIPE_BY_RESULT !== 'undefined') RECIPE_BY_RESULT = null; } catch (e) {}
     var mimi = (DB.towns.town_witon.npcs || []).find(function (x) { return x.id === 'npc_mimi'; });
@@ -375,19 +375,19 @@
   }
   if (typeof W.renderUniversalCraft === 'function') {
     var oCraft = W.renderUniversalCraft;
-    W.renderUniversalCraft = function (div, npcId) {
+    W.renderUniversalCraft = function (div, npcId) {var __pi=__P.e(9034);try{
       var r = oCraft.apply(this, arguments);
       if (npcId === 'npc_mimi') try {
         var rows = div.querySelectorAll('.list-item');
-        SECTIONS.slice().reverse().forEach(function (s) { var row = rows[s[0]]; if (!row) return; var h = document.createElement('div'); h.className = 'afk-mimi-sec'; h.style.cssText = 'font-weight:800;color:#fcd34d;margin:12px 0 6px;border-bottom:1px solid #78350f;padding-bottom:3px'; h.textContent = s[1]; row.before(h); });
+        SECTIONS.slice().reverse().forEach(function (s) {var __pi=__P.e(9033);try{ var row = rows[s[0]]; if (!row) return; var h = document.createElement('div'); h.className = 'afk-mimi-sec'; h.style.cssText = 'font-weight:800;color:#fcd34d;margin:12px 0 6px;border-bottom:1px solid #78350f;padding-bottom:3px'; h.textContent = s[1]; row.before(h); }finally{__P.x(__pi)}});
         var tip = document.createElement('div'); tip.className = 'afk-mimi-sec'; tip.style.cssText = 'font-size:12px;color:#a8a29e;margin-bottom:6px';
         tip.textContent = '四龍盔甲統一配方：該屬性的古代龍鱗盔甲＋該龍之心 2、之鱗 5、之骨 5、之血 5＋金幣 1,000 萬。四龍素材在各龍的巢穴副本掉落。';
         if (rows[0]) rows[0].parentElement.insertBefore(tip, rows[0].parentElement.firstChild);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.AFK_DRAGON_NPCS = { eyes: EYES, eyeActive: eyeActive, eyeTick: eyeTick, village: VILLAGE, guards: GUARD, valakasIds: VAL_ID, sections: SECTIONS, guardRate: GUARD_RATE, guardProc: guardProc };
   console.log('[AFK-dragon-npcs] 已啟用：四龍入口分村（沉默洞穴／威頓村／海音／亞丁）、米米四龍盔甲');
-})();
+}finally{__P.x(__pi)}})();

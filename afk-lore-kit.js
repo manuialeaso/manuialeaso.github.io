@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-lore-kit.js — 劇情任務線與新 Boss 的共用工具（玩家 2026-10-29；企劃 docs/lore-expansion-plan.md）
  *
  *   W.__afkLore.defineLine(line)：一條劇情任務線（沿用試煉接取制 TRIAL_Q：達等級接取 → 指定怪 100% 掉任務道具 → 一次交付）
@@ -14,93 +14,93 @@
  *   W.__afkLore.boss：summon(怪 id, 數量, opt)、hurt(目標, 傷害)、party()、royals()
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10249);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.items || !DB.mobs || typeof TRIAL_Q === 'undefined') { console.warn('[AFK-lore-kit] 缺少任務系統，略過'); return; }
   var CLASSES = ['knight', 'mage', 'elf', 'dark', 'illusion', 'warrior', 'dragon', 'royal'];
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var clog = function (h, c) { try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, c || 'enemy'); } catch (e) {} };
+  var P = function () {var __pi=__P.e(10184);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(10185);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(10186);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(10188);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(10187);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(10189);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var clog = function (h, c) {var __pi=__P.e(10190);try{ try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, c || 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 物品、怪物 ──
-  var addItem = function (id, def) {
+  var addItem = function (id, def) {var __pi=__P.e(10191);try{
     if (DB.items[id]) return DB.items[id];
     var d = Object.assign({ p: 0, gachaWeight: 0, weight: 0 }, def);
     DB.items[id] = d;
     return d;
-  };
-  var GET = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
-  var aliasAnim = function (n, src) {
+  }finally{__P.x(__pi)}};
+  var GET = function (n) {var __pi=__P.e(10192);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var aliasAnim = function (n, src) {var __pi=__P.e(10195);try{
     try {
       var names = GET('MOB_ANIM_NAMES'); if (!names || !names.has(src)) return false;
       var target = (typeof MOB_ANIM_ALIAS !== 'undefined' && MOB_ANIM_ALIAS[src]) || src;
       if (typeof MOB_ANIM_ALIAS !== 'undefined') MOB_ANIM_ALIAS[n] = target;
-      ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].map(GET).forEach(function (s) { if (s && s.has && s.has(src)) s.add(n); });
-      ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'].map(GET).forEach(function (o) { if (o && o[src] != null && o[n] == null) o[n] = o[src]; });
+      ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].map(GET).forEach(function (s) {var __pi=__P.e(10193);try{ if (s && s.has && s.has(src)) s.add(n); }finally{__P.x(__pi)}});
+      ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'].map(GET).forEach(function (o) {var __pi=__P.e(10194);try{ if (o && o[src] != null && o[n] == null) o[n] = o[src]; }finally{__P.x(__pi)}});
       return true;
     } catch (e) { return false; }
-  };
-  var addMob = function (id, def, animFrom) {
+  }finally{__P.x(__pi)}};
+  var addMob = function (id, def, animFrom) {var __pi=__P.e(10196);try{
     if (!DB.mobs[id]) DB.mobs[id] = def;
     var src = animFrom && Object.keys(DB.mobs).map(function (k) { return DB.mobs[k]; }).filter(function (m) { return m && m.n === animFrom; })[0];
     if (src && !DB.mobs[id].img && src.img) DB.mobs[id].img = src.img;
     if (animFrom) aliasAnim(DB.mobs[id].n, animFrom);
     return DB.mobs[id];
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 套裝 ──
   var sets = [];
   var defineSet = function (s) { sets.push(s); };
-  var countOf = function (p, ids) { var n = 0; Object.keys((p && p.eq) || {}).forEach(function (k) { var it = p.eq[k]; if (it && ids.indexOf(it.id) >= 0) n++; }); return n; };
-  var bonusOf = function (p) {
+  var countOf = function (p, ids) {var __pi=__P.e(10198);try{ var n = 0; Object.keys((p && p.eq) || {}).forEach(function (k) {var __pi=__P.e(10197);try{ var it = p.eq[k]; if (it && ids.indexOf(it.id) >= 0) n++; }finally{__P.x(__pi)}}); return n; }finally{__P.x(__pi)}};
+  var bonusOf = function (p) {var __pi=__P.e(10201);try{
     var out = {};
-    sets.forEach(function (s) { var n = countOf(p, s.ids); s.tiers.forEach(function (t) { if (n >= t[0]) Object.keys(t[1]).forEach(function (k) { out[k] = (out[k] || 0) + t[1][k]; }); }); });
+    sets.forEach(function (s) {var __pi=__P.e(10200);try{ var n = countOf(p, s.ids); s.tiers.forEach(function (t) {var __pi=__P.e(10199);try{ if (n >= t[0]) Object.keys(t[1]).forEach(function (k) { out[k] = (out[k] || 0) + t[1][k]; }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
     return out;
-  };
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { var b = bonusOf(p); if (b.mhp) p.mhp = (p.mhp || 0) + b.mhp; if (b.mmp) p.mmp = (p.mmp || 0) + b.mmp; });
+  }finally{__P.x(__pi)}};
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {var __pi=__P.e(10202);try{ var b = bonusOf(p); if (b.mhp) p.mhp = (p.mhp || 0) + b.mhp; if (b.mmp) p.mmp = (p.mmp || 0) + b.mmp; }finally{__P.x(__pi)}});
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(10204);try{
       var r = oRe.apply(this, arguments);
-      try { var p = P(); if (p && p.d && sets.length) { var b = bonusOf(p); ['extraDmg', 'extraHit', 'mr', 'dr', 'er', 'hpR', 'mpR'].forEach(function (k) { if (b[k]) p.d[k] = (p.d[k] || 0) + b[k]; }); if (b.ac) p.d.ac = (p.d.ac || 0) - b.ac; if (b.mdmg) p.d.magicDmg = (p.d.magicDmg || 0) + b.mdmg; } } catch (e) {}
+      try { var p = P(); if (p && p.d && sets.length) { var b = bonusOf(p); ['extraDmg', 'extraHit', 'mr', 'dr', 'er', 'hpR', 'mpR'].forEach(function (k) {var __pi=__P.e(10203);try{ if (b[k]) p.d[k] = (p.d[k] || 0) + b[k]; }finally{__P.x(__pi)}}); if (b.ac) p.d.ac = (p.d.ac || 0) - b.ac; if (b.mdmg) p.d.magicDmg = (p.d.magicDmg || 0) + b.mdmg; } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 劇情任務線 ──
   var LINES = {}, KEYS = {};   // KEYS[key] = { line, i }
-  var keyOf = function (line, i, cls) { return 'afkL_' + line.id + '_' + (i + 1) + '_' + cls; };
-  var prevDone = function (line, i, p) { return i === 0 || trialQStateFor(p, keyOf(line, i - 1, QC(p))) === 2; };
-  var defineLine = function (line) {
+  var keyOf = function (line, i, cls) {var __pi=__P.e(10205);try{ return 'afkL_' + line.id + '_' + (i + 1) + '_' + cls; }finally{__P.x(__pi)}};
+  var prevDone = function (line, i, p) {var __pi=__P.e(10206);try{ return i === 0 || trialQStateFor(p, keyOf(line, i - 1, QC(p))) === 2; }finally{__P.x(__pi)}};
+  var defineLine = function (line) {var __pi=__P.e(10212);try{
     LINES[line.id] = line;
-    line.chapters.forEach(function (ch, i) {
-      ch.reqs.forEach(function (q) {
+    line.chapters.forEach(function (ch, i) {var __pi=__P.e(10211);try{
+      ch.reqs.forEach(function (q) {var __pi=__P.e(10208);try{
         addItem(q.id, { n: q.n, type: 'etc', c: 'text-amber-300', img: q.img || 'assets/icons/items/古代的卷軸.png', noUse: true, noSell: true, questItem: true,
           d: q.d + '（劇情「' + line.name + '」第 ' + (i + 1) + ' 章任務道具）' });
         try { if (typeof WH_NO_STORE !== 'undefined' && WH_NO_STORE.indexOf(q.id) < 0) WH_NO_STORE.push(q.id); } catch (e) {}
         try { if (typeof TRIAL_ITEM_CLASS !== 'undefined') TRIAL_ITEM_CLASS[q.id] = CLASSES.slice(); } catch (e) {}
-        try { if (typeof MOB_DROPS !== 'undefined') (q.mobs || []).forEach(function (mn) { MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.id; })) MOB_DROPS[mn].push([q.id, 1]); }); } catch (e) {}
-      });
-      CLASSES.forEach(function (cls) {
+        try { if (typeof MOB_DROPS !== 'undefined') (q.mobs || []).forEach(function (mn) {var __pi=__P.e(10207);try{ MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.id; })) MOB_DROPS[mn].push([q.id, 1]); }finally{__P.x(__pi)}}); } catch (e) {}
+      }finally{__P.x(__pi)}});
+      CLASSES.forEach(function (cls) {var __pi=__P.e(10210);try{
         var k = keyOf(line, i, cls); KEYS[k] = { line: line, i: i };
         if (TRIAL_Q[k]) return;
         var rw = ((ch.rewards && ch.rewards.all) || []).concat((ch.rewards && ch.rewards[cls]) || []).filter(function (id) { return !!DB.items[id]; });
         TRIAL_Q[k] = { cls: cls, lv: ch.lv, npc: line.hostN, reqs: ch.reqs.map(function (q) { return [q.id, q.need]; }), rewards: rw, afkLore: line.id };
-        ch.reqs.forEach(function (q) { try { var L = (TRIAL_ITEM_Q[q.id] = TRIAL_ITEM_Q[q.id] || []); if (L.indexOf(k) < 0) L.push(k); } catch (e) {} });
-      });
-    });
+        ch.reqs.forEach(function (q) {var __pi=__P.e(10209);try{ try { var L = (TRIAL_ITEM_Q[q.id] = TRIAL_ITEM_Q[q.id] || []); if (L.indexOf(k) < 0) L.push(k); } catch (e) {} }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     var rr = 'afkLoreRender_' + line.id;
     W[rr] = function (div) { render(line, div); };
     return line;
-  };
+  }finally{__P.x(__pi)}};
   // ── 劇情任務介面（玩家 2026-11-01：貼近原本 NPC 製作／試煉面板；05:20 字型改回遊戲原本的、字級跟其他面板一致：標題 15、內文 14、說明 13、小字 12）──
   //   只管呈現：狀態判斷照核心 trialQHTML 的順序（已完成 → 前章未完成 → 等級不足 → 未接取 → 收集中／可交付），
   //   按鈕仍呼叫 trialQAccept／trialQComplete；核心 trialQHTML 仍會被呼叫，取出其他外掛注入的區塊（afk-retrial 批次兌換、afk-ancdrop 遠古標記）接在卡片裡。
   var CSS_ID = 'afk-lore-css';
-  var ensureCss = function () {
+  var ensureCss = function () {var __pi=__P.e(10213);try{
     if (document.getElementById(CSS_ID)) return;
     var st = document.createElement('style'); st.id = CSS_ID;
     st.textContent = [
@@ -153,18 +153,18 @@
       '@media (max-width:640px){.alq{padding:10px 8px 2px}.alq-ch{padding:10px 10px}.alq-ic{width:36px;height:36px;flex-basis:36px}.alq-ic img{width:30px;height:30px}.alq-lab{line-height:36px}.alq-items{gap:6px 12px}.alq-badge{margin-left:0}}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
-  };
-  var iconOf = function (id) { var d = DB.items[id]; if (!d) return ''; try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return d.img || ''; } };
-  var colorOf = function (id) { try { return typeof getItemColor === 'function' ? getItemColor({ id: id }) : 'text-amber-200'; } catch (e) { return 'text-amber-200'; } };
-  var chip = function (id, name, cls, cnt, sub, tag) {   // 圖示框＋名稱（＋數量）——同製作面板的 48px 圖示框縮小版
+  }finally{__P.x(__pi)}};
+  var iconOf = function (id) {var __pi=__P.e(10214);try{ var d = DB.items[id]; if (!d) return ''; try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return d.img || ''; } }finally{__P.x(__pi)}};
+  var colorOf = function (id) {var __pi=__P.e(10215);try{ try { return typeof getItemColor === 'function' ? getItemColor({ id: id }) : 'text-amber-200'; } catch (e) { return 'text-amber-200'; } }finally{__P.x(__pi)}};
+  var chip = function (id, name, cls, cnt, sub, tag) {var __pi=__P.e(10216);try{   // 圖示框＋名稱（＋數量）——同製作面板的 48px 圖示框縮小版
     var img = id === 'gold' ? 'assets/icons/items/金幣.png' : iconOf(id);
     return '<div class="alq-it"><div class="alq-ic' + (id !== 'gold' && DB.items[id] ? ' tip-host" data-tip-id="' + esc(id) + '"' : '"') + '>'
       + (img ? '<img src="' + esc(img) + '" onerror="this.style.display=\'none\'" alt="">' : '') + '</div>'
       + '<div class="alq-itx"><span class="alq-in ' + cls + '">' + esc(name) + (tag || '') + '</span>' + (cnt ? '<span class="alq-cnt">' + cnt + '</span>' : '') + (sub ? '<span class="alq-sub">' + sub + '</span>' : '') + '</div></div>';
-  };
-  var row = function (lab, inner) { return inner ? '<div class="alq-row"><span class="alq-lab">' + lab + '</span><div class="alq-items">' + inner + '</div></div>' : ''; };
+  }finally{__P.x(__pi)}};
+  var row = function (lab, inner) {var __pi=__P.e(10217);try{ return inner ? '<div class="alq-row"><span class="alq-lab">' + lab + '</span><div class="alq-items">' + inner + '</div></div>' : ''; }finally{__P.x(__pi)}};
   // 核心 trialQHTML 的輸出：取出其他外掛加進去的東西（批次兌換區塊、遠古標記）
-  var extOf = function (k, rr) {
+  var extOf = function (k, rr) {var __pi=__P.e(10220);try{
     var out = { blocks: '', anc: {} };
     if (typeof trialQHTML !== 'function') return out;
     var raw = '';
@@ -173,32 +173,32 @@
     try {
       var t = document.createElement('div'); t.innerHTML = raw;
       var root = t.firstElementChild; if (!root) return out;
-      Array.prototype.forEach.call(root.querySelectorAll('b.text-sky-300'), function (b) { var n = b.nextElementSibling; if (n && n.classList.contains('c-ancient')) out.anc[b.textContent] = n.outerHTML; });
-      Array.prototype.forEach.call(root.children, function (c) { if (/批次兌換/.test(c.textContent)) out.blocks += c.outerHTML.replace(/試煉/g, '任務'); });
+      Array.prototype.forEach.call(root.querySelectorAll('b.text-sky-300'), function (b) {var __pi=__P.e(10218);try{ var n = b.nextElementSibling; if (n && n.classList.contains('c-ancient')) out.anc[b.textContent] = n.outerHTML; }finally{__P.x(__pi)}});
+      Array.prototype.forEach.call(root.children, function (c) {var __pi=__P.e(10219);try{ if (/批次兌換/.test(c.textContent)) out.blocks += c.outerHTML.replace(/試煉/g, '任務'); }finally{__P.x(__pi)}});
     } catch (e) {}
     return out;
-  };
+  }finally{__P.x(__pi)}};
   var STN = { done: '已完成', ready: '可交付', active: '進行中', 'new': '未接取', lock: '未解鎖', lv: '等級不足' };
-  var html = function (line, p) {
+  var html = function (line, p) {var __pi=__P.e(10230);try{
     ensureCss();
     var rr = 'afkLoreRender_' + line.id, n = line.chapters.length;
-    var done = line.chapters.filter(function (ch, i) { return trialQStateFor(p, keyOf(line, i, QC(p))) === 2; }).length;
+    var done = line.chapters.filter(function (ch, i) {var __pi=__P.e(10221);try{ return trialQStateFor(p, keyOf(line, i, QC(p))) === 2; }finally{__P.x(__pi)}}).length;
     var h = '<div id="afk-lore-' + line.id + '" class="alq"><div class="alq-head"><span class="alq-title">📜 劇情「' + esc(line.name) + '」</span><span class="alq-sum">已完成 ' + done + '／' + n + ' 章</span></div>'
       + (line.intro ? '<div class="alq-intro">' + line.intro + '</div>' : '');
-    line.chapters.forEach(function (ch, i) {
+    line.chapters.forEach(function (ch, i) {var __pi=__P.e(10229);try{
       var k = keyOf(line, i, QC(p)), st = trialQStateFor(p, k), c = TRIAL_Q[k] || { reqs: [], rewards: [] };
-      var reqs = c.reqs || [], have = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
+      var reqs = c.reqs || [], have = function (id) {var __pi=__P.e(10222);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
       var ok = reqs.every(function (r) { return have(r[0]) >= r[1]; });
       var s = st === 2 ? 'done' : !prevDone(line, i, p) ? 'lock' : (p.lv || 1) < ch.lv ? 'lv' : st === 0 ? 'new' : ok ? 'ready' : 'active';
       var ext = (s === 'done' || s === 'ready' || s === 'active') ? extOf(k, rr) : { blocks: '', anc: {} };
-      var mobs = []; (ch.reqs || []).forEach(function (q) { (q.mobs || []).forEach(function (m) { if (mobs.indexOf(m) < 0) mobs.push(m); }); });
-      var reqH = reqs.map(function (r) {
+      var mobs = []; (ch.reqs || []).forEach(function (q) {var __pi=__P.e(10224);try{ (q.mobs || []).forEach(function (m) {var __pi=__P.e(10223);try{ if (mobs.indexOf(m) < 0) mobs.push(m); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+      var reqH = reqs.map(function (r) {var __pi=__P.e(10225);try{
         var d = DB.items[r[0]] || {}, hv = have(r[0]), lk = 0;
         if (hv < r[1] && typeof lockedCountId === 'function') { try { lk = lockedCountId(r[0]); } catch (e) {} }
         return chip(r[0], d.n || r[0], 'text-amber-200', '<span class="' + (hv >= r[1] ? 'ok' : 'no') + '">' + Math.min(hv, r[1]) + '</span>/' + r[1], lk > 0 ? '另 ' + lk + ' 個已上鎖不計' : '');
-      }).join('');
-      var rwH = (c.rewards || []).map(function (id) { var d = DB.items[id] || {}; return chip(id, d.n || id, colorOf(id), '', '', ext.anc[d.n] || ''); }).join('');
-      var firstH = (ch.first || []).map(function (x) { return chip(x[0], x[0] === 'gold' ? '金幣' : (DB.items[x[0]] || {}).n, x[0] === 'gold' ? 'text-yellow-300' : colorOf(x[0]), '×' + Number(x[1]).toLocaleString()); }).join('');
+      }finally{__P.x(__pi)}}).join('');
+      var rwH = (c.rewards || []).map(function (id) {var __pi=__P.e(10226);try{ var d = DB.items[id] || {}; return chip(id, d.n || id, colorOf(id), '', '', ext.anc[d.n] || ''); }finally{__P.x(__pi)}}).join('');
+      var firstH = (ch.first || []).map(function (x) {var __pi=__P.e(10227);try{ return chip(x[0], x[0] === 'gold' ? '金幣' : (DB.items[x[0]] || {}).n, x[0] === 'gold' ? 'text-yellow-300' : colorOf(x[0]), '×' + Number(x[1]).toLocaleString()); }finally{__P.x(__pi)}}).join('');
       var body = '<div class="alq-story">' + ch.story + '</div>'
         + '<div class="alq-meta">地點：<b>' + esc(ch.map) + '</b>' + (mobs.length ? '（' + mobs.map(esc).join('、') + '）' : '') + '</div>'
         + row('需求：', reqH) + row('獎勵：', rwH) + row('首次另送：', firstH);
@@ -210,84 +210,84 @@
         else if (s === 'lv') h += '<span class="alq-warn">需要等級 ' + ch.lv + ' 以上才能接取此任務。</span>';
         else if (s === 'new') h += '<button class="btn bg-amber-800 hover:bg-amber-700 py-2 px-4 font-bold" onclick="trialQAccept(\'' + k + '\',\'' + rr + '\')">接取任務</button><span class="alq-note">接取後擊殺指定怪物 100% 掉落・無法存入倉庫・達需求數量即停止掉落</span>';
         else if (s === 'ready') h += '<button class="btn bg-emerald-800 hover:bg-emerald-700 py-2 px-4 font-bold" onclick="trialQComplete(\'' + k + '\',\'' + rr + '\')">交付任務（獲得全部獎勵）</button>';
-        else h += '<span class="alq-warn">尚未備齊。</span><span class="alq-note">擊殺指定怪物必定掉落，集滿為止' + (reqs.some(function (r) { return have(r[0]) < r[1] && typeof lockedCountId === 'function' && lockedCountId(r[0]) > 0; }) ? '（有道具已上鎖・解鎖後才會列入計數）' : '') + '</span>';
+        else h += '<span class="alq-warn">尚未備齊。</span><span class="alq-note">擊殺指定怪物必定掉落，集滿為止' + (reqs.some(function (r) {var __pi=__P.e(10228);try{ return have(r[0]) < r[1] && typeof lockedCountId === 'function' && lockedCountId(r[0]) > 0; }finally{__P.x(__pi)}}) ? '（有道具已上鎖・解鎖後才會列入計數）' : '') + '</span>';
         h += '</div>' + (ext.blocks ? '<div class="alq-ext">' + ext.blocks + '</div>' : '');
       }
       h += '</div>';
-    });
+    }finally{__P.x(__pi)}});
     if (line.outro && done === n) h += '<div class="alq-outro">' + line.outro + '</div>';
     return h + '</div>';
-  };
-  var render = function (line, div) {
+  }finally{__P.x(__pi)}};
+  var render = function (line, div) {var __pi=__P.e(10231);try{
     var p = P(); if (!p || !div) return;
     var old = div.querySelector('#afk-lore-' + line.id), box = document.createElement('div'); box.innerHTML = html(line, p);
     if (old) old.replaceWith(box.firstChild); else div.appendChild(box.firstChild);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(10233);try{
       var r = oNpc.apply(this, arguments);
       try {
         var div = document.getElementById('interaction-content'); if (!div) return r;
-        Object.keys(LINES).forEach(function (id) { var L = LINES[id]; if ((L.hostIds || []).indexOf(npcId) >= 0) { if (L.own === npcId && !div.querySelector('#afk-lore-' + id)) div.innerHTML = ''; render(L, div); } });
+        Object.keys(LINES).forEach(function (id) {var __pi=__P.e(10232);try{ var L = LINES[id]; if ((L.hostIds || []).indexOf(npcId) >= 0) { if (L.own === npcId && !div.querySelector('#afk-lore-' + id)) div.innerHTML = ''; render(L, div); } }finally{__P.x(__pi)}});
       } catch (e) { console.warn('[AFK-lore-kit] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ── 11-21 Ping 回報：從隊長的「隊員任務」替隊員接取，會跳過各劇情的前置條件 ──
   //   各劇情把接取條件登記在 __afkQGates（交付條件 __afkQDoneGates），這裡用隊員自己的存檔檢查一次
-  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) { var x = KEYS[key]; return x && p && !prevDone(x.line, x.i, p) ? x.line.hostN + '：先把「' + x.line.chapters[x.i - 1].title + '」的事辦完。' : ''; });
-  var allyWhy = function (list, slotN, key) {
+  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) {var __pi=__P.e(10234);try{ var x = KEYS[key]; return x && p && !prevDone(x.line, x.i, p) ? x.line.hostN + '：先把「' + x.line.chapters[x.i - 1].title + '」的事辦完。' : ''; }finally{__P.x(__pi)}});
+  var allyWhy = function (list, slotN, key) {var __pi=__P.e(10235);try{
     var ctx = null; try { ctx = typeof _allyManagerSource === 'function' ? _allyManagerSource(slotN, false) : null; } catch (e) {}
     if (!ctx || !ctx.source) return '';
     var name = (ctx.ally && (ctx.ally._allyName || ctx.ally.name)) || '隊員';
     for (var i = 0; i < (list || []).length; i++) { var r = ''; try { r = list[i](key, ctx.source) || ''; } catch (e) {} if (r) return name + '：' + r; }
     return '';
-  };
-  var wrapAlly = function (fn, listName) {
+  }finally{__P.x(__pi)}};
+  var wrapAlly = function (fn, listName) {var __pi=__P.e(10237);try{
     var o = W[fn]; if (typeof o !== 'function' || o.__afkGate) return;
-    var f = function (slotN, key) { var why = allyWhy(W[listName], slotN, key); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.alert('還不能替隊員' + (listName === '__afkQGates' ? '接取' : '交付') + '：' + why); } catch (e) {} return; } return o.apply(this, arguments); };
+    var f = function (slotN, key) {var __pi=__P.e(10236);try{ var why = allyWhy(W[listName], slotN, key); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.alert('還不能替隊員' + (listName === '__afkQGates' ? '接取' : '交付') + '：' + why); } catch (e) {} return; } return o.apply(this, arguments); }finally{__P.x(__pi)}};
     f.__afkGate = true; W[fn] = f; try { (0, eval)(fn + ' = window.' + fn); } catch (e) {}
-  };
-  var hookAlly = function () { wrapAlly('allyAcceptTrialQuest', '__afkQGates'); wrapAlly('allyCompleteTrialQuest', '__afkQDoneGates'); };
+  }finally{__P.x(__pi)}};
+  var hookAlly = function () {var __pi=__P.e(10238);try{ wrapAlly('allyAcceptTrialQuest', '__afkQGates'); wrapAlly('allyCompleteTrialQuest', '__afkQDoneGates'); }finally{__P.x(__pi)}};
   hookAlly(); W.addEventListener('load', hookAlly);
   if (typeof W.trialQAccept === 'function') {
     var oAcc = W.trialQAccept;
-    W.trialQAccept = function (key) {
+    W.trialQAccept = function (key) {var __pi=__P.e(10239);try{
       var x = KEYS[key], p = P();
       if (x && p && !prevDone(x.line, x.i, p)) { sys('<span class="text-amber-300">' + esc(x.line.hostN) + '：先把「' + esc(x.line.chapters[x.i - 1].title) + '」的事辦完。</span>'); return; }
       return oAcc.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
+    W.trialQComplete = function (key) {var __pi=__P.e(10241);try{
       var x = KEYS[key], before = x ? trialQState(key) : 0;
       var r = oDone.apply(this, arguments);
       try {
         if (x && before === 1 && trialQState(key) === 2) {
           var ch = x.line.chapters[x.i], got = [];
-          (ch.first || []).forEach(function (f) { if (f[0] === 'gold') { player.gold = (Number(player.gold) || 0) + f[1]; got.push('金幣 ×' + Number(f[1]).toLocaleString()); } else if (DB.items[f[0]]) { gainItem(f[0], f[1], true, true); got.push(DB.items[f[0]].n + ' ×' + f[1]); } });
+          (ch.first || []).forEach(function (f) {var __pi=__P.e(10240);try{ if (f[0] === 'gold') { player.gold = (Number(player.gold) || 0) + f[1]; got.push('金幣 ×' + Number(f[1]).toLocaleString()); } else if (DB.items[f[0]]) { gainItem(f[0], f[1], true, true); got.push(DB.items[f[0]].n + ' ×' + f[1]); } }finally{__P.x(__pi)}});
           if (got.length) sys('<span class="text-amber-200">' + esc(x.line.hostN) + '另外交給你：' + got.join('、') + '</span>');
           if (typeof ch.onDone === 'function') ch.onDone(player);
           try { saveGame(); } catch (e) {}
         }
       } catch (e) { console.warn('[AFK-lore-kit] done', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var addNpc = function (town, def, spr, pos) {
+  var addNpc = function (town, def, spr, pos) {var __pi=__P.e(10242);try{
     try {
       var t = DB.towns[town]; if (!t) return;
       t.npcs = t.npcs || []; if (!t.npcs.some(function (n) { return n.id === def.id; })) t.npcs.push(def);
       if (spr && typeof NPC_SPR_FIXED !== 'undefined' && !NPC_SPR_FIXED[def.id]) NPC_SPR_FIXED[def.id] = spr;
       if (pos && typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE[town] = TOWN_NPC_POS_OVERRIDE[town] || {})[def.id] = pos;
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── Boss 小工具 ──
-  var party = function () { var p = P(); if (!p) return []; var out = []; if (!p.dead) out.push(p); GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); }); return out; };
-  var hurt = function (t, dmg, trueDmg, source) {
+  var party = function () {var __pi=__P.e(10244);try{ var p = P(); if (!p) return []; var out = []; if (!p.dead) out.push(p); GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10243);try{ if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); }finally{__P.x(__pi)}}); return out; }finally{__P.x(__pi)}};
+  var hurt = function (t, dmg, trueDmg, source) {var __pi=__P.e(10245);try{
     var p = P(); if (!t || !(dmg > 0)) return 0;
     if (source?._twisted) dmg = W.TwistedSpace.monsterDamage(source,dmg);
     if (trueDmg !== false && typeof W.__afkTrueCut === 'function') dmg = W.__afkTrueCut(t, dmg);
@@ -296,8 +296,8 @@
     if (t === p) { p.hp -= dmg; if (p.hp <= 0 && !p.dead) { try { killPlayer(); } catch (e) {} } }
     else { t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; } }
     return dmg;
-  };
-  var place = function (idx, base, extra) {
+  }finally{__P.x(__pi)}};
+  var place = function (idx, base, extra) {var __pi=__P.e(10246);try{
     if (W.TwistedSpace?.here() && !TwistedSpace.canPlace(idx)) return null;
     var o = Object.assign(JSON.parse(JSON.stringify(base)), extra || {});
     mapState.mobs[idx] = Object.assign(o, { curHp: o.hp, uid: uid(), _born: ++_mobBornSeq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
@@ -305,8 +305,8 @@
     var m = mapState.mobs[idx];
     try { if (m.hard && typeof initHardSkin === 'function') initHardSkin(m); } catch (e) {}
     return m;
-  };
-  var summon = function (id, n, extra) {
+  }finally{__P.x(__pi)}};
+  var summon = function (id, n, extra) {var __pi=__P.e(10247);try{
     var base = DB.mobs[id]; if (!base) return 0;
     var got = 0;
     for (var i = 0; i < n; i++) {
@@ -317,10 +317,10 @@
     }
     try { if (got && !S().ff) renderMobs(); } catch (e) {}
     return got;
-  };
-  var halted = function (m) { return !!(W.__afkHalted && W.__afkHalted(m)); };
+  }finally{__P.x(__pi)}};
+  var halted = function (m) {var __pi=__P.e(10248);try{ return !!(W.__afkHalted && W.__afkHalted(m)); }finally{__P.x(__pi)}};
 
   W.__afkLore = { questUI: { ensureCss: ensureCss, chip: chip, row: row, extOf: extOf, STN: STN, colorOf: colorOf }, CLASSES: CLASSES, defineLine: defineLine, lines: LINES, keyOf: keyOf, addItem: addItem, addMob: addMob, aliasAnim: aliasAnim, addNpc: addNpc,
     defineSet: defineSet, setBonus: bonusOf, render: render, html: html, esc: esc, sys: sys, clog: clog,
     boss: { party: party, hurt: hurt, place: place, summon: summon, halted: halted } };
-})();
+}finally{__P.x(__pi)}})();

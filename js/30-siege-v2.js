@@ -1,7 +1,7 @@
-// 城戰選單保留七城；肯特、風木、海音沿用既有兩階段攻城流程。
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// 城戰選單保留七城；肯特、風木、海音沿用既有兩階段攻城流程。
 // 其餘四城在 V2 階段與數值資料補齊前保持鎖定，避免未完成內容進入正式存檔。
 (function (global) {
-    'use strict';
+    'use strict';var __pi=__P.e(2992);try{
 
     const DATA = global.SIEGE_GUARD_DATA || { units:{}, skills:{}, stages:{}, pools:{} };
     const VERSION = 2;
@@ -53,45 +53,45 @@
         kent_tower_v2: profile('assets/castle/守護塔/守護塔', { idle:{ count:1, file:'death' }, death:20 }, false)
     };
 
-    function profile(base, actions, shadow, rightBase) {
+    function profile(base, actions, shadow, rightBase) {var __pi=__P.e(2926);try{
         let out = { base, shadow:!!shadow, rightBase:rightBase || '', fps:8, actions:{} };
-        Object.keys(actions).forEach(k => {
+        Object.keys(actions).forEach(k => {var __pi=__P.e(2925);try{
             let v = actions[k];
             out.actions[k] = typeof v === 'number'
                 ? { count:v, file:k, start:1, loop:k === 'idle' }
                 : Object.assign({ start:1, loop:k === 'idle' }, v);
-        });
+        }finally{__P.x(__pi)}});
         return out;
-    }
+    }finally{__P.x(__pi)}}
 
-    function num(v, fallback) {
+    function num(v, fallback) {var __pi=__P.e(2927);try{
         let n = Number(v);
         return Number.isFinite(n) ? n : (fallback || 0);
-    }
-    function optionalNum(v, fallback) {
+    }finally{__P.x(__pi)}}
+    function optionalNum(v, fallback) {var __pi=__P.e(2928);try{
         return v == null || v === '' ? fallback : num(v, fallback);
-    }
-    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-    function esc(v) {
+    }finally{__P.x(__pi)}}
+    function clamp(v, min, max) {var __pi=__P.e(2929);try{ return Math.max(min, Math.min(max, v)); }finally{__P.x(__pi)}}
+    function esc(v) {var __pi=__P.e(2930);try{
         if (typeof clanEsc === 'function') return clanEsc(String(v == null ? '' : v));
         return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-    function activeMercs() {
+    }finally{__P.x(__pi)}}
+    function activeMercs() {var __pi=__P.e(2931);try{
         return GiranPartyView.combatAllies().filter(a => a && !a._downed && num(a.curHp, 0) > 0);
-    }
-    function stageOf(s) { return STAGE_BY_ID[s && s.stageId] || STAGES[0]; }
-    function isV2(s) { return !!(s && s.active && s.version === VERSION); }
+    }finally{__P.x(__pi)}}
+    function stageOf(s) {var __pi=__P.e(2932);try{ return STAGE_BY_ID[s && s.stageId] || STAGES[0]; }finally{__P.x(__pi)}}
+    function isV2(s) {var __pi=__P.e(2933);try{ return !!(s && s.active && s.version === VERSION); }finally{__P.x(__pi)}}
     function log(msg) { try { logSys(msg); } catch (e) {} }
-    function nextUid() { try { return uid(); } catch (e) { return 'siege-v2-' + Date.now() + '-' + Math.random().toString(36).slice(2); } }
-    function nextBorn() { try { return ++_mobBornSeq; } catch (e) { return Date.now() + Math.random(); } }
-    function statusBag() { try { return newMobStatus(); } catch (e) { return {}; } }
+    function nextUid() {var __pi=__P.e(2934);try{ try { return uid(); } catch (e) { return 'siege-v2-' + Date.now() + '-' + Math.random().toString(36).slice(2); } }finally{__P.x(__pi)}}
+    function nextBorn() {var __pi=__P.e(2935);try{ try { return ++_mobBornSeq; } catch (e) { return Date.now() + Math.random(); } }finally{__P.x(__pi)}}
+    function statusBag() {var __pi=__P.e(2936);try{ try { return newMobStatus(); } catch (e) { return {}; } }finally{__P.x(__pi)}}
 
-    function cooldownText(ms) {
+    function cooldownText(ms) {var __pi=__P.e(2937);try{
         if (ms <= 0) return '可宣戰';
         let h = Math.floor(ms / 3600000), m = Math.ceil((ms % 3600000) / 60000);
         return `${h} 小時 ${m} 分鐘`;
-    }
-    function eligibility(city) {
+    }finally{__P.x(__pi)}}
+    function eligibility(city) {var __pi=__P.e(2938);try{
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
         let held = clan ? clan.castle : null;
         let s = player.siege || {};
@@ -105,9 +105,9 @@
         if (held === city) return { ok:false, reason:'目前持有' };
         if (remain > 0) return { ok:false, reason:'冷卻 ' + cooldownText(remain) };
         return { ok:true, reason:'可宣戰' };
-    }
+    }finally{__P.x(__pi)}}
 
-    function legacyEligibility(city, held) {
+    function legacyEligibility(city, held) {var __pi=__P.e(2939);try{
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
         let s = player.siege || {};
         if (!clan) return { ok:false, reason:'尚未加入血盟' };
@@ -115,9 +115,9 @@
         if (s.active) return { ok:false, reason:'攻城戰進行中' };
         if ((held || clan.castle) === city) return { ok:false, reason:'目前持有' };
         return { ok:true, reason:'舊制攻城・無等級、費用與冷卻限制' };
-    }
+    }finally{__P.x(__pi)}}
 
-    function castleChoiceStyle(c) {
+    function castleChoiceStyle(c) {var __pi=__P.e(2940);try{
         let p = c.palette;
         return [
             `grid-column:${c.col} / span 2`,   // 🏰 v3.7.89 六角環繞：6 欄格線·每顆跨 2 欄（上下排起始欄為偶數→自然偏移半格）
@@ -129,9 +129,9 @@
             `--siege-accent:${p[4]}`,
             `--siege-glow:${p[5]}`
         ].join(';');
-    }
+    }finally{__P.x(__pi)}}
 
-    function renderCastleChoice(c, held) {
+    function renderCastleChoice(c, held) {var __pi=__P.e(2941);try{
         let rule = c.legacy
             ? legacyEligibility(c.id, held)
             : (c.enabled ? eligibility(c.id) : { ok:false, reason:'階段與數值資料未完成' });
@@ -143,9 +143,9 @@
             <span class="siege-castle-title"><span class="siege-castle-icon" aria-hidden="true">${c.icon}</span>${esc(c.name)}</span>
             <span class="siege-castle-status">${held === c.id ? '目前持有' : esc(rule.reason)}</span>${defenderText}
         </button>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function openV2SiegeSelect(faction, targetEl) {
+    function openV2SiegeSelect(faction, targetEl) {var __pi=__P.e(2942);try{
         let clan = typeof clanGetModeInfo === 'function' ? clanGetModeInfo(player) : null;
         if (!clan) { alert('你尚未加入血盟，無法宣布攻城戰。'); return; }
         if (typeof clanCanSiege === 'function' && !clanCanSiege(player)) { alert('此模式沒有創立血盟的王族，無法攻城。'); return; }
@@ -156,9 +156,9 @@
             <div class="siege-castle-grid">${CASTLES.map(c => renderCastleChoice(c, held)).join('')}</div>
             <div class="text-xs leading-relaxed text-slate-400 border-t border-slate-700 pt-3">肯特、風木、海音使用原有攻城流程；其餘城池會在階段、城主能力與地圖資料補齊後開放。</div>
         </div>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function openPreparation(city) {
+    function openPreparation(city) {var __pi=__P.e(2943);try{
         city = city || 'kent';
         let c = CASTLES.find(x => x.id === city);
         if (!c || !c.enabled) { alert('此城池的城戰資料尚未完成。'); return; }
@@ -180,9 +180,9 @@
                 <button class="btn py-3 bg-red-950 hover:bg-red-900 border-red-600 text-red-100 font-bold" onclick="siegeV2BeginKent()">開始攻城</button>
             </div>
         </div>`;
-    }
+    }finally{__P.x(__pi)}}
 
-    function buildQueue(poolId, count) {
+    function buildQueue(poolId, count) {var __pi=__P.e(2944);try{
         let rows = (DATA.pools && DATA.pools[poolId] || []).filter(r => r && r.enabled !== false && DATA.units[r.unitId] && DATA.units[r.unitId].enabled !== false);
         let out = [];
         for (let i = 0; i < count && rows.length; i++) {
@@ -192,18 +192,18 @@
             out.push(pick.unitId);
         }
         return out;
-    }
+    }finally{__P.x(__pi)}}
 
-    function resolveLevel(u) {
+    function resolveLevel(u) {var __pi=__P.e(2945);try{
         if (u.levelMode === 'fixed') return Math.max(1, num(u.fixedLevel, player.lv || 1));
         return clamp((player.lv || 1) + num(u.levelOffset, 0), num(u.minLevel, 1), num(u.maxLevel, 999));
-    }
-    function calcDr(u, lv) {
+    }finally{__P.x(__pi)}}
+    function calcDr(u, lv) {var __pi=__P.e(2946);try{
         if (u.fixedDrFormula === 'min_cap_floor_level') return Math.min(num(u.drCap, 0), num(u.drBase, 0) + Math.floor(lv / Math.max(1, num(u.drDiv, 9999)))) + num(u.extraDr, 0);
         return num(u.dr, num(u.extraDr, 0));
-    }
+    }finally{__P.x(__pi)}}
 
-    function damageMultiplier(mob) {
+    function damageMultiplier(mob) {var __pi=__P.e(2947);try{
         let mult = 1;
         if (mob._siegeLineReduction) {
             let others = (mapState.mobs || []).filter(m => m && m !== mob && !m._dead && m.curHp > 0 && m._siegeKentGuard).length;
@@ -214,15 +214,15 @@
         if (mob._siegeLastDefenseActive) mult *= 0.70;
         if ((mob._siegeFatigueUntil || 0) > Date.now()) mult *= 1.15;
         return Math.max(0.05, mult);
-    }
+    }finally{__P.x(__pi)}}
 
-    function installDamageGate(mob) {
+    function installDamageGate(mob) {var __pi=__P.e(2950);try{
         let hpValue = num(mob.curHp, mob.hp);
         Object.defineProperty(mob, 'curHp', {
             enumerable:true,
             configurable:true,
             get() { return hpValue; },
-            set(v) {
+            set(v) {var __pi=__P.e(2948);try{
                 let next = Number(v);
                 if (!Number.isFinite(next)) return;
                 if (next < hpValue && !mob._siegeRawHpWrite) {
@@ -231,16 +231,16 @@
                     triggerAnim(mob, 'hurt');
                 }
                 hpValue = Math.max(0, Math.min(num(mob.hp, hpValue), next));
-            }
+            }finally{__P.x(__pi)}}
         });
-        mob._siegeSetHpRaw = function (v) {
+        mob._siegeSetHpRaw = function (v) {var __pi=__P.e(2949);try{
             mob._siegeRawHpWrite = true;
             mob.curHp = v;
             mob._siegeRawHpWrite = false;
-        };
-    }
+        }finally{__P.x(__pi)}};
+    }finally{__P.x(__pi)}}
 
-    function buildUnit(unitId) {
+    function buildUnit(unitId) {var __pi=__P.e(2951);try{
         let u = DATA.units && DATA.units[unitId]; if (!u) return null;
         let lv = resolveLevel(u);
         let hp = Math.max(1, Math.round(lv * num(u.hpCoef, 10) + num(u.hpFixed, 0)));
@@ -298,9 +298,9 @@
         }
         installDamageGate(mob);
         return mob;
-    }
+    }finally{__P.x(__pi)}}
 
-    function buildBuilding(unitId) {
+    function buildBuilding(unitId) {var __pi=__P.e(2952);try{
         let lv = clamp((player.lv || 1) + 5, 45, 105);
         let isGate = unitId === 'kent_gate_v2';
         let hp = isGate ? 60000 : Math.max(1, 500 * (player.lv || 1));
@@ -344,9 +344,9 @@
         };
         installDamageGate(mob);
         return mob;
-    }
+    }finally{__P.x(__pi)}}
 
-    function prepareStage(stageId, reset) {
+    function prepareStage(stageId, reset) {var __pi=__P.e(2953);try{
         let s = player.siege, stage = STAGE_BY_ID[stageId]; if (!s || !stage) return false;
         s.stageId = stage.id;
         s.stageIndex = stage.index;
@@ -357,9 +357,9 @@
             s.stageMobHp = null;
         }
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function spawnForStage(idx) {
+    function spawnForStage(idx) {var __pi=__P.e(2954);try{
         let s = player.siege, stage = stageOf(s);
         if (!isV2(s) || mapState.current !== stage.map) return false;
         if (stage.type === 'target') {
@@ -375,9 +375,9 @@
         let mob = buildUnit(s.stageQueue[s.stageSpawned++]);
         mapState.mobs[idx] = mob;
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function fillStage() {
+    function fillStage() {var __pi=__P.e(2955);try{
         let s = player.siege, stage = stageOf(s);
         if (!isV2(s) || mapState.current !== stage.map) return;
         if (!Array.isArray(mapState.mobs)) mapState.mobs = [null, null, null, null, null];
@@ -391,9 +391,9 @@
         mapState.targetIdx = -1;
         renderMobs();
         updateUI();
-    }
+    }finally{__P.x(__pi)}}
 
-    function enterStage(stageId, reset) {
+    function enterStage(stageId, reset) {var __pi=__P.e(2956);try{
         let stage = STAGE_BY_ID[stageId]; if (!stage || !player.siege) return;
         prepareStage(stageId, reset !== false);
         log(`<span class="text-amber-200 font-bold">肯特城戰：${stage.name}</span>${stage.type === 'kill' ? `，擊破守軍 ${stage.target} 名。` : `，摧毀【${stage.unitId === 'kent_gate_v2' ? '肯特城門' : stage.unitId === 'kent_tower_v2' ? '肯特守護塔' : '肯特城主'}】。`}`);
@@ -401,9 +401,9 @@
         changeMap(true);
         fillStage();
         saveGame();
-    }
+    }finally{__P.x(__pi)}}
 
-    function beginKent() {
+    function beginKent() {var __pi=__P.e(2957);try{
         let rule = eligibility('kent');
         if (!rule.ok) { alert(rule.reason); return; }
         if (!confirm('確定提交 1,000,000 金幣並開始肯特城戰嗎？')) return;
@@ -432,9 +432,9 @@
         };
         log('<span class="text-red-300 font-bold">肯特城戰開始。</span>五道防線已展開，於 30 分鐘內擊敗肯特城主即可佔領城池。');
         enterStage(STAGES[0].id, true);
-    }
+    }finally{__P.x(__pi)}}
 
-    function finish(result, reason) {
+    function finish(result, reason) {var __pi=__P.e(2958);try{
         let s = player.siege; if (!isV2(s)) return;
         let defenderId = s.npcDefenderClanId || null;
         s.active = false;
@@ -470,9 +470,9 @@
         changeMap(true);
         updateUI();
         saveGame();
-    }
+    }finally{__P.x(__pi)}}
 
-    function handleV2Kill(mob) {
+    function handleV2Kill(mob) {var __pi=__P.e(2959);try{
         let s = player.siege; if (!isV2(s) || !mob || !mob.siegeV2) return false;
         let stage = stageOf(s);
         s.kills = num(s.kills, 0) + 1;
@@ -487,17 +487,17 @@
         if (next) enterStage(next.id, true);
         else finish('win');
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function saveTargetHp() {
+    function saveTargetHp() {var __pi=__P.e(2960);try{
         let s = player.siege; if (!isV2(s)) return false;
         let stage = stageOf(s); if (stage.type !== 'target') return true;
         let mob = (mapState.mobs || []).find(m => m && m.siegeV2 && m.siegeUnitId === stage.unitId && !m._dead);
         if (mob) s.stageMobHp = mob.curHp;
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function mageSupportTick(now) {
+    function mageSupportTick(now) {var __pi=__P.e(2961);try{
         let live = (mapState.mobs || []).filter(m => m && m.siegeV2 && !m._dead && m.curHp > 0);
         let mages = live.filter(m => m.siegeUnitId === 'kent_blue_shark_mage');
         for (let mage of mages) {
@@ -533,9 +533,9 @@
                 m._siegeSoulBonusHp = 0; m._siegeSoulBonusMp = 0;
             }
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function lordTick(now) {
+    function lordTick(now) {var __pi=__P.e(2962);try{
         let lord = (mapState.mobs || []).find(m => m && m.siegeUnitId === 'castle_lord_kent' && !m._dead && m.curHp > 0);
         if (!lord) return;
         if (!lord._siegeLastDefenseUsed && lord.curHp < lord.hp * 0.35) {
@@ -557,18 +557,18 @@
             lord._siegeFatigueRestored = true;
             lord.atkSpd /= 1.25;
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function tickV2() {
+    function tickV2() {var __pi=__P.e(2964);try{
         let s = player.siege, timer = document.getElementById('siege-timer');
         if (!isV2(s)) return false;
         let stage = stageOf(s), rem = Math.max(0, num(s.endTime, 0) - Date.now());
         if (timer) {
             let mm = Math.floor(rem / 60000), ss = Math.floor((rem % 60000) / 1000);
-            let progress = stage.type === 'kill' ? `${s.stageProgress || 0}/${stage.target}` : (() => {
+            let progress = stage.type === 'kill' ? `${s.stageProgress || 0}/${stage.target}` : (() => {var __pi=__P.e(2963);try{
                 let m = (mapState.mobs || []).find(x => x && x.siegeV2 && !x._dead);
                 return m ? `${Math.max(0, Math.ceil(m.curHp / m.hp * 100))}%` : '準備中';
-            })();
+            }finally{__P.x(__pi)}})();
             timer.textContent = `肯特城戰｜${stage.name} ${progress}｜${mm}:${String(ss).padStart(2, '0')}`;
             timer.classList.remove('hidden');
         }
@@ -582,26 +582,26 @@
             if (stage.id === 'kent_lord_battle') lordTick(Date.now());
         }
         return true;
-    }
+    }finally{__P.x(__pi)}}
 
-    function getV2Areas() {
+    function getV2Areas() {var __pi=__P.e(2965);try{
         let s = player.siege;
         if (!isV2(s)) return null;
         let stage = stageOf(s);
         return [{ v:stage.map, t:`${stage.mapName}（${stage.index + 1}/5）` }];
-    }
+    }finally{__P.x(__pi)}}
 
-    function frameName(cfg, layer, frame) {
+    function frameName(cfg, layer, frame) {var __pi=__P.e(2966);try{
         let suffix = layer === 'shadow' ? '_s' : '';
         return `${cfg.file || 'idle'}${suffix}_${String(frame).padStart(2, '0')}.png`;
-    }
-    function actionFor(mob, requested) {
+    }finally{__P.x(__pi)}}
+    function actionFor(mob, requested) {var __pi=__P.e(2967);try{
         let p = ANIM[mob.siegeAnimId]; if (!p) return 'idle';
         if (requested === 'attack') return p.actions.attack ? 'attack' : (p.actions.attack1 ? 'attack1' : 'idle');
         if (requested === 'skill') return p.actions.skill ? 'skill' : (p.actions.skill1 ? 'skill1' : actionFor(mob, 'attack'));
         return p.actions[requested] ? requested : 'idle';
-    }
-    function triggerAnim(mob, requested) {
+    }finally{__P.x(__pi)}}
+    function triggerAnim(mob, requested) {var __pi=__P.e(2968);try{
         if (!mob || !mob.siegeV2 || typeof state !== 'undefined' && state.ff) return;
         let key = actionFor(mob, requested), p = ANIM[mob.siegeAnimId], cfg = p && p.actions[key]; if (!cfg) return;
         let now = Date.now(), cur = mob._siegeV2Anim;
@@ -611,22 +611,22 @@
             if (oldCfg && now - cur.at < oldCfg.count * (1000 / p.fps) && requested !== 'death' && requested !== 'hurt') return;
         }
         mob._siegeV2Anim = { key, at:now };
-    }
+    }finally{__P.x(__pi)}}
 
-    function ensureLayer(inner, cls, before) {
+    function ensureLayer(inner, cls, before) {var __pi=__P.e(2969);try{
         let el = inner.querySelector('.' + cls);
         if (!el) {
             el = document.createElement('img'); el.className = cls; el.alt = ''; el.draggable = false;
             if (before) inner.insertBefore(el, before); else inner.appendChild(el);
         }
         return el;
-    }
-    function applyAnimations() {
+    }finally{__P.x(__pi)}}
+    function applyAnimations() {var __pi=__P.e(2971);try{
         if (document.hidden || typeof state !== 'undefined' && state.ff || !mapState || !mapState.mobs) return;
         let ml = document.getElementById('mob-list'); if (!ml) return;
         let byUid = new Map(mapState.mobs.filter(Boolean).map(m => [String(m.uid), m]));
         let now = Date.now();
-        ml.querySelectorAll('.mob-target[data-uid]').forEach(card => {
+        ml.querySelectorAll('.mob-target[data-uid]').forEach(card => {var __pi=__P.e(2970);try{
             let mob = byUid.get(String(card.getAttribute('data-uid'))); if (!mob || !mob.siegeV2) return;
             let p = ANIM[mob.siegeAnimId]; if (!p) return;
             let inner = card.querySelector('.mob-img-inner'), body = inner && inner.querySelector('img:not(.mob-anim-shadow):not(.mob-anim-weapon):not(.mob-anim-weapon2):not(.siege-v2-shadow):not(.siege-v2-right)');
@@ -650,10 +650,10 @@
                 let right = ensureLayer(inner, 'siege-v2-right');
                 right.src = `${p.rightBase}/${frameName(cfg, 'body', frame)}`;
             }
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function playDeath(mob) {
+    function playDeath(mob) {var __pi=__P.e(2975);try{
         if (!mob || !mob.siegeV2 || document.hidden || typeof state !== 'undefined' && state.ff) return;
         let p = ANIM[mob.siegeAnimId], cfg = p && p.actions.death; if (!cfg) return;
         let ml = document.getElementById('mob-list'), card = ml && ml.querySelector(`.mob-target[data-uid="${mob.uid}"]`);
@@ -662,13 +662,13 @@
         let r = body.getBoundingClientRect(), ghost = document.createElement('img');
         ghost.className = 'vfx-ghost siege-v2-death'; ghost.style.left = (r.left + r.width / 2) + 'px'; ghost.style.top = (r.top + r.height / 2) + 'px'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
         layer.appendChild(ghost);
-        let i = 0, draw = () => { ghost.src = `${p.base}/${frameName(cfg, 'body', cfg.start + i)}`; };
+        let i = 0, draw = () => {var __pi=__P.e(2972);try{ ghost.src = `${p.base}/${frameName(cfg, 'body', cfg.start + i)}`; }finally{__P.x(__pi)}};
         draw();
-        let iv = setInterval(() => { i++; if (i >= cfg.count || !ghost.isConnected) { clearInterval(iv); ghost.remove(); return; } draw(); }, 1000 / p.fps);
-        setTimeout(() => { clearInterval(iv); if (ghost.isConnected) ghost.remove(); }, cfg.count * (1000 / p.fps) + 1500);
-    }
+        let iv = setInterval(() => {var __pi=__P.e(2973);try{ i++; if (i >= cfg.count || !ghost.isConnected) { clearInterval(iv); ghost.remove(); return; } draw(); }finally{__P.x(__pi)}}, 1000 / p.fps);
+        setTimeout(() => {var __pi=__P.e(2974);try{ clearInterval(iv); if (ghost.isConnected) ghost.remove(); }finally{__P.x(__pi)}}, cfg.count * (1000 / p.fps) + 1500);
+    }finally{__P.x(__pi)}}
 
-    function installCss() {
+    function installCss() {var __pi=__P.e(2976);try{
         if (document.getElementById('siege-v2-style')) return;
         let style = document.createElement('style'); style.id = 'siege-v2-style';
         style.textContent = `
@@ -685,7 +685,7 @@
             @media(max-width:480px){.siege-castle-grid{gap:.4rem}.siege-castle-choice{min-height:104px;padding:.55rem .3rem}.siege-castle-title{gap:.2rem;font-size:.86rem}.siege-castle-icon{font-size:.95rem}.siege-castle-status,.siege-castle-defender{font-size:.63rem}}
             .siege-v2-anim{position:relative;display:inline-block}.siege-v2-shadow,.siege-v2-right{position:absolute;inset:0;width:100%;height:100%;padding:.25rem;object-fit:contain;pointer-events:none}.siege-v2-shadow{z-index:0;mix-blend-mode:multiply}.siege-v2-anim>img:not(.siege-v2-shadow):not(.siege-v2-right){position:relative;z-index:1}.siege-v2-right{z-index:2;transform:translateX(34%)}.siege-v2-gate>img:not(.siege-v2-shadow):not(.siege-v2-right){transform:translateX(-34%)}`;
         document.head.appendChild(style);
-    }
+    }finally{__P.x(__pi)}}
 
     const old = {
         openSiegeSelect:global.openSiegeSelect,
@@ -705,18 +705,18 @@
     };
 
     global.openSiegeSelect = openV2SiegeSelect;
-    global.startSiege = function (faction, city) {
+    global.startSiege = function (faction, city) {var __pi=__P.e(2977);try{
         city = city || 'kent';
         if (LEGACY_CASTLES.has(city) || (global.__afkLegacyCastles && global.__afkLegacyCastles.has(city))) return old.startSiege ? old.startSiege(faction, city) : undefined;   /* 🔌 加掛版補丁:新城走舊制攻城 */
         return openPreparation(city);
-    };
-    global.endSiege = function (result) { if (isV2(player.siege)) finish(result === 'win' ? 'win' : 'lose'); else if (old.endSiege) old.endSiege(result); };
-    global.siegeTick = function () { if (!tickV2() && old.siegeTick) old.siegeTick(); };
-    global.saveSiegeBossHp = function () { if (!saveTargetHp() && old.saveSiegeBossHp) old.saveSiegeBossHp(); };
-    global.handleSiegeKill = function (mob) { if (!handleV2Kill(mob) && old.handleSiegeKill) old.handleSiegeKill(mob); };
-    global.getSiegeAreas = function () { return getV2Areas() || (old.getSiegeAreas ? old.getSiegeAreas() : []); };
-    global.spawnMob = function (idx) { if (spawnForStage(idx)) return; return old.spawnMob ? old.spawnMob(idx) : undefined; };
-    global.changeMap = function (force) {
+    }finally{__P.x(__pi)}};
+    global.endSiege = function (result) {var __pi=__P.e(2978);try{ if (isV2(player.siege)) finish(result === 'win' ? 'win' : 'lose'); else if (old.endSiege) old.endSiege(result); }finally{__P.x(__pi)}};
+    global.siegeTick = function () {var __pi=__P.e(2979);try{ if (!tickV2() && old.siegeTick) old.siegeTick(); }finally{__P.x(__pi)}};
+    global.saveSiegeBossHp = function () {var __pi=__P.e(2980);try{ if (!saveTargetHp() && old.saveSiegeBossHp) old.saveSiegeBossHp(); }finally{__P.x(__pi)}};
+    global.handleSiegeKill = function (mob) {var __pi=__P.e(2981);try{ if (!handleV2Kill(mob) && old.handleSiegeKill) old.handleSiegeKill(mob); }finally{__P.x(__pi)}};
+    global.getSiegeAreas = function () {var __pi=__P.e(2982);try{ return getV2Areas() || (old.getSiegeAreas ? old.getSiegeAreas() : []); }finally{__P.x(__pi)}};
+    global.spawnMob = function (idx) {var __pi=__P.e(2983);try{ if (spawnForStage(idx)) return; return old.spawnMob ? old.spawnMob(idx) : undefined; }finally{__P.x(__pi)}};
+    global.changeMap = function (force) {var __pi=__P.e(2984);try{
         let before = mapState.current, r = old.changeMap ? old.changeMap(force) : undefined;
         let s = player.siege, stage = stageOf(s);
         if (isV2(s) && mapState.current === stage.map && before !== mapState.current) {
@@ -724,16 +724,16 @@
             fillStage();
         }
         return r;
-    };
-    global._mobAnimTrigger = function (mob, action) {
+    }finally{__P.x(__pi)}};
+    global._mobAnimTrigger = function (mob, action) {var __pi=__P.e(2985);try{
         if (mob && mob.siegeV2) triggerAnim(mob, action);
         if (old.mobAnimTrigger) return old.mobAnimTrigger(mob, action);
-    };
-    global._mobAnimApply = function () {
+    }finally{__P.x(__pi)}};
+    global._mobAnimApply = function () {var __pi=__P.e(2986);try{
         if (old.mobAnimApply) old.mobAnimApply();
         applyAnimations();
-    };
-    global.castMobMagic = function (mob, sk) {
+    }finally{__P.x(__pi)}};
+    global.castMobMagic = function (mob, sk) {var __pi=__P.e(2987);try{
         if (mob && mob.siegeV2 && sk && sk._siegeHeavy) {
             mob._siegeV2Anim = { key:'attack2', at:Date.now() };
             let hpBefore = player.hp, hitBefore = mob.hit;
@@ -749,27 +749,27 @@
             return result;
         }
         return old.castMobMagic ? old.castMobMagic(mob, sk) : undefined;
-    };
-    global.vfxKill = function (mob) {
+    }finally{__P.x(__pi)}};
+    global.vfxKill = function (mob) {var __pi=__P.e(2988);try{
         if (mob && mob.siegeV2) playDeath(mob);
         return old.vfxKill ? old.vfxKill(mob) : undefined;
-    };
-    global.calcStats = function () {
+    }finally{__P.x(__pi)}};
+    global.calcStats = function () {var __pi=__P.e(2989);try{
         let result = old.calcStats ? old.calcStats.apply(this, arguments) : undefined;
         if (player && player.d && typeof state !== 'undefined' && (player._siegeKentDefDownUntil || 0) > state.ticks) player.d.ac += 3;
         return result;
-    };
+    }finally{__P.x(__pi)}};
 
     global.siegeV2BeginKent = beginKent;
-    global.siegeV2Forfeit = function () { if (isV2(player.siege) && confirm('確定放棄本次肯特城戰嗎？')) finish('lose', '你已放棄本次攻城。'); };
+    global.siegeV2Forfeit = function () {var __pi=__P.e(2990);try{ if (isV2(player.siege) && confirm('確定放棄本次肯特城戰嗎？')) finish('lose', '你已放棄本次攻城。'); }finally{__P.x(__pi)}};
     global.SiegeV2 = Object.freeze({ version:VERSION, castles:CASTLES, stages:STAGES, eligibility, buildUnit, buildBuilding, beginKent, finish });
 
     try {
-        STAGES.forEach(stage => {
+        STAGES.forEach(stage => {var __pi=__P.e(2991);try{
             if (!SIEGE_OUTER_INNER.includes(stage.map)) SIEGE_OUTER_INNER.push(stage.map);
             DB.maps[stage.map] = DB.maps[stage.map] || [];
             SPECIAL_AREA_BG[stage.map] = stage.bg;
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) { console.error('Siege V2 map registration failed', e); }
     installCss();
-})(window);
+}finally{__P.x(__pi)}})(window);

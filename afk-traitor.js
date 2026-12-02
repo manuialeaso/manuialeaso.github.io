@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-traitor.js — 亞丁城副本「謀叛者的低語」（玩家 2026-10-26 指定）
  *
  * 開放條件（2026-10-28 改）：完成 80 級的亞丁的陰影或本職業 80 級專屬劇情，或持有亞丁城＋統一七座城堡；到亞丁城鎮或亞丁城（城堡內）找「伊菈（告密者）」進入。
@@ -19,17 +19,17 @@
  * 掉落（主謀三人另外掉）：席琳結晶 20～40 顆；30% 昇華支配碎片 1～3 個
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9076);try{
   var __T = window.AFK_TOGGLES;
   if (__T && __T.register) __T.register({ id: 'traitor', name: '謀叛者的低語', desc: '亞丁的副本（冥皇丹特斯、反王肯恩、魔女賽尼斯）：完成 80 級的亞丁的陰影或職業專屬劇情、或持有亞丁城＋統一七城後，找伊菈進入；各模式都開放，一般／席琳／瘋狂席琳模式依序弱化', group: '遊戲玩法' });
   if (__T && !__T.enabled('traitor')) { console.log('[AFK] 外掛開關「謀叛者的低語」已關閉'); return; }
   var W = window;
   if (typeof DB === 'undefined' || !DB.mobs || !DB.maps || typeof MAP_REGIONS === 'undefined') return;
   var MAP = 'afk_traitor_whisper', NAME = '謀叛者的低語';
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+  var P = function () {var __pi=__P.e(9036);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(9037);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var S = function () {var __pi=__P.e(9038);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var clone = function (o) {var __pi=__P.e(9039);try{ return JSON.parse(JSON.stringify(o)); }finally{__P.x(__pi)}};
 
   // ── 主謀三人 ──
   var sd = DB.mobs.sanct_dantes;
@@ -55,25 +55,25 @@
     mag4: { skn: '冰獄颶風', cd: 180, dmg: [6, 60], db: 250, ele: 'water', alwaysHit: true, sec: { type: 'freeze', pbase: 150 } },
     mag5: { skn: '魔女的再生', type: 'self_heal', cd: 300, healDice: [8000, 12000] } };
   var MAIN = { afk_traitor_dantes: dantes, afk_traitor_ken: ken, afk_traitor_senis: senis };
-  Object.keys(MAIN).forEach(function (id) { if (!DB.mobs[id]) DB.mobs[id] = MAIN[id]; });
+  Object.keys(MAIN).forEach(function (id) {var __pi=__P.e(9040);try{ if (!DB.mobs[id]) DB.mobs[id] = MAIN[id]; }finally{__P.x(__pi)}});
   try { if (typeof MOB_PARTY_AOE_SKILLS !== 'undefined' && MOB_PARTY_AOE_SKILLS.add) ['冥界震裂', '死亡騎士的威壓', '謀叛者的號令', '墮落流星', '冰獄颶風'].forEach(function (n) { MOB_PARTY_AOE_SKILLS.add(n); }); } catch (e) {}
 
   // 動畫：丹特斯用聖地那隻、肯恩沿用傲慢之塔肯恩的借用動畫、賽尼斯(謀叛)借用魔女賽尼斯
   try {
     var ALIAS = { '冥皇丹特斯': '真‧死亡騎士 冥皇丹特斯', '反王肯恩(謀叛)': '反王肯恩', '魔女賽尼斯(謀叛)': '魔女賽尼斯' };
-    var get = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    var get = function (n) {var __pi=__P.e(9041);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
     var SETS = ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].map(get);
     var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'].map(get);
     var names = get('MOB_ANIM_NAMES');
-    Object.keys(ALIAS).forEach(function (n) {
+    Object.keys(ALIAS).forEach(function (n) {var __pi=__P.e(9044);try{
       var src = ALIAS[n], target = (typeof MOB_ANIM_ALIAS !== 'undefined' && MOB_ANIM_ALIAS[src]) || src;
       if (!names || !names.has(src)) return;
       MOB_ANIM_ALIAS[n] = target;
-      SETS.forEach(function (s) { if (s && s.has && s.has(src)) s.add(n); });
-      OBJS.forEach(function (o) { if (o && o[src] != null && o[n] == null) o[n] = o[src]; });
-    });
+      SETS.forEach(function (s) {var __pi=__P.e(9042);try{ if (s && s.has && s.has(src)) s.add(n); }finally{__P.x(__pi)}});
+      OBJS.forEach(function (o) {var __pi=__P.e(9043);try{ if (o && o[src] != null && o[n] == null) o[n] = o[src]; }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     var icon = { '冥皇丹特斯': 'assets/icons/monsters/真‧死亡騎士 冥皇丹特斯.png', '魔女賽尼斯(謀叛)': 'assets/icons/monsters/魔女賽尼斯.png' };
-    Object.keys(MAIN).forEach(function (id) { var m = DB.mobs[id]; if (m && !m.img && icon[m.n]) m.img = icon[m.n]; });
+    Object.keys(MAIN).forEach(function (id) {var __pi=__P.e(9045);try{ var m = DB.mobs[id]; if (m && !m.img && icon[m.n]) m.img = icon[m.n]; }finally{__P.x(__pi)}});
   } catch (e) { console.warn('[AFK-traitor] 動畫', e); }
 
   // ── 地圖 ──
@@ -95,40 +95,40 @@
   try { SPECIAL_AREA_BG[MAP] = 'assets/area/1920x1080/崩壞的長老會議廳.jpg'; } catch (e) {}
   try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[MAP]) MAP_DESC[MAP] = '亞丁城地底的密室裡，反王肯恩、魔女賽尼斯與冥皇丹特斯正低聲謀劃奪回王座。'; } catch (e) {}
 
-  var ownsAden = function () {
+  var ownsAden = function () {var __pi=__P.e(9046);try{
     try { var cw = W.__afkCastleWar; if (cw && typeof cw.held === 'function') return cw.held().indexOf('aden') >= 0; } catch (e) {}
     try { return typeof clanGetCastleCity === 'function' && clanGetCastleCity(P()) === 'aden'; } catch (e) {}
     return false;
-  };
-  var heldN = function () { try { var cw = W.__afkCastleWar; return (cw && typeof cw.held === 'function') ? cw.held().length : 0; } catch (e) { return 0; } };
-  var dreamOn = function () { var p = P(); return !!(p && p.sherineDream && p.sherineMad); };
+  }finally{__P.x(__pi)}};
+  var heldN = function () {var __pi=__P.e(9047);try{ try { var cw = W.__afkCastleWar; return (cw && typeof cw.held === 'function') ? cw.held().length : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var dreamOn = function () {var __pi=__P.e(9048);try{ var p = P(); return !!(p && p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
   // 玩家 2026-10-28：80 級的職業任務會帶到這裡 → 一般／席琳的世界／瘋狂席琳也開放（依模式弱化）；
   //   進入條件：完成 80 級的「亞丁的陰影」或本職業 80 級專屬劇情，或持有亞丁城＋統一七城
-  var questOk = function () { var p = P(); if (!p || typeof trialQStateFor !== 'function') return false; return trialQStateFor(p, 'aden80_' + QC(p)) === 2 || trialQStateFor(p, 'saga80_' + QC(p)) === 2; };
+  var questOk = function () {var __pi=__P.e(9049);try{ var p = P(); if (!p || typeof trialQStateFor !== 'function') return false; return trialQStateFor(p, 'aden80_' + QC(p)) === 2 || trialQStateFor(p, 'saga80_' + QC(p)) === 2; }finally{__P.x(__pi)}};
   var castleOk = function () { return ownsAden() && heldN() >= 7; };
-  var unlocked = function () { var p = P(); return !!p && !p.classicMode && (questOk() || castleOk()); };
+  var unlocked = function () {var __pi=__P.e(9050);try{ var p = P(); return !!p && !p.classicMode && (questOk() || castleOk()); }finally{__P.x(__pi)}};
   // 依模式弱化（以席琳夢域鏡為完整版；各模式本身的怪物強化照舊套用）
-  var modeKey = function () { var p = P(); if (!p) return 'normal'; return (p.sherineMad && p.sherineDream) ? 'dream' : p.sherineMad ? 'mad' : p.sherineWorld ? 'sherine' : 'normal'; };
+  var modeKey = function () {var __pi=__P.e(9051);try{ var p = P(); if (!p) return 'normal'; return (p.sherineMad && p.sherineDream) ? 'dream' : p.sherineMad ? 'mad' : p.sherineWorld ? 'sherine' : 'normal'; }finally{__P.x(__pi)}};
   // 玩家 2026-10-28 晚：一般與席琳的世界再調低（一般模式的主謀 HP 跟傲慢之塔頂樓頭目同一個量級）
   var WEAK = { normal: { hp: 0.25, dmg: 0.4, n: '一般' }, sherine: { hp: 0.3, dmg: 0.5, n: '席琳的世界' }, mad: { hp: 0.5, dmg: 0.6, n: '瘋狂席琳' }, dream: { hp: 1, dmg: 1, n: '席琳夢域鏡' } };
   var MODE_HP = { normal: 1, sherine: 3, mad: 5, dream: 50 };   // 各模式本身的怪物 HP 倍率（席琳的世界 ×3、瘋狂席琳 ×5、夢域鏡再 ×10）
-  var weaken = function (m) {
+  var weaken = function (m) {var __pi=__P.e(9054);try{
     var w = WEAK[modeKey()]; if (!m || !w || (w.hp >= 1 && w.dmg >= 1)) return;
     m.hp = Math.max(1, Math.round((m.hp || 1) * w.hp)); m.curHp = m.hp;
-    var sc = function (o) { if (o && typeof o.db === 'number') o.db = Math.round(o.db * w.dmg); if (o && Array.isArray(o.dmg) && o.dmg.length === 2) o.dmg = [o.dmg[0], Math.max(1, Math.round(o.dmg[1] * w.dmg))]; };
-    sc(m); Object.keys(m).forEach(function (f) { if (/^mag\d*$/.test(f) && m[f] && typeof m[f] === 'object') { m[f] = JSON.parse(JSON.stringify(m[f])); sc(m[f]); } });
+    var sc = function (o) {var __pi=__P.e(9052);try{ if (o && typeof o.db === 'number') o.db = Math.round(o.db * w.dmg); if (o && Array.isArray(o.dmg) && o.dmg.length === 2) o.dmg = [o.dmg[0], Math.max(1, Math.round(o.dmg[1] * w.dmg))]; }finally{__P.x(__pi)}};
+    sc(m); Object.keys(m).forEach(function (f) {var __pi=__P.e(9053);try{ if (/^mag\d*$/.test(f) && m[f] && typeof m[f] === 'object') { m[f] = JSON.parse(JSON.stringify(m[f])); sc(m[f]); } }finally{__P.x(__pi)}});
     if (m.regenHp) m.regenHp = Math.round(m.regenHp * w.hp);
-  };
+  }finally{__P.x(__pi)}};
   // 只能經由伊菈進入：下拉選單平常不列出；人在副本裡（或正由伊菈帶進去）才列出，切換地圖才不會出錯
   var entering = false;
-  var listed = function () { return entering || (typeof mapState !== 'undefined' && mapState.current === MAP); };
+  var listed = function () {var __pi=__P.e(9055);try{ return entering || (typeof mapState !== 'undefined' && mapState.current === MAP); }finally{__P.x(__pi)}};
   if (typeof W.regionMapList === 'function') {
     var oList = W.regionMapList;
-    W.regionMapList = function () { var r = oList.apply(this, arguments); return (Array.isArray(r) && !listed()) ? r.filter(function (m) { return m && m.v !== MAP; }) : r; };
+    W.regionMapList = function () {var __pi=__P.e(9056);try{ var r = oList.apply(this, arguments); return (Array.isArray(r) && !listed()) ? r.filter(function (m) { return m && m.v !== MAP; }) : r; }finally{__P.x(__pi)}};
   }
   if (typeof W.mapOptDisabled === 'function') {
     var oDis = W.mapOptDisabled;
-    W.mapOptDisabled = function (m) { if (m && m.v === MAP && !listed()) return true; return oDis.apply(this, arguments); };
+    W.mapOptDisabled = function (m) {var __pi=__P.e(9057);try{ if (m && m.v === MAP && !listed()) return true; return oDis.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   // ── NPC 伊菈（告密者）：亞丁城（城堡內）──
   var NPC_ID = 'npc_traitor_ira', NPC_ID2 = 'npc_traitor_ira_town', CASTLE_TOWN = 'town_aden_castle';
@@ -149,20 +149,20 @@
       if (typeof TOWN_NPC_POS_OVERRIDE !== 'undefined') (TOWN_NPC_POS_OVERRIDE.town_aden = TOWN_NPC_POS_OVERRIDE.town_aden || {})[NPC_ID2] = [52, 40];
     }
   } catch (e) { console.warn('[AFK-traitor] npc', e); }
-  var clearDest = function () {   // 通關後回哪裡：持有亞丁城＝亞丁城堡（城堡安全區只有持有的血盟能待）；否則亞丁城鎮
+  var clearDest = function () {var __pi=__P.e(9058);try{   // 通關後回哪裡：持有亞丁城＝亞丁城堡（城堡安全區只有持有的血盟能待）；否則亞丁城鎮
     try { if (ownsAden() && DB.towns && DB.towns[CASTLE_TOWN]) return CASTLE_TOWN; } catch (e) {}
     return 'town_aden';
-  };
-  var enterDungeon = function () {
+  }finally{__P.x(__pi)}};
+  var enterDungeon = function () {var __pi=__P.e(9059);try{
     if (!unlocked()) return false;
     entering = true;
     try { setMapSelectors(MAP); changeMap(true); } finally { entering = false; }
     try { var c = document.getElementById('town-interaction-container'); if (c) { c.classList.add('hidden'); c.classList.remove('flex'); } } catch (e) {}
     return true;
-  };
-  var renderIra = function (div) {
+  }finally{__P.x(__pi)}};
+  var renderIra = function (div) {var __pi=__P.e(9062);try{
     var a = ownsAden(), n = heldN(), q = questOk(), ok = unlocked(), w = WEAK[modeKey()];
-    var row = function (t, done) { return '<div>' + (done ? '<span class="text-emerald-300">✔</span>' : '<span class="text-slate-500">✘</span>') + ' ' + t + '</div>'; };
+    var row = function (t, done) {var __pi=__P.e(9060);try{ return '<div>' + (done ? '<span class="text-emerald-300">✔</span>' : '<span class="text-slate-500">✘</span>') + ' ' + t + '</div>'; }finally{__P.x(__pi)}};
     div.innerHTML = '<div class="text-sm space-y-2">'
       + '<div class="text-slate-300">「噓……小聲點。反王肯恩還活著，他和賽尼斯大人、冥皇丹特斯就躲在這座城的地底下。'
       + (ok ? '你查到的已經夠多了，我帶你去密室的入口。」' : '等你查清楚亞丁的陰影，我再把密室的路告訴你。」') + '</div>'
@@ -172,23 +172,23 @@
       + '<div class="text-xs text-slate-400">目前模式：' + w.n + (w.hp < 1 ? '（敵人 HP ×' + w.hp + '、傷害 ×' + w.dmg + '；席琳夢域鏡是完整版）' : '（完整版）') + '</div>'
       + '<div class="text-xs text-slate-400">三層：八位長老 → 四大軍王 → 冥皇丹特斯＋反王肯恩(謀叛)＋魔女賽尼斯(謀叛)。中途離開要重來，禁止離線掛機。</div>'
       + '<button type="button" class="btn w-full mt-2" data-ira-enter="1"' + (ok ? '' : ' disabled') + '>潛入「' + NAME + '」</button></div>';
-    div.onclick = function (e) {
+    div.onclick = function (e) {var __pi=__P.e(9061);try{
       var b = e.target.closest('[data-ira-enter]'); if (!b || b.disabled) return;
       if (!enterDungeon()) sysMsg('<span class="text-amber-300">伊菈搖了搖頭：「條件還不夠。」</span>');
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(9063);try{
       var r = oNpc.apply(this, arguments);
       try { var div = document.getElementById('interaction-content'); if (div && (npcId === NPC_ID || npcId === NPC_ID2)) renderIra(div); } catch (e) { console.warn('[AFK-traitor] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 城被打下時人在裡面：送回亞丁
   if (typeof W.tick === 'function') {
     var oTick = W.tick, last = 0;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(9064);try{
       try { watchMap(); } catch (e) {}
       var r = oTick.apply(this, arguments);
       try {
@@ -200,24 +200,24 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 三層推進 ──
   var run = null;   // { layer, queue, killed, need }
-  var sysMsg = function (h) { try { if (typeof logSys === 'function' && !S().ff) logSys(h); } catch (e) {} };
-  var startLayer = function (i) {
+  var sysMsg = function (h) {var __pi=__P.e(9065);try{ try { if (typeof logSys === 'function' && !S().ff) logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var startLayer = function (i) {var __pi=__P.e(9066);try{
     var L = LAYERS[i]; run = { layer: i, queue: L.ids.slice(), killed: 0, need: L.ids.length, live: [] };
     sysMsg('<span class="font-bold" style="color:#c084fc">【謀叛者的低語】' + L.n + '</span>　' + L.msg + '（' + L.ids.length + ' 名，全部擊倒才能深入）');
-  };
+  }finally{__P.x(__pi)}};
   var resetRun = function () { run = null; };
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(9068);try{
       if (typeof mapState === 'undefined' || mapState.current !== MAP) return oSpawn.apply(this, arguments);
       if (!run) startLayer(0);
       if (run.done) { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; }
-      var alive = (mapState.mobs || []).filter(function (m) { return m && !m._dead && m.curHp > 0; }).length;
+      var alive = (mapState.mobs || []).filter(function (m) {var __pi=__P.e(9067);try{ return m && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}).length;
       if (!run.queue.length || alive >= LAYERS[run.layer].conc) { if (!mapState.mobs[idx] || mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; }
       var id = run.queue.shift(), b = DB.mobs[id]; if (!b) return;
       // noCharm（2026-11-04）：迷魅成功會把怪從場上拿走、不經過 killMob → 這一層永遠數不到「全部擊倒」，下一層不出（王卡住）
@@ -228,14 +228,14 @@
       try { if (typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(mapState.mobs[idx]); } catch (e) {}
       if (mapState.mobs[idx]) { mapState.mobs[idx]._afkTrLayer = run.layer + 1; mapState.mobs[idx]._afkTrId = id; mapState.mobs[idx].noCharm = true; run.live.push(mapState.mobs[idx]); }   // 頭目登場的加成可能換掉整個物件：記最後在格子上的那一隻
       try { if (!S().ff) renderMobs(); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
   }
   var lastMap = null;
-  var watchMap = function () { var cur = (typeof mapState !== 'undefined') ? mapState.current : null; if (cur !== lastMap) { if (cur === MAP || lastMap === MAP) resetRun(); lastMap = cur; } };
+  var watchMap = function () {var __pi=__P.e(9069);try{ var cur = (typeof mapState !== 'undefined') ? mapState.current : null; if (cur !== lastMap) { if (cur === MAP || lastMap === MAP) resetRun(); lastMap = cur; } }finally{__P.x(__pi)}};
 
   // ── 這一層的擊倒計數（killMob 與下面的保險共用）──
   var doneAt = -1;
-  var countKill = function (m) {
+  var countKill = function (m) {var __pi=__P.e(9070);try{
     if (!m || !m._afkTrLayer || m._afkTrCounted || !run || run.done || mapState.current !== MAP) return;
     if (m._afkTrLayer !== run.layer + 1) return;   // 上一輪留下來的
     m._afkTrCounted = true; run.killed++;
@@ -246,38 +246,38 @@
     var backTo = clearDest();   // 玩家 2026-10-30 17:24：打完回亞丁城堡（持有亞丁城時；沒有城的人照城堡規則回亞丁城鎮）
     sysMsg('<span class="text-yellow-300 font-bold">🏆 謀叛者全數伏誅！亞丁的王座保住了。</span>你帶著戰果回到' + (backTo === CASTLE_TOWN ? '亞丁城堡' : '亞丁') + '。');
     setTimeout(leaveCleared, 1500);
-  };
-  var leaveCleared = function () {
+  }finally{__P.x(__pi)}};
+  var leaveCleared = function () {var __pi=__P.e(9071);try{
     try { if (run && run.done && mapState.current === MAP) { doneAt = -1; setMapSelectors(clearDest()); changeMap(true); try { saveGame(); } catch (e) {} } } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 保險（玩家 2026-11-04「謀反者副本 會有王卡住」）：每秒對一次帳
   //   ‧這一層的怪從場上消失卻沒經過 killMob（迷魅、其他外掛直接清格子…）：倒下的照算擊倒；沒倒下的放回這一層的佇列重新出場
   //   ‧通關後 1.5 秒的送回沒有發生（背景分頁計時器被凍結、補跑中）：5 秒後由這裡送回
-  var audit = function () {
+  var audit = function () {var __pi=__P.e(9074);try{
     if (!run || mapState.current !== MAP) return;
     var t = Number(S().ticks) || 0;
     if (run.done) { if (doneAt >= 0 && t - doneAt >= 50) leaveCleared(); return; }
     if (!run.live || !run.live.length) return;
     var ms = mapState.mobs || [];
-    run.live = run.live.map(function (m) {   // 別的外掛換掉了整個物件（同一個 uid）：改追新的那隻
+    run.live = run.live.map(function (m) {var __pi=__P.e(9072);try{   // 別的外掛換掉了整個物件（同一個 uid）：改追新的那隻
       if (ms.indexOf(m) >= 0 || m.uid == null) return m;
       for (var i = 0; i < ms.length; i++) if (ms[i] && ms[i] !== m && ms[i].uid === m.uid) { if (!ms[i]._afkTrLayer) { ms[i]._afkTrLayer = m._afkTrLayer; ms[i]._afkTrId = m._afkTrId; } return ms[i]; }
       return m;
-    }).filter(function (m) {
+    }finally{__P.x(__pi)}}).filter(function (m) {var __pi=__P.e(9073);try{
       if (m._afkTrCounted) return false;
       if (ms.indexOf(m) >= 0) return true;
       if (m._afkTrLayer !== run.layer + 1) return false;
       if (m._dead || !(m.curHp > 0)) { m._dead = true; countKill(m); }
       else if (m._afkTrId) { run.queue.unshift(m._afkTrId); m._afkTrCounted = true; try { console.warn('[AFK-traitor] ' + m.n + ' 沒倒下就離開了場上，重新排入這一層'); } catch (e) {} }
       return false;
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   W.__afkTraitorAudit = audit;
 
   // ── 主謀掉落 ──
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(9075);try{
       var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
       var r = oKill.apply(this, arguments);
       try {
@@ -292,9 +292,9 @@
       } catch (e) { console.warn('[AFK-traitor] drop', e); }
       try { if (m && m._dead) countKill(m); } catch (e) { console.warn('[AFK-traitor] layer', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.AFK_TRAITOR = { weak: WEAK, modeHp: MODE_HP, modeKey: modeKey, map: MAP, name: NAME, ownsAden: ownsAden, clearDest: clearDest, castleTown: CASTLE_TOWN, unlocked: unlocked, npc: NPC_ID, enter: enterDungeon, renderIra: renderIra, main: Object.keys(MAIN), followers: FOLLOW, pool: pool, layers: LAYERS, run: function () { return run; }, startLayer: startLayer };
   console.log('[AFK-traitor] 已啟用：亞丁城副本「謀叛者的低語」（持有亞丁城＋統一七城，經由亞丁城的伊菈進入）');
-})();
+}finally{__P.x(__pi)}})();

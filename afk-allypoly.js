@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-allypoly.js — 隊伍與夥伴 → 技能設定：幫隊員選變身（玩家 2026-11-01 06:06「這裡可以製作控制隊友變身嗎？這樣我就可以不用切換角色」）
  *   外掛開關 allypoly，預設開。
  *
@@ -12,7 +12,7 @@
  * 不需要在村莊：直接改隊伍裡的隊員，HP／MP 不會被補滿。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(11438);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'allypoly', name: '幫隊員選變身', group: '遊戲介面', seal: true,
     desc: '隊伍與夥伴 → 技能設定：每位隊員多一列「變身」，可以直接幫他選變身（照他的等級、武器、收集冊），不用切換角色' });
@@ -21,15 +21,15 @@
 
   var TOKEN = '__afkAllyPoly';
   var target = null;   // 正在幫哪位隊員選（存檔位）
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var P = function () {var __pi=__P.e(11409);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(11411);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11410);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var sys = function (h) { try { logSys(h); } catch (e) {} };
-  var allyOf = function (slot) { var p = P(); return p && (p.allies || []).find(function (a) { return a && String(a._slot) === String(slot); }) || null; };
-  var nameOf = function (a) { return (a && (a._allyName || a.name)) || '隊員'; };
-  var polyOn = function (a) { return !!(a && a.poly && a.poly.n && a.buffs && (a.buffs.poly || 0) > 0); };
+  var allyOf = function (slot) {var __pi=__P.e(11413);try{ var p = P(); return p && (p.allies || []).find(function (a) {var __pi=__P.e(11412);try{ return a && String(a._slot) === String(slot); }finally{__P.x(__pi)}}) || null; }finally{__P.x(__pi)}};
+  var nameOf = function (a) {var __pi=__P.e(11414);try{ return (a && (a._allyName || a.name)) || '隊員'; }finally{__P.x(__pi)}};
+  var polyOn = function (a) {var __pi=__P.e(11415);try{ return !!(a && a.poly && a.poly.n && a.buffs && (a.buffs.poly || 0) > 0); }finally{__P.x(__pi)}};
 
   // 隊員自己的存檔（不限村莊；角色在其他分頁開著就不寫回）
-  var readSource = function (slot) {
+  var readSource = function (slot) {var __pi=__P.e(11416);try{
     try {
       if (typeof _allySourceOpenElsewhere === 'function' && _allySourceOpenElsewhere(String(slot))) return null;
       var stored = _saveUnwrap(_lzGet('lineage_idle_save_' + slot));
@@ -39,12 +39,12 @@
       src.inv = Array.isArray(src.inv) ? src.inv : []; src.eq = src.eq || {}; src.buffs = src.buffs || {};
       return { doc: doc, src: src };
     } catch (e) { return null; }
-  };
-  var writeSource = function (slot, ctx) {
+  }finally{__P.x(__pi)}};
+  var writeSource = function (slot, ctx) {var __pi=__P.e(11417);try{
     try { return !!_lzSet('lineage_idle_save_' + slot, _saveWrap(JSON.stringify(ctx.doc))); } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   // 以隊員的角色身分執行（等級、裝備、戒指、收集冊都讀他的）
-  var asAlly = function (a, ctx, work) {
+  var asAlly = function (a, ctx, work) {var __pi=__P.e(11418);try{
     var who = ctx ? ctx.src : a;
     if (typeof _withAllyEquipmentContext === 'function') {
       var lead = P(), borrowed = false;
@@ -53,12 +53,12 @@
       finally { if (borrowed) { delete who.cardDex; delete who.equipDex; delete who.miscDex; } }
     }
     return work();
-  };
+  }finally{__P.x(__pi)}};
 
-  var rerender = function () {
+  var rerender = function () {var __pi=__P.e(11419);try{
     try { (0, eval)("_squadSigSkill = ''"); } catch (e) {}
     try { if (typeof renderSquadPanel === 'function') renderSquadPanel(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 技能設定卡片多一列 ──
   var CSS = '.afk-apoly{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:2px;padding:3px 6px;border:1px solid #6b4e36;border-radius:4px;background:rgba(40,30,24,.45)}'
@@ -67,42 +67,42 @@
     + '.afk-apoly .cur.none{color:#8f877d}'
     + '.afk-apoly button{flex:0 0 auto;padding:2px 7px;border-radius:4px;border:1px solid #8d6846;background:linear-gradient(180deg,#4a3828,#2a2019);color:#f1d9a6;font-weight:700;cursor:pointer}'
     + '.afk-apoly button.x{border-color:#5b4a3e;color:#bfb2a0;background:#221d1d}';
-  var css = function () { if (document.getElementById('afk-apoly-css')) return; var st = document.createElement('style'); st.id = 'afk-apoly-css'; st.textContent = CSS; document.head.appendChild(st); };
-  var curText = function (a) {
+  var css = function () {var __pi=__P.e(11420);try{ if (document.getElementById('afk-apoly-css')) return; var st = document.createElement('style'); st.id = 'afk-apoly-css'; st.textContent = CSS; document.head.appendChild(st); }finally{__P.x(__pi)}};
+  var curText = function (a) {var __pi=__P.e(11421);try{
     if (!polyOn(a)) return '<span class="cur none">沒有變身</span>';
     var m = Math.ceil((a.buffs.poly || 0) / 60);
     return '<span class="cur"><span class="' + esc(a.poly.c || '') + '">' + esc(a.poly.n) + '</span>' + (a._mercPolyAuto ? '（自動）' : '（剩 ' + m + ' 分）') + '</span>';
-  };
-  var rowHtml = function (a) {
+  }finally{__P.x(__pi)}};
+  var rowHtml = function (a) {var __pi=__P.e(11422);try{
     if (!a || a._slot == null) return '';
     css();
     var s = esc(a._slot);
     return '<div class="afk-apoly" data-apoly="' + s + '"><span class="lab">變身</span><span class="curw" id="afk-apoly-cur-' + s + '">' + curText(a) + '</span>'
       + '<button type="button" onclick="__afkAllyPoly.pick(\'' + s + '\')">選擇</button>'
       + (polyOn(a) ? '<button type="button" class="x" onclick="__afkAllyPoly.cancel(\'' + s + '\')">取消</button>' : '') + '</div>';
-  };
+  }finally{__P.x(__pi)}};
   var oChips = W._allyAutoBuffChips;
-  W._allyAutoBuffChips = function (a) {
+  W._allyAutoBuffChips = function (a) {var __pi=__P.e(11423);try{
     var h = oChips.apply(this, arguments);
     try { h = rowHtml(a) + h; } catch (e) {}
     return h;
-  };
+  }finally{__P.x(__pi)}};
   try { (0, eval)('_allyAutoBuffChips = window._allyAutoBuffChips'); } catch (e) {}
-  setInterval(function () {   // 變身名稱／剩餘時間（技能分頁只在名單變動時重建，這裡另外更新）
+  setInterval(function () {var __pi=__P.e(11425);try{   // 變身名稱／剩餘時間（技能分頁只在名單變動時重建，這裡另外更新）
     try {
       var p = P(); if (!p) return;
-      (p.allies || []).forEach(function (a) {
+      (p.allies || []).forEach(function (a) {var __pi=__P.e(11424);try{
         var el = a && document.getElementById('afk-apoly-cur-' + a._slot); if (!el) return;
         var html = curText(a);
         if (el._allyPolyText === html) return;
         if (el.innerHTML !== html) el.innerHTML = html;
         el._allyPolyText = html;
-      });
+      }finally{__P.x(__pi)}});
     } catch (e) {}
-  }, 2000);
+  }finally{__P.x(__pi)}}, 2000);
 
   // ── 選擇：用隊員的身分打開原本的變身選單 ──
-  var pick = function (slot) {
+  var pick = function (slot) {var __pi=__P.e(11426);try{
     var a = allyOf(slot);
     if (!a) return;
     if (a._downed) { sys('<span class="text-amber-300">' + esc(nameOf(a)) + ' 倒地中，先復活再變身。</span>'); return; }
@@ -117,17 +117,17 @@
       if (!note && modal) { note = document.createElement('div'); note.id = 'afk-apoly-note'; note.style.cssText = 'font-size:12px;color:#cdb991;margin:0 0 8px'; var anchor = h && h.nextSibling; if (h && h.parentNode) h.parentNode.insertBefore(note, anchor); }
       if (note) note.textContent = '照 ' + nameOf(a) + ' 的等級、武器、變形控制戒指與收集冊列出。花一張變形卷軸（背包沒有就照商店價自動買），之後到期自動續買。';
     } catch (e) {}
-  };
-  var scrollPrice = function () { var d = DB.items.scroll_poly || {}; return (typeof shopPrice === 'function') ? shopPrice(d.p || 0) : (d.p || 0); };
-  var takeScroll = function () {
+  }finally{__P.x(__pi)}};
+  var scrollPrice = function () {var __pi=__P.e(11427);try{ var d = DB.items.scroll_poly || {}; return (typeof shopPrice === 'function') ? shopPrice(d.p || 0) : (d.p || 0); }finally{__P.x(__pi)}};
+  var takeScroll = function () {var __pi=__P.e(11429);try{
     var p = P(); if (!p) return false;
-    var it = (p.inv || []).find(function (x) { var d = x && DB.items[x.id]; return d && d.eff === 'poly' && !x.lock && (x.cnt || 1) > 0; });
+    var it = (p.inv || []).find(function (x) {var __pi=__P.e(11428);try{ var d = x && DB.items[x.id]; return d && d.eff === 'poly' && !x.lock && (x.cnt || 1) > 0; }finally{__P.x(__pi)}});
     if (it) { try { consume(it); } catch (e) { return false; } return '一張變形卷軸'; }
     var price = scrollPrice();
     if ((p.gold || 0) < price) return null;
     p.gold -= price; return price.toLocaleString() + ' 金幣（買一張變形卷軸）';
-  };
-  var buildState = function (name) {   // 在隊員身分下呼叫
+  }finally{__P.x(__pi)}};
+  var buildState = function (name) {var __pi=__P.e(11430);try{   // 在隊員身分下呼叫
     var base = typeof findPolyForm === 'function' ? findPolyForm(name) : null, CA = W.AFK_CARD_ASCENSION, f = null, color = base && base.color;
     var cardOn = !!(CA && typeof CA.resolve === 'function' && (!T || T.enabled('card-ascension')));
     if (cardOn) { f = CA.resolve(base ? base.form : { n: name }, player); }
@@ -141,8 +141,8 @@
     if (typeof polyFormMatchesEquippedWeapon === 'function' && !polyFormMatchesEquippedWeapon(f)) return { err: '目前的武器不能用這個變身' };
     var st = typeof makePolyState === 'function' ? makePolyState(JSON.parse(JSON.stringify(f)), color || f.c || 'c-card-diamond') : Object.assign({ c: color || f.c }, JSON.parse(JSON.stringify(f)));
     return { st: st };
-  };
-  var apply = function (name) {
+  }finally{__P.x(__pi)}};
+  var apply = function (name) {var __pi=__P.e(11431);try{
     var slot = target, a = allyOf(slot); target = null;
     try { closePolyModal(); } catch (e) {}
     if (!a) return false;
@@ -163,8 +163,8 @@
     try { updateUI(); } catch (e) {}
     rerender();
     return true;
-  };
-  var cancel = function (slot) {
+  }finally{__P.x(__pi)}};
+  var cancel = function (slot) {var __pi=__P.e(11432);try{
     var a = allyOf(slot); if (!a) return;
     var was = a.poly && a.poly.n;
     a.poly = null; if (a.buffs) a.buffs.poly = 0; a._mercPolyAuto = false; delete a._afkPolyPick;
@@ -175,25 +175,25 @@
     try { saveGame(); } catch (e) {}
     try { updateUI(); } catch (e) {}
     rerender();
-  };
+  }finally{__P.x(__pi)}};
 
   // 選單按鈕呼叫 confirmPolySelect(TOKEN, 名稱) → 轉給隊員；其他照原本
   var oConfirm = W.confirmPolySelect;
-  W.confirmPolySelect = function (uid, name) {
+  W.confirmPolySelect = function (uid, name) {var __pi=__P.e(11433);try{
     if (uid === TOKEN) return apply(name);
     return oConfirm.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   try { (0, eval)('confirmPolySelect = window.confirmPolySelect'); } catch (e) {}
   var oClose = W.closePolyModal;
   if (typeof oClose === 'function') {
-    W.closePolyModal = function () { var n = document.getElementById('afk-apoly-note'); if (n) n.remove(); return oClose.apply(this, arguments); };
+    W.closePolyModal = function () {var __pi=__P.e(11434);try{ var n = document.getElementById('afk-apoly-note'); if (n) n.remove(); return oClose.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('closePolyModal = window.closePolyModal'); } catch (e) {}
   }
 
   // 11-23 Ping：幫隊員選的變身（例如聖衣）暫時不能用而被解除，或被換成別的變身 → 能用了就自動換回來（照原本到期續買的規則付一張卷軸）
-  var restoreTick = function () {
+  var restoreTick = function () {var __pi=__P.e(11436);try{
     var p = P(); if (!p || !Array.isArray(p.allies)) return;
-    p.allies.forEach(function (a) {
+    p.allies.forEach(function (a) {var __pi=__P.e(11435);try{
       if (!a || a._downed || !a._mercPolyAuto || !a._afkPolyPick) return;
       var pick = a._afkPolyPick; if (polyOn(a) && a.poly.n === pick) return;
       var r = null; try { r = asAlly(a, null, function () { return buildState(pick); }); } catch (e) { r = null; }
@@ -203,8 +203,8 @@
       a.buffs = a.buffs || {}; a.poly = JSON.parse(JSON.stringify(r.st)); a.buffs.poly = Math.max(Number(a.buffs.poly) || 0, Math.floor((DB.items.scroll_poly && DB.items.scroll_poly.dur) || 1800)); delete a._afkPolyLost;
       try { if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); } catch (e) {}
       sys('<span class="text-emerald-300">' + esc(nameOf(a)) + ' 恢復變身為 <span class="' + esc(r.st.c || '') + '">' + esc(r.st.n) + '</span>' + paid + '。</span>');
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   setInterval(function () { try { restoreTick(); } catch (e) {} }, 30000);
-  W.__afkAllyPoly = { pick: pick, cancel: cancel, apply: apply, row: rowHtml, _target: function (s) { target = s == null ? null : String(s); } };
-})();
+  W.__afkAllyPoly = { pick: pick, cancel: cancel, apply: apply, row: rowHtml, _target: function (s) {var __pi=__P.e(11437);try{ target = s == null ? null : String(s); }finally{__P.x(__pi)}} };
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-buyercompat.js — 收購 NPC 向下兼容:收 +6 的單,手上只有更高強化的也能交
  *
  * 玩家要什麼:安全區叫賣的收購 NPC 指名「+6 的某某裝備」時,現在必須剛好 +6 才交得掉,
@@ -30,7 +30,7 @@
  * 優雅降級:核心入口函式或補丁鉤子不在就 console.warn 後安靜停用,收購維持原版嚴格相等。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6743);try{
 
     if (window.AFK_TOGGLES) {
         AFK_TOGGLES.register({
@@ -38,9 +38,9 @@
             desc: '收 +6 的收購單，手上只有更高強化的也能交；交出去之前會先問一次'
         });
     }
-    function on() {
+    function on() {var __pi=__P.e(6725);try{
         try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('buyercompat'); } catch (e) { return true; }
-    }
+    }finally{__P.x(__pi)}}
 
     var _origTrade = window.performWanderingBuyerTrade;
     var _origDialog = window.renderWanderingBuyerDialog;
@@ -54,16 +54,16 @@
     //   兩次必須挑到同一件 → 用 session 快取把「挑哪一件」釘住。
     var _sess = null;   // { picks:{reqKey→pick|null}, wh:倉庫items|null }
 
-    function _withSession(fn, thisArg, args, seedKey, seedPick) {
+    function _withSession(fn, thisArg, args, seedKey, seedPick) {var __pi=__P.e(6726);try{
         var prev = _sess;
         _sess = { picks: {}, wh: null };
         if (seedKey) _sess.picks[seedKey] = seedPick;
         try { return fn.apply(thisArg, args); } finally { _sess = prev; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _reqKey(req) { return String(req && req.id) + '|' + String(req && req.en); }
+    function _reqKey(req) {var __pi=__P.e(6727);try{ return String(req && req.id) + '|' + String(req && req.en); }finally{__P.x(__pi)}}
 
-    function _warehouseItems() {
+    function _warehouseItems() {var __pi=__P.e(6728);try{
         if (_sess && _sess.wh) return _sess.wh;
         var arr = [];
         try {
@@ -74,26 +74,26 @@
         } catch (e) {}
         if (_sess) _sess.wh = arr;
         return arr;
-    }
+    }finally{__P.x(__pi)}}
 
     // 「這件心不心疼」——判準沿用 afk-sellguard 的 worthAsking(它已經定義過一次,不要再造一份)。
     //   差別:這裡不看 en>0(每個候選依定義都比需求高),強化值是另一條排序鍵。
-    function _fancy(it) {
+    function _fancy(it) {var __pi=__P.e(6729);try{
         var d = null;
         try { d = DB.items[it.id]; } catch (e) {}
         if (d && d.legend) return true;
         try { if (d && typeof isRelic === 'function' && isRelic(d)) return true; } catch (e) {}
         return !!(it.anc || it.bless === true || it.attr || it.seteff);
-    }
+    }finally{__P.x(__pi)}}
 
     // 回傳 null = 不介入(有剛好符合的、或沒有可用候選);否則 { source, item, en }
-    function _computePick(req) {
+    function _computePick(req) {var __pi=__P.e(6732);try{
         var wantEn = Math.floor(Number(req && req.en) || 0);
         var p = (typeof player !== 'undefined') ? player : null;   // ⚠️ player 是 js/01 的 let,不在 window 上
         var inv = (p && Array.isArray(p.inv)) ? p.inv : [];
         var hasExact = false, cands = [];
 
-        function scan(list, source) {
+        function scan(list, source) {var __pi=__P.e(6730);try{
             for (var i = 0; i < list.length; i++) {
                 var it = list[i];
                 if (!it || it.id !== req.id) continue;
@@ -108,54 +108,54 @@
                 if (source === 'warehouse' && it.uid == null) continue;
                 cands.push({ source: source, item: it, en: en, fancy: _fancy(it) });
             }
-        }
+        }finally{__P.x(__pi)}}
         scan(inv, 'inventory');
         scan(_warehouseItems(), 'warehouse');
 
         if (hasExact || !cands.length) return null;
-        cands.sort(function (a, b) {
+        cands.sort(function (a, b) {var __pi=__P.e(6731);try{
             if (a.fancy !== b.fancy) return a.fancy ? 1 : -1;                       // 無詞綴優先
             if (a.en !== b.en) return a.en - b.en;                                  // 強化值最小
             return (a.source === b.source) ? 0 : (a.source === 'inventory' ? -1 : 1); // 背包優先於倉庫
-        });
+        }finally{__P.x(__pi)}});
         return cands[0];
-    }
+    }finally{__P.x(__pi)}}
 
-    function _isPick(it, sourceName, pick) {
+    function _isPick(it, sourceName, pick) {var __pi=__P.e(6733);try{
         if (!pick || sourceName !== pick.source) return false;
         if (it === pick.item) return true;
         return !!(it && pick.item && it.uid != null && it.uid === pick.item.uid);
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 核心補丁 13 的鉤子:核心只問「這一件通不通過」 ───────────────
     //   回 null = 我沒意見,照原版嚴格相等。沒有 session(不是我們包住的呼叫)一律不表態。
-    window.__afkBuyerEnMatch = function (it, req, sourceName) {
+    window.__afkBuyerEnMatch = function (it, req, sourceName) {var __pi=__P.e(6734);try{
         if (!_sess || !on()) return null;
         var key = _reqKey(req);
         if (!(key in _sess.picks)) _sess.picks[key] = _computePick(req);
         var pick = _sess.picks[key];
         if (!pick) return null;
         return _isPick(it, sourceName, pick);
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 顯示用 ────────────────────────────────────────────────
-    function _plainName(it) {
+    function _plainName(it) {var __pi=__P.e(6735);try{
         var n = '';
         try { if (typeof _autoSellPlainItemName === 'function') n = _autoSellPlainItemName(it); } catch (e) {}
         if (!n) { try { n = (DB.items[it.id] && DB.items[it.id].n) || it.id; } catch (e) { n = String(it.id); } }
         return String(n).replace(/\s*\(\d+\)\s*$/, '');   // 核心全名尾巴會帶整疊數量,這裡只交 1 件
-    }
-    function _pickText(pick) {
+    }finally{__P.x(__pi)}}
+    function _pickText(pick) {var __pi=__P.e(6736);try{
         return _plainName(pick.item) + '（' + (pick.source === 'warehouse' ? '倉庫' : '背包') + '）';
-    }
-    function _esc(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    }finally{__P.x(__pi)}}
+    function _esc(s) {var __pi=__P.e(6738);try{
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(6737);try{
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-        });
-    }
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
     // 目前這位叫賣者要什麼(拿不到就整個不介入 → 退回原版嚴格相等,不會默默交出高強化的)
-    function _reqOf(wandererId) {
+    function _reqOf(wandererId) {var __pi=__P.e(6739);try{
         try {
             if (typeof getWanderingBuyersForTown !== 'function') return null;
             var town = (typeof mapState !== 'undefined' && mapState) ? mapState.current : null;
@@ -167,10 +167,10 @@
             }
         } catch (e) {}
         return null;
-    }
+    }finally{__P.x(__pi)}}
 
     // ── 包 ①:對話框——按下去之前就把要交的那一件寫出來 ──────────────
-    window.renderWanderingBuyerDialog = function (div, wandererId) {
+    window.renderWanderingBuyerDialog = function (div, wandererId) {var __pi=__P.e(6740);try{
         if (!on()) return _origDialog.apply(this, arguments);
         var self = this, args = arguments;
         var req = _reqOf(wandererId);
@@ -188,10 +188,10 @@
             } catch (e) {}
         }
         return r;
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 包 ②:成交——要交出比需求高的就先問一次 ──────────────────────
-    window.performWanderingBuyerTrade = function (wandererId) {
+    window.performWanderingBuyerTrade = function (wandererId) {var __pi=__P.e(6742);try{
         if (!on()) return _origTrade.apply(this, arguments);
         var self = this, args = arguments;
         var req = _reqOf(wandererId);
@@ -209,7 +209,7 @@
                 : '龍之鑽石 × ' + Math.max(1, Math.floor(Number(w.reward) || 1));
             msg += '\n\n你的 +' + have + ' 會用 +' + req.en + ' 的價格賣出，只拿到 ' + pay + '。\n高出的強化值不會多算錢，確定要賣嗎？';
         } catch (e) {}
-        var go = function () { _withSession(_origTrade, self, args, key, pick); };
+        var go = function () {var __pi=__P.e(6741);try{ _withSession(_origTrade, self, args, key, pick); }finally{__P.x(__pi)}};
         if (window.AFK_UI && typeof AFK_UI.confirm === 'function') {
             AFK_UI.confirm({ title: '交出更高強化的裝備', message: msg, okText: '確定', cancelText: '取消', danger: true, onOk: go });
         } else if (typeof confirm === 'function') {
@@ -217,7 +217,7 @@
         } else {
             go();
         }
-    };
+    }finally{__P.x(__pi)}};
 
     console.log('[AFK-buyercompat] hooks OK — 收購向下兼容（挑最不心疼的一件、上鎖不列入、交付前確認）。');
-})();
+}finally{__P.x(__pi)}})();

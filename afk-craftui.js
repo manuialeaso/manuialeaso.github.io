@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-craftui.js — NPC 製作配方的材料一眼看清楚（玩家 2026-11-02 19:15）
  *
  *   所有走核心 craftReqHtml 的配方（通用製作、惡魔王武器、神聖執行團、滅魔裝備…）材料改成「材料卡」：
@@ -8,16 +8,16 @@
  *   只改顯示，不改任何配方與扣除規則。外掛開關 craftui（預設開）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12253);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'craftui', name: '製作配方的材料卡', group: '介面', desc: 'NPC 製作的材料改成有圖示的材料卡，持有／需要、還差幾個、可不可以合成一眼看得到' });
   var on = function () { return !T || T.enabled('craftui'); };
   // 黑市商品說明卡被其他面板蓋住（玩家 2026-11-03 04:25 回報）：說明卡一律疊在最上層
   try { var tz = document.createElement('style'); tz.id = 'afk-tipz-css'; tz.textContent = '#pandora-tooltip,.game-tooltip,.afk-tip-layer{z-index:2147483000!important}'; document.head.appendChild(tz); } catch (e) {}
   if (typeof W.craftReqHtml !== 'function') return;
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var fmt = function (n) { n = Number(n) || 0; return n.toLocaleString(); };
-  var css = function () {
+  var esc = function (x) {var __pi=__P.e(12246);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(12245);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var fmt = function (n) {var __pi=__P.e(12247);try{ n = Number(n) || 0; return n.toLocaleString(); }finally{__P.x(__pi)}};
+  var css = function () {var __pi=__P.e(12248);try{
     if (document.getElementById('afk-craftui-css')) return;
     var st = document.createElement('style'); st.id = 'afk-craftui-css';
     st.textContent = '.afk-cr{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:2px}'
@@ -34,9 +34,9 @@
       + '.afk-cr-sum.ok{background:rgba(22,163,74,.18);color:#86efac}.afk-cr-sum.can{background:rgba(217,119,6,.18);color:#fcd34d}.afk-cr-sum.no{background:rgba(220,38,38,.18);color:#fca5a5}'
       + '@media (max-width:640px){.afk-cr{gap:4px}.afk-cr-chip{flex:1 1 calc(50% - 4px);min-width:0;padding:3px 6px 3px 3px}.afk-cr-chip .nm{max-width:none;white-space:normal;font-size:12.5px}.afk-cr-chip img,.afk-cr-chip .gi{width:22px;height:22px}.afk-cr-sum{flex:1 1 100%;text-align:center}}';
     document.head.appendChild(st);
-  };
-  var safe = function (fn, d) { try { return fn(); } catch (e) { return d; } };
-  var chip = function (req) {
+  }finally{__P.x(__pi)}};
+  var safe = function (fn, d) {var __pi=__P.e(12249);try{ try { return fn(); } catch (e) { return d; } }finally{__P.x(__pi)}};
+  var chip = function (req) {var __pi=__P.e(12251);try{
     var need = Number(req.cnt) || 1;
     if (req.id === 'gold') {
       var g = Number((typeof player !== 'undefined' && player && player.gold) || 0), okG = g >= need;
@@ -44,7 +44,7 @@
     }
     var d = DB.items[req.id] || { n: req.id };
     var has = safe(function () { return invCountId(req.id); }, 0);
-    var st = has >= need ? 'ok' : (safe(function () { return materialObtainable(req.id, need); }, false) ? 'can' : 'no');
+    var st = has >= need ? 'ok' : (safe(function () {var __pi=__P.e(12250);try{ return materialObtainable(req.id, need); }finally{__P.x(__pi)}}, false) ? 'can' : 'no');
     var lk = has < need ? safe(function () { return lockedCountId(req.id); }, 0) : 0;
     var img = safe(function () { return getIconUrl(d); }, '');
     var x = st === 'ok' ? '✓' : st === 'can' ? '可合成' : '還差 ' + fmt(need - has);
@@ -52,9 +52,9 @@
       + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="gi">📦</span>')
       + '<span class="tx"><span class="nm">' + esc(d.n) + '</span><span class="ct"><b>' + fmt(has) + '</b>／' + fmt(need) + '<span class="x">' + x + '</span>'
       + (lk > 0 ? '<span class="lk">（另有 ' + fmt(lk) + ' 個上鎖不計）</span>' : '') + '</span></span></span>' };
-  };
+  }finally{__P.x(__pi)}};
   var oReq = W.craftReqHtml;
-  W.craftReqHtml = function (reqArr) {
+  W.craftReqHtml = function (reqArr) {var __pi=__P.e(12252);try{
     if (!on() || !Array.isArray(reqArr)) return oReq.apply(this, arguments);
     try {
       css();
@@ -63,7 +63,7 @@
       var sum = no ? '<span class="afk-cr-sum no">還缺 ' + no + ' 種材料</span>' : can ? '<span class="afk-cr-sum can">可以自動合成補齊</span>' : '<span class="afk-cr-sum ok">材料齊全</span>';
       return '<span class="afk-cr">' + cs.map(function (c) { return c.html; }).join('') + sum + '</span>';
     } catch (e) { return oReq.apply(this, arguments); }
-  };
+  }finally{__P.x(__pi)}};
   try { (0, eval)('craftReqHtml = window.craftReqHtml'); } catch (e) {}
   W.__afkCraftUi = { on: on, chip: chip };
-})();
+}finally{__P.x(__pi)}})();

@@ -1,27 +1,27 @@
-'use strict';
-window.GiranGates=(()=>{
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+window.GiranGates=(()=>{var __pi=__P.e(20245);try{
   let gates={}, next=null, crossing=null, generation=0,checking=null;
-  function takeCrossing(key){
+  function takeCrossing(key){var __pi=__P.e(20212);try{
     const c=crossing;crossing=null;
     if(c&&c.key!==key){c.world.dispose();return null;}
     return c;
-  }
-  fetch('world/portals.json').then(r=>{if(!r.ok)throw Error('無法載入傳點資料');return r.json();})
+  }finally{__P.x(__pi)}}
+  fetch('world/portals.json').then(r=>{var __pi=__P.e(20213);try{if(!r.ok)throw Error('無法載入傳點資料');return r.json();}finally{__P.x(__pi)}})
     .then(rows=>{gates=rows;generation++;}).catch(error=>window.GiranDiagnostics?.record('傳點',error.message));
-  function destination(key){
+  function destination(key){var __pi=__P.e(20214);try{
     if(next && next.key===key){const result=next;next=null;return result;}
     const saved=typeof player!=='undefined' && player?.giranWorld;
     return saved?.key===key && Number.isSafeInteger(saved.x) && Number.isSafeInteger(saved.y)?saved:null;
-  }
-  function remember(terrain,leader){
+  }finally{__P.x(__pi)}}
+  function remember(terrain,leader){var __pi=__P.e(20215);try{
     if(typeof player==='undefined'||!player?.cls||!leader||!terrain.camera||terrain.resolving||terrain.pending || (terrain.hasTileEntry && terrain.kind!=='tiles'))return;
     if(mapState.current!==terrain.key)return;
     const map=terrain.world.map.id,prev=player.giranWorld;
     const sheltered=!terrain.key.startsWith('town_')&&!huntingGround(terrain,leader);
     if(!prev||prev.map!==map||prev.sourceMap!==terrain.sourceMap||prev.key!==terrain.key||prev.x!==leader.x||prev.y!==leader.y||prev.sheltered!==sheltered)
       player.giranWorld={key:terrain.key,map,sourceMap:terrain.sourceMap,x:leader.x,y:leader.y,sheltered};
-  }
-  function allowed(key){
+  }finally{__P.x(__pi)}}
+  function allowed(key){var __pi=__P.e(20216);try{
     if(String(key).startsWith('giran_floor_')&&!window.__giranTester&&mapState.current!==key)return false;   // 11-30 Ping：地界只留給測試裝置
     if(/^pride_f\d+$/.test(key))return !!DB.maps[key]&&(mapState.current===key||key==='pride_f2'&&mapState.current==='town_pride');
     const city=Object.values(SIEGE_CITY).find(c=>c.castle===key||c.outer===key||c.inner===key);
@@ -33,9 +33,9 @@ window.GiranGates=(()=>{
     checking=key;
     try{return !!(def && !(def.classicHide&&player.classicMode) && !mapOptDisabled(def));}
     finally{checking=null;}
-  }
+  }finally{__P.x(__pi)}}
   const castleFloors={15:'kent',29:'windwood',52:'giran',64:'heine',66:'dwarf_castle',300:'aden'};
-  function localGate(g,terrain){
+  function localGate(g,terrain){var __pi=__P.e(20217);try{
     const city=SIEGE_CITY[castleFloors[g.sourceMap??g.map]];
     if(city){
       const key=ownsCastle(city.key)?city.castle:city.inner;
@@ -51,8 +51,8 @@ window.GiranGates=(()=>{
       if(name)return {...g,key:name,title:'→ '+(name===from.outer?from.outerName:mapDisplayName(name))};
     }
     return g;
-  }
-  function travel(g,terrain){
+  }finally{__P.x(__pi)}}
+  function travel(g,terrain){var __pi=__P.e(20218);try{
     if(player.dead||!allowed(g.key))return false;
     const dest={key:g.key,map:g.map,sourceMap:g.sourceMap,x:g.tx,y:g.ty};next=dest;
     if(g.key===mapState.current){terrain?.select(g.key,mapDisplayName(g.key));return true;}
@@ -64,8 +64,8 @@ window.GiranGates=(()=>{
       player.giranVisits ||= {};player.giranVisits[g.key]=true;
     }
     return true;
-  }
-  function useDoor(g,terrain,leader){
+  }finally{__P.x(__pi)}}
+  function useDoor(g,terrain,leader){var __pi=__P.e(20219);try{
     if(g.arrivals){
       let nearest=g.cells[0],distance=Infinity;
       for(const cell of g.cells){
@@ -76,10 +76,10 @@ window.GiranGates=(()=>{
       if(cell)g={...g,tx:cell[2],ty:cell[3]};
     }
     return travel(g,terrain);
-  }
+  }finally{__P.x(__pi)}}
 
   const townLists=new WeakMap();
-  function geography(terrain){
+  function geography(terrain){var __pi=__P.e(20220);try{
     if(!terrain.areas||terrain.kind!=='tiles'||terrain.areas[terrain.key]?.castleInterior)return null;
     let all=townLists.get(terrain.areas);
     if(!all){
@@ -100,41 +100,41 @@ window.GiranGates=(()=>{
       townLists.set(terrain.areas,all);
     }
     return all.get(terrain.sourceMap??terrain.world.map.id);
-  }
+  }finally{__P.x(__pi)}}
   const distance=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
   const villageMargin=3;
   const WILD_RADIUS=150;
   // 最近的村莊；同地區的優先（差 180 格以內都選同地區的）。
-  function townNear(areas,map,at,region){
+  function townNear(areas,map,at,region){var __pi=__P.e(20221);try{
     return Object.keys(areas).filter(k=>k.startsWith('town_')&&(areas[k].sourceMap??areas[k].map)===map&&!areas[k].castleInterior&&!areas[k].instance&&allowed(k))
       .sort((a,b)=>distance(areas[a],at)+(mapRegionOf(a)===region?0:180)-distance(areas[b],at)-(mapRegionOf(b)===region?0:180))[0]||null;
-  }
-  function inDistrict(t,x,y,margin=0){
+  }finally{__P.x(__pi)}}
+  function inDistrict(t,x,y,margin=0){var __pi=__P.e(20222);try{
     const dist=Math.max(Math.abs(x-t.x),Math.abs(y-t.y));
     return dist<=26+margin||dist<=t.extent+margin&&t.npcs.some(([px,py])=>Math.max(Math.abs(x-px),Math.abs(y-py))<=7+margin);
-  }
-  function landingArea(terrain){
+  }finally{__P.x(__pi)}}
+  function landingArea(terrain){var __pi=__P.e(20225);try{
     const places=geography(terrain),key=terrain.key,world=terrain.world;
     const town=places?.towns.find(t=>t.key===key),wild=places?.wilds.find(w=>w.key===key);
     const doors=new Set((gates[terrain.sourceMap??world.map.id]||[]).flatMap(g=>g.cells.map(p=>p.join(','))));
     const occupied=new Set(Object.values(window.GiranTownPlaces?.[key]||{}).map(p=>p.join(',')));
-    function contains(x,y){
+    function contains(x,y){var __pi=__P.e(20223);try{
       if(town&&places.wilds.length)return inDistrict(town,x,y);
       if(!wild)return true;
       if(places.towns.some(t=>inDistrict(t,x,y)))return false;
       const point={x,y},from=distance(point,wild);
       return !places.wilds.some(w=>distance(point,w)<from);
-    }
-    return {contains,open(x,y){
+    }finally{__P.x(__pi)}}
+    return {contains,open(x,y){var __pi=__P.e(20224);try{
       return contains(x,y)&&!doors.has(x+','+y)&&!occupied.has(x+','+y)&&
         !(wild&&places.towns.length&&world.safeZone(x,y));
-    }};
-  }
-  function groundReady(terrain,x,y,margin){
+    }finally{__P.x(__pi)}}};
+  }finally{__P.x(__pi)}}
+  function groundReady(terrain,x,y,margin){var __pi=__P.e(20226);try{
     const d=terrain.world.map.d,lx=x-d.gameX0,ly=y-d.gameY0;
     return terrain.world.viewReady([lx-margin,ly-margin,lx+margin,ly+margin],true);
-  }
-  function safeWilderness(terrain,x,y,margin=0){
+  }finally{__P.x(__pi)}}
+  function safeWilderness(terrain,x,y,margin=0){var __pi=__P.e(20227);try{
     if(terrain.instance)return true;
     const regions=geography(terrain);
     if(!regions?.wilds.length||!regions.towns.length)return true;
@@ -144,14 +144,14 @@ window.GiranGates=(()=>{
       if(terrain.world.safeZone(x+dx,y+dy))return false;
     }
     return true;
-  }
-  function huntingGround(terrain,{x,y}){
+  }finally{__P.x(__pi)}}
+  function huntingGround(terrain,{x,y}){var __pi=__P.e(20228);try{
     return outsideVillage(terrain,x,y);
-  }
+  }finally{__P.x(__pi)}}
   // A doorway or a decoration inside a native safety zone can carry a single normal
   // tile flag. Only a contiguous patch of normal ground can be a village exit or spawn.
   const checkedGround=new WeakMap();
-  function outsideVillage(terrain,x,y){
+  function outsideVillage(terrain,x,y){var __pi=__P.e(20229);try{
     const world=terrain.world;
     let saved=checkedGround.get(terrain);
     if(!saved||saved.world!==world||saved.key!==terrain.key||saved.revision!==world.groundRevision){
@@ -163,17 +163,17 @@ window.GiranGates=(()=>{
       saved.cells.set(cell,safeWilderness(terrain,x,y,villageMargin));
     }
     return saved.cells.get(cell);
-  }
+  }finally{__P.x(__pi)}}
   const nonVillage=new Set(['town_rift','town_pride','town_sherine','town_ivory_tower','town_elder_council','town_flame_audience']);
-  function kentField(key=mapState.current){
+  function kentField(key=mapState.current){var __pi=__P.e(20230);try{
     return !DB.towns[key]&&(mapRegionOf(key)==='kent'||key===SIEGE_CITY.kent.outer||key===SIEGE_CITY.kent.inner);
-  }
+  }finally{__P.x(__pi)}}
   let fixedAreas;
   if(document.documentElement.dataset.playMode==='dimension'){
     fetch('dimension-map/areas.json').then(r=>{if(r.ok)return r.json();})
       .then(areas=>{fixedAreas=areas;}).catch(()=>{});
   }
-  function nearestVillage(){
+  function nearestVillage(){var __pi=__P.e(20231);try{
     const key=mapState.current,scene=key?.startsWith('town_')?window.GiranTown:window.GiranCombat?.field;
     const terrain=scene?.terrain, areas=terrain?.areas||window.GiranTown?.terrain?.areas||(fixedAreas&&kentField(key)?fixedAreas:{});
     const castleKeys=new Set(Object.values(SIEGE_CITY).map(c=>c.castle));
@@ -201,19 +201,19 @@ window.GiranGates=(()=>{
     }
     const region=mapRegionOf(key);
     return regionMapList(region).find(m=>village(m.v))?.v||(!castleKeys.has(player.lastTownVisited)&&village(player.lastTownVisited)?player.lastTownVisited:getHomeTown());
-  }
+  }finally{__P.x(__pi)}}
   const villageCastles = {
     town_giran_kent:'kent', town_giran_windwood:'windwood', town_heine:'heine', town_giran:'giran',
     town_aden:'aden', town_gludio:'orc_fortress', town_witon:'dwarf_castle'
   };
-  function unownedCastleVillage(key){
+  function unownedCastleVillage(key){var __pi=__P.e(20232);try{
     if(!SIEGE_CASTLES.includes(key))return null;
     const city=Object.values(SIEGE_CITY).find(c=>c.castle===key);
     if(!city||ownsCastle(city.key))return null;
     const village=Object.keys(villageCastles).find(k=>villageCastles[k]===city.key);
     return DB.towns[village]?village:getHomeTown();
-  }
-  function homeDestination(savedTown){
+  }finally{__P.x(__pi)}}
+  function homeDestination(savedTown){var __pi=__P.e(20233);try{
     const kent=kentField();
     if(kent&&ownsCastle('kent'))return SIEGE_CITY.kent.castle;
     if(savedTown&&DB.towns[savedTown])return unownedCastleVillage(savedTown)||savedTown;
@@ -221,17 +221,17 @@ window.GiranGates=(()=>{
     if(kent)return village;
     const city=SIEGE_CITY[villageCastles[village]];
     return city&&ownsCastle(city.key)?city.castle:village;
-  }
-  function outside(terrain,from){
+  }finally{__P.x(__pi)}}
+  function outside(terrain,from){var __pi=__P.e(20235);try{
     const areas=geography(terrain);
     if(!areas?.wilds.length)return null;
     const region=mapRegionOf(terrain.key);
-    return areas.wilds.filter(w=>allowed(w.key)).sort((a,b)=>{
+    return areas.wilds.filter(w=>allowed(w.key)).sort((a,b)=>{var __pi=__P.e(20234);try{
       const score=w=>distance(w,from)+(mapRegionOf(w.key)===region?0:180);
       return score(a)-score(b);
-    })[0]||null;
-  }
-  function walkOut(terrain,leader){
+    }finally{__P.x(__pi)}})[0]||null;
+  }finally{__P.x(__pi)}}
+  function walkOut(terrain,leader){var __pi=__P.e(20236);try{
     const origin=terrain.areas?.[terrain.key],wild=origin&&outside(terrain,origin);
     if(!wild||!leader)return null;
     const world=terrain.world,start=leader.step||[leader.x,leader.y];
@@ -252,9 +252,9 @@ window.GiranGates=(()=>{
     choices.sort((a,b)=>Math.hypot(a[0]-wild.x,a[1]-wild.y)+.45*Math.hypot(a[0]-start[0],a[1]-start[1])-
       Math.hypot(b[0]-wild.x,b[1]-wild.y)-.45*Math.hypot(b[0]-start[0],b[1]-start[1]));
     return choices[0]||waypoint;
-  }
-  function sceneHasTalk(){return !!window.GiranTown?.approaching;}
-  function boundary(terrain,leader,old){
+  }finally{__P.x(__pi)}}
+  function sceneHasTalk(){var __pi=__P.e(20237);try{return !!window.GiranTown?.approaching;}finally{__P.x(__pi)}}
+  function boundary(terrain,leader,old){var __pi=__P.e(20238);try{
     const places=geography(terrain),from=terrain.areas?.[terrain.key];
     if(!places?.wilds.length||!from||mapState.current!==terrain.key)return false;
     let dest;
@@ -300,11 +300,11 @@ window.GiranGates=(()=>{
     if(fromTown&&!toTown)GiranRoam.leaveVillage(c.world);
     if(slots){mapState.mobs=slots;GiranRoam.choose(locked||null);renderMobs();}
     return true;
-  }
-  function layer(host,command){
+  }finally{__P.x(__pi)}}
+  function layer(host,command){var __pi=__P.e(20242);try{
     const container=document.createElement('div');container.className='g-field-exits';host.append(container);
     let last='',buttons=[],previous=null;
-    return function draw(terrain,leader,enabled){
+    return function draw(terrain,leader,enabled){var __pi=__P.e(20241);try{
       if(!host.contains(container))host.append(container);
       const originalRoom=terrain.world && GiranBossRooms.room(terrain.key,terrain.world.map?.id);
       if(!enabled||terrain.instance&&!originalRoom||terrain.kind!=='tiles'||!leader||!terrain.camera){previous=null;if(last){container.replaceChildren();last='';buttons=[];}return;}
@@ -318,10 +318,10 @@ window.GiranGates=(()=>{
           button.dataset.mapX=g.x;button.dataset.mapY=g.y;
           const icon=document.createElement('span');icon.textContent='↳';const label=document.createElement('b');label.textContent=g.title.replace(/^[↑↓→←↔]\s*/,'');
           button.append(icon,label);container.append(button);
-          button.onclick=e=>{
+          button.onclick=e=>{var __pi=__P.e(20240);try{
             e.stopPropagation();
             const gap=(x,y)=>Math.min(...g.cells.map(c=>Math.max(Math.abs(c[0]-x),Math.abs(c[1]-y))));
-            const arrive=()=>{if(gap(leader.x,leader.y)<=3)useDoor(g,terrain,leader);};
+            const arrive=()=>{var __pi=__P.e(20239);try{if(gap(leader.x,leader.y)<=3)useDoor(g,terrain,leader);}finally{__P.x(__pi)}};
             if(gap(leader.x,leader.y)<=3){arrive();return;}
             const from=leader.step||[leader.x,leader.y],candidates=[];
             for(const [x,y] of g.cells)for(let dx=-3;dx<=3;dx++)for(let dy=-3;dy<=3;dy++)candidates.push([x+dx,y+dy]);
@@ -332,7 +332,7 @@ window.GiranGates=(()=>{
               const route=terrain.world.findPathNear(...from,...c);
               if(route?.to && gap(...route.to)<=3){command(route.to,arrive);return;}
             }
-          };
+          }finally{__P.x(__pi)}};
           buttons.push([g,button]);
         }
       }
@@ -347,9 +347,9 @@ window.GiranGates=(()=>{
         button.hidden=x<24||y<40||x>terrain.width-24||y>terrain.height-10;
       }
       return buttons.filter(([,b])=>!b.hidden).map(([g])=>g);
-    };
-  }
-  function accessible(key){return checking===key||key===mapState.current||!!player?.giranVisits?.[key];}
-  function known(key){return !!(mapEntryOf(key)||SIEGE_CASTLES.includes(key)||/^pride_f\d+$/.test(key)&&DB.maps[key]);}
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}}
+  function accessible(key){var __pi=__P.e(20243);try{return checking===key||key===mapState.current||!!player?.giranVisits?.[key];}finally{__P.x(__pi)}}
+  function known(key){var __pi=__P.e(20244);try{return !!(mapEntryOf(key)||SIEGE_CASTLES.includes(key)||/^pride_f\d+$/.test(key)&&DB.maps[key]);}finally{__P.x(__pi)}}
   return {destination,takeCrossing,remember,layer,accessible,known,allowed,travel,landingArea,safeWilderness,outsideVillage,huntingGround,walkOut,outside,kentField,nearestVillage,homeDestination,unownedCastleVillage};
-})();
+}finally{__P.x(__pi)}})();

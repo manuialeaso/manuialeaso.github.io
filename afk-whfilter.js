@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-whfilter.js — 倉庫「條件存入」（玩家 2026-10-28：倉庫比照快速廢品，可以依祝福、卡片、卷軸、防具部位等條件存）
  *
  * 倉庫面板的分類列下面多一列「🔎 條件存入」：
@@ -11,39 +11,39 @@
  * 條件記在本機（每台裝置自己的偏好，不進存檔）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6897);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('warehouse')) return;   // 跟倉庫擴充（afk-warehouse／afk-whall）同一個開關
   if (typeof window.renderWarehouseNPC !== 'function' || typeof window.whDepositShown !== 'function') { console.warn('[AFK-whfilter] 找不到倉庫批次存入，略過'); return; }
 
   var KEY = 'afk_whfilter_v1';
   var st = { cat: 'all', bless: false, attr: false, anc: false, en: -1, open: false, affix: null, axOpen: false };
-  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') Object.keys(st).forEach(function (k) { if (sv[k] !== undefined) st[k] = sv[k]; }); } catch (e) {}
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') Object.keys(st).forEach(function (k) {var __pi=__P.e(6876);try{ if (sv[k] !== undefined) st[k] = sv[k]; }finally{__P.x(__pi)}}); } catch (e) {}
   // 2026-10-29：詞條改成完整清單（afk-itemguard 的 AFFIX）；舊的祝福／屬性／遠古三格搬進去
   if (!st.affix || typeof st.affix !== 'object') { st.affix = {}; if (st.bless) st.affix.bless = true; if (st.attr) st.affix.attr = true; if (st.anc) st.affix.anc = true; }
-  var IG = function () { return window.__afkItemGuard || null; };
-  var persist = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  var IG = function () {var __pi=__P.e(6877);try{ return window.__afkItemGuard || null; }finally{__P.x(__pi)}};
+  var persist = function () {var __pi=__P.e(6878);try{ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }finally{__P.x(__pi)}};
 
   var CATS = (typeof EQUIP_CATEGORIES !== 'undefined') ? EQUIP_CATEGORIES : [];
   var GROUP_OF = {}; CATS.forEach(function (c) { GROUP_OF[c.key] = c.group; });
-  var QJ = function () { return window.__afkQuickJunk || null; };
-  var catOf = function (it, d) { try { return equipCatKey(it.id, d); } catch (e) { return ''; } };
-  var isGear = function (d) { return d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc'); };
+  var QJ = function () {var __pi=__P.e(6879);try{ return window.__afkQuickJunk || null; }finally{__P.x(__pi)}};
+  var catOf = function (it, d) {var __pi=__P.e(6880);try{ try { return equipCatKey(it.id, d); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  var isGear = function (d) {var __pi=__P.e(6881);try{ return d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc'); }finally{__P.x(__pi)}};
 
   // 選單內容：[value, 顯示文字, 是否為群組標題]
-  var options = function () {
+  var options = function () {var __pi=__P.e(6885);try{
     var o = [['all', '全部類別']];
-    [['武器', 'g:武器', '武器（全部）'], ['防具', 'g:防具', '防具（全部）'], ['飾品', 'g:飾品', '飾品（全部）']].forEach(function (g) {
+    [['武器', 'g:武器', '武器（全部）'], ['防具', 'g:防具', '防具（全部）'], ['飾品', 'g:飾品', '飾品（全部）']].forEach(function (g) {var __pi=__P.e(6883);try{
       o.push([g[1], g[2]]);
-      CATS.filter(function (c) { return c.group === g[0]; }).forEach(function (c) { o.push(['cat:' + c.key, '　' + g[0] + '・' + c.name]); });
-    });
+      CATS.filter(function (c) { return c.group === g[0]; }).forEach(function (c) {var __pi=__P.e(6882);try{ o.push(['cat:' + c.key, '　' + g[0] + '・' + c.name]); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     var q = QJ();
-    if (q && q.itemCats) { o.push(['item', '道具（全部）']); q.itemCats.forEach(function (c) { o.push(['ic:' + c[0], '　道具・' + c[1]]); }); }
+    if (q && q.itemCats) { o.push(['item', '道具（全部）']); q.itemCats.forEach(function (c) {var __pi=__P.e(6884);try{ o.push(['ic:' + c[0], '　道具・' + c[1]]); }finally{__P.x(__pi)}}); }
     else o.push(['item', '道具（全部）']);
     return o;
-  };
+  }finally{__P.x(__pi)}};
 
-  var match = function (it) {
+  var match = function (it) {var __pi=__P.e(6886);try{
     if (!it) return false;
     var d = DB.items[it.id]; if (!d) return false;
     var c = st.cat;
@@ -66,48 +66,48 @@
     }
     if (st.en >= 0 && (Number(it.en) || 0) < st.en) return false;
     return true;
-  };
-  var depositable = function () {
+  }finally{__P.x(__pi)}};
+  var depositable = function () {var __pi=__P.e(6888);try{
     var noStore = (typeof WH_NO_STORE !== 'undefined') ? WH_NO_STORE : [];
     var ig = IG();
-    return (player.inv || []).filter(function (it) { return it && !it.lock && noStore.indexOf(it.id) < 0 && !(ig && ig.blocked(it, 'store')) && match(it); });
-  };
+    return (player.inv || []).filter(function (it) {var __pi=__P.e(6887);try{ return it && !it.lock && noStore.indexOf(it.id) < 0 && !(ig && ig.blocked(it, 'store')) && match(it); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
-  var redraw = function () { try { window.renderWarehouseNPC(document.getElementById('interaction-content')); } catch (e) {} };
-  window.whFilterSet = function (k, v) {
+  var redraw = function () {var __pi=__P.e(6889);try{ try { window.renderWarehouseNPC(document.getElementById('interaction-content')); } catch (e) {} }finally{__P.x(__pi)}};
+  window.whFilterSet = function (k, v) {var __pi=__P.e(6890);try{
     if (k === 'cat') st.cat = String(v); else if (k === 'en') st.en = Number(v); else if (k === 'open') st.open = !!v; else if (k === 'axOpen') st.axOpen = !!v; else if (k.indexOf('ax:') === 0) { if (v) st.affix[k.slice(3)] = true; else delete st.affix[k.slice(3)]; } else st[k] = !!v;
     persist(); if (k !== 'open' && k !== 'axOpen') redraw();
-  };
+  }finally{__P.x(__pi)}};
   window.whFilterDeposit = function () { window.whDepositShown(match); };
 
-  var rowHTML = function () {
+  var rowHTML = function () {var __pi=__P.e(6895);try{
     var n = depositable().length;
     var sel = 'class="bg-slate-900 border border-slate-600 text-white rounded py-1 px-2 text-sm"';
     var en = '<option value="-1"' + (st.en < 0 ? ' selected' : '') + '>強化不限</option>';
     for (var k = 1; k <= 15; k++) en += '<option value="' + k + '"' + (st.en === k ? ' selected' : '') + '>+' + k + ' 以上</option>';
-    var cb = function (key, label, color) { return '<label class="flex items-center gap-1 whitespace-nowrap"><input type="checkbox"' + (st[key] ? ' checked' : '') + ' onchange="whFilterSet(\'' + key + '\',this.checked)"><span' + (color ? ' style="color:' + color + '"' : '') + '>' + label + '</span></label>'; };
+    var cb = function (key, label, color) {var __pi=__P.e(6891);try{ return '<label class="flex items-center gap-1 whitespace-nowrap"><input type="checkbox"' + (st[key] ? ' checked' : '') + ' onchange="whFilterSet(\'' + key + '\',this.checked)"><span' + (color ? ' style="color:' + color + '"' : '') + '>' + label + '</span></label>'; }finally{__P.x(__pi)}};
     var AX = IG() ? IG().AFFIX : [['bless', '祝福的（含昇華／至高）', '#fcd34d'], ['attr', '有屬性', '#7dd3fc'], ['anc', '遠古系詞綴', '#c4b5fd']];
     var axOn = AX.filter(function (a) { return st.affix[a[0]]; });
-    var axHTML = function () {
+    var axHTML = function () {var __pi=__P.e(6893);try{
       return '<details class="relative"' + (st.axOpen ? ' open' : '') + ' ontoggle="whFilterSet(\'axOpen\',this.open)"><summary class="cursor-pointer select-none bg-slate-900 border border-slate-600 rounded px-2 py-1 whitespace-nowrap">詞條：' + (axOn.length ? axOn.map(function (a) { return a[1]; }).join('、') : '不限') + ' ▾</summary>'
         + '<div class="mt-1 p-2 bg-slate-900 border border-cyan-800 rounded grid gap-1" style="grid-template-columns:repeat(2,minmax(0,max-content));column-gap:14px">'
-        + AX.map(function (a) { return '<label class="flex items-center gap-1 whitespace-nowrap"><input type="checkbox"' + (st.affix[a[0]] ? ' checked' : '') + ' onchange="whFilterSet(\'ax:' + a[0] + '\',this.checked)"><span style="color:' + a[2] + '">' + a[1] + '</span></label>'; }).join('')
+        + AX.map(function (a) {var __pi=__P.e(6892);try{ return '<label class="flex items-center gap-1 whitespace-nowrap"><input type="checkbox"' + (st.affix[a[0]] ? ' checked' : '') + ' onchange="whFilterSet(\'ax:' + a[0] + '\',this.checked)"><span style="color:' + a[2] + '">' + a[1] + '</span></label>'; }finally{__P.x(__pi)}}).join('')
         + '<div class="text-slate-400" style="grid-column:1/-1;white-space:normal">勾了幾個就要全部都有才存</div></div></details>'
         + (window.openItemGuard ? '<button type="button" onclick="openItemGuard()" class="btn px-2 text-xs h-8" style="background:#1e293b;color:#fcd34d;border-color:#b45309" title="設定哪些詞條的物品不能存倉庫">🛡 物品保護</button>' : '');
-    };
+    }finally{__P.x(__pi)}};
     return '<details id="afk-whfilter"' + (st.open ? ' open' : '') + ' ontoggle="whFilterSet(\'open\',this.open)" class="bg-slate-800/60 border border-cyan-900 rounded p-2 text-sm">'
       + '<summary class="cursor-pointer select-none text-cyan-300 font-bold">🔎 條件存入（比照快速廢品：依類別、部位、詞條、強化值挑選）</summary>'
       + '<div class="flex items-center gap-2 flex-wrap mt-2">'
-      + '<select ' + sel + ' onchange="whFilterSet(\'cat\',this.value)">' + options().map(function (o) { return '<option value="' + o[0] + '"' + (st.cat === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'
+      + '<select ' + sel + ' onchange="whFilterSet(\'cat\',this.value)">' + options().map(function (o) {var __pi=__P.e(6894);try{ return '<option value="' + o[0] + '"' + (st.cat === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }finally{__P.x(__pi)}}).join('') + '</select>'
       + '<select ' + sel + ' onchange="whFilterSet(\'en\',this.value)">' + en + '</select>'
       + axHTML()
       + '<button type="button" onclick="whFilterDeposit()" class="btn px-4 text-sm font-bold h-8 inline-flex items-center justify-center ms-auto"' + (n ? '' : ' disabled')
       + ' style="background:linear-gradient(135deg,#0c4a5e,#0e7490);color:#a5f3fc;border-color:#0891b2" title="整疊存入；鎖定、不可存入的物品不會存">存入符合的 ' + n + ' 件</button>'
       + '</div><div class="text-xs text-slate-400 mt-1">勾選的條件要全部符合才會存；鎖定、不可存入、🛡 物品保護設定成不能存的物品不會存。與上面的「物品分類」無關。</div></details>';
-  };
+  }finally{__P.x(__pi)}};
 
   var oRender = window.renderWarehouseNPC;
-  window.renderWarehouseNPC = function () {
+  window.renderWarehouseNPC = function () {var __pi=__P.e(6896);try{
     // 條件存入列是重繪完才補插在清單上方的：插進去以前裡面的捲動位置已經被恢復過一次，插完內容整個往下推 → 畫面先跳一下、下一幀才被拉回來（電腦版取物時列表彈跳，玩家 2026-11-05）。
     //   這裡記住重繪前的捲動位置，插完再同步恢復一次，同一幀內就定位。
     var c0 = document.getElementById('warehouse-window-content'), s0 = c0 ? c0.scrollTop : 0;
@@ -123,7 +123,7 @@
     } catch (e) { console.warn('[AFK-whfilter] ui', e); }
     try { var c1 = document.getElementById('warehouse-window-content'); if (c1 && s0 > 0 && c1.scrollTop !== s0) c1.scrollTop = s0; } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   window.__afkWhFilter = { match: match, state: st, depositable: depositable };
   console.log('[AFK-whfilter] 已啟用：倉庫條件存入');
-})();
+}finally{__P.x(__pi)}})();

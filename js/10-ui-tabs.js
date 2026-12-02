@@ -1,21 +1,21 @@
-let _tabForcePending = false, _tabPointerDown = false, _tabWheelActive = false, _tabWheelTimer = null, _tabRebuildPending = false, _tabThrottleTimer = null;
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());let _tabForcePending = false, _tabPointerDown = false, _tabWheelActive = false, _tabWheelTimer = null, _tabRebuildPending = false, _tabThrottleTimer = null;
 const TAB_REBUILD_THROTTLE_MS = 250;
 const TAB_WHEEL_IDLE_MS = 180;
 const CLASSIC_GRID_COLUMNS = 4;
 const CLASSIC_GRID_ROWS = 6;
 const CLASSIC_PAGE_CELLS = CLASSIC_GRID_COLUMNS * CLASSIC_GRID_ROWS;
 // 🗑️ v3.5.83 移除 plainInventoryItemName()：零引用，且與實際使用中的 _autoSellPlainItemName 功能重複。
-function _initTabGuard() {
+function _initTabGuard() {var __pi=__P.e(1284);try{
     let panel = document.getElementById('tab-content-panel');
     if (!panel || panel._tabGuardInit) return;
     panel._tabGuardInit = true;
     panel.addEventListener('pointerdown', function(){ _tabPointerDown = true; });
     // 狩獵掉落、箭矢消耗會要求重建背包。滾輪操作期間若直接替換 DOM，
     // 瀏覽器會中斷慣性捲動，物品越多時越容易看起來像整頁卡住。
-    panel.addEventListener('wheel', function(){
+    panel.addEventListener('wheel', function(){var __pi=__P.e(1280);try{
         _tabWheelActive = true;
         if (_tabWheelTimer) clearTimeout(_tabWheelTimer);
-        _tabWheelTimer = setTimeout(function(){
+        _tabWheelTimer = setTimeout(function(){var __pi=__P.e(1279);try{
             _tabWheelTimer = null;
             _tabWheelActive = false;
             if (_tabRebuildPending) {
@@ -23,59 +23,59 @@ function _initTabGuard() {
                 var f = _tabForcePending; _tabForcePending = false;
                 renderTabs(f);
             }
-        }, TAB_WHEEL_IDLE_MS);
-    }, { passive:true, capture:true });
+        }finally{__P.x(__pi)}}, TAB_WHEEL_IDLE_MS);
+    }finally{__P.x(__pi)}}, { passive:true, capture:true });
     // 🩹 11-16（Ping）：手機用手指滑（含放手後的慣性滑動）不會有 wheel 事件，而且一開始滑就送 pointercancel，
     //    原本會在滑到一半時重建分頁（掉寶、喝水都會觸發）→ 慣性中斷、捲動位置被拉回。
     //    改成：分頁裡任何捲動都跟滾輪一樣，停下 250ms 後才補重建。（scroll 不會冒泡，所以在 document 用 capture 聽）
-    document.addEventListener('scroll', function(ev){
+    document.addEventListener('scroll', function(ev){var __pi=__P.e(1282);try{
         var t = ev.target;
         if (!t || t === document || !t.closest || !t.closest('#tab-content-panel,[id^="tab-"],#game-screen')) return;   // 手機版背包等頁面是整個 #game-screen 在捲
         _tabWheelActive = true;
         if (_tabWheelTimer) clearTimeout(_tabWheelTimer);
-        _tabWheelTimer = setTimeout(function(){
+        _tabWheelTimer = setTimeout(function(){var __pi=__P.e(1281);try{
             _tabWheelTimer = null;
             _tabWheelActive = false;
             if (_tabRebuildPending) { _tabRebuildPending = false; var f = _tabForcePending; _tabForcePending = false; renderTabs(f); }
-        }, 250);
-    }, { passive:true, capture:true });
-    let _release = function(){ if (!_tabPointerDown) return; _tabPointerDown = false; if (_tabRebuildPending && !_tabWheelActive) { _tabRebuildPending = false; var f = _tabForcePending; _tabForcePending = false; setTimeout(function(){ renderTabs(f); }, 0); } };   // 放開後(讓 click 先觸發)再補一次重建
+        }finally{__P.x(__pi)}}, 250);
+    }finally{__P.x(__pi)}}, { passive:true, capture:true });
+    let _release = function(){var __pi=__P.e(1283);try{ if (!_tabPointerDown) return; _tabPointerDown = false; if (_tabRebuildPending && !_tabWheelActive) { _tabRebuildPending = false; var f = _tabForcePending; _tabForcePending = false; setTimeout(function(){ renderTabs(f); }, 0); } }finally{__P.x(__pi)}};   // 放開後(讓 click 先觸發)再補一次重建
     document.addEventListener('pointerup', _release);
     document.addEventListener('pointercancel', _release);
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🎨 v3.0.55 1.8 原版風格技能魔法視窗（移植參考版 idle-lineage-class）=====
 //   底圖 assets/ui/技能欄位.webp（193×282，4 欄 × 6 排）＋左側階級指示 assets/ui/skill-level/539..548.webp。
 //   模式：一般（reqM 通用魔法·1~10 階 tier strip 導覽）／職業（各職 req 欄位技能）／裝備（頭盔授予）。
 //   底部 S.power=玩家魔法傷害(player.d.magicDmg)、M.resist=玩家魔防(player.d.mr) 填入黑框。⚠️格 class 帶 tip-host 讓 Fable5 data-tip-skill tooltip 生效。
 let classicSkillBookState = { mode: 'general', tier: 1, page: 0 };
-function refreshClassicSkillBookOnly() {
+function refreshClassicSkillBookOnly() {var __pi=__P.e(1285);try{
     let div = document.getElementById('tab-skill');
     if (div) renderClassicSkillBook(div);
     if (typeof updateSummonLock === 'function') updateSummonLock();
-}
-function classicSkillChooseTier(tier) {
+}finally{__P.x(__pi)}}
+function classicSkillChooseTier(tier) {var __pi=__P.e(1286);try{
     classicSkillBookState.mode = 'general';
     classicSkillBookState.tier = Math.max(1, Math.min(10, parseInt(tier, 10) || 1));
     const keepFocus=document.activeElement?.hasAttribute('data-skill-tier');
     refreshClassicSkillBookOnly();
     if (keepFocus) document.querySelector('#tab-skill [data-skill-tier][aria-pressed="true"]')?.focus({preventScroll:true});
-}
-function classicSkillScrollRows(direction) {
+}finally{__P.x(__pi)}}
+function classicSkillScrollRows(direction) {var __pi=__P.e(1287);try{
     let view = document.querySelector('#tab-skill .classic-skill-grid-scroll');
     if (!view) return;
     view.scrollBy({ top:(direction < 0 ? -1 : 1) * (view.clientHeight / CLASSIC_GRID_ROWS), behavior:'smooth' });
-}
-function classicSkillChooseMode(mode) {
+}finally{__P.x(__pi)}}
+function classicSkillChooseMode(mode) {var __pi=__P.e(1288);try{
     classicSkillBookState.mode = mode;
     classicSkillBookState.page = 0;
     if (mode === 'general') classicSkillChooseTier(classicSkillBookState.tier);
     else refreshClassicSkillBookOnly();
-}
-function classicSkillClassLabel() {
+}finally{__P.x(__pi)}}
+function classicSkillClassLabel() {var __pi=__P.e(1289);try{
     return ({ knight:'騎士技術', mage:'法師魔法', elf:'精靈魔法', dark:'黑妖魔法', illusion:'幻術魔法', dragon:'龍騎魔法', warrior:'戰士技能', royal:'王族魔法' })[player.cls] || '職業技能';
-}
-function classicSkillIsClassSkill(sk) {
+}finally{__P.x(__pi)}}
+function classicSkillIsClassSkill(sk) {var __pi=__P.e(1290);try{
     if (!sk || sk.procOnly) return false;
     if (player.cls === 'knight') return sk.reqK !== undefined && sk.reqM === undefined;
     if (player.cls === 'elf') return sk.reqE !== undefined && sk.reqM === undefined;
@@ -85,13 +85,13 @@ function classicSkillIsClassSkill(sk) {
     if (player.cls === 'warrior') return sk.reqW !== undefined;
     if (player.cls === 'royal') return sk.reqRoy !== undefined;
     return false;
-}
-function renderClassicSkillBook(sDiv) {
+}finally{__P.x(__pi)}}
+function renderClassicSkillBook(sDiv) {var __pi=__P.e(1293);try{
     if (!sDiv || typeof player === 'undefined' || !player) return;
     let stateBook = classicSkillBookState;
     let inherited = new Set(window.LineageClassUI?.inheritedSpells(player) || []);
     let allIds = Object.keys(DB.skills).filter(id => !inherited.has(id) && DB.skills[id] && !DB.skills[id].procOnly && id.indexOf('sk_helm_') !== 0);
-    let accessibleGeneral = allIds.filter(id => { let sk = DB.skills[id]; return sk.reqM !== undefined && skillReqLv(sk, id) !== undefined; });
+    let accessibleGeneral = allIds.filter(id => {var __pi=__P.e(1291);try{ let sk = DB.skills[id]; return sk.reqM !== undefined && skillReqLv(sk, id) !== undefined; }finally{__P.x(__pi)}});
     let classSkills = allIds.filter(id => classicSkillIsClassSkill(DB.skills[id]));
     let granted = [...new Set(player.grantedSkills || [])].filter(id => DB.skills[id] && !inherited.has(id));
     classSkills = classSkills.filter(id => !granted.includes(id));
@@ -111,7 +111,7 @@ function renderClassicSkillBook(sDiv) {
             .map(id => ({ id, tier: stateBook.tier }));
     }
     while (list.length < CLASSIC_PAGE_CELLS) list.push({ id:null, tier:null });
-    let cells = list.map(entry => {
+    let cells = list.map(entry => {var __pi=__P.e(1292);try{
         let id = entry.id;
         if (!id) return '<div class="classic-skill-cell classic-skill-empty"></div>';
         let sk = DB.skills[id];
@@ -127,7 +127,7 @@ function renderClassicSkillBook(sDiv) {
         let tierAttr = entry.tier ? ' data-tier="' + entry.tier + '"' : '';
         if (learned && usable && sk.type === 'manual') return '<button class="classic-skill-cell tip-host' + dim + '"' + tierAttr + ' data-tip-skill="' + id + '" title="' + sk.n + '" onclick="manualCast(\'' + id + '\')">' + img + '</button>';
         return '<div class="classic-skill-cell tip-host' + dim + '"' + tierAttr + ' data-tip-skill="' + id + '" title="' + sk.n + '">' + img + (!learned ? '<span class="classic-skill-lock">◆</span>' : '') + '</div>';
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
 
     let tierButtons = '';
     if (stateBook.mode === 'general' && tiers.length > 1) {
@@ -151,26 +151,26 @@ function renderClassicSkillBook(sDiv) {
         + '<div class="classic-skill-stat classic-skill-stat-mr">' + _mrv + '</div>'
         + '</div>';
     window.LineageClassUI?.tabSkills();
-}
-function renderTabs(force, visibleScope) {
+}finally{__P.x(__pi)}}
+function renderTabs(force, visibleScope) {var __pi=__P.e(1305);try{
     if(state.ff || (typeof catchupActive === 'function' && catchupActive())) return; // 補跑全部完成前不刷新畫面
     // 🚀 使用者正按住分頁面板(點擊中)：延後非強制重建到放開後，避免按鈕被重繪掉而點擊失效
     if(!force && (_tabPointerDown || _tabWheelActive)) { _tabRebuildPending = true; return; }
     // 🩹 11-16（Ping）：正在捲動（滾輪或手指慣性滑動）時，連「強制重建」也延到停下來再做（背包自動整理每 10 秒一次 renderTabs(true)，會把滑到一半的清單拉回去）
     if(force && _tabWheelActive) { _tabRebuildPending = true; _tabForcePending = true; return; }
     // 🚀 戰鬥 tick 內的高頻變動(扣箭/耗肉)：合併成一次重建(節流 250ms)，降低狩獵卡頓；使用者操作(非 tick)維持即時回饋
-    if(!force && state.inTick) { if(!_tabThrottleTimer) _tabThrottleTimer = setTimeout(function(){ _tabThrottleTimer = null; renderTabs(); }, TAB_REBUILD_THROTTLE_MS); return; }
+    if(!force && state.inTick) { if(!_tabThrottleTimer) _tabThrottleTimer = setTimeout(function(){var __pi=__P.e(1294);try{ _tabThrottleTimer = null; renderTabs(); }finally{__P.x(__pi)}}, TAB_REBUILD_THROTTLE_MS); return; }
     if(_tabThrottleTimer) { clearTimeout(_tabThrottleTimer); _tabThrottleTimer = null; }
     // ===== 內容簽章：背包/裝備/技能等實際內容沒變時直接跳過重建 =====
     // 避免戰鬥中(掉寶、射箭扣箭、夥伴耗肉等)頻繁重繪，導致游標所在欄位閃動、捲動跳回頂端、以及 mousedown/mouseup 落在不同元素造成點擊失效。
-    let _sig = (function(){
+    let _sig = (function(){var __pi=__P.e(1296);try{
         let inv = player.inv.map(i => itemSig(i) + '.' + (i.cnt||1) + '.' + (i.lock?1:0) + '.' + (i.junk?1:0)).join(';');   // 🔧 架構#3：改用統一簽章（修正先前祝福/詛咒同被壓成 1 的重繪遺漏）
-        let eq = Object.keys(player.eq).map(k => { let e = player.eq[k]; return e ? `${k}:${itemSig(e)}.${e.cnt||0}` : k+':'; }).join(',');   // 🔧 補上先前缺漏的 attr / anc
+        let eq = Object.keys(player.eq).map(k => {var __pi=__P.e(1295);try{ let e = player.eq[k]; return e ? `${k}:${itemSig(e)}.${e.cnt||0}` : k+':'; }finally{__P.x(__pi)}}).join(',');   // 🔧 補上先前缺漏的 attr / anc
         let dd = player.d;
         // 🩹 v3.5.87 簽章補實際繪出的衍生值·防 buff 到期顯示卡舊：裝備分頁標頭的負重(weightPct/loadTier)與經典技能視窗的魔法傷害/MR(magicDmg/mr)
         //    —— 五維總和不變時（如負重強化 buff、龍族覺醒 mr×1.15 到期）這些畫面值仍會變，須納入簽章才會觸發重繪
         return `${inv}#${eq}#${(player.skills||[]).join(',')}#${(player.grantedSkills||[]).join(',')}#${player.cls}#${player.lv}#${player.elfEle||''}#${player.mastery||''}#${dd.str+dd.dex+dd.con+dd.int+dd.wis}#${dd.weightPct||0}.${dd.loadTier||0}.${Math.round(dd.magicDmg||0)}.${Math.round(dd.mr||0)}`;
-    })();
+    }finally{__P.x(__pi)}})();
     if(!force && _sig === renderTabs._sig) return;
     renderTabs._sig = _sig;
     if (visibleScope === 'skill') {
@@ -185,7 +185,7 @@ function renderTabs(force, visibleScope) {
     }
     // 真的要重建時，先記住各分頁的捲動位置，重建後還原（避免跳回頂端）
     let _scroll = {};
-    ['tab-items','tab-weapons','tab-armors','tab-equip','tab-skill'].forEach(id => { let el = document.getElementById(id); if(el) { let sc=el.querySelector('.classic-inventory-viewport,.classic-skill-grid-scroll'); _scroll[id] = sc ? sc.scrollTop : el.scrollTop; } });   // 🎨 v3.0.40 1.8皮膚：捲動位置存在內層 viewport（技能頁為 .classic-skill-grid-scroll）
+    ['tab-items','tab-weapons','tab-armors','tab-equip','tab-skill'].forEach(id => {var __pi=__P.e(1297);try{ let el = document.getElementById(id); if(el) { let sc=el.querySelector('.classic-inventory-viewport,.classic-skill-grid-scroll'); _scroll[id] = sc ? sc.scrollTop : el.scrollTop; } }finally{__P.x(__pi)}});   // 🎨 v3.0.40 1.8皮膚：捲動位置存在內層 viewport（技能頁為 .classic-skill-grid-scroll）
 
     let eDiv = document.getElementById('tab-equip');
     if (!visibleScope || visibleScope === 'equip') {
@@ -225,7 +225,7 @@ function renderTabs(force, visibleScope) {
     if(setCheck['bluepirate'] >= 4) activeSets.push('bluepirate');   // 🏴‍☠️ 藍海賊套裝：4 件齊→欄位底色亮起
     if(setCheck['priest'] >= 5) activeSets.push('priest');   // 🏺 v3.7.52 司祭苦行套裝：5 件齊→欄位底色亮起
 
-    slots.forEach(s => {
+    slots.forEach(s => {var __pi=__P.e(1299);try{
         if (s.filler) {   // 🦴 v3.1.75 填充格：與 decorateClassicInventoryTab 尾端補的空格同款（無邊框互動·非 .list-item）
             let f = document.createElement('div');
             f.className = 'classic-grid-empty'; f.setAttribute('aria-hidden', 'true');
@@ -268,7 +268,7 @@ function renderTabs(force, visibleScope) {
             if (eq.lock) el.classList.add('classic-item-locked');
             el.innerHTML = `<div class="classic-icon-box">${imgHtml}${_equippedBadge}${_cornerValue}</div><div class="classic-name-box"><span class="classic-slot-name">${s.n}</span><span class="${getItemColor(eq)} font-bold">${getItemFullName(eq)}</span></div>${eq.lock ? '<span class="classic-item-lock-badge" aria-hidden="true">🔒</span>' : ''}`;
             el.setAttribute('aria-label',s.n+'・'+d.n);el.setAttribute('role','button');el.tabIndex=0;
-            el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
+            el.onkeydown=e=>{var __pi=__P.e(1298);try{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}}finally{__P.x(__pi)}};
             el.onclick = () => openModal(eq, true, s.k);
         } else {
             let _rlv = (s.k === 'ring3') ? 76 : (s.k === 'ring4') ? 81 : (s.k === 'ear2') ? 59 : 0;   // 🔧 第3/4戒指欄、第2耳環欄等級需求
@@ -277,7 +277,7 @@ function renderTabs(force, visibleScope) {
             el.innerHTML = `<div class="classic-icon-box"></div><div class="classic-name-box"><span class="classic-slot-name">${s.n}</span><span class="${_locked ? 'text-red-400' : 'text-slate-500'}">${_locked ? '需 Lv' + _rlv : '- 空 -'}</span></div>`;
         }
         eDiv.appendChild(el);
-    });
+    }finally{__P.x(__pi)}});
     
     }
     // 只重建目前分頁，其餘內容與捲動位置留到切回時更新。
@@ -286,11 +286,11 @@ function renderTabs(force, visibleScope) {
     let iDiv = document.getElementById('tab-items');
 
     // ⚡🗑️ 快速操作頭部：武器/防具分頁＝[快速強化][快速廢品]；道具分頁＝[快速廢品]
-    [[wDiv,'weapons','wpn'],[aDiv,'armors','arm'],[iDiv,'items','item']].forEach(([div,tab,type])=>{
+    [[wDiv,'weapons','wpn'],[aDiv,'armors','arm'],[iDiv,'items','item']].forEach(([div,tab,type])=>{var __pi=__P.e(1300);try{
         if (!visibleScope || visibleScope === tab) { div.innerHTML='';div.appendChild(buildQuickHeader(type)); }
-    });
+    }finally{__P.x(__pi)}});
 
-player.inv.forEach(i => {
+player.inv.forEach(i => {var __pi=__P.e(1303);try{
     if(!DB.items[i.id]) return;
     let d = DB.items[i.id];
 
@@ -365,12 +365,12 @@ player.inv.forEach(i => {
         const _dblAct = (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') ? 'equip'
             : ((i.id !== 'candle' && (d.type === 'pot' || d.type === 'skillbk' || d.type === 'scroll' || ((d.type === 'misc' || d.type === 'etc') && d.eff && !d.noUse))) ? 'use' : null); /* 🔌 加掛版補丁:etc 雙擊使用 */
         if (_dblAct) {
-            el.onclick = () => { clearTimeout(window._invClickTimer); window._invClickTimer = setTimeout(() => openModal(i, false), 230); };
-            el.ondblclick = (ev) => {
+            el.onclick = () => {var __pi=__P.e(1301);try{ clearTimeout(window._invClickTimer); window._invClickTimer = setTimeout(() => openModal(i, false), 230); }finally{__P.x(__pi)}};
+            el.ondblclick = (ev) => {var __pi=__P.e(1302);try{
                 clearTimeout(window._invClickTimer);
                 ev.preventDefault(); ev.stopPropagation();
                 if (_dblAct === 'equip') equipItem(i); else useItem(i.uid);
-            };
+            }finally{__P.x(__pi)}};
         } else {
             // 保留點擊開啟 Modal 功能 (所有項目皆可點擊)
             el.onclick = () => openModal(i, false);
@@ -385,7 +385,7 @@ player.inv.forEach(i => {
     } else {
         iDiv.appendChild(el); 
     }
-});
+}finally{__P.x(__pi)}});
     // 🎨 v3.0.40 1.8 物品介面：保留原清單事件與功能，只把內容搬入八格皮膚的可捲動區。
     [eDiv,wDiv,aDiv,iDiv].filter(div=>!visibleScope||div.id==='tab-'+visibleScope).forEach(decorateClassicInventoryTab);
 
@@ -395,25 +395,25 @@ player.inv.forEach(i => {
     // 效能模組會在切回技能頁時補建；其他頁的掉落／背包更新不用重建整本技能。
     if (!visibleScope || visibleScope === 'skill') renderClassicSkillBook(sDiv);
     // 還原各分頁捲動位置
-    ['tab-items','tab-weapons','tab-armors','tab-equip','tab-skill'].forEach(id => { let el = document.getElementById(id); if(el && _scroll[id] != null) { let sc=el.querySelector('.classic-inventory-viewport,.classic-skill-grid-scroll'); if(sc)sc.scrollTop=_scroll[id]; else el.scrollTop=_scroll[id]; } });   // 🎨 v3.0.40 1.8皮膚：捲動位置還原到內層 viewport（技能頁為 .classic-skill-grid-scroll）
+    ['tab-items','tab-weapons','tab-armors','tab-equip','tab-skill'].forEach(id => {var __pi=__P.e(1304);try{ let el = document.getElementById(id); if(el && _scroll[id] != null) { let sc=el.querySelector('.classic-inventory-viewport,.classic-skill-grid-scroll'); if(sc)sc.scrollTop=_scroll[id]; else el.scrollTop=_scroll[id]; } }finally{__P.x(__pi)}});   // 🎨 v3.0.40 1.8皮膚：捲動位置還原到內層 viewport（技能頁為 .classic-skill-grid-scroll）
     updateSummonLock();
     if ((!visibleScope || visibleScope === 'equip') && typeof refreshEquipmentWindow === 'function') refreshEquipmentWindow();
-}
+}finally{__P.x(__pi)}}
 
 // 🎨 v3.0.40 1.8 風格道具欄皮膚（移植自參考版）：把分頁內容搬進「八格框底圖」的可捲動 viewport，
 //    工具列（負重/快速強化/快速廢品 sticky 列）保留在 viewport 外恆顯。列事件（點擊/雙擊）掛在 .list-item 上不受影響。
 // 🔧 v3.0.92 背包排序選單(↕)開啟狀態持久化：原本 .open class 只掛在每次 renderTabs 重建的 DOM 上→掛機掉物(gainItem→renderTabs)＋自動販賣(每10秒 renderTabs(true))不斷重建此選單、一直把它關掉，導致無法點選分類。改存模組旗標·重建時復原·點選排序或點選單外關閉。
 let _invSortMenuOpen = false;
 if (typeof document !== 'undefined' && document.addEventListener && !document._invSortOutsideBound) {
-    document.addEventListener('click', function(ev){
+    document.addEventListener('click', function(ev){var __pi=__P.e(1306);try{
         if (!_invSortMenuOpen) return;
         if (ev.target && ev.target.closest && ev.target.closest('.classic-sort-wrap')) return;   // 點在 ↕ 鈕或選單本體內→不關
         _invSortMenuOpen = false;
         try { document.querySelectorAll('.classic-sort-menu.open').forEach(function(m){ m.classList.remove('open'); }); } catch(e){}
-    });
+    }finally{__P.x(__pi)}});
     document._invSortOutsideBound = true;
 }
-function decorateClassicInventoryTab(div){
+function decorateClassicInventoryTab(div){var __pi=__P.e(1309);try{
     if(!div)return;
     div.classList.add('classic-inventory-tab');
     let shell=document.createElement('div');
@@ -444,26 +444,26 @@ function decorateClassicInventoryTab(div){
     if(_invSortMenuOpen)sortMenu.classList.add('open');   // 🔧 v3.0.92 重繪時依持久旗標復原開啟（掛機掉物/自動販賣不再關閉）
     let mode=inventorySortMode();
     sortMenu.innerHTML=`<button type="button" data-sort="category" class="${mode==='category'?'active':''}">分類整理</button><button type="button" data-sort="quality" class="${mode==='quality'?'active':''}">品質整理</button><button type="button" data-sort="name" class="${mode==='name'?'active':''}">名稱整理</button><label><input type="checkbox" ${player.inventoryAutoSort===false?'':'checked'}> 取得物品時自動整理</label>`;
-    sortBtn.onclick=(ev)=>{ev.stopPropagation();_invSortMenuOpen=!_invSortMenuOpen;sortMenu.classList.toggle('open',_invSortMenuOpen);};
-    sortMenu.querySelectorAll('[data-sort]').forEach(b=>b.onclick=(ev)=>{ev.stopPropagation();_invSortMenuOpen=false;setInventorySortMode(b.dataset.sort);});
+    sortBtn.onclick=(ev)=>{var __pi=__P.e(1307);try{ev.stopPropagation();_invSortMenuOpen=!_invSortMenuOpen;sortMenu.classList.toggle('open',_invSortMenuOpen);}finally{__P.x(__pi)}};
+    sortMenu.querySelectorAll('[data-sort]').forEach(b=>b.onclick=(ev)=>{var __pi=__P.e(1308);try{ev.stopPropagation();_invSortMenuOpen=false;setInventorySortMode(b.dataset.sort);}finally{__P.x(__pi)}});
     let auto=sortMenu.querySelector('input');if(auto)auto.onchange=()=>toggleInventoryAutoSort(auto.checked);
     sortWrap.appendChild(sortBtn);sortWrap.appendChild(sortMenu);
     shell.appendChild(viewport); shell.appendChild(up); shell.appendChild(down); shell.appendChild(sortWrap);
     let quick=Array.from(div.children).find(x=>x.classList.contains('sticky'));
     if(quick)quick.classList.add('classic-list-toolbar');
     div.appendChild(shell);
-}
+}finally{__P.x(__pi)}}
 
 // ===== 召喚類技能互斥：迷魅 / 召喚 / 造屍 / 召喚屬性精靈 / 召喚強力屬性精靈 同時只能開啟一個 =====
 const SUMMON_BUFF_IDS = ['sk_zombie', 'sk_summon', 'sk_elf_summon', 'sk_elf_summon2'];
-function summonBuffChecked() {
+function summonBuffChecked() {var __pi=__P.e(1310);try{
     for (let id of SUMMON_BUFF_IDS) { let c = document.getElementById('auto-sk-' + id); if (c && c.checked) return id; }
     return null;
-}
-function updateSummonLock() {
+}finally{__P.x(__pi)}}
+function updateSummonLock() {var __pi=__P.e(1312);try{
     let checkedBuff = summonBuffChecked();
     // 4 個召喚增益勾選框：已勾選一個→其餘三個鎖定（迷魅可與召喚並存，不互鎖）
-    SUMMON_BUFF_IDS.forEach(id => {
+    SUMMON_BUFF_IDS.forEach(id => {var __pi=__P.e(1311);try{
         let c = document.getElementById('auto-sk-' + id);
         if (!c) return;
         let unavail = c.dataset.unavail === '1';
@@ -471,7 +471,7 @@ function updateSummonLock() {
         c.disabled = unavail || lock;
         let lbl = c.closest('label');
         if (lbl) lbl.classList.toggle('opacity-50', unavail || lock);
-    });
+    }finally{__P.x(__pi)}});
     // 迷魅按鈕：不再被召喚鎖定（可並存），僅受自身等級/條件限制
     let charmBtn = document.getElementById('manual-btn-sk_charm');
     if (charmBtn) {
@@ -480,12 +480,12 @@ function updateSummonLock() {
         charmBtn.classList.toggle('opacity-50', unavail);
         charmBtn.classList.toggle('cursor-not-allowed', unavail);
     }
-}
-function onSummonToggle(sid) {
+}finally{__P.x(__pi)}}
+function onSummonToggle(sid) {var __pi=__P.e(1314);try{
     let c = document.getElementById('auto-sk-' + sid);
     if (c && c.checked) {
         // 4 召喚互斥：只能勾一個，取消其他三個（不影響迷魅，可並存）
-        SUMMON_BUFF_IDS.forEach(id => { if (id !== sid) { let o = document.getElementById('auto-sk-' + id); if (o) o.checked = false; } });
+        SUMMON_BUFF_IDS.forEach(id => {var __pi=__P.e(1313);try{ if (id !== sid) { let o = document.getElementById('auto-sk-' + id); if (o) o.checked = false; } }finally{__P.x(__pi)}});
     } else {
         // 🔧 取消打勾：該召喚狀態馬上結束（不等增益自然倒數 3600 秒）
         player.buffs[sid] = 0;
@@ -499,21 +499,21 @@ function onSummonToggle(sid) {
         if (sid === 'sk_zombie' && typeof necroDismissOwner === 'function') necroDismissOwner(player);
     }
     updateSummonLock();
-}
+}finally{__P.x(__pi)}}
 // 🐉 覺醒互斥（無覺醒精通）：勾選一種覺醒 → 自動取消另外兩種，並重繪（重繪會把未勾選的兩種設為 disabled 鎖定）；有覺醒精通(k_awaken)則三種可並存、不鎖
-function onAwakenToggle(sid) {
+function onAwakenToggle(sid) {var __pi=__P.e(1316);try{
     let c = document.getElementById('auto-sk-' + sid);
     if (c && c.checked && !(typeof _afkM === 'function' ? _afkM(player, 'k_awaken') : player.mastery === 'k_awaken')) {
-        ['sk_dragon_awaken_antares','sk_dragon_awaken_falion','sk_dragon_awaken_baraka'].forEach(id => {
+        ['sk_dragon_awaken_antares','sk_dragon_awaken_falion','sk_dragon_awaken_baraka'].forEach(id => {var __pi=__P.e(1315);try{
             if (id !== sid) { let o = document.getElementById('auto-sk-' + id); if (o) o.checked = false; }
-        });
+        }finally{__P.x(__pi)}});
     } else if (c && !c.checked) {
         endAutoBuffNow(sid);   // 🔧 取消打勾：該覺醒立即結束（不等自然倒數；HP/MP 消耗也隨之停止）
     }
     renderSkillSelects();
-}
+}finally{__P.x(__pi)}}
 // 🔧 取消打勾即「立即結束」對應的自動輔助增益（不等自然倒數）。回傳是否真的結束了某效果。供 buff 技能 / HoT 治癒 / 覺醒 共用。
-function endAutoBuffNow(sid) {
+function endAutoBuffNow(sid) {var __pi=__P.e(1317);try{
     let sk = DB.skills[sid]; if (!sk) return false;
     let ended = false;
     if (sk.type === 'heal' && sk.autoBuff) {   // HoT 治癒（體力回復術/生命的祝福）：清掉該技能的團隊持續回復（全隊一併停止該 HoT）
@@ -523,9 +523,9 @@ function endAutoBuffNow(sid) {
     }
     if (ended) { if (typeof calcStats === 'function') calcStats(); if (typeof renderStatusEffects === 'function') renderStatusEffects(); if (typeof updateUI === 'function') updateUI(); }
     return ended;
-}
+}finally{__P.x(__pi)}}
 // 一般 buff/HoT 勾選框（auto-sk-*，非召喚/覺醒/淨化）的 onchange：取消打勾即立即結束
-function onAutoBuffToggle(sid) {
+function onAutoBuffToggle(sid) {var __pi=__P.e(1318);try{
     let c = document.getElementById('auto-sk-' + sid);
     if (!c) return;
     if (c.checked && (sid === 'sk_holy_dash' || sid === 'sk_elf_winddash')) {
@@ -536,27 +536,27 @@ function onAutoBuffToggle(sid) {
     } else if (!c.checked) {
         endAutoBuffNow(sid);
     }
-}
+}finally{__P.x(__pi)}}
 // 🔧 藥水/卷軸類維持型增益（靜態勾選框 set-*）：取消打勾即立即結束對應 buff（不等自然倒數）。於 window.onload 掛一次（勾選框是靜態 DOM、持久存在）。
 const POTION_BUFF_ENDERS = [['set-haste','haste'],['set-brave','brave'],['set-blue','blue'],['set-cautious','cautious'],['set-elfcookie','elfcookie'],['set-poly','poly'],['set-magicbarrier','sk_magic_shield']];
-function wireBuffEnders() {
-    POTION_BUFF_ENDERS.forEach(function(pair){
+function wireBuffEnders() {var __pi=__P.e(1321);try{
+    POTION_BUFF_ENDERS.forEach(function(pair){var __pi=__P.e(1320);try{
         let el = document.getElementById(pair[0]);
         if (el && !el._buffEnderWired) {
             el._buffEnderWired = true;
-            el.addEventListener('change', function(){
+            el.addEventListener('change', function(){var __pi=__P.e(1319);try{
                 if (!el.checked && player.buffs && (player.buffs[pair[1]] || 0) > 0) {
                     player.buffs[pair[1]] = 0;   // 🔧 取消打勾：加速/勇敢/慎重/精靈餅乾/變身/魔法護盾立即失效（變身會在 calcStats 還原原形）
                     if (typeof calcStats === 'function') calcStats();
                     if (typeof renderStatusEffects === 'function') renderStatusEffects();
                     if (typeof updateUI === 'function') updateUI();
                 }
-            });
+            }finally{__P.x(__pi)}});
         }
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function renderSkillSelects() {
+function renderSkillSelects() {var __pi=__P.e(1323);try{
     // 先記住目前選擇，重建後還原（避免穿脫裝備/學技能等呼叫時被重設為「無」）
     let prevAtk = document.getElementById('sel-atk-skill') ? document.getElementById('sel-atk-skill').value : '';
     let prevHeal = document.getElementById('sel-heal-skill') ? document.getElementById('sel-heal-skill').value : '';
@@ -565,7 +565,7 @@ function renderSkillSelects() {
     let buffHtml = '';
     let sortedSkills = [...player.skills].filter(s => DB.skills[s] && !DB.skills[s].procOnly).sort((a,b) => DB.skills[a].tier - DB.skills[b].tier);   // 🏛️ 過濾 procOnly（惡魔之吻等純武器proc：不顯示於施放下拉/勾選）
     
-    sortedSkills.forEach(sid => {
+    sortedSkills.forEach(sid => {var __pi=__P.e(1322);try{
         let sk = DB.skills[sid];
         let skillDisplayName = (sid === 'sk_zombie' && player.eq && player.eq.shield && equipmentBaseId(player.eq.shield) === 'relic_necro_book') ? '骷髏復生' : sk.n;
         let isAvail = true;
@@ -609,7 +609,7 @@ function renderSkillSelects() {
         if(sk.type === 'convert') {
             if (needLv !== undefined) cHtml += `<option value="${sid}" ${dis}>${sk.n}</option>`;   // 🔧 該職業無法學習的轉換技直接不顯示（如法師的心靈轉換/魂體轉換）；等級未達者仍顯示為灰字
         }
-    });
+    }finally{__P.x(__pi)}});
     
     document.getElementById('sel-atk-skill').innerHTML = aHtml;
     document.getElementById('sel-heal-skill').innerHTML = hHtml;
@@ -628,16 +628,16 @@ function renderSkillSelects() {
     document.getElementById('auto-buff-skills').innerHTML = buffHtml;
     updateSummonLock();
     if (typeof wireBuffEnders === 'function') wireBuffEnders();   // 🔧 確保藥水/卷軸維持型增益勾選框已掛「取消打勾即結束」監聽（_buffEnderWired 守衛→重複呼叫零成本）
-}
+}finally{__P.x(__pi)}}
 
 // 1. 定義輔助函數 (請確保它在 openModal 外面或上方)
-function formatStatNumber(val) { const n=Number(val); return Number.isFinite(n)?String(Number(n.toFixed(2))):'—'; }
-function formatBonus(val) {
+function formatStatNumber(val) {var __pi=__P.e(1324);try{ const n=Number(val); return Number.isFinite(n)?String(Number(n.toFixed(2))):'—'; }finally{__P.x(__pi)}}
+function formatBonus(val) {var __pi=__P.e(1325);try{
     const n = Number(val);
     if (!Number.isFinite(n)) return '—';
     const text = String(Number(n.toFixed(2)));
     return n >= 0 ? `+${text}` : text;
-}
+}finally{__P.x(__pi)}}
 
 // 武器種類標籤（單手劍 / 武士刀 / 匕首）；武士刀與瑟魯基之劍同時具單手劍與武士刀
 const WEAPON_TAGS = {
@@ -737,32 +737,32 @@ const WEAPON_TAGS = {
 };
 function getWeaponTags(id){ return WEAPON_TAGS[id] || []; }
 // ⚔️ 雙擊機率 comboRate：未明定者依武器標籤套預設（鋼爪 33% / 雙刀 25%）；個別武器可在 def 寫 comboRate 覆寫（底比斯歐西里斯雙刀30 / 死亡之指20 / 恨之鋼爪50 / 破壞雙刀·破壞鋼爪30）。日後新增 combo 武器自動取得預設機率。
-Object.keys(DB.items).forEach(function(id){ let d = DB.items[id]; if (d && d.eff === 'combo' && d.comboRate == null) { let tg = getWeaponTags(id); d.comboRate = tg.includes('鋼爪') ? 33 : (tg.includes('雙刀') ? 25 : 0); } });
+Object.keys(DB.items).forEach(function(id){var __pi=__P.e(1326);try{ let d = DB.items[id]; if (d && d.eff === 'combo' && d.comboRate == null) { let tg = getWeaponTags(id); d.comboRate = tg.includes('鋼爪') ? 33 : (tg.includes('雙刀') ? 25 : 0); } }finally{__P.x(__pi)}});
 // 🗡️ 貫穿（ignHardSkin）批次標記（2026-06·用戶要求）：攻擊無視硬皮的額外物理減傷；一般＋經典皆生效（傷害公式旁路，非經典停用特效）。
 // 涵蓋：所有單手/雙手鈍器、所有鋼爪(死亡之指除外)、所有鎖鏈劍、所有魔杖(排除黃金權杖)＋指定 10 雙刀／7 具名劍／5 特定武器。日後新增同類(鈍器/鋼爪/鎖鏈劍/魔杖)自動取得。
-(function(){
-    Object.keys(DB.items).forEach(function(id){
+(function(){var __pi=__P.e(1329);try{
+    Object.keys(DB.items).forEach(function(id){var __pi=__P.e(1327);try{
         let d = DB.items[id]; if (!d || d.type !== 'wpn') return;
         let tg = getWeaponTags(id);
         if (tg.includes('單手鈍器') || tg.includes('雙手鈍器') || tg.includes('鋼爪')) d.ignHardSkin = true;   // 所有鈍器＋鋼爪
         if (d.chainsword) d.ignHardSkin = true;                                                              // 所有鎖鏈劍
         if (/魔杖|法杖/.test(d.n) || (/杖/.test(d.n) && !/權杖/.test(d.n))) d.ignHardSkin = true;            // 所有魔杖（排除黃金權杖＝王族單手劍）
-    });
+    }finally{__P.x(__pi)}});
     ['wpn_dual_dark','wpn_assassin_mark','wpn_dual_damascus','wpn_dual_gloom','wpn_dual_rasta','wpn_dual_abyss','wpn_demon_dual','wpn_thebes_dual','wpn_dual_destroy','wpn_demonking_dual',
      'wpn_ori_dagger','wpn_damascus','wpn_blackflame_sword','wpn_kurt_sword','wpn_demon_sword','wpn_vander_sword','wpn_demonking_2hsword',
      'wpn_18','wpn_16','wpn_halberd','wpn_12','wpn_crimson_spear'
-    ].forEach(function(id){ if (DB.items[id]) DB.items[id].ignHardSkin = true; });   // 指定雙刀/具名劍/特定武器
+    ].forEach(function(id){var __pi=__P.e(1328);try{ if (DB.items[id]) DB.items[id].ignHardSkin = true; }finally{__P.x(__pi)}});   // 指定雙刀/具名劍/特定武器
     if (DB.items['wpn_death_finger']) delete DB.items['wpn_death_finger'].ignHardSkin;   // 鋼爪例外：死亡之指不加貫穿
     // 🔮 神官魔杖／惡魔王魔杖：兩版本都保留貫穿(ignHardSkin·無經典閘)＋魔爆(eff:magicburst·經典自動停用)。一般版＝貫穿+魔爆、經典版＝只剩貫穿(魔爆停用)
-})();
+}finally{__P.x(__pi)}})();
 // 🎮 經典模式：tooltip 不顯示已被停用的武器/盾牌特效字樣（共鳴/魔爆/連射/反擊/出血/穿透/切割/居合/魔擊/鈍擊/重擊/格檔）；連擊/月光爆裂/即死等未停用者照常顯示
 const CLASSIC_HIDDEN_EFF_LABELS = ['共鳴','魔爆','連射','反擊','出血','穿透','切割','居合','魔擊','鈍擊','重擊','格檔','雙刃'];   // ⚔️ 雙刃＝雙刀 5% 傷害×2（經典停用）；鋼爪額外重擊以「重擊」開頭已涵蓋
-function filterClassicEffLabels(effArr, d){ return (player && player.classicMode && !(d && d.classicOk)) ? effArr.filter(e => !CLASSIC_HIDDEN_EFF_LABELS.some(h => e.startsWith(h))) : effArr; }   // ⚔️ v3.2.38 classicOk 特例（黑虎的雙尾鞭）：經典模式特效照常顯示
-function weaponHasBleed(id){ let d = DB.items[id]; if (d && d.noBleed) return false; let t = getWeaponTags(id); return t.includes('匕首') || (t.includes('矛') && !(d && d.w2h)); }   // 🩸 匕首與「單手矛」帶出血；雙手矛只有穿透不出血（用戶規則：雙手矛=穿透無出血／單手矛=出血無穿透）·noBleed 旗標仍可個別停用
+function filterClassicEffLabels(effArr, d){var __pi=__P.e(1330);try{ return (player && player.classicMode && !(d && d.classicOk)) ? effArr.filter(e => !CLASSIC_HIDDEN_EFF_LABELS.some(h => e.startsWith(h))) : effArr; }finally{__P.x(__pi)}}   // ⚔️ v3.2.38 classicOk 特例（黑虎的雙尾鞭）：經典模式特效照常顯示
+function weaponHasBleed(id){var __pi=__P.e(1331);try{ let d = DB.items[id]; if (d && d.noBleed) return false; let t = getWeaponTags(id); return t.includes('匕首') || (t.includes('矛') && !(d && d.w2h)); }finally{__P.x(__pi)}}   // 🩸 匕首與「單手矛」帶出血；雙手矛只有穿透不出血（用戶規則：雙手矛=穿透無出血／單手矛=出血無穿透）·noBleed 旗標仍可個別停用
 
 // ⚔️ 武器資料欄位補充說明：集中處理「戰鬥中實際生效、但一般特效列沒有對應項目」的機制。
 // 背包、裝備欄、圖鑑與潘朵拉市場 tooltip 共用，避免只在物品背景文字中含糊帶過。
-function weaponPurposeLabels(d) {
+function weaponPurposeLabels(d) {var __pi=__P.e(1332);try{
     if (!d || d.type !== 'wpn') return [];
     const out = [];
     if (d.qigu) out.push('奇古獸攻擊（一般攻擊必定命中並視為魔法傷害，受MR減免；奇古獸精通時無視MR）');
@@ -783,11 +783,11 @@ function weaponPurposeLabels(d) {
     if (d.shahaBow) out.push('沙哈之箭（裝備時自動提供不會消耗的專用箭矢，卸下弓時消失）');
     if (d.shahaArrow) out.push('無限箭矢（不會消耗；卸下沙哈之弓時消失）');
     return out;
-}
+}finally{__P.x(__pi)}}
 
 // 🏺 遺物用途摘要：補足舊遺物只有背景敘述、玩家看不出實際用途的問題。
 // 僅整理「一般特效列尚未涵蓋」的遺物專屬欄位；背包、裝備欄與圖鑑 tooltip 共用。
-function relicPurposeLabels(d) {
+function relicPurposeLabels(d) {var __pi=__P.e(1333);try{
     if (!d || !d.relic) return [];
     const out = [];
     const eleName = e => ({ fire:'火', water:'水', wind:'風', earth:'地', none:'無' }[e] || e || '指定');
@@ -900,23 +900,23 @@ function relicPurposeLabels(d) {
     if (d.relicDropX2) out.push('遺物尋寶（遺物掉落判定次數×2）');
 
     return out;
-}
-function tooltipEscRegExp(value) {
+}finally{__P.x(__pi)}}
+function tooltipEscRegExp(value) {var __pi=__P.e(1334);try{
     return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+}finally{__P.x(__pi)}}
 
 // Legacy item descriptions often contain old stat/effect tags. Keep the lore, but let the
 // structured tooltip be the single source for mechanics that are still active.
-function tooltipItemDescription(d, itemId) {
+function tooltipItemDescription(d, itemId) {var __pi=__P.e(1336);try{
     let desc = String((d && d.d) || '');
     if (!desc) return '';
 
     const statPatterns = [];
-    const addValue = (label, value, suffix) => {
+    const addValue = (label, value, suffix) => {var __pi=__P.e(1335);try{
         let n = Math.abs(Number(value));
         if (!Number.isFinite(n) || n === 0) return;
         statPatterns.push(`${label}\\s*[+＋\\-－]\\s*${tooltipEscRegExp(n)}${suffix || ''}(?!\\d)`);
-    };
+    }finally{__P.x(__pi)}};
     addValue('力量', d.str); addValue('敏捷', d.dex); addValue('體質', d.con);
     addValue('智力', d.int); addValue('精神', d.wis); addValue('魅力', d.cha);
     addValue('HP\\s*(?:上限)?', d.mhp); addValue('MP\\s*(?:上限)?', d.mmp);
@@ -959,12 +959,12 @@ function tooltipItemDescription(d, itemId) {
         .replace(/。\s*[。；;、，]+/g, '。')
         .replace(/\s{2,}/g, ' ')
         .trim();
-}
+}finally{__P.x(__pi)}}
 
-function dedupeGeneratedTooltipEffects(effects, d, options) {
+function dedupeGeneratedTooltipEffects(effects, d, options) {var __pi=__P.e(1338);try{
     if (d.procPoisonPct) effects = effects.filter(label => !label.startsWith('附毒（一般攻擊命中附加'));
     if (!options || !options.main) return effects;
-    return effects.filter(label => {
+    return effects.filter(label => {var __pi=__P.e(1337);try{
         if (d.potionBonus && label.startsWith('治癒藥水恢復量+')) return false;
         if (d.abnormalResist && label.startsWith('異常狀態抵抗+')) return false;
         if (d.immParalyze && label === '免疫麻痺') return false;
@@ -972,11 +972,11 @@ function dedupeGeneratedTooltipEffects(effects, d, options) {
         if (d.immFreeze && label === '免疫冰凍') return false;
         if (d.resNone && (d.type === 'arm' || d.type === 'acc') && label.startsWith('無屬性魔法抗性+')) return false;
         return true;
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
 const GENIE_WISH_LABEL = { hp60: 'HP +60', mp30: 'MP +30', md3: '近距離傷害 +3', rd3: '遠距離傷害 +3', mdmg2: '魔法傷害 +2', sp6: '額外魔法點數 +6', hpr10: 'HP 自然恢復量 +10', mpr5: 'MP 自然恢復量 +5', dr3: '傷害減免 +3', ac3: 'AC -3', mr6: 'MR +6', str1: '力量 +1', dex1: '敏捷 +1', int1: '智力 +1', wis1: '精神 +1', con1: '體質 +1', cha1: '魅力 +1' };   // 🏺 v3.6.44 巨靈的三個願望
-function buildItemDescHTML(item) {
+function buildItemDescHTML(item) {var __pi=__P.e(1339);try{
     let d = DB.items[item.id];
     if(!d) return '';
     let desc = tooltipItemDescription(d, item.id);
@@ -1300,9 +1300,9 @@ function buildItemDescHTML(item) {
     }
 
     return desc;
-}
+}finally{__P.x(__pi)}}
 
-function compareCardHTML(eqItem, slotLabel) {
+function compareCardHTML(eqItem, slotLabel) {var __pi=__P.e(1340);try{
     let ed = DB.items[eqItem.id];
     if(!ed) return `<div class="text-emerald-300 text-xs font-bold mb-1">【${slotLabel}】</div><div class="text-slate-500 text-sm">（無資料）</div>`;
     let glow = getGlowClass(eqItem, ed);
@@ -1310,9 +1310,9 @@ function compareCardHTML(eqItem, slotLabel) {
     let header = `<div class="flex items-center font-bold text-lg ${getItemColor(eqItem)} border-b border-slate-700 pb-2 mb-2">${icon}<span>${getItemFullName(eqItem)}</span></div>`;
     let body = buildItemDescHTML(eqItem);
     return `<div class="text-emerald-300 text-xs font-bold mb-1">【${slotLabel}】</div>${header}<div class="text-sm text-slate-300 leading-relaxed">${body}</div>`;
-}
+}finally{__P.x(__pi)}}
 
-function openModal(item, isEq, slot) {
+function openModal(item, isEq, slot) {var __pi=__P.e(1342);try{
     let d = DB.items[item.id];
     if(!d) return;
     if (!isEq && item.id === 'candle') { startRespec(); return; }   // 🕯️ 回憶蠟燭：點擊物品直接進入配點重置（不開物品視窗、不顯示使用按鈕）
@@ -1394,12 +1394,12 @@ function openModal(item, isEq, slot) {
         const SLOT_LABEL = { wpn:'武器', offwpn:'副手武器', helm:'頭盔', armor:'盔甲', shin:'脛甲', shield:'副手', cloak:'斗篷', tshirt:'內衣', gloves:'手套', boots:'鞋子', ring1:'戒指 1', ring2:'戒指 2', ring3:'戒指 3', ring4:'戒指 4', amulet:'項鍊', ear1:'耳環 1', ear2:'耳環 2', belt:'腰帶' };   // 🦴 v3.2.37 寵物裝備欄移除（改為每隻寵物於包武保管個別裝備）
         if(!isEq && !d.isArrow && d.slot !== 'petwpn' && d.slot !== 'petarm' && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc')) {   // 🦴 v3.2.42 稽核修：寵物武器/防具非玩家可穿→不顯示「目前裝備中」比較卡（原顯示 petwpn 原字誤導可穿）
             let slots = (d.type === 'wpn') ? ['wpn'] : (d.slot === 'ring' ? ['ring1','ring2','ring3','ring4'] : (d.slot === 'ear' ? ['ear1','ear2'] : [d.slot]));
-            let cards = slots.map(sl => {
+            let cards = slots.map(sl => {var __pi=__P.e(1341);try{
                 let eq = player.eq[sl];
                 let label = SLOT_LABEL[sl] || sl;
                 return eq ? compareCardHTML(eq, label)
                           : `<div class="text-emerald-300 text-xs font-bold mb-1">【${label}】</div><div class="text-slate-500 text-sm">（此欄位目前未裝備）</div>`;
-            });
+            }finally{__P.x(__pi)}});
             _cmp.innerHTML = `<div class="text-slate-300 text-sm font-bold border-b border-slate-600 pb-2 mb-3">目前裝備中（比對）</div>`
                            + cards.join('<div class="my-3 border-t border-dashed border-slate-700"></div>');
             _cmp.classList.remove('hidden');
@@ -1411,9 +1411,9 @@ function openModal(item, isEq, slot) {
 
     document.getElementById('item-modal').dataset.itemUid=item.uid;
     document.getElementById('item-modal').classList.remove('hidden');
-}
+}finally{__P.x(__pi)}}
 // 👇 新增功能：返回裝備視窗
-function returnToItemModal(uid, isEq) {
+function returnToItemModal(uid, isEq) {var __pi=__P.e(1343);try{
     let item = isEq ? Object.values(player.eq).find(e => e && e.uid === uid) : player.inv.find(i => i.uid === uid);
     if (item) {
         let slot = isEq ? Object.keys(player.eq).find(k => player.eq[k] === item) : undefined;
@@ -1421,10 +1421,10 @@ function returnToItemModal(uid, isEq) {
     } else {
         closeModal();
     }
-}
+}finally{__P.x(__pi)}}
 
 // 👇 修改後的功能：顯示選擇卷軸的介面
-function showEnhanceOptions(uid, isEq) {
+function showEnhanceOptions(uid, isEq) {var __pi=__P.e(1344);try{
     let item = isEq ? Object.values(player.eq).find(e => e && e.uid === uid) : player.inv.find(i => i.uid === uid);
     if (!item) return;
     let d = DB.items[item.id];
@@ -1502,11 +1502,11 @@ function showEnhanceOptions(uid, isEq) {
     act += `<button class="col-span-2 w-full btn py-3 bg-slate-700 text-lg font-bold mt-2" onclick="returnToItemModal('${item.uid}', ${isEq})">返回</button>`;
     
     document.getElementById('modal-actions').innerHTML = act;
-}
+}finally{__P.x(__pi)}}
 
 // 👇 一鍵強化到指定值：逐級嘗試直到目標值。安定值前必定成功；安定值起依天堂經典衝裝規則（enhanceRollOutcome js/01），
 //    過程中任一階失敗即爆裝（視為失敗）；武器 +9 起 1/6 無事（卷軸消耗、強化值不變、續衝）；卷軸用盡則停在目前等級。
-function executeAutoSafeEnhance(targetUid, isEq, scrollId, goal) {
+function executeAutoSafeEnhance(targetUid, isEq, scrollId, goal) {var __pi=__P.e(1345);try{
     let target;
     if (isEq) {
         target = Object.values(player.eq).find(e => e && e.uid === targetUid);
@@ -1583,17 +1583,17 @@ function executeAutoSafeEnhance(targetUid, isEq, scrollId, goal) {
     renderTabs();
     closeModal();
     saveGame();
-}
+}finally{__P.x(__pi)}}
 
-function executeEnhance(scrollUid, targetUid, isEq) {
+function executeEnhance(scrollUid, targetUid, isEq) {var __pi=__P.e(1346);try{
     let scroll = player.inv.find(i => i.uid === scrollUid);
     if (!scroll) return;
     activeScroll = scroll;
     doEnhance(targetUid, isEq);
-}
+}finally{__P.x(__pi)}}
 
 // 詛咒卷軸：消耗 1 個，使裝備強化值 -1（100% 成功、不爆裝）
-function executeCurseDeEnhance(targetUid, isEq, scrollId) {
+function executeCurseDeEnhance(targetUid, isEq, scrollId) {var __pi=__P.e(1347);try{
     let target = isEq ? Object.values(player.eq).find(e => e && e.uid === targetUid) : player.inv.find(i => i.uid === targetUid);
     if (!target) return;
     target.en = Number(target.en) || 0;
@@ -1623,26 +1623,26 @@ function executeCurseDeEnhance(targetUid, isEq, scrollId) {
     renderTabs();
     closeModal();
     saveGame();
-}
+}finally{__P.x(__pi)}}
 
 // ========== ⚡ 快速強化（批次強化）==========
 // 強化成敗一律走 enhanceRollOutcome（js/01·天堂經典衝裝規則·與 doEnhance/executeAutoSafeEnhance 同一套機率）
 
 // ⚡ v3.5.87 共用資格判定（單一真相）：渲染端（背包列勾選框）與執行端（_qeEligibleItems）都用它，
 //    防止 noEnhance 等不合格物品顯示可勾（藍框）卻在執行時被靜默略過、表頭全選狀態對不上
-function _qeCanSelect(d, i, type) {
+function _qeCanSelect(d, i, type) {var __pi=__P.e(1348);try{
     if (!d || i.lock || d.noEnhance) return false;   // 🪆 無法強化(古老系列/魔法娃娃)不列入快速強化
     if (type === 'wpn') return d.type === 'wpn' && !d.isArrow;
     return d.type === 'arm' || d.type === 'acc';
-}
+}finally{__P.x(__pi)}}
 // 該分頁可被批次強化的背包裝備（未鎖定；武器分頁＝武器(非箭矢)，防具分頁＝防具/飾品）
-function _qeEligibleItems(type) {
+function _qeEligibleItems(type) {var __pi=__P.e(1349);try{
     return player.inv.filter(i => _qeCanSelect(DB.items[i.id], i, type));
-}
+}finally{__P.x(__pi)}}
 
 // 模擬單一件裝備從 startEn 強化到 goal：每階消耗對應卷軸，安定值前必成功、安定值起依機率，失敗即爆裝。
 // scrollStacks 為 {scrollId:{cnt}} 的可變計數器（多件共用同一池），回傳 {en, destroyed, used}
-function _quickEnhanceUnit(d, startEn, goal, scrollStacks, useBless) {
+function _quickEnhanceUnit(d, startEn, goal, scrollStacks, useBless) {var __pi=__P.e(1350);try{
     let en = startEn, used = 0, destroyed = false;
     let safe = d.safe || 0;
     let cap = enhanceCap(d);
@@ -1662,9 +1662,9 @@ function _quickEnhanceUnit(d, startEn, goal, scrollStacks, useBless) {
         en = Math.min(cap, en + add);   // 跳級不超過淬鍊上限
     }
     return { en, destroyed, used };
-}
+}finally{__P.x(__pi)}}
 
-function buildQuickEnhanceHeader(type) {
+function buildQuickEnhanceHeader(type) {var __pi=__P.e(1351);try{
     let st = quickEnh[type];
     let hdr = document.createElement('div');
     hdr.className = 'classic-list-toolbar sticky top-0 z-10 bg-slate-800 pb-2';   // 🔧 遮擋條改用與框底色(.panel=#1e293b=slate-800)相同色→融入面板不突兀；仍為不透明：滾動時物品不會從按鈕上/下方透出；🎨 v3.0.40 1.8皮膚：標記工具列（保留在 viewport 外）
@@ -1691,16 +1691,16 @@ function buildQuickEnhanceHeader(type) {
     </div>`;
     let cb = hdr.querySelector('input[onchange*="quickEnhanceSelectAll"]'); if (cb) cb.indeterminate = someSel && !allSel;   // 部分勾選顯示半選（精準選取全選框，避免被新增的祝福卷框搶到）
     return hdr;
-}
+}finally{__P.x(__pi)}}
 
 // 注意：renderTabs 有「背包/裝備內容簽章」快取，內容未變會提早 return。快速強化只改 quickEnh 狀態（不在簽章內），
 //       故這些切換一律用 renderTabs(true) 強制重建，否則畫面不會更新。
-function toggleQuickEnhance(type) { if (quickJunk[type] && quickJunk[type].active) { quickJunk[type].active = false; quickJunk[type].sel = {}; } let st = quickEnh[type]; st.active = true; if (st.target == null) st.target = 6; st.sel = {}; renderTabs(true); }
-function cancelQuickEnhance(type) { let st = quickEnh[type]; st.active = false; st.sel = {}; renderTabs(true); }
-function quickEnhanceSelectAll(type, checked) { let st = quickEnh[type]; st.sel = {}; if (checked) _qeEligibleItems(type).forEach(i => st.sel[i.uid] = true); renderTabs(true); }
-function toggleQuickItem(type, uid) { let st = quickEnh[type]; if (st.sel[uid]) delete st.sel[uid]; else st.sel[uid] = true; renderTabs(true); }
+function toggleQuickEnhance(type) {var __pi=__P.e(1352);try{ if (quickJunk[type] && quickJunk[type].active) { quickJunk[type].active = false; quickJunk[type].sel = {}; } let st = quickEnh[type]; st.active = true; if (st.target == null) st.target = 6; st.sel = {}; renderTabs(true); }finally{__P.x(__pi)}}
+function cancelQuickEnhance(type) {var __pi=__P.e(1353);try{ let st = quickEnh[type]; st.active = false; st.sel = {}; renderTabs(true); }finally{__P.x(__pi)}}
+function quickEnhanceSelectAll(type, checked) {var __pi=__P.e(1354);try{ let st = quickEnh[type]; st.sel = {}; if (checked) _qeEligibleItems(type).forEach(i => st.sel[i.uid] = true); renderTabs(true); }finally{__P.x(__pi)}}
+function toggleQuickItem(type, uid) {var __pi=__P.e(1355);try{ let st = quickEnh[type]; if (st.sel[uid]) delete st.sel[uid]; else st.sel[uid] = true; renderTabs(true); }finally{__P.x(__pi)}}
 
-function runQuickEnhance(type) {
+function runQuickEnhance(type) {var __pi=__P.e(1360);try{
     let st = quickEnh[type];
     let goal = Number((document.getElementById('qe-target-' + type) || {}).value) || st.target || 0;
     let entries = _qeEligibleItems(type).filter(i => st.sel[i.uid]);
@@ -1708,16 +1708,16 @@ function runQuickEnhance(type) {
 
     // 三種卷軸共用計數池（武器/防具/飾品各自扣自己的卷軸）
     let scrollStacks = {};
-    ['scroll_weapon', 'scroll_armor', 'scroll_acc', 'scroll_weapon_b', 'scroll_armor_b'].forEach(sid => {   // 🌟 含祝福卷（武器/防具）
+    ['scroll_weapon', 'scroll_armor', 'scroll_acc', 'scroll_weapon_b', 'scroll_armor_b'].forEach(sid => {var __pi=__P.e(1356);try{   // 🌟 含祝福卷（武器/防具）
         let it = player.inv.find(i => i.id === sid);
         scrollStacks[sid] = { cnt: it ? (it.cnt || 0) : 0 };
-    });
+    }finally{__P.x(__pi)}});
 
     let reached = 0, destroyed = 0, partial = 0, skipped = 0, usedTotal = 0;
     let removeUids = new Set();
     let survivors = [];
 
-    entries.forEach(entry => {
+    entries.forEach(entry => {var __pi=__P.e(1357);try{
         let d = DB.items[entry.id];
         let cnt = entry.cnt || 1;
         removeUids.add(entry.uid);
@@ -1729,15 +1729,15 @@ function runQuickEnhance(type) {
             if (r.en >= goal) reached++; else partial++;  // 抵達 or 卷軸不足停在中途
             survivors.push({ ...entry, cnt: 1, uid: uid(), en: r.en, lock: false });
         }
-    });
+    }finally{__P.x(__pi)}});
 
     // 套用結果：移除原件 → 回寫卷軸 → 加入存活件（同簽章疊加）
     player.inv = player.inv.filter(i => !removeUids.has(i.uid));
-    ['scroll_weapon', 'scroll_armor', 'scroll_acc', 'scroll_weapon_b', 'scroll_armor_b'].forEach(sid => {   // 🌟 含祝福卷回寫
+    ['scroll_weapon', 'scroll_armor', 'scroll_acc', 'scroll_weapon_b', 'scroll_armor_b'].forEach(sid => {var __pi=__P.e(1358);try{   // 🌟 含祝福卷回寫
         let it = player.inv.find(i => i.id === sid);
         if (it) { it.cnt = scrollStacks[sid].cnt; if (it.cnt <= 0) player.inv = player.inv.filter(x => x.uid !== it.uid); }
-    });
-    survivors.forEach(s => { let ex = player.inv.find(x => sameItemSig(x, s)); if (ex) ex.cnt = (ex.cnt || 1) + 1; else player.inv.push(s); });
+    }finally{__P.x(__pi)}});
+    survivors.forEach(s => {var __pi=__P.e(1359);try{ let ex = player.inv.find(x => sameItemSig(x, s)); if (ex) ex.cnt = (ex.cnt || 1) + 1; else player.inv.push(s); }finally{__P.x(__pi)}});
 
     st.active = false; st.sel = {};
     let parts = [`成功 ${reached} 件`];
@@ -1748,7 +1748,7 @@ function runQuickEnhance(type) {
     calcStats();
     renderTabs(true);
     saveGame();
-}
+}finally{__P.x(__pi)}}
 
 // ========== 🗑️ 快速廢品（批次標記廢品）==========
 // 🗑️ v3.5.87 共用資格判定（單一真相）：渲染端（背包列勾選框）與執行端（_qjEligibleItems）都用它（理由同 _qeCanSelect）
@@ -1756,18 +1756,18 @@ function runQuickEnhance(type) {
 //    動態補上 50 筆魔法娃娃（doll·同樣是 type:'acc'）→ 兩者都落在防具分頁(arm)。
 //    因此下方 d.noJunk 判定實際只對 arm 分頁生效；道具分頁(item)現無任何 noJunk 資料命中（死條件），
 //    保留供日後出現 type:'misc'/藥水卷軸類的 noJunk 物品使用。
-function _qjCanSelect(d, i, type) {
+function _qjCanSelect(d, i, type) {var __pi=__P.e(1361);try{
     if (!d || i.lock || d.noJunk) return false;   // 🎴 noJunk(收集冊等)不納入快速廢品
     if (type === 'wpn') return d.type === 'wpn';
     if (type === 'arm') return d.type === 'arm' || d.type === 'acc';
     return d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc';
-}
+}finally{__P.x(__pi)}}
 // 該分頁可批次標記廢品的背包物品（未鎖定）：wpn=武器(含箭矢)、arm=防具/飾品、item=其餘（藥水/卷軸/書/材料等）
-function _qjEligibleItems(type) {
+function _qjEligibleItems(type) {var __pi=__P.e(1362);try{
     return player.inv.filter(i => _qjCanSelect(DB.items[i.id], i, type));
-}
+}finally{__P.x(__pi)}}
 // ⚡🗑️ 分頁頂端快速操作表頭：武器/防具＝[快速強化][快速廢品]；道具＝[快速廢品]（強化進行中沿用原強化表頭）
-function buildQuickHeader(type) {
+function buildQuickHeader(type) {var __pi=__P.e(1363);try{
     let hasEnh = (type === 'wpn' || type === 'arm');
     if (hasEnh && quickEnh[type].active) return buildQuickEnhanceHeader(type);   // 強化進行中：沿用原強化表頭
     let jnk = quickJunk[type];
@@ -1796,46 +1796,46 @@ function buildQuickHeader(type) {
     if (document.body && document.body.classList.contains('m-unified')) btns += `<button onclick="openAutoSellRules()" class="flex-1 btn border-violet-600 bg-violet-950/70 hover:bg-violet-900 py-1.5 text-sm font-bold text-violet-200 rounded shadow whitespace-nowrap">💰 自動販賣</button>`;
     hdr.innerHTML = `<div class="flex gap-1">${btns}</div>`;
     return hdr;
-}
+}finally{__P.x(__pi)}}
 // 啟用快速廢品：取消同分頁快速強化＋預先勾選「已是廢品」者（用戶要求：廢品一開始就是勾選中）
-function toggleQuickJunk(type) {
+function toggleQuickJunk(type) {var __pi=__P.e(1365);try{
     if ((type === 'wpn' || type === 'arm') && quickEnh[type].active) { quickEnh[type].active = false; quickEnh[type].sel = {}; }
     let st = quickJunk[type]; st.active = true; st.sel = {}; st.known = {};
-    _qjEligibleItems(type).forEach(i => { st.known[i.uid] = true; if (i.junk) st.sel[i.uid] = true; });   // 開啟當下：全部納入 known，已是廢品者預先勾選
+    _qjEligibleItems(type).forEach(i => {var __pi=__P.e(1364);try{ st.known[i.uid] = true; if (i.junk) st.sel[i.uid] = true; }finally{__P.x(__pi)}});   // 開啟當下：全部納入 known，已是廢品者預先勾選
     renderTabs(true);
-}
+}finally{__P.x(__pi)}}
 // 🔧 面板開啟後才掉落／新增的可廢品物品：比照「開啟當下」納入面板——標記 known，且「已是廢品(junkPrefs 自動標記)」者預先勾選。
 //    這樣確認時不會把這些新廢品當成「未勾選」而誤 i.junk=false＋刪除 junkPrefs（刪簽章＝整類廢品記憶被取消）。已在 known 者不再覆寫其勾選狀態（尊重使用者手動取消勾選）。
-function _qjSync(type) {
+function _qjSync(type) {var __pi=__P.e(1367);try{
     let st = quickJunk[type]; if (!st.active) return;
     if (!st.known) st.known = {};
-    _qjEligibleItems(type).forEach(i => { if (!st.known[i.uid]) { st.known[i.uid] = true; if (i.junk) st.sel[i.uid] = true; } });
-}
-function cancelQuickJunk(type) { let st = quickJunk[type]; st.active = false; st.sel = {}; st.known = {}; renderTabs(true); }
-function quickJunkSelectAll(type, checked) { let st = quickJunk[type]; st.sel = {}; if (checked) _qjEligibleItems(type).forEach(i => st.sel[i.uid] = true); renderTabs(true); }
-function toggleQuickJunkItem(type, uid) { let st = quickJunk[type]; if (st.sel[uid]) delete st.sel[uid]; else st.sel[uid] = true; renderTabs(true); }
+    _qjEligibleItems(type).forEach(i => {var __pi=__P.e(1366);try{ if (!st.known[i.uid]) { st.known[i.uid] = true; if (i.junk) st.sel[i.uid] = true; } }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function cancelQuickJunk(type) {var __pi=__P.e(1368);try{ let st = quickJunk[type]; st.active = false; st.sel = {}; st.known = {}; renderTabs(true); }finally{__P.x(__pi)}}
+function quickJunkSelectAll(type, checked) {var __pi=__P.e(1369);try{ let st = quickJunk[type]; st.sel = {}; if (checked) _qjEligibleItems(type).forEach(i => st.sel[i.uid] = true); renderTabs(true); }finally{__P.x(__pi)}}
+function toggleQuickJunkItem(type, uid) {var __pi=__P.e(1370);try{ let st = quickJunk[type]; if (st.sel[uid]) delete st.sel[uid]; else st.sel[uid] = true; renderTabs(true); }finally{__P.x(__pi)}}
 // 確認：依勾選最終狀態設定每件 junk（勾＝廢品、未勾＝取消廢品），同步 junkPrefs（記憶/取消記憶）
-function runQuickJunk(type) {
+function runQuickJunk(type) {var __pi=__P.e(1372);try{
     let st = quickJunk[type];
     _qjSync(type);   // 🔧 確認前再同步一次：戰鬥節流期間(renderTabs 被合併)剛掉落的廢品也納入並預先勾選，避免被當未勾選誤取消標記
     if (!player.junkPrefs) player.junkPrefs = {};
     let marked = 0, unmarked = 0;
-    _qjEligibleItems(type).forEach(i => {
+    _qjEligibleItems(type).forEach(i => {var __pi=__P.e(1371);try{
         let want = !!st.sel[i.uid];
         if (want === !!i.junk) return;   // 無變動
         i.junk = want;
         if (want) { player.junkPrefs[itemSig(i)] = true; delete i._userKeep; marked++; }
         else { delete player.junkPrefs[itemSig(i)]; unmarked++; if (i._ruleJunk) { i._userKeep = true; i._ruleJunk = false; delete i.junkSince; delete i._autoSellQty; } }   // 🛡️ v2.6.69 審計#10：取消「規則標記」的廢品→記住玩家意圖，自動販賣不再重標（直到重新儲存規則）
-    });
+    }finally{__P.x(__pi)}});
     if (marked > 0) _bumpJunkSellTimer();   // 🗑️ 有新標記廢品→重置自動賣出倒數（標完 10 秒（掃描節奏；真正的寬限期是 autoSellRules.delaySec，預設 60 秒）才賣）
     st.active = false; st.sel = {}; st.known = {};
     logSys(`<span class="text-amber-300 font-bold">快速廢品完成：</span>標記 ${marked} 件、取消 ${unmarked} 件。`);
     renderTabs(true);
     saveGame();
-}
+}finally{__P.x(__pi)}}
 
 // 計算物品賣價（含詞綴疊乘）：與物品面板顯示價一致
-function getSellPrice(item) {
+function getSellPrice(item) {var __pi=__P.e(1373);try{
     let d = DB.items[item.id];
     if (!d) return 0;
     let price = Math.floor((d.p || 0) * 0.3);   // 賣價為定價的 30%（經典模式與一般模式相同）
@@ -1844,16 +1844,16 @@ function getSellPrice(item) {
     if (item.bless === true) mult *= 10;   // 🔧 僅「祝福的」享 10 倍賣價；'cursed'（詛咒的）為負面詞綴不加價
     if (item.anc)   mult *= 10;
     return price * mult;
-}
+}finally{__P.x(__pi)}}
 
 // 🗑️ 玩家手動標示廢品 → 把自動賣出倒數重置為 10 秒（掃描節奏；真正的寬限期是 autoSellRules.delaySec，預設 60 秒）（標完 10 秒（掃描節奏；真正的寬限期是 autoSellRules.delaySec，預設 60 秒）沒有新動作才會賣，避免剛標就被賣掉）。
 //    ⚠️farming 自動標記（junkPrefs 命中掉落，js/04/js/08 gainItem）刻意不呼叫此函式，否則持續掉落會讓倒數永遠被重置、永不賣出。
-function _bumpJunkSellTimer() {
+function _bumpJunkSellTimer() {var __pi=__P.e(1374);try{
     if (typeof state !== 'undefined' && state) state._junkSellAt = (state.ticks || 0) + JUNK_AUTOSELL_TICKS;
-}
+}finally{__P.x(__pi)}}
 
 // 切換「廢品」勾選（僅背包內武器/防具/飾品；鎖定者無法勾選且自動取消）
-function toggleJunk(uid) {
+function toggleJunk(uid) {var __pi=__P.e(1375);try{
     let item = player.inv.find(i => i.uid === uid);
     if (!item) return;
     let d = DB.items[item.id];
@@ -1867,7 +1867,7 @@ function toggleJunk(uid) {
     else { delete player.junkPrefs[itemSig(item)]; if (item._ruleJunk) { item._userKeep = true; item._ruleJunk = false; delete item.junkSince; delete item._autoSellQty; } }   // 🛡️ v2.6.69 審計#10：取消「規則標記」→ 記住玩家意圖，applyAutoSellRules 不再重標（防呆說明「可取消廢品標記」自此屬實）
     openModal(item, false);
     renderTabs();
-}
+}finally{__P.x(__pi)}}
 
 // 一鍵排列：依規則重新排序背包（武器 / 防具飾品 / 道具 各自分頁內排序）
 // 🗑️ v3.5.83 移除 legacyInvSortCmp：零呼叫點，且其規則已與現行 invSortCmp 分歧（缺鎖定/廢品優先、
@@ -1878,10 +1878,10 @@ function toggleJunk(uid) {
 // 🔧 v2.6.80 與「啟用自動販賣」合併控制（用戶要求）：player.autoSellOn=false 時自動排列一併停用
 // 背包整理：判斷物品目前的結果，不區分加工或掉落來源。
 const INV_SORT_MODE_KEY = 'inventorySortMode';
-function inventorySortMode(){ return (player && player[INV_SORT_MODE_KEY]) || 'category'; }
+function inventorySortMode(){var __pi=__P.e(1376);try{ return (player && player[INV_SORT_MODE_KEY]) || 'category'; }finally{__P.x(__pi)}}
 function inventoryDef(i){ return (i && DB.items[i.id]) || {}; }
-function inventoryTypeRank(i,d){ return d.type==='wpn'?0:((d.type==='arm'||d.type==='acc'||d.doll||d.slot==='doll')?1:2); }
-function weaponSortRank(i,d){
+function inventoryTypeRank(i,d){var __pi=__P.e(1377);try{ return d.type==='wpn'?0:((d.type==='arm'||d.type==='acc'||d.doll||d.slot==='doll')?1:2); }finally{__P.x(__pi)}}
+function weaponSortRank(i,d){var __pi=__P.e(1378);try{
     let s=(i.id||'')+'|'+(d.n||'')+'|'+(typeof getWeaponTags==='function'?getWeaponTags(i.id).join('|'):'');
     if(/dagger|匕首/.test(s))return 0; if(/katana|武士刀/.test(s))return 1;
     if(/2hsword|雙手劍/.test(s))return 3; if(/sword|劍/.test(s))return 2;
@@ -1889,8 +1889,8 @@ function weaponSortRank(i,d){
     if(/axe|hammer|mace|鈍器|斧/.test(s))return 5; if(/bow|弓/.test(s))return 7;
     if(/claw|鋼爪/.test(s))return 8; if(/dual|雙刀/.test(s))return 9;
     if(/chain|鎖鏈劍/.test(s))return 10; if(/wand|staff|法杖/.test(s))return 11; return 90;
-}
-function armorSortRank(i,d){
+}finally{__P.x(__pi)}}
+function armorSortRank(i,d){var __pi=__P.e(1379);try{
     let s=(d.slot||'')+'|'+(i.id||'')+'|'+(d.n||'');
     if(/helm|head|頭盔/.test(s))return 0; if(/shirt|內衣|T恤/.test(s))return 1;
     if(/armor|body|盔甲/.test(s))return 2; if(/cloak|斗篷/.test(s))return 3;
@@ -1898,20 +1898,20 @@ function armorSortRank(i,d){
     if(/boot|shoe|長靴|靴/.test(s))return 6; if(/ear|耳環/.test(s))return 7;
     if(/amulet|neck|項鍊/.test(s))return 8; if(/ring|戒指/.test(s))return 9;
     if(/belt|腰帶/.test(s))return 10; if(d.doll||/doll|娃娃/.test(s))return 11; return 90;
-}
-function itemSortRank(i,d){
+}finally{__P.x(__pi)}}
+function itemSortRank(i,d){var __pi=__P.e(1380);try{
     if(d.eff==='card')return 0;
     let s=(d.type||'')+'|'+(i.id||'')+'|'+(d.n||'');
     if(/pot|potion|藥水/.test(s))return 1; if(/scroll|卷軸/.test(s))return 2;
     if(/skillbk|魔法書|法術書|精靈水晶|技能書/.test(s))return 3;
     if(/gem|crystal|寶石|水晶/.test(s))return 4; if(/material|材料/.test(s))return 5;
     if(/quest|任務/.test(s))return 6; return 90;
-}
-function inventorySubRank(i,d){ let c=inventoryTypeRank(i,d); return c===0?weaponSortRank(i,d):(c===1?armorSortRank(i,d):itemSortRank(i,d)); }
-function inventoryNameCmp(a,b){ return (inventoryDef(a).n||a.id||'').localeCompare(inventoryDef(b).n||b.id||'','zh-Hant'); }
-function ancientSortRank(v){ return v==='primordial'?4:(v==='immortal'?3:(v==='eternal'?2:(v?1:0))); }
-function attributeSortRank(v){ if(!v||(typeof getAttrAffix==='function'&&!getAttrAffix(v)))return 0; let m=String(v).match(/(\d+)/g); return 1+(m?Number(m[m.length-1]):0); }
-function inventoryQualityCmp(a,b){
+}finally{__P.x(__pi)}}
+function inventorySubRank(i,d){var __pi=__P.e(1381);try{ let c=inventoryTypeRank(i,d); return c===0?weaponSortRank(i,d):(c===1?armorSortRank(i,d):itemSortRank(i,d)); }finally{__P.x(__pi)}}
+function inventoryNameCmp(a,b){var __pi=__P.e(1382);try{ return (inventoryDef(a).n||a.id||'').localeCompare(inventoryDef(b).n||b.id||'','zh-Hant'); }finally{__P.x(__pi)}}
+function ancientSortRank(v){var __pi=__P.e(1383);try{ return v==='primordial'?4:(v==='immortal'?3:(v==='eternal'?2:(v?1:0))); }finally{__P.x(__pi)}}
+function attributeSortRank(v){var __pi=__P.e(1384);try{ if(!v||(typeof getAttrAffix==='function'&&!getAttrAffix(v)))return 0; let m=String(v).match(/(\d+)/g); return 1+(m?Number(m[m.length-1]):0); }finally{__P.x(__pi)}}
+function inventoryQualityCmp(a,b){var __pi=__P.e(1385);try{
     if(!!a.lock!==!!b.lock)return a.lock?-1:1; if(!!a.junk!==!!b.junk)return a.junk?1:-1;
     if((b.en||0)!==(a.en||0))return (b.en||0)-(a.en||0);
     if(!!a.seteff!==!!b.seteff)return a.seteff?-1:1;
@@ -1923,8 +1923,8 @@ function inventoryQualityCmp(a,b){
     let ca=a.bless==='cursed'?1:0,cb=b.bless==='cursed'?1:0;if(ca!==cb)return ca-cb;
     let ta=inventoryDef(a).cardTier||0,tb=inventoryDef(b).cardTier||0;if(ta!==tb)return tb-ta;
     return inventoryNameCmp(a,b);
-}
-const invSortCmp=function(a,b){
+}finally{__P.x(__pi)}}
+const invSortCmp=function(a,b){var __pi=__P.e(1386);try{
     let da=inventoryDef(a),db=inventoryDef(b),mode=inventorySortMode();
     if(!!a.lock!==!!b.lock)return a.lock?-1:1; if(!!a.junk!==!!b.junk)return a.junk?1:-1;
     let ca=inventoryTypeRank(a,da),cb=inventoryTypeRank(b,db);if(ca!==cb)return ca-cb;
@@ -1932,17 +1932,17 @@ const invSortCmp=function(a,b){
     if(mode==='name'){let n=inventoryNameCmp(a,b);return n||inventoryQualityCmp(a,b);}
     if(mode==='quality'){let q=inventoryQualityCmp(a,b);return q||(sa-sb)||inventoryNameCmp(a,b);}
     if(sa!==sb)return sa-sb; return inventoryQualityCmp(a,b);
-};
-function setInventorySortMode(mode){
+}finally{__P.x(__pi)}};
+function setInventorySortMode(mode){var __pi=__P.e(1387);try{
     if(!player||!['category','quality','name'].includes(mode))return;
     player[INV_SORT_MODE_KEY]=mode; player.inv.sort(invSortCmp);
     if(typeof resetCatchupGainItemIndex==='function')resetCatchupGainItemIndex();
     if(typeof saveGame==='function')saveGame(); renderTabs(true);
-}
-function toggleInventoryAutoSort(on){ if(!player)return;player.inventoryAutoSort=!!on;if(typeof saveGame==='function')saveGame(); }
+}finally{__P.x(__pi)}}
+function toggleInventoryAutoSort(on){var __pi=__P.e(1388);try{ if(!player)return;player.inventoryAutoSort=!!on;if(typeof saveGame==='function')saveGame(); }finally{__P.x(__pi)}}
 
 let _autoSortAt = -99999;
-function autoSortInventory() {
+function autoSortInventory() {var __pi=__P.e(1389);try{
     if (!player || !Array.isArray(player.inv) || typeof state === 'undefined' || !state.running) return;   // 遊戲未開始（創角配發起始道具等）不排
     if (player.inventoryAutoSort === false) return;   // 整理開關獨立於自動販賣
     if (state.ticks - _autoSortAt < 100) return;   // ⏲️ 10 秒節流（100 ticks）
@@ -1950,15 +1950,15 @@ function autoSortInventory() {
     player.inv.sort(invSortCmp);
     if (typeof resetCatchupGainItemIndex === 'function') resetCatchupGainItemIndex();
     renderTabs(true);
-}
+}finally{__P.x(__pi)}}
 // 🔧 v2.6.80 規則視窗「立即一鍵排列」：純排序＋提示·不 saveGame（避免把視窗草稿規則一併落地·排序結果隨其他存檔點落地）·視窗保持開啟
-function sortInventoryNow() {
+function sortInventoryNow() {var __pi=__P.e(1390);try{
     if (!player || !Array.isArray(player.inv)) return;
     player.inv.sort(invSortCmp);
     if (typeof resetCatchupGainItemIndex === 'function') resetCatchupGainItemIndex();
     renderTabs(true);
     logSys('<span class="text-cyan-300 font-bold">背包已重新排列。</span>');
-}
+}finally{__P.x(__pi)}}
 // 🔧 v2.6.74 自動化設定改「分頁內嵌」（#tab-automation·與能力/技能同框架·switchTab 切換）；v2.6.73 的浮動視窗與 toggleAutomationWindow 已移除。
 //    set-* 控制項恆在 DOM（分頁隱藏時仍可 getElementById 讀值）→ saveGame/自動化邏輯完全不受影響。
 // 🗑️ v3.5.83 移除 sortInventory()：零呼叫點，現行入口為 sortInventoryNow()。
@@ -1966,7 +1966,7 @@ function sortInventoryNow() {
 // 一鍵賣出所有已勾為廢品的武器/防具/飾品（鎖定者不會被賣，因鎖定時已自動取消勾選）
 // ⏲️ 自動賣出廢品：由主迴圈 tick（每 10 秒·JUNK_AUTOSELL_TICKS）呼叫；賣掉所有標示為廢品(且非鎖定/可販售)的物品。無廢品→靜默不洗版。
 //    ⚡ 2026-07-01 效能：自動路徑（manual 未帶）賣出後「不 saveGame」——避免每 10 秒都壓縮整包存檔；賣掉的廢品/金幣靠其他既有存檔點(頭目擊殺/換地圖/裝備/操作/手動存檔)落地，崩潰重載最多回到未賣狀態(廢品仍在→下輪重標再賣·自癒)。手動「一鍵賣出」仍立即 saveGame。
-function autoSellJunk(manual) {   // manual=true → 玩家按「一鍵賣出」立即賣(並存檔)；不帶參數＝主迴圈自動賣(靜默·不存檔)
+function autoSellJunk(manual) {var __pi=__P.e(1394);try{   // manual=true → 玩家按「一鍵賣出」立即賣(並存檔)；不帶參數＝主迴圈自動賣(靜默·不存檔)
     if (!player || !Array.isArray(player.inv)) return;
     // 🛡️ 規則視窗開著（草稿制）時，背景自動賣一律停手。
     //    setAutoSellOverride/deleteAutoSellOverride 會把「還沒儲存」的草稿寫進 live player.autoSellRules，
@@ -1975,19 +1975,19 @@ function autoSellJunk(manual) {   // manual=true → 玩家按「一鍵賣出」
     if (!manual && typeof applyAutoSellRules === 'function') applyAutoSellRules();
     let _delayMs = manual ? 0 : ((typeof getAutoSellRules === 'function' ? getAutoSellRules().delaySec : 10) * 1000);
     let _now = Date.now();
-    let toSell = player.inv.filter(i => {
+    let toSell = player.inv.filter(i => {var __pi=__P.e(1391);try{
         let d = DB.items[i.id];
         if (i.junk && !i.junkSince) i.junkSince = _now;
         return i.junk && !i.lock && d && !d.noSell && (manual || (_now - i.junkSince >= _delayMs));
-    });
+    }finally{__P.x(__pi)}});
     if (toSell.length === 0) { if (manual) logSys('<span class="text-slate-400">目前沒有標記為廢品的物品可賣出（請先在 武器／防具／道具 分頁用「🗑️ 快速廢品」標記）。</span>'); return; }   // 無廢品→自動靜默、手動給提示
     let totalGold = 0, totalCount = 0;
-    toSell.forEach(i => { let q = Math.min(i.cnt, i._autoSellQty || i.cnt); totalGold += getSellPrice(i) * q; totalCount += q; });
+    toSell.forEach(i => {var __pi=__P.e(1392);try{ let q = Math.min(i.cnt, i._autoSellQty || i.cnt); totalGold += getSellPrice(i) * q; totalCount += q; }finally{__P.x(__pi)}});
     let _grantSold = toSell.some(i => DB.items[i.id] && DB.items[i.id].grantSkills);
     // ⚠️ uid 精準移除：舊寫法 player.inv.filter(i => i.cnt > 0) 會把「cnt 為 undefined 的舊存檔物品」
     //    連同鎖定件、noSell 任務道具一併靜默刪除，而本函式每 10 秒由 gameLoop 自動跑一次＝無人看管的資料流失。
     let _gone = new Set();
-    toSell.forEach(i => { let q = Math.min(i.cnt, i._autoSellQty || i.cnt); i.cnt -= q; delete i._autoSellQty; if (i.cnt > 0) { i.junk = false; delete i.junkSince; } else _gone.add(i.uid); });
+    toSell.forEach(i => {var __pi=__P.e(1393);try{ let q = Math.min(i.cnt, i._autoSellQty || i.cnt); i.cnt -= q; delete i._autoSellQty; if (i.cnt > 0) { i.junk = false; delete i.junkSince; } else _gone.add(i.uid); }finally{__P.x(__pi)}});
     if (_gone.size) player.inv = player.inv.filter(i => !_gone.has(i.uid));
     player.gold += totalGold;
     logSys(`<span class="text-amber-300">${manual ? '一鍵賣出' : '系統自動賣出'} ${toSell.length} 件(共 ${totalCount} 個)廢品，獲得 <span class="text-yellow-400 font-bold">${totalGold}</span> 金幣。</span>`);
@@ -1995,7 +1995,7 @@ function autoSellJunk(manual) {   // manual=true → 玩家按「一鍵賣出」
     updateUI();
     if(_grantSold) { calcStats(); renderSkillSelects(); }
     if(manual) saveGame();   // ⚡ 只有手動「一鍵賣出」才立即存檔；自動賣出不 saveGame（避免每 10 秒壓縮整包存檔·靠其他存檔點落地）
-}
+}finally{__P.x(__pi)}}
 
 // 🗑️ 自動賣出狀態指示（右上角按鈕）：亮＝自動賣出開啟(每 10 秒)；暗＋文字「停止賣出」＝已暫停。
 //    狀態存 player.autoSellOn(預設開·undefined 視為開)，隨存檔持久化。
@@ -2004,17 +2004,17 @@ function autoSellJunk(manual) {   // manual=true → 玩家按「一鍵賣出」
 //    （🔧 v3.5.95 更正：v3.5.94 這句原本寫「渲染於 _renderAutoSellForm」，該函式全專案不存在。）
 //    _renderAutoSellBtn 只負責把「開/停」狀態畫到按鈕上，不改變狀態。
 // 🗑️ v3.5.83 移除 toggleAutoSell()：零呼叫點（舊的點擊切換行為已不存在）。
-function _renderAutoSellBtn() {
+function _renderAutoSellBtn() {var __pi=__P.e(1395);try{
     let b = document.getElementById('btn-autosell'); if (!b) return;
     let on = !player || player.autoSellOn !== false;   // 預設(undefined)＝開
     b.textContent = on ? '自動賣出' : '停止賣出';
     b.style.opacity = on ? '' : '0.4';            // 變暗＝停止
     b.style.filter = on ? '' : 'grayscale(0.85)';
     b.title = on ? '自動販賣已開啟。' : '自動販賣已停止。';
-}
+}finally{__P.x(__pi)}}
 
 // ===== 自動販賣規則（初版） =====
-function getAutoSellRules() {
+function getAutoSellRules() {var __pi=__P.e(1397);try{
     if (!player.autoSellRules) player.autoSellRules = {
         delaySec: 60,
         protectBless: true, protectAnc: true, protectAttr: true, protectSet: true, protectLegend: true, protectOldSeries: true,
@@ -2025,7 +2025,7 @@ function getAutoSellRules() {
     };
     let r = player.autoSellRules;
     if (!r.equip) r.equip = {};
-    ['wpn','arm','acc'].forEach(k => { if (!r.equip[k]) r.equip[k] = { on:false, max:0 }; });
+    ['wpn','arm','acc'].forEach(k => {var __pi=__P.e(1396);try{ if (!r.equip[k]) r.equip[k] = { on:false, max:0 }; }finally{__P.x(__pi)}});
     if (!r.misc) r.misc = {};
     if (!r.overrides) r.overrides = {};
     if (r.delaySec == null) r.delaySec = 60;
@@ -2035,49 +2035,49 @@ function getAutoSellRules() {
     if (r.protectCraftEquip == null) r.protectCraftEquip = true;
     if (r.craftSets == null) r.craftSets = 1;
     return r;
-}
+}finally{__P.x(__pi)}}
 // ===== 🔧 v2.6.91 合併 2683 參考版 5 功能 =====
 // 功能5：套用全部存檔（8 角色共用自動販賣設定·存全域 localStorage·各角色載入時套用）
 const AUTOSELL_GLOBAL_KEY = 'lineage_idle_autosell_global_v1';
-function _autoSellClone(v){ return JSON.parse(JSON.stringify(v)); }
-function _getGlobalAutoSellSettings(){
+function _autoSellClone(v){var __pi=__P.e(1398);try{ return JSON.parse(JSON.stringify(v)); }finally{__P.x(__pi)}}
+function _getGlobalAutoSellSettings(){var __pi=__P.e(1399);try{
     try { let s=_lzGet(AUTOSELL_GLOBAL_KEY); if(!s)return null; let x=JSON.parse(s); return x&&x.enabled&&x.rules?x:null; } catch(e){ return null; }
-}
-function applyGlobalAutoSellSettings(){
+}finally{__P.x(__pi)}}
+function applyGlobalAutoSellSettings(){var __pi=__P.e(1400);try{
     let x=_getGlobalAutoSellSettings();
     if(x){ player.autoSellRules=_autoSellClone(x.rules); player.autoSellOn=x.on!==false; player.autoSellGlobal=true; }
     else player.autoSellGlobal=false;
-}
-function _saveGlobalAutoSellSettings(enabled){
+}finally{__P.x(__pi)}}
+function _saveGlobalAutoSellSettings(enabled){var __pi=__P.e(1401);try{
     player.autoSellGlobal=!!enabled;
     if(enabled) _lzSet(AUTOSELL_GLOBAL_KEY,JSON.stringify({enabled:true,on:player.autoSellOn!==false,rules:_autoSellClone(getAutoSellRules())}));
     else _lsRemove(AUTOSELL_GLOBAL_KEY);
-}
+}finally{__P.x(__pi)}}
 // 功能1：娃娃硬保護——原資料雖註明不可販賣，部分項目未帶 noSell/noJunk；資料表載入後統一補上。
-Object.values(DB.items).forEach(d=>{if(d&&(d.doll||d.slot==='doll')){d.noSell=true;d.noJunk=true;}});
+Object.values(DB.items).forEach(d=>{var __pi=__P.e(1402);try{if(d&&(d.doll||d.slot==='doll')){d.noSell=true;d.noJunk=true;}}finally{__P.x(__pi)}});
 // 功能3/4：保護製作素材裝備——掃全部製作配方，算出「每種當素材的裝備」需求量（保留可製作 N 次的份量）
 let _craftEquipNeedCache=null;
-function _craftEquipNeeds(){
+function _craftEquipNeeds(){var __pi=__P.e(1405);try{
     if(_craftEquipNeedCache)return _craftEquipNeedCache;
     let out={};
-    let add=rec=>{let mats=(rec&&((rec.req)||(rec.mats)))||[];if(rec&&rec.src)mats=mats.concat([{id:rec.src,cnt:1}]);mats.forEach(m=>{let id=m.id||m[0],n=Number(m.n||m.cnt||m[1]||0),d=DB.items[id];if(id&&n>0&&_asEquipType(d))out[id]=Math.max(out[id]||0,n);});};
+    let add=rec=>{var __pi=__P.e(1404);try{let mats=(rec&&((rec.req)||(rec.mats)))||[];if(rec&&rec.src)mats=mats.concat([{id:rec.src,cnt:1}]);mats.forEach(m=>{var __pi=__P.e(1403);try{let id=m.id||m[0],n=Number(m.n||m.cnt||m[1]||0),d=DB.items[id];if(id&&n>0&&_asEquipType(d))out[id]=Math.max(out[id]||0,n);}finally{__P.x(__pi)}});}finally{__P.x(__pi)}};
     try{if(typeof CRAFT_RECIPES!=='undefined')Object.values(CRAFT_RECIPES).flat().forEach(add);}catch(e){}
     try{if(typeof DEMONKING_RECIPES!=='undefined')DEMONKING_RECIPES.forEach(add);}catch(e){}
     try{if(typeof LUMIEL_RECIPES!=='undefined')LUMIEL_RECIPES.forEach(add);}catch(e){}
     return (_craftEquipNeedCache=out);
-}
-function _craftReserveMap(r){let x={};if(r.protectCraftEquip){let sets=Math.max(1,Number(r.craftSets)||1);Object.entries(_craftEquipNeeds()).forEach(([id,n])=>x[id]=n*sets);}return x;}
-function _asTypeLabel(t) {
+}finally{__P.x(__pi)}}
+function _craftReserveMap(r){var __pi=__P.e(1406);try{let x={};if(r.protectCraftEquip){let sets=Math.max(1,Number(r.craftSets)||1);Object.entries(_craftEquipNeeds()).forEach(([id,n])=>x[id]=n*sets);}return x;}finally{__P.x(__pi)}}
+function _asTypeLabel(t) {var __pi=__P.e(1407);try{
     return ({pot:'藥水',scroll:'卷軸',book:'魔法書／技能書',skillbk:'技能書',mat:'材料',gem:'寶石',etc:'製作材料',misc:'特殊道具',quest:'任務道具',wpn:'武器',arm:'防具',acc:'飾品'})[t] || t;
-}
-function _asEquipType(d) {
+}finally{__P.x(__pi)}}
+function _asEquipType(d) {var __pi=__P.e(1408);try{
     if (!d) return null;
     if (d.type === 'wpn' && !d.isArrow) return 'wpn';
     if (d.type === 'arm') return 'arm';
     if (d.type === 'acc') return 'acc';
     return null;
-}
-function _autoSellDecision(i, ruleSnapshot, craftRemain) {   // 🔧 v2.6.77 ruleSnapshot：預覽用「快照複本」判定，不讀（也不寫）live 規則；v2.6.91 craftRemain：製作素材保留額度（逐件扣）
+}finally{__P.x(__pi)}}
+function _autoSellDecision(i, ruleSnapshot, craftRemain) {var __pi=__P.e(1409);try{   // 🔧 v2.6.77 ruleSnapshot：預覽用「快照複本」判定，不讀（也不寫）live 規則；v2.6.91 craftRemain：製作素材保留額度（逐件扣）
     let r = ruleSnapshot || getAutoSellRules(), d = DB.items[i.id];
     if (!d || i.lock || d.noSell || d.noJunk) return { sell:false };
     if (i._userKeep) return { sell:false };   // 🛡️ v2.6.69 審計#10：玩家曾手動取消規則標記→豁免自動販賣（重新儲存規則時清除）
@@ -2100,13 +2100,13 @@ function _autoSellDecision(i, ruleSnapshot, craftRemain) {   // 🔧 v2.6.77 rul
     if (!mr || !mr.on) return { sell:false };
     let keep = Math.max(0, Number(mr.keep || 0));
     return { sell:i.cnt > keep, qty:Math.max(0, i.cnt - keep) };
-}
-function applyAutoSellRules(force) {
+}finally{__P.x(__pi)}}
+function applyAutoSellRules(force) {var __pi=__P.e(1412);try{
     if (!player || !Array.isArray(player.inv)) return;
-    if(player.autoSellOn===false&&!force){player.inv.forEach(i=>{if(i._ruleJunk){i.junk=false;delete i.junkSince;delete i._autoSellQty;delete i._ruleJunk;}});return;}   // 🔧 v2.6.91 功能2：停用自動販賣→清除規則產生的廢品標記（force=立即賣出時不清）
+    if(player.autoSellOn===false&&!force){player.inv.forEach(i=>{var __pi=__P.e(1410);try{if(i._ruleJunk){i.junk=false;delete i.junkSince;delete i._autoSellQty;delete i._ruleJunk;}}finally{__P.x(__pi)}});return;}   // 🔧 v2.6.91 功能2：停用自動販賣→清除規則產生的廢品標記（force=立即賣出時不清）
     let now = Date.now();
     let craftRemain=_craftReserveMap(getAutoSellRules());   // 🔧 v2.6.91 功能3/4：製作素材保留額度圖
-    player.inv.forEach(i => {
+    player.inv.forEach(i => {var __pi=__P.e(1411);try{
         let x = _autoSellDecision(i,null,craftRemain);
         if (x.sell) {
             if (!i.junk) i.junkSince = now;
@@ -2115,10 +2115,10 @@ function applyAutoSellRules(force) {
             i.junk = false; delete i.junkSince; delete i._autoSellQty;
         }
         i._ruleJunk = !!x.sell;
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 let _asBackup = null;   // 🛡️ v2.6.69 審計#11：規則視窗草稿制——開窗拍快照；Close＝還原（不生效）、儲存規則＝生效
-function openAutoSellRules() {
+function openAutoSellRules() {var __pi=__P.e(1414);try{
     let r = getAutoSellRules();
     if (!_asBackup) _asBackup = { rules: JSON.parse(JSON.stringify(r)), on: player.autoSellOn, global:!!player.autoSellGlobal };   // 只在「第一次開窗」快照（setAutoSellOverride 重繪不覆蓋草稿基準）
     let old = document.getElementById('autosell-rule-modal'); if (old) old.remove();
@@ -2126,7 +2126,7 @@ function openAutoSellRules() {
     let ids = Object.keys(DB.items).filter(id => DB.items[id]).sort((a,b) => (DB.items[a]?.n || a).localeCompare(DB.items[b]?.n || b, 'zh-Hant'));
     let exceptionTypes = [...new Set(ids.map(id => _asEquipType(DB.items[id]) || DB.items[id].type).filter(Boolean))].sort();
     let equipRows = [['wpn','武器'],['arm','防具'],['acc','飾品']].map(([k,n]) => `<label class="as-row"><input id="as-e-${k}" type="checkbox" ${r.equip[k].on?'checked':''}> ${n}，強化值 ≤ <input id="as-em-${k}" type="number" min="0" max="99" value="${r.equip[k].max}"> 自動販賣</label>`).join('');
-    let miscRows = miscTypes.map(t => { let x=r.misc[t]||{on:false,keep:0}; return `<label class="as-row"><input class="as-misc" data-type="${t}" type="checkbox" ${x.on?'checked':''}> ${_asTypeLabel(t)}：每種保留 <input class="as-keep" data-type="${t}" type="number" min="0" value="${x.keep}"> 個，多餘販賣</label>`; }).join('');
+    let miscRows = miscTypes.map(t => {var __pi=__P.e(1413);try{ let x=r.misc[t]||{on:false,keep:0}; return `<label class="as-row"><input class="as-misc" data-type="${t}" type="checkbox" ${x.on?'checked':''}> ${_asTypeLabel(t)}：每種保留 <input class="as-keep" data-type="${t}" type="number" min="0" value="${x.keep}"> 個，多餘販賣</label>`; }finally{__P.x(__pi)}}).join('');
     let itemRows = ids.map(id => `<option value="${id}">${DB.items[id]?.n || id}</option>`).join('');
     let exceptionTypeRows = exceptionTypes.map(t => `<option value="${t}">${_asTypeLabel(t)}</option>`).join('');
     let rules = Object.entries(r.overrides).map(([id,v]) => `<div class="as-ex"><span>${DB.items[id]?.n || id}</span><b>${v==='keep'?'永遠保留':'永遠販賣'}</b><button onclick="deleteAutoSellOverride('${id}')">刪除</button></div>`).join('') || '<div class="as-muted">目前沒有個別例外</div>';
@@ -2141,26 +2141,26 @@ function openAutoSellRules() {
       <div class="as-sec"><div class="as-title">個別例外（全遊戲物品）</div><div class="as-ex-tools"><input id="as-item-search" type="search" placeholder="輸入物品名稱搜尋" oninput="refreshAutoSellItemOptions()"><select id="as-item-type" onchange="refreshAutoSellItemOptions()"><option value="all">全部分類</option>${exceptionTypeRows}</select><select id="as-item-scope" onchange="refreshAutoSellItemOptions()"><option value="all">全部物品</option><option value="held">目前持有</option></select></div><div class="as-override-actions"><select id="as-item">${itemRows}</select><button class="as-keep-btn" onclick="setAutoSellOverride('keep')">永遠保留</button><button class="as-sell-btn" onclick="setAutoSellOverride('sell')">永遠販賣</button></div><div class="as-help">例外依物品本體全局套用，包含未取得物品及其所有強化、祝福、屬性與套裝版本。</div><div id="as-overrides">${rules}</div></div>
       <div class="as-actions"><button onclick="previewAutoSellRules()">預覽符合物品</button><button class="primary" onclick="saveAutoSellRules()">儲存規則</button></div></div>`;
     document.body.appendChild(el);
-}
-function closeAutoSellRules(){ if(_asBackup){ player.autoSellRules=_asBackup.rules; player.autoSellOn=_asBackup.on; player.autoSellGlobal=_asBackup.global; _asBackup=null; try{_renderAutoSellBtn();}catch(e){} }   // 🛡️ 審計#11：Close＝還原快照——預覽/例外操作寫進的草稿全部撤銷，只有「儲存規則」才生效
-    let e=document.getElementById('autosell-rule-modal'); if(e)e.remove(); }
-function _readAutoSellForm(ruleSnapshot){   // 🔧 v2.6.77 ruleSnapshot：預覽傳入「快照複本」→ 表單只讀進複本、完全不動 live 規則與 player.autoSellOn
+}finally{__P.x(__pi)}}
+function closeAutoSellRules(){var __pi=__P.e(1415);try{ if(_asBackup){ player.autoSellRules=_asBackup.rules; player.autoSellOn=_asBackup.on; player.autoSellGlobal=_asBackup.global; _asBackup=null; try{_renderAutoSellBtn();}catch(e){} }   // 🛡️ 審計#11：Close＝還原快照——預覽/例外操作寫進的草稿全部撤銷，只有「儲存規則」才生效
+    let e=document.getElementById('autosell-rule-modal'); if(e)e.remove(); }finally{__P.x(__pi)}}
+function _readAutoSellForm(ruleSnapshot){var __pi=__P.e(1418);try{   // 🔧 v2.6.77 ruleSnapshot：預覽傳入「快照複本」→ 表單只讀進複本、完全不動 live 規則與 player.autoSellOn
     let r=ruleSnapshot || getAutoSellRules(); r.delaySec=Math.max(10,Number(document.getElementById('as-delay').value)||60); if(!ruleSnapshot) player.autoSellOn=document.getElementById('as-on').checked;
-    ['wpn','arm','acc'].forEach(k=>{r.equip[k].on=document.getElementById('as-e-'+k).checked;r.equip[k].max=Math.max(0,Number(document.getElementById('as-em-'+k).value)||0)});
+    ['wpn','arm','acc'].forEach(k=>{var __pi=__P.e(1416);try{r.equip[k].on=document.getElementById('as-e-'+k).checked;r.equip[k].max=Math.max(0,Number(document.getElementById('as-em-'+k).value)||0)}finally{__P.x(__pi)}});
     r.protectBless=document.getElementById('as-pb').checked;r.protectAnc=document.getElementById('as-pa').checked;r.protectAttr=document.getElementById('as-pt').checked;r.protectSet=document.getElementById('as-ps').checked;r.protectLegend=document.getElementById('as-pl').checked;r.protectRelic=document.getElementById('as-prelic').checked;r.protectOldSeries=document.getElementById('as-pold').checked;r.protectCraftEquip=document.getElementById('as-pcraft').checked;r.craftSets=Math.max(1,Number(document.getElementById('as-craftsets').value)||1);if(!ruleSnapshot)player.autoSellGlobal=document.getElementById('as-global').checked;
-    document.querySelectorAll('.as-misc').forEach(x=>{let t=x.dataset.type,k=document.querySelector(`.as-keep[data-type="${t}"]`);r.misc[t]={on:x.checked,keep:Math.max(0,Number(k.value)||0)}}); return r;
-}
-function saveAutoSellRules(){_readAutoSellForm();(player.inv||[]).forEach(i=>{delete i._userKeep;});_saveGlobalAutoSellSettings(player.autoSellGlobal);_asBackup=null;applyAutoSellRules();_renderAutoSellBtn();saveGame();renderTabs();closeAutoSellRules();logSys('<span class="text-amber-300">已儲存自動販賣規則；符合的物品會先進入防呆等待期。</span>')}   // 🔧 v2.6.91 功能5：儲存時把設定寫入/移除全域桶   // 🛡️ 審計#10/#11：儲存＝清除 _userKeep 豁免（規則重編→重新評估）＋捨棄草稿快照（此後 Close 不再還原）
+    document.querySelectorAll('.as-misc').forEach(x=>{var __pi=__P.e(1417);try{let t=x.dataset.type,k=document.querySelector(`.as-keep[data-type="${t}"]`);r.misc[t]={on:x.checked,keep:Math.max(0,Number(k.value)||0)}}finally{__P.x(__pi)}}); return r;
+}finally{__P.x(__pi)}}
+function saveAutoSellRules(){var __pi=__P.e(1419);try{_readAutoSellForm();(player.inv||[]).forEach(i=>{delete i._userKeep;});_saveGlobalAutoSellSettings(player.autoSellGlobal);_asBackup=null;applyAutoSellRules();_renderAutoSellBtn();saveGame();renderTabs();closeAutoSellRules();logSys('<span class="text-amber-300">已儲存自動販賣規則；符合的物品會先進入防呆等待期。</span>')}finally{__P.x(__pi)}}   // 🔧 v2.6.91 功能5：儲存時把設定寫入/移除全域桶   // 🛡️ 審計#10/#11：儲存＝清除 _userKeep 豁免（規則重編→重新評估）＋捨棄草稿快照（此後 Close 不再還原）
 // 🔧 v2.6.77 立即賣出：以目前表單規則「提交生效」（比照儲存規則·但不清 _userKeep 豁免——玩家單件取消仍受保護）→ 關窗 → 走手動一鍵賣出（跳過等待秒數·autoSellJunk(true) 內含 saveGame）
-function sellAutoSellItemsNow(){_readAutoSellForm();_asBackup=null;applyAutoSellRules(player.autoSellOn!==false);   /* 🔌 加掛版補丁:總開關關閉→不套規則,只賣手動標記的廢品 */_renderAutoSellBtn();closeAutoSellRules();autoSellJunk(true)}   // 🔌 加掛版補丁:開關開著才 force 套規則;關閉時只賣手動標記(上游原為無條件 force)
-function _autoSellPlainItemName(item) {   // 🔧 v2.6.77 預覽清單去 HTML：getItemFullName 回傳含 <span> 上色 → 轉純文字
+function sellAutoSellItemsNow(){var __pi=__P.e(1420);try{_readAutoSellForm();_asBackup=null;applyAutoSellRules(player.autoSellOn!==false);   /* 🔌 加掛版補丁:總開關關閉→不套規則,只賣手動標記的廢品 */_renderAutoSellBtn();closeAutoSellRules();autoSellJunk(true)}finally{__P.x(__pi)}}   // 🔌 加掛版補丁:開關開著才 force 套規則;關閉時只賣手動標記(上游原為無條件 force)
+function _autoSellPlainItemName(item) {var __pi=__P.e(1421);try{   // 🔧 v2.6.77 預覽清單去 HTML：getItemFullName 回傳含 <span> 上色 → 轉純文字
     let box = document.createElement('div');
     box.innerHTML = getItemFullName(item);
     return (box.textContent || box.innerText || DB.items[item.id]?.n || item.id).trim();
-}
-function closeAutoSellPreview(){let e=document.getElementById('autosell-preview-modal');if(e)e.remove()}
+}finally{__P.x(__pi)}}
+function closeAutoSellPreview(){var __pi=__P.e(1422);try{let e=document.getElementById('autosell-preview-modal');if(e)e.remove()}finally{__P.x(__pi)}}
 // 🔧 v2.6.77 預覽重做（參考用戶 2667 修正版）：①表單讀進「快照複本」→ 預覽零副作用、不儲存規則；②自建 DOM 覆蓋層（z-index 10060 高於規則視窗 10050）→ 不被規則頁蓋住；③物品名稱轉純文字 → 不再出現 HTML 語法
-function previewAutoSellRules(){
+function previewAutoSellRules(){var __pi=__P.e(1424);try{
     let previewRules=JSON.parse(JSON.stringify(getAutoSellRules()));
     _readAutoSellForm(previewRules);
     closeAutoSellPreview();
@@ -2180,23 +2180,23 @@ function previewAutoSellRules(){
     if(!a.length){body.textContent='目前沒有符合規則的物品。'}
     else {
         let summary=document.createElement('div'); summary.textContent=`目前符合 ${a.length} 種物品：`; summary.style.marginBottom='8px'; body.appendChild(summary);
-        a.forEach(o=>{let row=document.createElement('div');row.textContent=`${_autoSellPlainItemName(o.i)} × ${o.x.qty}`;row.style.padding='4px 0';row.style.borderBottom='1px solid #263449';body.appendChild(row)});
+        a.forEach(o=>{var __pi=__P.e(1423);try{let row=document.createElement('div');row.textContent=`${_autoSellPlainItemName(o.i)} × ${o.x.qty}`;row.style.padding='4px 0';row.style.borderBottom='1px solid #263449';body.appendChild(row)}finally{__P.x(__pi)}});
     }
     panel.appendChild(body); overlay.appendChild(panel); document.body.appendChild(overlay);
-}
-function refreshAutoSellItemOptions(){
+}finally{__P.x(__pi)}}
+function refreshAutoSellItemOptions(){var __pi=__P.e(1426);try{
     let select=document.getElementById('as-item'); if(!select)return;
     let q=(document.getElementById('as-item-search')?.value||'').trim().toLowerCase();
     let type=document.getElementById('as-item-type')?.value||'all';
     let scope=document.getElementById('as-item-scope')?.value||'all';
     let held=new Set((player.inv||[]).map(i=>i.id));
-    let ids=Object.keys(DB.items).filter(id=>{let d=DB.items[id];if(!d)return false;let cat=_asEquipType(d)||d.type;if(type!=='all'&&cat!==type)return false;if(scope==='held'&&!held.has(id))return false;return !q||((d.n||id)+' '+id).toLowerCase().includes(q)}).sort((a,b)=>(DB.items[a]?.n||a).localeCompare(DB.items[b]?.n||b,'zh-Hant'));
+    let ids=Object.keys(DB.items).filter(id=>{var __pi=__P.e(1425);try{let d=DB.items[id];if(!d)return false;let cat=_asEquipType(d)||d.type;if(type!=='all'&&cat!==type)return false;if(scope==='held'&&!held.has(id))return false;return !q||((d.n||id)+' '+id).toLowerCase().includes(q)}finally{__P.x(__pi)}}).sort((a,b)=>(DB.items[a]?.n||a).localeCompare(DB.items[b]?.n||b,'zh-Hant'));
     select.innerHTML=ids.map(id=>`<option value="${id}">${DB.items[id]?.n||id}${DB.items[id]?.noSell?'（不可販賣）':''}</option>`).join('');
     if(!ids.length)select.innerHTML='<option value="">沒有符合的物品</option>';
-}
-function setAutoSellOverride(v){let id=document.getElementById('as-item').value;if(!id)return;_readAutoSellForm();getAutoSellRules().overrides[id]=v;openAutoSellRules()}
-function deleteAutoSellOverride(id){_readAutoSellForm();delete getAutoSellRules().overrides[id];openAutoSellRules()}
-function toggleLock(uid) {
+}finally{__P.x(__pi)}}
+function setAutoSellOverride(v){var __pi=__P.e(1427);try{let id=document.getElementById('as-item').value;if(!id)return;_readAutoSellForm();getAutoSellRules().overrides[id]=v;openAutoSellRules()}finally{__P.x(__pi)}}
+function deleteAutoSellOverride(id){var __pi=__P.e(1428);try{_readAutoSellForm();delete getAutoSellRules().overrides[id];openAutoSellRules()}finally{__P.x(__pi)}}
+function toggleLock(uid) {var __pi=__P.e(1429);try{
     let item = player.inv.find(i => i.uid === uid);
     if (item) {
         item.lock = !item.lock;
@@ -2218,9 +2218,9 @@ function toggleLock(uid) {
         openModal(item, false);
         renderTabs();
     }
-}
+}finally{__P.x(__pi)}}
 
-function sellItem(uid, count, unitPrice) {
+function sellItem(uid, count, unitPrice) {var __pi=__P.e(1430);try{
     let item = player.inv.find(i => i.uid === uid);
     if (!item || item.lock) return;
     if (DB.items[item.id] && DB.items[item.id].noSell && !(typeof trialDropBlocked === 'function' && trialDropBlocked(item.id))) { logSys('此物品無法販售。'); return; }   // 🏅 精通之證等不可販售；🔒 例外：「非本職的試煉道具」(誤撿/倉庫帶來、本職用不到)允許賣出清理，本職的試煉道具仍受保護
@@ -2239,21 +2239,21 @@ function sellItem(uid, count, unitPrice) {
     renderTabs();
     updateUI();
     if(_wasGrant) { calcStats(); renderSkillSelects(); }   // 失去授予技能頭盔：立即更新
-}
+}finally{__P.x(__pi)}}
 
-function closeModal() { document.getElementById('item-modal').classList.add('hidden'); }
-function _pvpTabEsc(s) {
+function closeModal() {var __pi=__P.e(1431);try{ document.getElementById('item-modal').classList.add('hidden'); }finally{__P.x(__pi)}}
+function _pvpTabEsc(s) {var __pi=__P.e(1432);try{
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
-}
-function _pvpTabMix(a, b, t) {
+}finally{__P.x(__pi)}}
+function _pvpTabMix(a, b, t) {var __pi=__P.e(1433);try{
     t = Math.max(0, Math.min(1, Number(t) || 0));
     let pa = [parseInt(a.slice(1,3),16), parseInt(a.slice(3,5),16), parseInt(a.slice(5,7),16)];
     let pb = [parseInt(b.slice(1,3),16), parseInt(b.slice(3,5),16), parseInt(b.slice(5,7),16)];
     return '#' + pa.map((x, i) => Math.round(x + (pb[i] - x) * t).toString(16).padStart(2, '0')).join('');
-}
-function updatePvpButtonTone() {
+}finally{__P.x(__pi)}}
+function updatePvpButtonTone() {var __pi=__P.e(1434);try{
     let btn = document.getElementById('btn-pvp');
     if (!btn) return;
     let align = (typeof pvpClampAlignment === 'function') ? pvpClampAlignment(player && player.alignmentValue) : Math.max(-32767, Math.min(32767, Math.round(Number(player && player.alignmentValue) || 0)));
@@ -2281,13 +2281,13 @@ function updatePvpButtonTone() {
     btn.style.color = fg;
     btn.style.borderColor = border;
     btn.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 2px rgba(0,0,0,.35)';
-}
+}finally{__P.x(__pi)}}
 let _socialPanelMode = 'pvp';
-function setSocialPanelMode(mode) {
+function setSocialPanelMode(mode) {var __pi=__P.e(1435);try{
     _socialPanelMode = mode === 'private' ? 'private' : 'pvp';
     renderPvpTab();
-}
-function _socialNpcRow(rec) {
+}finally{__P.x(__pi)}}
+function _socialNpcRow(rec) {var __pi=__P.e(1436);try{
     if (!rec || !rec.n) return '';
     let align = typeof pvpClampAlignment === 'function' ? pvpClampAlignment(rec.alignmentValue) : Number(rec.alignmentValue) || 0;
     let name = typeof pvpNameHtml === 'function'
@@ -2302,8 +2302,8 @@ function _socialNpcRow(rec) {
         </div>
         <button class="btn shrink-0 px-3 py-2 text-sm font-bold bg-cyan-950 hover:bg-cyan-900 border-cyan-700 text-cyan-100" onclick="socialOpenPrivateByName('${arg}')">私訊</button>
     </div>`;
-}
-function _socialPrivatePanelHtml() {
+}finally{__P.x(__pi)}}
+function _socialPrivatePanelHtml() {var __pi=__P.e(1437);try{
     let recent = typeof socialGetRecentContacts === 'function' ? socialGetRecentContacts() : [];
     return `<div class="flex flex-col gap-3">
         <div class="bg-slate-900/80 border border-slate-700 rounded p-3">
@@ -2321,8 +2321,8 @@ function _socialPrivatePanelHtml() {
             ${recent.map(_socialNpcRow).join('') || '<div class="text-slate-500 text-sm bg-slate-900/60 border border-slate-800 rounded p-4 text-center">目前沒有私訊紀錄。</div>'}
         </div>
     </div>`;
-}
-function renderSocialNpcSearch(query) {
+}finally{__P.x(__pi)}}
+function renderSocialNpcSearch(query) {var __pi=__P.e(1438);try{
     let box = document.getElementById('social-npc-search-results');
     if (!box) return;
     let clean = String(query || '').trim();
@@ -2333,8 +2333,8 @@ function renderSocialNpcSearch(query) {
     let rows = typeof socialSearchNpcCandidates === 'function' ? socialSearchNpcCandidates(clean) : [];
     box.innerHTML = rows.map(_socialNpcRow).join('') ||
         '<div class="text-slate-500 text-sm border border-slate-800 rounded p-3 text-center">找不到符合的玩家 NPC。</div>';
-}
-function renderPvpTab() {
+}finally{__P.x(__pi)}}
+function renderPvpTab() {var __pi=__P.e(1440);try{
     let div = document.getElementById('tab-pvp');
     if (!div || !player || !player.cls) return;
     if (typeof pvpEnsureState === 'function') pvpEnsureState();
@@ -2365,7 +2365,7 @@ function renderPvpTab() {
     } else if (clanConflict && clanConflict.hasNpcOnly) {
         pvpHint = 'NPC單方面宣戰：即使關閉 PVP，野外仍有 1% 機率遭遇該敵盟。';
     }
-    let rows = (player.pvpRevengeList || []).map((r, i) => {
+    let rows = (player.pvpRevengeList || []).map((r, i) => {var __pi=__P.e(1439);try{
         let a = (typeof pvpClampAlignment === 'function') ? pvpClampAlignment(r.alignmentValue) : (Number(r.alignmentValue) || 0);
         let n = (typeof pvpNameHtml === 'function') ? pvpNameHtml(r.n, a, 'font-bold') : `<span class="font-bold">${_pvpTabEsc(r.n)}</span>`;
         let chasing = player.trollPlayers && player.trollPlayers.some(t => t && t.n === r.n && (t.pvpRevenge || t.noExpire));
@@ -2378,7 +2378,7 @@ function renderPvpTab() {
             </div>
             <button class="btn shrink-0 px-3 py-2 text-sm font-bold ${disabled ? 'opacity-50' : 'bg-red-900 hover:bg-red-800 border-red-600 text-red-100'}" ${disabled} onclick="openPvpRevengeTauntMenu(decodeURIComponent('${_nArg}'),event)">${chasing ? '追殺中' : '嗆他'}</button>
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     div.innerHTML = socialNav + `
         <div class="flex flex-col gap-3">
             <div class="bg-slate-900/80 border border-slate-700 rounded p-3">
@@ -2402,8 +2402,8 @@ function renderPvpTab() {
             </div>
             ${rows || '<div class="text-slate-500 text-sm bg-slate-900/60 border border-slate-800 rounded p-4 text-center">目前沒有復仇目標。</div>'}
         </div>`;
-}
-function setPvpMode(on) {
+}finally{__P.x(__pi)}}
+function setPvpMode(on) {var __pi=__P.e(1441);try{
     if (typeof pvpEnsureState === 'function') pvpEnsureState();
     if (!on && typeof npcClanWarActive === 'function' && npcClanWarActive(player)) {
         player.pvpOn = true;
@@ -2413,7 +2413,7 @@ function setPvpMode(on) {
     player.pvpOn = !!on;
     saveGame();
     renderPvpTab();
-}
+}finally{__P.x(__pi)}}
 const PVP_REVENGE_TAUNT_LINES = [
     '剛剛那刀我記住了，現在換你準備回村。',
     '殺我一次很開心？等一下看你還笑不笑得出來。',
@@ -2467,18 +2467,18 @@ const PVP_REVENGE_TAUNT_LINES = [
     '殺完人就想當路人？名字都紅到我眼裡了。'
 ];
 let _pvpRevengeTauntMenu = null, _pvpRevengeTauntMenuHandler = null, _pvpRevengeTauntChoiceState = null;
-function _pvpRevengeTauntArg(name) {
+function _pvpRevengeTauntArg(name) {var __pi=__P.e(1442);try{
     return encodeURIComponent(String(name || '')).replace(/'/g, '%27');
-}
-function _pvpRevengeTauntPickThree() {
+}finally{__P.x(__pi)}}
+function _pvpRevengeTauntPickThree() {var __pi=__P.e(1443);try{
     let pool = PVP_REVENGE_TAUNT_LINES.slice();
     for (let i = pool.length - 1; i > 0; i--) {
         let j = Math.floor(Math.random() * (i + 1));
         let tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     return pool.slice(0, 3);
-}
-function _closePvpRevengeTauntMenu() {
+}finally{__P.x(__pi)}}
+function _closePvpRevengeTauntMenu() {var __pi=__P.e(1444);try{
     if (_pvpRevengeTauntMenu && _pvpRevengeTauntMenu.parentNode) _pvpRevengeTauntMenu.parentNode.removeChild(_pvpRevengeTauntMenu);
     _pvpRevengeTauntMenu = null;
     _pvpRevengeTauntChoiceState = null;
@@ -2486,8 +2486,8 @@ function _closePvpRevengeTauntMenu() {
         try { document.removeEventListener('click', _pvpRevengeTauntMenuHandler); } catch (e) {}
         _pvpRevengeTauntMenuHandler = null;
     }
-}
-function _mountPvpRevengeTauntMenu(menu, ev) {
+}finally{__P.x(__pi)}}
+function _mountPvpRevengeTauntMenu(menu, ev) {var __pi=__P.e(1447);try{
     document.body.appendChild(menu);
     let x = ev && Number.isFinite(ev.clientX) ? ev.clientX : Math.round(window.innerWidth / 2);
     let y = ev && Number.isFinite(ev.clientY) ? ev.clientY : Math.round(window.innerHeight / 2);
@@ -2495,15 +2495,15 @@ function _mountPvpRevengeTauntMenu(menu, ev) {
     menu.style.left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y + 8, window.innerHeight - rect.height - 8)) + 'px';
     _pvpRevengeTauntMenu = menu;
-    setTimeout(() => {
+    setTimeout(() => {var __pi=__P.e(1446);try{
         if (_pvpRevengeTauntMenu !== menu) return;
-        _pvpRevengeTauntMenuHandler = e => {
+        _pvpRevengeTauntMenuHandler = e => {var __pi=__P.e(1445);try{
             if (!_pvpRevengeTauntMenu || !_pvpRevengeTauntMenu.contains(e.target)) _closePvpRevengeTauntMenu();
-        };
+        }finally{__P.x(__pi)}};
         document.addEventListener('click', _pvpRevengeTauntMenuHandler);
-    }, 0);
-}
-function openPvpRevengeTauntMenu(i, ev) {
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
+function openPvpRevengeTauntMenu(i, ev) {var __pi=__P.e(1448);try{
     if (ev) {
         ev.preventDefault();
         ev.stopPropagation();
@@ -2529,8 +2529,8 @@ function openPvpRevengeTauntMenu(i, ev) {
             `<button type="button" onclick="pvpRevenge(decodeURIComponent('${arg}'),${index})">${esc(line)}</button>`
         ).join('');
     _mountPvpRevengeTauntMenu(menu, ev);
-}
-function pvpRevenge(i, choiceIndex) {
+}finally{__P.x(__pi)}}
+function pvpRevenge(i, choiceIndex) {var __pi=__P.e(1449);try{
     if (typeof pvpEnsureState === 'function') pvpEnsureState();
     let list = player.pvpRevengeList || [];
     let r = (typeof i === 'string') ? list.find(x => x && x.n === i) : list[i];   // 🐛 v3.5.74 稽核修#2：以名字定位（index 僅舊呼叫相容）
@@ -2555,19 +2555,19 @@ function pvpRevenge(i, choiceIndex) {
     saveGame();
     updateUI();
     renderPvpTab();
-}
-function switchTab(t, btn) {
+}finally{__P.x(__pi)}}
+function switchTab(t, btn) {var __pi=__P.e(1451);try{
     Array.from(btn.parentElement.children).forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     // 👇 更新陣列名單
-    ['stats', 'equip', 'weapons', 'skill', 'armors', 'items', 'audit', 'pvp', 'clan', 'automation'].forEach(id => { let _e = document.getElementById(`tab-${id}`); if(_e) _e.classList.add('hidden'); });   // 🔧 v2.6.74 自動化設定改分頁內嵌（tab-automation）
+    ['stats', 'equip', 'weapons', 'skill', 'armors', 'items', 'audit', 'pvp', 'clan', 'automation'].forEach(id => {var __pi=__P.e(1450);try{ let _e = document.getElementById(`tab-${id}`); if(_e) _e.classList.add('hidden'); }finally{__P.x(__pi)}});   // 🔧 v2.6.74 自動化設定改分頁內嵌（tab-automation）
     document.getElementById(`tab-${t}`).classList.remove('hidden');
     if(typeof setEquipmentPanelEmbedded === 'function') setEquipmentPanelEmbedded(t === 'equip');
     if(t === 'audit' && typeof renderAuditTab === 'function') renderAuditTab();
     if(t === 'pvp' && typeof renderPvpTab === 'function') renderPvpTab();
     if(t === 'clan' && typeof renderClanTab === 'function') renderClanTab();
     if(t === 'automation' && typeof syncNpcLanguageSetting === 'function') syncNpcLanguageSetting();
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🤝 協力傭兵隊伍面板（Phase 1：顯示血/魔/經驗條＋每傭兵攻擊技能/治癒魔法設定）=====
 let _squadSigTeam = '';      // 🩹 v3.2.74 拆兩簽章：team 分頁(血/魔/經驗條·含寵物/召喚 HP 5%階)——變動才重建 team DOM
@@ -2576,11 +2576,11 @@ let _squadTab = 'team';      // 目前分頁：team / skill
 let _autoCollapseInit = false;   // 自動化設定收合偏好只在首次套用
 
 // 依某個傭兵「自身的可學技能」產生攻擊／治癒下拉選項（比照 renderSkillSelects 過濾，但讀 ally 而非 player）
-function _allySkillOptions(ally, kind, cur) {
+function _allySkillOptions(ally, kind, cur) {var __pi=__P.e(1453);try{
     let opts = '<option value="">無</option>';
     let skills = (ally && ally.skills) ? ally.skills : [];
     let sorted = [...skills].filter(s => DB.skills[s] && !DB.skills[s].procOnly).sort((a, b) => (DB.skills[a].tier || 0) - (DB.skills[b].tier || 0));
-    sorted.forEach(sid => {
+    sorted.forEach(sid => {var __pi=__P.e(1452);try{
         let sk = DB.skills[sid];
         // ⚠️ ally.skills 皆為「該傭兵已學會」的技能→一律可選；不可用 skillReqLv 判可用性（那會依『目前玩家』職業誤判，使跨職業傭兵如幻術士的攻擊技全被 disabled）
         // 🧝 v3.8.5 唯一例外＝妖精屬性閘：改讀 **ally.elfEle**（傭兵快照自帶）而非 player.elfEle 就不會誤判。
@@ -2593,24 +2593,24 @@ function _allySkillOptions(ally, kind, cur) {
             : ((sk.type === 'heal' && !sk.autoBuff && !['sk_antidote', 'sk_holy_light', 'sk_cancel'].includes(sid)) || (sk.type === 'atk' && sk.healSlot));
         if (!match) return;
         opts += `<option value="${sid}"${cur === sid ? ' selected' : ''}>${sk.n}</option>`;
-    });
+    }finally{__P.x(__pi)}});
     return opts;
-}
+}finally{__P.x(__pi)}}
 // 🆕 v3.0.97 傭兵「自動維持」勾選列：把受 _mercAutoOn 閘控制的技能（buff/召喚/團隊回復/淨化/持續傷害/立方）列成小勾選，逐兵開關。
 //   勾選狀態＝_mercAutoOn(a,sid)（覆寫優先·否則來源角色快照）；toggle→setAllyAutoBuff。無此類技能→不顯示本列。
-function _allyAutoBuffChips(a) {
+function _allyAutoBuffChips(a) {var __pi=__P.e(1455);try{
     let list = (typeof allyAutoCastableSkills === 'function') ? allyAutoCastableSkills(a) : [];
     if (!list.length) return '';
     let s = a._slot;
-    let chips = list.map(it => {
+    let chips = list.map(it => {var __pi=__P.e(1454);try{
         let on = (typeof _mercAutoOn === 'function') ? _mercAutoOn(a, it.sid) : false;
         let name = (it.sid === 'sk_zombie' && a.eq && a.eq.shield && equipmentBaseId(a.eq.shield) === 'relic_necro_book') ? '骷髏復生' : it.n;
         return `<label class="flex items-center gap-0.5 px-1 rounded border cursor-pointer" style="border-color:${on ? '#0891b2' : '#475569'};background:${on ? 'rgba(8,145,178,0.18)' : 'rgba(15,23,42,0.4)'};" title="自動維持 ${name}（${it.cat}）"><input type="checkbox" ${on ? 'checked' : ''} onchange="setAllyAutoBuff('${s}','${it.sid}',this.checked)" style="width:11px;height:11px;margin:0;"><span style="color:${on ? '#67e8f9' : '#94a3b8'};">${name}</span></label>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     return `<div class="flex flex-col gap-0.5" style="margin-top:1px;"><span class="text-cyan-400 font-bold" style="font-size:10px;">自動維持（增益／召喚／回復／淨化）</span><div class="flex flex-wrap gap-1" style="font-size:10px;line-height:1.4;">${chips}</div></div>`;
-}
+}finally{__P.x(__pi)}}
 
-function renderSquadPanel() {
+function renderSquadPanel() {var __pi=__P.e(1460);try{
     // The field HUD reads the live party directly. Opening a roster or orders
     // tab renders this native list from the current party before mounting it.
     if (window.GiranPanels?.nativeSquadHidden()) return;
@@ -2640,7 +2640,7 @@ function renderSquadPanel() {
     let _squadRebuilt = false;
     if (sigTeam !== _squadSigTeam) {
         _squadSigTeam = sigTeam;
-        document.getElementById('squad-tab-team').innerHTML = allies.map((a, i) => {
+        document.getElementById('squad-tab-team').innerHTML = allies.map((a, i) => {var __pi=__P.e(1456);try{
             let s = a._slot;
             const rank = i + 2;
             const place = rank > GiranPartyView.combatLimit ? '（後備）' : rank > GiranPartyView.limit ? '（參戰）' : '';
@@ -2667,7 +2667,7 @@ function renderSquadPanel() {
                     <div class="bar-bg compact-team-bar" title="MP"><div id="squad-mp-${s}" class="bar-fill bg-blue-600" style="width:100%"></div><div id="squad-mp-txt-${s}" class="bar-text text-white">0/0</div></div>
                 </div>
             </div>`;
-        }).join('')
+        }finally{__P.x(__pi)}}).join('')
             + ((typeof renderPetTeamHTML === 'function') ? renderPetTeamHTML() : '')
             + ((typeof renderSummonTeamHTML === 'function') ? renderSummonTeamHTML() : '')
             + ((typeof renderMercSummonTeamHTML === 'function') ? renderMercSummonTeamHTML() : '')
@@ -2677,7 +2677,7 @@ function renderSquadPanel() {
     if (sigSkill !== _squadSigSkill) {
         _squadSigSkill = sigSkill;
         const potionButton=allies.length?'<button type="button" id="giran-squad-potions" class="py-1 px-2 text-sm rounded border" onclick="applySquadPotionThreshold()">將隊長喝水門檻套用至全隊</button>':'';
-        document.getElementById('squad-tab-skill').innerHTML = potionButton + allies.map(a => {
+        document.getElementById('squad-tab-skill').innerHTML = potionButton + allies.map(a => {var __pi=__P.e(1457);try{
             let s = a._slot;
             let hpPct = (a._healHpPct != null) ? a._healHpPct : 70;
             let potPct = (a._potHpPct != null) ? a._potHpPct : ((a._hpSafePct != null) ? a._hpSafePct : 0);
@@ -2694,13 +2694,13 @@ function renderSquadPanel() {
                 </div>
                 ${_allyAutoBuffChips(a)}
             </div>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         _squadRebuilt = true;
     }
     if (_squadRebuilt) switchSquadTab(_squadTab);   // 有任一分頁重建→還原目前分頁與按鈕高亮
     _squadLiveBars();
     // 每幀更新血/魔/經驗條（不重建 DOM）
-    allies.forEach(a => {
+    allies.forEach(a => {var __pi=__P.e(1459);try{
         let s = a._slot, el;
         if (a._downed) {   // 🤝 倒地卡：更新兩種復活鈕（返生術=學會+MP夠即可立即；卷軸=死亡15秒後+持有）
             let rb = document.getElementById('squad-rez-' + s);
@@ -2739,14 +2739,14 @@ function renderSquadPanel() {
         }
         if ((el = document.getElementById('squad-status-' + s))) {   // 🤝 Phase4：傭兵異常狀態小字（無狀態時空白不佔版面）
             let _ss = a.statuses || {}, _out = [];
-            [['stun', '暈眩'], ['freeze', '冰凍'], ['stone', '石化'], ['paralyze', '麻痺'], ['sleep', '沉睡'], ['silence', '沉默'], ['magicseal', '魔封'], ['poison', '中毒'], ['burn', '灼燒'], ['scald', '燙傷'], ['bleed', '出血'], ['slowAtk', '緩速'], ['weaken', '弱化'], ['disease', '疾病'], ['blind', '目盲'], ['potionFrost', '藥水霜化'], ['foulWater', '汙濁之水']].forEach(p => { if ((_ss[p[0]] || 0) > 0) _out.push(p[1]); });   // 🌊 v3.6.20 含汙濁之水
+            [['stun', '暈眩'], ['freeze', '冰凍'], ['stone', '石化'], ['paralyze', '麻痺'], ['sleep', '沉睡'], ['silence', '沉默'], ['magicseal', '魔封'], ['poison', '中毒'], ['burn', '灼燒'], ['scald', '燙傷'], ['bleed', '出血'], ['slowAtk', '緩速'], ['weaken', '弱化'], ['disease', '疾病'], ['blind', '目盲'], ['potionFrost', '藥水霜化'], ['foulWater', '汙濁之水']].forEach(p => {var __pi=__P.e(1458);try{ if ((_ss[p[0]] || 0) > 0) _out.push(p[1]); }finally{__P.x(__pi)}});   // 🌊 v3.6.20 含汙濁之水
             el.textContent = _out.length ? ('⚠ ' + _out.join('·')) : '';
         }
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
 // ⚡ 11-29：隊伍分頁裡召喚物／傭兵召喚物／城堡護衛的血條與倒數就地更新（原本血量每變 5% 就整個分頁重建）
-function _squadLiveBars() {
+function _squadLiveBars() {var __pi=__P.e(1464);try{
     try {
         const box = document.getElementById('squad-tab-team');
         if (!box || !box.firstChild || typeof player === 'undefined' || !player || !player.cls) return;
@@ -2754,35 +2754,35 @@ function _squadLiveBars() {
         const timeEl = box.querySelector('[data-live-sumtime]');
         if (!bars.length && !timeEl) return;
         const byUid = new Map();
-        const add = s => { if (s && s.uid != null) byUid.set(String(s.uid), s); };
+        const add = s => {var __pi=__P.e(1461);try{ if (s && s.uid != null) byUid.set(String(s.uid), s); }finally{__P.x(__pi)}};
         try { if (typeof summonV2List === 'function') summonV2List().forEach(add); } catch (e) {}
         try { if (typeof necroSkeletonList === 'function') necroSkeletonList().forEach(add); } catch (e) {}
         try { if (typeof mercSummonList === 'function') mercSummonList().forEach(add); } catch (e) {}
         try { (player.allies || []).forEach(a => { if (a && a.summon) add(a.summon); }); } catch (e) {}
         try { if (typeof guardV2List === 'function') guardV2List().forEach(add); } catch (e) {}
         const now = Date.now();
-        bars.forEach(el => {
+        bars.forEach(el => {var __pi=__P.e(1462);try{
             const s = byUid.get(el.dataset.liveHp); if (!s) return;
             const pct = s._downed ? 0 : Math.max(0, Math.min(100, Math.floor((s.hp || 0) / Math.max(1, s.mhp || 1) * 100)));
             const w = pct + '%'; if (el.style.width !== w) el.style.width = w;
-        });
-        box.querySelectorAll('[data-live-hptxt]').forEach(el => {
+        }finally{__P.x(__pi)}});
+        box.querySelectorAll('[data-live-hptxt]').forEach(el => {var __pi=__P.e(1463);try{
             const s = byUid.get(el.dataset.liveHptxt); if (!s) return;
             const t = s._downed ? ('復活 ' + (s._reviveAt ? Math.max(0, Math.ceil((s._reviveAt - now) / 1000)) : 0) + 's') : ((s.hp || 0) + '/' + (s.mhp || 0));
             if (el.textContent !== t) el.textContent = t;
-        });
+        }finally{__P.x(__pi)}});
         if (timeEl && typeof summonV2ActiveSk === 'function') {
             const sk = summonV2ActiveSk(), remain = Math.max(0, Math.ceil((player.buffs && player.buffs[sk]) || 0));
             const t = remain > 0 ? Math.floor(remain / 60) + ':' + String(remain % 60).padStart(2, '0') : '';
             if (timeEl.textContent !== t) timeEl.textContent = t;
         }
     } catch (e) {}
-}
-setInterval(() => { if (!document.hidden && !(typeof catchupActive === 'function' && catchupActive())) _squadLiveBars(); }, 500);
+}finally{__P.x(__pi)}}
+setInterval(() => {var __pi=__P.e(1465);try{ if (!document.hidden && !(typeof catchupActive === 'function' && catchupActive())) _squadLiveBars(); }finally{__P.x(__pi)}}, 500);
 
-function switchSquadTab(t) {
+function switchSquadTab(t) {var __pi=__P.e(1467);try{
     _squadTab = t;
-    ['team', 'skill'].forEach(id => {
+    ['team', 'skill'].forEach(id => {var __pi=__P.e(1466);try{
         let e = document.getElementById('squad-tab-' + id); if (e) e.classList.toggle('hidden', id !== t);
         let b = document.getElementById('squad-tab-btn-' + id);
         if (b) {
@@ -2791,14 +2791,14 @@ function switchSquadTab(t) {
             b.style.borderColor = on ? '#f59e0b' : '#475569';     // amber-500 / slate-600
             b.style.color = on ? '#ffffff' : '#cbd5e1';
         }
-    });
-}
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 
-function _findAlly(slot) { return (player.allies || []).find(a => a && String(a._slot) === String(slot)); }
-function setAllyAtkSkill(slot, val) { let a = _findAlly(slot); if (a) { a._atkSkill = val || ''; saveGame(); } }   // _atkSkill 即時生效（傭兵攻擊路徑直接讀 ally._atkSkill）
-function setAllyHealSkill(slot, val) { let a = _findAlly(slot); if (a) { a._healSkill = val || ''; saveGame(); } }   // _healSkill 儲存待 Phase 3 傭兵自動補血讀取
-function setAllyConvertSkill(slot, val) { let a = _findAlly(slot); if (a) { a._convertSkill = val || ''; saveGame(); } }   // 🔄 v2.6.4 轉換技能（type:'convert'／立方和諧）：即時生效（allyCubeTick/轉換施放路徑直接讀 ally._convertSkill）
-function applySquadPotionThreshold() {
+function _findAlly(slot) {var __pi=__P.e(1468);try{ return (player.allies || []).find(a => a && String(a._slot) === String(slot)); }finally{__P.x(__pi)}}
+function setAllyAtkSkill(slot, val) {var __pi=__P.e(1469);try{ let a = _findAlly(slot); if (a) { a._atkSkill = val || ''; saveGame(); } }finally{__P.x(__pi)}}   // _atkSkill 即時生效（傭兵攻擊路徑直接讀 ally._atkSkill）
+function setAllyHealSkill(slot, val) {var __pi=__P.e(1470);try{ let a = _findAlly(slot); if (a) { a._healSkill = val || ''; saveGame(); } }finally{__P.x(__pi)}}   // _healSkill 儲存待 Phase 3 傭兵自動補血讀取
+function setAllyConvertSkill(slot, val) {var __pi=__P.e(1471);try{ let a = _findAlly(slot); if (a) { a._convertSkill = val || ''; saveGame(); } }finally{__P.x(__pi)}}   // 🔄 v2.6.4 轉換技能（type:'convert'／立方和諧）：即時生效（allyCubeTick/轉換施放路徑直接讀 ally._convertSkill）
+function applySquadPotionThreshold() {var __pi=__P.e(1473);try{
     if (!state.running || document.body.classList.contains('giran-guest')) return false;
     const allies=(player.allies||[]).filter(Boolean), control=document.getElementById('set-hp-pot');
     if(!allies.length || !control || !Number.isFinite(Number.parseInt(control.value,10)))return false;
@@ -2806,18 +2806,18 @@ function applySquadPotionThreshold() {
     const prior=allies.map(a=>a._potHpPct);
     for(const ally of allies)ally._potHpPct=threshold;
     if(!saveGame()){
-        allies.forEach((a,i)=>{if(prior[i]===undefined)delete a._potHpPct;else a._potHpPct=prior[i];});
+        allies.forEach((a,i)=>{var __pi=__P.e(1472);try{if(prior[i]===undefined)delete a._potHpPct;else a._potHpPct=prior[i];}finally{__P.x(__pi)}});
         return false;
     }
     _squadSigSkill='';renderSquadPanel();
     logSys(allies.length+' 名隊員的喝水門檻已設為 '+threshold+'%。');return true;
-}
-function setAllyHealHp(slot, val) { let a = _findAlly(slot); if (a) { a._healHpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }
-function setAllyPotHp(slot, val) { let a = _findAlly(slot); if (a) { a._potHpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }   // 🍶 v2.6.4 喝藥水門檻（獨立·低於此%→喝隊長藥水；0=關閉）
-function setAllyHpSkill(slot, val) { let a = _findAlly(slot); if (a) { a._hpSkillPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }   // 🛡️ v2.6.4 停耗HP技門檻（獨立·低於此%→暫停龍騎HP技/轉換技/立方和諧；0=關閉）
-function setAllyCastMp(slot, val) { let a = _findAlly(slot); if (a) { a._castMpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }   // 🆕 v2.6.27 施法MP門檻（MP% 高於此才施放攻擊技·0=不限·allyActWithSkillGate 讀 allyCastMpPct）
+}finally{__P.x(__pi)}}
+function setAllyHealHp(slot, val) {var __pi=__P.e(1474);try{ let a = _findAlly(slot); if (a) { a._healHpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }finally{__P.x(__pi)}}
+function setAllyPotHp(slot, val) {var __pi=__P.e(1475);try{ let a = _findAlly(slot); if (a) { a._potHpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }finally{__P.x(__pi)}}   // 🍶 v2.6.4 喝藥水門檻（獨立·低於此%→喝隊長藥水；0=關閉）
+function setAllyHpSkill(slot, val) {var __pi=__P.e(1476);try{ let a = _findAlly(slot); if (a) { a._hpSkillPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }finally{__P.x(__pi)}}   // 🛡️ v2.6.4 停耗HP技門檻（獨立·低於此%→暫停龍騎HP技/轉換技/立方和諧；0=關閉）
+function setAllyCastMp(slot, val) {var __pi=__P.e(1477);try{ let a = _findAlly(slot); if (a) { a._castMpPct = Math.max(0, Math.min(100, parseInt(val) || 0)); saveGame(); } }finally{__P.x(__pi)}}   // 🆕 v2.6.27 施法MP門檻（MP% 高於此才施放攻擊技·0=不限·allyActWithSkillGate 讀 allyCastMpPct）
 // 🆕 v3.0.97 逐兵「自動維持」開關（覆寫 _mercAutoOn·存 ally._autoBuff·隨存檔）。關閉 self-buff→立即結束該 buff 並重算（比照玩家取消打勾立即結束）；召喚/HoT/淨化/立方 屬即時或全隊·僅停止再施放不強制解除。
-function setAllyAutoBuff(slot, sid, on) {
+function setAllyAutoBuff(slot, sid, on) {var __pi=__P.e(1478);try{
     let a = _findAlly(slot); if (!a || !sid) return;
     if (!a._autoBuff) a._autoBuff = {};
     a._autoBuff[sid] = !!on;
@@ -2829,7 +2829,7 @@ function setAllyAutoBuff(slot, sid, on) {
     try { saveGame(); } catch (e) {}
     _squadSigSkill = '';   // 🩹 v3.2.74 強制重建 skill 分頁→更新勾選外觀（邊框/文字色於建構時決定；勾選列在 skill 分頁·team 分頁不受影響）
     try { renderSquadPanel(); } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 
 // 自動化設定面板收合（只留標題）：收合時去掉 flex-1 改 0 0 auto，body 隱藏
 // 🗑️ v3.5.83 移除 _applyAutomationCollapse／toggleAutomationCollapse：#automation-panel／-body／-collapse-arrow 三個 ID

@@ -1,22 +1,22 @@
-(function(r,f){if(typeof module==='object'&&module.exports)module.exports=f(require('./save-bridge'),require('./legacy-codec'),require('./class-core')(require('./class-catalog')));else r.LineageIntegrityCore=f(r.LineageSaveBridge,r.LineageLegacyCodec,()=>r.LineageClassCore);})(typeof globalThis!=='undefined'?globalThis:this,function(B,codec,classCore){
- 'use strict';
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());(function(r,f){var __pi=__P.e(16797);try{if(typeof module==='object'&&module.exports)module.exports=f(require('./save-bridge'),require('./legacy-codec'),require('./class-core')(require('./class-catalog')));else r.LineageIntegrityCore=f(r.LineageSaveBridge,r.LineageLegacyCodec,()=>r.LineageClassCore);}finally{__P.x(__pi)}})(typeof globalThis!=='undefined'?globalThis:this,function(B,codec,classCore){
+ 'use strict';var __pi=__P.e(16810);try{
  const C=()=>typeof classCore==='function'?classCore():classCore,copy=x=>JSON.parse(JSON.stringify(x)),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),dict=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
  const V='lineage_character_souls_v1',S='afk_evo_used_v1';
  function fail(message){throw Error(message);}
- function fresh(){return {schema:1,revision:0,seen:{},sealed:{},spent:{},paths:{},retired:{},vaultRevision:0};}
- function valid(l){return l&&l.schema===1&&Number.isSafeInteger(l.revision)&&l.revision>=0&&['seen','sealed','spent','paths','retired'].every(k=>dict(l[k]))&&Number.isSafeInteger(l.vaultRevision)&&l.vaultRevision>=0;}
- function seed(p){return String(p.enSeed||('es'+codec.seedHash((p.name||'')+'|'+p.cls+'|lz').toString(36)));}
- function identity(p){return seed(p)+'|'+(p.classicMode?'classic':'normal');}
+ function fresh(){var __pi=__P.e(16798);try{return {schema:1,revision:0,seen:{},sealed:{},spent:{},paths:{},retired:{},vaultRevision:0};}finally{__P.x(__pi)}}
+ function valid(l){var __pi=__P.e(16799);try{return l&&l.schema===1&&Number.isSafeInteger(l.revision)&&l.revision>=0&&['seen','sealed','spent','paths','retired'].every(k=>dict(l[k]))&&Number.isSafeInteger(l.vaultRevision)&&l.vaultRevision>=0;}finally{__P.x(__pi)}}
+ function seed(p){var __pi=__P.e(16800);try{return String(p.enSeed||('es'+codec.seedHash((p.name||'')+'|'+p.cls+'|lz').toString(36)));}finally{__P.x(__pi)}}
+ function identity(p){var __pi=__P.e(16801);try{return seed(p)+'|'+(p.classicMode?'classic':'normal');}finally{__P.x(__pi)}}
  // 11-13：allowDup＝已經存在的重複角色（true＝全部）可以略過第二份，不然重複了就什麼都刪不掉、改不了；新造成的重複照樣擋
- function dupIds(keys){const n={},d=new Set();for(const k of B.roleKeys(keys)){try{const p=B.validateRole(B.decode(keys[k]).value).p,id=identity(p);if(n[id])d.add(id);n[id]=1;}catch(e){}}return d;}
- function roles(keys,tolerateInvalid=false,allowDup=null){const out={};for(const k of B.roleKeys(keys)){let p;try{p=B.validateRole(B.decode(keys[k]).value).p;if(!C().valid(p))fail('職業資料無法驗證');}catch(e){if(tolerateInvalid)continue;throw e;}const id=identity(p);if(own(out,id)){if(allowDup===true||allowDup&&allowDup.has(id))continue;fail('發現重複角色身分，請先保留備份並檢查');}Object.defineProperty(out,id,{value:{key:k,p},enumerable:true});}return out;}
+ function dupIds(keys){var __pi=__P.e(16802);try{const n={},d=new Set();for(const k of B.roleKeys(keys)){try{const p=B.validateRole(B.decode(keys[k]).value).p,id=identity(p);if(n[id])d.add(id);n[id]=1;}catch(e){}}return d;}finally{__P.x(__pi)}}
+ function roles(keys,tolerateInvalid=false,allowDup=null){var __pi=__P.e(16803);try{const out={};for(const k of B.roleKeys(keys)){let p;try{p=B.validateRole(B.decode(keys[k]).value).p;if(!C().valid(p))fail('職業資料無法驗證');}catch(e){if(tolerateInvalid)continue;throw e;}const id=identity(p);if(own(out,id)){if(allowDup===true||allowDup&&allowDup.has(id))continue;fail('發現重複角色身分，請先保留備份並檢查');}Object.defineProperty(out,id,{value:{key:k,p},enumerable:true});}return out;}finally{__P.x(__pi)}}
  // 11-12：存檔序號（js/13 saveGame 每存一次 +1）。曾經存在過的角色，只准匯入「比這台裝置上最後見過的還新」的進度（讀舊檔＝重：不准）
- function saveSeq(p){const n=Number(p&&p._saveSeq);return Number.isSafeInteger(n)&&n>0?n:0;}
- function path(p){return p.classPath?{route:p.classPath.route,stage:p.classPath.stage,ultimates:copy(p.classPath.ultimates||{})}:null;}
+ function saveSeq(p){var __pi=__P.e(16804);try{const n=Number(p&&p._saveSeq);return Number.isSafeInteger(n)&&n>0?n:0;}finally{__P.x(__pi)}}
+ function path(p){var __pi=__P.e(16805);try{return p.classPath?{route:p.classPath.route,stage:p.classPath.stage,ultimates:copy(p.classPath.ultimates||{})}:null;}finally{__P.x(__pi)}}
  // 11-15：覺醒（afk-awaken，p.awkFrom）會把本職的職業路線清掉、改成新職業，路線是 null 才是對的，不算回退
- function pathCheck(old,p,advance){const n=path(p);if(!old)return;if(!n&&p&&p.awkFrom)return;if(!n||n.route!==old.route||n.stage<old.stage)fail('不能用舊存檔回退或更換永久職業路線（角色：'+(p.name||'?')+'）');for(const [k,v] of Object.entries(old.ultimates))if(n.ultimates[k]!==v)fail('不能用舊存檔更換已選定的大絕');if(!advance&&(n.stage!==old.stage||Object.keys(n.ultimates).length!==Object.keys(old.ultimates).length))fail('職業進階與大絕必須由導師完成');}
- function vault(keys){if(!own(keys,V))return C().freshVault();const v=B.parse(keys[V]);if(!C().validVault(v))fail('魂魄簿異常，未重建或刪除原資料');return v;}
- function absorb(l,keys,{advance=false,tolerateInvalid=false,allowDup=null}={}){
+ function pathCheck(old,p,advance){var __pi=__P.e(16806);try{const n=path(p);if(!old)return;if(!n&&p&&p.awkFrom)return;if(!n||n.route!==old.route||n.stage<old.stage)fail('不能用舊存檔回退或更換永久職業路線（角色：'+(p.name||'?')+'）');for(const [k,v] of Object.entries(old.ultimates))if(n.ultimates[k]!==v)fail('不能用舊存檔更換已選定的大絕');if(!advance&&(n.stage!==old.stage||Object.keys(n.ultimates).length!==Object.keys(old.ultimates).length))fail('職業進階與大絕必須由導師完成');}finally{__P.x(__pi)}}
+ function vault(keys){var __pi=__P.e(16807);try{if(!own(keys,V))return C().freshVault();const v=B.parse(keys[V]);if(!C().validVault(v))fail('魂魄簿異常，未重建或刪除原資料');return v;}finally{__P.x(__pi)}}
+ function absorb(l,keys,{advance=false,tolerateInvalid=false,allowDup=null}={}){var __pi=__P.e(16808);try{
   if(!valid(l))fail('本機保護帳本異常，請保留資料');const out=copy(l),rs=roles(keys,tolerateInvalid,allowDup);let v,used=[];
   // A corrupt current file may be replaced by a verified backup. Never reset the
   // independent history to make it fit: only the replacement must pass strictly.
@@ -35,8 +35,8 @@
   for(const x of used)out.retired[x]=true;
   for(const {p} of Object.values(rs))if(own(out.retired,seed(p)))fail('備份含已消耗角色');
   return out;
- }
- function plan(l,before,changes,kind='repair'){
+ }finally{__P.x(__pi)}}
+ function plan(l,before,changes,kind='repair'){var __pi=__P.e(16809);try{
   const prevDup=dupIds(before),base=absorb(l,before,{tolerateInvalid:true,allowDup:true}),after={...before};for(const c of changes){if((own(before,c.key)?before[c.key]:null)!==c.before)fail('資料已變更，請重新操作');if(c.after===null)delete after[c.key];else after[c.key]=c.after;}
   const rb=roles(before,true,true),ra=roles(after,false,prevDup),okKeys=new Set(Object.values(rb).map(x=>x.key)),bad=new Set(B.roleKeys(before).filter(k=>!okKeys.has(k)));
   const last=id=>Math.max(own(rb,id)?saveSeq(rb[id].p):0,dict(base.seq)?Number(base.seq[id])||0:0);
@@ -57,6 +57,6 @@
   // 12-02（玩家：手機上完成職業進階，搬到電腦還原被擋「職業進階與大絕必須由導師完成」）：還原、匯入、轉移碼帶來的是另一台裝置上已經做完的進度，
   //   存檔序號上面已經保證只能往前，所以往前的段數、新增的大絕放行；換路線、段數倒退、改已選的大絕照樣擋。
   const next=absorb(base,after,{advance:kind==='class'||kind==='restore'||kind==='import',allowDup:prevDup});next.revision=l.revision+1;return next;
- }
+ }finally{__P.x(__pi)}}
  return Object.freeze({fresh,valid,seed,identity,roles,vault,absorb,plan,path,saveSeq});
-});
+}finally{__P.x(__pi)}});

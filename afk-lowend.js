@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-lowend.js — 低階電腦自動偵測（玩家 2026-10-27：8G 記憶體的電腦也要順跑）
  *
  * 第一次在這台裝置開遊戲時，看 CPU 核心數／記憶體／是否有 GPU 加速，符合「低階」就自動套用省電模式的
@@ -13,12 +13,12 @@
  * 另外：所有裝置都把「切到背景時的 sprite ticker」交給核心既有的 hidden 守衛，這裡不重複做。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4535);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'lowend', name: '低階電腦自動省電', desc: '偵測到 4 核以下／4G 以下／無 GPU 加速時，第一次自動套用「流暢顯示」', group: '效能' });
   var on = function () { return !T || T.enabled('lowend'); };
   var KEY = 'afk_lowend_done';
-  var gpuOk = function () {
+  var gpuOk = function () {var __pi=__P.e(4532);try{
     try {
       var c = document.createElement('canvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl');
       if (!gl) return false;
@@ -27,13 +27,13 @@
       if (/swiftshader|llvmpipe|software/i.test(r)) return false;
       return true;
     } catch (e) { return true; }
-  };
-  var detect = function () {
+  }finally{__P.x(__pi)}};
+  var detect = function () {var __pi=__P.e(4533);try{
     var cores = Number(navigator.hardwareConcurrency) || 0, mem = Number(navigator.deviceMemory) || 0;
     var low = (cores > 0 && cores <= 4) || (mem > 0 && mem <= 4) || (cores > 0 && cores <= 6 && !gpuOk());   // 沒 GPU 加速：只有在核心數也偏少時才算（headless／自動化測試不算）
     return { low: low, cores: cores, mem: mem };
-  };
-  var apply = function () {
+  }finally{__P.x(__pi)}};
+  var apply = function () {var __pi=__P.e(4534);try{
     if (!on()) return;
     if (navigator.webdriver) return;   // 自動化測試環境不套用
     try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
@@ -45,7 +45,7 @@
     var msg = '偵測到這台裝置比較吃力（' + (d.cores ? d.cores + ' 核' : '') + (d.mem ? '／' + d.mem + 'G' : '') + '），已自動改用「流暢顯示」（關閉光暈濾鏡與戰鬥特效）。想改回來：首頁 ⚙ 其他功能 → 🔋 省電模式。';
     try { if (typeof logSys === 'function') logSys('<span class="text-amber-300">🔋 ' + msg + '</span>'); } catch (e) {}
     try { if (W.AFK_TOAST && AFK_TOAST.show) AFK_TOAST.show(msg); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   if (document.readyState === 'complete') setTimeout(apply, 1500); else W.addEventListener('load', function () { setTimeout(apply, 1500); });
   W.AFK_LOWEND = { detect: detect, apply: apply };
-})();
+}finally{__P.x(__pi)}})();

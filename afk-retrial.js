@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-retrial.js — 試煉批次兌換：試煉道具持續掉落＋自訂數量重複兌換（不動試煉狀態）
  *
  * 原版的職業試煉（15/30/45 級＝player.trialQ、50 級＝player.trialStage）每個角色
@@ -27,8 +27,8 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-retrial.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
-  var QCP = function () { return (typeof questCls === 'function') ? questCls(player) : player.cls; };   // 11-16：覺醒職業照本職的試煉
+  'use strict';var __pi=__P.e(6548);try{
+  var QCP = function () {var __pi=__P.e(6529);try{ return (typeof questCls === 'function') ? questCls(player) : player.cls; }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的試煉
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -36,43 +36,43 @@
       desc: '試煉道具會一直掉（收滿了、已完成也照掉），面板可一次兌換多份獎勵'
     });
   }
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('retrial'); }
+  function on() {var __pi=__P.e(6530);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('retrial'); }finally{__P.x(__pi)}}
 
   var MAX_EX = 100;   // 單次兌換上限：發獎勵是逐件 gainItem（含重繪/存檔），一次幾百件會把畫面卡死
 
   // 在區塊 HTML 的最後一個 </div> 之前塞入內容（落在同一張卡片內）
-  function inject(html, extraHtml) {
+  function inject(html, extraHtml) {var __pi=__P.e(6531);try{
     var i = html.lastIndexOf('</div>');
     if (i < 0) return html;
     return html.slice(0, i) + extraHtml + html.slice(i);
-  }
+  }finally{__P.x(__pi)}}
 
-  function rerender(rr) {
+  function rerender(rr) {var __pi=__P.e(6532);try{
     if (typeof window._trialRerender === 'function') _trialRerender(rr);
     else if (typeof closeNpcInteraction === 'function') closeNpcInteraction();
-  }
+  }finally{__P.x(__pi)}}
 
   // 15/30/45：目前材料可兌換幾份
-  function setsOfQ(c) {
+  function setsOfQ(c) {var __pi=__P.e(6534);try{
     var n = Infinity;
-    c.reqs.forEach(function (p) { n = Math.min(n, Math.floor(questCountId(p[0]) / (p[1] || 1))); });
+    c.reqs.forEach(function (p) {var __pi=__P.e(6533);try{ n = Math.min(n, Math.floor(questCountId(p[0]) / (p[1] || 1))); }finally{__P.x(__pi)}});
     return isFinite(n) ? n : 0;
-  }
-  function qtyVal(id, max) {
+  }finally{__P.x(__pi)}}
+  function qtyVal(id, max) {var __pi=__P.e(6535);try{
     var el = document.getElementById(id), v = el ? parseInt(el.value) : 1;
     if (!v || v < 1) v = 1;
     return Math.min(v, max);
-  }
+  }finally{__P.x(__pi)}}
   // 照抄核心 trialQComplete/trialRun 的發獎方式（傳統模式：獎勵裝備隨機自帶強化值）
-  function grant(rewardIds, times) {
+  function grant(rewardIds, times) {var __pi=__P.e(6536);try{
     var _sv = _tradLootCtx; _tradLootCtx = true;
     try {
       for (var i = 0; i < times; i++) rewardIds.forEach(function (id) { gainItem(id, 1, false, false); });
     } finally { _tradLootCtx = _sv; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 外掛區塊 HTML（qk＝qty input id）──
-  function blockHTML(matsHtml, sets, qk, exCall, rewardNote) {
+  function blockHTML(matsHtml, sets, qk, exCall, rewardNote) {var __pi=__P.e(6537);try{
     var h = '<div class="mt-2 p-2 rounded border border-slate-600">'
       + '<div class="text-sky-300 font-bold text-xs mb-1">🔌 外掛批次兌換（道具會持續掉落）</div>'
       + '<div class="text-xs text-slate-400 mb-1">目前持有：' + matsHtml + (rewardNote || '') + '</div>';
@@ -89,23 +89,23 @@
       h += '<div class="text-xs text-slate-500">材料不足 1 份，無法兌換。</div>';
     }
     return h + '</div>';
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_RETRIAL = {
-    exQ: function (key, rr) {
+    exQ: function (key, rr) {var __pi=__P.e(6539);try{
       if (!on()) return;
       var c = TRIAL_Q[key];
       if (!c || !player || !player.cls || QCP() !== c.cls) return;
       var sets = setsOfQ(c);
       if (sets < 1) { logSys('<span class="text-red-400 font-bold">材料不足，無法兌換。</span>'); return; }
       var n = qtyVal('afk-rt-qty-' + key, Math.min(sets, MAX_EX));
-      c.reqs.forEach(function (p) { questConsumeId(p[0], (p[1] || 1) * n); });
+      c.reqs.forEach(function (p) {var __pi=__P.e(6538);try{ questConsumeId(p[0], (p[1] || 1) * n); }finally{__P.x(__pi)}});
       grant(c.rewards, n);
       logSys('<span class="c-legend font-bold">🔌 外掛批次兌換 ×' + n + '：</span><span class="text-amber-200">獲得 '
         + c.rewards.map(function (id) { return DB.items[id].n + '×' + n; }).join('、') + '。</span>');
       saveGame(); if (typeof renderTabs === 'function') renderTabs(); rerender(rr);
-    },
-    ex50: function () {
+    }finally{__P.x(__pi)}},
+    ex50: function () {var __pi=__P.e(6540);try{
       if (!on() || !player || !player.cls) return;
       var cfg = TRIAL_50_CFG[QCP()];
       if (!cfg) return;
@@ -120,12 +120,12 @@
       var f = window['AFK_RETRIAL_R50_' + cfg.npc];   // 由 build50TrialHTML wrapper 記錄的重繪函式
       if (typeof f === 'function') { var _c = document.getElementById('interaction-content'); if (_c) { f(_c); return; } }
       if (typeof closeNpcInteraction === 'function') closeNpcInteraction();
-    }
+    }finally{__P.x(__pi)}}
   };
 
-  function init() {
+  function init() {var __pi=__P.e(6547);try{
     var missing = ['trialQHTML', 'build50TrialHTML', 'trialQState', 'trialItemActive', 'questCountId', 'questConsumeId', 'gainItem', 'saveGame', 'logSys']
-      .filter(function (n) { return typeof window[n] !== 'function'; });
+      .filter(function (n) {var __pi=__P.e(6541);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length || typeof TRIAL_Q === 'undefined' || typeof TRIAL_50_CFG === 'undefined'
       || typeof TRIAL_ITEM_Q === 'undefined' || typeof TRIAL50_ITEM === 'undefined') {
       console.warn('[AFK-retrial] 缺少核心函式/資料（' + (missing.join(',') || 'TRIAL_*') + '），試煉批次兌換停用。');
@@ -137,13 +137,13 @@
     //   50 級：走到最終兌換階段之後（含已完成）最終材料照掉。
     //   未接取／前置階段＝原版行為原封不動（orig 回 true 的一律照舊）。
     var origActive = window.trialItemActive;
-    window.trialItemActive = function (id) {
+    window.trialItemActive = function (id) {var __pi=__P.e(6543);try{
       var r = origActive.apply(this, arguments);
       if (r || !on()) return r;
       try {
         if (!player || !player.cls) return r;
         var ks = TRIAL_ITEM_Q[id];
-        if (ks) return ks.some(function (k) { return TRIAL_Q[k].cls === QCP() && trialQState(k) >= 1; });
+        if (ks) return ks.some(function (k) {var __pi=__P.e(6542);try{ return TRIAL_Q[k].cls === QCP() && trialQState(k) >= 1; }finally{__P.x(__pi)}});
         var t = TRIAL50_ITEM[id];
         if (t && t.ex && QCP() === t.cls) {
           var cfg = TRIAL_50_CFG[QCP()];
@@ -151,24 +151,24 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
 
     var origQ = window.trialQHTML;
-    window.trialQHTML = function (key, rr) {
+    window.trialQHTML = function (key, rr) {var __pi=__P.e(6545);try{
       var out = origQ.apply(this, arguments);
       try {
         var c = TRIAL_Q[key];
         if (!on() || !out || !c || trialQState(key) < 1) return out;   // 未接取：維持原版（先走原版接取）
-        var matsHtml = c.reqs.map(function (p) { return DB.items[p[0]].n + '×' + questCountId(p[0]); }).join('、');
+        var matsHtml = c.reqs.map(function (p) {var __pi=__P.e(6544);try{ return DB.items[p[0]].n + '×' + questCountId(p[0]); }finally{__P.x(__pi)}}).join('、');
         var rw = '　→ 每份獎勵：' + c.rewards.map(function (id) { return DB.items[id].n; }).join('＋');
         return inject(out, blockHTML(matsHtml, setsOfQ(c), 'afk-rt-qty-' + key,
           'AFK_RETRIAL.exQ(\'' + key + '\',\'' + rr + '\')', rw));
       } catch (e) {}
       return out;
-    };
+    }finally{__P.x(__pi)}};
 
     var orig50 = window.build50TrialHTML;
-    window.build50TrialHTML = function (npcName) {
+    window.build50TrialHTML = function (npcName) {var __pi=__P.e(6546);try{
       var out = orig50.apply(this, arguments);
       try {
         if (!on() || !player || !player.cls) return out;
@@ -188,11 +188,11 @@
         return out + block;   // 50 級各分支結尾都已把卡片關掉，直接接在後面
       } catch (e) {}
       return out;
-    };
+    }finally{__P.x(__pi)}};
 
     console.log('[AFK-retrial] hooks OK — 試煉批次兌換/持續掉落就緒。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

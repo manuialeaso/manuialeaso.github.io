@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-clanroster.js — 血盟名冊瘦身（限制記住的路過玩家人數）
  *
  * 名冊是什麼：核心把「遇過的玩家型 NPC」逐一登記在血盟共用桶
@@ -32,7 +32,7 @@
  * 掛接：包住 _clanWriteState（寫入前修剪）與 pvpCreateRandomOpponent（記下「最後一次遇到」）。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3592);try{
 
     if (window.AFK_TOGGLES) AFK_TOGGLES.register({
         id: 'clanroster', name: '血盟名冊瘦身', group: '系統與其他', def: true,
@@ -56,16 +56,16 @@
 
     if (typeof pvpCreateRandomOpponent === 'function' && !pvpCreateRandomOpponent.__afkRoster) {
         var _origCreate = pvpCreateRandomOpponent;
-        pvpCreateRandomOpponent = function () {
+        pvpCreateRandomOpponent = function () {var __pi=__P.e(3587);try{
             var entry = _origCreate.apply(this, arguments);
             try { if (entry && entry.n) _lastSeen[String(entry.n).slice(0, 24)] = Date.now(); } catch (e) {}
             return entry;
-        };
+        }finally{__P.x(__pi)}};
         pvpCreateRandomOpponent.__afkRoster = true;
     }
 
     // 一份名冊 → 修剪後的新名冊（回傳 null 代表沒超量、不必動）
-    function trimMemberships(mem) {
+    function trimMemberships(mem) {var __pi=__P.e(3589);try{
         var names = Object.keys(mem);
         var byClan = Object.create(null), strangers = [], keep = Object.create(null), n, rec, i;
         for (i = 0; i < names.length; i++) {
@@ -81,16 +81,16 @@
         if (!over) return null;   // 沒超量：連排序都不做（一般玩家平常走這條，零成本）
 
         function recent(a, b) { return seenAt(b) - seenAt(a); }
-        function seenAt(name) { return Math.max(_lastSeen[name] || 0, (mem[name] && mem[name].assignedAt) || 0); }
+        function seenAt(name) {var __pi=__P.e(3588);try{ return Math.max(_lastSeen[name] || 0, (mem[name] && mem[name].assignedAt) || 0); }finally{__P.x(__pi)}}
         for (i = 0; i < clanIds.length; i++) {
             byClan[clanIds[i]].sort(recent).slice(0, KEEP_PER_CLAN).forEach(function (nm) { keep[nm] = mem[nm]; });
         }
         strangers.sort(recent).slice(0, KEEP_STRANGERS).forEach(function (nm) { keep[nm] = mem[nm]; });
         return keep;
-    }
+    }finally{__P.x(__pi)}}
 
     var _origWrite = _clanWriteState;
-    _clanWriteState = function (st) {
+    _clanWriteState = function (st) {var __pi=__P.e(3590);try{
         if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('clanroster')) return _origWrite(st);
         try {
             var worlds = st && st.npcWorlds;
@@ -103,21 +103,21 @@
             }
         } catch (e) { /* 修剪失敗就照原樣寫入，絕不可因此讓血盟資料存不進去 */ }
         return _origWrite(st);
-    };
+    }finally{__P.x(__pi)}};
     _clanWriteState.__afkRoster = true;
 
     window.AFK_CLANROSTER = {   // 供 afk-diag／問題回報取證（唯讀）
         keepPerClan: KEEP_PER_CLAN,
         keepStrangers: KEEP_STRANGERS,
-        counts: function () {
+        counts: function () {var __pi=__P.e(3591);try{
             var out = {};
             try {
                 var st = _clanReadState(), worlds = st && st.npcWorlds;
                 for (var mode in worlds) if (worlds[mode] && worlds[mode].memberships) out[mode] = Object.keys(worlds[mode].memberships).length;
             } catch (e) {}
             return out;
-        }
+        }finally{__P.x(__pi)}}
     };
 
     console.log('[AFK-clanroster] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-sets.js — 套裝補齊（資料來源：天堂透視鏡 www.ttmi.me 套裝頁＋各部件頁，玩家 2026-10-22 指定）
  *
  * 新增套裝（部件數值、套裝效果、取得方式照透視鏡；中文名轉繁體）：
@@ -23,21 +23,21 @@
  * 需要核心補丁 34（套裝變身掛點）；圖示由 scripts/gen-set-icons.py 用既有圖示改色產生
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7089);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('sets')) return;
   if (typeof DB === 'undefined' || !DB.items || typeof MOB_DROPS === 'undefined') { console.warn('[AFK-sets] 找不到資料庫，略過'); return; }
 
   // ── 部件 ──
   var I = {};   // id → 定義
-  var add = function (id, o) { o.gachaWeight = 0; if (o.safe == null) o.safe = 4; if (!o.req) o.req = 'all'; I[id] = o; if (!DB.items[id]) DB.items[id] = o; return id; };
+  var add = function (id, o) {var __pi=__P.e(7048);try{ o.gachaWeight = 0; if (o.safe == null) o.safe = 4; if (!o.req) o.req = 'all'; I[id] = o; if (!DB.items[id]) DB.items[id] = o; return id; }finally{__P.x(__pi)}};
   var arm = function (slot) { return { type: 'arm', slot: slot }; };
-  var mk = function (id, n, slot, ac, extra, set, d) {
+  var mk = function (id, n, slot, ac, extra, set, d) {var __pi=__P.e(7049);try{
     var isAcc = slot === 'ring' || slot === 'amulet' || slot === 'belt' || slot === 'ear';
     var o = Object.assign({ n: n, type: isAcc ? 'acc' : 'arm', slot: slot, ac: ac, p: 20000 }, extra || {});
     o.set = set; o.d = (d ? d + '　' : '') + '【' + SETNAME[set] + '】';
     return add(id, o);
-  };
+  }finally{__P.x(__pi)}};
   var SETNAME = {
     kenrauhel: '反王套裝', cerenis: '賽尼斯套裝', yahee: '火焰之影套裝', wet: '泡水套裝', mutation: '暴走的變異套裝', sihon: '屍魂套裝',
     vigor: '營養滿分套裝', old_bone: '懷念的骷髏套裝', old_gnome: '懷念的侏儒套裝', old_oasis: '懷念的歐西斯套裝',
@@ -65,7 +65,7 @@
   mk('afk_set_yh_ring', '火焰之影戒指', 'ring', 0, YH, 'yahee', '炎魔鐵匠以火焰之影的遺骸鍛造。');
   mk('afk_set_yh_amulet', '火焰之影項鍊', 'amulet', 0, YH, 'yahee', '炎魔鐵匠以火焰之影的遺骸鍛造。');
   // 火焰之影素材
-  var MAT = function (id, n) { add(id, { n: n, type: 'etc', p: 100, c: 'text-orange-300', noUse: true, safe: 0, d: '火焰之影的遺骸。炎魔鐵匠的製作材料。' }); };
+  var MAT = function (id, n) {var __pi=__P.e(7050);try{ add(id, { n: n, type: 'etc', p: 100, c: 'text-orange-300', noUse: true, safe: 0, d: '火焰之影的遺骸。炎魔鐵匠的製作材料。' }); }finally{__P.x(__pi)}};
   MAT('afk_mat_yh_head', '火焰之影首級'); MAT('afk_mat_yh_rib', '火焰之影肋骨'); MAT('afk_mat_yh_spine', '火焰之影脊椎');
   MAT('afk_mat_yh_wing', '火焰之影骨翼'); MAT('afk_mat_yh_nail', '火焰之影指甲'); MAT('afk_mat_yh_tail', '火焰之影尾巴');
   // 泡水
@@ -96,11 +96,11 @@
   var OLD = [['hlm_bone', 'afk_set_old_bone_helm', '懷念的骷髏頭盔', 'old_bone'], ['amr_bone', 'afk_set_old_bone_armor', '懷念的骷髏盔甲', 'old_bone'], ['shd_bone', 'afk_set_old_bone_shield', '懷念的骷髏盾牌', 'old_bone'],
              ['hlm_gnome', 'afk_set_old_gnome_helm', '懷念的侏儒鐵盔', 'old_gnome'], ['arm_86', 'afk_set_old_gnome_cloak', '懷念的侏儒斗篷', 'old_gnome'], ['shd_gnome', 'afk_set_old_gnome_shield', '懷念的侏儒圓盾', 'old_gnome'],
              ['hlm_oasis', 'afk_set_old_oasis_helm', '懷念的歐西斯頭盔', 'old_oasis'], ['amr_oasis', 'afk_set_old_oasis_armor', '懷念的歐西斯環甲', 'old_oasis'], ['clk_oasis', 'afk_set_old_oasis_cloak', '懷念的歐西斯斗篷', 'old_oasis'], ['arm_104', 'afk_set_old_oasis_shield', '懷念的阿克海盾牌', 'old_oasis']];
-  OLD.forEach(function (r) {
+  OLD.forEach(function (r) {var __pi=__P.e(7051);try{
     var src = DB.items[r[0]]; if (!src) return;
     var o = Object.assign({}, src); delete o.set; delete o.img; o.n = r[2]; o.p = Math.max(1000, (src.p || 0) * 2);
     o.d = '活動紀念品，和原版一樣耐用。　【' + SETNAME[r[3]] + '】'; o.set = r[3]; add(r[1], o);
-  });
+  }finally{__P.x(__pi)}});
   // 飾品套裝（活動）
   var ACC = [['love', [['afk_acc_love_amulet', '慈愛項鍊', 'amulet'], ['afk_acc_love_ring', '勇氣戒指', 'ring']]],
              ['miracle', [['afk_acc_miracle_amulet', '奇蹟項鍊', 'amulet'], ['afk_acc_miracle_ring', '奇蹟戒指', 'ring']]],
@@ -110,22 +110,22 @@
              ['truth', [['afk_acc_truth_amulet', '真實項鍊', 'amulet'], ['afk_acc_truth_ring', '真實戒指', 'ring']]],
              ['w11', [['afk_acc_w11_amulet', '11週年白色項鍊', 'amulet']]], ['b11', [['afk_acc_b11_amulet', '11週年黑色項鍊', 'amulet']]], ['r11', [['afk_acc_r11_amulet', '11週年紅色項鍊', 'amulet']]],
              ['trainee', [['afk_acc_tr_amulet', '修練者的項鍊', 'amulet'], ['afk_acc_tr_ring', '修練者的戒指', 'ring'], ['afk_acc_tr_belt', '修練者的腰帶', 'belt']]]];
-  ACC.forEach(function (g) { g[1].forEach(function (r) { mk(r[0], r[1], r[2], 0, { safe: 0, p: 3000 }, g[0], '活動紀念飾品。'); }); });
+  ACC.forEach(function (g) {var __pi=__P.e(7053);try{ g[1].forEach(function (r) {var __pi=__P.e(7052);try{ mk(r[0], r[1], r[2], 0, { safe: 0, p: 3000 }, g[0], '活動紀念飾品。'); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   mk('afk_acc_11_earring', '11週年紀念耳環', 'ear', 0, { safe: 0, p: 3000 }, 'w11', '活動紀念飾品，可搭配 11 週年白／黑／紅色項鍊。');
   // 圖示：沒有專屬圖的飾品用同類既有圖
   var ICON_FALLBACK = { amulet: 'assets/icons/accessories/守護項鍊.png', ring: 'assets/icons/accessories/力量戒指.png', belt: 'assets/icons/accessories/守護皮帶.png', ear: 'assets/icons/accessories/守護項鍊.png' };
-  ['love', 'miracle', 'hope', 'luck', 'passion', 'truth', 'w11', 'b11', 'r11', 'trainee'].forEach(function (s) { Object.keys(I).forEach(function (id) { var d = I[id]; if (d.set === s && !d.img) d.img = ICON_FALLBACK[d.slot]; }); });
+  ['love', 'miracle', 'hope', 'luck', 'passion', 'truth', 'w11', 'b11', 'r11', 'trainee'].forEach(function (s) {var __pi=__P.e(7055);try{ Object.keys(I).forEach(function (id) {var __pi=__P.e(7054);try{ var d = I[id]; if (d.set === s && !d.img) d.img = ICON_FALLBACK[d.slot]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
 
   // DB.sets（介面用的反向標記）
   var nextSet = Object.keys(DB.sets || {}).length;
-  Object.keys(SETNAME).forEach(function (s) {
+  Object.keys(SETNAME).forEach(function (s) {var __pi=__P.e(7056);try{
     var items = Object.keys(I).filter(function (id) { return I[id].set === s; });
     if (s === 'b11' || s === 'r11') items = items.concat(['afk_acc_11_earring']);   // 紀念耳環三色共用（只影響套裝清單顯示）
     if (items.length) DB.sets['set_afk_' + s] = { n: SETNAME[s], items: items };
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 套裝計件與效果 ──
-  var count = function (p) {
+  var count = function (p) {var __pi=__P.e(7057);try{
     var c = {}, seen = {};
     try { for (var k in p.eq) { var e = p.eq[k]; if (!e || k === 'wpn' || k === 'offwpn') continue; if (seen[e.id]) continue; seen[e.id] = 1; var d = DB.items[e.id]; if (d && d.set && I[e.id]) c[d.set] = (c[d.set] || 0) + 1; } } catch (e) {}
     if (window.AFK_RELIC_GM) window.AFK_RELIC_GM.pluginSets(p,c,seen);
@@ -140,13 +140,13 @@
       w11: has('afk_acc_w11_amulet') && has('afk_acc_11_earring'), b11: has('afk_acc_b11_amulet') && has('afk_acc_11_earring'), r11: has('afk_acc_r11_amulet') && has('afk_acc_11_earring'),
       trainee: (c.trainee || 0) >= 3
     };
-  };
+  }finally{__P.x(__pi)}};
   // 屬性類：要在屬性換算戰鬥數值之前加（掛 __afkAttrBoost，核心夾上限前呼叫）
   var oBoost = window.__afkAttrBoost;
-  window.__afkAttrBoost = function (p, d) {
+  window.__afkAttrBoost = function (p, d) {var __pi=__P.e(7059);try{
     try {
       var s = count(p);
-      var all = function (n) { d.str += n; d.dex += n; d.con += n; d.int += n; d.wis += n; d.cha += n; };
+      var all = function (n) {var __pi=__P.e(7058);try{ d.str += n; d.dex += n; d.con += n; d.int += n; d.wis += n; d.cha += n; }finally{__P.x(__pi)}};
       if (s.kr) { d.str += 1; d.dex += 1; }
       if (s.ce) d.int += 2;
       if (s.yh) all(1);
@@ -156,10 +156,10 @@
       if (s.vg) { d.con += 1; d.wis += 1; d.cha += 1; }
     } catch (e) {}
     if (typeof oBoost === 'function') return oBoost.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   // 其他效果與套裝變身：核心補丁 34 在「套裝變身清除之後」呼叫
-  var findForm = function (n) { try { var f = findPolyForm(n); return f ? makePolyState(f.form, f.color) : null; } catch (e) { return null; } };
-  window.__afkSetLate = function (p, setCheck, d) {
+  var findForm = function (n) {var __pi=__P.e(7060);try{ try { var f = findPolyForm(n); return f ? makePolyState(f.form, f.color) : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  window.__afkSetLate = function (p, setCheck, d) {var __pi=__P.e(7061);try{
     var s = count(p);
     if (s.kr) { d.ac -= 7; d.meleeDmg += 2; d.mpR += 6; var f1 = findForm('反王肯恩'); if (f1) p._setPoly = f1; }
     if (s.ce) { p.mmp += 100; d.mpR += 18; var f2 = findForm('賽尼斯'); if (f2) { f2.wlk = Math.max(8, Math.round((f2.wlk || 16) * 0.75)); f2.n = '賽尼斯'; p._setPoly = f2; } }
@@ -183,7 +183,7 @@
     if (s.b11) { p.mhp += 55; d.hpR += 5; }
     if (s.r11) { d.extraHit += 2; d.extraDmg += 2; }
     if (s.trainee) { d.hpR += 4; d.mpR += 1; }
-  };
+  }finally{__P.x(__pi)}};
   // 套裝說明（物品說明裡顯示）
   var SET_TXT = {
     kenrauhel: '4 件：防禦-7、力量+1、敏捷+1、近距離攻擊+2、MP 回復+6，並自動變身成反王肯恩',
@@ -198,7 +198,7 @@
     w11: '2 件（11週年白色項鍊＋11週年紀念耳環）：魔法傷害+1、MP+33、MP 回復+2', b11: '2 件（11週年黑色項鍊＋11週年紀念耳環）：HP+55、HP 回復+5', r11: '2 件（11週年紅色項鍊＋11週年紀念耳環）：額外命中+2、額外傷害+2',
     trainee: '3 件：HP 回復+4、MP 回復+1'
   };
-  Object.keys(I).forEach(function (id) { var d = I[id]; if (d.set && SET_TXT[d.set] && d.d && d.d.indexOf('件') < 0) d.d += SET_TXT[d.set]; });
+  Object.keys(I).forEach(function (id) {var __pi=__P.e(7062);try{ var d = I[id]; if (d.set && SET_TXT[d.set] && d.d && d.d.indexOf('件') < 0) d.d += SET_TXT[d.set]; }finally{__P.x(__pi)}});
   try { var e11 = DB.items.afk_acc_11_earring; if (e11) e11.d = '活動紀念飾品。【11週年飾品】配白色項鍊：魔法傷害+1、MP+33、MP 回復+2／黑色：HP+55、HP 回復+5／紅色：額外命中+2、額外傷害+2'; } catch (e) {}
 
   // ── 新首領 ──
@@ -214,72 +214,72 @@
       atkSpd: 1, dmg: [4, 45], db: 80, hit: 110,
       mag: { skn: '暴走毒液', cd: 70, chance: 0.3, dmg: [5, 50], db: 150, ele: 'earth', alwaysHit: true, sec: { type: 'poison', pbase: 150 } } }
   };
-  Object.keys(MOBS).forEach(function (id) { if (!DB.mobs[id]) DB.mobs[id] = MOBS[id]; });
+  Object.keys(MOBS).forEach(function (id) {var __pi=__P.e(7063);try{ if (!DB.mobs[id]) DB.mobs[id] = MOBS[id]; }finally{__P.x(__pi)}});
   // 出沒：反王肯恩／賽尼斯 → 傲慢之塔 41~60 樓；變異實驗體 → 黑魔法研究室
-  var spawnAt = function (map, id) { try { if (DB.maps[map] && DB.maps[map].indexOf(id) < 0) DB.maps[map].push(id); } catch (e) {} };
+  var spawnAt = function (map, id) {var __pi=__P.e(7064);try{ try { if (DB.maps[map] && DB.maps[map].indexOf(id) < 0) DB.maps[map].push(id); } catch (e) {} }finally{__P.x(__pi)}};
   spawnAt('pride_41_50', 'afk_boss_kenrauhel'); spawnAt('pride_51_60', 'afk_boss_kenrauhel');
   spawnAt('pride_41_50', 'afk_boss_cerenis'); spawnAt('pride_51_60', 'afk_boss_cerenis');
   spawnAt('dark_magic_lab', 'afk_boss_mutant');
   // 動畫：借用既有素材（反王肯恩＝王子、賽尼斯＝女法師、變異實驗體＝象牙塔奇美拉）
   try {
     var ALIAS = { '反王肯恩': '特羅斯王子', '賽尼斯(首領)': '賽尼斯', '變異實驗體': '象牙塔奇美拉' };   // 借用既有動畫怪（它們再指向 玩家王子／玩家女法師 資料夾）
-    Object.keys(ALIAS).forEach(function (n) {
+    Object.keys(ALIAS).forEach(function (n) {var __pi=__P.e(7067);try{
       var t = ALIAS[n];
       MOB_ANIM_ALIAS[n] = (MOB_ANIM_ALIAS && MOB_ANIM_ALIAS[t]) || t;
-      [MOB_ANIM_NAMES, MOB_ANIM_BAKED_SHADOW, MOB_SHADOW_TINT, MOB_ANIM_BIG, MOB_ANIM_SMALL, MOB_ANIM_SPRITE_SHADOW, MOB_ANIM_WEAPON_FX, MOB_ANIM_WEAPON_FX2, MOB_ANIM_8DIR].forEach(function (S) { try { if (S && S.has(t)) S.add(n); } catch (e) {} });
-      [MOB_YLIFT, MOB_ANIM_DEATH_FX].forEach(function (O) { try { if (O && O[t] != null && O[n] == null) O[n] = O[t]; } catch (e) {} });
-    });
+      [MOB_ANIM_NAMES, MOB_ANIM_BAKED_SHADOW, MOB_SHADOW_TINT, MOB_ANIM_BIG, MOB_ANIM_SMALL, MOB_ANIM_SPRITE_SHADOW, MOB_ANIM_WEAPON_FX, MOB_ANIM_WEAPON_FX2, MOB_ANIM_8DIR].forEach(function (S) {var __pi=__P.e(7065);try{ try { if (S && S.has(t)) S.add(n); } catch (e) {} }finally{__P.x(__pi)}});
+      [MOB_YLIFT, MOB_ANIM_DEATH_FX].forEach(function (O) {var __pi=__P.e(7066);try{ try { if (O && O[t] != null && O[n] == null) O[n] = O[t]; } catch (e) {} }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
   } catch (e) {}
 
   // ── 掉落（%）──
-  var drop = function (mob, id, pct) { if (!DB.items[id]) return; var a = MOB_DROPS[mob] = MOB_DROPS[mob] || []; if (!a.some(function (x) { return x[0] === id; })) a.push([id, pct]); };
-  var byName = function (n) { for (var k in DB.items) if (DB.items[k].n === n) return k; return null; };
+  var drop = function (mob, id, pct) {var __pi=__P.e(7068);try{ if (!DB.items[id]) return; var a = MOB_DROPS[mob] = MOB_DROPS[mob] || []; if (!a.some(function (x) { return x[0] === id; })) a.push([id, pct]); }finally{__P.x(__pi)}};
+  var byName = function (n) {var __pi=__P.e(7069);try{ for (var k in DB.items) if (DB.items[k].n === n) return k; return null; }finally{__P.x(__pi)}};
   // 反王肯恩（照透視鏡 19 項：有對應的物品才放）
   [['wpn_siruge', 5], ['arm_59', 3], ['blt_body', 2], ['arm_87', 5], ['glv_glove', 10], ['arm_45', 2], ['arm_46', 2], ['arm_47', 2], ['amu_str', 0.5], ['acc_121', 0.5], ['arm_108', 5], ['tsh_tshirt', 5], ['arm_90', 10],
    ['afk_set_kr_helm', 3], ['afk_set_kr_armor', 2], ['afk_set_kr_boots', 3], ['afk_set_ce_boots', 3]].forEach(function (r) { drop('反王肯恩', r[0], r[1]); });
-  ['技術書(衝擊之暈)', '技術書(增幅防禦)', '技術書(尖刺盔甲)'].forEach(function (n) { var id = byName(n); if (id) drop('反王肯恩', id, 1); });
+  ['技術書(衝擊之暈)', '技術書(增幅防禦)', '技術書(尖刺盔甲)'].forEach(function (n) {var __pi=__P.e(7070);try{ var id = byName(n); if (id) drop('反王肯恩', id, 1); }finally{__P.x(__pi)}});
   // 賽尼斯（首領）
   [['afk_set_ce_circlet', 3], ['afk_set_ce_robe', 2], ['afk_set_ce_gloves', 3], ['afk_set_kr_gloves', 3], ['hlm_mage', 10], ['amr_magerobe', 10], ['amu_int', 0.5], ['arm_87', 5]].forEach(function (r) { drop('賽尼斯(首領)', r[0], r[1]); });
   // 變異實驗體
   [['afk_set_mu_cloak', 2], ['afk_set_mu_helm', 2], ['afk_set_mu_gloves', 2], ['afk_set_mu_armor', 1], ['afk_set_mu_boots', 2]].forEach(function (r) { drop('變異實驗體', r[0], r[1]); });
   // 火焰之影素材：象牙塔 4~8 樓
-  var mobsOf = function (maps) { var out = []; maps.forEach(function (m) { (DB.maps[m] || []).forEach(function (id) { var x = DB.mobs[id]; if (x && out.indexOf(x.n) < 0) out.push(x.n); }); }); return out; };
-  mobsOf(['zone_37', 'zone_38', 'zone_39', 'zone_40', 'zone_41']).forEach(function (n) {
+  var mobsOf = function (maps) {var __pi=__P.e(7073);try{ var out = []; maps.forEach(function (m) {var __pi=__P.e(7072);try{ (DB.maps[m] || []).forEach(function (id) {var __pi=__P.e(7071);try{ var x = DB.mobs[id]; if (x && out.indexOf(x.n) < 0) out.push(x.n); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); return out; }finally{__P.x(__pi)}};
+  mobsOf(['zone_37', 'zone_38', 'zone_39', 'zone_40', 'zone_41']).forEach(function (n) {var __pi=__P.e(7074);try{
     drop(n, 'afk_mat_yh_rib', 2); drop(n, 'afk_mat_yh_wing', 1.5); drop(n, 'afk_mat_yh_nail', 1); drop(n, 'afk_mat_yh_spine', 0.3);
-  });
-  ['象牙塔炎魔之影', '火焰之影親衛隊(巴風特)', '炎魔的分身'].forEach(function (n) { drop(n, 'afk_mat_yh_head', 3); drop(n, 'afk_mat_yh_tail', 3); drop(n, 'afk_mat_yh_spine', 5); });
+  }finally{__P.x(__pi)}});
+  ['象牙塔炎魔之影', '火焰之影親衛隊(巴風特)', '炎魔的分身'].forEach(function (n) {var __pi=__P.e(7075);try{ drop(n, 'afk_mat_yh_head', 3); drop(n, 'afk_mat_yh_tail', 3); drop(n, 'afk_mat_yh_spine', 5); }finally{__P.x(__pi)}});
   // 泡水：水邊怪物
   var WET = ['afk_set_wet_headgear', 'afk_set_wet_hat', 'afk_set_wet_hood', 'afk_set_wet_cloak', 'afk_set_wet_armor', 'afk_set_wet_gloves', 'afk_set_wet_boots'];
-  mobsOf(['eva_kingdom', 'pirate_dungeon']).concat(['鱷魚', '巨大鱷魚', '蜥蜴人', '高等蜥蜴人', '藍尾蜥蜴']).forEach(function (n) { WET.forEach(function (id) { drop(n, id, 0.3); }); });
+  mobsOf(['eva_kingdom', 'pirate_dungeon']).concat(['鱷魚', '巨大鱷魚', '蜥蜴人', '高等蜥蜴人', '藍尾蜥蜴']).forEach(function (n) {var __pi=__P.e(7076);try{ WET.forEach(function (id) { drop(n, id, 0.3); }); }finally{__P.x(__pi)}});
   // 屍魂：不死系首領
   var SH = ['afk_set_sh_helm', 'afk_set_sh_gloves', 'afk_set_sh_boots', 'afk_set_sh_armor', 'afk_set_sh_cloak'];
-  ['不滅的巫妖', '恐怖的吸血鬼', '不死的木乃伊王', '死亡', '邪惡的鐮刀死神'].forEach(function (n) { SH.forEach(function (id) { drop(n, id, 0.5); }); });
+  ['不滅的巫妖', '恐怖的吸血鬼', '不死的木乃伊王', '死亡', '邪惡的鐮刀死神'].forEach(function (n) {var __pi=__P.e(7077);try{ SH.forEach(function (id) { drop(n, id, 0.5); }); }finally{__P.x(__pi)}});
   // 懷念的：在原版掉落處以 1/5 機率掉
   var OLDMAP = {}; OLD.forEach(function (r) { OLDMAP[r[0]] = r[1]; });
-  Object.keys(MOB_DROPS).forEach(function (mob) {
+  Object.keys(MOB_DROPS).forEach(function (mob) {var __pi=__P.e(7079);try{
     var arr = MOB_DROPS[mob]; if (!Array.isArray(arr)) return;
-    arr.slice().forEach(function (x) { var nid = OLDMAP[x[0]]; if (nid) drop(mob, nid, Math.max(0.001, x[1] / 5)); });
-  });
+    arr.slice().forEach(function (x) {var __pi=__P.e(7078);try{ var nid = OLDMAP[x[0]]; if (nid) drop(mob, nid, Math.max(0.001, x[1] / 5)); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
   // 原版只能製作、沒有怪掉的部件（骷髏頭盔／骷髏盾牌）→ 懷念版跟著同套裝其他部件的掉落處一起掉（玩家 2026-10-27：掉落查詢顯示拿不到）
-  OLD.forEach(function (r) {
-    var mine = Object.keys(MOB_DROPS).some(function (mob) { return (MOB_DROPS[mob] || []).some(function (x) { return x[0] === r[1]; }); });
+  OLD.forEach(function (r) {var __pi=__P.e(7084);try{
+    var mine = Object.keys(MOB_DROPS).some(function (mob) {var __pi=__P.e(7080);try{ return (MOB_DROPS[mob] || []).some(function (x) { return x[0] === r[1]; }); }finally{__P.x(__pi)}});
     if (mine) return;
-    OLD.forEach(function (o) {
+    OLD.forEach(function (o) {var __pi=__P.e(7083);try{
       if (o[3] !== r[3] || o[1] === r[1]) return;
-      Object.keys(MOB_DROPS).forEach(function (mob) { (MOB_DROPS[mob] || []).forEach(function (x) { if (x[0] === o[1]) drop(mob, r[1], x[1]); }); });
-    });
-  });
+      Object.keys(MOB_DROPS).forEach(function (mob) {var __pi=__P.e(7082);try{ (MOB_DROPS[mob] || []).forEach(function (x) {var __pi=__P.e(7081);try{ if (x[0] === o[1]) drop(mob, r[1], x[1]); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
   // 活動品：所有首領 0.05% 掉其中一件
-  var EVENT = Object.keys(I).filter(function (id) { var s = I[id].set; return s === 'vigor' || ['love', 'miracle', 'hope', 'luck', 'passion', 'truth', 'w11', 'b11', 'r11', 'trainee'].indexOf(s) >= 0; });
+  var EVENT = Object.keys(I).filter(function (id) {var __pi=__P.e(7085);try{ var s = I[id].set; return s === 'vigor' || ['love', 'miracle', 'hope', 'luck', 'passion', 'truth', 'w11', 'b11', 'r11', 'trainee'].indexOf(s) >= 0; }finally{__P.x(__pi)}});
   if (typeof window.killMob === 'function') {
     var oKill = window.killMob;
-    window.killMob = function (idx) {
+    window.killMob = function (idx) {var __pi=__P.e(7086);try{
       var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
       var boss = !!(m && m.boss && !m._dead && !m.siegeEnemy && !m._dreamStar && m.race !== '建築');   // 暗夢星迴只給固定掉落
       var r = oKill.apply(this, arguments);
       try { if (boss && m._dead && !m._afkEventDrop) { m._afkEventDrop = true; if (Math.random() < 0.0005) { var id = EVENT[Math.floor(Math.random() * EVENT.length)]; if (!window.LineageDropPolicy || window.LineageDropPolicy.allowEvent(m, id)) gainItem(id, 1); } } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 火焰之影：炎魔鐵匠製作（配方照透視鏡）──
@@ -293,13 +293,13 @@
      ['afk_set_yh_boots', [[S, 5000], ['afk_mat_yh_nail', 40], ['glv_chaos', 1]]],
      ['afk_set_yh_gloves', [[S, 2000], ['afk_mat_yh_nail', 20], ['glv_death', 1]]],
      ['afk_set_yh_ring', [[S, 7500], ['afk_mat_yh_nail', 10], ['clk_chaos', 1]]],
-     ['afk_set_yh_amulet', [[S, 10000], ['afk_mat_yh_tail', 1], ['clk_chaos', 1]]]].forEach(function (r) {
+     ['afk_set_yh_amulet', [[S, 10000], ['afk_mat_yh_tail', 1], ['clk_chaos', 1]]]].forEach(function (r) {var __pi=__P.e(7087);try{
       if (R.some(function (x) { return x.result === r[0]; })) return;
       R.push({ result: r[0], req: r[1].filter(function (q) { return DB.items[q[0]]; }).map(function (q) { return { id: q[0], cnt: q[1] }; }) });
-    });
+    }finally{__P.x(__pi)}});
   } catch (e) {}
 
-  var PARTS = {}; Object.keys(SETNAME).forEach(function (k) { var x = DB.sets['set_afk_' + k]; if (x) PARTS[k] = x.items.slice(); });   // 顯示用：各套裝的部件 id（11 週年紀念耳環三色共用）
+  var PARTS = {}; Object.keys(SETNAME).forEach(function (k) {var __pi=__P.e(7088);try{ var x = DB.sets['set_afk_' + k]; if (x) PARTS[k] = x.items.slice(); }finally{__P.x(__pi)}});   // 顯示用：各套裝的部件 id（11 週年紀念耳環三色共用）
   window.__afkSets = { count: count, items: I, SETNAME: SETNAME, SET_TXT: SET_TXT, PARTS: PARTS };
   console.log('[AFK-sets] 已啟用：補齊 ' + Object.keys(SETNAME).length + ' 組套裝、' + Object.keys(I).length + ' 件物品、3 隻首領');
-})();
+}finally{__P.x(__pi)}})();

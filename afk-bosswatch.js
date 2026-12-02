@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bosswatch.js — 頭目卡住保險（玩家 2026-11-04「謀反者副本 會有王卡住問題」；Ping 核准；外掛開關 bosswatch，預設開）
  *
  *   只看「頭目」（boss 或謀叛者的低語各層的怪），不看一般怪、建築（攻城塔、城門、樓梯）、攻城區、木人場、玩家對手。
@@ -17,71 +17,71 @@
  *   要排在所有包 tick、killMob 的外掛之後（放 afk-intdmg 前一支）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14146);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'bosswatch', name: '頭目卡住保險', group: '系統與其他',
     desc: '頭目 HP 歸零卻沒倒下時自動結算擊殺；過期的免疫屏障卡住時自動清掉；要打倒王才會前進的副本裡，王不能被迷魅' });
-  var on = function () { return !T || T.enabled('bosswatch'); };
-  var P0 = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var on = function () {var __pi=__P.e(14127);try{ return !T || T.enabled('bosswatch'); }finally{__P.x(__pi)}};
+  var P0 = function () {var __pi=__P.e(14128);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var CFG = { zombieTicks: 30, retryTicks: 100, stallTicks: 600, maxWall: 3000 };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : null; };
-  var tk = function () { var s = S(); return (s && Number(s.ticks)) || 0; };
+  var S = function () {var __pi=__P.e(14129);try{ return (typeof state !== 'undefined' && state) ? state : null; }finally{__P.x(__pi)}};
+  var tk = function () {var __pi=__P.e(14130);try{ var s = S(); return (s && Number(s.ticks)) || 0; }finally{__P.x(__pi)}};
   var LOG = [];
-  var note = function (msg) { LOG.push([tk(), msg]); if (LOG.length > 50) LOG.shift(); try { console.warn('[AFK-bosswatch] ' + msg); } catch (e) {} };
+  var note = function (msg) {var __pi=__P.e(14131);try{ LOG.push([tk(), msg]); if (LOG.length > 50) LOG.shift(); try { console.warn('[AFK-bosswatch] ' + msg); } catch (e) {} }finally{__P.x(__pi)}};
 
-  var skipMap = function (cur) {
+  var skipMap = function (cur) {var __pi=__P.e(14132);try{
     if (!cur || /^town_/.test(cur) || cur === 'training') return true;
     try { if (typeof isSiegeArea === 'function' && isSiegeArea(cur)) return true; } catch (e) {}
     return false;
-  };
-  var watched = function (m) {
+  }finally{__P.x(__pi)}};
+  var watched = function (m) {var __pi=__P.e(14133);try{
     if (!m || m._dead || typeof m !== 'object') return false;
     if (!(m.boss || m._afkTrLayer)) return false;
     if (m.race === '建築' || m.trollPlayer || m._pvpDuelFoe || m._afkCharmSnap) return false;
     return true;
-  };
+  }finally{__P.x(__pi)}};
   // 要「王倒下」才會推進的副本：安塔瑞斯巢穴、時空裂痕、暗夢星迴、傲慢之塔攀登與外掛副本。這些地方的王被迷魅會直接從場上消失、
   //   不經過 killMob → 層數／波數／船長／下一區永遠等不到（王卡住）。軍王之室、底比斯／提卡爾祭壇、龍窟、聖地是空格 5 秒後重生
   //   （雙王祭壇另有「兩隻都不在＝全滅」的核心保險），迷魅不會卡住，照原本規則可以迷魅。
   var PLUGIN_DG = { afk_traitor_whisper: 1, afk_hardin_time: 1, afk_giltas_altar: 1, afk_flame_depth: 1, afk_halpas_nest: 1, afk_final_sea: 1,
     afk_soul_room: 1, afk_ghostship: 1, afk_starroad: 1, rift_battle: 1,
     afk_guard_dg_moon: 1, afk_guard_dg_steel: 1, afk_guard_dg_swan: 1, afk_guard_dg_shadow: 1, afk_guard_dg_magic: 1 };   // 守護者之戒的五個騎士副本（afk-guardring）
-  var instanceMap = function (cur) {
+  var instanceMap = function (cur) {var __pi=__P.e(14134);try{
     if (!cur || /^town_/.test(cur)) return false;
     if (PLUGIN_DG[cur]) return true;
     try { if (typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[cur]) return true; } catch (e) {}
     var s = S(); return !!(s && (s.dreamStar || s.prideClimb || s.antharas || s.riftRun));
-  };
+  }finally{__P.x(__pi)}};
   // 永久免疫是規則本身的頭目：打不動是設計，不清任何東西
-  var designedImmune = function (m) { return !!(m._afkFinal || m._afkApostle || m._g3Dragon || m._afkDragonStage); };
+  var designedImmune = function (m) {var __pi=__P.e(14135);try{ return !!(m._afkFinal || m._afkApostle || m._g3Dragon || m._afkDragonStage); }finally{__P.x(__pi)}};
 
-  var fixNaN = function (m) {
+  var fixNaN = function (m) {var __pi=__P.e(14136);try{
     if (typeof m.curHp === 'number' && !isNaN(m.curHp)) return false;
     var b = Number(m._afkWdHp); m.curHp = (b > 0 && isFinite(b)) ? b : (Number(m.hp) > 0 ? Number(m.hp) : 1);
     note(m.n + ' 的 HP 不是數字，已還原為 ' + m.curHp);
     return true;
-  };
-  var forceKill = function (idx, m) {
+  }finally{__P.x(__pi)}};
+  var forceKill = function (idx, m) {var __pi=__P.e(14137);try{
     var t = tk();
     if (m._afkWdTry != null && t - m._afkWdTry < CFG.retryTicks && t >= m._afkWdTry) return;
     m._afkWdTry = t;
     note(m.n + ' HP ' + m.curHp + ' 卻沒倒下 ' + CFG.zombieTicks + ' tick 以上，強制結算擊殺');
     try { killMob(idx); } catch (e) { note('killMob 丟例外：' + (e && e.message)); }
     if (!m._dead && !(m.curHp > 0)) note(m.n + ' 仍未倒下（' + m.curHp + '），稍後再試');
-  };
-  var staleWall = function (m, t) {
+  }finally{__P.x(__pi)}};
+  var staleWall = function (m, t) {var __pi=__P.e(14138);try{
     var w = m._reflectWall; if (!w) return false;
     var u = Number(w.until);
     return !isFinite(u) || u < t || u - t > CFG.maxWall;
-  };
-  var unstick = function (m) {
+  }finally{__P.x(__pi)}};
+  var unstick = function (m) {var __pi=__P.e(14139);try{
     var t = tk(), cleared = [];
     if (staleWall(m, t)) { cleared.push('_reflectWall(until=' + m._reflectWall.until + ')'); m._reflectWall = null; }
     if (cleared.length) note(m.n + ' HP ' + CFG.stallTicks + ' tick 沒變，清掉過期的狀態：' + cleared.join('、'));
     return cleared;
-  };
+  }finally{__P.x(__pi)}};
 
-  var step = function () {
+  var step = function () {var __pi=__P.e(14140);try{
     var s = S(); if (!s || typeof mapState === 'undefined' || !mapState || !mapState.mobs) return;
     if (typeof player === 'undefined' || !player || !player.cls) return;
     var cur = mapState.current; if (skipMap(cur)) return;
@@ -103,39 +103,39 @@
       if (mapState.targetIdx !== i || player.dead || designedImmune(m)) { m._afkWdAt = t; continue; }
       if (t - m._afkWdAt >= CFG.stallTicks) { m._afkWdAt = t; unstick(m); }
     }
-  };
+  }finally{__P.x(__pi)}};
 
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(14141);try{
       var t0 = tk(), r = oTick.apply(this, arguments);
       if (tk() !== t0 && on()) { try { step(); } catch (e) { try { console.warn('[AFK-bosswatch]', e); } catch (e2) {} } }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
   // 五、要打倒王才會前進的副本裡不能瞬移（玩家 2026-11-05 01:24「使用瞬移會卡住不出怪」）：瞬移＝把場上的王直接清掉、沒有倒下，
   //   下一道門／下一層永遠等不到。擋在瞬間移動卷軸與傳送術最前面：不消耗卷軸、不扣 MP。
-  var tpBlocked = function () { var p = P0(); if (!on() || !p || p.classicMode) return false; var cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current : ''; return !!(cur && !/^town_/.test(cur) && cur !== 'training' && instanceMap(cur)); };
-  var tpMsg = function (what) { try { if (typeof logSys === 'function') logSys('<span class="text-red-400">副本裡的空間被封住了，無法使用' + what + '。</span>'); } catch (e) {} };
+  var tpBlocked = function () {var __pi=__P.e(14142);try{ var p = P0(); if (!on() || !p || p.classicMode) return false; var cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current : ''; return !!(cur && !/^town_/.test(cur) && cur !== 'training' && instanceMap(cur)); }finally{__P.x(__pi)}};
+  var tpMsg = function (what) {var __pi=__P.e(14143);try{ try { if (typeof logSys === 'function') logSys('<span class="text-red-400">副本裡的空間被封住了，無法使用' + what + '。</span>'); } catch (e) {} }finally{__P.x(__pi)}};
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (u) {
+    W.useItem = function (u) {var __pi=__P.e(14144);try{
       try {
         if (tpBlocked()) { var it = (P0().inv || []).find(function (x) { return x && x.uid === u; }), d = it && DB.items[it.id];
           if (d && d.eff === 'teleport_scroll') { if (!arguments[1]) tpMsg('瞬間移動卷軸'); return; } }
       } catch (e) {}
       return oUse.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('useItem = window.useItem'); } catch (e) {}
   }
   if (typeof W.manualCast === 'function') {
     var oCast = W.manualCast;
-    W.manualCast = function (sid) {
+    W.manualCast = function (sid) {var __pi=__P.e(14145);try{
       try { if (tpBlocked() && DB.skills[sid] && DB.skills[sid].mEff === 'teleport') { tpMsg('傳送術'); return; } } catch (e) {}
       return oCast.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('manualCast = window.manualCast'); } catch (e) {}
   }
   W.__afkBossWatch = { CFG: CFG, step: step, instanceMap: instanceMap, tpBlocked: tpBlocked, watched: watched, staleWall: staleWall, unstick: unstick, log: LOG };
-})();
+}finally{__P.x(__pi)}})();

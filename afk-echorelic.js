@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-echorelic.js — 原作者 v3.9（2026-11-11）新增的 100 件遺物，融合進本版（Ping 11-20 20:03）
  *
  *   ‧物品代號、名稱、能力、特效完全照原作者（relic_echo_<怪物 id>，「怪物名＋的＋原型裝備名」），
@@ -12,7 +12,7 @@
  *     專屬特效依 effectKey（攻擊施法、異常、中毒、受傷回血、反彈、物理減傷、火焰無效…）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14692);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.items || !DB.mobs) return;
   // 原作者 RELIC_EQUIPMENT_VARIANTS（[怪物 id, 原型裝備 id, 特效]）
@@ -119,10 +119,10 @@
     ["sanct_giltas","wpn_official_blade","collapse"], // 吉爾塔斯 → 武官之刃
   ];
   var KEYS = [];
-  (function () {
+  (function () {var __pi=__P.e(14686);try{
     const positive = value => Number.isFinite(value) ? Math.max(0, value) : 0;
     const meanRoll = dice => Array.isArray(dice) ? positive(dice[0]) * (positive(dice[1]) + 1) / 2 : 0;
-    function powerOf(mob) {
+    function powerOf(mob) {var __pi=__P.e(14681);try{
         const lv = Math.max(1, positive(mob.lv));
         let pressure = (meanRoll(mob.dmg) + positive(mob.db)) / Math.max(0.5, positive(mob.atkSpd));
         for (const key of ['mag', 'mag2', 'mag3']) {
@@ -138,7 +138,7 @@
             + 2 * Math.log2(1 + positive(mob.hp) / (50 + lv * 10))
             + 3 * Math.log2(1 + pressure / 10)
             + positive(-mob.ac) / 40 + positive(mob.mr) / 75 + positive(mob.dr) / 10);
-    }
+    }finally{__P.x(__pi)}}
     // 每件新增遺物都有獨立特殊效果；沿用既有觸發通道，不增加戰鬥輪詢或遞迴施法。
     // 原裝備的 eff／共鳴／雙擊等保留；procSkill2 是既有第二施法槽，適用一般武器與奇古獸。
     const spellEffects = {
@@ -150,7 +150,7 @@
         stun: 'sk_relic_stun', freeze: 'sk_relic_freeze', slow: 'sk_relic_slow',
         silence: 'sk_relic_silence', stone: 'sk_relic_stone', broken: 'sk_relic_broken', disease: 'sk_disease'
     };
-    function specialEffect(key, power) {
+    function specialEffect(key, power) {var __pi=__P.e(14682);try{
         const tier = Math.min(5, Math.max(1, Math.floor(power / 30)));
         if (spellEffects[key]) return { procSkill2: { skId: spellEffects[key],
             rate: key === 'firestorm' || key === 'collapse' ? 3 + Math.floor(tier / 2) : 4 + tier } };
@@ -171,9 +171,9 @@
             case 'rebirth': return { statusHealHp: 15 + tier * 10, dotMpRefund: 10 + tier * 2 };
             default: throw new Error('Unknown relic special effect: ' + key);
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    ROWS.forEach(function (row) {
+    ROWS.forEach(function (row) {var __pi=__P.e(14685);try{
       var mobId = row[0], baseId = row[1], effectKey = row[2];
       var mob = DB.mobs[mobId], base = DB.items[baseId], id = 'relic_echo_' + mobId;
       if (!mob || !base || base.relic || base.legend || ['wpn', 'arm', 'acc'].indexOf(base.type) < 0 || base.isArrow || base.slot === 'petwpn' || base.slot === 'petarm') return;
@@ -186,7 +186,7 @@
         d: '【遺物】' + mob.n + '遺留的' + base.n + '，在戰鬥中凝聚了超越原型的力量。'
       });
       delete item._spdFam;
-      var add = function (key, amount) { var v = Number(item[key]) || 0; if (amount > 0 && v >= 0) item[key] = v + amount; };
+      var add = function (key, amount) {var __pi=__P.e(14683);try{ var v = Number(item[key]) || 0; if (amount > 0 && v >= 0) item[key] = v + amount; }finally{__P.x(__pi)}};
       if (base.type === 'wpn') {
         add('dmgS', Math.ceil(power / 20)); add('dmgL', Math.ceil(power / 20));
         add('hit', Math.ceil(power / 12)); add('dmgBonus', Math.ceil(power / 8));
@@ -200,25 +200,25 @@
         add('extraDmg', Math.floor(power / 25)); add('extraHit', Math.floor(power / 25));
       }
       var fx; try { fx = specialEffect(effectKey, power); } catch (e) { return; }
-      Object.keys(fx).forEach(function (k) { if (base[k] === undefined) item[k] = fx[k]; });
+      Object.keys(fx).forEach(function (k) {var __pi=__P.e(14684);try{ if (base[k] === undefined) item[k] = fx[k]; }finally{__P.x(__pi)}});
       DB.items[id] = item; KEYS.push(id);
       try { if (typeof ITEM_WEIGHTS !== 'undefined') ITEM_WEIGHTS[item.n] = ITEM_WEIGHTS[base.n] || 0; } catch (e) {}
       try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[baseId] && !WEAPON_TAGS[id]) WEAPON_TAGS[id] = WEAPON_TAGS[baseId].slice(); } catch (e) {}
-    });
-  })();
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}})();
   // 遺物收集冊（索引在載入時就建好了，補進去）
-  var addBook = function () {
+  var addBook = function () {var __pi=__P.e(14688);try{
     try {
       if (typeof RELIC_CAT_ITEMS === 'undefined' || typeof equipCatKey !== 'function') return;
-      KEYS.forEach(function (k) { var ck = equipCatKey(k, DB.items[k]); if (!ck || !RELIC_CAT_ITEMS[ck] || RELIC_CAT_ITEMS[ck].indexOf(k) >= 0) return; RELIC_CAT_ITEMS[ck].push(k); RELIC_ITEM_CAT[k] = ck; });
+      KEYS.forEach(function (k) {var __pi=__P.e(14687);try{ var ck = equipCatKey(k, DB.items[k]); if (!ck || !RELIC_CAT_ITEMS[ck] || RELIC_CAT_ITEMS[ck].indexOf(k) >= 0) return; RELIC_CAT_ITEMS[ck].push(k); RELIC_ITEM_CAT[k] = ck; }finally{__P.x(__pi)}});
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 掉落：MOB_DROPS[怪物名稱]，0.0001%
-  var addDrops = function () {
+  var addDrops = function () {var __pi=__P.e(14690);try{
     if (typeof MOB_DROPS === 'undefined') return;
-    KEYS.forEach(function (id) { var mob = DB.mobs[DB.items[id].relicSourceId]; if (!mob) return; var l = MOB_DROPS[mob.n] = MOB_DROPS[mob.n] || []; if (!l.some(function (x) { return x[0] === id; })) l.push([id, 0.0001]); });
-  };
+    KEYS.forEach(function (id) {var __pi=__P.e(14689);try{ var mob = DB.mobs[DB.items[id].relicSourceId]; if (!mob) return; var l = MOB_DROPS[mob.n] = MOB_DROPS[mob.n] || []; if (!l.some(function (x) { return x[0] === id; })) l.push([id, 0.0001]); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   addBook(); addDrops();
-  W.addEventListener('load', function () { addBook(); addDrops(); setTimeout(addDrops, 0); setTimeout(addDrops, 700); });
+  W.addEventListener('load', function () {var __pi=__P.e(14691);try{ addBook(); addDrops(); setTimeout(addDrops, 0); setTimeout(addDrops, 700); }finally{__P.x(__pi)}});
   W.__afkEchoRelic = { KEYS: KEYS };
-})();
+}finally{__P.x(__pi)}})();

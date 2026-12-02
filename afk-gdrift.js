@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-gdrift.js — 時空裂痕新難度「GD之子的期待」的規則與新的裂痕補給（Ping 11-12 12:00／12:06／12:15／12:24；設計稿 docs/gd-rift-design.md）
  *
  *   難度本體（入口、只出頭目、60 分鐘起的曲線、沒有結算、掉落）在 afk-rift2.js；這裡是進場後的規則：
@@ -14,55 +14,55 @@
  *   自動使用：頭目時空暴走時，鐵壁藥劑、生命之泉沒效果就自動用；復活之羽帶著就在倒下時自動生效（每一場一次）。其他手動。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(15937);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.enabled && !T.enabled('rift2')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(15891);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(15892);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var say = function (h, silent) { try { if (!silent && typeof logSys === 'function' && !S().ff) logSys(h); } catch (e) {} };
+  var esc = function (x) {var __pi=__P.e(15894);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(15893);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var say = function (h, silent) {var __pi=__P.e(15895);try{ try { if (!silent && typeof logSys === 'function' && !S().ff) logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var GD = function () { return W.__afkGdTune || {}; };
   var R2 = function () { return W.__afkRift2 || null; };
-  var inRift = function () { var s = S(); return !!(s.riftRun && typeof mapState !== 'undefined' && mapState && mapState.current === 'rift_battle'); };
-  var gdOn = function () { return inRift() && S()._r2Mode === 'gd'; };
+  var inRift = function () {var __pi=__P.e(15896);try{ var s = S(); return !!(s.riftRun && typeof mapState !== 'undefined' && mapState && mapState.current === 'rift_battle'); }finally{__P.x(__pi)}};
+  var gdOn = function () {var __pi=__P.e(15897);try{ return inRift() && S()._r2Mode === 'gd'; }finally{__P.x(__pi)}};
   // 次元裂縫規則、保底不生效只套在能進次元裂縫的角色（Ping 11-12 17:13）
   W.__afkGdRiftOn = function () { return gdOn() && !!S()._r2GdElite; };
   W.__afkNoFloor = function () { return W.__afkGdRiftOn(); };
-  var mins = function () { var r = R2(); try { return r && r.minutes ? r.minutes() : 0; } catch (e) { return 0; } };
-  var step = function (m, from, every, st, max) { return m < from ? 0 : Math.min(max, st * (1 + Math.floor((m - from) / every))); };
+  var mins = function () {var __pi=__P.e(15898);try{ var r = R2(); try { return r && r.minutes ? r.minutes() : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var step = function (m, from, every, st, max) {var __pi=__P.e(15899);try{ return m < from ? 0 : Math.min(max, st * (1 + Math.floor((m - from) / every))); }finally{__P.x(__pi)}};
 
   // ── 補給的效果計時：p._gdSup = { buf: {key: 到期 tick}, cd: {key: 到期 tick} }（離場清掉）──
-  var rec = function (p) { var r = p._gdSup; if (!r || typeof r !== 'object') r = p._gdSup = { buf: {}, cd: {} }; r.buf = r.buf || {}; r.cd = r.cd || {}; return r; };
-  var buf = function (k, p) { p = p || P(); if (!p || !inRift()) return false; var b = (p._gdSup && p._gdSup.buf) || {}; return (b[k] || 0) > tk(); };
+  var rec = function (p) {var __pi=__P.e(15900);try{ var r = p._gdSup; if (!r || typeof r !== 'object') r = p._gdSup = { buf: {}, cd: {} }; r.buf = r.buf || {}; r.cd = r.cd || {}; return r; }finally{__P.x(__pi)}};
+  var buf = function (k, p) {var __pi=__P.e(15901);try{ p = p || P(); if (!p || !inRift()) return false; var b = (p._gdSup && p._gdSup.buf) || {}; return (b[k] || 0) > tk(); }finally{__P.x(__pi)}};
 
   // ── 治療降低、傷害降低 ──
-  var healCut = function () { if (!gdOn()) return 0; var g = GD(), c = step(mins(), g.healFrom, g.healEvery, g.healStep, g.healMax); if (!c) return 0; if (buf('holy2') || buf('purify')) return 0; if (buf('holy1')) c /= 2; return c; };
-  var dmgCut = function () { if (!gdOn()) return 0; var g = GD(), c = step(mins(), g.dmgFrom, g.dmgEvery, g.dmgStep, g.dmgMax); if (!c) return 0; if (buf('will2')) return 0; if (buf('will1')) c /= 2; return c; };
+  var healCut = function () {var __pi=__P.e(15902);try{ if (!gdOn()) return 0; var g = GD(), c = step(mins(), g.healFrom, g.healEvery, g.healStep, g.healMax); if (!c) return 0; if (buf('holy2') || buf('purify')) return 0; if (buf('holy1')) c /= 2; return c; }finally{__P.x(__pi)}};
+  var dmgCut = function () {var __pi=__P.e(15903);try{ if (!gdOn()) return 0; var g = GD(), c = step(mins(), g.dmgFrom, g.dmgEvery, g.dmgStep, g.dmgMax); if (!c) return 0; if (buf('will2')) return 0; if (buf('will1')) c /= 2; return c; }finally{__P.x(__pi)}};
   W.__afkGdHealMult = function () { return 1 - healCut(); };
-  W.__afkGdCuts = function () { return { heal: healCut(), dmg: dmgCut(), res: gdOn() ? Math.floor(mins() / (GD().resEvery || 5)) * (GD().resStep || 50) : 0 }; };
-  var party = function (t) { var p = P(); if (!p || !t) return false; if (t === p) return true; if ((p.allies || []).indexOf(t) >= 0) return true; try { if (typeof petsOutList === 'function' && petsOutList().indexOf(t) >= 0) return true; } catch (e) {} return false; };
+  W.__afkGdCuts = function () {var __pi=__P.e(15904);try{ return { heal: healCut(), dmg: dmgCut(), res: gdOn() ? Math.floor(mins() / (GD().resEvery || 5)) * (GD().resStep || 50) : 0 }; }finally{__P.x(__pi)}};
+  var party = function (t) {var __pi=__P.e(15905);try{ var p = P(); if (!p || !t) return false; if (t === p) return true; if ((p.allies || []).indexOf(t) >= 0) return true; try { if (typeof petsOutList === 'function' && petsOutList().indexOf(t) >= 0) return true; } catch (e) {} return false; }finally{__P.x(__pi)}};
 
   if (typeof W.foulWaterHealMult === 'function') {
     var oFw = W.foulWaterHealMult;
-    W.foulWaterHealMult = function (t) { var m = oFw.apply(this, arguments); try { var c = healCut(); if (c && party(t)) m *= 1 - c; } catch (e) {} return m; };
+    W.foulWaterHealMult = function (t) {var __pi=__P.e(15906);try{ var m = oFw.apply(this, arguments); try { var c = healCut(); if (c && party(t)) m *= 1 - c; } catch (e) {} return m; }finally{__P.x(__pi)}};
     try { (0, eval)('foulWaterHealMult = window.foulWaterHealMult'); } catch (e) {}
   }
-  var hookObj = function () {
+  var hookObj = function () {var __pi=__P.e(15910);try{
     var RR = W.AFK_RELIC_RUNTIME;
     if (RR && typeof RR.foreignHeal === 'function' && !RR.foreignHeal.__gd) {
-      var oF = RR.foreignHeal, f = function (actor, amount, source) { var v = oF.apply(this, arguments); try { var c = healCut(); if (c && source === 'potion' && v > 0) v = Math.max(1, Math.floor(v * (1 - c))); } catch (e) {} return v; };
+      var oF = RR.foreignHeal, f = function (actor, amount, source) {var __pi=__P.e(15907);try{ var v = oF.apply(this, arguments); try { var c = healCut(); if (c && source === 'potion' && v > 0) v = Math.max(1, Math.floor(v * (1 - c))); } catch (e) {} return v; }finally{__P.x(__pi)}};
       f.__gd = true; try { RR.foreignHeal = f; } catch (e) {}
     }
     var RC = W.AFK_RELIC_COMPANIONS;
     if (RC && typeof RC.regenAmount === 'function' && !RC.regenAmount.__gd) {
-      var oR = RC.regenAmount, g = function (owner, value, kind) { var v = oR.apply(this, arguments); try { var c = healCut(); if (c && kind === 'hp' && v > 0) v = v * (1 - c); } catch (e) {} return v; };
+      var oR = RC.regenAmount, g = function (owner, value, kind) {var __pi=__P.e(15908);try{ var v = oR.apply(this, arguments); try { var c = healCut(); if (c && kind === 'hp' && v > 0) v = v * (1 - c); } catch (e) {} return v; }finally{__P.x(__pi)}};
       g.__gd = true; try { RC.regenAmount = g; } catch (e) {}
     }
     var C = W.AFK_CARD_COMBAT;
     if (C && typeof C.damage === 'function' && !C.damage.__gd) {
-      var oD = C.damage, h = function (actor, target, amount, opt) {
+      var oD = C.damage, h = function (actor, target, amount, opt) {var __pi=__P.e(15909);try{
         try {
           if (inRift() && actor && !actor.mobId && target && target.mobId && amount > 0) {
             var k = 1 - dmgCut(); if (buf('rage')) k *= 1 + SUP.rage.v;
@@ -70,21 +70,21 @@
           }
         } catch (e) {}
         return oD.call(this, actor, target, amount, opt);
-      };
+      }finally{__P.x(__pi)}};
       h.__gd = true; C.damage = h;
     }
-  };
+  }finally{__P.x(__pi)}};
   hookObj(); W.addEventListener('load', hookObj);
 
   // ── 五屬性抗性每 5 分鐘 −50（沒有下限）──
   var RES5 = ['resNone', 'resFire', 'resWater', 'resWind', 'resEarth'];
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(15912);try{
       var r = oRe.apply(this, arguments);
-      try { var p = P(); if (p && p.d && gdOn()) { var cut = W.__afkGdCuts().res; if (cut) RES5.forEach(function (k) { p.d[k] = (Number(p.d[k]) || 0) - cut; }); } } catch (e) {}
+      try { var p = P(); if (p && p.d && gdOn()) { var cut = W.__afkGdCuts().res; if (cut) RES5.forEach(function (k) {var __pi=__P.e(15911);try{ p.d[k] = (Number(p.d[k]) || 0) - cut; }finally{__P.x(__pi)}}); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
   }
 
@@ -109,28 +109,28 @@
   var ORDER = ['iron', 'ward', 'spring', 'cut', 'bcut', 'rage', 'flow', 'purify', 'glass', 'feather', 'will1', 'will2', 'holy1', 'holy2'];
   var BY_ID = {}; ORDER.forEach(function (k) { BY_ID[SUP[k].id] = k; });
   var A = function () { return W.AFK_TTMI_ITEMS || null; };
-  (function define() {
-    var a = A(), img = function (sid) { try { var id = a && a.resolve ? a.resolve(sid) : null, d = id && DB.items[id]; return (d && d.img) || ''; } catch (e) { return ''; } };
+  (function define() {var __pi=__P.e(15915);try{
+    var a = A(), img = function (sid) {var __pi=__P.e(15913);try{ try { var id = a && a.resolve ? a.resolve(sid) : null, d = id && DB.items[id]; return (d && d.img) || ''; } catch (e) { return ''; } }finally{__P.x(__pi)}};
     var IMG = { iron: 12035, ward: 12038, spring: 12030, cut: 12038, bcut: 12038, rage: 12031, flow: 12034, purify: 12038, glass: 12033, feather: 12029, will1: 12032, will2: 12032, holy1: 12030, holy2: 12030 };
-    ORDER.forEach(function (k) {
+    ORDER.forEach(function (k) {var __pi=__P.e(15914);try{
       var s = SUP[k];
       if (!DB.items[s.id]) DB.items[s.id] = { n: s.n + '（裂痕專用）', type: 'misc', req: 'all', gachaWeight: 0, p: 0, ttmiRiftOnly: true, noTrade: true, eff: 'ttmi_item', c: 'text-violet-300', img: img(IMG[k]) };
       DB.items[s.id].d = s.d + ' 僅限時空裂痕內使用，離場後消失。';
       DB.items[s.id].ttmiCost = s.c; DB.items[s.id].img = 'assets/icons/rift-supply/rift_' + k + '.webp';   // GPT 11-12 新圖
       if (a && typeof a.addRift === 'function') a.addRift(s.id);
-    });
-  })();
-  var cdLeft = function (p, k) { var c = rec(p).cd; return Math.max(0, (c[k] || 0) - tk()); };
-  var consume = function (p, it) { it.cnt = (it.cnt || 1) - 1; if (it.cnt <= 0) p.inv.splice(p.inv.indexOf(it), 1); };
-  var target = function (boss) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}})();
+  var cdLeft = function (p, k) {var __pi=__P.e(15916);try{ var c = rec(p).cd; return Math.max(0, (c[k] || 0) - tk()); }finally{__P.x(__pi)}};
+  var consume = function (p, it) {var __pi=__P.e(15917);try{ it.cnt = (it.cnt || 1) - 1; if (it.cnt <= 0) p.inv.splice(p.inv.indexOf(it), 1); }finally{__P.x(__pi)}};
+  var target = function (boss) {var __pi=__P.e(15919);try{
     var ms = (typeof mapState !== 'undefined' && mapState && mapState.mobs) || [], i = mapState.targetIdx;
-    var ok = function (m) { return m && !m._dead && (m.curHp || 0) > 0 && m.race !== '建築' && !!m.boss === boss; };
+    var ok = function (m) {var __pi=__P.e(15918);try{ return m && !m._dead && (m.curHp || 0) > 0 && m.race !== '建築' && !!m.boss === boss; }finally{__P.x(__pi)}};
     if (i >= 0 && ok(ms[i])) return i;
     for (var j = 0; j < ms.length; j++) if (ok(ms[j])) return j;
     return -1;
-  };
-  var finish = function (idx) { var m = mapState.mobs[idx]; m.curHp = 0; try { if (typeof W.killMob === 'function') W.killMob(idx); } catch (e) { console.warn('[AFK-gdrift] kill', e); } };
-  var use = function (it, silent) {
+  }finally{__P.x(__pi)}};
+  var finish = function (idx) {var __pi=__P.e(15920);try{ var m = mapState.mobs[idx]; m.curHp = 0; try { if (typeof W.killMob === 'function') W.killMob(idx); } catch (e) { console.warn('[AFK-gdrift] kill', e); } }finally{__P.x(__pi)}};
+  var use = function (it, silent) {var __pi=__P.e(15922);try{
     var p = P(), k = it && BY_ID[it.id]; if (!k || !p) return null;
     var s = SUP[k], r = rec(p), t = tk();
     if (!inRift()) { say('<span class="text-amber-300">' + s.n + '只能在時空裂痕裡使用。</span>', silent); return false; }
@@ -146,7 +146,7 @@
       var R = R2(); try { if (R && R.calm) R.calm(); } catch (e) {}
       r.buf[k] = t + s.sec * 10;
     } else if (k === 'purify') {
-      try { var RS = W.__afkRiftSupply; var st = p.statuses || {}; Object.keys(st).forEach(function (x) { if (/^(stun|freeze|stone|paralyze|sleep|silence|magicseal|poison|venom|deadlyPoison|burn|scald|evilAura|weaken|disease|blind|potionFrost|foulWater|slow|slowAtk|bind|bleed|curse|fear|confuse|mrDown|acDown)$/.test(x) && st[x] > 0) st[x] = 0; }); } catch (e) {}
+      try { var RS = W.__afkRiftSupply; var st = p.statuses || {}; Object.keys(st).forEach(function (x) {var __pi=__P.e(15921);try{ if (/^(stun|freeze|stone|paralyze|sleep|silence|magicseal|poison|venom|deadlyPoison|burn|scald|evilAura|weaken|disease|blind|potionFrost|foulWater|slow|slowAtk|bind|bleed|curse|fear|confuse|mrDown|acDown)$/.test(x) && st[x] > 0) st[x] = 0; }finally{__P.x(__pi)}}); } catch (e) {}
       p._afkRiftImmune = Math.max(p._afkRiftImmune || 0, t + s.sec * 10);   // afk-riftsupply 的「免疫負面狀態」
       r.buf[k] = t + s.sec * 10;
     } else {
@@ -157,33 +157,33 @@
     try { if (typeof renderTabs === 'function' && !silent) renderTabs(); } catch (e) {}
     say('使用了 ' + DB.items[it.id].n + '。', silent);
     return true;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (uidv, silent) {
+    W.useItem = function (uidv, silent) {var __pi=__P.e(15923);try{
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uidv; });
       if (it && BY_ID[it.id]) { try { return use(it, silent); } catch (e) { console.warn('[AFK-gdrift]', e); return false; } }
       return oUse.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('useItem = window.useItem'); } catch (e) {}
   }
   // 鐵壁藥劑：受到的傷害 −30%；時之庇護：無敵
-  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent) { if (!party(ent)) return 1; if (buf('ward')) return 0; return buf('iron') ? 1 - SUP.iron.v : 1; });
-  var hookTrue = function () {
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent) {var __pi=__P.e(15924);try{ if (!party(ent)) return 1; if (buf('ward')) return 0; return buf('iron') ? 1 - SUP.iron.v : 1; }finally{__P.x(__pi)}});
+  var hookTrue = function () {var __pi=__P.e(15926);try{
     var o = W.__afkTrueCut; if (o && o.__gd) return;
-    var f = function (t, dmg) { var v = typeof o === 'function' ? o.apply(this, arguments) : dmg; try { if (v > 0 && party(t) && buf('ward')) v = 0; } catch (e) {} return v; };
+    var f = function (t, dmg) {var __pi=__P.e(15925);try{ var v = typeof o === 'function' ? o.apply(this, arguments) : dmg; try { if (v > 0 && party(t) && buf('ward')) v = 0; } catch (e) {} return v; }finally{__P.x(__pi)}};
     if (o) Object.keys(o).forEach(function (k) { f[k] = o[k]; });   // 保留裡面那幾層的標記（聖衣光輝、骸之護符）
     f.__gd = true; W.__afkTrueCut = f;
-  };
+  }finally{__P.x(__pi)}};
   hookTrue(); W.addEventListener('load', hookTrue);
   // 復活之羽：倒下時以 50% HP 站起來（每一場一次）
   if (typeof W.killPlayer === 'function') {
     var oKill = W.killPlayer;
-    W.killPlayer = function () {
+    W.killPlayer = function () {var __pi=__P.e(15928);try{
       try {
         var p = P(), s = S();
         if (p && inRift() && s._gdFeather !== s.riftStartMs) {
-          var it = (p.inv || []).find(function (x) { return x && x.id === SUP.feather.id && !x.lock && x.cnt > 0; });
+          var it = (p.inv || []).find(function (x) {var __pi=__P.e(15927);try{ return x && x.id === SUP.feather.id && !x.lock && x.cnt > 0; }finally{__P.x(__pi)}});
           if (it) {
             s._gdFeather = s.riftStartMs; consume(p, it);
             p.hp = Math.max(1, Math.floor((p.mhp || 1) * 0.5)); p.dead = false;
@@ -194,26 +194,26 @@
         }
       } catch (e) { console.warn('[AFK-gdrift] feather', e); }
       return oKill.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killPlayer = window.killPlayer'); } catch (e) {}
   }
   // 每秒：生命之泉回血、魔力洪流補滿 MP、時之沙漏壓住暴走、自動使用；離場清掉
-  var find = function (p, k) { var id = SUP[k].id; return (p.inv || []).find(function (x) { return x && x.id === id && !x.lock && x.cnt > 0; }); };
-  var second = function (p) {
+  var find = function (p, k) {var __pi=__P.e(15930);try{ var id = SUP[k].id; return (p.inv || []).find(function (x) {var __pi=__P.e(15929);try{ return x && x.id === id && !x.lock && x.cnt > 0; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var second = function (p) {var __pi=__P.e(15933);try{
     var R = R2(), en = null; try { en = R && R.enrage ? R.enrage() : null; } catch (e) {}
-    if (en && en.pct > 0) ['iron', 'spring'].forEach(function (k) { if (!buf(k, p) && cdLeft(p, k) <= 0) { var it = find(p, k); if (it) use(it, true); } });
+    if (en && en.pct > 0) ['iron', 'spring'].forEach(function (k) {var __pi=__P.e(15931);try{ if (!buf(k, p) && cdLeft(p, k) <= 0) { var it = find(p, k); if (it) use(it, true); } }finally{__P.x(__pi)}});
     if (buf('spring', p)) {
       var hm = W.__afkGdHealMult();
-      [p].concat(GiranPartyView.combatAllies(p)).forEach(function (t) {
+      [p].concat(GiranPartyView.combatAllies(p)).forEach(function (t) {var __pi=__P.e(15932);try{
         if (!t || t._downed || t.dead) return; var mh = Number(t.mhp) || 0, add = Math.max(1, Math.floor(mh * SUP.spring.v * hm));
         if (t === p) p.hp = Math.min(p.mhp, (p.hp || 0) + add); else if ((t.curHp || 0) > 0) t.curHp = Math.min(mh, (t.curHp || 0) + add);
-      });
+      }finally{__P.x(__pi)}});
     }
     if (buf('glass', p)) { try { if (en && en.pct > 0 && R.calm) R.calm(); } catch (e) {} }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(15934);try{
       var r = oTick.apply(this, arguments);
       try {
         var p = P(); if (!p) return r;
@@ -222,14 +222,14 @@
         if (!p.dead && tk() % 10 === 0) second(p);
       } catch (e) { console.warn('[AFK-gdrift] tick', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
 
   // ── 時空裂痕入口：GD之子的期待 ──
   if (typeof W.renderRiftEntrance === 'function') {
     var oRender = W.renderRiftEntrance;
-    W.renderRiftEntrance = function (container) {
+    W.renderRiftEntrance = function (container) {var __pi=__P.e(15936);try{
       var r = oRender.apply(this, arguments);
       try {
         if (!container || typeof W.afkGdEnter !== 'function') return r;
@@ -237,7 +237,7 @@
         var div = document.createElement('div');
         div.className = 'rounded-lg p-3 text-sm leading-relaxed text-slate-200';
         div.style.cssText = 'background:#1a0b24cc;border:1px solid #c026d3';
-        var elite = (function () { try { var D = W.__afkDimRift; return !!(D && D.canOpen && p && D.canOpen(p) === ''); } catch (e) { return false; } })();
+        var elite = (function () {var __pi=__P.e(15935);try{ try { var D = W.__afkDimRift; return !!(D && D.canOpen && p && D.canOpen(p) === ''); } catch (e) { return false; } }finally{__P.x(__pi)}})();
         div.innerHTML = '<button type="button" id="afk-gd-enter" class="btn w-full py-3 text-lg font-bold text-white" style="background:#701a75;border:1px solid #f0abfc">🌀 GD之子的期待</button>'
           + '<div class="mt-2 text-xs text-slate-400">規則、難度與掉落請看 <a href="javascript:void(0)" class="underline text-sky-300" onclick="window.AFK_WIKI_API&&AFK_WIKI_API.goto({tab:\'rift\'})">📚 小百科「時空裂痕」</a></div>'   // 11-22 Ping：難度說明統一放小百科
           + '<div class="text-fuchsia-300">最久紀錄：' + (best ? Math.floor(best) + ' 分鐘' : '還沒有') + '</div>';
@@ -245,8 +245,8 @@
         var b = div.querySelector('#afk-gd-enter'); if (b) b.onclick = function () { W.afkGdEnter(); };
       } catch (e) { console.warn('[AFK-gdrift] entrance', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   W.__afkGdRift = { SUP: SUP, ORDER: ORDER, use: use, healCut: healCut, dmgCut: dmgCut, buf: buf };
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-petui.js — 手機「寵物保管」面板重新排版（純 CSS，不動任何 DOM 與行為）
  *
  * 上游 renderPetStorageNPC(js/22) 的每一列是**單排 flex**，左右四塊都 shrink-0：
@@ -23,7 +23,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-petui.js">。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3975);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('petui')) return;   // 🎚️ 外掛開關:關掉就回上游單排
 
     // 與 css/style.css 手機版面那條完全一致(改一邊要改兩邊,不一致會出現「桌機被壓」或「手機沒壓到」)
@@ -31,7 +31,7 @@
     var ROOT = '[data-petui]';
     var LIST = '[data-pet-storage-list]';
 
-    function injectCSS() {
+    function injectCSS() {var __pi=__P.e(3971);try{
         if (document.getElementById('afk-petui-style')) return;
         var s = document.createElement('style');
         s.id = 'afk-petui-style';
@@ -52,12 +52,12 @@
             '}'
         ].join('\n');
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
 
     // 上游改結構時出聲:純 CSS 選不到就是「安靜沒效果」,玩家只會覺得「還是很擠」。
     // 第一次真的渲染出面板時對一次錨點,不合就 warn(只印一次)。
     var checked = false;
-    function selfCheck(div) {
+    function selfCheck(div) {var __pi=__P.e(3972);try{
         if (checked) return;
         var root = div && div.querySelector(ROOT);
         if (!root) return;   // 不是寵物面板(其他 NPC 共用同一個容器)
@@ -69,23 +69,23 @@
         if (!last || last.tagName !== 'SPAN' || !last.querySelector('button')) {
             console.warn('[AFK-petui] 寵物列的結構跟預期不同（上游可能改了 renderPetStorageNPC），兩排版面可能沒生效。');
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function init() {
+    function init() {var __pi=__P.e(3974);try{
         if (typeof renderPetStorageNPC !== 'function') {
             console.warn('[AFK-petui] 找不到 renderPetStorageNPC（上游可能移除了寵物保管），排版停用。');
             return;
         }
         injectCSS();
         var _orig = renderPetStorageNPC;
-        renderPetStorageNPC = function (div) {
+        renderPetStorageNPC = function (div) {var __pi=__P.e(3973);try{
             var r = _orig.apply(this, arguments);
             try { selfCheck(div); } catch (e) {}
             return r;
-        };
+        }finally{__P.x(__pi)}};
         console.log('[AFK-petui] hooks OK — 手機寵物保管面板已改成兩排版面。');
-    }
+    }finally{__P.x(__pi)}}
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
-})();
+}finally{__P.x(__pi)}})();

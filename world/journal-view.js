@@ -1,5 +1,5 @@
-'use strict';
-(() => {
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+(() => {var __pi=__P.e(20345);try{
   const journal=window.GiranJournal,game=document.getElementById('logtab-btn-sys');
   const recovery=document.getElementById('giran-transfer');
   if(!game&&!recovery)return;
@@ -9,7 +9,7 @@
   const list=dialog.querySelector('ol'),type=dialog.querySelector('select'),search=dialog.querySelector('input'),more=dialog.querySelector('[data-older]'),summary=dialog.querySelector('p');
   const when=new Intl.DateTimeFormat('zh-TW',{dateStyle:'short',timeStyle:'medium',hour12:false});
   let rows=[],limit=40;
-  function render(){
+  function render(){var __pi=__P.e(20343);try{
     const term=search.value.trim().toLocaleLowerCase();
     const matches=rows.filter(r=>(!type.value||r.kind===type.value)&&(!term||[r.role,r.map,r.text].some(s=>String(s).toLocaleLowerCase().includes(term))));
     list.replaceChildren();
@@ -21,14 +21,14 @@
     summary.textContent=matches.length?'顯示 '+Math.min(matches.length,limit)+' / '+matches.length+' 筆':'沒有符合的紀錄';
     if(journal.writeError)summary.textContent+='。瀏覽器暫時無法儲存，最新紀錄可隨完整備份匯出。'+journal.writeError;
     more.hidden=matches.length<=limit;
-  }
+  }finally{__P.x(__pi)}}
   type.onchange=search.oninput=()=>{limit=40;render();};
   more.onclick=()=>{limit+=80;render();};
   const open=document.createElement('button');open.type='button';open.textContent='歷史紀錄';open.className=game?'logtab-btn':'';
-  open.onclick=()=>{
+  open.onclick=()=>{var __pi=__P.e(20344);try{
     if(!dialog.open)dialog.showModal();
     try{rows=journal.current().slice().sort((a,b)=>b.at-a.at);limit=40;render();}catch(e){list.replaceChildren();summary.textContent=e.message;more.hidden=true;}
-  };
+  }finally{__P.x(__pi)}};
   // 11-28 Ping：遊戲畫面的「歷史紀錄」分頁拿掉（紀錄照常保存，修復頁面仍可匯出／匯入）
   if(game)return;
   const actions=recovery.querySelector('.actions');actions.append(open);
@@ -49,4 +49,4 @@
     try{const result=await journal.merge(incoming);if(version===revision)status.textContent='已完成。'+info(result);}
     catch(e){if(version===revision){status.textContent=e.message;apply.disabled=false;}}
   };
-})();
+}finally{__P.x(__pi)}})();

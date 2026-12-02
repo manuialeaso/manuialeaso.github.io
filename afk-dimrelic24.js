@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dimrelic24.js — 次元遺物 +2／+4 新特效（Ping 11-18 18:24；設計稿 Projects claude/dimension-relic-24-design.md）
  *
  *   +2＝原本的部位特性＋「部位特效」；+4＝原本的角色主題招牌＋「主題特效」。只算你本人。
@@ -9,16 +9,16 @@
  *   內建冷卻：攻擊施法類每次觸發後 0.5 秒（同遺物攻擊施法）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(16561);try{
   var W = window, DRX = W.__afkDimRelic;
   if (!DRX || !DRX.LIST || typeof DB === 'undefined') return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(16509);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(16510);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var now = function () { return Number(S().ticks) || 0; };
-  var mobs = function () { return (typeof mapState !== 'undefined' && mapState.mobs) || []; };
-  var live = function () { return mobs().filter(function (m) { return m && !m._dead && m.curHp > 0 && !m.isAlly && !m._isAlly; }); };
-  var clog = function (h) { try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, 'player-special'); } catch (e) {} };
-  var tag = function (t) { return '<span class="font-bold" style="color:#67e8f9;">【' + t + '】</span>'; };
+  var mobs = function () {var __pi=__P.e(16511);try{ return (typeof mapState !== 'undefined' && mapState.mobs) || []; }finally{__P.x(__pi)}};
+  var live = function () {var __pi=__P.e(16513);try{ return mobs().filter(function (m) {var __pi=__P.e(16512);try{ return m && !m._dead && m.curHp > 0 && !m.isAlly && !m._isAlly; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var clog = function (h) {var __pi=__P.e(16514);try{ try { if (typeof logCombat === 'function' && !S().ff) logCombat(h, 'player-special'); } catch (e) {} }finally{__P.x(__pi)}};
+  var tag = function (t) {var __pi=__P.e(16515);try{ return '<span class="font-bold" style="color:#67e8f9;">【' + t + '】</span>'; }finally{__P.x(__pi)}};
 
   // ── 資料 ──
   var NEW2 = {
@@ -63,48 +63,48 @@
   };
   // 接到效果表（同部位／同主題共用同一個陣列，只加一次），說明欄同步
   var done = typeof WeakSet === 'function' ? new WeakSet() : null;
-  var addTo = function (arr, nw) { if (!arr || !nw || (done && done.has(arr))) return; if (done) done.add(arr); arr[0] = arr[0] + '；' + nw[0]; arr.push(nw[1]); };
-  DRX.LIST.forEach(function (row) {
+  var addTo = function (arr, nw) {var __pi=__P.e(16516);try{ if (!arr || !nw || (done && done.has(arr))) return; if (done) done.add(arr); arr[0] = arr[0] + '；' + nw[0]; arr.push(nw[1]); }finally{__P.x(__pi)}};
+  DRX.LIST.forEach(function (row) {var __pi=__P.e(16517);try{
     addTo(row.fx[1], NEW2[row.slotName]);
     addTo(row.fx[3], NEW4[row.ch && row.ch[1]]);
     var d = DB.items[row.id]; if (!d || !d.d) return;
     d.d = d.d.replace(/\n\+2：[^\n]*/, '\n+2：' + row.fx[1][0]).replace(/\n\+4：[^\n]*/, '\n+4：' + row.fx[3][0]);
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 執行 ──
-  var fx = function () { try { return DRX.fx(); } catch (e) { return null; } };
-  var sum = function (k) { var f = fx(); return f && f.sum ? f.sum(k) : []; };
+  var fx = function () {var __pi=__P.e(16518);try{ try { return DRX.fx(); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var sum = function (k) {var __pi=__P.e(16519);try{ var f = fx(); return f && f.sum ? f.sum(k) : []; }finally{__P.x(__pi)}};
   var B = { cd: {}, buf: {}, nextMul: 0, shield: 0, clone: 0, cloneK: 0 };
   var on = function (k) { return (B.buf[k] || 0) > now(); };
   var C = function () { return W.AFK_CARD_COMBAT; };
-  var hurt = function (m, v, kind) {
+  var hurt = function (m, v, kind) {var __pi=__P.e(16520);try{
     if (!m || m._dead || !(m.curHp > 0) || !(v > 0)) return;
     var p = P(), d = v;
     try { var c = C(); if (c) d = c.damage(p, m, v, { kind: kind || 'magic', _dimNested: true }); } catch (e) {}
     d = Math.max(0, Math.floor(Number(d) || 0)); if (!d) return;
     m.curHp -= d; m.justHit = kind === 'phys' ? true : 'magic';
     if (m.curHp <= 0 && typeof killMob === 'function') { var i = mobs().indexOf(m); if (i >= 0) killMob(i); }
-  };
-  var icd = function (k, sec) { var t = now(); if ((B.cd[k] || 0) > t) return false; B.cd[k] = t + sec * 10; return true; };
-  var castOn = function (m, skId) { if (!DB.skills || !DB.skills[skId] || typeof W.procFreeMagicSkill !== 'function') return; try { W.procFreeMagicSkill(m, skId, 5, false, null); } catch (e) {} };
-  var buff = function (k, sec, txt) { B.buf[k] = now() + sec * 10; if (k === 'dash') { try { calcStats(); } catch (e) {} setTimeout(function () { try { calcStats(); } catch (e) {} }, sec * 1000 + 50); } if (txt) clog(tag(txt) + '發動。'); };
+  }finally{__P.x(__pi)}};
+  var icd = function (k, sec) {var __pi=__P.e(16521);try{ var t = now(); if ((B.cd[k] || 0) > t) return false; B.cd[k] = t + sec * 10; return true; }finally{__P.x(__pi)}};
+  var castOn = function (m, skId) {var __pi=__P.e(16522);try{ if (!DB.skills || !DB.skills[skId] || typeof W.procFreeMagicSkill !== 'function') return; try { W.procFreeMagicSkill(m, skId, 5, false, null); } catch (e) {} }finally{__P.x(__pi)}};
+  var buff = function (k, sec, txt) {var __pi=__P.e(16523);try{ B.buf[k] = now() + sec * 10; if (k === 'dash') { try { calcStats(); } catch (e) {} setTimeout(function () { try { calcStats(); } catch (e) {} }, sec * 1000 + 50); } if (txt) clog(tag(txt) + '發動。'); }finally{__P.x(__pi)}};
 
   // 命中
-  var onHit = function (p, m, v, crit) {
+  var onHit = function (p, m, v, crit) {var __pi=__P.e(16533);try{
     if (!m || m._dead) return;
-    sum('dSpell').forEach(function (e) { if ((e[3] === 'crit' ? crit : true) && Math.random() < e[1] && icd('sp' + e[2], 0.5)) castOn(m, e[2]); });
-    sum('dBurst').forEach(function (e) { if (Math.random() < e[1]) { hurt(m, v * e[2], 'magic'); clog(tag(e[3]) + '再打一次。'); } });
-    sum('dChain').forEach(function (e) { if (Math.random() < e[1]) live().filter(function (x) { return x !== m; }).slice(0, 2).forEach(function (x) { hurt(x, v * e[2], 'magic'); }); });
-    sum('dMs').forEach(function (e) { if (Math.random() < e[1] && typeof W.procMagicStrike === 'function') { try { W.procMagicStrike(m); } catch (er) {} } });
-    sum('dAoe').forEach(function (e) { if (Math.random() < e[1]) { live().forEach(function (x) { hurt(x, v * e[2], 'magic'); }); clog(tag('次元崩裂') + '全體受到 ' + Math.round(e[2] * 100) + '% 傷害。'); } });
-    sum('dJudge').forEach(function (e) { if (Math.random() < e[1] && m.curHp > 0) { var d = Math.floor((m.hp || 0) * (m.boss ? e[3] : e[2])); if (d > 0) { m.curHp -= d; if (m.curHp <= 0 && typeof killMob === 'function') { var i = mobs().indexOf(m); if (i >= 0) killMob(i); } } } });
-    if (m.boss) sum('dBreak').forEach(function (e) { if (Math.random() < e[1]) { m._dimBreak = now() + e[3] * 10; m._dimBreakK = e[2]; } });
-    sum('dInkAll').forEach(function (e) { if (Math.random() < e[1]) { var t = now(); live().forEach(function (x) { x._dimInk = t + e[2] * 10; x._dimInkK = Math.max(x._dimInkK || 0, 0.3); }); clog(tag('墨潮') + '全體敵人中了墨汁。'); } });
-  };
-  var hookOut = function () {
+    sum('dSpell').forEach(function (e) {var __pi=__P.e(16524);try{ if ((e[3] === 'crit' ? crit : true) && Math.random() < e[1] && icd('sp' + e[2], 0.5)) castOn(m, e[2]); }finally{__P.x(__pi)}});
+    sum('dBurst').forEach(function (e) {var __pi=__P.e(16525);try{ if (Math.random() < e[1]) { hurt(m, v * e[2], 'magic'); clog(tag(e[3]) + '再打一次。'); } }finally{__P.x(__pi)}});
+    sum('dChain').forEach(function (e) {var __pi=__P.e(16526);try{ if (Math.random() < e[1]) live().filter(function (x) { return x !== m; }).slice(0, 2).forEach(function (x) { hurt(x, v * e[2], 'magic'); }); }finally{__P.x(__pi)}});
+    sum('dMs').forEach(function (e) {var __pi=__P.e(16527);try{ if (Math.random() < e[1] && typeof W.procMagicStrike === 'function') { try { W.procMagicStrike(m); } catch (er) {} } }finally{__P.x(__pi)}});
+    sum('dAoe').forEach(function (e) {var __pi=__P.e(16528);try{ if (Math.random() < e[1]) { live().forEach(function (x) { hurt(x, v * e[2], 'magic'); }); clog(tag('次元崩裂') + '全體受到 ' + Math.round(e[2] * 100) + '% 傷害。'); } }finally{__P.x(__pi)}});
+    sum('dJudge').forEach(function (e) {var __pi=__P.e(16529);try{ if (Math.random() < e[1] && m.curHp > 0) { var d = Math.floor((m.hp || 0) * (m.boss ? e[3] : e[2])); if (d > 0) { m.curHp -= d; if (m.curHp <= 0 && typeof killMob === 'function') { var i = mobs().indexOf(m); if (i >= 0) killMob(i); } } } }finally{__P.x(__pi)}});
+    if (m.boss) sum('dBreak').forEach(function (e) {var __pi=__P.e(16530);try{ if (Math.random() < e[1]) { m._dimBreak = now() + e[3] * 10; m._dimBreakK = e[2]; } }finally{__P.x(__pi)}});
+    sum('dInkAll').forEach(function (e) {var __pi=__P.e(16532);try{ if (Math.random() < e[1]) { var t = now(); live().forEach(function (x) {var __pi=__P.e(16531);try{ x._dimInk = t + e[2] * 10; x._dimInkK = Math.max(x._dimInkK || 0, 0.3); }finally{__P.x(__pi)}}); clog(tag('墨潮') + '全體敵人中了墨汁。'); } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var hookOut = function () {var __pi=__P.e(16536);try{
     var c = C(); if (!c || typeof c.damage !== 'function' || c.__afkDim24) return; c.__afkDim24 = true;
     var o = c.damage;
-    c.damage = function (actor, target, amount, opt) {
+    c.damage = function (actor, target, amount, opt) {var __pi=__P.e(16535);try{
       var p = P();
       try {
         if (p && actor === p && target && amount > 0 && !(opt && opt._dimNested) && target.curHp > 0) {
@@ -117,17 +117,17 @@
         if (p && actor === p && target && r > 0 && !(opt && opt._dimNested) && !target._isAlly) {
           var crit = !!(opt && opt.packet && opt.packet.crit), v = r;
           if (sum('dSpell').length || sum('dBurst').length || sum('dChain').length || sum('dMs').length || sum('dAoe').length || sum('dJudge').length || sum('dBreak').length || sum('dInkAll').length)
-            setTimeout(function () { try { onHit(p, target, v, crit); } catch (e) {} }, 0);
+            setTimeout(function () {var __pi=__P.e(16534);try{ try { onHit(p, target, v, crit); } catch (e) {} }finally{__P.x(__pi)}}, 0);
         }
       } catch (e) {}
       return r;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   // 受擊
-  var hookIn = function () {
+  var hookIn = function () {var __pi=__P.e(16545);try{
     var R = W.AFK_RELIC_RUNTIME; if (!R || typeof R.incoming !== 'function' || R.__afkDim24) return; R.__afkDim24 = true;
     var o = R.incoming;
-    R.incoming = function (target, damage, attacker, opts) {
+    R.incoming = function (target, damage, attacker, opts) {var __pi=__P.e(16544);try{
       var out = o.apply(this, arguments);
       try {
         var p = P(); if (!p || target !== p || typeof out !== 'number' || !(out > 0)) return out;
@@ -136,62 +136,62 @@
         if (!mag && on('earth')) out *= 0.7;
         if (on('steel')) out = Math.max(0, out - 30);
         if (B.shield > 0 && on('mpshield')) { var a = Math.min(B.shield, out); B.shield -= a; out -= a; }
-        sum('dBuff').forEach(function (e) { if ((e[3] === 'hurtMag' ? mag : true) && !on(e[2]) && Math.random() < e[1]) buff(e[2], 8, { holy: '聖結界', steel: '鋼鐵防護', dash: '風之疾走＋神聖疾走', earth: '大地屏障' }[e[2]]); });
-        if (mag && attacker && attacker !== p && mobs().indexOf(attacker) >= 0) sum('dReflMag').forEach(function (e) { if (Math.random() < e[1]) hurt(attacker, out * e[2], 'magic'); });
-        sum('dHpHeal').forEach(function (e) { if (Math.random() < e[1] && icd('hpheal', e[3])) p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); });
-        sum('dMpShield').forEach(function (e) { if (!on('mpshield') && Math.random() < e[1]) { B.shield = Math.floor((p.mmp || 0) * e[2]); buff('mpshield', 8, '魔力護盾'); } });
-        sum('dPartyHeal').forEach(function (e) { if (Math.random() < e[1] && icd('pheal', e[3])) { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && a.curHp > 0) a.curHp = Math.min(a.mhp || a.curHp, a.curHp + Math.floor((a.mhp || 0) * e[2])); }); clog(tag('全部治癒術') + '全隊回復 ' + Math.round(e[2] * 100) + '% HP。'); } });
-        sum('dClone').forEach(function (e) { if (!on('clone') && Math.random() < e[1]) { B.cloneK = e[3]; buff('clone', e[2], '鏡像分身'); } });
+        sum('dBuff').forEach(function (e) {var __pi=__P.e(16537);try{ if ((e[3] === 'hurtMag' ? mag : true) && !on(e[2]) && Math.random() < e[1]) buff(e[2], 8, { holy: '聖結界', steel: '鋼鐵防護', dash: '風之疾走＋神聖疾走', earth: '大地屏障' }[e[2]]); }finally{__P.x(__pi)}});
+        if (mag && attacker && attacker !== p && mobs().indexOf(attacker) >= 0) sum('dReflMag').forEach(function (e) {var __pi=__P.e(16538);try{ if (Math.random() < e[1]) hurt(attacker, out * e[2], 'magic'); }finally{__P.x(__pi)}});
+        sum('dHpHeal').forEach(function (e) {var __pi=__P.e(16539);try{ if (Math.random() < e[1] && icd('hpheal', e[3])) p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); }finally{__P.x(__pi)}});
+        sum('dMpShield').forEach(function (e) {var __pi=__P.e(16540);try{ if (!on('mpshield') && Math.random() < e[1]) { B.shield = Math.floor((p.mmp || 0) * e[2]); buff('mpshield', 8, '魔力護盾'); } }finally{__P.x(__pi)}});
+        sum('dPartyHeal').forEach(function (e) {var __pi=__P.e(16542);try{ if (Math.random() < e[1] && icd('pheal', e[3])) { p.hp = Math.min(p.mhp, p.hp + Math.floor(p.mhp * e[2])); GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(16541);try{ if (a && !a._downed && a.curHp > 0) a.curHp = Math.min(a.mhp || a.curHp, a.curHp + Math.floor((a.mhp || 0) * e[2])); }finally{__P.x(__pi)}}); clog(tag('全部治癒術') + '全隊回復 ' + Math.round(e[2] * 100) + '% HP。'); } }finally{__P.x(__pi)}});
+        sum('dClone').forEach(function (e) {var __pi=__P.e(16543);try{ if (!on('clone') && Math.random() < e[1]) { B.cloneK = e[3]; buff('clone', e[2], '鏡像分身'); } }finally{__P.x(__pi)}});
       } catch (e) {}
       return out;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   // 異常：內衣 20% 抵抗
-  var hookRes = function () {
+  var hookRes = function () {var __pi=__P.e(16547);try{
     if (typeof W.playerStatusResisted !== 'function' || W.__afkDim24Res) return; W.__afkDim24Res = true;
     var o = W.playerStatusResisted;
-    W.playerStatusResisted = function () { try { var c = 0; sum('dCleanse').forEach(function (e) { c = Math.max(c, e[1]); }); if (c && Math.random() < c) return true; } catch (e) {} return o.apply(this, arguments); };
+    W.playerStatusResisted = function () {var __pi=__P.e(16546);try{ try { var c = 0; sum('dCleanse').forEach(function (e) { c = Math.max(c, e[1]); }); if (c && Math.random() < c) return true; } catch (e) {} return o.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 迴避反擊、擊殺
-  var hookProc = function () {
+  var hookProc = function () {var __pi=__P.e(16550);try{
     var H = W.__afkProc; if (!H || !H.on || hookProc.done) return; hookProc.done = true;
-    H.on('evade', function (mob) { var p = P(); if (!p || !mob || mob._dead) return; sum('dCounter').forEach(function (e) { if (Math.random() < e[1]) { var d = Number(p.d && (p.d.meleeDmg || p.d.dmg)) || 50; hurt(mob, d * 3, 'phys'); clog(tag('反擊') + '閃開之後順勢還擊。'); } }); });
-  };
+    H.on('evade', function (mob) {var __pi=__P.e(16549);try{ var p = P(); if (!p || !mob || mob._dead) return; sum('dCounter').forEach(function (e) {var __pi=__P.e(16548);try{ if (Math.random() < e[1]) { var d = Number(p.d && (p.d.meleeDmg || p.d.dmg)) || 50; hurt(mob, d * 3, 'phys'); clog(tag('反擊') + '閃開之後順勢還擊。'); } }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function' && !W.__afkDim24Kill) {
     W.__afkDim24Kill = true;
     var oK = W.killMob;
-    W.killMob = function (idx) { var m = mobs()[idx], was = !!(m && m._dead), r = oK.apply(this, arguments); try { if (m && !was && m._dead && P()) sum('dKillNext').forEach(function (e) { if (Math.random() < e[1]) B.nextMul = Math.max(B.nextMul, e[2]); }); } catch (e) {} return r; };
+    W.killMob = function (idx) {var __pi=__P.e(16552);try{ var m = mobs()[idx], was = !!(m && m._dead), r = oK.apply(this, arguments); try { if (m && !was && m._dead && P()) sum('dKillNext').forEach(function (e) {var __pi=__P.e(16551);try{ if (Math.random() < e[1]) B.nextMul = Math.max(B.nextMul, e[2]); }finally{__P.x(__pi)}}); } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   // 不耗 MP（耳環）
   if (typeof W.castSkill === 'function' && !W.__afkDim24Cast) {
     W.__afkDim24Cast = true;
     var oC = W.castSkill;
-    W.castSkill = function () { var p = P(), mp0 = p ? p.mp : 0, r = oC.apply(this, arguments); try { if (p && r && p.mp < mp0) { var c = 0; sum('dNoMp').forEach(function (e) { c = Math.max(c, e[1]); }); if (c && Math.random() < c) p.mp = mp0; } } catch (e) {} return r; };
+    W.castSkill = function () {var __pi=__P.e(16553);try{ var p = P(), mp0 = p ? p.mp : 0, r = oC.apply(this, arguments); try { if (p && r && p.mp < mp0) { var c = 0; sum('dNoMp').forEach(function (e) { c = Math.max(c, e[1]); }); if (c && Math.random() < c) p.mp = mp0; } } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('castSkill = window.castSkill'); } catch (e) {}
   }
   // 攻擊速度（長靴）
   if (typeof W.recomputeStats === 'function' && !W.__afkDim24Re) {
     W.__afkDim24Re = true;
     var oR = W.recomputeStats;
-    W.recomputeStats = function () { var r = oR.apply(this, arguments); try { var p = P(); if (p && p.d && on('dash')) { var o0 = Number(p.d.atkSpdPct) || 0; p.d.atkSpdPct = o0 + 50; if (p.d.aspd > 0) p.d.aspd *= (1 + o0 / 100) / (1 + (o0 + 50) / 100); } } catch (e) {} return r; };
+    W.recomputeStats = function () {var __pi=__P.e(16554);try{ var r = oR.apply(this, arguments); try { var p = P(); if (p && p.d && on('dash')) { var o0 = Number(p.d.atkSpdPct) || 0; p.d.atkSpdPct = o0 + 50; if (p.d.aspd > 0) p.d.aspd *= (1 + o0 / 100) / (1 + (o0 + 50) / 100); } } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   // 每秒：鏡像分身、時停
   if (typeof W.tick === 'function' && !W.__afkDim24Tick) {
     W.__afkDim24Tick = true;
     var oT = W.tick;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(16557);try{
       var t0 = now(), r = oT.apply(this, arguments);
       try {
         var t = now(), p = P(); if (!p || p.dead || t === t0 || t % 10) return r;
         if (on('clone')) { var m = live()[0]; if (m) hurt(m, (Number(p.d && (p.d.meleeDmg || p.d.dmg)) || 50) * 3 * B.cloneK, 'phys'); }
-        sum('dTimeStop').forEach(function (e) { if (live().length && icd('tstop', e[1])) { live().forEach(function (x) { if (!x.boss) { var st = x.st || (x.st = {}); st.stun = Math.max(st.stun || 0, e[2] * 10); } }); clog(tag('時停') + '敵人的時間停了一秒。'); } });
+        sum('dTimeStop').forEach(function (e) {var __pi=__P.e(16556);try{ if (live().length && icd('tstop', e[1])) { live().forEach(function (x) {var __pi=__P.e(16555);try{ if (!x.boss) { var st = x.st || (x.st = {}); st.stun = Math.max(st.stun || 0, e[2] * 10); } }finally{__P.x(__pi)}}); clog(tag('時停') + '敵人的時間停了一秒。'); } }finally{__P.x(__pi)}});
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 魔杖 +2 共鳴（afk-relicmix 的 isResonanceWeapon 看這個）
-  W.__afkDimRes = function (id) { try { var p = P(), it = p && p.eq && p.eq.wpn; if (!it || it.id !== id || !(DRX.BY[id] || DRX.BY[it.dimV]) || (Number(it.dimEn) || 0) < 2) return false; return sum('dRes').length > 0; } catch (e) { return false; } };
-  var hookAll = function () { hookOut(); hookIn(); hookRes(); hookProc(); };
-  hookAll(); W.addEventListener('load', function () { hookAll(); setTimeout(hookAll, 3000); });
-})();
+  W.__afkDimRes = function (id) {var __pi=__P.e(16558);try{ try { var p = P(), it = p && p.eq && p.eq.wpn; if (!it || it.id !== id || !(DRX.BY[id] || DRX.BY[it.dimV]) || (Number(it.dimEn) || 0) < 2) return false; return sum('dRes').length > 0; } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var hookAll = function () {var __pi=__P.e(16559);try{ hookOut(); hookIn(); hookRes(); hookProc(); }finally{__P.x(__pi)}};
+  hookAll(); W.addEventListener('load', function () {var __pi=__P.e(16560);try{ hookAll(); setTimeout(hookAll, 3000); }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}})();

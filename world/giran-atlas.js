@@ -1,5 +1,5 @@
-'use strict';
-(() => {
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+(() => {var __pi=__P.e(20149);try{
   const {mobs, nativeMobs, nativeFallback, floors, retiredItems} = GiranAtlasData;
   const rabbitHat = DB.items[GiranAtlasData.itemIds[20344]];
   if (rabbitHat) rabbitHat.ttmiEquipPoly = '胡蘿蔔曼波兔';
@@ -8,19 +8,19 @@
   const isRetiredNumber = number => retired.has('giran_item_' + number) || retired.has('giran_forge_' + number);
 
   // Preserve the complete old item, including its UID and enhancement, outside playable inventory.
-  function archiveActor(actor) {
+  function archiveActor(actor) {var __pi=__P.e(20146);try{
     if (!actor) return false;
     let changed = false;
-    function keep(item, slot) {
+    function keep(item, slot) {var __pi=__P.e(20144);try{
       (actor.giranRetiredItems ||= []).push({slot, item});
       changed = true;
-    }
+    }finally{__P.x(__pi)}}
     if (Array.isArray(actor.inv) && actor.inv.some(item => isRetired(item?.id))) {
-      actor.inv = actor.inv.filter(item => {
+      actor.inv = actor.inv.filter(item => {var __pi=__P.e(20145);try{
         if (!isRetired(item?.id)) return true;
         keep(item, 'inv');
         return false;
-      });
+      }finally{__P.x(__pi)}});
     }
     for (const [slot,item] of Object.entries(actor.eq || {})) {
       if (isRetired(item?.id)) {
@@ -30,16 +30,16 @@
     }
     delete actor.giranExperience;
     return changed;
-  }
+  }finally{__P.x(__pi)}}
 
-  function mobKey(id) {
+  function mobKey(id) {var __pi=__P.e(20147);try{
     const native = nativeMobs[id];
     if (native && native[1]) return native[1];
     return mobs[id] || nativeFallback[id] ? 'giran_mob_' + id : null;
-  }
-  function monsterName(id) {
+  }finally{__P.x(__pi)}}
+  function monsterName(id) {var __pi=__P.e(20148);try{
     return nativeMobs[id]?.[0] || mobs[id]?.name;
-  }
+  }finally{__P.x(__pi)}}
   for (const [id, data] of Object.entries({...mobs,...nativeFallback})) {
     const base = DB.mobs[data.template];
     const average = Math.max(1, Math.floor(data.lv * .9));
@@ -81,4 +81,4 @@
   MAP_CATEGORIES.dungeon.push(...entries);
   MAP_REGIONS.push({key:'giran_floors',label:'地界',maps:entries});
   window.GiranAtlas = {mobKey, monsterName, archiveActor, isRetired, isRetiredNumber};
-})();
+}finally{__P.x(__pi)}})();

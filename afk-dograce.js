@@ -1,4 +1,4 @@
-// ===== 奇岩賽狗場（賭狗）核心 =====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 奇岩賽狗場（賭狗）核心 =====
 // 核心哲學：整場賽事用 Date.now()（UTC epoch）固化 — raceId = floor(now/CYCLE_MS)，
 // 用 raceId 當種子的 PRNG 產生「這場的狗群狀態、賠率、逐格位置、名次、贏家」。
 // 所有人同一真實時間看到同一場、同樣結果；中途進場也用同一組純函式算到「現在該在的位置」。
@@ -9,12 +9,12 @@
 //   否則紀錄沒被標記卻已經入袋，下次結算又入袋一次＝無限刷鑽。金幣與紀錄同一份存檔、同進同退，不必退款。
 // 檔名刻意不用數字開頭（比照 js/offline.js），避免日後手動合併原版新增 js/2x-*.js 撞名。
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6987);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('dograce')) return;   // 🎚️ 外掛開關
 
     // ---- 樣式(自 main 的 css/floating-ui.css 抽出、外掛自帶注入:此分支 css/ 還原上游後賽狗場樣式遺失,
     //      球變成無定位的裸元素貼在左上角被橫幅蓋住=玩家「看不到入口」。自帶樣式,同步上游 css 也不會再丟) ----
-    (function () { if (document.getElementById('afk-dograce-css')) return; var st = document.createElement('style'); st.id = 'afk-dograce-css'; st.textContent = "\n/* ===== 🐕 奇岩賽狗場浮動視窗 / 縮球 / U 型賽道 ===== */\n/* 可用高度＝畫面 - 頂端橫幅 - 底部導覽,公式與 afk-mobile 一致。\n   ⚠ 一定要 dvh:手機瀏覽器的 100vh 是「工具列收起時」的高度,比實際看得到的還大 → 底部會被導覽吃掉,\n     而且只在真機上才看得出來(桌機/模擬器的視窗高度固定,vh 跟 dvh 一樣大,測不出來)。\n   前一行 vh 版是給不認得 dvh 的舊瀏覽器墊底(不留的話整條 height 會失效、視窗塌成一條)。\n   --m-nav-h 沒人設時 fallback 0 剛好正確:那代表 afk-mobile 關著、根本沒有底部導覽。 */\n.dograce-win{position:fixed;z-index:74;width:min(94vw,430px);display:flex;flex-direction:column;\n  height:min(calc((100vh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .92),760px);\n  height:min(calc((100dvh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .92),760px);\n  border:2px solid #8b6a2f;border-radius:12px;background:#0f1621f5;box-shadow:0 18px 40px #000c;color:#e2e8f0;\n  user-select:none;touch-action:none;font-family:Arial,\"Microsoft JhengHei\",sans-serif}\n.dograce-win.is-min{height:auto}\n.dograce-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;cursor:grab;\n  color:#fff3c4;border-bottom:1px solid #8b6a2f;border-radius:10px 10px 0 0;\n  background:linear-gradient(135deg,#3d2b0e,#9b7629,#5f4517,#b28c38,#34240d)}\n.dograce-title{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dograce-phase{font-weight:600;font-size:12px;color:#fde68a}\n.dograce-headbtns{display:flex;gap:4px;flex:0 0 auto}\n.dograce-hb{width:26px;height:26px;border:1px solid #d9bd70;border-radius:6px;background:#151b25;color:#fff3cf;font-size:13px;line-height:1;cursor:pointer;padding:0}\n.dograce-hb:hover{background:#243040}\n.dograce-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}\n/* 分頁 */\n.dograce-tabs{flex:0 0 auto;display:flex;border-bottom:1px solid #33414d}\n.dograce-tab{flex:1;padding:8px 4px;background:#141c28;color:#94a3b8;border:0;border-right:1px solid #33414d;font-size:13px;font-weight:700;cursor:pointer}\n.dograce-tab:last-child{border-right:0}\n.dograce-tab.is-active{background:#1e2b3d;color:#fde68a;box-shadow:inset 0 -2px 0 #b28c38}\n.dograce-panel{flex:1;min-height:0;position:relative;overflow:hidden}\n/* 大 U 型賽道 */\n.dograce-trackview{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 12%,#14241a,#0a1109);overflow:hidden}\n#dograce-svg{width:100%;height:100%;display:block}\n.dograce-band{fill:#1f3324;stroke:#3c5a3f;stroke-width:1.5;opacity:.95}\n.dograce-laneline{fill:none;stroke:#ffffff26;stroke-width:.8;stroke-dasharray:3 3}\n.dograce-line{stroke:#e2e8f0;stroke-width:3;stroke-dasharray:3 2;opacity:.85}\n.dograce-finish{stroke:#fbbf24;opacity:1;stroke-dasharray:none;stroke-width:4}\n.dograce-dogs{position:absolute;inset:0;pointer-events:none}\n.dograce-dog{position:absolute;transform:translate(-50%,-66%);display:flex;flex-direction:column;align-items:center;transition:left .08s linear,top .08s linear}\n.dograce-dog img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 3px #000b)}\n.dograce-plate{font-size:10px;font-weight:700;line-height:1;color:#f8fafc;background:#0b1220dd;border:1px solid;border-radius:4px;padding:1px 4px;margin-bottom:2px;white-space:nowrap;text-shadow:0 1px 2px #000}\n.dograce-plate b{display:inline-block;color:#0b1220;border-radius:3px;padding:0 3px;margin-right:2px;font-weight:900}\n.dograce-overlay{position:absolute;left:0;right:0;top:0;z-index:5;text-align:center;pointer-events:none;padding:6px 8px}\n/* 終點在賽道上方,所以獲勝框改貼下緣(U 型彎道以下本來就是空的),不擋衝線畫面 */\n.dograce-overlay.is-result{top:auto;bottom:10px;z-index:500}\n.dograce-ov-top{display:inline-block;font-size:14px;font-weight:800;color:#fde68a;text-shadow:0 1px 3px #000,0 0 6px #000;background:#0b1220d9;border-radius:7px;padding:3px 9px}\n.dograce-ov-panel{display:inline-block;background:#0b1220e6;border:1px solid #8b6a2f;border-radius:9px;padding:5px 11px}\n.dograce-ov-mid{margin-top:38%;font-size:22px;font-weight:900;color:#fbbf24;text-shadow:0 2px 6px #000}\n.dograce-ov-win{font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000}\n.dograce-ov-rank{margin-top:3px;font-size:13px;font-weight:700;color:#e2e8f0;text-shadow:0 1px 3px #000}\n.dograce-ov-rank span{margin:0 5px}\n/* 下注 / 紀錄 內容區可捲動 */\n.dograce-betwrap,.dograce-tkwrap{position:absolute;inset:0;overflow-y:auto;padding:9px;touch-action:manipulation;background:#0f1621}\n.dograce-prev{margin:2px 0 8px;padding:5px 8px;border:1px solid #33414d;border-radius:6px;background:#141c28;font-size:12px;color:#cbd5e1}\n.dograce-betbar{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;font-weight:800;color:#fde68a}\n.dograce-cur{flex:1;min-width:0;padding:5px 6px;border:1px solid #475569;border-radius:6px;background:#141c28;color:#cbd5e1;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dograce-cur.is-on{border-color:#d9bd70;background:#2a2410;color:#fde68a}\n.dograce-chips{display:flex;align-items:center;gap:3px;margin-bottom:7px;font-size:11px;color:#94a3b8;font-weight:600}\n.dograce-chip{min-width:24px;height:22px;border:1px solid #475569;border-radius:5px;background:#1e293b;color:#e2e8f0;font-size:11px;cursor:pointer;padding:0 4px}\n.dograce-chip.is-on{background:#b28c38;color:#0b1220;border-color:#d9bd70;font-weight:800}\n.dograce-resultbar{margin-bottom:6px;padding:5px 7px;border:1px solid #475569;border-radius:6px;background:#141c28;font-size:12px;line-height:1.5}\n.dograce-resultbar b{margin-right:4px}\n.dograce-photo{color:#fca5a5;font-weight:800}\n.dograce-doglist{display:flex;flex-direction:column;gap:4px}\n.dograce-dogcard{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid #33414d;border-radius:7px;background:#161f2c}\n.dograce-num{flex:0 0 auto;width:20px;height:20px;border-radius:5px;color:#0b1220;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}\n.dograce-name{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.15;display:flex;flex-direction:column}\n.dograce-name small{font-size:10px;font-weight:400;color:#94a3b8}\n.dograce-odds{flex:0 0 auto;font-size:13px;font-weight:800;color:#fbbf24;text-align:right}\n.dograce-odds small{display:block;font-size:9.5px;font-weight:600;color:#94a3b8}\n.dograce-mine{display:inline-block;font-size:10px;color:#6ee7b7;border:1px solid #10b981;border-radius:4px;padding:0 4px}\n.dograce-dry{display:inline-block;font-size:10px;color:#fcd34d;border:1px solid #b45309;border-radius:4px;padding:0 4px}\n.dograce-betbtn{flex:0 0 auto;padding:4px 9px;border:1px solid #16a34a;border-radius:6px;background:linear-gradient(135deg,#166534,#22c55e);color:#eafff1;font-weight:800;font-size:12px;cursor:pointer}\n.dograce-betbtn:hover{filter:brightness(1.12)}\n.dograce-lock{flex:0 0 auto;color:#64748b;width:44px;text-align:center}\n.dograce-foot{margin-top:7px;font-size:10px;color:#64748b;text-align:center}\n/* 紀錄面板 */\n.dograce-tkhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:800;color:#fde68a}\n.dograce-clear{border:1px solid #475569;border-radius:5px;background:#1e293b;color:#cbd5e1;font-size:10px;padding:3px 6px;cursor:pointer}\n.dograce-empty{padding:22px 8px;text-align:center;color:#64748b;font-size:12px}\n.dograce-tklist{display:flex;flex-direction:column;gap:5px}\n.dograce-tk{display:grid;grid-template-columns:1fr auto;grid-template-areas:\"main right\" \"sub right\";gap:1px 8px;padding:6px 8px;border:1px solid #33414d;border-left-width:4px;border-radius:6px;background:#161f2c}\n.dograce-tk.pend{border-left-color:#64748b}\n.dograce-tk.win{border-left-color:#fbbf24;background:#2a2410}\n.dograce-tk.lose{border-left-color:#7f1d1d;opacity:.75}\n.dograce-tk-main{grid-area:main;font-size:13px}\n.dograce-tk-odds{font-size:11px;color:#94a3b8}\n.dograce-tk-sub{grid-area:sub;font-size:10px;color:#64748b}\n.dograce-tk-right{grid-area:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px}\n.dograce-tk-badge{font-size:11px;font-weight:700}\n.dograce-tk-pay{font-size:11px;color:#6ee7b7;font-weight:700}\n/* 縮球 */\n.dograce-ball{position:fixed;z-index:74;width:56px;height:56px;border-radius:50%;border:2px solid #d9bd70;\n  background:radial-gradient(circle at 40% 35%,#3d2b0e,#0f1621);box-shadow:0 6px 16px #000b;color:#fde68a;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none}\n.dograce-ball-ico{font-size:20px;line-height:1}\n.dograce-ball-cd{font-size:10px;font-weight:800;line-height:1;margin-top:1px}\n/* 縮球階段色：一眼看出能不能押注 / 開賽倒數 */\n.dograce-ball.db-bet{border-color:#22c55e;box-shadow:0 6px 16px #000b,0 0 10px #22c55e88;color:#bbf7d0}\n.dograce-ball.db-parade{border-color:#f59e0b;box-shadow:0 6px 16px #000b,0 0 12px #f59e0bcc;color:#fde68a;animation:dograce-pulse 1s ease-in-out infinite}\n.dograce-ball.db-race{border-color:#ef4444;box-shadow:0 6px 16px #000b,0 0 14px #ef4444cc;color:#fecaca;animation:dograce-pulse .7s ease-in-out infinite}\n.dograce-ball.db-result{border-color:#d9bd70;box-shadow:0 6px 16px #000b,0 0 10px #d9bd7099;color:#fde68a}\n@keyframes dograce-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}\n@media(max-width:760px){\n  .dograce-win{width:96vw;\n    height:calc((100vh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .96);\n    height:calc((100dvh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .96)}\n  .dograce-dog img{width:50px;height:50px}\n  .dograce-plate{font-size:11px}\n}\n"; (document.head || document.documentElement).appendChild(st); })();
+    (function () {var __pi=__P.e(6898);try{ if (document.getElementById('afk-dograce-css')) return; var st = document.createElement('style'); st.id = 'afk-dograce-css'; st.textContent = "\n/* ===== 🐕 奇岩賽狗場浮動視窗 / 縮球 / U 型賽道 ===== */\n/* 可用高度＝畫面 - 頂端橫幅 - 底部導覽,公式與 afk-mobile 一致。\n   ⚠ 一定要 dvh:手機瀏覽器的 100vh 是「工具列收起時」的高度,比實際看得到的還大 → 底部會被導覽吃掉,\n     而且只在真機上才看得出來(桌機/模擬器的視窗高度固定,vh 跟 dvh 一樣大,測不出來)。\n   前一行 vh 版是給不認得 dvh 的舊瀏覽器墊底(不留的話整條 height 會失效、視窗塌成一條)。\n   --m-nav-h 沒人設時 fallback 0 剛好正確:那代表 afk-mobile 關著、根本沒有底部導覽。 */\n.dograce-win{position:fixed;z-index:74;width:min(94vw,430px);display:flex;flex-direction:column;\n  height:min(calc((100vh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .92),760px);\n  height:min(calc((100dvh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .92),760px);\n  border:2px solid #8b6a2f;border-radius:12px;background:#0f1621f5;box-shadow:0 18px 40px #000c;color:#e2e8f0;\n  user-select:none;touch-action:none;font-family:Arial,\"Microsoft JhengHei\",sans-serif}\n.dograce-win.is-min{height:auto}\n.dograce-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;cursor:grab;\n  color:#fff3c4;border-bottom:1px solid #8b6a2f;border-radius:10px 10px 0 0;\n  background:linear-gradient(135deg,#3d2b0e,#9b7629,#5f4517,#b28c38,#34240d)}\n.dograce-title{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dograce-phase{font-weight:600;font-size:12px;color:#fde68a}\n.dograce-headbtns{display:flex;gap:4px;flex:0 0 auto}\n.dograce-hb{width:26px;height:26px;border:1px solid #d9bd70;border-radius:6px;background:#151b25;color:#fff3cf;font-size:13px;line-height:1;cursor:pointer;padding:0}\n.dograce-hb:hover{background:#243040}\n.dograce-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}\n/* 分頁 */\n.dograce-tabs{flex:0 0 auto;display:flex;border-bottom:1px solid #33414d}\n.dograce-tab{flex:1;padding:8px 4px;background:#141c28;color:#94a3b8;border:0;border-right:1px solid #33414d;font-size:13px;font-weight:700;cursor:pointer}\n.dograce-tab:last-child{border-right:0}\n.dograce-tab.is-active{background:#1e2b3d;color:#fde68a;box-shadow:inset 0 -2px 0 #b28c38}\n.dograce-panel{flex:1;min-height:0;position:relative;overflow:hidden}\n/* 大 U 型賽道 */\n.dograce-trackview{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 12%,#14241a,#0a1109);overflow:hidden}\n#dograce-svg{width:100%;height:100%;display:block}\n.dograce-band{fill:#1f3324;stroke:#3c5a3f;stroke-width:1.5;opacity:.95}\n.dograce-laneline{fill:none;stroke:#ffffff26;stroke-width:.8;stroke-dasharray:3 3}\n.dograce-line{stroke:#e2e8f0;stroke-width:3;stroke-dasharray:3 2;opacity:.85}\n.dograce-finish{stroke:#fbbf24;opacity:1;stroke-dasharray:none;stroke-width:4}\n.dograce-dogs{position:absolute;inset:0;pointer-events:none}\n.dograce-dog{position:absolute;transform:translate(-50%,-66%);display:flex;flex-direction:column;align-items:center;transition:left .08s linear,top .08s linear}\n.dograce-dog img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 3px #000b)}\n.dograce-plate{font-size:10px;font-weight:700;line-height:1;color:#f8fafc;background:#0b1220dd;border:1px solid;border-radius:4px;padding:1px 4px;margin-bottom:2px;white-space:nowrap;text-shadow:0 1px 2px #000}\n.dograce-plate b{display:inline-block;color:#0b1220;border-radius:3px;padding:0 3px;margin-right:2px;font-weight:900}\n.dograce-overlay{position:absolute;left:0;right:0;top:0;z-index:5;text-align:center;pointer-events:none;padding:6px 8px}\n/* 終點在賽道上方,所以獲勝框改貼下緣(U 型彎道以下本來就是空的),不擋衝線畫面 */\n.dograce-overlay.is-result{top:auto;bottom:10px;z-index:500}\n.dograce-ov-top{display:inline-block;font-size:14px;font-weight:800;color:#fde68a;text-shadow:0 1px 3px #000,0 0 6px #000;background:#0b1220d9;border-radius:7px;padding:3px 9px}\n.dograce-ov-panel{display:inline-block;background:#0b1220e6;border:1px solid #8b6a2f;border-radius:9px;padding:5px 11px}\n.dograce-ov-mid{margin-top:38%;font-size:22px;font-weight:900;color:#fbbf24;text-shadow:0 2px 6px #000}\n.dograce-ov-win{font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 10px #000}\n.dograce-ov-rank{margin-top:3px;font-size:13px;font-weight:700;color:#e2e8f0;text-shadow:0 1px 3px #000}\n.dograce-ov-rank span{margin:0 5px}\n/* 下注 / 紀錄 內容區可捲動 */\n.dograce-betwrap,.dograce-tkwrap{position:absolute;inset:0;overflow-y:auto;padding:9px;touch-action:manipulation;background:#0f1621}\n.dograce-prev{margin:2px 0 8px;padding:5px 8px;border:1px solid #33414d;border-radius:6px;background:#141c28;font-size:12px;color:#cbd5e1}\n.dograce-betbar{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13px;font-weight:800;color:#fde68a}\n.dograce-cur{flex:1;min-width:0;padding:5px 6px;border:1px solid #475569;border-radius:6px;background:#141c28;color:#cbd5e1;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.dograce-cur.is-on{border-color:#d9bd70;background:#2a2410;color:#fde68a}\n.dograce-chips{display:flex;align-items:center;gap:3px;margin-bottom:7px;font-size:11px;color:#94a3b8;font-weight:600}\n.dograce-chip{min-width:24px;height:22px;border:1px solid #475569;border-radius:5px;background:#1e293b;color:#e2e8f0;font-size:11px;cursor:pointer;padding:0 4px}\n.dograce-chip.is-on{background:#b28c38;color:#0b1220;border-color:#d9bd70;font-weight:800}\n.dograce-resultbar{margin-bottom:6px;padding:5px 7px;border:1px solid #475569;border-radius:6px;background:#141c28;font-size:12px;line-height:1.5}\n.dograce-resultbar b{margin-right:4px}\n.dograce-photo{color:#fca5a5;font-weight:800}\n.dograce-doglist{display:flex;flex-direction:column;gap:4px}\n.dograce-dogcard{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid #33414d;border-radius:7px;background:#161f2c}\n.dograce-num{flex:0 0 auto;width:20px;height:20px;border-radius:5px;color:#0b1220;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}\n.dograce-name{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.15;display:flex;flex-direction:column}\n.dograce-name small{font-size:10px;font-weight:400;color:#94a3b8}\n.dograce-odds{flex:0 0 auto;font-size:13px;font-weight:800;color:#fbbf24;text-align:right}\n.dograce-odds small{display:block;font-size:9.5px;font-weight:600;color:#94a3b8}\n.dograce-mine{display:inline-block;font-size:10px;color:#6ee7b7;border:1px solid #10b981;border-radius:4px;padding:0 4px}\n.dograce-dry{display:inline-block;font-size:10px;color:#fcd34d;border:1px solid #b45309;border-radius:4px;padding:0 4px}\n.dograce-betbtn{flex:0 0 auto;padding:4px 9px;border:1px solid #16a34a;border-radius:6px;background:linear-gradient(135deg,#166534,#22c55e);color:#eafff1;font-weight:800;font-size:12px;cursor:pointer}\n.dograce-betbtn:hover{filter:brightness(1.12)}\n.dograce-lock{flex:0 0 auto;color:#64748b;width:44px;text-align:center}\n.dograce-foot{margin-top:7px;font-size:10px;color:#64748b;text-align:center}\n/* 紀錄面板 */\n.dograce-tkhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:800;color:#fde68a}\n.dograce-clear{border:1px solid #475569;border-radius:5px;background:#1e293b;color:#cbd5e1;font-size:10px;padding:3px 6px;cursor:pointer}\n.dograce-empty{padding:22px 8px;text-align:center;color:#64748b;font-size:12px}\n.dograce-tklist{display:flex;flex-direction:column;gap:5px}\n.dograce-tk{display:grid;grid-template-columns:1fr auto;grid-template-areas:\"main right\" \"sub right\";gap:1px 8px;padding:6px 8px;border:1px solid #33414d;border-left-width:4px;border-radius:6px;background:#161f2c}\n.dograce-tk.pend{border-left-color:#64748b}\n.dograce-tk.win{border-left-color:#fbbf24;background:#2a2410}\n.dograce-tk.lose{border-left-color:#7f1d1d;opacity:.75}\n.dograce-tk-main{grid-area:main;font-size:13px}\n.dograce-tk-odds{font-size:11px;color:#94a3b8}\n.dograce-tk-sub{grid-area:sub;font-size:10px;color:#64748b}\n.dograce-tk-right{grid-area:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px}\n.dograce-tk-badge{font-size:11px;font-weight:700}\n.dograce-tk-pay{font-size:11px;color:#6ee7b7;font-weight:700}\n/* 縮球 */\n.dograce-ball{position:fixed;z-index:74;width:56px;height:56px;border-radius:50%;border:2px solid #d9bd70;\n  background:radial-gradient(circle at 40% 35%,#3d2b0e,#0f1621);box-shadow:0 6px 16px #000b;color:#fde68a;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none}\n.dograce-ball-ico{font-size:20px;line-height:1}\n.dograce-ball-cd{font-size:10px;font-weight:800;line-height:1;margin-top:1px}\n/* 縮球階段色：一眼看出能不能押注 / 開賽倒數 */\n.dograce-ball.db-bet{border-color:#22c55e;box-shadow:0 6px 16px #000b,0 0 10px #22c55e88;color:#bbf7d0}\n.dograce-ball.db-parade{border-color:#f59e0b;box-shadow:0 6px 16px #000b,0 0 12px #f59e0bcc;color:#fde68a;animation:dograce-pulse 1s ease-in-out infinite}\n.dograce-ball.db-race{border-color:#ef4444;box-shadow:0 6px 16px #000b,0 0 14px #ef4444cc;color:#fecaca;animation:dograce-pulse .7s ease-in-out infinite}\n.dograce-ball.db-result{border-color:#d9bd70;box-shadow:0 6px 16px #000b,0 0 10px #d9bd7099;color:#fde68a}\n@keyframes dograce-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}\n@media(max-width:760px){\n  .dograce-win{width:96vw;\n    height:calc((100vh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .96);\n    height:calc((100dvh - var(--orig-bar-h,0px) - var(--m-nav-h,0px)) * .96)}\n  .dograce-dog img{width:50px;height:50px}\n  .dograce-plate{font-size:11px}\n}\n"; (document.head || document.documentElement).appendChild(st); }finally{__P.x(__pi)}})();
 
     // ---- 時間常數（一場 5 分鐘；全部具名，方便調節奏） ----
     var CYCLE_MS = 300000;      // 一場總長（5 分鐘）
@@ -62,12 +62,12 @@
     // 各狗的長期勝率（只看基礎實力、不含當日狀態）。用來把「連幾場沒贏才算異常」
     // 換算成每隻狗自己的標準——最弱的狗平均 38 場才贏一次，跟最強的用同一個場數門檻，
     // 它會永遠掛著「很久沒贏」的標記，那個提示就變成壁紙、沒有訊息量。
-    var BASE_PROB = (function () {
+    var BASE_PROB = (function () {var __pi=__P.e(6899);try{
         var w = [], s = 0, i;
         for (i = 0; i < DOGS.length; i++) { w.push(Math.exp(DOGS[i].baseRating / TEMP)); s += w[i]; }
         for (i = 0; i < w.length; i++) w[i] /= s;
         return w;
-    })();
+    }finally{__P.x(__pi)}})();
 
     // ---- 跑法劇本（每場抽一種；決定冠軍的加速曲線、二名怎麼追、冠亞終點差多少） ----
     //  wexp/sexp = 冠軍／二名的加速曲線：<1 前段就衝、>1 後段才爆。gap = 冠亞終點差距。
@@ -90,34 +90,34 @@
 
     // ---- 時鐘（可被 debug 覆寫，供測試強制階段） ----
     var _nowOverride = null;
-    function nowMs() { return (_nowOverride != null) ? _nowOverride : Date.now(); }
+    function nowMs() {var __pi=__P.e(6900);try{ return (_nowOverride != null) ? _nowOverride : Date.now(); }finally{__P.x(__pi)}}
 
     // ---- 種子 PRNG ----
-    function hash32(n) {
+    function hash32(n) {var __pi=__P.e(6901);try{
         n = n >>> 0;
         n = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b);
         n ^= n >>> 13; n = Math.imul(n, 0xc2b2ae35); n ^= n >>> 16;
         return n >>> 0;
-    }
-    function mulberry32(a) {
-        return function () {
+    }finally{__P.x(__pi)}}
+    function mulberry32(a) {var __pi=__P.e(6903);try{
+        return function () {var __pi=__P.e(6902);try{
             a |= 0; a = (a + 0x6D2B79F5) | 0;
             var t = Math.imul(a ^ (a >>> 15), 1 | a);
             t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
             return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-    }
-    function pickWeighted(rng, weights) {
+        }finally{__P.x(__pi)}};
+    }finally{__P.x(__pi)}}
+    function pickWeighted(rng, weights) {var __pi=__P.e(6904);try{
         var s = 0, i; for (i = 0; i < weights.length; i++) s += weights[i];
         var r = rng() * s;
         for (i = 0; i < weights.length; i++) { r -= weights[i]; if (r < 0) return i; }
         return weights.length - 1;
-    }
+    }finally{__P.x(__pi)}}
     function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-    function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+    function smooth(x) {var __pi=__P.e(6905);try{ x = clamp01(x); return x * x * (3 - 2 * x); }finally{__P.x(__pi)}}
 
     // ---- 階段判定 ----
-    function phaseOf(now) {
+    function phaseOf(now) {var __pi=__P.e(6906);try{
         var raceId = Math.floor(now / CYCLE_MS);
         var e = now - raceId * CYCLE_MS;
         var phase;
@@ -126,14 +126,14 @@
         else if (e < RACE_MS) phase = 'race';
         else phase = 'result';
         return { raceId: raceId, e: e, phase: phase };
-    }
+    }finally{__P.x(__pi)}}
 
     // ---- 一場的資料 ----
     // 拆成兩段:raceHead 只算到「誰贏」(狀態、賠率、冠軍),動畫參數留給 seededRace。
     // 查歷史冠軍(近況、連敗場數、票根結算)一次要翻幾十上百場,只需要冠軍是誰——
     // 走 head 就不必替每一場產生完整的動畫資料,快取也只留一個整數。
     var _raceCache = {}, _winnerCache = {};
-    function raceHead(raceId) {
+    function raceHead(raceId) {var __pi=__P.e(6907);try{
         var rng = mulberry32(hash32(raceId));
         var i, dogs = [];
         for (i = 0; i < N_DOGS; i++) {
@@ -155,8 +155,8 @@
         var winner = pickWeighted(rng, dogs.map(function (d) { return d._w; }));
         _winnerCache[raceId] = winner;
         return { rng: rng, dogs: dogs, winner: winner };
-    }
-    function seededRace(raceId) {
+    }finally{__P.x(__pi)}}
+    function seededRace(raceId) {var __pi=__P.e(6908);try{
         if (_raceCache[raceId]) return _raceCache[raceId];
         var head = raceHead(raceId), rng = head.rng, dogs = head.dogs, winner = head.winner;
         var i, rest = [];
@@ -200,10 +200,10 @@
         race.chargerMidRank = rankAt(race, charger, 0.5);
         _raceCache[raceId] = race;
         return race;
-    }
+    }finally{__P.x(__pi)}}
 
     // 沿賽道進度：u = 比賽進度 0..1 → 該狗 progress 0..1（純函式，中途進場一致）
-    function progressAt(race, dogIdx, u) {
+    function progressAt(race, dogIdx, u) {var __pi=__P.e(6909);try{
         u = clamp01(u);
         var a = race.anim[dogIdx];
         var shape = (LINEAR_MIX * u + (1 - LINEAR_MIX) * Math.pow(u, a.exp)) * a.finish;
@@ -213,85 +213,85 @@
         var cap = (dogIdx === race.winner) ? 1.0 : a.finish;   // 各自封在自己的終點值,鼻尖差距才做得出來
         if (p > cap) p = cap;
         return p;
-    }
-    function rankAt(race, dogIdx, u) {
+    }finally{__P.x(__pi)}}
+    function rankAt(race, dogIdx, u) {var __pi=__P.e(6910);try{
         var p = progressAt(race, dogIdx, u), r = 0;
         for (var i = 0; i < N_DOGS; i++) if (i !== dogIdx && progressAt(race, i, u) > p) r++;
         return r;
-    }
-    function orderAt(race, u) {
+    }finally{__P.x(__pi)}}
+    function orderAt(race, u) {var __pi=__P.e(6911);try{
         var arr = [];
         for (var i = 0; i < N_DOGS; i++) arr.push({ i: i, p: progressAt(race, i, u) });
         arr.sort(function (a, b) { return b.p - a.p; });
         return arr;
-    }
-    function gapWord(g) {
+    }finally{__P.x(__pi)}}
+    function gapWord(g) {var __pi=__P.e(6912);try{
         if (g < 0.005) return '一個鼻尖';
         if (g < 0.014) return '半個身位';
         if (g < 0.032) return '一個身位';
         return '好幾個身位';
-    }
-    function winnerOf(raceId) {
+    }finally{__P.x(__pi)}}
+    function winnerOf(raceId) {var __pi=__P.e(6913);try{
         var w = _winnerCache[raceId];
         return (w === undefined) ? raceHead(raceId).winner : w;
-    }
-    function recentForm(dogIdx, curRaceId, K) {
+    }finally{__P.x(__pi)}}
+    function recentForm(dogIdx, curRaceId, K) {var __pi=__P.e(6914);try{
         var w = 0, total = 0;
         for (var r = curRaceId - K; r < curRaceId; r++) { if (r < 0) continue; total++; if (winnerOf(r) === dogIdx) w++; }
         return { w: w, total: total };
-    }
+    }finally{__P.x(__pi)}}
     // 連續幾場沒贏（下注頁的「該它了」提示；只回看有限場數，不去翻整個歷史）
-    function droughtOf(dogIdx, curRaceId) {
+    function droughtOf(dogIdx, curRaceId) {var __pi=__P.e(6915);try{
         var n = 0;
         for (var r = curRaceId - 1; r >= 0 && n < DROUGHT_MAX; r--) {
             if (winnerOf(r) === dogIdx) break;
             n++;
         }
         return n;
-    }
+    }finally{__P.x(__pi)}}
     // 這隻狗要連敗幾場才算「異常」：以自己的平均等待場數（1/勝率）為基準
-    function droughtThreshold(dogIdx) {
+    function droughtThreshold(dogIdx) {var __pi=__P.e(6916);try{
         return Math.max(DROUGHT_MIN_SHOW, Math.round(DROUGHT_FACTOR / BASE_PROB[dogIdx]));
-    }
+    }finally{__P.x(__pi)}}
 
     // ================= 下注 / 紀錄 =================
     // 龍鑽由潘朵拉黑市(js/24)那份跨角色共用資料保管;API 不在就安靜停用龍鑽玩法,金幣照常
-    function diaReady() {
+    function diaReady() {var __pi=__P.e(6917);try{
         return typeof window.pandoraGetSharedDiamonds === 'function' && typeof window.pandoraAdjustSharedDiamonds === 'function';
-    }
-    function diaBalance() {
+    }finally{__P.x(__pi)}}
+    function diaBalance() {var __pi=__P.e(6918);try{
         if (!diaReady()) return 0;
         var n = Number(window.pandoraGetSharedDiamonds());
         return isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
-    }
-    function diaAdjust(delta) {
+    }finally{__P.x(__pi)}}
+    function diaAdjust(delta) {var __pi=__P.e(6919);try{
         if (!diaReady()) return { ok: false, error: '龍之鑽石系統未就緒。' };
         var r = window.pandoraAdjustSharedDiamonds(delta) || {};
         if (r.ok) return { ok: true };
         return { ok: false, error: r.error || (r.busy ? '共用資料忙碌中，請稍後再試。' : '龍之鑽石異動失敗。') };
-    }
+    }finally{__P.x(__pi)}}
     // 龍鑽動了就得確認紀錄真的落盤(兩份資料不同步＝重複入袋)。補跑中 saveGame 也回 false → 一律當沒成功、退回去。
-    function persistOk() {
+    function persistOk() {var __pi=__P.e(6920);try{
         try { return typeof saveGame === 'function' && saveGame() === true; }
         catch (e) { console.warn('[dograce] saveGame failed', e); return false; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function ensureTickets() {
+    function ensureTickets() {var __pi=__P.e(6921);try{
         if (typeof player === 'undefined' || !player) return null;
         if (!Array.isArray(player.raceTickets)) player.raceTickets = [];
         return player.raceTickets;
-    }
-    function ticketCur(tk) { return tk.cur === CUR_DIA ? CUR_DIA : CUR_GOLD; }   // 沒有 cur 欄位的舊紀錄＝金幣
-    function ticketStake(tk) {
+    }finally{__P.x(__pi)}}
+    function ticketCur(tk) {var __pi=__P.e(6922);try{ return tk.cur === CUR_DIA ? CUR_DIA : CUR_GOLD; }finally{__P.x(__pi)}}   // 沒有 cur 欄位的舊紀錄＝金幣
+    function ticketStake(tk) {var __pi=__P.e(6923);try{
         if (tk.stake > 0) return Math.floor(tk.stake);
         return Math.floor((tk.count || 0) * LEGACY_TICKET_PRICE);   // 舊紀錄以「張」記
-    }
-    function payoutOf(cur, stake, odds) {
+    }finally{__P.x(__pi)}}
+    function payoutOf(cur, stake, odds) {var __pi=__P.e(6924);try{
         var raw = stake * odds;
         return cur === CUR_DIA ? Math.floor(raw) : Math.round(raw);   // 龍鑽捨去,不讓取整倒送
-    }
-    function ticketPayout(tk) { return payoutOf(ticketCur(tk), ticketStake(tk), tk.odds || 0); }
-    function betsThisRace(raceId) {
+    }finally{__P.x(__pi)}}
+    function ticketPayout(tk) {var __pi=__P.e(6925);try{ return payoutOf(ticketCur(tk), ticketStake(tk), tk.odds || 0); }finally{__P.x(__pi)}}
+    function betsThisRace(raceId) {var __pi=__P.e(6926);try{
         var out = {};
         out[CUR_GOLD] = { total: 0, byDog: {} };
         out[CUR_DIA] = { total: 0, byDog: {} };
@@ -303,11 +303,11 @@
             side.byDog[tk.dogIdx] = (side.byDog[tk.dogIdx] || 0) + s;
         }
         return out;
-    }
-    function goldBalance() { return (typeof player !== 'undefined' && player && player.gold) || 0; }
-    function balanceOf(cur) { return cur === CUR_DIA ? diaBalance() : goldBalance(); }
+    }finally{__P.x(__pi)}}
+    function goldBalance() {var __pi=__P.e(6927);try{ return (typeof player !== 'undefined' && player && player.gold) || 0; }finally{__P.x(__pi)}}
+    function balanceOf(cur) {var __pi=__P.e(6928);try{ return cur === CUR_DIA ? diaBalance() : goldBalance(); }finally{__P.x(__pi)}}
 
-    function placeBet(dogIdx, amount, cur) {
+    function placeBet(dogIdx, amount, cur) {var __pi=__P.e(6929);try{
         cur = (cur === CUR_DIA) ? CUR_DIA : CUR_GOLD;
         amount = Math.floor(amount);
         if (typeof player === 'undefined' || !player || !player.cls) { logMsg('尚未載入角色，無法下注。', true); return false; }
@@ -337,15 +337,15 @@
         try { if (window.__afkGameHall && window.__afkGameHall.statAdd) window.__afkGameHall.statAdd('dog', cur, amount, 0, 0, true); } catch (e) {}   // 11-19 遊戲廳戰績
         logMsg('下注 ' + dog.name + '　' + fmtAmt(cur, amount));
         return true;
-    }
+    }finally{__P.x(__pi)}}
     // 開獎＝那場已經跑完:同一場要等 result 階段才算數(race 階段冠軍雖已固定,提早結算等於劇透)
-    function ticketResult(tk, ph) {
+    function ticketResult(tk, ph) {var __pi=__P.e(6930);try{
         if (tk.raceId > ph.raceId || (tk.raceId === ph.raceId && ph.phase !== 'result')) return 'pending';
         return (winnerOf(tk.raceId) === tk.dogIdx) ? 'win' : 'lose';
-    }
+    }finally{__P.x(__pi)}}
     // 開獎即自動入袋(紀錄只留結果)。金幣與紀錄同一份存檔、直接加即可;龍鑽在另一份共用資料,
     // 先入袋成功才標記,存檔沒成功就把龍鑽整批退回——不留「入袋了卻沒標記」的半結算狀態。
-    function settleWins() {
+    function settleWins() {var __pi=__P.e(6932);try{
         if (typeof player === 'undefined' || !player || !player.cls) return null;
         var t = ensureTickets(); if (!t || !t.length) return null;
         var ph = phaseOf(nowMs()), i, c;
@@ -378,17 +378,17 @@
             paid[CUR_DIA] = 0;
             logMsg('存檔沒成功，中獎的龍之鑽石稍後會自動補入。', true);
         }
-        [CUR_GOLD, CUR_DIA].forEach(function (k) {
+        [CUR_GOLD, CUR_DIA].forEach(function (k) {var __pi=__P.e(6931);try{
             if (!paid[k]) return;
             try { if (window.__afkGameHall && window.__afkGameHall.statAdd) { var bx = 0; hits[k].forEach(function (tk) { bx = Math.max(bx, tk.odds || 0); }); window.__afkGameHall.statAdd('dog', k, 0, paid[k], bx, false); } } catch (e) {}
             var list = hits[k];
             logMsg('🎉 ' + (list.length === 1 ? list[0].dogName + ' 中獎！' : '賽狗中獎 ' + list.length + ' 筆！') +
                 '自動入袋 ' + fmtAmt(k, paid[k]));
-        });
+        }finally{__P.x(__pi)}});
         refreshUI();
         return paid;
-    }
-    function pruneTickets() {
+    }finally{__P.x(__pi)}}
+    function pruneTickets() {var __pi=__P.e(6933);try{
         var t = ensureTickets(); if (!t) return;
         var ph = phaseOf(nowMs()), removable = [];
         for (var i = 0; i < t.length; i++) { var res = ticketResult(t[i], ph); if (t[i].claimed || res === 'lose') removable.push(i); }
@@ -398,33 +398,33 @@
             for (var k = 0; k < over; k++) kill[removable[k]] = true;
             player.raceTickets = t.filter(function (_, idx) { return !kill[idx]; });
         }
-    }
-    function clearFinishedTickets() {
+    }finally{__P.x(__pi)}}
+    function clearFinishedTickets() {var __pi=__P.e(6935);try{
         var t = ensureTickets(); if (!t) return;
         var ph = phaseOf(nowMs());
-        player.raceTickets = t.filter(function (tk) { var res = ticketResult(tk, ph); return !(tk.claimed || res === 'lose'); });
+        player.raceTickets = t.filter(function (tk) {var __pi=__P.e(6934);try{ var res = ticketResult(tk, ph); return !(tk.claimed || res === 'lose'); }finally{__P.x(__pi)}});
         if (typeof saveGame === 'function') saveGame();
         renderTicketPanel();
-    }
-    function refreshUI() { if (typeof updateUI === 'function') { try { updateUI(); } catch (e) { } } }
-    function afterGoldChange() {
+    }finally{__P.x(__pi)}}
+    function refreshUI() {var __pi=__P.e(6936);try{ if (typeof updateUI === 'function') { try { updateUI(); } catch (e) { } } }finally{__P.x(__pi)}}
+    function afterGoldChange() {var __pi=__P.e(6937);try{
         if (typeof saveGame === 'function') saveGame();
         refreshUI();
-    }
-    function logMsg(msg, warn) {
+    }finally{__P.x(__pi)}}
+    function logMsg(msg, warn) {var __pi=__P.e(6938);try{
         if (typeof logSys === 'function') logSys(warn ? '<span class="text-amber-300">🐕 ' + msg + '</span>' : '🐕 ' + msg);
-    }
-    function fmtAmt(cur, n) {   // 精確：日誌、餘額
+    }finally{__P.x(__pi)}}
+    function fmtAmt(cur, n) {var __pi=__P.e(6939);try{   // 精確：日誌、餘額
         return cur === CUR_DIA ? '💎 ' + n.toLocaleString() + ' 顆' : '💰 ' + n.toLocaleString();
-    }
-    function dogTag(i) { return '<b style="color:' + DOGS[i].color + '">' + DOGS[i].name + '</b>'; }
-    function fmtShort(cur, n) {   // 縮寫：狗卡上「已押 / 贏多少」這種塞不下全長數字的地方
+    }finally{__P.x(__pi)}}
+    function dogTag(i) {var __pi=__P.e(6940);try{ return '<b style="color:' + DOGS[i].color + '">' + DOGS[i].name + '</b>'; }finally{__P.x(__pi)}}
+    function fmtShort(cur, n) {var __pi=__P.e(6941);try{   // 縮寫：狗卡上「已押 / 贏多少」這種塞不下全長數字的地方
         if (cur === CUR_DIA) return String(n);
         if (n >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, '') + '億';
         if (n >= 1e6) return Math.round(n / 1e4).toLocaleString() + '萬';
         if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, '') + '萬';
         return String(n);
-    }
+    }finally{__P.x(__pi)}}
 
     // ================= UI：浮動視窗 / 縮球 / 大 U 型賽道 =================
     var WIN_POS = 'dograce_winpos', BALL_POS = 'dograce_ballpos';
@@ -432,23 +432,23 @@
     var _betCur = CUR_GOLD, _chipIdx = 0;   // 籌碼記「第幾顆」,切幣別時位置不變
     var _subview = '', _subviewRaceId = -1, _seenResult = {};
 
-    function chipsOf(cur) { return cur === CUR_DIA ? DIA_CHIPS : GOLD_CHIPS; }
-    function curChip() {
+    function chipsOf(cur) {var __pi=__P.e(6942);try{ return cur === CUR_DIA ? DIA_CHIPS : GOLD_CHIPS; }finally{__P.x(__pi)}}
+    function curChip() {var __pi=__P.e(6943);try{
         var list = chipsOf(_betCur);
         return list[Math.max(0, Math.min(list.length - 1, _chipIdx))].v;
-    }
+    }finally{__P.x(__pi)}}
 
     function el(id) { return document.getElementById(id); }
-    function fmtCountdown(ms) {
+    function fmtCountdown(ms) {var __pi=__P.e(6944);try{
         var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s = s % 60;
         return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-    }
-    function fmtRaceLabel(raceId) {
+    }finally{__P.x(__pi)}}
+    function fmtRaceLabel(raceId) {var __pi=__P.e(6945);try{
         var d = new Date(raceId * CYCLE_MS), p = function (n) { return (n < 10 ? '0' : '') + n; };
         return p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' 場 #' + (((raceId % 10000) + 10000) % 10000);
-    }
+    }finally{__P.x(__pi)}}
 
-    window.openRaceWindow = function () {
+    window.openRaceWindow = function () {var __pi=__P.e(6946);try{
         var win = el('dograce-win');
         if (!win) {
             win = document.createElement('div');
@@ -484,9 +484,9 @@
         applyView(nowMs());
         startLoop();
         updateVisibility();
-    };
+    }finally{__P.x(__pi)}};
 
-    function onWinClick(e) {
+    function onWinClick(e) {var __pi=__P.e(6947);try{
         var b = e.target.closest('[data-act]');
         if (b) {
             var act = b.getAttribute('data-act');
@@ -514,14 +514,14 @@
             return;
         }
         if (e.target.closest('[data-clearticket]')) { clearFinishedTickets(); return; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function closeRace() {
+    function closeRace() {var __pi=__P.e(6948);try{
         var win = el('dograce-win'); if (win) win.style.display = 'none';
         var ball = el('dograce-ball'); if (ball) ball.style.display = 'none';
         stopLoop();
-    }
-    function toBall() {
+    }finally{__P.x(__pi)}}
+    function toBall() {var __pi=__P.e(6950);try{
         var win = el('dograce-win'); if (win) win.style.display = 'none';
         var ball = el('dograce-ball');
         if (!ball) {
@@ -532,15 +532,15 @@
             document.body.appendChild(ball);
             makeDraggable(ball, ball, true);
             restorePos(ball, BALL_POS, { right: 14, bottom: 90 });
-            ball.addEventListener('click', function () { if (ball._dragged) { ball._dragged = false; return; } window.openRaceWindow(); });
+            ball.addEventListener('click', function () {var __pi=__P.e(6949);try{ if (ball._dragged) { ball._dragged = false; return; } window.openRaceWindow(); }finally{__P.x(__pi)}});
         }
         ball.style.display = '';
         ensureVisObserver();
         startLoop();
         updateVisibility();
-    }
+    }finally{__P.x(__pi)}}
 
-    function isMobileHidden() {
+    function isMobileHidden() {var __pi=__P.e(6951);try{
         // ⚠ afk-mobile 的檢視 class 是 mview-left/center/right,「戰鬥」=mview-center(沒有 mview-battle 這個名字——
         //   之前寫錯害手機上圓球永遠被藏,玩家在奇岩看不到入口)。
         // 浮動日誌開著時也要藏:日誌面板 z-index 9500 遠高於本視窗/圓球(74),留著只是埋在底下的一塊,
@@ -549,40 +549,40 @@
         var b = document.body;
         if (!b.classList.contains('m-mobile') || b.classList.contains('m-unified')) return false;   // 手機整合版沒有 mview-* 檢視 class
         return !b.classList.contains('mview-center') || b.classList.contains('mlog-open');
-    }
+    }finally{__P.x(__pi)}}
     // 手機切檢視(body class 變動)→重算顯示;球與視窗共用。⚠ 要在「純圓球」路徑也註冊(原本只在開過視窗才註冊,
     // 玩家只出圓球沒開視窗的話,切到戰鬥檢視也不會重新顯示/切走也不會藏)。
     var _visObs = null;
-    function ensureVisObserver() {
+    function ensureVisObserver() {var __pi=__P.e(6952);try{
         if (_visObs || typeof MutationObserver !== 'function' || !document.body) return;
         _visObs = new MutationObserver(updateVisibility);
         _visObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    }
-    function updateVisibility() {
+    }finally{__P.x(__pi)}}
+    function updateVisibility() {var __pi=__P.e(6953);try{
         var hide = isMobileHidden();
         var win = el('dograce-win'), ball = el('dograce-ball');
         if (win && win.style.display !== 'none') win.style.visibility = hide ? 'hidden' : '';
         if (ball && ball.style.display !== 'none') ball.style.visibility = hide ? 'hidden' : '';
-    }
+    }finally{__P.x(__pi)}}
 
     // ---- 拖曳 + 位置記憶 ----
     // 可用區域上緣：官方版指引橫幅是 fixed 貼在視窗頂端，賽狗視窗/小圈圈都是 fixed 定位，
     // 不夾住上緣就會被壓在橫幅底下。官方網域沒有橫幅 → 0 → 行為與原本完全一樣。
     // ⚠ 直接量 #_orig_pbar 元素（+6 安全邊距，與 afk-mobile 同準）——不可依賴外部函式/CSS 變數（afk-mobile 可能被關）。
-    function barTop() {
+    function barTop() {var __pi=__P.e(6954);try{
         try { var b = document.getElementById('_orig_pbar'); if (b) { var h = b.getBoundingClientRect().height; if (h > 0) return Math.ceil(h) + 6; } } catch (_) { }
         return 0;
-    }
+    }finally{__P.x(__pi)}}
     // 可用區域下緣:手機底部有導覽列,視窗不可壓到它底下(桌機沒導覽列 → 回視窗底,行為不變)
-    function usableBottom() {
+    function usableBottom() {var __pi=__P.e(6955);try{
         try { var n = document.getElementById('m-nav');
               if (n && getComputedStyle(n).display !== 'none') return n.getBoundingClientRect().top; } catch (_) {}
         return innerHeight;
-    }
+    }finally{__P.x(__pi)}}
 
-    function makeDraggable(node, handle, isBall) {
+    function makeDraggable(node, handle, isBall) {var __pi=__P.e(6959);try{
         var drag = null;
-        handle.addEventListener('pointerdown', function (e) {
+        handle.addEventListener('pointerdown', function (e) {var __pi=__P.e(6956);try{
             if (e.target.closest('button')) return;
             var r = node.getBoundingClientRect();
             drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false };
@@ -590,28 +590,28 @@
             node.style.right = 'auto'; node.style.bottom = 'auto';
             try { handle.setPointerCapture(e.pointerId); } catch (_) { }
             e.preventDefault();
-        });
-        handle.addEventListener('pointermove', function (e) {
+        }finally{__P.x(__pi)}});
+        handle.addEventListener('pointermove', function (e) {var __pi=__P.e(6957);try{
             if (!drag || drag.id !== e.pointerId) return;
             var bt = barTop();
             var maxX = Math.max(0, innerWidth - node.offsetWidth), maxY = Math.max(bt, usableBottom() - node.offsetHeight);
             node.style.left = Math.max(0, Math.min(maxX, e.clientX - drag.dx)) + 'px';
             node.style.top = Math.max(bt, Math.min(maxY, e.clientY - drag.dy)) + 'px';
             drag.moved = true; if (isBall) node._dragged = true;
-        });
-        function end(e) {
+        }finally{__P.x(__pi)}});
+        function end(e) {var __pi=__P.e(6958);try{
             if (!drag || drag.id !== e.pointerId) return;
             try { handle.releasePointerCapture(e.pointerId); } catch (_) { }
             if (drag.moved) savePos(node, isBall ? BALL_POS : WIN_POS);
             drag = null;
-        }
+        }finally{__P.x(__pi)}}
         handle.addEventListener('pointerup', end);
         handle.addEventListener('pointercancel', end);
-    }
-    function savePos(node, key) {
+    }finally{__P.x(__pi)}}
+    function savePos(node, key) {var __pi=__P.e(6960);try{
         try { localStorage.setItem(key, JSON.stringify({ left: parseInt(node.style.left, 10), top: parseInt(node.style.top, 10) })); } catch (e) { }
-    }
-    function restorePos(node, key, def) {
+    }finally{__P.x(__pi)}}
+    function restorePos(node, key, def) {var __pi=__P.e(6961);try{
         var p = null;
         try { p = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
         var bt = barTop();
@@ -633,24 +633,24 @@
             }
             if (def.bottom != null) node.style.bottom = def.bottom + 'px';
         }
-    }
+    }finally{__P.x(__pi)}}
 
     // ---- 大 U 型賽道幾何（tall viewBox；狗填滿手機） ----
     var TW = 200, TH = 300, CX = 100, TOP = 20, CURVE_Y = 196, R0 = 24, LANE_W = 9;
     var _lanePaths = [], _laneLens = [];
     var STAGGER = 0.02;   // 外圈起點較前（於起跑時，隨比賽淡出）
     function laneRadius(j) { return R0 + j * LANE_W; }   // j=0 內圈(短)、7 外圈(長)
-    function laneD(j) {
+    function laneD(j) {var __pi=__P.e(6962);try{
         var R = laneRadius(j), xl = CX - R, xr = CX + R;
         return 'M ' + xl + ' ' + TOP + ' L ' + xl + ' ' + CURVE_Y + ' A ' + R + ' ' + R + ' 0 0 0 ' + xr + ' ' + CURVE_Y + ' L ' + xr + ' ' + TOP;
-    }
-    function bandD() {
+    }finally{__P.x(__pi)}}
+    function bandD() {var __pi=__P.e(6963);try{
         var Ro = laneRadius(N_DOGS - 1) + LANE_W * 0.6, Ri = R0 - LANE_W * 0.6;
         var oL = CX - Ro, oR = CX + Ro, iL = CX - Ri, iR = CX + Ri;
         return 'M ' + oL + ' ' + TOP + ' L ' + oL + ' ' + CURVE_Y + ' A ' + Ro + ' ' + Ro + ' 0 0 0 ' + oR + ' ' + CURVE_Y + ' L ' + oR + ' ' + TOP +
             ' L ' + iR + ' ' + TOP + ' L ' + iR + ' ' + CURVE_Y + ' A ' + Ri + ' ' + Ri + ' 0 0 1 ' + iL + ' ' + CURVE_Y + ' L ' + iL + ' ' + TOP + ' Z';
-    }
-    function renderTrackView(ph) {
+    }finally{__P.x(__pi)}}
+    function renderTrackView(ph) {var __pi=__P.e(6964);try{
         var panel = el('dograce-panel'); if (!panel) return;
         var svg = '<svg id="dograce-svg" viewBox="0 0 ' + TW + ' ' + TH + '" preserveAspectRatio="xMidYMid meet">';
         svg += '<path class="dograce-band" d="' + bandD() + '"/>';
@@ -674,25 +674,25 @@
                 '</div>';
         }
         el('dograce-dogs').innerHTML = html;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _vecDir(dx, dy) {
+    function _vecDir(dx, dy) {var __pi=__P.e(6965);try{
         if (typeof _vec2dir === 'function') return _vec2dir(dx, dy);
         var oct = Math.round(Math.atan2(dy, dx) * 4 / Math.PI);
         var map = { '0': 3, '1': 4, '2': 5, '3': 6, '4': 7, '-4': 7, '-3': 0, '-2': 1, '-1': 2 };
         var r = map[String(oct)]; return (r == null) ? 6 : r;
-    }
+    }finally{__P.x(__pi)}}
     // 分數車道上取點（在相鄰兩條 lane 間內插 → 換道/切內線平滑）
-    function posOnLane(frac, along) {
+    function posOnLane(frac, along) {var __pi=__P.e(6966);try{
         var a = Math.max(0, Math.min(N_DOGS - 1, Math.floor(frac)));
         var b = Math.max(0, Math.min(N_DOGS - 1, Math.ceil(frac)));
         var t = frac - a;
         var pa = _lanePaths[a].getPointAtLength(_laneLens[a] * along);
         var pb = _lanePaths[b].getPointAtLength(_laneLens[b] * along);
         return { x: pa.x + (pb.x - pa.x) * t, y: pa.y + (pb.y - pa.y) * t };
-    }
+    }finally{__P.x(__pi)}}
     // 放置每隻狗：外圈起點較前(stagger)、開跑後往內線切(cut-in)
-    function placeDogs(race, u, animate) {
+    function placeDogs(race, u, animate) {var __pi=__P.e(6967);try{
         var svgEl = el('dograce-svg'); if (!svgEl || !_lanePaths.length) return;
         var box = svgEl.getBoundingClientRect();
         var scale = Math.min(box.width / TW, box.height / TH);
@@ -716,8 +716,8 @@
             // 平手就由 DOM 順序決定 → 亞軍的名牌壓住冠軍,衝線那一刻反而看不到贏家。
             dog.style.zIndex = String(10 + Math.round(along * 400));
         }
-    }
-    function updateOverlay(ph, race, u) {
+    }finally{__P.x(__pi)}}
+    function updateOverlay(ph, race, u) {var __pi=__P.e(6969);try{
         var ov = el('dograce-overlay'); if (!ov) return;
         ov.className = 'dograce-overlay' + (ph.phase === 'result' ? ' is-result' : '');
         if (ph.phase === 'parade') { ov.innerHTML = '<div class="dograce-ov-mid">🚦 入閘中…</div>'; return; }
@@ -741,21 +741,21 @@
             var champOdds = race.dogs[race.winner].odds;
             ov.innerHTML = '<div class="dograce-ov-panel">' +
                 '<div class="dograce-ov-win">🏆 <b style="color:' + DOGS[race.winner].color + '">' + DOGS[race.winner].name + '</b> 獲勝</div>' +
-                '<div class="dograce-ov-rank">' + race.order.slice(0, 3).map(function (idx, r) { return '<span>' + (r + 1) + '. <b style="color:' + DOGS[idx].color + '">' + DOGS[idx].name + '</b></span>'; }).join('') + '</div>' +
+                '<div class="dograce-ov-rank">' + race.order.slice(0, 3).map(function (idx, r) {var __pi=__P.e(6968);try{ return '<span>' + (r + 1) + '. <b style="color:' + DOGS[idx].color + '">' + DOGS[idx].name + '</b></span>'; }finally{__P.x(__pi)}}).join('') + '</div>' +
                 '<div class="dograce-ov-rank">領先 ' + DOGS[race.order[1]].name + ' ' + gapWord(race.gap) +
                 (champOdds >= UPSET_ODDS ? '　<b style="color:#fca5a5">💥 大爆冷 ×' + champOdds.toFixed(1) + '</b>' : '') + '</div>' +
                 '</div>';
             return;
         }
         ov.innerHTML = '';
-    }
+    }finally{__P.x(__pi)}}
 
     // ---- 迴圈 / 視圖切換 ----
-    function desiredSubview(ph) {
+    function desiredSubview(ph) {var __pi=__P.e(6970);try{
         if (_tab === 'tickets') return 'tickets';
         return ph.phase === 'bet' ? 'bet' : 'track';
-    }
-    function applyView(now) {
+    }finally{__P.x(__pi)}}
+    function applyView(now) {var __pi=__P.e(6971);try{
         var ph = phaseOf(now);
         var want = desiredSubview(ph);
         if (want !== _subview) {
@@ -766,16 +766,16 @@
         } else if (want === 'bet' && ph.raceId !== _subviewRaceId) {
             _subviewRaceId = ph.raceId; renderBetPanel(ph);   // 新一場：刷新賠率/狀態
         }
-    }
+    }finally{__P.x(__pi)}}
     // 只剩小圓球時畫面每秒才變一次(倒數字),60fps 的 rAF 純浪費 → 降成 0.5 秒 setTimeout;
     // 賽道視圖開著才需要逐幀(狗在跑)。兩種排程共用 loop,誰在跑由 _raf/_slow 各記各的。
     var _slow = null;
-    function startLoop() { if (_raf == null && _slow == null) _raf = requestAnimationFrame(loop); }
-    function stopLoop() {
+    function startLoop() {var __pi=__P.e(6972);try{ if (_raf == null && _slow == null) _raf = requestAnimationFrame(loop); }finally{__P.x(__pi)}}
+    function stopLoop() {var __pi=__P.e(6973);try{
         if (_raf != null) { cancelAnimationFrame(_raf); _raf = null; }
         if (_slow != null) { clearTimeout(_slow); _slow = null; }
-    }
-    function loop() {
+    }finally{__P.x(__pi)}}
+    function loop() {var __pi=__P.e(6974);try{
         _raf = null;
         if (_slow != null) { clearTimeout(_slow); _slow = null; }
         var win = el('dograce-win'), ball = el('dograce-ball');
@@ -802,33 +802,33 @@
             }
         }
         maybeAnnounceResult(ph);
-    }
-    function ballInfo(ph) {
+    }finally{__P.x(__pi)}}
+    function ballInfo(ph) {var __pi=__P.e(6975);try{
         if (ph.phase === 'bet') return { ico: '🎫', cd: fmtCountdown(BET_MS - ph.e), cls: 'db-bet' };
         if (ph.phase === 'parade') return { ico: '🚦', cd: Math.ceil((PARADE_MS - ph.e) / 1000) + 's', cls: 'db-parade' };
         if (ph.phase === 'race') return { ico: '🏁', cd: '開跑', cls: 'db-race' };
         return { ico: '🏆', cd: fmtCountdown(CYCLE_MS - ph.e), cls: 'db-result' };
-    }
-    function updatePhaseText(ph) {
+    }finally{__P.x(__pi)}}
+    function updatePhaseText(ph) {var __pi=__P.e(6976);try{
         var pe = el('dograce-phase'); if (!pe) return;
         if (ph.phase === 'bet') pe.textContent = '　下注中 ' + fmtCountdown(BET_MS - ph.e);
         else if (ph.phase === 'parade') pe.textContent = '　入閘… ' + fmtCountdown(PARADE_MS - ph.e);
         else if (ph.phase === 'race') pe.textContent = '　比賽中';
         else pe.textContent = '　下一場 ' + fmtCountdown(CYCLE_MS - ph.e);
-    }
-    function maybeAnnounceResult(ph) {
+    }finally{__P.x(__pi)}}
+    function maybeAnnounceResult(ph) {var __pi=__P.e(6977);try{
         if (ph.phase !== 'result' || _seenResult[ph.raceId]) return;
         _seenResult[ph.raceId] = true;
         settleWins();   // 中獎自動入袋(settleWins 自己會挑出「已跑完且沒結算過」的)
         if (_tab === 'tickets') renderTicketPanel();
-    }
+    }finally{__P.x(__pi)}}
 
     // ---- 面板 ----
-    function syncTabs() {
+    function syncTabs() {var __pi=__P.e(6978);try{
         var tabs = document.querySelectorAll('#dograce-win .dograce-tab');
         for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-active', tabs[i].getAttribute('data-tab') === _tab);
-    }
-    function renderBetPanel(ph) {
+    }finally{__P.x(__pi)}}
+    function renderBetPanel(ph) {var __pi=__P.e(6980);try{
         var panel = el('dograce-panel'); if (!panel) return;
         ph = ph || phaseOf(nowMs());
         var race = seededRace(ph.raceId), prev = seededRace(ph.raceId - 1);
@@ -839,9 +839,9 @@
             (diaReady() ? '<button type="button" class="dograce-cur' + (cur === CUR_DIA ? ' is-on' : '') + '" data-cur="' + CUR_DIA + '">' + fmtAmt(CUR_DIA, diaBalance()) + '</button>' : '') +
             '</div>';
         html += '<div class="dograce-chips">每次';
-        chipsOf(cur).forEach(function (c, k) {
+        chipsOf(cur).forEach(function (c, k) {var __pi=__P.e(6979);try{
             html += '<button type="button" class="dograce-chip' + (_chipIdx === k ? ' is-on' : '') + '" data-chip="' + k + '">' + c.label + '</button>';
-        });
+        }finally{__P.x(__pi)}});
         html += (cur === CUR_DIA ? '顆' : '') + '</div>';
         html += '<div class="dograce-prev">上一場冠軍：' + dogTag(prev.winner) + '</div>';
         html += '<div class="dograce-doglist">';
@@ -861,8 +861,8 @@
         html += '<div class="dograce-foot">本場已押 ' + fmtAmt(cur, side.total) + '　·　開獎後中獎自動入袋</div>';
         html += '</div>';
         panel.innerHTML = html;
-    }
-    function renderTicketPanel() {
+    }finally{__P.x(__pi)}}
+    function renderTicketPanel() {var __pi=__P.e(6981);try{
         if (_tab !== 'tickets') return;
         var panel = el('dograce-panel'); if (!panel) return;
         var t = ensureTickets() || [], ph = phaseOf(nowMs());
@@ -883,7 +883,7 @@
         }
         html += '</div></div>';
         panel.innerHTML = html;
-    }
+    }finally{__P.x(__pi)}}
 
     // ================= debug =================
     window.__race = {
@@ -893,7 +893,7 @@
         offset: function (ms) { _nowOverride = Date.now() + ms; },
         clearNow: function () { _nowOverride = null; },
         phase: function () { return phaseOf(nowMs()); },
-        race: function (id) { return seededRace(id == null ? phaseOf(nowMs()).raceId : id); },
+        race: function (id) {var __pi=__P.e(6982);try{ return seededRace(id == null ? phaseOf(nowMs()).raceId : id); }finally{__P.x(__pi)}},
         winner: winnerOf, placeBet: placeBet, settle: settleWins, tickets: ensureTickets,
         dia: diaBalance, DOGS: DOGS, CUR: { gold: CUR_GOLD, dia: CUR_DIA },
         progressAt: progressAt, orderAt: orderAt, rankAt: rankAt, SCRIPTS: SCRIPTS,
@@ -903,15 +903,15 @@
     // 入口鈕在自動化分頁,但手機上視窗/縮球只在戰鬥檢視露出(isMobileHidden)——不先切回去,
     // 按下等於什麼都沒發生(視窗其實開了,只是 visibility:hidden)。
     // afk-mobile 被關掉時沒有檢視可切,也不需要切(那時 isMobileHidden 一律回 false),所以讀不到就跳過。
-    function openRaceFromMenu() {
+    function openRaceFromMenu() {var __pi=__P.e(6983);try{
         try {
             if (document.body.classList.contains('m-mobile') && window.__afkm && typeof __afkm.setView === 'function') __afkm.setView('center');
         } catch (e) { }
         window.openRaceWindow();
-    }
+    }finally{__P.x(__pi)}}
 
     // 🎯 入口：自動化分頁「🔌 外掛」列（木人場旁）加「🐕 賽狗場」鈕；視窗/縮球一旦開啟即跨畫面常駐（可拖曳/縮球）。
-    function injectAutoNav() {
+    function injectAutoNav() {var __pi=__P.e(6984);try{
         var panel = document.getElementById('tab-automation');
         if (!panel) return false;
         if (window.AFK_TOGGLES && AFK_TOGGLES.enabled('gamehall')) return true;   // 遊戲廳開著：入口在「🎰 遊戲廳」裡
@@ -934,14 +934,14 @@
         b.addEventListener('click', function () { openRaceFromMenu(); });
         row.appendChild(b);
         return true;
-    }
+    }finally{__P.x(__pi)}}
     var _navTries = 0;
-    (function tryInject() {
+    (function tryInject() {var __pi=__P.e(6985);try{
         if (injectAutoNav()) return;
         if (++_navTries < 40) setTimeout(tryInject, 500);
         else console.warn('[dograce] 找不到 automation 面板，入口未注入（開過的視窗/縮球仍可用）');
-    })();
+    }finally{__P.x(__pi)}})();
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { console.log('[dograce] ready — 賽狗場入口(自動化分頁)已就緒'); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () {var __pi=__P.e(6986);try{ console.log('[dograce] ready — 賽狗場入口(自動化分頁)已就緒'); }finally{__P.x(__pi)}});
     else console.log('[dograce] ready — 賽狗場入口(自動化分頁)已就緒');
-})();
+}finally{__P.x(__pi)}})();

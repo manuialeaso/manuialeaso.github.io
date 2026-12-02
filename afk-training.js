@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-training.js — 木人場外掛
  *
  * 在遊戲「⚙️ 自動化」面板加一顆「🥊 木人場」入口。進去後：
@@ -27,19 +27,19 @@
  * 全部 monkey-patch 全域函式、不動 index.html 遊戲碼。原作者更新只需把 <script> 貼回。
  */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4736);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('training')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   // ---- 依賴檢查（缺了優雅降級，不弄壞遊戲） --------------------------------
   // 注意：mapState/DB/state/player/TICK_MS 在 index.html 是 let/const，不會掛上 window（只有 var/function 會），
   // 但裸名可跨 script 存取（共用全域語彙環境）；故資料全域一律用裸名，被包裝的函式才用 window.*
-  function ready() {
+  function ready() {var __pi=__P.e(4576);try{
     return typeof mapState !== 'undefined' && typeof DB !== 'undefined' && DB.mobs &&
       typeof uid === 'function' && typeof newMobStatus === 'function' &&
       typeof renderMobs === 'function' && typeof tick === 'function' &&
       typeof killMob === 'function' && typeof killPlayer === 'function' &&
       typeof calcStats === 'function';
-  }
+  }finally{__P.x(__pi)}}
 
   var TRAIN_MAP = 'afk_dummy';       // 獨立 map id：不可用 'training'——那是原作既有的新手地圖「新兵修練場」(有怪池)，會撞號
   var TRAIN_BG = 'assets/area/1920x1080/新兵修練場.jpg';   // 木人場固定背景（主題相符；用上游現行 1920x1080 版，資產可純鏡像）
@@ -67,7 +67,7 @@
   var worldMode = 'normal';              // 'normal' | 'sherine' | 'mad' | 'dream'（席琳夢域鏡）| 'dim'（次元裂縫）
   var dreamImm = false;                  // 夢域鏡一般怪出生 10 秒隨機免疫（勾「照實戰」才套）
   var DIMM_KEY = 'afk_training_dreamimm';
-  var okMode = function (v) { return (v === 'sherine' || v === 'mad' || v === 'dream' || v === 'dim'); };
+  var okMode = function (v) {var __pi=__P.e(4577);try{ return (v === 'sherine' || v === 'mad' || v === 'dream' || v === 'dim'); }finally{__P.x(__pi)}};
   // MP 不消耗（玩家／傭兵／寵物一起，三者一致）。預設關＝測到的是真實消耗下的輸出；
   // 勾起來才是「無限藍」的爆發上限，適合純比裝備／比寵物。
   // ⚠ 核心沒有「擊殺回魔」這回事（查過 killMob：跟擊殺有關的回復只有遺物頭盔的 killHealHp，回 HP 不回 MP）。
@@ -83,7 +83,7 @@
   var solo = false, hpDrop = false;
   var SOLO_KEY = 'afk_training_solo', HPDROP_KEY = 'afk_training_hpdrop';
   var benched = null;   // 單人進場時暫時收起來的傭兵（離場、存檔時放回）
-  function topOf(m) { return hpDrop ? Math.max(1, Number(m.hp) || 1) : TRAIN_HP; }
+  function topOf(m) {var __pi=__P.e(4578);try{ return hpDrop ? Math.max(1, Number(m.hp) || 1) : TRAIN_HP; }finally{__P.x(__pi)}}
   var skeleBefore = null;            // 進場前既有骷髏的 uid 集合（離場時據此分辨哪些是木人場召的）
   var backup = null;                 // 進場前的狀態（離場還原用）
   var dps = null;                    // { startTick, perUid:{uid:累計傷害}, window:[每tick總傷害] }
@@ -96,24 +96,24 @@
   var hudTickAcc = 0;                // HUD 更新節流計數
   var MOB_OPTS = null;               // [{id,n,lv}] 排序後的怪清單
 
-  function tickMs() { return (typeof TICK_MS !== 'undefined') ? TICK_MS : 100; }
+  function tickMs() {var __pi=__P.e(4579);try{ return (typeof TICK_MS !== 'undefined') ? TICK_MS : 100; }finally{__P.x(__pi)}}
 
   // ---- 怪物選項清單（依等級、名稱排序） -----------------------------------
-  function buildMobOpts() {
-    MOB_OPTS = Object.keys(DB.mobs).map(function (id) {
+  function buildMobOpts() {var __pi=__P.e(4582);try{
+    MOB_OPTS = Object.keys(DB.mobs).map(function (id) {var __pi=__P.e(4580);try{
       var d = DB.mobs[id];
       return { id: id, n: d.n || id, lv: d.lv || 0 };
-    }).sort(function (a, b) { return (a.lv - b.lv) || a.n.localeCompare(b.n, 'zh-Hant'); });
-  }
+    }finally{__P.x(__pi)}}).sort(function (a, b) {var __pi=__P.e(4581);try{ return (a.lv - b.lv) || a.n.localeCompare(b.n, 'zh-Hant'); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 🔒 木人場效果的「唯一判準」：純看人在不在木人場假地圖（mapState.current === TRAIN_MAP）。**零旗標、唯一真實來源就是地圖**。
   //    一旦玩家用遊戲自身的回村/地圖選單離開（mapState.current 變了），inTrain() 立即為 false，
   //    所有效果（玩家不死/怪不死/不出怪/換背景）同時失效 → 絕對不可能外溢到一般地圖（正常圖 id 永遠不是 afk_dummy）。
-  function inTrain() { return typeof mapState !== 'undefined' && mapState && mapState.current === TRAIN_MAP; }
-  function hudShown() { var h = document.getElementById('m-train-hud'); return !!h && h.style.display !== 'none'; }   // 取代 active 旗標當「有沒有訓練 session 要收尾」的判斷(純看 HUD 是否還開著)
+  function inTrain() {var __pi=__P.e(4583);try{ return typeof mapState !== 'undefined' && mapState && mapState.current === TRAIN_MAP; }finally{__P.x(__pi)}}
+  function hudShown() {var __pi=__P.e(4584);try{ var h = document.getElementById('m-train-hud'); return !!h && h.style.display !== 'none'; }finally{__P.x(__pi)}}   // 取代 active 旗標當「有沒有訓練 session 要收尾」的判斷(純看 HUD 是否還開著)
 
   // 收尾木人場模式（不導頁）：清掉殘留的 _train 假怪、收 HUD。供「玩家自行離開木人場地圖」時自動呼叫。
-  function deactivate() {
+  function deactivate() {var __pi=__P.e(4585);try{
     worldRestore();
     if (typeof mapState !== 'undefined' && mapState.mobs) {
       for (var i = 0; i < mapState.mobs.length; i++) { if (mapState.mobs[i] && mapState.mobs[i]._train) mapState.mobs[i] = null; }
@@ -122,35 +122,35 @@
     skeleBefore = null;
     unbench();
     closeHud();
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 單人進場：傭兵暫時收起來（離場、存檔時放回，存檔永遠帶著原本的傭兵）----
-  function applySolo() {
+  function applySolo() {var __pi=__P.e(4586);try{
     if (!player) return;
     if (solo && !benched) { benched = player.allies || []; player.allies = []; }
     else if (!solo && benched) unbench();
     try { if (typeof window.calcStats === 'function') window.calcStats(); } catch (e) {}
     try { if (typeof window.updateUI === 'function') window.updateUI(); } catch (e) {}
-  }
-  function unbench() {
+  }finally{__P.x(__pi)}}
+  function unbench() {var __pi=__P.e(4587);try{
     if (!benched) return;
     if (player && (!player.allies || !player.allies.length)) player.allies = benched;
     benched = null;
     try { if (typeof window.calcStats === 'function') window.calcStats(); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   if (typeof window.saveGame === 'function') {
     var _origSaveTrain = window.saveGame;
-    window.saveGame = function () {
+    window.saveGame = function () {var __pi=__P.e(4588);try{
       if (!benched || !player) return _origSaveTrain.apply(this, arguments);
       var cur = player.allies; player.allies = benched;
       try { return _origSaveTrain.apply(this, arguments); } finally { player.allies = cur; }
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('saveGame = window.saveGame'); } catch (e) {}
   }
 
   // ---- DPS 量測：包住 tick ------------------------------------------------
   var _origTick = window.tick;
-  window.tick = function () {
+  window.tick = function () {var __pi=__P.e(4589);try{
     // 玩家沒按「離開」、改用遊戲自身回村/地圖選單離開木人場 → 自動收尾（避免 HUD 殘留;假怪 changeMap 已清）
     if (!inTrain() && hudShown()) deactivate();
     if (!inTrain() && player && player.afkTrainWorld) worldRestore();
@@ -199,7 +199,7 @@
     topUpMinions();
     srcTickCommit();
     if ((++hudTickAcc % 3) === 0) refreshHud();   // 節流：每 3 拍刷一次 HUD
-  };
+  }finally{__P.x(__pi)}};
 
   // ---- 🛡️ 隊員（傭兵／寵物／召喚物／城堡護衛）在木人場打不死 ---------------------------
   //   做法：**不把血量灌大**，而是在「會扣血、可能致死的那一步」進去之前，先把該隊員的 HP 補回
@@ -210,8 +210,8 @@
   //   之後上游再長出多少百分比血量、低血觸發的技能，都不會因為木人場而算錯。
   //   ⚠️ 補的是「自己的上限」還有另一個好處：寵物 HP 會被寫進共用桶(localStorage)、召喚物 HP 在
   //      玩家存檔裡，補到上限不管什麼時候被存到都無害。
-  function petMax(p) { return (typeof window.petMhpEff === 'function') ? window.petMhpEff(p) : (p.mhp || 1); }
-  function petMmp(p) { return (p.mmp || 0) + (((typeof window.petDerive === 'function' && window.petDerive(p)) || {}).mmpBonus || 0); }   // 含防具「精神」加成的有效 MP 上限（同 petsTick）
+  function petMax(p) {var __pi=__P.e(4590);try{ return (typeof window.petMhpEff === 'function') ? window.petMhpEff(p) : (p.mhp || 1); }finally{__P.x(__pi)}}
+  function petMmp(p) {var __pi=__P.e(4591);try{ return (p.mmp || 0) + (((typeof window.petDerive === 'function' && window.petDerive(p)) || {}).mmpBonus || 0); }finally{__P.x(__pi)}}   // 含防具「精神」加成的有效 MP 上限（同 petsTick）
   function ownMax(e) { return e.mhp || 0; }
   // [核心函式名, 隊員在第幾個參數, 血量欄位, 上限算法]——怪物打到隊員的所有入口（含 DoT 與反射壁）
   var HP_GUARDS = [
@@ -221,11 +221,11 @@
     ['processAllyStatusTick', 0, 'curHp', ownMax], ['reflectWallOnDamage', 3, 'curHp', ownMax],
     ['enemyAttackGuard', 1, 'hp', ownMax], ['applyMobMagicToGuard', 2, 'hp', ownMax]   // 🏰 城堡護衛自成一套入口，不在寵物／召喚那幾支裡
   ];
-  HP_GUARDS.forEach(function (g) {
+  HP_GUARDS.forEach(function (g) {var __pi=__P.e(4594);try{
     var name = g[0], at = g[1], hpKey = g[2], maxOf = g[3];
     var orig = window[name];
     if (typeof orig !== 'function') return;
-    window[name] = function () {
+    window[name] = function () {var __pi=__P.e(4593);try{
       var e = arguments[at], mx;
       if (!inTrain() || !e || typeof e !== 'object') return orig.apply(this, arguments);   // reflectWallOnDamage 打玩家時第 4 個參數是 null
       mx = maxOf(e);
@@ -236,7 +236,7 @@
       // 死亡訊息是「標成倒地之後才寫的那一行」（其餘傷害訊息都在標記之前）→ 用這個時序把它濾掉，
       // 不必去比對訊息內容（上游改字也不會失效）。
       var r, prevLog = window.logCombat;
-      if (typeof prevLog === 'function') window.logCombat = function () { if (e._downed) return; return prevLog.apply(this, arguments); };
+      if (typeof prevLog === 'function') window.logCombat = function () {var __pi=__P.e(4592);try{ if (e._downed) return; return prevLog.apply(this, arguments); }finally{__P.x(__pi)}};
       try { r = orig.apply(this, arguments); } finally { window.logCombat = prevLog; }
       if (e._downed) {
         e._downed = false; e._reviveCd = 0; e._diedAt = 0; e._animAct = null; e[hpKey] = mx;
@@ -245,28 +245,28 @@
         if (typeof window.renderSquadPanel === 'function') window.renderSquadPanel();
       }
       return r;
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   // 寵物的持續傷害(_petStatusTick)是直接扣血、不經上面那些入口 → 倒地判定的唯一出口 _petDown 再補一道
   if (typeof window._petDown === 'function') {
     var _origPetDown = window._petDown;
-    window._petDown = function (p) {
+    window._petDown = function (p) {var __pi=__P.e(4595);try{
       if (inTrain() && p) { p.hp = petMax(p); return; }
       return _origPetDown.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // 護衛同理：_guardDown 是牠唯一的倒地出口（上面兩支打完會呼叫它），擋在這裡連「倒下了，30 秒後歸隊」
   // 那行訊息都不會寫出去
   if (typeof window._guardDown === 'function') {
     var _origGuardDown = window._guardDown;
-    window._guardDown = function (s) {
+    window._guardDown = function (s) {var __pi=__P.e(4596);try{
       if (inTrain() && s) { s.hp = s.mhp || 1; return; }
       return _origGuardDown.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
-  function petsOut() { return (typeof window.petsOutList === 'function') ? (window.petsOutList() || []) : []; }
-  function eachSummon(fn) {
+  function petsOut() {var __pi=__P.e(4597);try{ return (typeof window.petsOutList === 'function') ? (window.petsOutList() || []) : []; }finally{__P.x(__pi)}}
+  function eachSummon(fn) {var __pi=__P.e(4598);try{
     var lists = [], i, j;
     if (typeof window.summonV2List === 'function') lists.push(window.summonV2List());          // 玩家的召喚術/造屍術/屬性精靈
     if (typeof window.necroSkeletonList === 'function') lists.push(window.necroSkeletonList()); // 死靈之書的骷髏
@@ -274,10 +274,10 @@
     for (i = 0; i < allies.length; i++) { if (allies[i] && allies[i].summon) lists.push([allies[i].summon]); }
     // 玩家迷魅(player.summon)不在此：核心設計上牠不進受害者池、本來就不會死
     for (i = 0; i < lists.length; i++) { var L = lists[i] || []; for (j = 0; j < L.length; j++) { if (L[j]) fn(L[j]); } }
-  }
+  }finally{__P.x(__pi)}}
   // 收拍把寵物／召喚物補回上限：一來帶著倒地狀態走進木人場的也會被扶起來，二來血不會停在低點
   // （低血會去喝隊長的治癒藥水、缺貨還會自動買藥花金幣——在測 DPS 的地方不該發生）。
-  function topUpMinions() {
+  function topUpMinions() {var __pi=__P.e(4600);try{
     var outs = petsOut(), i, p, mx;
     for (i = 0; i < outs.length; i++) {
       p = outs[i]; if (!p) continue;
@@ -286,10 +286,10 @@
       if (p.hp < mx) p.hp = mx;
       if (noMp && p.mp < petMmp(p)) p.mp = petMmp(p);   // 「MP 不消耗」勾了才補（同玩家/傭兵）
     }
-    eachSummon(function (s) {
+    eachSummon(function (s) {var __pi=__P.e(4599);try{
       if (s._downed) { s._downed = false; s._diedAt = 0; s._animAct = null; }
       if ((s.mhp || 0) > 0 && s.hp < s.mhp) s.hp = s.mhp;
-    });
+    }finally{__P.x(__pi)}});
     // 城堡護衛：帶著倒地狀態走進木人場的也扶起來（_reviveAt 是核心的 30 秒歸隊排程，一併清掉）
     var guards = (player && player.guardsV2) || [];
     for (i = 0; i < guards.length; i++) {
@@ -297,25 +297,25 @@
       if (g._downed) { g._downed = false; g._diedAt = 0; g._reviveAt = 0; g._animAct = null; }
       if ((g.mhp || 0) > 0 && g.hp < g.mhp) g.hp = g.mhp;
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 🦴 召喚骷髏（死靈之書）：木人場沒有擊殺，缺額時替核心補一次「擊殺事件」 --------
   //   刻意呼叫核心的 necroBookOnKill 而不是自己 push 一隻骷髏：條件（有沒有裝書、學了沒、自動施放
   //   開了沒）、階級、上限、數值全部留在核心那一份，作者改設計時木人場自動跟上。
-  function necroMax() { return (typeof NECRO_SKELETON_MAX !== 'undefined') ? NECRO_SKELETON_MAX : 6; }   // 頂層 const 不掛 window → 裸名讀
-  function necroLive() {
+  function necroMax() {var __pi=__P.e(4601);try{ return (typeof NECRO_SKELETON_MAX !== 'undefined') ? NECRO_SKELETON_MAX : 6; }finally{__P.x(__pi)}}   // 頂層 const 不掛 window → 裸名讀
+  function necroLive() {var __pi=__P.e(4603);try{
     if (typeof window.necroSkeletonList !== 'function') return null;
-    return window.necroSkeletonList().filter(function (s) { return s && !s._downed && (s.hp || 0) > 0; });
-  }
+    return window.necroSkeletonList().filter(function (s) {var __pi=__P.e(4602);try{ return s && !s._downed && (s.hp || 0) > 0; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 玩家或任一傭兵現在能不能靠死靈之書喚起骷髏（＝necroBookOnKill 會不會有動作）
-  function necroReady() {
+  function necroReady() {var __pi=__P.e(4604);try{
     if (typeof window.necroBookPassiveEnabled !== 'function' || typeof player === 'undefined' || !player) return false;
     if (window.necroBookPassiveEnabled(player)) return true;
     var allies = player.allies || [], i;
     for (i = 0; i < allies.length; i++) { if (allies[i] && window.necroBookPassiveEnabled(allies[i])) return true; }
     return false;
-  }
-  function keepSkeletons() {
+  }finally{__P.x(__pi)}}
+  function keepSkeletons() {var __pi=__P.e(4605);try{
     if (typeof window.necroBookOnKill !== 'function') return;
     var live = necroLive();
     if (!live || live.length >= necroMax()) return;
@@ -324,9 +324,9 @@
     for (i = 0; i < mobs.length; i++) { if (mobs[i] && mobs[i]._train && mobs[i].race !== '建築') { m = mobs[i]; break; } }
     if (!m) return;   // 五格全選建築類：核心本來就不會因為打建築而喚起骷髏，這裡照樣不給
     window.necroBookOnKill(m);
-  }
+  }finally{__P.x(__pi)}}
   // 收回「木人場召出來的」骷髏（進場前就跟著的留著）。離場與中途取消勾選都走這裡。
-  function dismissExtraSkeletons() {
+  function dismissExtraSkeletons() {var __pi=__P.e(4606);try{
     // skeleBefore 是 null＝這不是一趟木人場（沒記到進場前的名單）→ 一隻都不能動：分不出誰是誰的時候
     // 全部清掉，會把玩家在野外辛苦召的骷髏一起收走。
     if (!skeleBefore || typeof window.necroSkeletonList !== 'function') return;
@@ -336,7 +336,7 @@
       if (!s || !skeleBefore[s.uid]) { list.splice(i, 1); removed++; }
     }
     if (removed && typeof window.renderSummonPanel === 'function') window.renderSummonPanel(true);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 📊 來源拆帳（玩家／每個傭兵／每種寵物·召喚物） ------------------------
   //   玩家與傭兵：核心 js/03 的 _dps 桶本來就逐傭兵分開記（原版「本圖效率統計」那張圖的資料源），
@@ -345,11 +345,11 @@
   //   各自包一個快照視窗）逐實體量，再依名字併成「每種」一列。
   //   兩邊的差額（走不到上面兩條的來源，如寵物的中毒出血 DoT、幻術立方）進「其他」列——
   //   寧可有一列說不清楚，也不要讓各列相加對不上總 DPS。
-  function coreDps() { return (typeof _dps !== 'undefined' && _dps) ? _dps : null; }
-  function grow(now, before) { var d = (now || 0) - (before || 0); return d > 0 ? d : 0; }   // 中途被玩家按「重置」→ 桶歸零，增量以 0 計
-  function resetSrc() { src = { cum: {}, window: [] }; srcSnap = null; entTick = null; }
+  function coreDps() {var __pi=__P.e(4607);try{ return (typeof _dps !== 'undefined' && _dps) ? _dps : null; }finally{__P.x(__pi)}}
+  function grow(now, before) {var __pi=__P.e(4608);try{ var d = (now || 0) - (before || 0); return d > 0 ? d : 0; }finally{__P.x(__pi)}}   // 中途被玩家按「重置」→ 桶歸零，增量以 0 計
+  function resetSrc() {var __pi=__P.e(4609);try{ src = { cum: {}, window: [] }; srcSnap = null; entTick = null; }finally{__P.x(__pi)}}
 
-  function srcTickBegin() {
+  function srcTickBegin() {var __pi=__P.e(4610);try{
     entTick = {}; petUids = {};
     var outs = petsOut(), i;
     for (i = 0; i < outs.length; i++) { if (outs[i] && outs[i].uid != null) petUids[outs[i].uid] = 1; }
@@ -357,12 +357,12 @@
     if (!c) { srcSnap = null; return; }
     var a = {}; for (var k in c.allies) a[k] = (c.allies[k] && c.allies[k].dmg) || 0;
     srcSnap = { player: c.player || 0, pet: c.pet || 0, summon: c.summon || 0, allies: a };
-  }
+  }finally{__P.x(__pi)}}
 
   // 寵物**逐隻**分開（最多 4 隻、各自等級與裝備不同 → 木人場就是拿來看「哪隻打比較痛」的），
   // 召喚物則依名字併成**每種**（同種可能六七隻，一隻一列會把清單灌爆又無從分辨）。
-  function petRowName(p) { return '夥伴·' + (p.name || p.form || '寵物') + ' Lv.' + (p.lv || 1); }
-  function creditEnt(ent, amt) {
+  function petRowName(p) {var __pi=__P.e(4611);try{ return '夥伴·' + (p.name || p.form || '寵物') + ' Lv.' + (p.lv || 1); }finally{__P.x(__pi)}}
+  function creditEnt(ent, amt) {var __pi=__P.e(4612);try{
     if (!entTick || !ent || !(amt > 0)) return;
     var key, row;
     if (ent.uid != null && petUids && petUids[ent.uid]) {
@@ -374,21 +374,21 @@
       row = entTick[key] || (entTick[key] = { name: '召喚·' + form, kind: 'summon', dmg: 0 });
     }
     row.dmg += amt;
-  }
+  }finally{__P.x(__pi)}}
 
-  function srcTickCommit() {
+  function srcTickCommit() {var __pi=__P.e(4615);try{
     if (!src) return;
     var row = {};
-    function seat(key, name, kind) {   // 佔一列（還沒有輸出也先列出來）
+    function seat(key, name, kind) {var __pi=__P.e(4613);try{   // 佔一列（還沒有輸出也先列出來）
       var r = src.cum[key] || (src.cum[key] = { name: name, kind: kind, dmg: 0 });
       r.name = name;   // 傭兵改名／換人、寵物升級時名字跟著更新
       return r;
-    }
-    function put(key, name, kind, amt) {
+    }finally{__P.x(__pi)}}
+    function put(key, name, kind, amt) {var __pi=__P.e(4614);try{
       if (!(amt > 0)) return;
       row[key] = (row[key] || 0) + amt;
       seat(key, name, kind).dmg += amt;
-    }
+    }finally{__P.x(__pi)}}
     var c = coreDps(), minion = 0, k, i;
     // 出戰的寵物一律先佔一列：沒打出傷害的那隻也要看得到（0 也是資訊），不能整列消失
     var outs = petsOut();
@@ -406,29 +406,29 @@
     put('other', '其他', 'other', minion - entSum);
     src.window.push(row);
     if (src.window.length > WINDOW_TICKS) src.window.shift();
-  }
+  }finally{__P.x(__pi)}}
 
   // 逐實體量：包住核心「各實體攻擊各包一個仇恨快照視窗」的 threatWrap（寵物/召喚術/造屍術/精靈/骷髏/城堡護衛都走它）
   if (typeof window.threatWrap === 'function') {
     var _origThreatWrap = window.threatWrap;
-    window.threatWrap = function (ent, fn) {
+    window.threatWrap = function (ent, fn) {var __pi=__P.e(4616);try{
       if (!inTrain() || !entTick || typeof window._dpsSnap !== 'function') return _origThreatWrap.apply(this, arguments);
       var snap = window._dpsSnap();
       var r = _origThreatWrap.apply(this, arguments);
       creditEnt(ent, window._dpsDealt(snap));
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 舊制單體召喚（玩家迷魅／傭兵的召喚物）走 summonTick，沒有 threatWrap → 自己包一個視窗
   if (typeof window.summonTick === 'function') {
     var _origSummonTick = window.summonTick;
-    window.summonTick = function (sm) {
+    window.summonTick = function (sm) {var __pi=__P.e(4617);try{
       if (!inTrain() || !entTick || typeof window._dpsSnap !== 'function') return _origSummonTick.apply(this, arguments);
       var snap = window._dpsSnap();
       var r = _origSummonTick.apply(this, arguments);
       creditEnt(sm, window._dpsDealt(snap));
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // ---- 🩹 別讓頭目的自我回血吃掉這拍的傷害：包住 processMobStatusTick ---------
   //   核心「頭目每 5 秒恢復最大 HP 的 0.5~2.5%」對訓練怪＝一次回幾百萬（血量是天文數字）→ 直接補滿，
@@ -438,7 +438,7 @@
   //   ⚠️ 只對木人場假怪、且只在 midDrain 存在（＝木人場的那一拍）時動作，一般地圖完全不經過。
   if (typeof window.processMobStatusTick === 'function') {
     var _origProcessMobStatusTick = window.processMobStatusTick;
-    window.processMobStatusTick = function (m) {
+    window.processMobStatusTick = function (m) {var __pi=__P.e(4618);try{
       var pre = (m && m._train) ? (Number(m.curHp) || 0) : 0;
       var r = _origProcessMobStatusTick.apply(this, arguments);
       if (midDrain && m && m._train && hpDrop) {   // 掉血模式：怪照常回血（畫面上看得到），但回的量從量測裡扣回來，DPS 不受影響
@@ -449,38 +449,38 @@
         if (d > 0) { midDrain[m.uid] = (midDrain[m.uid] || 0) + d; m.curHp = TRAIN_HP; }
       }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ---- 怪打不死：包住 killMob（順帶擋即死）；僅木人場假怪生效 ----------------
   var _origKillMob = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(4619);try{
     if (inTrain()) {
       var m = mapState.mobs[idx];
       if (m && m._train) { if (hpDrop && midDrain && (Number(m.curHp) || 0) < 1) midDrain[m.uid] = (midDrain[m.uid] || 0) + (1 - (Number(m.curHp) || 0)); m.curHp = hpDrop ? 1 : TRAIN_HP; m._dead = false; return; }   // 不結算獎勵、不移除；掉血模式鎖在 1 HP
     }
     return _origKillMob.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
 
   // ---- 11-02 02:56（玩家：木人場一進去怪就死掉）----------------------------------
   //   ① 受僱於別人的角色：核心每 2 秒把傭兵送回安全區，木人場也被當成野外 → 一進去就被送回村、木人消失。木人場沒有收益，傭兵也可以進來測。
   //   ② 遺物的即死（粉碎鎚、死亡草葉…）會一直打在永遠滿血的木人上，日誌刷「立即死亡」。木人不吃即死。
   if (typeof window.enforceMercenarySafeArea === 'function') {
     var _oEMS = window.enforceMercenarySafeArea;
-    window.enforceMercenarySafeArea = function () { if (inTrain()) return false; return _oEMS.apply(this, arguments); };
+    window.enforceMercenarySafeArea = function () {var __pi=__P.e(4620);try{ if (inTrain()) return false; return _oEMS.apply(this, arguments); }finally{__P.x(__pi)}};
   }
   if (typeof window.tryInstakill === 'function') {
     var _oIK = window.tryInstakill;
-    window.tryInstakill = function (m) { if (inTrain() && m && m._train) return false; return _oIK.apply(this, arguments); };
+    window.tryInstakill = function (m) {var __pi=__P.e(4621);try{ if (inTrain() && m && m._train) return false; return _oIK.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ---- 木人場不自動出怪：包住 spawnMob（我方怪直接造實例、不走它，故不受影響） ----
   if (typeof window.spawnMob === 'function') {
     var _origSpawnMob = window.spawnMob;
-    window.spawnMob = function () {
+    window.spawnMob = function () {var __pi=__P.e(4622);try{
       if (inTrain()) return;
       return _origSpawnMob.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ---- 木人場禁止瞬移：包住 doTeleport（清空 mapState.mobs＝連訓練假怪一起清掉）與瞬移卷軸的 useItem。
@@ -490,27 +490,27 @@
   //   認不得木人場這張外掛地圖，故在此擋掉：木人場本來就不需要換場。
   if (typeof window.doTeleport === 'function') {
     var _origDoTeleport = window.doTeleport;
-    window.doTeleport = function () {
+    window.doTeleport = function () {var __pi=__P.e(4623);try{
       if (inTrain()) return;
       return _origDoTeleport.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.useItem === 'function') {
     var _origUseItem = window.useItem;
-    window.useItem = function (uidv) {
+    window.useItem = function (uidv) {var __pi=__P.e(4624);try{
       if (inTrain() && player && player.inv) {
         var it = player.inv.find(function (i) { return i && i.uid === uidv; });
         if (it && it.id === 'scroll_teleport') return;   // 不消耗卷軸、不清場（自動與手動皆擋）
       }
       return _origUseItem.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // ---- 木人場禁止迷魅術：成功時原作直接把該怪從場上拿掉（mapState.mobs[idx]=null·js/07 mEff='charm'），
   //   不經 killMob → 繞過上面的「怪打不死」攔截，訓練怪會少一隻。迷魅術是手動技（type:'manual'），
   //   唯一入口是 manualCast；擋在這裡即可（不扣 MP、不變僕人）。
   if (typeof window.manualCast === 'function') {
     var _origManualCast = window.manualCast;
-    window.manualCast = function (skId) {
+    window.manualCast = function (skId) {var __pi=__P.e(4625);try{
       if (inTrain()) {
         var sk = (typeof DB !== 'undefined' && DB.skills) ? DB.skills[skId] : null;
         if (sk && sk.mEff === 'charm') {
@@ -519,13 +519,13 @@
         }
       }
       return _origManualCast.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ---- 玩家打不死：包住 killPlayer。**只看地圖 mapState.current === TRAIN_MAP**（不靠 active 旗標）：
   //   最穩——人在木人場就絕不會死(連被秒殺也是),旗標若殘留也不影響;正常地圖 id 永遠不是 afk_dummy → 攔截絕不洩到一般遊戲(在外面照常會死)。
   var _origKillPlayer = window.killPlayer;
-  window.killPlayer = function () {
+  window.killPlayer = function () {var __pi=__P.e(4626);try{
     if (typeof mapState !== 'undefined' && mapState && mapState.current === TRAIN_MAP) {
       player.dead = false;
       player.hp = player.mhp;
@@ -533,21 +533,21 @@
       return;
     }
     return _origKillPlayer.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
 
   // ---- 木人場固定背景：包住 applyAreaBackground（它在每次 UI 更新都會跑，會洗掉 inline 背景） ----
   //   TRAIN_BG 是 1920×580 條狀圖 → 比照作者 area-fit 地圖：backgroundSize:contain + 加 area-fit class，
   //   怪物才會用「現在版本」的尺寸(填滿戰鬥區、腳齊底)。少了 area-fit 會退回舊的固定 224px 尺寸。
   if (typeof window.applyAreaBackground === 'function') {
     var _origApplyBg = window.applyAreaBackground;
-    window.applyAreaBackground = function () {
+    window.applyAreaBackground = function () {var __pi=__P.e(4627);try{
       if (inTrain()) {
         var bv = document.getElementById('battle-view');
         if (bv) { bv.style.backgroundImage = 'url("' + TRAIN_BG + '")'; bv.style.backgroundSize = 'contain'; bv.classList.add('area-fit'); bv.classList.add('has-bg'); }   // area-fit→怪物用現在尺寸;boss 邊緣不裁的修正在 css/style.css(通用,非木人場特例)
         return;
       }
       return _origApplyBg.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ---- 離場還原用：進場前真實 mapState 的全鍵快照(backup.ms),exitTraining 用它把 mapState 換回去。
@@ -555,23 +555,23 @@
   //   (setMapSelectors(回村)+changeMap(true) 整個重置地圖與怪),離線收益則由 js/offline.js(核心)偵測 afk_dummy 直接不結算。
   //   (包 saveGame 是高風險做法,曾把存檔寫壞成 Lv.1 null,故改走「不擋存檔+讀檔回村+離線略過」這條更安全的路。) ----
   var SAFE_MS = { current: 'town_kent', mobs: [null, null, null, null, null], targetIdx: -1, spawnAt: [null, null, null, null, null], forceBoss: false, suppressSiegeBoss: false };
-  function swapAllKeys(target, src) {            // 用 src 的鍵完全覆蓋 target（含刪掉多出來的鍵）；離場還原用
+  function swapAllKeys(target, src) {var __pi=__P.e(4628);try{            // 用 src 的鍵完全覆蓋 target（含刪掉多出來的鍵）；離場還原用
     var k;
     for (k in target) { if (!(k in src)) delete target[k]; }
     for (k in src) target[k] = src[k];
-  }
+  }finally{__P.x(__pi)}}
 
   // 出生序：核心 getTarget() 是「_born 最小＝在場上最久」的怪自動鎖定，缺這個欄位的怪一隻都選不上
   //   （比較是嚴格 <、bestBorn 初值 Infinity → 全員 Infinity 時回 null）→ 玩家與傭兵整場不出手，
   //   只剩持續傷害型增益與召喚物在打。跟核心 spawnMob 共用同一個全域序號。
-  function nextBorn() {
+  function nextBorn() {var __pi=__P.e(4629);try{
     try { if (typeof _mobBornSeq !== 'undefined') return ++_mobBornSeq; } catch (e) { /* 核心沒這個全域→走下面的後備 */ }
     return ++bornFallback;
-  }
+  }finally{__P.x(__pi)}}
   var bornFallback = 0;
 
   // ---- 造訓練怪 -----------------------------------------------------------
-  function spawnTrainingMobs() {
+  function spawnTrainingMobs() {var __pi=__P.e(4630);try{
     mapState.mobs = [null, null, null, null, null];
     // 選怪格 #1~#5 直接對應「畫面左→右」第 1~5 個位置:畫面渲染序是 [0,3,1,4,2](五怪前後排,見 js renderMobs),
     // 故把第 i 格的怪擺進 mobs[RENDER_ORDER[i]]。這樣 #2 不會跑到正中、選格編號=畫面位置、不跳來跳去。
@@ -592,7 +592,7 @@
     applyWorldMode();
     mapState.targetIdx = -1;   // 不自己指定:設 -1 讓遊戲 getTarget() 自動瞄(挑 _born 最小的→選怪格 #1,同一般地圖挑最早出生的那隻)
     if (typeof window.renderMobs === 'function') window.renderMobs();
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 世界模式（席琳／瘋狂席琳）強度：重用原作 applySherineBuff ----------------
   //   原作函式讀 player.sherineWorld / player.sherineMad 旗標 → 呼叫前暫時設成所選模式、
@@ -601,23 +601,23 @@
   // 夢域鏡／次元裂縫（Ping 11-18 16:48）：在木人場裡暫時把角色的世界換成所選的（怪物出生的強化、你這邊的面板與傷害懲罰都照真的算），
   //   離開木人場（或重新整理後第一個不在木人場的時刻）換回原本的世界。地圖侵蝕、光蝕、王的斬殺線在木人場不算（afk-dimrift 看 __afkTrainIn）。
   //   原本的世界存在 player.afkTrainWorld（存檔中途也帶著，之後一定換得回來）。
-  function worldSet() {
+  function worldSet() {var __pi=__P.e(4631);try{
     if (!player || (worldMode !== 'dream' && worldMode !== 'dim')) return;
     if (!player.afkTrainWorld) player.afkTrainWorld = { sw: !!player.sherineWorld, sm: !!player.sherineMad, sd: !!player.sherineDream, dim: !!(player.afkDimRift && player.afkDimRift.on), hadDim: !!player.afkDimRift };
     player.sherineWorld = true; player.sherineMad = true; player.sherineDream = true;
     if (worldMode === 'dim') { if (!player.afkDimRift || typeof player.afkDimRift !== 'object') player.afkDimRift = { on: false }; player.afkDimRift.on = true; }
     else if (player.afkDimRift) player.afkDimRift.on = false;
     try { if (typeof window.calcStats === 'function') window.calcStats(); } catch (e) { /* ignore */ }
-  }
-  function worldRestore() {
+  }finally{__P.x(__pi)}}
+  function worldRestore() {var __pi=__P.e(4632);try{
     var o = player && player.afkTrainWorld; if (!o) return;
     delete player.afkTrainWorld;
     player.sherineWorld = o.sw; player.sherineMad = o.sm; player.sherineDream = o.sd;
     if (player.afkDimRift) { if (o.hadDim) player.afkDimRift.on = o.dim; else player.afkDimRift = { on: false }; }
     try { if (typeof window.calcStats === 'function') window.calcStats(); } catch (e) { /* ignore */ }
-  }
+  }finally{__P.x(__pi)}}
   window.__afkTrainIn = function () { return inTrain(); };
-  function applyWorldMode() {
+  function applyWorldMode() {var __pi=__P.e(4633);try{
     if (worldMode === 'normal') return;
     if (worldMode === 'dream' || worldMode === 'dim') {
       if (typeof window.applySherineBuff !== 'function') return;
@@ -646,10 +646,10 @@
     } finally {
       player.sherineWorld = sw; player.sherineMad = sm;
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 進入木人場 ---------------------------------------------------------
-  function enterTraining() {
+  function enterTraining() {var __pi=__P.e(4635);try{
     try { brkHook(); } catch (e) { /* ignore */ }
     if (!player || !player.cls) { alert('請先載入角色，再進木人場。'); return; }
     // 防重入：人已在木人場地圖上 → 只重擺怪+DPS歸零，絕不重抓 backup（避免把木人場狀態記成「進場前」）
@@ -659,7 +659,7 @@
     backup = { ms: msSnap };
     skeleBefore = {};   // 進場前就跟著的骷髏：離場時要留下來（在這裡記，才分得出哪幾隻是木人場召的）
     if (typeof window.necroSkeletonList === 'function') {
-      window.necroSkeletonList().forEach(function (s) { if (s && s.uid != null) skeleBefore[s.uid] = 1; });
+      window.necroSkeletonList().forEach(function (s) {var __pi=__P.e(4634);try{ if (s && s.uid != null) skeleBefore[s.uid] = 1; }finally{__P.x(__pi)}});
     }
     if (player.dead) { player.dead = false; player.hp = player.mhp; }
     mapState.current = TRAIN_MAP;   // ← 設了這個 inTrain() 就成立(零旗標)
@@ -678,9 +678,9 @@
     closePicker();
     openHud();
     refreshHud();
-  }
+  }finally{__P.x(__pi)}}
 
-  function exitTraining() {
+  function exitTraining() {var __pi=__P.e(4636);try{
     if (!inTrain()) return;
     // 先把 mapState 還原成進場前真實狀態 → current 不再是 afk_dummy（之後任何時點存檔都安全）
     swapAllKeys(mapState, (backup && backup.ms) ? backup.ms : SAFE_MS);
@@ -698,29 +698,29 @@
     }
     if (typeof window.calcStats === 'function') window.calcStats();
     if (typeof window.updateUI === 'function') window.updateUI();
-  }
+  }finally{__P.x(__pi)}}
 
-  function recalc() {
+  function recalc() {var __pi=__P.e(4637);try{
     if (!inTrain()) return;
     if (typeof window.calcStats === 'function') window.calcStats();
     refillTeam();
     spawnTrainingMobs();
     resetDps();
     refreshHud();
-  }
+  }finally{__P.x(__pi)}}
 
   // 開新一輪測試前把全隊 HP/MP 補滿＝等同「回城補滿再進來」，但不用真的跑一趟。
   // 這不會扭曲數字：測的仍是「滿藍起跑、之後真實消耗」那條曲線，只是省掉來回。
-  function refillTeam() {
+  function refillTeam() {var __pi=__P.e(4638);try{
     var i;
     if (player) { player.hp = player.mhp; if (player.mp < player.mmp) player.mp = player.mmp; }
     var allies = (player && player.allies) || [];
     for (i = 0; i < allies.length; i++) { var a = allies[i]; if (!a) continue; a.curHp = a.mhp; if (a.mp < a.mmp) a.mp = a.mmp; }
     var outs = petsOut();
     for (i = 0; i < outs.length; i++) { var p = outs[i]; if (!p) continue; p.hp = petMax(p); if (p.mp < petMmp(p)) p.mp = petMmp(p); }
-  }
+  }finally{__P.x(__pi)}}
 
-  function resetDps() { dps = { startTick: (typeof state !== 'undefined' ? state.ticks : 0), perUid: {}, window: [] }; resetSrc(); brkReset(); }
+  function resetDps() {var __pi=__P.e(4639);try{ dps = { startTick: (typeof state !== 'undefined' ? state.ticks : 0), perUid: {}, window: [] }; resetSrc(); brkReset(); }finally{__P.x(__pi)}}
 
   // ---- 📋 傷害細項（Ping 11-18 14:34）：每一下扣在木人身上的血，照「誰、用什麼打的」分開算 ----------------
   //   作法：訓練怪的 curHp 換成存取器，血量每少一次就記一筆；「用什麼打的」由外層正在跑的函式決定
@@ -729,19 +729,19 @@
   //   各列相加＝木人實際掉的血（跟上面的總 DPS 同一個口徑）。
   var brk = null, CTX = [], brkExt = false;   // brkExt：木人場以外借用細項（女神單人練習，afk-finalboss）
   var brkField = false, brkFieldT0 = 0;   // 11-18 Ping：統計頁 DPS 統計點開 ▸ 時，在一般地圖也記細項（全部收起就停）
-  function brkOn() { return inTrain() || brkExt || brkField; }
+  function brkOn() {var __pi=__P.e(4640);try{ return inTrain() || brkExt || brkField; }finally{__P.x(__pi)}}
   function brkReset() { brk = { rows: {}, recent: [] }; }
-  function whoOf(e) {
+  function whoOf(e) {var __pi=__P.e(4641);try{
     if (!e || e === player) return '你';
     return String(e._allyName || e.n || e.name || e.nick || '傭兵');   // 11-18：跟統計頁 DPS 統計同一個名字
-  }
-  function petLabel(pet) { var n = ''; try { n = typeof petDisplayName === 'function' ? petDisplayName(pet) : (pet && (pet.name || pet.n)) || ''; } catch (e) { n = ''; } return '寵物' + (n ? '：' + String(n).replace(/<[^>]+>/g, '') : ''); }
-  function brkAdd(who, what, d, n) {
+  }finally{__P.x(__pi)}}
+  function petLabel(pet) {var __pi=__P.e(4642);try{ var n = ''; try { n = typeof petDisplayName === 'function' ? petDisplayName(pet) : (pet && (pet.name || pet.n)) || ''; } catch (e) { n = ''; } return '寵物' + (n ? '：' + String(n).replace(/<[^>]+>/g, '') : ''); }finally{__P.x(__pi)}}
+  function brkAdd(who, what, d, n) {var __pi=__P.e(4643);try{
     var k = who + '\u0001' + what, r = brk.rows[k] || (brk.rows[k] = { who: who, what: what, dmg: 0, hits: 0 });
     r.dmg += d; r.hits += (n == null ? 1 : n);
     return r;
-  }
-  function brkHit(d) {
+  }finally{__P.x(__pi)}}
+  function brkHit(d) {var __pi=__P.e(4644);try{
     if (!brk || !(d > 0) || !brkOn()) return;
     var c = null;
     for (var i = CTX.length - 1; i >= 0; i--) { if (CTX[i].sticky) { c = CTX[i]; break; } }
@@ -750,34 +750,34 @@
     if (window.__afkChasing && c && c.who === '你' && c.what === '普通攻擊') what = '追擊';   // 巔峰／天賦的追擊＝再跑一次普通攻擊（afk-paragon2 設 __afkChasing）
     brkAdd(who, what, d);
     if (c && c.generic) brk.recent.push({ who: who, what: what, d: d });
-  }
-  function hookHp(m) {
+  }finally{__P.x(__pi)}}
+  function hookHp(m) {var __pi=__P.e(4646);try{
     if (!m || m.__brkHp) return;
     var v = m.curHp;
     try {
       Object.defineProperty(m, 'curHp', { configurable: true, enumerable: true,
         get: function () { return v; },
-        set: function (x) { var o = Number(v), n = Number(x); if (o > n && isFinite(o) && isFinite(n)) { m.__brkDec += o - n; brkHit(o - n); } v = x; } });
+        set: function (x) {var __pi=__P.e(4645);try{ var o = Number(v), n = Number(x); if (o > n && isFinite(o) && isFinite(n)) { m.__brkDec += o - n; brkHit(o - n); } v = x; }finally{__P.x(__pi)}} });
       Object.defineProperty(m, '__brkHp', { value: true, enumerable: false });
       Object.defineProperty(m, '__brkDec', { value: 0, writable: true, enumerable: false });
     } catch (e) { /* ignore */ }
-  }
+  }finally{__P.x(__pi)}}
   // 包住打人的函式：進去時記「誰、用什麼」，出來時拿掉
-  function ctxWrap(name, fn) {
+  function ctxWrap(name, fn) {var __pi=__P.e(4648);try{
     var o = window[name]; if (typeof o !== 'function' || o.__brk) return;
-    var f = function () {
+    var f = function () {var __pi=__P.e(4647);try{
       if (!brkOn() || !brk) return o.apply(this, arguments);
       var c = fn.apply(null, arguments); if (!c) return o.apply(this, arguments);
       CTX.push(c);
       try { return o.apply(this, arguments); } finally { CTX.pop(); }
-    };
+    }finally{__P.x(__pi)}};
     f.__brk = true; window[name] = f;
     try { (0, eval)(name + ' = window.' + name); } catch (e) { /* ignore */ }
-  }
-  function skN(id) { var sk = id && typeof id === 'object' ? id : (DB.skills && DB.skills[id]); return (sk && sk.n) || String(id || '技能'); }
-  function P_(what, extra) { return function () { var c = { who: '你', what: typeof what === 'function' ? what.apply(null, arguments) : what }; if (extra) for (var k in extra) c[k] = extra[k]; return c; }; }
-  function A_(what, extra) { return function (a) { var args = arguments, c = { who: whoOf(a), what: typeof what === 'function' ? what.apply(null, args) : what }; if (extra) for (var k in extra) c[k] = extra[k]; return c; }; }
-  function brkHook() {
+  }finally{__P.x(__pi)}}
+  function skN(id) {var __pi=__P.e(4649);try{ var sk = id && typeof id === 'object' ? id : (DB.skills && DB.skills[id]); return (sk && sk.n) || String(id || '技能'); }finally{__P.x(__pi)}}
+  function P_(what, extra) {var __pi=__P.e(4651);try{ return function () {var __pi=__P.e(4650);try{ var c = { who: '你', what: typeof what === 'function' ? what.apply(null, arguments) : what }; if (extra) for (var k in extra) c[k] = extra[k]; return c; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}}
+  function A_(what, extra) {var __pi=__P.e(4653);try{ return function (a) {var __pi=__P.e(4652);try{ var args = arguments, c = { who: whoOf(a), what: typeof what === 'function' ? what.apply(null, args) : what }; if (extra) for (var k in extra) c[k] = extra[k]; return c; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}}
+  function brkHook() {var __pi=__P.e(4669);try{
     // 玩家
     ctxWrap('playerAttack', P_('普通攻擊', { generic: true }));
     ctxWrap('dualWieldOffhandAttack', P_('副手攻擊', { generic: true }));
@@ -785,7 +785,7 @@
     ctxWrap('castSkillInner', P_(function (id) { return '技能：' + skN(id); }));
     ctxWrap('wandLightArrowProc', P_('共鳴（光箭）'));
     ctxWrap('procMoonburst', P_('月光爆裂'));
-    ctxWrap('stormBuffTick', function (sk, free) { return { who: '你', what: free ? '套裝：魔女冰雪暴' : '持續傷害：' + skN(sk) }; });   // 11-20 Ping：魔女 5/5 的冰雪暴原本混在「共鳴（光箭）」裡
+    ctxWrap('stormBuffTick', function (sk, free) {var __pi=__P.e(4654);try{ return { who: '你', what: free ? '套裝：魔女冰雪暴' : '持續傷害：' + skN(sk) }; }finally{__P.x(__pi)}});   // 11-20 Ping：魔女 5/5 的冰雪暴原本混在「共鳴（光箭）」裡
     ctxWrap('procMagicStrike', P_('魔擊'));
     ctxWrap('rapidfireProc', P_('連射'));
     ctxWrap('procCounter', P_('反擊'));
@@ -807,7 +807,7 @@
     ctxWrap('relicCharmOnHit', P_('遺物特效'));
     ctxWrap('relicFlywingDouble', P_('遺物特效（飛翼連擊）'));
     ctxWrap('illuSummonTick', A_('幻術召喚'));   // 11-18：幻覺召喚物算在主人頭上（傭兵幻術士的召喚原本被記成「你」）
-    ctxWrap('__afkAttr5', P_(function (t, inst, w, proc) { var N = { fire: '爆炎流星雨', water: '寒冬冰雪暴', wind: '靈魂風暴', earth: '陷陣岩崩' }; return '5 星屬性大招：' + (N[proc && proc.ele] || '大招'); }, { sticky: true }));
+    ctxWrap('__afkAttr5', P_(function (t, inst, w, proc) {var __pi=__P.e(4655);try{ var N = { fire: '爆炎流星雨', water: '寒冬冰雪暴', wind: '靈魂風暴', earth: '陷陣岩崩' }; return '5 星屬性大招：' + (N[proc && proc.ele] || '大招'); }finally{__P.x(__pi)}}, { sticky: true }));
     // 傭兵
     ctxWrap('allyAttackOnce', A_('普通攻擊', { generic: true }));
     ctxWrap('allyComboAttack', A_('連擊', { generic: true }));
@@ -819,7 +819,7 @@
     ctxWrap('allyCastSlaughter', A_('技能：屠殺'));
     ctxWrap('allyCastMpDmg', A_('技能（MP 傷害）'));
     ctxWrap('allyProcLightArrow', A_('共鳴（光箭）'));
-    ctxWrap('allyStormTick', A_(function (a, sk, free) { return free ? '套裝：魔女冰雪暴' : '持續傷害：' + skN(sk); }));
+    ctxWrap('allyStormTick', A_(function (a, sk, free) {var __pi=__P.e(4656);try{ return free ? '套裝：魔女冰雪暴' : '持續傷害：' + skN(sk); }finally{__P.x(__pi)}}));
     ctxWrap('allyProcMoonburst', A_('月光爆裂'));
     ctxWrap('_allyMagicStrikeHit', A_('魔擊'));
     ctxWrap('allyRapidfire', A_('連射'));
@@ -832,20 +832,20 @@
     ctxWrap('allyProcWeaponSpell', A_('武器特效魔法'));
     ctxWrap('allyLaiaWandHitProc', A_('武器特效（萊婭魔杖）'));
     ctxWrap('allyAttrMagicProc', A_('屬性附加魔法'));
-    ctxWrap('allyProcFreeMagicSkill', A_(function (a, t, id) { return '觸發魔法：' + skN(typeof t === 'string' ? t : id); }));
+    ctxWrap('allyProcFreeMagicSkill', A_(function (a, t, id) {var __pi=__P.e(4657);try{ return '觸發魔法：' + skN(typeof t === 'string' ? t : id); }finally{__P.x(__pi)}}));
     ctxWrap('allyCubeTick', A_('立方'));
     ctxWrap('allyStormTick', A_('暴風'));
     // 寵物、召喚物、持續傷害
-    var petN = function (pet) { var n = ''; try { n = typeof petDisplayName === 'function' ? petDisplayName(pet) : (pet && (pet.name || pet.n)) || ''; } catch (e) { n = ''; } return '寵物' + (n ? '：' + String(n).replace(/<[^>]+>/g, '') : ''); };
-    ctxWrap('petAttackOnce', function (pet) { return { who: petN(pet), what: '寵物攻擊', generic: true }; });
-    ctxWrap('petCastSkill', function (pet) { return { who: petN(pet), what: '寵物技能' }; });
-    ['summonAttack', 'summonV2AttackOnce', 'spiritAttackOnce', 'necroSkeletonTick'].forEach(function (n) { ctxWrap(n, function (sm) { return { who: '召喚物' + (sm && sm.n ? '：' + sm.n : ''), what: '召喚物攻擊', generic: true }; }); });
-    ctxWrap('processMobStatusTick', function () { return { who: '全隊', what: '持續傷害（毒、灼燒、流血、DoT）' }; });
+    var petN = function (pet) {var __pi=__P.e(4658);try{ var n = ''; try { n = typeof petDisplayName === 'function' ? petDisplayName(pet) : (pet && (pet.name || pet.n)) || ''; } catch (e) { n = ''; } return '寵物' + (n ? '：' + String(n).replace(/<[^>]+>/g, '') : ''); }finally{__P.x(__pi)}};
+    ctxWrap('petAttackOnce', function (pet) {var __pi=__P.e(4659);try{ return { who: petN(pet), what: '寵物攻擊', generic: true }; }finally{__P.x(__pi)}});
+    ctxWrap('petCastSkill', function (pet) {var __pi=__P.e(4660);try{ return { who: petN(pet), what: '寵物技能' }; }finally{__P.x(__pi)}});
+    ['summonAttack', 'summonV2AttackOnce', 'spiritAttackOnce', 'necroSkeletonTick'].forEach(function (n) {var __pi=__P.e(4662);try{ ctxWrap(n, function (sm) {var __pi=__P.e(4661);try{ return { who: '召喚物' + (sm && sm.n ? '：' + sm.n : ''), what: '召喚物攻擊', generic: true }; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+    ctxWrap('processMobStatusTick', function () {var __pi=__P.e(4663);try{ return { who: '全隊', what: '持續傷害（毒、灼燒、流血、DoT）' }; }finally{__P.x(__pi)}});
     // 外掛的追加傷害（標籤卡、遺物事件等走 __afkProc.hitMob）
     var X = window.__afkProc;
     if (X && typeof X.hitMob === 'function' && !X.hitMob.__brk) {
       var oh = X.hitMob;
-      X.hitMob = function () { if (!brkOn() || !brk) return oh.apply(this, arguments); var top = CTX[CTX.length - 1]; CTX.push({ who: top ? top.who : '你', what: '裝備追加傷害' + (top ? '（' + top.what + '）' : '') }); try { return oh.apply(this, arguments); } finally { CTX.pop(); } };
+      X.hitMob = function () {var __pi=__P.e(4664);try{ if (!brkOn() || !brk) return oh.apply(this, arguments); var top = CTX[CTX.length - 1]; CTX.push({ who: top ? top.who : '你', what: '裝備追加傷害' + (top ? '（' + top.what + '）' : '') }); try { return oh.apply(this, arguments); } finally { CTX.pop(); } }finally{__P.x(__pi)}};
       X.hitMob.__brk = true;
     }
     // 遺物武器橋接（遺物特效）
@@ -853,16 +853,16 @@
     if (B && !B.__brk) {
       B.__brk = true;
       var BN = { allySpellHit: '武器特效魔法', boneBurst: '遺物特效：骨爆', pierceHit: '遺物特效：穿透', magicBurst: '魔爆', dualSpell: '遺物特效：雙重施法', nativeSpellHit: '武器特效魔法' };
-      Object.keys(BN).forEach(function (k) {
+      Object.keys(BN).forEach(function (k) {var __pi=__P.e(4666);try{
         if (typeof B[k] !== 'function') return;
         var o = B[k];
-        B[k] = function () { if (!brkOn() || !brk) return o.apply(this, arguments); var top = CTX[CTX.length - 1]; CTX.push({ who: top ? top.who : '你', what: BN[k] }); try { return o.apply(this, arguments); } finally { CTX.pop(); } };
-      });
+        B[k] = function () {var __pi=__P.e(4665);try{ if (!brkOn() || !brk) return o.apply(this, arguments); var top = CTX[CTX.length - 1]; CTX.push({ who: top ? top.who : '你', what: BN[k] }); try { return o.apply(this, arguments); } finally { CTX.pop(); } }finally{__P.x(__pi)}};
+      }finally{__P.x(__pi)}});
     }
     // 戰鬥訊息：普通攻擊裡夾帶的武器特效，用【名稱】＋數字對回去
     var oL = window.logCombat;
     if (typeof oL === 'function' && !oL.__brk) {
-      var fL = function (h) {
+      var fL = function (h) {var __pi=__P.e(4668);try{
         try {
           if (brkOn() && brk && brk.recent.length) {
             var txt = String(h).replace(/<[^>]+>/g, '');
@@ -870,95 +870,95 @@
             if (lab) {
               lab = lab.replace(/^協力·[^·]*·?/, '');
               var nums = (txt.match(/\d[\d,]*/g) || []).map(function (x) { return Number(x.replace(/,/g, '')); });
-              if (lab && nums.length) brk.recent.forEach(function (ev) {
+              if (lab && nums.length) brk.recent.forEach(function (ev) {var __pi=__P.e(4667);try{
                 if (ev.moved || lab === ev.who) return;
                 if (nums.some(function (n) { return Math.abs(n - ev.d) <= 1; })) {
                   var r = brk.rows[ev.who + '\u0001' + ev.what]; if (r) { r.dmg -= ev.d; r.hits--; }
                   brkAdd(ev.who, ev.what + '・' + lab, ev.d); ev.moved = true;
                 }
-              });
+              }finally{__P.x(__pi)}});
             }
             brk.recent = [];
           }
         } catch (e) { /* ignore */ }
         return oL.apply(this, arguments);
-      };
+      }finally{__P.x(__pi)}};
       fL.__brk = true; window.logCombat = fL;
       try { (0, eval)('logCombat = window.logCombat'); } catch (e) { /* ignore */ }
     }
-  }
-  function brkTick() {
+  }finally{__P.x(__pi)}}
+  function brkTick() {var __pi=__P.e(4670);try{
     if (!brk) return;
     brk.recent = [];
     var mobs = mapState.mobs || [];
     for (var i = 0; i < mobs.length; i++) if (mobs[i] && (mobs[i]._train || (brkExt && mobs[i]._afkBrk) || (brkField && !mobs[i]._dead && !(mobs[i].curHp <= 0)))) hookHp(mobs[i]);
-  }
-  function brkRowsHtml(elapsedSec) {
+  }finally{__P.x(__pi)}}
+  function brkRowsHtml(elapsedSec) {var __pi=__P.e(4674);try{
     if (!brk) return '<div class="m-train-empty">尚無輸出</div>';
     var tot = 0, by = {}, k, r;
     for (k in brk.rows) { r = brk.rows[k]; if (!(r.dmg > 0)) continue; tot += r.dmg; (by[r.who] = by[r.who] || { dmg: 0, list: [] }); by[r.who].dmg += r.dmg; by[r.who].list.push(r); }
     if (!(tot > 0)) return '<div class="m-train-empty">尚無輸出</div>';
-    var whos = Object.keys(by).sort(function (a, b) { return (a === '你' ? -1 : b === '你' ? 1 : 0) || by[b].dmg - by[a].dmg; });
+    var whos = Object.keys(by).sort(function (a, b) {var __pi=__P.e(4671);try{ return (a === '你' ? -1 : b === '你' ? 1 : 0) || by[b].dmg - by[a].dmg; }finally{__P.x(__pi)}});
     var html = '';
-    whos.forEach(function (w) {
+    whos.forEach(function (w) {var __pi=__P.e(4673);try{
       var g = by[w];
       html += '<div class="m-train-brk-who"><span>' + esc(w) + '</span><span>' + fmt(elapsedSec > 0 ? g.dmg / elapsedSec : 0) + ' /秒・' + (g.dmg / tot * 100).toFixed(1) + '%</span></div>';
-      g.list.sort(function (a, b) { return b.dmg - a.dmg; }).forEach(function (x) {
+      g.list.sort(function (a, b) { return b.dmg - a.dmg; }).forEach(function (x) {var __pi=__P.e(4672);try{
         var pc = x.dmg / tot * 100;
         html += '<div class="m-train-brk-row" title="' + esc(x.what) + '：共 ' + fmt(x.dmg) + '、' + x.hits + ' 下，平均每下 ' + fmt(x.hits ? x.dmg / x.hits : 0) + '">'
           + '<span class="m-train-brk-n">' + esc(x.what) + '</span>'
           + '<span class="m-train-brk-v">' + fmt(elapsedSec > 0 ? x.dmg / elapsedSec : 0) + '<small>' + pc.toFixed(1) + '%</small></span>'
           + '<span class="m-train-brk-t"><i style="width:' + Math.max(1, Math.round(pc)) + '%"></i></span></div>';
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     return html + '<div class="m-train-brk-note">各列相加＝木人實際掉的血（平均每秒）。滑過看總量、下數、平均每下。</div>' + (inTrain() ? sealHtml(elapsedSec, tot) : '');   // 封印只在木人場細項顯示（Ping 11-18 17:16）
-  }
+  }finally{__P.x(__pi)}}
   // 異常道具封印（merged/anticheat.js）：每一下被打掉的部分記在這裡，細項最下面另外列「少掉的傷害」（Ping 11-18 15:38）
-  window.__afkSealTap = function (a, lost, t) {
+  window.__afkSealTap = function (a, lost, t) {var __pi=__P.e(4675);try{
     if (!brk || !(lost > 0) || !t || !(t._train || t._afkBrk) || !brkOn()) return;
     var c = null, i; for (i = CTX.length - 1; i >= 0; i--) { if (CTX[i].sticky) { c = CTX[i]; break; } } if (!c) c = CTX[CTX.length - 1] || null;
     var w = (a && !a.cls && a.eq) ? petLabel(a) : (c ? c.who : whoOf(a));   // 跟上面細項同一個「誰」（寵物、召喚物打的算牠們）
     brk.seal = brk.seal || {}; brk.seal[w] = (brk.seal[w] || 0) + lost;
-  };
-  function sealHtml(elapsedSec, tot) {
+  }finally{__P.x(__pi)}};
+  function sealHtml(elapsedSec, tot) {var __pi=__P.e(4681);try{
     var infos = [], SI = window.__afkAcSealInfo;
     if (typeof SI === 'function') try {
-      var add = function (e, nm, pet) { var v = SI(e); if (v) infos.push(nm + '身上 ' + v.n + ' 件封印中的道具：造成傷害 −' + Math.round(v.out * 100) + '%' + (pet ? '' : '、受到傷害 +' + Math.round(v.inn * 100) + '%')); };
+      var add = function (e, nm, pet) {var __pi=__P.e(4676);try{ var v = SI(e); if (v) infos.push(nm + '身上 ' + v.n + ' 件封印中的道具：造成傷害 −' + Math.round(v.out * 100) + '%' + (pet ? '' : '、受到傷害 +' + Math.round(v.inn * 100) + '%')); }finally{__P.x(__pi)}};
       add(player, '你');
       (player.allies || []).forEach(function (a) { if (a) add(a, whoOf(a)); });
-      (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) { if (pt) add(pt, petLabel(pt), true); });
+      (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) {var __pi=__P.e(4677);try{ if (pt) add(pt, petLabel(pt), true); }finally{__P.x(__pi)}});
     } catch (e) { /* ignore */ }
     var S = (brk && brk.seal) || {}, ws = Object.keys(S).filter(function (w) { return S[w] > 0; });
     if (!infos.length && !ws.length) return '<div class="m-train-brk-seal ok">異常道具封印：無（輸出沒有被打折）</div>';
     var h = '<div class="m-train-brk-who seal"><span>⚠ 異常道具封印少掉的傷害</span><span></span></div>';
-    infos.forEach(function (t) { h += '<div class="m-train-brk-seal">' + esc(t) + '</div>'; });
-    ws.sort(function (a, b) { return (a === '你' ? -1 : b === '你' ? 1 : 0) || S[b] - S[a]; }).forEach(function (w) {
+    infos.forEach(function (t) {var __pi=__P.e(4678);try{ h += '<div class="m-train-brk-seal">' + esc(t) + '</div>'; }finally{__P.x(__pi)}});
+    ws.sort(function (a, b) {var __pi=__P.e(4679);try{ return (a === '你' ? -1 : b === '你' ? 1 : 0) || S[b] - S[a]; }finally{__P.x(__pi)}}).forEach(function (w) {var __pi=__P.e(4680);try{
       h += '<div class="m-train-brk-row seal" title="' + esc(w) + ' 被封印打掉的傷害：共 ' + fmt(S[w]) + '">'
         + '<span class="m-train-brk-n">' + esc(w) + '（少掉）</span>'
         + '<span class="m-train-brk-v">−' + fmt(elapsedSec > 0 ? S[w] / elapsedSec : 0) + '<small>' + (tot > 0 ? (S[w] / tot * 100).toFixed(1) : '0') + '%</small></span>'
         + '<span class="m-train-brk-t"><i style="width:' + Math.max(1, Math.min(100, Math.round(tot > 0 ? S[w] / tot * 100 : 0))) + '%"></i></span></div>';
-    });
+    }finally{__P.x(__pi)}});
     return h + '<div class="m-train-brk-note">「少掉」不算在上面的合計裡；百分比是跟木人實際掉的血相比。</div>';
-  }
+  }finally{__P.x(__pi)}}
   window.__afkTrainBreakdown = function () { return brk; };
   // 統計頁 DPS 統計的細項（afk-dpsdetail）：一般地圖借用同一套記錄。木人場、女神練習進行中時不另外開。
   window.__afkBrkField = {
     on: function () { return brkField; },
-    start: function () { if (brkField) return; try { brkHook(); } catch (e) { /* ignore */ } if (!brkExt && !inTrain()) brkReset(); brkField = true; brkFieldT0 = Date.now(); },
+    start: function () {var __pi=__P.e(4682);try{ if (brkField) return; try { brkHook(); } catch (e) { /* ignore */ } if (!brkExt && !inTrain()) brkReset(); brkField = true; brkFieldT0 = Date.now(); }finally{__P.x(__pi)}},
     stop: function () { brkField = false; },
-    reset: function () { if (brkField && !brkExt && !inTrain()) { brkReset(); brkFieldT0 = Date.now(); } },
+    reset: function () {var __pi=__P.e(4683);try{ if (brkField && !brkExt && !inTrain()) { brkReset(); brkFieldT0 = Date.now(); } }finally{__P.x(__pi)}},
     since: function () { return brkFieldT0; },
     rows: function () { return brk ? brk.rows : {}; }
   };
   // 女神單人練習借用（afk-finalboss）：目標要標 _afkBrk
   window.__afkBrkExt = {
-    start: function () { try { brkHook(); } catch (e) { /* ignore */ } brkReset(); brkExt = true; },
+    start: function () {var __pi=__P.e(4684);try{ try { brkHook(); } catch (e) { /* ignore */ } brkReset(); brkExt = true; }finally{__P.x(__pi)}},
     stop: function () { brkExt = false; },
-    total: function () { var t = 0; if (brk) for (var k in brk.rows) if (brk.rows[k].dmg > 0) t += brk.rows[k].dmg; return t; },
+    total: function () {var __pi=__P.e(4685);try{ var t = 0; if (brk) for (var k in brk.rows) if (brk.rows[k].dmg > 0) t += brk.rows[k].dmg; return t; }finally{__P.x(__pi)}},
     html: function (sec) { return brkRowsHtml(sec); }
   };
 
-  function showBattleView() {
+  function showBattleView() {var __pi=__P.e(4686);try{
     var tv = document.getElementById('town-view');
     var bv = document.getElementById('battle-view');
     if (tv && bv) {
@@ -972,10 +972,10 @@
     if (typeof window.renderMobs === 'function') window.renderMobs();
     if (typeof window.updateUI === 'function') window.updateUI();
     var mbtn = document.querySelector('#m-nav [data-view="center"]'); if (mbtn) mbtn.click();   // 📱 手機:從設定進木人場時順便切到「戰鬥」分頁(桌機無此鈕→略過),不用再手動切、較順暢。鈕的屬性是 data-view、戰鬥欄的值是 center(見 afk-mobile setView)
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- DPS HUD（浮動面板） ------------------------------------------------
-  function openHud() {
+  function openHud() {var __pi=__P.e(4690);try{
     var hud = document.getElementById('m-train-hud');
     if (!hud) {
       hud = document.createElement('div');
@@ -997,19 +997,19 @@
         '<button id="m-train-exit" type="button" class="m-train-btn m-train-btn-red">✖ 離開</button>' +
         '</div></div>';
       document.body.appendChild(hud);
-      hud.querySelectorAll('.m-train-tab').forEach(function (b) {
-        b.addEventListener('click', function () { hudView = b.getAttribute('data-view'); saveHudView(); refreshHud(); });
-      });
+      hud.querySelectorAll('.m-train-tab').forEach(function (b) {var __pi=__P.e(4688);try{
+        b.addEventListener('click', function () {var __pi=__P.e(4687);try{ hudView = b.getAttribute('data-view'); saveHudView(); refreshHud(); }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
       document.getElementById('m-train-pick').addEventListener('click', openPicker);
       document.getElementById('m-train-recalc').addEventListener('click', recalc);
       document.getElementById('m-train-exit').addEventListener('click', exitTraining);
-      document.getElementById('m-train-hud-min').addEventListener('click', function () {
+      document.getElementById('m-train-hud-min').addEventListener('click', function () {var __pi=__P.e(4689);try{
         var body = document.getElementById('m-train-hud-body');
         var btn = document.getElementById('m-train-hud-min');
         var hidden = body.style.display === 'none';
         body.style.display = hidden ? '' : 'none';
         btn.textContent = hidden ? '－' : '＋';
-      });
+      }finally{__P.x(__pi)}});
       makeHudDraggable(hud);
       restoreHudPos(hud);
       // 手機切到背包/設定視圖時自動隱藏 HUD（換裝不被擋）；回戰鬥視圖再現
@@ -1019,8 +1019,8 @@
       }
     }
     updateHudVisibility();
-  }
-  function closeHud() { var hud = document.getElementById('m-train-hud'); if (hud) hud.style.display = 'none'; }
+  }finally{__P.x(__pi)}}
+  function closeHud() {var __pi=__P.e(4691);try{ var hud = document.getElementById('m-train-hud'); if (hud) hud.style.display = 'none'; }finally{__P.x(__pi)}}
 
   // 手機(afk-mobile)在這兩種情況隱藏 HUD；桌機多欄同畫面故不隱藏：
   //   ① 非戰鬥視圖（背包/設定）→ 別擋住換裝
@@ -1028,24 +1028,24 @@
   //      而且它就貼在日誌上緣、看起來像破圖
   // ⚠ afk-mobile 的檢視 class 是 mview-left/center/right，「戰鬥」＝mview-center（沒有 mview-battle
   //   這個名字——寫錯的話這裡恆為 true、HUD 在手機上永遠不會出現，畫面上完全看不出是誰把它藏起來）
-  function isMobileHidden() {
+  function isMobileHidden() {var __pi=__P.e(4692);try{
     var b = document.body;
     if (!b.classList.contains('m-mobile') || b.classList.contains('m-unified')) return false;   // 手機整合版沒有 mview-* 檢視 class
     return !b.classList.contains('mview-center') || b.classList.contains('mlog-open');
-  }
-  function updateHudVisibility() {
+  }finally{__P.x(__pi)}}
+  function updateHudVisibility() {var __pi=__P.e(4693);try{
     var hud = document.getElementById('m-train-hud');
     if (!hud) return;
     hud.style.display = (inTrain() && !isMobileHidden()) ? '' : 'none';
-  }
+  }finally{__P.x(__pi)}}
 
   // HUD 可拖曳（抓標題列；收合鈕不觸發）＋位置記憶
-  function makeHudDraggable(hud) {
+  function makeHudDraggable(hud) {var __pi=__P.e(4697);try{
     var head = hud.querySelector('.m-train-hud-head');
     if (!head) return;
     head.style.cursor = 'move';
     var dragging = false, sx, sy, ox, oy;
-    head.addEventListener('pointerdown', function (e) {
+    head.addEventListener('pointerdown', function (e) {var __pi=__P.e(4694);try{
       if (e.target && e.target.id === 'm-train-hud-min') return;
       dragging = true;
       var r = hud.getBoundingClientRect();
@@ -1054,24 +1054,24 @@
       hud.style.right = 'auto'; hud.style.bottom = 'auto'; hud.style.width = r.width + 'px';
       try { head.setPointerCapture(e.pointerId); } catch (_) {}
       e.preventDefault();
-    });
-    head.addEventListener('pointermove', function (e) {
+    }finally{__P.x(__pi)}});
+    head.addEventListener('pointermove', function (e) {var __pi=__P.e(4695);try{
       if (!dragging) return;
       var w = hud.offsetWidth, h = hud.offsetHeight;
       var nx = Math.max(0, Math.min(window.innerWidth - w, ox + (e.clientX - sx)));
       var ny = Math.max(0, Math.min(window.innerHeight - h, oy + (e.clientY - sy)));
       hud.style.left = nx + 'px'; hud.style.top = ny + 'px';
-    });
-    function end(e) { if (!dragging) return; dragging = false; try { head.releasePointerCapture(e.pointerId); } catch (_) {} saveHudPos(hud); }
+    }finally{__P.x(__pi)}});
+    function end(e) {var __pi=__P.e(4696);try{ if (!dragging) return; dragging = false; try { head.releasePointerCapture(e.pointerId); } catch (_) {} saveHudPos(hud); }finally{__P.x(__pi)}}
     head.addEventListener('pointerup', end);
     head.addEventListener('pointercancel', end);
-  }
-  function saveHudPos(hud) {
+  }finally{__P.x(__pi)}}
+  function saveHudPos(hud) {var __pi=__P.e(4698);try{
     try { localStorage.setItem(POS_KEY, JSON.stringify({ left: parseInt(hud.style.left, 10), top: parseInt(hud.style.top, 10) })); } catch (e) { /* ignore */ }
-  }
-  function saveHudView() { try { localStorage.setItem(VIEW_KEY, hudView); } catch (e) { /* ignore */ } }
-  function loadHudView() { try { var v = localStorage.getItem(VIEW_KEY); if (v === 'src' || v === 'mob' || v === 'brk') hudView = v; } catch (e) { /* ignore */ } }
-  function restoreHudPos(hud) {
+  }finally{__P.x(__pi)}}
+  function saveHudView() {var __pi=__P.e(4699);try{ try { localStorage.setItem(VIEW_KEY, hudView); } catch (e) { /* ignore */ } }finally{__P.x(__pi)}}
+  function loadHudView() {var __pi=__P.e(4700);try{ try { var v = localStorage.getItem(VIEW_KEY); if (v === 'src' || v === 'mob' || v === 'brk') hudView = v; } catch (e) { /* ignore */ } }finally{__P.x(__pi)}}
+  function restoreHudPos(hud) {var __pi=__P.e(4701);try{
     try {
       var raw = localStorage.getItem(POS_KEY); if (!raw) return;
       var p = JSON.parse(raw); if (!p || typeof p.left !== 'number') return;
@@ -1081,16 +1081,16 @@
       hud.style.top = Math.max(0, Math.min(window.innerHeight - 60, p.top)) + 'px';
       hud.style.right = 'auto'; hud.style.bottom = 'auto';
     } catch (e) { /* ignore */ }
-  }
+  }finally{__P.x(__pi)}}
 
-  function fmt(n) {
+  function fmt(n) {var __pi=__P.e(4702);try{
     n = Math.round(n);
     if (n >= 1e8) return (n / 1e8).toFixed(2) + '億';
     if (n >= 1e4) return (n / 1e4).toFixed(2) + '萬';
     return String(n);
-  }
+  }finally{__P.x(__pi)}}
 
-  function refreshHud() {
+  function refreshHud() {var __pi=__P.e(4703);try{
     if (!inTrain() || !dps) return;
     updateHudVisibility();
     var totalEl = document.getElementById('m-train-total');
@@ -1117,13 +1117,13 @@
     for (var t = 0; t < tabs.length; t++) tabs[t].classList.toggle('on', tabs[t].getAttribute('data-view') === hudView);
     listEl.classList.toggle('brk', hudView === 'brk');
     listEl.innerHTML = (hudView === 'mob') ? mobRowsHtml(elapsedSec) : (hudView === 'brk') ? brkRowsHtml(elapsedSec) : srcRowsHtml(elapsedSec);
-  }
+  }finally{__P.x(__pi)}}
 
   // 🎯 目標：每隻訓練怪身上的 DPS（依選怪格 #1~#5 順序列 = 畫面左→右順序，與 spawnTrainingMobs 的擺位一致、不跳）
-  function mobRowsHtml(elapsedSec) {
+  function mobRowsHtml(elapsedSec) {var __pi=__P.e(4705);try{
     var rows = '', list = [], i;
     for (i = 0; i < mapState.mobs.length; i++) { if (mapState.mobs[i] && mapState.mobs[i]._train) list.push(mapState.mobs[i]); }
-    list.sort(function (a, b) { return (a._slotLabel || 0) - (b._slotLabel || 0); });
+    list.sort(function (a, b) {var __pi=__P.e(4704);try{ return (a._slotLabel || 0) - (b._slotLabel || 0); }finally{__P.x(__pi)}});
     for (i = 0; i < list.length; i++) {
       var m = list[i];
       var avg = elapsedSec > 0 ? (dps.perUid[m.uid] || 0) / elapsedSec : 0;
@@ -1131,10 +1131,10 @@
         '<span class="m-train-row-dps">' + fmt(avg) + '</span></div>';
     }
     return rows || '<div class="m-train-empty">沒有怪</div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // 👥 來源：長條圖＝近 10 秒即時 DPS（跟上方大數字同一個口徑，各列相加≒總量）；滑過/長按看平均
-  function srcRowsHtml(elapsedSec) {
+  function srcRowsHtml(elapsedSec) {var __pi=__P.e(4707);try{
     if (!src) return '<div class="m-train-empty">尚無輸出</div>';
     var win = {}, i, k;
     for (i = 0; i < src.window.length; i++) { var w = src.window[i]; for (k in w) win[k] = (win[k] || 0) + w[k]; }
@@ -1145,7 +1145,7 @@
       rows.push({ name: r.name, kind: r.kind, inst: winSec > 0 ? (win[k] || 0) / winSec : 0, avg: elapsedSec > 0 ? r.dmg / elapsedSec : 0 });
     }
     if (!rows.length) return '<div class="m-train-empty">尚無輸出</div>';
-    rows.sort(function (a, b) { return (SRC_ORD[a.kind] - SRC_ORD[b.kind]) || (b.avg - a.avg); });
+    rows.sort(function (a, b) {var __pi=__P.e(4706);try{ return (SRC_ORD[a.kind] - SRC_ORD[b.kind]) || (b.avg - a.avg); }finally{__P.x(__pi)}});
     var max = 1;
     for (i = 0; i < rows.length; i++) max = Math.max(max, rows[i].inst);
     var html = '';
@@ -1158,15 +1158,15 @@
         '<span class="m-train-bar-v" style="color:' + c + ';">' + fmt(row.inst) + '</span></div>';
     }
     return html;
-  }
+  }finally{__P.x(__pi)}}
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) {var __pi=__P.e(4709);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4708);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
   // ---- 選怪面板（select + input 篩選） ------------------------------------
-  function buildSelectOptions(filter, selectedId) {
+  function buildSelectOptions(filter, selectedId) {var __pi=__P.e(4711);try{
     filter = (filter || '').trim().toLowerCase();
     var list = MOB_OPTS;
-    if (filter) list = list.filter(function (o) { return o.n.toLowerCase().indexOf(filter) >= 0 || o.id.toLowerCase().indexOf(filter) >= 0; });
+    if (filter) list = list.filter(function (o) {var __pi=__P.e(4710);try{ return o.n.toLowerCase().indexOf(filter) >= 0 || o.id.toLowerCase().indexOf(filter) >= 0; }finally{__P.x(__pi)}});
     var html = '<option value="">（空）</option>';
     var seen = false;
     for (var i = 0; i < list.length && i < 400; i++) {
@@ -1179,9 +1179,9 @@
       html += '<option value="' + selectedId + '" selected>' + esc(DB.mobs[selectedId].n) + '（Lv.' + (DB.mobs[selectedId].lv || 0) + '）</option>';
     }
     return html;
-  }
+  }finally{__P.x(__pi)}}
 
-  function openPicker() {
+  function openPicker() {var __pi=__P.e(4714);try{
     loadSlots();   // 依當前角色（存檔位）讀回上次選的怪
     var modal = document.getElementById('m-train-modal');
     if (!modal) {
@@ -1216,10 +1216,10 @@
         '<button id="m-train-close" type="button" class="m-train-btn">關閉</button>' +
         '</div></div>';
       document.body.appendChild(modal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closePicker(); });
+      modal.addEventListener('click', function (e) {var __pi=__P.e(4712);try{ if (e.target === modal) closePicker(); }finally{__P.x(__pi)}});
       document.getElementById('m-train-modal-x').addEventListener('click', closePicker);
       document.getElementById('m-train-close').addEventListener('click', closePicker);
-      document.getElementById('m-train-go').addEventListener('click', function () {
+      document.getElementById('m-train-go').addEventListener('click', function () {var __pi=__P.e(4713);try{
         readSlotsFromUI();
         if (!slots.some(Boolean)) { alert('至少選 1 隻怪。'); return; }
         var msel = document.getElementById('m-train-mode');
@@ -1233,7 +1233,7 @@
         var hdk = document.getElementById('m-train-hpdrop'); if (hdk) hpDrop = !!hdk.checked;
         saveSlots();
         enterTraining();
-      });
+      }finally{__P.x(__pi)}});
     }
     renderPickerRows();
     var msel0 = document.getElementById('m-train-mode');
@@ -1254,10 +1254,10 @@
     }
     document.getElementById('m-train-go').textContent = inTrain() ? '套用變更' : '進入木人場';
     modal.style.display = 'flex';
-  }
-  function closePicker() { var m = document.getElementById('m-train-modal'); if (m) m.style.display = 'none'; }
+  }finally{__P.x(__pi)}}
+  function closePicker() {var __pi=__P.e(4715);try{ var m = document.getElementById('m-train-modal'); if (m) m.style.display = 'none'; }finally{__P.x(__pi)}}
 
-  function renderPickerRows() {
+  function renderPickerRows() {var __pi=__P.e(4722);try{
     var box = document.getElementById('m-train-rows');
     if (!box) return;
     var html = '';
@@ -1271,51 +1271,51 @@
     }
     box.innerHTML = html;
     var filters = box.querySelectorAll('.m-train-pfilter');
-    filters.forEach(function (inp) {
-      inp.addEventListener('input', function () {
+    filters.forEach(function (inp) {var __pi=__P.e(4717);try{
+      inp.addEventListener('input', function () {var __pi=__P.e(4716);try{
         var idx = +inp.getAttribute('data-idx');
         var sel = box.querySelector('.m-train-pselect[data-idx="' + idx + '"]');
         sel.innerHTML = buildSelectOptions(inp.value, slots[idx]);
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     var sels = box.querySelectorAll('.m-train-pselect');
-    sels.forEach(function (sel) {
-      sel.addEventListener('change', function () {
+    sels.forEach(function (sel) {var __pi=__P.e(4719);try{
+      sel.addEventListener('change', function () {var __pi=__P.e(4718);try{
         var idx = +sel.getAttribute('data-idx');
         slots[idx] = sel.value || null;
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     // ✖ 快速清除這格：清掉選擇與搜尋字、下拉回「（空）」
-    box.querySelectorAll('.m-train-pclear').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+    box.querySelectorAll('.m-train-pclear').forEach(function (btn) {var __pi=__P.e(4721);try{
+      btn.addEventListener('click', function () {var __pi=__P.e(4720);try{
         var idx = +btn.getAttribute('data-idx');
         slots[idx] = null;
         var inp = box.querySelector('.m-train-pfilter[data-idx="' + idx + '"]');
         var sel = box.querySelector('.m-train-pselect[data-idx="' + idx + '"]');
         if (inp) inp.value = '';
         if (sel) sel.innerHTML = buildSelectOptions('', null);
-      });
-    });
-  }
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function readSlotsFromUI() {
+  function readSlotsFromUI() {var __pi=__P.e(4724);try{
     var box = document.getElementById('m-train-rows'); if (!box) return;
-    box.querySelectorAll('.m-train-pselect').forEach(function (sel) {
+    box.querySelectorAll('.m-train-pselect').forEach(function (sel) {var __pi=__P.e(4723);try{
       var idx = +sel.getAttribute('data-idx');
       slots[idx] = sel.value || null;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 各角色（各存檔位）各記一組：key 帶 currentSlot。currentSlot 是 index.html 的 let 全域 → 用裸名
-  function slotsKey() { return SLOTS_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }
-  function modeKey() { return MODE_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }
-  function nompKey() { return NOMP_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }
-  function skeleKey() { return SKELE_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }
-  function loadSlots() {
+  function slotsKey() {var __pi=__P.e(4725);try{ return SLOTS_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }finally{__P.x(__pi)}}
+  function modeKey() {var __pi=__P.e(4726);try{ return MODE_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }finally{__P.x(__pi)}}
+  function nompKey() {var __pi=__P.e(4727);try{ return NOMP_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }finally{__P.x(__pi)}}
+  function skeleKey() {var __pi=__P.e(4728);try{ return SKELE_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1); }finally{__P.x(__pi)}}
+  function loadSlots() {var __pi=__P.e(4730);try{
     slots = [DEFAULT_MOB, null, null, null, null];
     try {
       var raw = localStorage.getItem(slotsKey());
-      if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length === 5) slots = arr.map(function (x) { return (x && DB.mobs[x]) ? x : null; }); }
+      if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length === 5) slots = arr.map(function (x) {var __pi=__P.e(4729);try{ return (x && DB.mobs[x]) ? x : null; }finally{__P.x(__pi)}}); }
     } catch (e) { /* ignore */ }
     if (!slots.some(Boolean)) slots = [DEFAULT_MOB, null, null, null, null];
     worldMode = 'normal';
@@ -1327,11 +1327,11 @@
     var sn = (typeof currentSlot !== 'undefined') ? currentSlot : 1;
     solo = false; hpDrop = false;
     try { solo = localStorage.getItem(SOLO_KEY + '_' + sn) === '1'; hpDrop = localStorage.getItem(HPDROP_KEY + '_' + sn) === '1'; } catch (e) { /* ignore */ }
-  }
-  function saveSlots() { try { localStorage.setItem(DIMM_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1), dreamImm ? '1' : '0'); } catch (e) { /* ignore */ } try { localStorage.setItem(slotsKey(), JSON.stringify(slots)); localStorage.setItem(modeKey(), worldMode); localStorage.setItem(nompKey(), noMp ? '1' : '0'); localStorage.setItem(skeleKey(), skele ? '1' : '0'); var sn = (typeof currentSlot !== 'undefined') ? currentSlot : 1; localStorage.setItem(SOLO_KEY + '_' + sn, solo ? '1' : '0'); localStorage.setItem(HPDROP_KEY + '_' + sn, hpDrop ? '1' : '0'); } catch (e) { /* ignore */ } }
+  }finally{__P.x(__pi)}}
+  function saveSlots() {var __pi=__P.e(4731);try{ try { localStorage.setItem(DIMM_KEY + '_' + ((typeof currentSlot !== 'undefined') ? currentSlot : 1), dreamImm ? '1' : '0'); } catch (e) { /* ignore */ } try { localStorage.setItem(slotsKey(), JSON.stringify(slots)); localStorage.setItem(modeKey(), worldMode); localStorage.setItem(nompKey(), noMp ? '1' : '0'); localStorage.setItem(skeleKey(), skele ? '1' : '0'); var sn = (typeof currentSlot !== 'undefined') ? currentSlot : 1; localStorage.setItem(SOLO_KEY + '_' + sn, solo ? '1' : '0'); localStorage.setItem(HPDROP_KEY + '_' + sn, hpDrop ? '1' : '0'); } catch (e) { /* ignore */ } }finally{__P.x(__pi)}}
 
   // ---- 入口：自動化面板「🔌 外掛」列加一顆鈕（沿用 afk-dex 的共用列 id；木人場自成一列、不擠進查詢鈕排） ----
-  function injectAutoNav() {
+  function injectAutoNav() {var __pi=__P.e(4732);try{
     var panel = document.getElementById('tab-automation');   // v2.6.74 起自動化設定改為遊戲分頁(靜態 DOM,不會被重繪洗掉)
     if (!panel) return false;
     if (document.getElementById('m-afk-nav-train')) return true;
@@ -1355,10 +1355,10 @@
     b.addEventListener('click', openPicker);
     row.appendChild(b);   // 掛在 row 底部（btns 排之下）→ 木人場自成一整列
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- CSS ---------------------------------------------------------------
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(4733);try{
     if (document.getElementById('m-train-css')) return;
     var st = document.createElement('style');
     st.id = 'm-train-css';
@@ -1433,10 +1433,10 @@
       '@media (max-width:640px){#m-train-hud{top:auto;bottom:calc(10px + var(--m-nav-h,0px));right:6px;left:6px;width:auto;}.m-train-list{max-height:120px;}}'
     ].join('\n');
     document.head.appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
   // ---- 初始化 ------------------------------------------------------------
-  function init() {
+  function init() {var __pi=__P.e(4735);try{
     if (!ready()) { console.warn('[AFK-training] 缺必要全域，停用'); return; }
     loadHudView();
     buildMobOpts();
@@ -1445,13 +1445,13 @@
     console.log('[AFK-training] hooks OK');
     // 入口按鈕：自動化面板可能晚於外掛才建立 → 重試注入（best-effort，不影響核心功能）
     var tries = 0;
-    (function tryInject() {
+    (function tryInject() {var __pi=__P.e(4734);try{
       if (injectAutoNav()) return;
       if (++tries < 40) setTimeout(tryInject, 500);
       else console.warn('[AFK-training] 找不到 tab-automation，入口未注入（其餘功能仍可用）');
-    })();
-  }
+    }finally{__P.x(__pi)}})();
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

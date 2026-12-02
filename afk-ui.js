@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-ui.js — 統一自製彈窗:全域接管 window.alert
  *
  * 為什麼:原生 alert 在 iOS Safari 會被「抑制連續彈窗」,且外觀與遊戲不統一。
@@ -28,7 +28,7 @@
 //
 // 用法:h = AFK_NAV.push(closeFn) 開層;主動關(✕/點背景/按鈕)呼叫 AFK_NAV.pop(h)。
 //   跨頁交接(掉落查詢↔小百科 互相切換,共用同一格歷史):來源 AFK_NAV.handoff(h),目的地 AFK_NAV.claim()。
-(function () {
+(function () {var __pi=__P.e(3609);try{
   var N = (window.AFK_NAV = window.AFK_NAV || {});
   if (N._init) return;
   N._init = true;
@@ -38,35 +38,35 @@
   var parked = null;     // handoff 暫存的層(等對方 claim)
   var pendingBack = 0, flushing = false, inFlightBack = 0, reconciling = false;
 
-  function curSeq() { try { return (history.state && history.state.afkNav) || 0; } catch (e) { return 0; } }
+  function curSeq() {var __pi=__P.e(3596);try{ try { return (history.state && history.state.afkNav) || 0; } catch (e) { return 0; } }finally{__P.x(__pi)}}
 
   // 把「還沒發出的 back」集中到下一個 task 一次發:同一輪事件裡連關兩層時,
   //   history.back() 是非同步的,逐次比對歷史位置會誤判(第二次看到的還是舊位置)。
-  function scheduleBack(n) {
+  function scheduleBack(n) {var __pi=__P.e(3598);try{
     pendingBack += n;
     if (flushing || inFlightBack) return;
     flushing = true;
-    setTimeout(function () {
+    setTimeout(function () {var __pi=__P.e(3597);try{
       var k = pendingBack; pendingBack = 0; flushing = false;
       if (k > 0) {
         inFlightBack = k;
         try { history.go(-k); } catch (e) { inFlightBack = 0; flushDeferred(); }
       } else flushDeferred();
-    }, 0);
-  }
+    }finally{__P.x(__pi)}}, 0);
+  }finally{__P.x(__pi)}}
 
   // A programmatic traversal is asynchronous. New windows opened while it is
   // in flight must not be mistaken for windows the old Back event should close.
-  function flushDeferred() {
+  function flushDeferred() {var __pi=__P.e(3600);try{
     if (inFlightBack || pendingBack || reconciling) return;
-    stack.forEach(function (h) {
+    stack.forEach(function (h) {var __pi=__P.e(3599);try{
       if (!h.deferred) return;
       delete h.deferred;
       try { history.pushState({ afkNav: h.seq }, ''); } catch (e) {}
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  N.push = function (closeFn) {
+  N.push = function (closeFn) {var __pi=__P.e(3601);try{
     var h = { seq: ++seq, close: (typeof closeFn === 'function') ? closeFn : function () {} };
     stack.push(h);
     // 有還沒發出的 back → 一退一進互相抵銷,就地換掉那格的擁有者即可(跨頁切換走這條,不會多留歷史)
@@ -74,37 +74,37 @@
     else if (pendingBack > 0) { pendingBack--; try { history.replaceState({ afkNav: h.seq }, ''); } catch (e) {} }
     else { try { history.pushState({ afkNav: h.seq }, ''); } catch (e) {} }
     return h;
-  };
+  }finally{__P.x(__pi)}};
 
-  N.pop = function (h) {
+  N.pop = function (h) {var __pi=__P.e(3602);try{
     var i = h ? stack.indexOf(h) : -1;
     if (i < 0) return;
     var doomed = stack.splice(i);        // 自己與壓在自己上面的層一起收(歷史格是連續的)
     var entries = doomed.filter(function (x) { return !x.deferred; }).length;
     if (entries) scheduleBack(entries);
     for (var k = doomed.length - 1; k >= 0; k--) { try { doomed[k].close(); } catch (e) {} }
-  };
+  }finally{__P.x(__pi)}};
 
   // 只收自己這一層、不連帶關掉壓在上面的層（手機版外殼收「已經自己關掉的視窗」的返回層用；玩家 11-11 15:29）
   //   歷史裡那一格留著：之後按返回經過它時沒有層要關，頂多多按一次。
-  N.drop = function (h) {
+  N.drop = function (h) {var __pi=__P.e(3603);try{
     var i = h ? stack.indexOf(h) : -1;
     if (i < 0) return;
     if (i === stack.length - 1) return N.pop(h);
     stack.splice(i, 1);
-  };
-  N.top = function () { return stack.length ? stack[stack.length - 1] : null; };
+  }finally{__P.x(__pi)}};
+  N.top = function () {var __pi=__P.e(3604);try{ return stack.length ? stack[stack.length - 1] : null; }finally{__P.x(__pi)}};
   N.depth = function () { return stack.length; };
   // 跨頁交接:來源不關歷史、把層寄放著,目的地 claim 後改指向自己的關閉函式(整段切換只佔一格歷史)
-  N.handoff = function (h) { if (h && stack.indexOf(h) >= 0) parked = h; };
-  N.claim = function (closeFn) {
+  N.handoff = function (h) {var __pi=__P.e(3605);try{ if (h && stack.indexOf(h) >= 0) parked = h; }finally{__P.x(__pi)}};
+  N.claim = function (closeFn) {var __pi=__P.e(3606);try{
     var h = parked; parked = null;
     if (!h || stack.indexOf(h) < 0) return null;
     if (typeof closeFn === 'function') h.close = closeFn;
     return h;
-  };
+  }finally{__P.x(__pi)}};
 
-  window.addEventListener('popstate', function () {
+  window.addEventListener('popstate', function () {var __pi=__P.e(3607);try{
     var cur = curSeq();
     // ⚠ 先把要關的層全部從 stack 摘下來再逐一 close():close() 裡可能又 push 新層
     //   (如返回鍵從創角退回角色選擇後要重新押一格),邊走邊關會把剛押的那格立刻again關掉。
@@ -116,35 +116,35 @@
     } finally { reconciling = false; }
     if (pendingBack) scheduleBack(0);
     else flushDeferred();
-  });
+  }finally{__P.x(__pi)}});
 
-  document.addEventListener('keydown', function (e) {
+  document.addEventListener('keydown', function (e) {var __pi=__P.e(3608);try{
     if (e.key !== 'Escape' || !stack.length) return;
     e.preventDefault();
     N.pop(N.top());
-  });
+  }finally{__P.x(__pi)}});
 
   // 相容既有呼叫端(afk-storage / afk-diag / afk-history / afk-mobname / afk-reissueid / afk-battlehud / afk-pwa)
   var U = (window.AFK_UI = window.AFK_UI || {});
   U.openLayer = function (closeFn) { return N.push(closeFn); };
   U.closeLayer = function (layer) { return N.pop(layer); };
-})();
+}finally{__P.x(__pi)}})();
 
-(function () {
+(function () {var __pi=__P.e(3620);try{
   // 玩家 2026-10-29 21:07：物品說明框（核心 .game-tooltip，z-index 80）跑到 NPC 浮動視窗（9700）後面 → 一律墊到最上層（橫幅除外）
-  (function () {
+  (function () {var __pi=__P.e(3610);try{
     try {
       if (document.getElementById('afk-tip-top')) return;
       var st = document.createElement('style'); st.id = 'afk-tip-top';
       st.textContent = '.game-tooltip{z-index:100500 !important;}';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) {}
-  })();
+  }finally{__P.x(__pi)}})();
   var nativeAlert = (typeof window.alert === 'function') ? window.alert.bind(window) : null;
   var queue = [];
   var modal = null, msgEl = null, okBtn = null, showing = false, layer = null;
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(3611);try{
     if (document.getElementById('afk-ui-css')) return;
     var s = document.createElement('style');
     s.id = 'afk-ui-css';
@@ -157,9 +157,9 @@
       '#afk-alert-ok:active{background:#92400e;}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function build() {
+  function build() {var __pi=__P.e(3614);try{
     injectCss();
     modal = document.createElement('div');
     modal.id = 'afk-alert-modal';
@@ -172,22 +172,22 @@
     msgEl = modal.querySelector('#afk-alert-msg');
     okBtn = modal.querySelector('#afk-alert-ok');
     okBtn.addEventListener('click', requestClose);
-    modal.addEventListener('click', function (e) { if (e.target === modal) requestClose(); });   // 點背景關閉
-    document.addEventListener('keydown', function (e) {                                          // Enter 關閉(Esc / 返回鍵交給 AFK_UI 共用管理器)
+    modal.addEventListener('click', function (e) {var __pi=__P.e(3612);try{ if (e.target === modal) requestClose(); }finally{__P.x(__pi)}});   // 點背景關閉
+    document.addEventListener('keydown', function (e) {var __pi=__P.e(3613);try{                                          // Enter 關閉(Esc / 返回鍵交給 AFK_UI 共用管理器)
       if (showing && e.key === 'Enter') { e.preventDefault(); requestClose(); }
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 主動關(確定鈕 / 點背景 / Enter):走 AFK_UI 退一格歷史並觸發 dismiss;沒有 AFK_UI 時直接 dismiss
-  function requestClose() {
+  function requestClose() {var __pi=__P.e(3615);try{
     if (!showing) return;
     if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss();
-  }
+  }finally{__P.x(__pi)}}
 
-  function esc(s) {
+  function esc(s) {var __pi=__P.e(3616);try{
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
+  }finally{__P.x(__pi)}}
 
-  function showNext() {
+  function showNext() {var __pi=__P.e(3617);try{
     if (showing || !queue.length) return;
     if (!modal) build();
     showing = true;
@@ -196,25 +196,25 @@
     modal.classList.add('open');
     layer = window.AFK_UI ? AFK_UI.openLayer(dismiss) : null;   // 壓一層 → 手機返回鍵 / ESC 可關
     try { okBtn.focus(); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // 實際收起(由 AFK_UI 在返回鍵 / closeLayer 時呼叫;不自行動歷史)
-  function dismiss() {
+  function dismiss() {var __pi=__P.e(3618);try{
     if (!showing) return;
     showing = false;
     layer = null;
     modal.classList.remove('open');
     if (queue.length) setTimeout(showNext, 0);   // 還有排隊的下一則接著顯示
-  }
+  }finally{__P.x(__pi)}}
 
-  window.alert = function (msg) {
+  window.alert = function (msg) {var __pi=__P.e(3619);try{
     if (!document.body) { if (nativeAlert) nativeAlert(msg); return; }   // 極早期(body 未就緒)退回原生
     queue.push(msg == null ? '' : msg);
     showNext();
-  };
+  }finally{__P.x(__pi)}};
 
   console.log('[AFK-ui] hooks OK(window.alert 已接管為自製彈窗)');
-})();
+}finally{__P.x(__pi)}})();
 
 // ── 共用「確認彈窗」AFK_UI.confirm(opts) ─────────────────────────────
 //   opts:{ title, message, okText='確定', cancelText='取消', danger=false, requireText, onOk, onCancel, onDismiss }
@@ -225,15 +225,15 @@
 //   ⚠ 兩個鈕代表「二選一」(如靈魂之球選哪把魔杖)時務必給 onDismiss,否則誤觸背景會幫玩家做掉決定。
 //   深色雙鈕卡片,沿用 alert 卡片樣式;透過 AFK_UI.openLayer 壓一層→手機返回鍵/ESC 可關。
 //   優雅降級:document.body 未就緒退回原生 confirm。
-(function () {
+(function () {var __pi=__P.e(3630);try{
   var U = (window.AFK_UI = window.AFK_UI || {});
   var modal = null, titleEl, msgEl, reqEl, reqLabel, inputEl, okBtn, cancelBtn, layer = null, showing = false, cb = {}, pendingOk = false, decided = false;
   var reqText = '';   // 非空＝要先打對這句話才解鎖「確定」
 
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function syncOk() { okBtn.disabled = !!reqText && inputEl.value.trim() !== reqText; }
+  function esc(s) {var __pi=__P.e(3621);try{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }finally{__P.x(__pi)}}
+  function syncOk() {var __pi=__P.e(3622);try{ okBtn.disabled = !!reqText && inputEl.value.trim() !== reqText; }finally{__P.x(__pi)}}
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(3623);try{
     if (document.getElementById('afk-confirm-css')) return;
     var s = document.createElement('style');
     s.id = 'afk-confirm-css';
@@ -262,8 +262,8 @@
       '#afk-confirm-ok.danger:active{background:#991b1b;}'
     ].join('');
     (document.head || document.documentElement).appendChild(s);
-  }
-  function build() {
+  }finally{__P.x(__pi)}}
+  function build() {var __pi=__P.e(3625);try{
     injectCss();
     modal = document.createElement('div');
     modal.id = 'afk-confirm-modal';
@@ -289,30 +289,30 @@
     okBtn.addEventListener('click', function () { closeWith(true); });
     cancelBtn.addEventListener('click', function () { closeWith(false); });
     inputEl.addEventListener('input', syncOk);
-    inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !okBtn.disabled) closeWith(true); });
+    inputEl.addEventListener('keydown', function (e) {var __pi=__P.e(3624);try{ if (e.key === 'Enter' && !okBtn.disabled) closeWith(true); }finally{__P.x(__pi)}});
     modal.addEventListener('click', function (e) { if (e.target === modal) dismiss(); });   // 點背景=沒做決定
-  }
+  }finally{__P.x(__pi)}}
   // 按鈕:記下選擇(decided)→走 AFK_UI 退一格歷史並觸發 doClose
-  function closeWith(ok) {
+  function closeWith(ok) {var __pi=__P.e(3626);try{
     if (!showing) return;
     pendingOk = ok; decided = true;
     if (layer && U.closeLayer) U.closeLayer(layer); else doClose();
-  }
+  }finally{__P.x(__pi)}}
   // 點背景:不記選擇 → doClose 走 onDismiss
-  function dismiss() {
+  function dismiss() {var __pi=__P.e(3627);try{
     if (!showing) return;
     if (layer && U.closeLayer) U.closeLayer(layer); else doClose();
-  }
+  }finally{__P.x(__pi)}}
   // 實際收起(由 AFK_UI 於返回鍵/ESC/closeLayer 呼叫;返回鍵/ESC 未經 closeWith→decided=false)
-  function doClose() {
+  function doClose() {var __pi=__P.e(3628);try{
     if (!showing) return;
     showing = false;
     modal.classList.remove('open');
     var fn = decided ? (pendingOk ? cb.onOk : cb.onCancel) : (cb.onDismiss || cb.onCancel);
     layer = null; cb = {}; pendingOk = false; decided = false;
     if (typeof fn === 'function') { try { fn(); } catch (e) {} }
-  }
-  U.confirm = function (opts) {
+  }finally{__P.x(__pi)}}
+  U.confirm = function (opts) {var __pi=__P.e(3629);try{
     opts = opts || {};
     if (!document.body) {   // 極早期(body 未就緒)退回原生視窗
       var head = (opts.title ? opts.title + '\n' : '') + (opts.message || '');
@@ -348,16 +348,16 @@
     modal.classList.add('open');
     layer = U.openLayer ? U.openLayer(doClose) : null;   // ESC/返回鍵/背景=取消
     try { okBtn.focus(); } catch (e) {}
-  };
-})();
+  }finally{__P.x(__pi)}};
+}finally{__P.x(__pi)}})();
 
 // ── 浮動視窗（NPC／血盟攻城／傲慢之塔入口…）在狩獵中打開看不到（玩家 2026-10-30 02:07）──
 //   #town-interaction-container 原本放在 #town-view 裡；狩獵時 #town-view 是隱藏的 → 視窗「打開了」但 0×0 看不到，
 //   頁面捲動也被鎖住，玩家以為整頁卡死（Lv9 王族在野外按血盟分頁的「攻城」就是這樣）。
 //   打開時如果它的上層是隱藏的，就搬到 body（跟黑市快捷鍵同一招），並把內容捲回最上面。
 (function () {
-  'use strict';
-  var fix = function () {
+  'use strict';var __pi=__P.e(3635);try{
+  var fix = function () {var __pi=__P.e(3631);try{
     try {
       var tic = document.getElementById('town-interaction-container'); if (!tic || tic.classList.contains('hidden')) return;
       var r = tic.getBoundingClientRect();
@@ -365,19 +365,19 @@
       var c = document.getElementById('interaction-content'); if (c) c.scrollTop = 0;
       tic.scrollTop = 0;
     } catch (e) {}
-  };
-  ['openTownFloatWindow', 'interactNPC'].forEach(function (k) {
+  }finally{__P.x(__pi)}};
+  ['openTownFloatWindow', 'interactNPC'].forEach(function (k) {var __pi=__P.e(3633);try{
     if (typeof window[k] !== 'function') return;
     var o = window[k];
-    window[k] = function () { var r = o.apply(this, arguments); fix(); return r; };
-  });
+    window[k] = function () {var __pi=__P.e(3632);try{ var r = o.apply(this, arguments); fix(); return r; }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   window.__afkFloatFix = fix;
   // 保險：之後的外掛如果不經過上面兩個函式直接打開視窗，每秒檢查一次「開著卻 0×0」也會搬出來（只量大小，不捲動）
-  setInterval(function () {
+  setInterval(function () {var __pi=__P.e(3634);try{
     try {
       var tic = document.getElementById('town-interaction-container'); if (!tic || tic.classList.contains('hidden') || tic.parentElement === document.body) return;
       if (tic.closest('.lm-detail-page')) return;   // 11-11：手機殼的頁面被上一層（例如確認視窗）蓋住時本來就是 0×0，不能搬走，否則確認完回來是空白頁
       var r = tic.getBoundingClientRect(); if (r.width < 2 || r.height < 2) document.body.appendChild(tic);
     } catch (e) {}
-  }, 1000);
-})();
+  }finally{__P.x(__pi)}}, 1000);
+}finally{__P.x(__pi)}})();

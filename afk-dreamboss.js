@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dreamboss.js — 夢域鏡頭目強化（玩家 2026-10-30 19:09；外掛開關 dreamboss，預設開；只在席琳夢域鏡）
  *
  *   「全隊」＝你、傭兵、出戰寵物、召喚物、城堡護衛。出場傷害與流血都是「目前 HP」的百分比（不會因此倒下）。
@@ -25,18 +25,18 @@
  *       一轉女神（還沒轉生、Lv100 第一次打席琳）也算，但固定每秒 1%、不遞增（2026-11-01 19:16：遞增到 11 分鐘必定全滅）；時空裂痕、傲慢之塔攀登不算。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10731);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'dreamboss', name: '夢域鏡頭目強化', group: '遊戲玩法', seal: true,
     desc: '席琳夢域鏡裡：頭目出場對全隊造成目前 HP 的傷害並持續流血（傳送控制戒指找到的王 30%、副本王 20%、一般 10%、地區霸主 5%）；副本王會放群體衝擊之暈、相消術、疼痛的歡愉，並吸魔、削五屬性抗性' });
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var P = function () {var __pi=__P.e(10680);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(10681);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var dream = function () { var p = P(); if (!p || p.classicMode) return false; try { if (W.__afkDreamHell && W.__afkDreamHell.on) return !!W.__afkDreamHell.on(); } catch (e) {} return !!(p.sherineDream && p.sherineMad); };
-  var on = function () { return (!T || T.enabled('dreamboss')) && dream(); };
-  var log = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var dream = function () {var __pi=__P.e(10682);try{ var p = P(); if (!p || p.classicMode) return false; try { if (W.__afkDreamHell && W.__afkDreamHell.on) return !!W.__afkDreamHell.on(); } catch (e) {} return !!(p.sherineDream && p.sherineMad); }finally{__P.x(__pi)}};
+  var on = function () {var __pi=__P.e(10683);try{ return (!T || T.enabled('dreamboss')) && dream(); }finally{__P.x(__pi)}};
+  var log = function (h) {var __pi=__P.e(10684);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
+  var tag = function (t, c) {var __pi=__P.e(10685);try{ return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(10687);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(10686);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
   var ENTRY = {   // pct＝出場；dot＝[間隔 tick, 次數, 每次 pct]
     ring:    { pct: 0.30, dot: [50, 3, 0.10], n: '傳送控制戒指的王' },
@@ -49,64 +49,64 @@
   var RES_KEYS = ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'];
 
   // ── 全隊（含寵物、召喚物、城堡護衛）──
-  var everyone = function () {
+  var everyone = function () {var __pi=__P.e(10690);try{
     var p = P(), out = []; if (!p || p.dead) return out;
     out.push({ o: p, get: function () { return p.hp; }, set: function (v) { p.hp = v; } });
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push({ o: a, get: function () { return a.curHp; }, set: function (v) { a.curHp = v; } }); });
-    var hpEnt = function (x, pet) { if (x && !x._downed && (x.hp || 0) > 0) out.push({ o: x, pet: pet === true, get: function () { return x.hp; }, set: function (v) { x.hp = v; } }); };
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10688);try{ if (a && !a._downed && (a.curHp || 0) > 0) out.push({ o: a, get: function () { return a.curHp; }, set: function (v) { a.curHp = v; } }); }finally{__P.x(__pi)}});
+    var hpEnt = function (x, pet) {var __pi=__P.e(10689);try{ if (x && !x._downed && (x.hp || 0) > 0) out.push({ o: x, pet: pet === true, get: function () { return x.hp; }, set: function (v) { x.hp = v; } }); }finally{__P.x(__pi)}};
     try { if (typeof petsOutList === 'function') petsOutList().forEach(function (pet) { hpEnt(pet, true); }); } catch (e) {}
     (p.summonsV2 || []).forEach(hpEnt);
     (p.guardsV2 || []).forEach(hpEnt);
     return out;
-  };
-  var chars = function () { var p = P(); if (!p || p.dead) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && (a.curHp || 0) > 0; })); };
-  var pctCur = function (pct) {   // 目前 HP 的百分比，不會因此倒下
+  }finally{__P.x(__pi)}};
+  var chars = function () {var __pi=__P.e(10692);try{ var p = P(); if (!p || p.dead) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) {var __pi=__P.e(10691);try{ return a && !a._downed && (a.curHp || 0) > 0; }finally{__P.x(__pi)}})); }finally{__P.x(__pi)}};
+  var pctCur = function (pct) {var __pi=__P.e(10694);try{   // 目前 HP 的百分比，不會因此倒下
     var n = 0;
     // 11-26 23:03 Ping：扭亂時空的王出場傷害（含之後的流血）最多打到剩最大 HP 的 entryFloor（50%），跟扭亂時空自己的出場傷害共用同一條下限
     var floor = W.TwistedSpace?.here() ? W.TwistedSpace.R3.entryFloor : 0;
-    everyone().forEach(function (e) {
+    everyone().forEach(function (e) {var __pi=__P.e(10693);try{
       var cur = Number(e.get()) || 0, damage = Math.min(cur - 1, Math.floor(cur * pct));
       if (floor) {
         var max = e.pet && typeof petMhpEff === 'function' ? petMhpEff(e.o) : (e.o.mhp || e.o.maxHp || e.o.hpMax);
         if (max > 0) damage = Math.min(damage, cur - Math.ceil(max * floor));
       }
       if (damage > 0) { e.set(cur - damage); n++; }
-    });
+    }finally{__P.x(__pi)}});
     try { if (!S().ff && typeof updateUI === 'function') updateUI(); } catch (e) {}
     return n;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 副本判定 ──
   var PLUGIN_DG = { afk_traitor_whisper: 1, afk_hardin_time: 1, afk_giltas_altar: 1, afk_flame_depth: 1, afk_halpas_nest: 1 };
-  var inDungeon = function () {
+  var inDungeon = function () {var __pi=__P.e(10695);try{
     var key = (typeof mapState !== 'undefined' && mapState.current) || '';
     if (PLUGIN_DG[key]) return true;
     try { var C = W.AFK_CARD_COMBAT; if (C && C.inDungeon && C.inDungeon()) return true; } catch (e) {}
     return false;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 傳送控制戒指的王：生怪當下 forceBoss 還在 → 標記 ──
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(10697);try{
       var fb = !!(typeof mapState !== 'undefined' && mapState.forceBoss), before = fb && mapState.mobs ? mapState.mobs.slice() : null;
       var r = oSpawn.apply(this, arguments);
-      try { if (fb) (mapState.mobs || []).forEach(function (m, i) { if (m && m !== before[i] && m.boss) m._dbRing = true; }); } catch (e) {}   // 帶隨從一起出來的王（例：西瑪 ×3）都算
+      try { if (fb) (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(10696);try{ if (m && m !== before[i] && m.boss) m._dbRing = true; }finally{__P.x(__pi)}}); } catch (e) {}   // 帶隨從一起出來的王（例：西瑪 ×3）都算
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 出場與流血 ──
   var dots = [], lastEntry = {};
-  var classify = function (m) {
+  var classify = function (m) {var __pi=__P.e(10698);try{
     if (!m || m._afkFinal || m._afkApostle) return null;
     if (m._rbBoss) return m._rbSwarmCopy ? null : 'region';
     if (!m.boss) return null;
     if (m._dbRing) return 'ring';
     if (inDungeon()) return 'dungeon';
     return 'normal';
-  };
-  var entrance = function (m, kind) {
+  }finally{__P.x(__pi)}};
+  var entrance = function (m, kind) {var __pi=__P.e(10700);try{
     var e = ENTRY[kind], t = tk();
     if (lastEntry[kind] != null && t - lastEntry[kind] < ENTRY_CD && t >= lastEntry[kind]) return;
     lastEntry[kind] = t;
@@ -115,19 +115,19 @@
     dots.push({ left: e.dot[1], next: t + e.dot[0], iv: e.dot[0], pct: e.dot[2], map: mapState.current, n: e.n });
     if (kind === 'ring') {
       var cnt = 0;
-      (mapState.mobs || []).forEach(function (o) {
+      (mapState.mobs || []).forEach(function (o) {var __pi=__P.e(10699);try{
         if (!o || o === m || o._dead || !(o.curHp > 0) || o.boss) return;   // 11-02 02:56：頭目不吃這 1 秒反彈（同場多隻死亡騎士時，挨打不死的頭目反彈會秒殺）
         var w = o._reflectWall; if (w && w.block && t <= (w.until || 0)) return;   // 已經有免疫屏障的不蓋掉
         o._reflectWall = { kind: 'all', until: t + 10, afkDb: true }; cnt++;
-      });
+      }finally{__P.x(__pi)}});
       if (cnt) log(tag('反彈', '#a78bfa') + '場上其他 ' + cnt + ' 隻怪物得到 1 秒的物理與魔法反彈。');
     }
     if (kind === 'region' && m._rbSwarm) {
       pctCur(SWARM_PCT);
       log(tag('霸主群', '#fcd34d') + '霸主們齊聲咆哮——全隊再受到目前 HP ' + Math.round(SWARM_PCT * 100) + '% 的傷害！');
     }
-  };
-  var tickDots = function () {
+  }finally{__P.x(__pi)}};
+  var tickDots = function () {var __pi=__P.e(10701);try{
     var t = tk(), cur = mapState.current;
     for (var i = dots.length - 1; i >= 0; i--) {
       var d = dots[i];
@@ -136,45 +136,45 @@
       pctCur(d.pct); d.left--; d.next = t + d.iv;
       if (d.left <= 0) dots.splice(i, 1);
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 副本王的招式 ──
-  var keepBuff = function (k) { var skd = DB.skills[k]; return k === 'sk_charm' || k === 'taming' || k === 'poly' || !!(skd && skd.summon); };
-  var setSt = function (who, key, n, mob) { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(who, key, n, mob); else { who.statuses = who.statuses || {}; who.statuses[key] = n; } };
-  var massStun = function (m) {
+  var keepBuff = function (k) {var __pi=__P.e(10702);try{ var skd = DB.skills[k]; return k === 'sk_charm' || k === 'taming' || k === 'poly' || !!(skd && skd.summon); }finally{__P.x(__pi)}};
+  var setSt = function (who, key, n, mob) {var __pi=__P.e(10703);try{ var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(who, key, n, mob); else { who.statuses = who.statuses || {}; who.statuses[key] = n; } }finally{__P.x(__pi)}};
+  var massStun = function (m) {var __pi=__P.e(10705);try{
     var p = P(), hit = 0;
-    chars().forEach(function (c) {
+    chars().forEach(function (c) {var __pi=__P.e(10704);try{
       var res = false;
       var forced = typeof W.__afkShockResist === 'function' ? W.__afkShockResist(c, m) : null;   // 頭目的衝擊之暈必中（afk-balance1101）：只看免疫
       if (forced !== null) res = forced;
       else try { res = c === p ? (typeof playerStatusResisted === 'function' && playerStatusResisted('stun', m)) : (typeof allyStatusResisted === 'function' && allyStatusResisted(c, 'stun', m)); } catch (e) {}
       if (!res) { setSt(c, 'stun', SK.stunDur, m); hit++; }
-    });
+    }finally{__P.x(__pi)}});
     log(tag('群體衝擊之暈', '#f97316') + esc(m.n) + ' 重擊大地——' + hit + ' 名角色暈眩了 ' + (SK.stunDur / 10) + ' 秒。');
-  };
-  var cancel = function (m) {
+  }finally{__P.x(__pi)}};
+  var cancel = function (m) {var __pi=__P.e(10707);try{
     var p = P();
-    chars().forEach(function (c) {
+    chars().forEach(function (c) {var __pi=__P.e(10706);try{
       if (!c.buffs) return;
       var kept = {}; for (var k in c.buffs) if (keepBuff(k)) kept[k] = c.buffs[k];
       c.buffs = kept;
       try { if (c === p) { if (typeof calcStats === 'function') calcStats(); } else if (typeof _allyLevelRecompute === 'function') _allyLevelRecompute(c); } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     log(tag('相消術', '#38bdf8') + esc(m.n) + ' 施放相消術，驅散了全隊的增益狀態！');
     try { if (!S().ff && typeof updateUI === 'function') updateUI(); } catch (e) {}
-  };
-  var nameOf = function (c) { return c === P() ? '你' : '協力·' + (c._allyName || '傭兵'); };
-  var pain = function (m) {
+  }finally{__P.x(__pi)}};
+  var nameOf = function (c) {var __pi=__P.e(10708);try{ return c === P() ? '你' : '協力·' + (c._allyName || '傭兵'); }finally{__P.x(__pi)}};
+  var pain = function (m) {var __pi=__P.e(10709);try{
     var cs = chars(); if (!cs.length) return;
     var c = cs[Math.floor(Math.random() * cs.length)];
     try { Object.defineProperty(m, '_dbPain', { value: { who: c, until: tk() + SK.painDur }, writable: true, configurable: true, enumerable: false }); } catch (e) { m._dbPain = { who: c, until: tk() + SK.painDur }; }   // 11-11：不能進存檔（who 是角色本身，會變成循環參照，整個存檔失敗）
     log(tag('疼痛的歡愉', '#e879f9') + esc(m.n) + ' 對' + nameOf(c) + '施放疼痛的歡愉——10 秒內' + nameOf(c) + '下一次打它的傷害 25% 會反彈回去（反彈一次就消失）！');
-  };
-  var drainMp = function (m) {
+  }finally{__P.x(__pi)}};
+  var drainMp = function (m) {var __pi=__P.e(10711);try{
     var sum = 0;
     // Ping 11-15：MP 不夠吸的部分改扣 HP（照比例：缺幾 % 的最大 MP 就扣幾 % 的最大 HP；沒有 MP 的人扣最大 HP 5%）；最少留 1 HP，不會因此倒下
     var p = P(), hpSum = 0;
-    chars().forEach(function (c) {
+    chars().forEach(function (c) {var __pi=__P.e(10710);try{
       var mx = Number(c.mmp) || 0, cur = Number(c.mp) || 0, want = Math.floor(mx * SK.mpPct), d = Math.min(cur, want);
       if (d > 0) { c.mp = cur - d; sum += d; }
       var shortPct = mx > 0 ? (want > 0 ? (want - d) / mx : 0) : SK.mpPct;
@@ -183,39 +183,39 @@
         if (c === p) { var h0 = Number(p.hp) || 1; p.hp = Math.max(1, h0 - cut); hpSum += h0 - p.hp; }
         else { var a0 = Number(c.curHp) || 1; c.curHp = Math.max(1, a0 - cut); hpSum += a0 - c.curHp; }
       }
-    });
+    }finally{__P.x(__pi)}});
     log(tag('吸魔', '#818cf8') + esc(m.n) + ' 吸走了全隊最大 MP 的 5%（共 ' + sum + ' 點）' + (hpSum > 0 ? '；MP 不夠的人改被吸走 HP（共 ' + hpSum + ' 點）' : '') + '。');
-  };
+  }finally{__P.x(__pi)}};
   var resCut = 0, resMap = null, resIdle = 0;
-  var applyResPlayer = function () { try { if (typeof recomputeStats === 'function') recomputeStats(); else if (typeof calcStats === 'function') calcStats(); } catch (e) {} };
-  var shredRes = function (m) {
+  var applyResPlayer = function () {var __pi=__P.e(10712);try{ try { if (typeof recomputeStats === 'function') recomputeStats(); else if (typeof calcStats === 'function') calcStats(); } catch (e) {} }finally{__P.x(__pi)}};
+  var shredRes = function (m) {var __pi=__P.e(10713);try{
     if (resCut >= SK.resMax) return;
     resCut = Math.min(SK.resMax, resCut + SK.resStep); resMap = mapState.current;
     applyResPlayer(); syncAllyRes();
     log(tag('蝕抗', '#94a3b8') + esc(m.n) + ' 侵蝕了全隊的五屬性抗性 −' + SK.resStep + '（目前 −' + resCut + '，最多 −' + SK.resMax + '）。');
-  };
-  var clearRes = function () { if (!resCut) return; resCut = 0; resMap = null; applyResPlayer(); syncAllyRes(); };
-  var syncAllyRes = function () {
+  }finally{__P.x(__pi)}};
+  var clearRes = function () {var __pi=__P.e(10714);try{ if (!resCut) return; resCut = 0; resMap = null; applyResPlayer(); syncAllyRes(); }finally{__P.x(__pi)}};
+  var syncAllyRes = function () {var __pi=__P.e(10717);try{
     var p = P(); if (!p) return;
-    GiranPartyView.combatAllies(p).forEach(function (a) {
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(10716);try{
       if (!a || !a.d) return;
       var ap = a._afkDbRes;
       if (!ap || ap.d !== a.d || ap.rn !== a._recompN) ap = { amt: 0 };   // 能力重建過＝之前扣的已經不在了
       var want = resCut, diff = want - ap.amt;
-      if (diff) RES_KEYS.forEach(function (k) { a.d[k] = (Number(a.d[k]) || 0) - diff; });
+      if (diff) RES_KEYS.forEach(function (k) {var __pi=__P.e(10715);try{ a.d[k] = (Number(a.d[k]) || 0) - diff; }finally{__P.x(__pi)}});
       a._afkDbRes = { amt: want, d: a.d, rn: a._recompN };
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(10719);try{
       var r = oRe.apply(this, arguments);
-      try { var p = P(); if (p && p.d && resCut > 0) RES_KEYS.forEach(function (k) { p.d[k] = (Number(p.d[k]) || 0) - resCut; }); } catch (e) {}
+      try { var p = P(); if (p && p.d && resCut > 0) RES_KEYS.forEach(function (k) {var __pi=__P.e(10718);try{ p.d[k] = (Number(p.d[k]) || 0) - resCut; }finally{__P.x(__pi)}}); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { recomputeStats = W.recomputeStats; } catch (e) {}
   }
-  var bossSkills = function (m) {
+  var bossSkills = function (m) {var __pi=__P.e(10720);try{
     var t = tk(), s = m._dbSk;
     if (!s) s = m._dbSk = { stun: t + 80, cancel: t + 150, pain: t + 50, mp: t + SK.mp, res: t + SK.res };
     if (W.__afkHalted && W.__afkHalted(m)) { for (var k in s) s[k]++; return; }   // 被暈／凍住時招式往後延
@@ -224,14 +224,14 @@
     if (t >= s.pain) { s.pain = t + SK.pain; pain(m); }
     if (t >= s.mp) { s.mp = t + SK.mp; drainMp(m); }
     if (t >= s.res) { s.res = t + SK.res; shredRes(m); }
-  };
+  }finally{__P.x(__pi)}};
 
   // 疼痛的歡愉：那名角色打這隻王的傷害（最後結算之後）50% 反彈給他自己
   var painLogAt = 0;
-  var hookPain = function () {
+  var hookPain = function () {var __pi=__P.e(10722);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.__afkDreamBoss) return;
     var oD = C.damage;
-    C.damage = function (actor, target, amount, opt) {
+    C.damage = function (actor, target, amount, opt) {var __pi=__P.e(10721);try{
       var r = oD.apply(this, arguments);
       try {
         var pn = target && target._dbPain;
@@ -245,67 +245,67 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     C.__afkDreamBoss = true;
-  };
+  }finally{__P.x(__pi)}};
   hookPain();
 
   // ── 副本侵蝕 ──
   var DRAIN = { base: 0.01, step: 0.01, per: 600, finalFlat: 0.01 }, drain = { map: null, t0: 0, lv: 0 };   // finalFlat：一轉女神固定每秒 1%、不遞增（2026-11-01 19:16）
   var FINAL_MAP = 'afk_final_sea';
-  var drainZone = function () {
+  var drainZone = function () {var __pi=__P.e(10723);try{
     var key = (typeof mapState !== 'undefined' && mapState.current) || '';
     if (key === FINAL_MAP) return !!(S()._afkFinal && S()._afkFinalNovice);   // 一轉女神
     if (key === 'rift_battle' || S().prideClimb) return false;
     return inDungeon();
-  };
-  var drainStep = function () {
+  }finally{__P.x(__pi)}};
+  var drainStep = function () {var __pi=__P.e(10726);try{
     var key = mapState.current, t = tk();
     if (!drainZone()) { drain.map = null; return; }
     if (drain.map !== key) { drain.map = key; drain.t0 = t; drain.lv = 0; return; }
     // 玩家 2026-10-31 01:56：只在王在場時扣；王倒下（場上沒有活著的王）就重置，下一隻王從 1% 重新算
-    var bossUp = (mapState.mobs || []).some(function (m) { return m && m.boss && !m._dead && m.curHp > 0; });
+    var bossUp = (mapState.mobs || []).some(function (m) {var __pi=__P.e(10724);try{ return m && m.boss && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}});
     if (!bossUp) { drain.t0 = t; drain.lv = 0; return; }
     var el = t - drain.t0; if (el <= 0 || el % 10 !== 0) return;
     var fin = key === FINAL_MAP && DRAIN.finalFlat != null;   // 一轉女神：遞增的侵蝕讓 11 分鐘左右必定全滅，打不到 10 分鐘以上的仗——改成固定
     var lv = fin ? 0 : Math.floor(el / DRAIN.per), pct = fin ? DRAIN.finalFlat : DRAIN.base + DRAIN.step * lv, p = P();
     if (lv !== drain.lv || el === 10) { drain.lv = lv; log(tag('副本侵蝕', '#a855f7') + '夢域在副本裡蔓延——全隊每秒失去最大 HP 與 MP 的 ' + Math.round(pct * 100) + '%' + (fin ? '。' : '（每過 1 分鐘 +1%）。')); }
-    chars().forEach(function (c) {
+    chars().forEach(function (c) {var __pi=__P.e(10725);try{
       var mh = Number(c === p ? c.mhp : c.mhp) || 0, mm = Number(c.mmp) || 0;
       if (mm > 0) c.mp = Math.max(0, (Number(c.mp) || 0) - Math.floor(mm * pct));
       var d = Math.max(1, Math.floor(mh * pct));
       if (c === p) { p.hp -= d; W.__afkDrainHit = (Number(W.__afkDrainHit) || 0) + d; if (p.hp <= 0 && !p.dead && typeof killPlayer === 'function') killPlayer(); }   // __afkDrainHit：聖十字之盾只擋一半（afk-castle-guards）
       else { c.curHp = (Number(c.curHp) || 0) - d; if (c.curHp <= 0) { c.curHp = 0; c._downed = true; c._reviveCd = 150; } }
-    });
+    }finally{__P.x(__pi)}});
     try { if (!S().ff && typeof updateUI === 'function') updateUI(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 每個 tick ──
   var lastMap = null;
-  var step = function () {
+  var step = function () {var __pi=__P.e(10728);try{
     var cur = (typeof mapState !== 'undefined' && mapState.current) || '';
     if (cur !== lastMap) { lastMap = cur; dots.length = 0; lastEntry = {}; }
     if (!on()) { dots.length = 0; clearRes(); drain.map = null; return; }
     if (typeof W.__afkGraceOn === 'function' && W.__afkGraceOn()) return;   // 開場保護中（afk-bossrules）：出場傷害、侵蝕延後
     drainStep();
     var dgBossAlive = false;
-    (mapState.mobs || []).forEach(function (m) {
+    (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(10727);try{
       if (!m || m._dead || !(m.curHp > 0)) return;
       if (!m._dbSeen) { m._dbSeen = true; var k = classify(m); m._dbKind = k; if (k && (typeof W.__afkBossRankOk !== 'function' || W.__afkBossRankOk(m))) entrance(m, k); }   // 多王：只有第一隻放（afk-bossrules）
       if (m._dbKind === 'dungeon') { dgBossAlive = true; bossSkills(m); }
-    });
+    }finally{__P.x(__pi)}});
     tickDots();
     if (resCut) {
       if (resMap !== cur) clearRes();
       else if (!dgBossAlive) { if (++resIdle >= 50) { resIdle = 0; clearRes(); } }
       else { resIdle = 0; if (tk() % 10 === 0) syncAllyRes(); }
     }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-dreamboss] tick', e); } } return r; };
+    W.tick = function () {var __pi=__P.e(10729);try{ var t0 = tk(), r = oTick.apply(this, arguments); if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-dreamboss] tick', e); } } return r; }finally{__P.x(__pi)}};
   }
 
   W.__afkDreamBoss = { on: on, ENTRY: ENTRY, SWARM: SWARM, SWARM_PCT: SWARM_PCT, SK: SK, step: step, everyone: everyone, pctCur: pctCur, inDungeon: inDungeon, classify: classify, entrance: entrance,
-    resCut: function () { return resCut; }, dots: function () { return dots.slice(); }, _reset: function () { dots.length = 0; lastEntry = {}; clearRes(); drain.map = null; }, DRAIN: DRAIN, drainZone: drainZone, _drain: drainStep };
-})();
+    resCut: function () { return resCut; }, dots: function () { return dots.slice(); }, _reset: function () {var __pi=__P.e(10730);try{ dots.length = 0; lastEntry = {}; clearRes(); drain.map = null; }finally{__P.x(__pi)}}, DRAIN: DRAIN, drainZone: drainZone, _drain: drainStep };
+}finally{__P.x(__pi)}})();

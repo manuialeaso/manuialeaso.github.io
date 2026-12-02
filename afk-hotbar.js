@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-hotbar.js — 道具熱鍵列 F5～F12（玩家 2026-10-27 指定）
  *
  * ‧左欄最底下一塊天堂風格的熱鍵面板：兩組四格，左右滑動，F5～F12
@@ -22,18 +22,18 @@
  *     自動格吃技能設定「攻擊技能」的 MP 門檻（MP 低於門檻不自動放）；手動插隊不看門檻。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9788);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'hotbar', name: '道具熱鍵列 F5～F12', desc: '兩組四格熱鍵，任何道具、裝備、魔法都能放，鍵盤 F5～F12 可用', group: '遊戲介面' });
   var on = function () { return !T || T.enabled('hotbar'); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(9698);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var KEYS = ['F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'], N = 8;
   var pageIndex=0,pageOwner=null,dragging=false,touchBusy=false,suppressClickUntil=0;
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var esc = function (x) {var __pi=__P.e(9700);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(9699);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(9701);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 樣式（原創的暗金屬框，仿天堂熱鍵列的排法）──
-  var css = function () {
+  var css = function () {var __pi=__P.e(9702);try{
     if (document.getElementById('afk-hotbar-css')) return;
     var st = document.createElement('style'); st.id = 'afk-hotbar-css';
     st.textContent = [
@@ -87,28 +87,28 @@
       '#afk-hotbar-pick .ft button{padding:4px 12px;border-radius:4px;border:1px solid #805839;background:#2b2a30;color:#ddd8d2;cursor:pointer}'
     ].join('\n');
     document.head.appendChild(st);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 資料 ──
-  var slots=function(key,empty){var p=P();if(!p)return Array(N).fill(empty);if(!Array.isArray(p[key]))p[key]=[];while(p[key].length<N)p[key].push(empty);return p[key];};
-  var bar = function () { return P()?slots('_afkHotbar',null):null; };
-  var locked = function () { var p = P(); return !!(p && p._afkHotbarLock); };
+  var slots=function(key,empty){var __pi=__P.e(9703);try{var p=P();if(!p)return Array(N).fill(empty);if(!Array.isArray(p[key]))p[key]=[];while(p[key].length<N)p[key].push(empty);return p[key];}finally{__P.x(__pi)}};
+  var bar = function () {var __pi=__P.e(9704);try{ return P()?slots('_afkHotbar',null):null; }finally{__P.x(__pi)}};
+  var locked = function () {var __pi=__P.e(9705);try{ var p = P(); return !!(p && p._afkHotbarLock); }finally{__P.x(__pi)}};
   // 自動施法設定（每格）：auto＝是否自動；cond＝'all'｜'multi'｜'boss'
-  var autoArr = function () { return slots('_afkHotbarAuto',false); };
-  var condArr = function () { return slots('_afkHotbarCond','all'); };
-  var itemAuto=function(id){return W.AFK_HOTBAR_ITEMS&&W.AFK_HOTBAR_ITEMS.describe(id);};
-  var autoLabels=function(id){var info=itemAuto(id);return info?W.AFK_HOTBAR_ITEMS.conditions(info):COND_N;};
-  var findInv = function (id) { var p = P(); if (!p) return null; var list = (p.inv || []).filter(function (i) { return i && i.id === id; }); if (!list.length) return null; list.sort(function (a, b) { return (b.cnt || 1) - (a.cnt || 1); }); return list[0]; };
-  var countOf = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (s, i) { return s + ((i && i.id === id) ? (i.cnt || 1) : 0); }, 0) : 0; };
-  var wornSlot = function (id) { var p = P(); if (!p || !p.eq) return null; for (var k in p.eq) if (p.eq[k] && p.eq[k].id === id) return k; return null; };
-  var isEquip = function (d) { return !!d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc'); };
-  var skOf = function (id) { return (typeof id === 'string' && id.indexOf('sk:') === 0) ? (DB.skills[id.slice(3)] || null) : null; };
-  var learned = function (skId) { var p = P(); return !!(p && (p.skills || []).indexOf(skId) >= 0); };
-  var skIcon = function (sk) { try { return getIconUrl(sk, true); } catch (e) { return ''; } };
-  var castable = function (id) { var sk = DB.skills[id]; return !!(sk && sk.type !== 'passive' && !sk.passive && sk.n); };
+  var autoArr = function () {var __pi=__P.e(9706);try{ return slots('_afkHotbarAuto',false); }finally{__P.x(__pi)}};
+  var condArr = function () {var __pi=__P.e(9707);try{ return slots('_afkHotbarCond','all'); }finally{__P.x(__pi)}};
+  var itemAuto=function(id){var __pi=__P.e(9708);try{return W.AFK_HOTBAR_ITEMS&&W.AFK_HOTBAR_ITEMS.describe(id);}finally{__P.x(__pi)}};
+  var autoLabels=function(id){var __pi=__P.e(9709);try{var info=itemAuto(id);return info?W.AFK_HOTBAR_ITEMS.conditions(info):COND_N;}finally{__P.x(__pi)}};
+  var findInv = function (id) {var __pi=__P.e(9710);try{ var p = P(); if (!p) return null; var list = (p.inv || []).filter(function (i) { return i && i.id === id; }); if (!list.length) return null; list.sort(function (a, b) { return (b.cnt || 1) - (a.cnt || 1); }); return list[0]; }finally{__P.x(__pi)}};
+  var countOf = function (id) {var __pi=__P.e(9712);try{ var p = P(); return p ? (p.inv || []).reduce(function (s, i) {var __pi=__P.e(9711);try{ return s + ((i && i.id === id) ? (i.cnt || 1) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var wornSlot = function (id) {var __pi=__P.e(9713);try{ var p = P(); if (!p || !p.eq) return null; for (var k in p.eq) if (p.eq[k] && p.eq[k].id === id) return k; return null; }finally{__P.x(__pi)}};
+  var isEquip = function (d) {var __pi=__P.e(9714);try{ return !!d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc'); }finally{__P.x(__pi)}};
+  var skOf = function (id) {var __pi=__P.e(9715);try{ return (typeof id === 'string' && id.indexOf('sk:') === 0) ? (DB.skills[id.slice(3)] || null) : null; }finally{__P.x(__pi)}};
+  var learned = function (skId) {var __pi=__P.e(9716);try{ var p = P(); return !!(p && (p.skills || []).indexOf(skId) >= 0); }finally{__P.x(__pi)}};
+  var skIcon = function (sk) {var __pi=__P.e(9717);try{ try { return getIconUrl(sk, true); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  var castable = function (id) {var __pi=__P.e(9718);try{ var sk = DB.skills[id]; return !!(sk && sk.type !== 'passive' && !sk.passive && sk.n); }finally{__P.x(__pi)}};
 
   // ── 觸發 ──
-  var fire = function (i) {
+  var fire = function (i) {var __pi=__P.e(9719);try{
     if (!on()||!Number.isInteger(i)||i<0||i>=N) return;
     var p = P(), b = bar(); if (!p || !b) return;
     var id = b[i]; if (!id) { pick(i); return; }
@@ -134,14 +134,14 @@
       try { useItem(it2.uid, false, true); } catch (e) { console.warn('[AFK-hotbar]', e); }
     }
     schedule(true);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 選擇要放什麼 ──
   var layer = null;
-  var closePick = function () { var m = document.getElementById('afk-hotbar-pick'); if (m) m.remove(); if (layer && W.AFK_UI && AFK_UI.closeLayer) { var l = layer; layer = null; try { AFK_UI.closeLayer(l); } catch (e) {} } layer = null; };
-  var groupOf = function (d) { if (d.type === 'wpn') return '武器'; if (d.type === 'arm') return '防具'; if (d.type === 'acc') return '飾品'; if (d.type === 'pot') return '藥水'; if (d.type === 'scroll') return '卷軸'; if (d.type === 'skillbk') return '技能書'; return '道具'; };
+  var closePick = function () {var __pi=__P.e(9720);try{ var m = document.getElementById('afk-hotbar-pick'); if (m) m.remove(); if (layer && W.AFK_UI && AFK_UI.closeLayer) { var l = layer; layer = null; try { AFK_UI.closeLayer(l); } catch (e) {} } layer = null; }finally{__P.x(__pi)}};
+  var groupOf = function (d) {var __pi=__P.e(9721);try{ if (d.type === 'wpn') return '武器'; if (d.type === 'arm') return '防具'; if (d.type === 'acc') return '飾品'; if (d.type === 'pot') return '藥水'; if (d.type === 'scroll') return '卷軸'; if (d.type === 'skillbk') return '技能書'; return '道具'; }finally{__P.x(__pi)}};
   var ORDER = ['魔法', '藥水', '卷軸', '道具', '武器', '防具', '飾品', '技能書'];
-  var pick = function (i) {
+  var pick = function (i) {var __pi=__P.e(9731);try{
     if(!Number.isInteger(i)||i<0||i>=N)return;
     if (locked()) { sys('<span class="text-amber-300">熱鍵列已鎖住，先解鎖再改。</span>'); return; }
     var p = P(); if (!p) return; css(); closePick();
@@ -153,34 +153,34 @@
       hc = document.createElement('div'); hc.className = 'hc';
       var labels=autoLabels(bar()[i]);
       hc.innerHTML = '<label><input type="checkbox" data-auto="1"' + ((curLane||curItem) && autoArr()[i] ? ' checked' : '') + '> 自動使用／施放</label>'
-        + '<span>條件</span><select data-cond="1">' + Object.keys(labels).map(function (k) { return '<option value="' + k + '"' + (condArr()[i] === k ? ' selected' : '') + '>' + labels[k] + '</option>'; }).join('') + '</select>'
+        + '<span>條件</span><select data-cond="1">' + Object.keys(labels).map(function (k) {var __pi=__P.e(9722);try{ return '<option value="' + k + '"' + (condArr()[i] === k ? ' selected' : '') + '>' + labels[k] + '</option>'; }finally{__P.x(__pi)}}).join('') + '</select>'
         + '<small>補血／補魔依比例，增益藥水、料理及輔助卷軸在效果結束後補用。勾選後再選道具即可；長按已配置格可調整。只使用背包未鎖定物品、不自動購買；沒有 AUTO 的道具保持手動。攻擊魔法沿用原本施法間隔與 MP 門檻。</small>';
       m.querySelector('.box').insertBefore(hc, m.querySelector('.ls'));
-      hc.addEventListener('change', function (ev) {
+      hc.addEventListener('change', function (ev) {var __pi=__P.e(9723);try{
         var cs = skOf(bar()[i]); if (!(cs && HC.lane(cs))&&!itemAuto(bar()[i])) return;
         if (ev.target.matches('[data-auto]')) autoArr()[i] = !!ev.target.checked;
         if (ev.target.matches('[data-cond]')) condArr()[i] = ev.target.value;
         render(); save();
-      });
+      }finally{__P.x(__pi)}});
     }
     var ls = m.querySelector('.ls'), inp = m.querySelector('input');
-    var build = function (q) {
+    var build = function (q) {var __pi=__P.e(9729);try{
       q = (q || '').trim().toLowerCase();
       var seen = {}, rows = [];
-      (p.inv || []).forEach(function (it) { if (!it || !it.id || seen[it.id]) return; var d = DB.items[it.id]; if (!d) return; seen[it.id] = 1; if (q && String(d.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: it.id, d: d, g: groupOf(d), cnt: countOf(it.id) }); });
-      if (p.eq) Object.keys(p.eq).forEach(function (k) { var it = p.eq[k]; if (!it || !it.id || seen[it.id]) return; var d = DB.items[it.id]; if (!d) return; seen[it.id] = 1; if (q && String(d.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: it.id, d: d, g: groupOf(d), cnt: 0, worn: true }); });
-      (p.skills || []).forEach(function (sid) { if (!castable(sid)) return; var sk = DB.skills[sid]; if (q && String(sk.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: 'sk:' + sid, d: sk, g: '魔法', sk: true }); });
-      rows.sort(function (a, b) { return (ORDER.indexOf(a.g) - ORDER.indexOf(b.g)) || String(a.d.n).localeCompare(String(b.d.n), 'zh-Hant'); });
+      (p.inv || []).forEach(function (it) {var __pi=__P.e(9724);try{ if (!it || !it.id || seen[it.id]) return; var d = DB.items[it.id]; if (!d) return; seen[it.id] = 1; if (q && String(d.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: it.id, d: d, g: groupOf(d), cnt: countOf(it.id) }); }finally{__P.x(__pi)}});
+      if (p.eq) Object.keys(p.eq).forEach(function (k) {var __pi=__P.e(9725);try{ var it = p.eq[k]; if (!it || !it.id || seen[it.id]) return; var d = DB.items[it.id]; if (!d) return; seen[it.id] = 1; if (q && String(d.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: it.id, d: d, g: groupOf(d), cnt: 0, worn: true }); }finally{__P.x(__pi)}});
+      (p.skills || []).forEach(function (sid) {var __pi=__P.e(9726);try{ if (!castable(sid)) return; var sk = DB.skills[sid]; if (q && String(sk.n).toLowerCase().indexOf(q) < 0) return; rows.push({ id: 'sk:' + sid, d: sk, g: '魔法', sk: true }); }finally{__P.x(__pi)}});
+      rows.sort(function (a, b) {var __pi=__P.e(9727);try{ return (ORDER.indexOf(a.g) - ORDER.indexOf(b.g)) || String(a.d.n).localeCompare(String(b.d.n), 'zh-Hant'); }finally{__P.x(__pi)}});
       var h = '', last = null;
-      rows.forEach(function (r) {
+      rows.forEach(function (r) {var __pi=__P.e(9728);try{
         if (r.g !== last) { last = r.g; h += '<div class="grp">' + r.g + '</div>'; }
         h += '<div class="it" data-id="' + esc(r.id) + '" title="' + esc(r.d.n) + '"><img src="' + esc(r.sk ? skIcon(r.d) : getIconUrl(r.d)) + '" alt="" onerror="this.style.visibility=\'hidden\'"><span>' + esc(r.d.n) + (r.worn ? '（裝備中）' : (r.cnt > 1 ? ' ×' + r.cnt : '')) + '</span></div>';
-      });
+      }finally{__P.x(__pi)}});
       ls.innerHTML = h || '<div class="grp">背包裡沒有東西</div>';
-    };
+    }finally{__P.x(__pi)}};
     build('');
     inp.addEventListener('input', function () { build(inp.value); });
-    m.addEventListener('click', function (ev) {
+    m.addEventListener('click', function (ev) {var __pi=__P.e(9730);try{
       if (ev.target === m || ev.target.closest('[data-close]')) { closePick(); return; }
       if (ev.target.closest('[data-clear]')) { bar()[i] = null;autoArr()[i]=false;condArr()[i]='all'; closePick(); render(); save(); return; }
       var it = ev.target.closest('.it'); if (!it) return;
@@ -192,18 +192,18 @@
       autoArr()[i] = !!((nLane||nItem) && wantAuto); condArr()[i] = Object.hasOwn(names,wantCond)?wantCond:(nItem?'smart':'all');
       b[i] = id; closePick(); render(); save();
       sys('<span class="text-emerald-300">F' + (5 + i) + ' 設為 ' + esc((nsk || DB.items[id] || {}).n || id) + (autoArr()[i] ? '（自動：'+esc(names[condArr()[i]])+'）':'（手動）') + '。</span>');
-    });
+    }finally{__P.x(__pi)}});
     layer = (W.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(closePick) : null;
     try { inp.focus(); } catch (e) {}
-  };
-  var save = function () { try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var save = function () {var __pi=__P.e(9732);try{ try { if (typeof saveGame === 'function') saveGame(); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 畫面 ──
   var MQ = '(max-width: 768px), (max-height: 520px) and (pointer: coarse)';
-  var mobileGeom = function () { try { return document.body.classList.contains('m-unified') || (document.body.classList.contains('m-mobile') && W.matchMedia(MQ).matches); } catch (e) { return false; } };
+  var mobileGeom = function () {var __pi=__P.e(9733);try{ try { return document.body.classList.contains('m-unified') || (document.body.classList.contains('m-mobile') && W.matchMedia(MQ).matches); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var lastHtml = '';
   var lockButton;
-  function placeLock(host, isLocked) {
+  function placeLock(host, isLocked) {var __pi=__P.e(9735);try{
     if (!lockButton) {
       lockButton = document.createElement('button');
       lockButton.type = 'button';
@@ -212,13 +212,13 @@
       var icon = document.createElement('i');
       icon.setAttribute('aria-hidden', 'true');
       lockButton.appendChild(icon);
-      lockButton.addEventListener('click', function () {
+      lockButton.addEventListener('click', function () {var __pi=__P.e(9734);try{
         var current = P();
         if (!current || !on()) return;
         current._afkHotbarLock = !current._afkHotbarLock;
         render();
         save();
-      });
+      }finally{__P.x(__pi)}});
     }
     var vitals = document.body.classList.contains('m-unified') && document.body.classList.contains('giran-chrome') && document.getElementById('giran-vitals');
     var parent = vitals || host.firstElementChild;
@@ -231,17 +231,17 @@
       lockButton.firstChild.textContent = isLocked ? '🔒' : '🔓';
       lockButton.title = isLocked ? '已鎖住：F5～F12 交還瀏覽器；仍可點格子使用及滑動，但不能換內容。' : '右鍵或長按格子可配置；點鎖頭避免誤改。';
     }
-  }
+  }finally{__P.x(__pi)}}
   // 流派自動施放 8 格（Ping 11-13 03:22）：有流派時熱鍵變四組，第三、四組是流派專用（merged/class-ui 的 hotbarPages 給內容、處理點擊與冷卻）
-  var clsPages = function () { try { var U = W.LineageClassUI; return U && U.hotbarPages ? U.hotbarPages() : null; } catch (e) { return null; } };
+  var clsPages = function () {var __pi=__P.e(9736);try{ try { var U = W.LineageClassUI; return U && U.hotbarPages ? U.hotbarPages() : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
   var nPages = function () { return clsPages() ? 4 : 2; };
-  var pageTo=function(index){
+  var pageTo=function(index){var __pi=__P.e(9738);try{
     pageIndex=Math.max(0,Math.min(nPages()-1,index));
     var host=document.getElementById('afk-hotbar'),pages=host&&host.querySelector('.hb-pages');
     if(pages)pages.scrollLeft=pageIndex*pages.clientWidth;
-    if(host)host.querySelectorAll('[data-hb-page]').forEach(function(b){b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));});
-  };
-  var render = function () {
+    if(host)host.querySelectorAll('[data-hb-page]').forEach(function(b){var __pi=__P.e(9737);try{b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));}finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var render = function () {var __pi=__P.e(9756);try{
     var host = document.getElementById('afk-hotbar'); var p = P();
     if (!on() || !p) { if (host) host.style.display = 'none'; if (lockButton) lockButton.remove(); return; }
     if(p!==pageOwner){pageOwner=p;pageIndex=0;lastHtml='';if(HC)HC.reset();}
@@ -249,28 +249,28 @@
     if (!host) {
       var col = document.getElementById('col-left'); if (!col) return; css();
       host = document.createElement('div'); host.id = 'afk-hotbar'; col.appendChild(host);
-      host.addEventListener('click', function (ev) {
+      host.addEventListener('click', function (ev) {var __pi=__P.e(9739);try{
         if(Date.now()<suppressClickUntil&&ev.target.closest('.hb-pages')){ev.preventDefault();return;}
         var pg=ev.target.closest('[data-hb-page]');if(pg){pageTo(Number(pg.dataset.hbPage));return;}
         if (ev.target.closest('.hb-cls')) return;   // 流派格：class-ui 自己處理
         if (ev.target.closest('.hb-moon')) { if (W.AFK_SCREEN) W.AFK_SCREEN.start(); return; }
         var s = ev.target.closest('.hb-slot'); if (!s) return; fire(Number(s.getAttribute('data-i')));
-      });
-      host.addEventListener('contextmenu', function (ev) { if (ev.target.closest('.hb-cls')) return; var s = ev.target.closest('.hb-slot'); if (!s) return; ev.preventDefault(); pick(Number(s.getAttribute('data-i'))); });
+      }finally{__P.x(__pi)}});
+      host.addEventListener('contextmenu', function (ev) {var __pi=__P.e(9740);try{ if (ev.target.closest('.hb-cls')) return; var s = ev.target.closest('.hb-slot'); if (!s) return; ev.preventDefault(); pick(Number(s.getAttribute('data-i'))); }finally{__P.x(__pi)}});
       var pressT = null, pressI = -1;
-      host.addEventListener('touchstart', function (ev) { if (ev.target.closest('.hb-cls')) return; var s = ev.target.closest('.hb-slot'); if (!s) return;touchBusy=true; pressI = Number(s.getAttribute('data-i')); pressT = setTimeout(function () { pressT = null;suppressClickUntil=Date.now()+700; pick(pressI); }, 550); }, { passive: true });
-      ['touchend', 'touchmove', 'touchcancel'].forEach(function (t) { host.addEventListener(t, function () { if (pressT) { clearTimeout(pressT); pressT = null; } }, { passive: true }); });
-      ['touchend','touchcancel'].forEach(function(t){host.addEventListener(t,function(){touchBusy=false;schedule();},{passive:true});});
+      host.addEventListener('touchstart', function (ev) {var __pi=__P.e(9742);try{ if (ev.target.closest('.hb-cls')) return; var s = ev.target.closest('.hb-slot'); if (!s) return;touchBusy=true; pressI = Number(s.getAttribute('data-i')); pressT = setTimeout(function () {var __pi=__P.e(9741);try{ pressT = null;suppressClickUntil=Date.now()+700; pick(pressI); }finally{__P.x(__pi)}}, 550); }finally{__P.x(__pi)}}, { passive: true });
+      ['touchend', 'touchmove', 'touchcancel'].forEach(function (t) {var __pi=__P.e(9744);try{ host.addEventListener(t, function () {var __pi=__P.e(9743);try{ if (pressT) { clearTimeout(pressT); pressT = null; } }finally{__P.x(__pi)}}, { passive: true }); }finally{__P.x(__pi)}});
+      ['touchend','touchcancel'].forEach(function(t){var __pi=__P.e(9745);try{host.addEventListener(t,function(){touchBusy=false;schedule();},{passive:true});}finally{__P.x(__pi)}});
       var pointer=null;
-      host.addEventListener('pointerdown',function(ev){
+      host.addEventListener('pointerdown',function(ev){var __pi=__P.e(9746);try{
         var pages=ev.target.closest('.hb-pages');if(!pages||ev.button!==0||!ev.isPrimary)return;
         // A fresh press can use the new group's slot immediately after a swipe.
         suppressClickUntil=0;pointer={x:ev.clientX,left:pages.scrollLeft,pages:pages,type:ev.pointerType};
-      });
-      W.addEventListener('pointermove',function(ev){if(!pointer)return;var dx=ev.clientX-pointer.x;if(Math.abs(dx)>10){dragging=true;suppressClickUntil=Date.now()+700;if(pressT){clearTimeout(pressT);pressT=null;}}if(dragging&&pointer.type==='mouse'){pointer.pages.scrollLeft=pointer.left-dx;ev.preventDefault();}},{passive:false});
-      var endDrag=function(){if(!pointer)return;var was=dragging,type=pointer.type,left=pointer.pages.scrollLeft,width=pointer.pages.clientWidth;pointer=null;dragging=false;if(was){suppressClickUntil=Date.now()+400;if(type==='mouse')pageTo(Math.round(left/Math.max(1,width)));}schedule();};
+      }finally{__P.x(__pi)}});
+      W.addEventListener('pointermove',function(ev){var __pi=__P.e(9747);try{if(!pointer)return;var dx=ev.clientX-pointer.x;if(Math.abs(dx)>10){dragging=true;suppressClickUntil=Date.now()+700;if(pressT){clearTimeout(pressT);pressT=null;}}if(dragging&&pointer.type==='mouse'){pointer.pages.scrollLeft=pointer.left-dx;ev.preventDefault();}}finally{__P.x(__pi)}},{passive:false});
+      var endDrag=function(){var __pi=__P.e(9748);try{if(!pointer)return;var was=dragging,type=pointer.type,left=pointer.pages.scrollLeft,width=pointer.pages.clientWidth;pointer=null;dragging=false;if(was){suppressClickUntil=Date.now()+400;if(type==='mouse')pageTo(Math.round(left/Math.max(1,width)));}schedule();}finally{__P.x(__pi)}};
       W.addEventListener('pointerup',endDrag);W.addEventListener('pointercancel',endDrag);
-      host.addEventListener('wheel',function(ev){if(!ev.target.closest('.hb-pages')||ev.ctrlKey)return;var delta=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY;if(Math.abs(delta)<8)return;var next=Math.max(0,Math.min(nPages()-1,pageIndex+(delta>0?1:-1)));if(next!==pageIndex){ev.preventDefault();pageTo(next);}},{passive:false});
+      host.addEventListener('wheel',function(ev){var __pi=__P.e(9749);try{if(!ev.target.closest('.hb-pages')||ev.ctrlKey)return;var delta=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY;if(Math.abs(delta)<8)return;var next=Math.max(0,Math.min(nPages()-1,pageIndex+(delta>0?1:-1)));if(next!==pageIndex){ev.preventDefault();pageTo(next);}}finally{__P.x(__pi)}},{passive:false});
     }
     host.style.display = '';
     // 手機（玩家 2026-10-27）：放到戰鬥畫面正下方那塊空白，戰鬥時一眼看到藥水等道具還剩多少；桌機照舊在左欄最底下
@@ -281,7 +281,7 @@
     var cp = clsPages(); if (!cp && pageIndex > 1) pageIndex = 0;
     var h = '<div class="hb-top">' + (W.AFK_SCREEN ? '<button type="button" class="hb-moon" aria-label="休眠掛網" title="休眠掛網">☾</button>' : '<div style="width:22px"></div>') + '<div class="hb-pager" role="tablist" aria-label="左右滑動切換熱鍵"><button type="button" role="tab" data-hb-page="0" aria-label="第一組熱鍵 F5 至 F8" title="第一組 F5–F8" aria-selected="'+(pageIndex===0)+'"></button><button type="button" role="tab" data-hb-page="1" aria-label="第二組熱鍵 F9 至 F12" title="第二組 F9–F12" aria-selected="'+(pageIndex===1)+'"></button>'+(cp?'<button type="button" role="tab" data-hb-page="2" aria-label="流派自動施放 1 至 4" title="流派 1–4" aria-selected="'+(pageIndex===2)+'"></button><button type="button" role="tab" data-hb-page="3" aria-label="流派自動施放 5 至 8" title="流派 5–8" aria-selected="'+(pageIndex===3)+'"></button>':'')+'</div></div><div class="hb-pages"><div class="hb-page" aria-label="第一組 F5 至 F8"><div class="hb-row">';
     for (var i = 0; i < N; i++) {
-      if(i===4)h+='</div><div class="hb-names">'+b.slice(0,4).map(function(id){var d=id&&(skOf(id)||DB.items[id]);return '<span>'+(d?esc(d.n):'')+'</span>';}).join('')+'</div></div><div class="hb-page" aria-label="第二組 F9 至 F12"><div class="hb-row">';
+      if(i===4)h+='</div><div class="hb-names">'+b.slice(0,4).map(function(id){var __pi=__P.e(9750);try{var d=id&&(skOf(id)||DB.items[id]);return '<span>'+(d?esc(d.n):'')+'</span>';}finally{__P.x(__pi)}}).join('')+'</div></div><div class="hb-page" aria-label="第二組 F9 至 F12"><div class="hb-row">';
       var id = b[i], skd = skOf(id);
       if (skd) {
         var lr = learned(id.slice(3)), mpc = 0; try { mpc = P().d && P().d.getMpCost ? P().d.getMpCost(skd.mp || 0, skd.tier) : (skd.mp || 0); } catch (e) { mpc = skd.mp || 0; }
@@ -295,64 +295,64 @@
       var ia=autoArr()[i]&&itemAuto(id);
       h += '<div class="hb-slot' + (none ? ' none' : '') + (ws ? ' worn' : '') + '" data-i="' + i + '" title="' + esc(d.n) + (ia?'（自動使用）':ws ? '（裝備中，按一下卸下）' : (isEquip(d) ? '（按一下裝備）' : '')) + '"><span class="hb-key">F' + (5 + i) + '</span>'+(ia?'<span class="hb-auto">AUTO</span>':'')+'<img src="' + esc(getIconUrl(d)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' + (isEquip(d) ? '' : '<span class="hb-cnt">' + cnt + '</span>') + '</div>';
     }
-    h += '</div><div class="hb-names">' + b.slice(4,8).map(function (id) { var dd = id && (skOf(id) || DB.items[id]); return '<span>' + (dd ? esc(dd.n) : '') + '</span>'; }).join('') + '</div></div>' + (cp ? cp.pages.map(function (ph, k) { return '<div class="hb-page hb-cls-page" aria-label="流派自動施放第 ' + (k + 1) + ' 組"><div class="hb-row">' + ph + '</div><div class="hb-names">' + cp.names[k].map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div></div>'; }).join('') : '') + '</div>';
+    h += '</div><div class="hb-names">' + b.slice(4,8).map(function (id) {var __pi=__P.e(9751);try{ var dd = id && (skOf(id) || DB.items[id]); return '<span>' + (dd ? esc(dd.n) : '') + '</span>'; }finally{__P.x(__pi)}}).join('') + '</div></div>' + (cp ? cp.pages.map(function (ph, k) {var __pi=__P.e(9753);try{ return '<div class="hb-page hb-cls-page" aria-label="流派自動施放第 ' + (k + 1) + ' 組"><div class="hb-row">' + ph + '</div><div class="hb-names">' + cp.names[k].map(function (n) {var __pi=__P.e(9752);try{ return '<span>' + esc(n) + '</span>'; }finally{__P.x(__pi)}}).join('') + '</div></div>'; }finally{__P.x(__pi)}}).join('') : '') + '</div>';
     if (h !== lastHtml) { host.innerHTML = h; lastHtml = h;
-      host.querySelector('.hb-pages').addEventListener('scroll',function(){if(!this.clientWidth)return;pageIndex=Math.round(this.scrollLeft/this.clientWidth);host.querySelectorAll('[data-hb-page]').forEach(function(b){b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));});},{passive:true});
+      host.querySelector('.hb-pages').addEventListener('scroll',function(){var __pi=__P.e(9755);try{if(!this.clientWidth)return;pageIndex=Math.round(this.scrollLeft/this.clientWidth);host.querySelectorAll('[data-hb-page]').forEach(function(b){var __pi=__P.e(9754);try{b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));}finally{__P.x(__pi)}});}finally{__P.x(__pi)}},{passive:true});
       pageTo(pageIndex);
     }
     placeLock(host, lk);
-  };
+  }finally{__P.x(__pi)}};
   var pending = false;
   // 11-28 Ping：遊戲每次更新介面都會叫快捷列重組一次（每秒數十次）。非玩家操作的重組最多每 0.25 秒一次；按鍵、點擊照舊立即更新。
   var lastRender = 0, timer = 0;
-  var run = function () { pending = false; timer = 0; lastRender = performance.now(); try { render(); } catch (e) {} };
-  var schedule = function (urgent) {
+  var run = function () {var __pi=__P.e(9757);try{ pending = false; timer = 0; lastRender = performance.now(); try { render(); } catch (e) {} }finally{__P.x(__pi)}};
+  var schedule = function (urgent) {var __pi=__P.e(9758);try{
     if (urgent === true) { if (timer) { clearTimeout(timer); timer = 0; pending = false; } if (pending) return; pending = true; requestAnimationFrame(run); return; }
     if (pending) return; pending = true;
     var wait = 250 - (performance.now() - lastRender);
     if (wait > 0) timer = setTimeout(function () { requestAnimationFrame(run); }, wait); else requestAnimationFrame(run);
-  };
-  ['renderTabs', 'updateUI', 'loadGame'].forEach(function (fn) { var o = W[fn]; if (typeof o !== 'function') return; W[fn] = function () { var r = o.apply(this, arguments); schedule(); return r; }; });
+  }finally{__P.x(__pi)}};
+  ['renderTabs', 'updateUI', 'loadGame'].forEach(function (fn) {var __pi=__P.e(9760);try{ var o = W[fn]; if (typeof o !== 'function') return; W[fn] = function () {var __pi=__P.e(9759);try{ var r = o.apply(this, arguments); schedule(); return r; }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
 
   // ── 自動施法引擎（共用施法間隔＋法系 1.5 秒冷卻＋插隊）──
   var COND_N = { all: '一律', multi: '2 隻以上', boss: '只對頭目' };
-  var HC = (function () {
+  var HC = (function () {var __pi=__P.e(9786);try{
     if (T && T.register) T.register({ id: 'hotcast', name: '熱鍵自動施法', group: '遊戲玩法', seal: true, parent: 'hotbar',
       desc: '熱鍵上的攻擊類魔法可以勾「自動」：跟攻擊技能共用施法間隔（次數不變），法系輸出從熱鍵放出後各自 1.5 秒冷卻；手動按＝插隊到下一次施法' });
-    var hcOn = function () { return on() && (!T || T.enabled('hotcast')); };
+    var hcOn = function () {var __pi=__P.e(9761);try{ return on() && (!T || T.enabled('hotcast')); }finally{__P.x(__pi)}};
     var CD = 15, QWAIT = 50;   // 1.5 秒；插隊最多等 5 秒（tick＝0.1 秒）
     var cdUntil = Object.create(null), queue = null, stats = { lane: 0, hot: 0, queued: 0 };
     var displayed = new Map(), previousSpell = '';
-    var tk = function () { return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; };
+    var tk = function () {var __pi=__P.e(9762);try{ return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; }finally{__P.x(__pi)}};
     var lane = function (sk) { return !!(sk && sk.type === 'atk'); };
-    var magic = function (sk) { return !!(sk && sk.type === 'atk' && sk.dmgType === 'magic'); };
+    var magic = function (sk) {var __pi=__P.e(9763);try{ return !!(sk && sk.type === 'atk' && sk.dmgType === 'magic'); }finally{__P.x(__pi)}};
     var BAL = function () { return W.__afkBalance1101 || null; };
-    var cdLen = function (sid) { var b = BAL(), sk = DB.skills[sid]; return (b && (b.cdOn ? b.cdOn(sk, player) : (b.isAoe(sk) && b.aoeOn(player)))) ? (b.cdLen ? b.cdLen(sk, player) : b.AOE_CD) : CD; };   // 範圍魔法、粉碎能量 3 秒（afk-balance1101），其他法系 1.5 秒
-    var cdLeft = function (sid) {
+    var cdLen = function (sid) {var __pi=__P.e(9764);try{ var b = BAL(), sk = DB.skills[sid]; return (b && (b.cdOn ? b.cdOn(sk, player) : (b.isAoe(sk) && b.aoeOn(player)))) ? (b.cdLen ? b.cdLen(sk, player) : b.AOE_CD) : CD; }finally{__P.x(__pi)}};   // 範圍魔法、粉碎能量 3 秒（afk-balance1101），其他法系 1.5 秒
+    var cdLeft = function (sid) {var __pi=__P.e(9765);try{
       var u = cdUntil[sid] || 0, t = tk(); if (u - t > cdLen(sid)) { delete cdUntil[sid]; u = 0; }
       var own = Math.max(0, u - t), b = BAL(), g = b ? b.aoeLeft(player, sid) : 0;   // 範圍魔法的冷卻記在施法者身上（攻擊技能、手動放的也算）
       return Math.max(own, g);
-    };
-    function observed(sid) {
+    }finally{__P.x(__pi)}};
+    function observed(sid) {var __pi=__P.e(9766);try{
       var sk=DB.skills[sid], p=P();
       if(!p||!sk)return;
       var laneName={atk:'atkSk',heal:'healSk',convert:'convertSk',purify:'purifySk',buff:'buffSk'}[sk.type];
       var ticks=Math.max(p.manualCd?.[sid]||0,p.cds?.[laneName]||0,cdLeft(sid));
       if(ticks>0)displayed.set(sid,{end:tk()+ticks,duration:ticks});
-    }
-    var targetOk = function (sid, tg) {   // 照核心自動施法的判斷（即死標籤、標籤需求、不重複上狀態）
+    }finally{__P.x(__pi)}}
+    var targetOk = function (sid, tg) {var __pi=__P.e(9767);try{   // 照核心自動施法的判斷（即死標籤、標籤需求、不重複上狀態）
       var sk = DB.skills[sid]; if (!sk || !tg) return false;
       var ik = sk.instakill && sk.instakill.tag, need = sk.tagReq;
       if (sk.noRecastStatus && tg.st && tg.st[sk.noRecastStatus] > 0) return false;
       try { if (ik && (tg.boss || !mobHasTag(tg, ik))) return false; if (need && !mobHasTag(tg, need)) return false; } catch (e) { return false; }
       return true;
-    };
-    var condOk = function (c, tg) {
+    }finally{__P.x(__pi)}};
+    var condOk = function (c, tg) {var __pi=__P.e(9769);try{
       if (c === 'boss') return !!(tg && tg.boss);
-      if (c === 'multi') return (mapState.mobs || []).filter(function (m) { return m && !m._dead && m.curHp > 0; }).length >= 2;
+      if (c === 'multi') return (mapState.mobs || []).filter(function (m) {var __pi=__P.e(9768);try{ return m && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}).length >= 2;
       return true;
-    };
-    var cast = function (sid, auto) {
+    }finally{__P.x(__pi)}};
+    var cast = function (sid, auto) {var __pi=__P.e(9770);try{
       var ok = false;
       try { (0, eval)('_autoCastNow = ' + (auto ? 'true' : 'false')); } catch (e) {}
       try { ok = !!castSkill(sid); } catch (e) { ok = false; }
@@ -364,10 +364,10 @@
         var el = document.querySelector('#afk-hotbar .hb-slot[data-sk="' + sid + '"]'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
       }
       return ok;
-    };
-    var laneFree = function () { return (player.cds.castLock || 0) <= 0; };
-    var canAct = function () { return state.running && player && !player.dead && (player.d.loadTier || 0) < 2 && !(typeof inAbsBarrier === 'function' && inAbsBarrier()); };
-    var step = function () {   // 每 tick、原本自動施法之前
+    }finally{__P.x(__pi)}};
+    var laneFree = function () {var __pi=__P.e(9771);try{ return (player.cds.castLock || 0) <= 0; }finally{__P.x(__pi)}};
+    var canAct = function () {var __pi=__P.e(9772);try{ return state.running && player && !player.dead && (player.d.loadTier || 0) < 2 && !(typeof inAbsBarrier === 'function' && inAbsBarrier()); }finally{__P.x(__pi)}};
+    var step = function () {var __pi=__P.e(9773);try{   // 每 tick、原本自動施法之前
       if (!hcOn() || !canAct() || !laneFree()) return;
       var tg = null; try { tg = getTarget(); } catch (e) {}
       if (queue) {
@@ -396,21 +396,21 @@
           previousSpell=sid;return;
         }
       }
-    };
-    var press = function (sid) {
+    }finally{__P.x(__pi)}};
+    var press = function (sid) {var __pi=__P.e(9774);try{
       if (!learned(sid)) return;
       var tg = null; try { tg = getTarget(); } catch (e) {}
       if (canAct() && laneFree() && !cdLeft(sid) && tg && targetOk(sid, tg) && !queue) { if (cast(sid, false)) return; }
       queue = { sk: sid, until: tk() + QWAIT }; stats.queued++;
-    };
+    }finally{__P.x(__pi)}};
     // ── 11-28 Ping：流派／職業轉職的技能也能在「自動施放設定 → 攻擊技能」選（選項值 cp:技能編號），而且最優先 ──
     var CP = 'cp:';
-    var cpList = function (p) {
+    var cpList = function (p) {var __pi=__P.e(9776);try{
       var C = W.LineageClasses && W.LineageClasses.C; if (!C || !C.skills || !p || !p.classPath) return [];
-      var out = []; C.skills.forEach(function (s, id) { try { if ((s.type === '法術' || s.type === '龍魔法') && C.canUse(p, id)) out.push(s); } catch (e) {} });
+      var out = []; C.skills.forEach(function (s, id) {var __pi=__P.e(9775);try{ try { if ((s.type === '法術' || s.type === '龍魔法') && C.canUse(p, id)) out.push(s); } catch (e) {} }finally{__P.x(__pi)}});
       return out;
-    };
-    var cpStep = function () {
+    }finally{__P.x(__pi)}};
+    var cpStep = function () {var __pi=__P.e(9777);try{
       var el = document.getElementById('sel-atk-skill'), v = el && el.value; if (!v || v.indexOf(CP) !== 0) return;
       if (!canAct() || !laneFree()) return;
       var tg = null; try { tg = getTarget(); } catch (e) {} if (!tg) return;
@@ -419,10 +419,10 @@
       var CC = W.LineageClassCombat, C = W.LineageClasses && W.LineageClasses.C, id = v.slice(CP.length);
       if (!CC || !C || !player.classPath || !C.skills.get(id)) return;
       try { if (!C.canUse(player, id)) return; var r = CC.cast(id, tg); if (r && r.ok) { try { player.cds.castLock = getAutoCastInterval(player, false, player.cds.castLock); } catch (e) { player.cds.castLock = 10; } stats.lane++; } } catch (e) {}
-    };
-    var hookCpSel = function () {
+    }finally{__P.x(__pi)}};
+    var hookCpSel = function () {var __pi=__P.e(9780);try{
       var o = W.renderSkillSelects; if (typeof o !== 'function' || o.__afkCp) return;
-      var f = function () {
+      var f = function () {var __pi=__P.e(9779);try{
         var el = document.getElementById('sel-atk-skill'), prev = el ? el.value : '', p = P();
         if (el && el.__cpFor !== p) { el.__cpFor = p; var c = p && p.config && p.config.selAtkSkill; if (c && String(c).indexOf(CP) === 0) prev = c; }   // 剛讀檔：選項還沒建好時存檔裡的設定先記著
         var r = o.apply(this, arguments);
@@ -432,30 +432,30 @@
           var list = cpList(P());
           if (list.length) {
             var g = document.createElement('optgroup'); g.label = '流派技能'; g.setAttribute('data-cp', '1');
-            list.forEach(function (s) { var op = document.createElement('option'); op.value = CP + s.id; op.textContent = s.name; g.appendChild(op); });
+            list.forEach(function (s) {var __pi=__P.e(9778);try{ var op = document.createElement('option'); op.value = CP + s.id; op.textContent = s.name; g.appendChild(op); }finally{__P.x(__pi)}});
             el.appendChild(g);
           }
           if (prev && prev.indexOf(CP) === 0) el.value = el.querySelector('option[value="' + prev.replace(/"/g, '\\"') + '"]') ? prev : '';
         } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       f.__afkCp = true; W.renderSkillSelects = f; try { (0, eval)('renderSkillSelects = window.renderSkillSelects'); } catch (e) {}
-    };
-    hookCpSel(); W.addEventListener('load', function () { hookCpSel(); try { if (P()) renderSkillSelects(); } catch (e) {} });
+    }finally{__P.x(__pi)}};
+    hookCpSel(); W.addEventListener('load', function () {var __pi=__P.e(9781);try{ hookCpSel(); try { if (P()) renderSkillSelects(); } catch (e) {} }finally{__P.x(__pi)}});
     if (typeof W.autoCastSpells === 'function') {
       var oACS = W.autoCastSpells;
-      W.autoCastSpells = function () {
+      W.autoCastSpells = function () {var __pi=__P.e(9782);try{
         try { cpStep(); } catch (e) {}
         try { step(); } catch (e) { console.warn('[AFK-hotcast]', e); }
         var el = document.getElementById('sel-atk-skill'), v = el && el.value;
         if (v && v.indexOf(CP) === 0) { el.value = ''; try { return oACS.apply(this, arguments); } finally { el.value = v; } }   // 原生自動施法不認得流派技能：這段期間當作「無」
         return oACS.apply(this, arguments);
-      };
+      }finally{__P.x(__pi)}};
       try { (0, eval)('autoCastSpells = window.autoCastSpells'); } catch (e) {}
     }
-    setInterval(function () {   // 冷卻遮罩
+    setInterval(function () {var __pi=__P.e(9784);try{   // 冷卻遮罩
       if (!hcOn()) return;
-      document.querySelectorAll('#afk-hotbar .hb-slot[data-sk]').forEach(function (el) {
+      document.querySelectorAll('#afk-hotbar .hb-slot[data-sk]').forEach(function (el) {var __pi=__P.e(9783);try{
         var sid=el.dataset.sk, v=el.querySelector('.hb-cdv');if(!v)return;
         var record=displayed.get(sid), remaining=Math.max(0,cdLeft(sid),P()?.manualCd?.[sid]||0,(record?.end||0)-tk());
         var total=Math.max(remaining,record?.duration||cdLen(sid));
@@ -465,15 +465,15 @@
         if(label&&label.textContent!==lt)label.textContent=lt;
         if(!remaining)displayed.delete(sid);
         var qq=!!(queue && queue.sk === el.getAttribute('data-sk'));if(el.classList.contains('hb-q')!==qq)el.classList.toggle('hb-q', qq);
-      });
-    }, 100);
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}, 100);
     return { on: hcOn, lane: lane, magic: magic, press: press, step: step, queued: function () { return queue && queue.sk; }, cdLeft: cdLeft, stats: stats, CD: CD, observed: observed,
-      reset: function () { cdUntil = Object.create(null); displayed.clear();previousSpell='';queue = null; } };
-  })();
+      reset: function () {var __pi=__P.e(9785);try{ cdUntil = Object.create(null); displayed.clear();previousSpell='';queue = null; }finally{__P.x(__pi)}} };
+  }finally{__P.x(__pi)}})();
   W.__afkHotcast = HC;
 
   // ── 鍵盤 ──
-  document.addEventListener('keydown', function (e) {
+  document.addEventListener('keydown', function (e) {var __pi=__P.e(9787);try{
     if (!on()) return;
     var i = KEYS.indexOf(e.key); if (i < 0) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
@@ -481,11 +481,11 @@
     var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
     if (locked()) return;   // 熱鍵列鎖住時 F5～F12 交還給瀏覽器（F5 可以重新整理網頁；玩家 2026-11-04 11:53）
     e.preventDefault(); if(!e.repeat)fire(i);
-  }, true);
+  }finally{__P.x(__pi)}}, true);
 
   W.addEventListener('resize', schedule);
   W.addEventListener('giran-mobile-layout', schedule);
   W.AFK_HOTBAR = { fire: fire, pick: pick, render: render, bar: bar, page:pageTo };
   schedule();
   console.log('[AFK-hotbar] 已啟用：道具熱鍵列 F5～F12');
-})();
+}finally{__P.x(__pi)}})();

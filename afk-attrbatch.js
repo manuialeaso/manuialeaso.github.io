@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-attrbatch.js — 象牙塔『碧恩』賦予屬性：一鍵衝到指定階段／星數
  *
  * 原版一次只能點一張（js/11 doBianAttr）：屬性提升 7%、第5階後附加/重抽魔法 1%，
@@ -20,7 +20,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-attrbatch.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6568);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -28,7 +28,7 @@
       desc: '象牙塔碧恩的「賦予屬性」可以選目標階段／星數，一次把卷軸燒到定位'
     });
   }
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('attrbatch'); }
+  function on() {var __pi=__P.e(6549);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('attrbatch'); }finally{__P.x(__pi)}}
 
   // 副作用暫時關掉的核心函式（跑批次時換成空函式，跑完還原並各呼叫一次）
   var MUTE = ['logSys', 'calcStats', 'updateUI', 'renderTabs', 'saveGame', 'renderBianAttr'];
@@ -38,36 +38,36 @@
 
   var S = { slot: 'wpn', ele: '', target: 't5' };   // 面板選取狀態（重繪要保得住）
 
-  function tgtLabel(v) { return v.charAt(0) === 't' ? ('第' + v.slice(1) + '階') : ('★' + v.slice(1)); }
-  function stars(n) { var s = ''; for (var i = 0; i < n; i++) s += '★'; return s; }
-  function plain(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, '').trim(); }
-  function scrollCnt(id) { var it = player.inv.find(function (i) { return i.id === id; }); return it ? (it.cnt || 0) : 0; }
-  function skName(id) { return (DB.skills[id] && DB.skills[id].n) || id; }
+  function tgtLabel(v) {var __pi=__P.e(6550);try{ return v.charAt(0) === 't' ? ('第' + v.slice(1) + '階') : ('★' + v.slice(1)); }finally{__P.x(__pi)}}
+  function stars(n) {var __pi=__P.e(6551);try{ var s = ''; for (var i = 0; i < n; i++) s += '★'; return s; }finally{__P.x(__pi)}}
+  function plain(html) {var __pi=__P.e(6552);try{ return String(html == null ? '' : html).replace(/<[^>]*>/g, '').trim(); }finally{__P.x(__pi)}}
+  function scrollCnt(id) {var __pi=__P.e(6553);try{ var it = player.inv.find(function (i) { return i.id === id; }); return it ? (it.cnt || 0) : 0; }finally{__P.x(__pi)}}
+  function skName(id) {var __pi=__P.e(6554);try{ return (DB.skills[id] && DB.skills[id].n) || id; }finally{__P.x(__pi)}}
 
-  function slotList() {
+  function slotList() {var __pi=__P.e(6555);try{
     var out = [{ k: 'wpn', n: '武器' }];
     if (player && player.eq && player.eq.offwpn) out.push({ k: 'offwpn', n: '副手武器' });
     return out;
-  }
+  }finally{__P.x(__pi)}}
   // 目前狀態的白話描述（屬性階段＋附加魔法星級）
-  function attrText(it) {
+  function attrText(it) {var __pi=__P.e(6556);try{
     if (!it) return '（未裝備）';
     var a = getAttrAffix(it.attr), m = getAttrMagicProc(it);
     var s = a ? (a.n + ' 第' + a.tier + '階') : '無屬性';
     if (m) s += '　' + stars(m.star) + ' ' + skName(m.skId) + ' ' + m.rate + '%';
     return s;
-  }
+  }finally{__P.x(__pi)}}
   // 是否已達目標（階段目標＝該屬性且階數夠；星數目標＝該屬性第5階且星數夠）
-  function reached(it, ele, target) {
+  function reached(it, ele, target) {var __pi=__P.e(6557);try{
     var a = getAttrAffix(it.attr);
     if (!a || a.ele !== ele) return false;
     if (target.charAt(0) === 't') return a.tier >= Number(target.slice(1));
     if (a.tier < 5) return false;
     var m = getAttrMagicProc(it);
     return !!m && m.star >= Number(target.slice(1));
-  }
+  }finally{__P.x(__pi)}}
 
-  function blockHTML() {
+  function blockHTML() {var __pi=__P.e(6561);try{
     var slots = slotList();
     if (!slots.some(function (s) { return s.k === S.slot; })) S.slot = 'wpn';
     var it = player.eq[S.slot];
@@ -85,14 +85,14 @@
     var slotSel = '';
     if (slots.length > 1) {
       slotSel = '<select onchange="AFK_ATTRBATCH.pick(\'slot\',this.value)" class="bg-slate-800 border border-slate-600 text-slate-200 text-xs font-bold rounded px-1 py-1">'
-        + slots.map(function (s) { return '<option value="' + s.k + '"' + (s.k === S.slot ? ' selected' : '') + '>' + s.n + '</option>'; }).join('')
+        + slots.map(function (s) {var __pi=__P.e(6558);try{ return '<option value="' + s.k + '"' + (s.k === S.slot ? ' selected' : '') + '>' + s.n + '</option>'; }finally{__P.x(__pi)}}).join('')
         + '</select>';
     }
     var eleSel = '<select onchange="AFK_ATTRBATCH.pick(\'ele\',this.value)" class="bg-slate-800 border border-slate-600 text-slate-200 text-xs font-bold rounded px-1 py-1">'
-      + Object.keys(ATTR_SCROLLS).map(function (e) { return '<option value="' + e + '"' + (e === S.ele ? ' selected' : '') + '>' + ELE_NAMES[e] + '</option>'; }).join('')
+      + Object.keys(ATTR_SCROLLS).map(function (e) {var __pi=__P.e(6559);try{ return '<option value="' + e + '"' + (e === S.ele ? ' selected' : '') + '>' + ELE_NAMES[e] + '</option>'; }finally{__P.x(__pi)}}).join('')
       + '</select>';
     var tgtSel = '<select onchange="AFK_ATTRBATCH.pick(\'target\',this.value)" class="bg-slate-800 border border-slate-600 text-slate-200 text-xs font-bold rounded px-1 py-1">'
-      + TARGETS.map(function (t) { return '<option value="' + t + '"' + (t === S.target ? ' selected' : '') + '>' + tgtLabel(t) + '</option>'; }).join('')
+      + TARGETS.map(function (t) {var __pi=__P.e(6560);try{ return '<option value="' + t + '"' + (t === S.target ? ' selected' : '') + '>' + tgtLabel(t) + '</option>'; }finally{__P.x(__pi)}}).join('')
       + '</select>';
 
     h += '<div class="flex items-center gap-1 flex-wrap text-xs text-slate-400 mb-1">'
@@ -109,15 +109,15 @@
     if (reached(it, S.ele, S.target)) h += '<div class="text-xs text-emerald-300 mt-1">已達成此目標。</div>';
     else if (cur && cur.ele !== S.ele) h += '<div class="text-xs text-red-300 mt-1">⚠ 與目前屬性不同：一旦成功會變成 ' + ELE_PLAIN[S.ele] + ' 第1階，原本的 ' + cur.n + ' 與附加魔法會消失。</div>';
     return h + '</div>';
-  }
+  }finally{__P.x(__pi)}}
 
-  function repaint() {
+  function repaint() {var __pi=__P.e(6562);try{
     var el = document.getElementById('interaction-content');
     if (el && typeof renderBianAttr === 'function') renderBianAttr(el);
-  }
+  }finally{__P.x(__pi)}}
 
   // 批次本體：反覆呼叫核心 doBianAttr，副作用先靜音，跑完統一收尾
-  function doRun(slotKey, ele, target, limit) {
+  function doRun(slotKey, ele, target, limit) {var __pi=__P.e(6563);try{
     var cfg = ATTR_SCROLLS[ele];
     var it0 = player.eq[slotKey];
     var before = attrText(it0);
@@ -159,11 +159,11 @@
       + (parts.length ? '（' + parts.join('、') + '）' : '') + '。'
       + (stop ? '<span class="text-amber-300"> 中止：' + stop + '</span>' : ''));
     repaint();
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_ATTRBATCH = {
     pick: function (k, v) { S[k] = v; repaint(); },
-    run: function () {
+    run: function () {var __pi=__P.e(6564);try{
       if (!on()) return;
       var slotKey = S.slot, ele = S.ele, target = S.target;
       var it = player.eq[slotKey];
@@ -185,18 +185,18 @@
       var go = function () { doRun(slotKey, ele, target, limit); };
       if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '一鍵附魔', message: msg, okText: '開始', danger: true, onOk: go });
       else if (confirm(msg)) go();
-    }
+    }finally{__P.x(__pi)}}
   };
 
-  function init() {
+  function init() {var __pi=__P.e(6567);try{
     var missing = ['renderBianAttr', 'doBianAttr', 'getAttrAffix', 'getAttrMagicProc', 'getItemFullName', 'logSys', 'saveGame', 'calcStats', 'updateUI', 'renderTabs']
-      .filter(function (n) { return typeof window[n] !== 'function'; });
+      .filter(function (n) {var __pi=__P.e(6565);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length || typeof ATTR_SCROLLS === 'undefined') {
       console.warn('[AFK-attrbatch] 缺少核心函式/資料（' + (missing.join(',') || 'ATTR_SCROLLS') + '），一鍵附魔停用。');
       return;
     }
     var orig = window.renderBianAttr;
-    window.renderBianAttr = function (el) {
+    window.renderBianAttr = function (el) {var __pi=__P.e(6566);try{
       var r = orig.apply(this, arguments);
       try {
         if (on() && el && player && player.eq) {
@@ -205,10 +205,10 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-attrbatch] hooks OK — 碧恩一鍵附魔就緒。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

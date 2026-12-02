@@ -1,12 +1,12 @@
-/* Generated from pinned game js/00-data.js; LZ-String copyright Pieroxy, MIT.
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Generated from pinned game js/00-data.js; LZ-String copyright Pieroxy, MIT.
  * Run node scripts/merged/generate-codec.cjs after reviewing any upstream codec change. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.LineageLegacyCodec=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
-var LZString = (function () {
+(function(root,factory){var __pi=__P.e(16745);try{if(typeof module==='object'&&module.exports)module.exports=factory();else root.LineageLegacyCodec=factory();}finally{__P.x(__pi)}})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';var __pi=__P.e(16755);try{
+var LZString = (function () {var __pi=__P.e(16751);try{
   var f = String.fromCharCode;
   var LZString = {
-    compressToUTF16: function (input) { if (input == null) return ""; return LZString._compress(input, 15, function (a) { return f(a + 32); }) + " "; },
-    decompressFromUTF16: function (compressed) { if (compressed == null) return ""; if (compressed == "") return null; return LZString._decompress(compressed.length, 16384, function (index) { return compressed.charCodeAt(index) - 32; }); },
-    _compress: function (uncompressed, bitsPerChar, getCharFromInt) {
+    compressToUTF16: function (input) {var __pi=__P.e(16746);try{ if (input == null) return ""; return LZString._compress(input, 15, function (a) { return f(a + 32); }) + " "; }finally{__P.x(__pi)}},
+    decompressFromUTF16: function (compressed) {var __pi=__P.e(16748);try{ if (compressed == null) return ""; if (compressed == "") return null; return LZString._decompress(compressed.length, 16384, function (index) {var __pi=__P.e(16747);try{ return compressed.charCodeAt(index) - 32; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}},
+    _compress: function (uncompressed, bitsPerChar, getCharFromInt) {var __pi=__P.e(16749);try{
       if (uncompressed == null) return "";
       var i, value, context_dictionary = {}, context_dictionaryToCreate = {}, context_c = "", context_wc = "", context_w = "", context_enlargeIn = 2, context_dictSize = 3, context_numBits = 2, context_data = [], context_data_val = 0, context_data_position = 0, ii;
       for (ii = 0; ii < uncompressed.length; ii += 1) {
@@ -59,8 +59,8 @@ var LZString = (function () {
       for (i = 0; i < context_numBits; i++) { context_data_val = (context_data_val << 1) | (value & 1); if (context_data_position == bitsPerChar - 1) { context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0; } else { context_data_position++; } value = value >> 1; }
       while (true) { context_data_val = (context_data_val << 1); if (context_data_position == bitsPerChar - 1) { context_data.push(getCharFromInt(context_data_val)); break; } else context_data_position++; }
       return context_data.join('');
-    },
-    _decompress: function (length, resetValue, getNextValue) {
+    }finally{__P.x(__pi)}},
+    _decompress: function (length, resetValue, getNextValue) {var __pi=__P.e(16750);try{
       var decodedSize = 1; var dictionary = [], next, enlargeIn = 4, dictSize = 4, numBits = 3, entry = "", result = [], i, w, bits, resb, maxpower, power, c, data = { val: getNextValue(0), position: resetValue, index: 1 };
       for (i = 0; i < 3; i += 1) { dictionary[i] = i; }
       bits = 0; maxpower = Math.pow(2, 2); power = 1;
@@ -86,28 +86,28 @@ var LZString = (function () {
         dictionary[dictSize++] = w + entry.charAt(0); enlargeIn--; w = entry;
         if (enlargeIn == 0) { enlargeIn = Math.pow(2, numBits); numBits++; }
       }
-    }
+    }finally{__P.x(__pi)}}
   };
   return LZString;
-})();
+}finally{__P.x(__pi)}})();
 
-function _seedHash(str) {
+function _seedHash(str) {var __pi=__P.e(16752);try{
   str = String(str); let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
   return (h ^ (h >>> 16)) >>> 0;
-}
+}finally{__P.x(__pi)}}
 
 const _SAVE_SALT = 'fb5#9c3a7e1d-save-integrity-salt-do-not-edit#a1b2c3';
-function _signSave(s) {
+function _signSave(s) {var __pi=__P.e(16753);try{
   let a = _seedHash(_SAVE_SALT + '::' + s);
   let b = _seedHash(s + '::' + _SAVE_SALT + '::' + a);
   return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36) + '.' + (s.length).toString(36);
-}
-function _saveWrapPortable(payloadStr) {
+}finally{__P.x(__pi)}}
+function _saveWrapPortable(payloadStr) {var __pi=__P.e(16754);try{
   payloadStr = String(payloadStr);
   return 'SIG1:' + _signSave(payloadStr) + ':' + payloadStr;
-}
+}finally{__P.x(__pi)}}
 
 return Object.freeze({compress:LZString.compressToUTF16,decompress:LZString.decompressFromUTF16,sign:_signSave,wrap:_saveWrapPortable,seedHash:_seedHash});
-});
+}finally{__P.x(__pi)}});

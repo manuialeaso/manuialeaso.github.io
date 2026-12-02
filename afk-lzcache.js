@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-lzcache.js — 大資料重複處理的快取（三層：解壓、血盟 Buff 查詢、血盟狀態讀取）
  *
  * 為什麼需要：核心把幾包大資料以 LZString 壓在 localStorage（血盟狀態、存檔、圖鑑…），
@@ -25,7 +25,7 @@
  *   細節與兩條安全紅線見下方該段的註解。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3236);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('lzcache')) return;   // 🎚️ 外掛開關
 
     if (typeof LZString === 'undefined' || typeof LZString.decompressFromUTF16 !== 'function') {
@@ -43,7 +43,7 @@
     var hits = 0, misses = 0;
 
     var orig = LZString.decompressFromUTF16.bind(LZString);
-    LZString.decompressFromUTF16 = function (s) {
+    LZString.decompressFromUTF16 = function (s) {var __pi=__P.e(3229);try{
         if (typeof s !== 'string' || !s) return orig(s);
         if (cache.has(s)) {
             hits++;
@@ -64,7 +64,7 @@
             chars += size;
         }
         return out;
-    };
+    }finally{__P.x(__pi)}};
     LZString.decompressFromUTF16.__afkLz = true;
 
     // ───────────────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@
     var cbCache = new Map();   // '角色id\n模式' → { raw:壓縮字串, val:結果 }
     if (typeof window.getClanBuffStats === 'function' && !window.getClanBuffStats.__afkClanBuf) {
         var cbOrig = window.getClanBuffStats;
-        window.getClanBuffStats = function (p) {
+        window.getClanBuffStats = function (p) {var __pi=__P.e(3230);try{
             if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('lzcache')) return cbOrig(p);
             var id, mode, raw;
             try {
@@ -109,7 +109,7 @@
             if (cbCache.size > 200) cbCache.clear();   // 角色數本來就是幾十的量級；真的爆掉就整個丟掉重來
             cbCache.set(k, { raw: raw, val: val });
             return val ? Object.assign({}, val) : null;
-        };
+        }finally{__P.x(__pi)}};
         window.getClanBuffStats.__afkClanBuf = true;
     }
 
@@ -143,7 +143,7 @@
         && typeof window._lsGet === 'function' && !window._clanReadStateResult.__afkClanRead) {
         var crKey = (typeof CLAN_STATE_KEY === 'string' && CLAN_STATE_KEY) ? CLAN_STATE_KEY : 'fb5_clan_state_v1';
         var crOrig = window._clanReadStateResult;
-        window._clanReadStateResult = function () {
+        window._clanReadStateResult = function () {var __pi=__P.e(3231);try{
             if (!crOK) return crOrig.apply(this, arguments);
             var raw = null;
             try { raw = _lsGet(crKey); } catch (e) { return crOrig.apply(this, arguments); }
@@ -166,7 +166,7 @@
                 crRaw = raw; crNorm = text;
             } catch (e) { crRaw = crNorm = null; }
             return r;
-        };
+        }finally{__P.x(__pi)}};
         window._clanReadStateResult.__afkClanRead = true;
 
         // 寫入後順手把快取填好。不填的話每次寫入都讓下一次讀取未命中（實測 3,002 讀對 1,086 寫，
@@ -175,7 +175,7 @@
         // 拆掉簽章就是「已正規化的 JSON 文字」——兩步都不用重新正規化也不用重新序列化。
         if (typeof window._clanWriteState === 'function' && !window._clanWriteState.__afkClanRead) {
             var cwOrig = window._clanWriteState;
-            window._clanWriteState = function () {
+            window._clanWriteState = function () {var __pi=__P.e(3232);try{
                 var ok = cwOrig.apply(this, arguments);
                 if (!crOK) return ok;
                 if (!ok) { crRaw = crNorm = null; return ok; }   // 沒寫成功 → 舊快取可能已失真，丟掉
@@ -187,7 +187,7 @@
                     else { crRaw = crNorm = null; }
                 } catch (e) { crRaw = crNorm = null; }
                 return ok;
-            };
+            }finally{__P.x(__pi)}};
             window._clanWriteState.__afkClanRead = true;
         }
 
@@ -195,7 +195,7 @@
         // 每次都整份 JSON.parse 血盟資料。答案是字串、只取決於「血盟資料原字串＋模式」，兩者都沒變就沿用。
         if (typeof window.clanGetCastleCity === 'function' && typeof window.clanModeKey === 'function' && !window.clanGetCastleCity.__afkClanRead) {
             var ccOrig = window.clanGetCastleCity, ccRaw = null, ccMode = null, ccVal = null;
-            window.clanGetCastleCity = function (p) {
+            window.clanGetCastleCity = function (p) {var __pi=__P.e(3233);try{
                 if (!crOK) return ccOrig.apply(this, arguments);
                 var raw, mode;
                 try { raw = _lsGet(crKey); mode = clanModeKey(p || player); } catch (e) { return ccOrig.apply(this, arguments); }
@@ -204,7 +204,7 @@
                 var after = null; try { after = _lsGet(crKey); } catch (e) {}
                 if (raw != null && after === raw) { ccRaw = raw; ccMode = mode; ccVal = v; } else { ccRaw = ccMode = ccVal = null; }   // 讀的過程中被救回/改寫過就不記
                 return v;
-            };
+            }finally{__P.x(__pi)}};
             window.clanGetCastleCity.__afkClanRead = true;
             window.__afkClanCityReset = function () { ccRaw = ccMode = ccVal = null; };
             try { (0, eval)('clanGetCastleCity = window.clanGetCastleCity'); } catch (e) {}
@@ -212,14 +212,14 @@
     }
 
     window.AFK_LZCACHE = {   // 供 afk-diag / 問題回報取證（唯讀）
-        stats: function () {
+        stats: function () {var __pi=__P.e(3234);try{
             return {
                 hits: hits, misses: misses, entries: cache.size, chars: chars,
                 clanBuffHits: cbHits, clanBuffMisses: cbMisses, clanBuffEntries: cbCache.size,
                 clanReadHits: crHits, clanReadMisses: crMisses, clanReadOn: crOK
             };
-        },
-        clear: function () { cache.clear(); chars = 0; cbCache.clear(); crRaw = crNorm = null; if (window.__afkClanCityReset) window.__afkClanCityReset(); }
+        }finally{__P.x(__pi)}},
+        clear: function () {var __pi=__P.e(3235);try{ cache.clear(); chars = 0; cbCache.clear(); crRaw = crNorm = null; if (window.__afkClanCityReset) window.__afkClanCityReset(); }finally{__P.x(__pi)}}
     };
 
     if (window.AFK_TOGGLES) AFK_TOGGLES.register({
@@ -232,4 +232,4 @@
     });
 
     console.log('[AFK-lzcache] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

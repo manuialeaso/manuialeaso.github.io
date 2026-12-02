@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-awaken-ext.js — 覺醒職業的附屬系統（Ping 11-14 13:03「繼續製作到完成」；提案 Projects claude/awaken-systems-plan.md）
  *
  *   ‧技藝精通（燃柳村 奧拉奇里亞，1 轉後二選一）：每職業兩門，掛進 afk-arts 的 ARTS。
@@ -8,7 +8,7 @@
  *   ‧要 afk-awaken.js 先載入。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(17599);try{
   var W = window, A = W.__afkAwaken; if (!A || !A.api) return;
   var X = A.api, SK = A.SK, CLS = A.CLS, N = function (x) { return Number(x) || 0; };
   var esc = X.esc, P = X.P;
@@ -27,10 +27,10 @@
     aw_r_dance: { cls: 'runeblade', n: '刀劍飛舞', mult: 4, d: '造成的傷害 ×4。每 8 秒自動刀劍飛舞：連斬 4 下，每下 200% + LFE×5，目標定身 2 秒（王改成易傷）。', lore: '劍舞到最快時，時間會忘記流動。' },
     aw_r_flow: { cls: 'runeblade', n: '生命之流', mult: 3.5, d: '造成的傷害 ×3.5。每 10 秒回復全隊 10% HP；HP 低於 40% 時傷害減免 +20。LFE +30%。', lore: '世界樹的根穿過他的血管，生命在他身上永不乾涸。' }
   };
-  var artOf = function (p) { try { return W.__afkArts && W.__afkArts.art ? W.__afkArts.art(p) : null; } catch (e) { return null; } };
+  var artOf = function (p) {var __pi=__P.e(17517);try{ try { return W.__afkArts && W.__afkArts.art ? W.__afkArts.art(p) : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
   try {
     var AR = W.__afkArts;
-    if (AR && AR.ARTS) Object.keys(ARTS).forEach(function (id) { AR.ARTS[id] = { cls: ARTS[id].cls, n: ARTS[id].n, d: ARTS[id].d }; if (AR.LORE) AR.LORE[id] = ARTS[id].lore; });
+    if (AR && AR.ARTS) Object.keys(ARTS).forEach(function (id) {var __pi=__P.e(17518);try{ AR.ARTS[id] = { cls: ARTS[id].cls, n: ARTS[id].n, d: ARTS[id].d }; if (AR.LORE) AR.LORE[id] = ARTS[id].lore; }finally{__P.x(__pi)}});
   } catch (e) { console.warn('[AFK-awaken-ext] arts', e); }
 
   // ================================================================ 技能強化 ==
@@ -43,109 +43,109 @@
   };
   try {
     var SU = W.__afkSkillUp;
-    if (SU && SU.CLS_TXT) Object.keys(SIGS).forEach(function (c) {
-      var g = SIGS[c], t = function (k) { return [g[3] + k, g[4] + k, g[5] + k]; };
+    if (SU && SU.CLS_TXT) Object.keys(SIGS).forEach(function (c) {var __pi=__P.e(17520);try{
+      var g = SIGS[c], t = function (k) {var __pi=__P.e(17519);try{ return [g[3] + k, g[4] + k, g[5] + k]; }finally{__P.x(__pi)}};
       SU.CLS_TXT[c] = [null, t('：傷害 +15%'), t('：傷害 +30%'), t('：傷害 +50%、冷卻 -20%')];
-    });
+    }finally{__P.x(__pi)}});
   } catch (e) {}
-  var suStage = function (p) { try { return W.__afkSkillUp ? W.__afkSkillUp.stageOf(p) : 0; } catch (e) { return 0; } };
-  var suPct = function (p) { try { return W.__afkSkillUp ? W.__afkSkillUp.pctOf(p) : 0; } catch (e) { return 0; } };
+  var suStage = function (p) {var __pi=__P.e(17521);try{ try { return W.__afkSkillUp ? W.__afkSkillUp.stageOf(p) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var suPct = function (p) {var __pi=__P.e(17522);try{ try { return W.__afkSkillUp ? W.__afkSkillUp.pctOf(p) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
 
   // ================================================================ 覺醒進化 ==
   //   每段：被動（stat／dealt／taken）＋大絕（ult：自動施放，冷卻 60 秒）
   var ROUTES = {
     berserker: {
       titan: { n: '泰坦', d: '坦', s: [
-        { p: '傷害減免 +5、最大 HP +10%', stat: function (p, d) { d.dr += 5; return N(p.mhp) * 0.1; }, u: '泰坦之怒：400% 並昏迷 3 秒（王改成易傷）', ult: function (p, t) { X.deal(p, t, 4, { src: 'evo' }); X.stun(p, t, 3); } },
-        { p: '受到攻擊時 10% 機率反射 100% 傷害', taken: function (p, dmg, mob) { if (X.alive(mob) && Math.random() < 0.1) reflect(p, mob, dmg); return dmg; }, u: '黃金壁壘：10 秒內受到的傷害 -50%', ult: function (p) { st(p).evoBuf = X.now() + 10; } },
-        { p: 'HP 低於 30% 時受到的傷害再 -20%', taken: function (p, dmg) { return N(p.hp) < N(p.mhp) * 0.3 ? dmg * 0.8 : dmg; }, u: '泰坦覺醒：15 秒內反射 50% 近距離傷害、受到的傷害 -30%', ult: function (p) { st(p).evoBuf = X.now() + 15; st(p).evoReflect = X.now() + 15; } }] },
+        { p: '傷害減免 +5、最大 HP +10%', stat: function (p, d) { d.dr += 5; return N(p.mhp) * 0.1; }, u: '泰坦之怒：400% 並昏迷 3 秒（王改成易傷）', ult: function (p, t) {var __pi=__P.e(17523);try{ X.deal(p, t, 4, { src: 'evo' }); X.stun(p, t, 3); }finally{__P.x(__pi)}} },
+        { p: '受到攻擊時 10% 機率反射 100% 傷害', taken: function (p, dmg, mob) {var __pi=__P.e(17524);try{ if (X.alive(mob) && Math.random() < 0.1) reflect(p, mob, dmg); return dmg; }finally{__P.x(__pi)}}, u: '黃金壁壘：10 秒內受到的傷害 -50%', ult: function (p) { st(p).evoBuf = X.now() + 10; } },
+        { p: 'HP 低於 30% 時受到的傷害再 -20%', taken: function (p, dmg) {var __pi=__P.e(17525);try{ return N(p.hp) < N(p.mhp) * 0.3 ? dmg * 0.8 : dmg; }finally{__P.x(__pi)}}, u: '泰坦覺醒：15 秒內反射 50% 近距離傷害、受到的傷害 -30%', ult: function (p) {var __pi=__P.e(17526);try{ st(p).evoBuf = X.now() + 15; st(p).evoReflect = X.now() + 15; }finally{__P.x(__pi)}} }] },
       rage: { n: '狂襲', d: '輸出', s: [
         { p: '近距離傷害 +10', stat: function (p, d) { d.meleeDmg += 10; }, u: '亡命一擊：單體 500%', ult: function (p, t) { X.deal(p, t, 5, { src: 'evo' }); } },
-        { p: '攻速 +10%', stat: function (p, d) { d.atkSpdPct += 10; }, u: '狂暴旋風：全場 400%', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 4, { src: 'evo' }); }); } },
+        { p: '攻速 +10%', stat: function (p, d) { d.atkSpdPct += 10; }, u: '狂暴旋風：全場 400%', ult: function (p, t) {var __pi=__P.e(17527);try{ X.near(t, 8).forEach(function (x) { X.deal(p, x, 4, { src: 'evo' }); }); }finally{__P.x(__pi)}} },
         { p: '近距離爆擊 +10%', stat: function (p, d) { d.meleeCrit += 10; }, u: '海克力斯之怒：10 秒內造成的傷害 ×1.5', ult: function (p) { st(p).evoRage = X.now() + 10; } }] }
     },
     thunder: {
       storm: { n: '雷霆', d: '群攻', s: [
-        { p: '鎖鏈閃光的傷害 +30%', skill: { chain: 1.3 }, u: '暴雷：全場 300% 雷擊 3 次', ult: function (p, t) { X.near(t, 8).forEach(function (x) { for (var i = 0; i < 3; i++) X.deal(p, x, 3, { magic: true, ele: 'wind', src: 'evo', show: i === 0 }); }); } },
+        { p: '鎖鏈閃光的傷害 +30%', skill: { chain: 1.3 }, u: '暴雷：全場 300% 雷擊 3 次', ult: function (p, t) {var __pi=__P.e(17529);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17528);try{ for (var i = 0; i < 3; i++) X.deal(p, x, 3, { magic: true, ele: 'wind', src: 'evo', show: i === 0 }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} },
         { p: '落雷、靜態場的傷害 +30%', skill: { bolt: 1.3, static: 1.3 }, u: '雷霆領域：10 秒內每秒全場 100% 雷擊', ult: function (p) { st(p).evoField = X.now() + 10; } },
-        { p: '靜態場冷卻 -3 秒', cd: { static: 3 }, u: '諸神黃昏・極：全場 800% 雷擊並昏迷（王改成易傷）', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 8, { magic: true, ele: 'wind', src: 'evo' }); X.stun(p, x, 2); }); } }] },
+        { p: '靜態場冷卻 -3 秒', cd: { static: 3 }, u: '諸神黃昏・極：全場 800% 雷擊並昏迷（王改成易傷）', ult: function (p, t) {var __pi=__P.e(17531);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17530);try{ X.deal(p, x, 8, { magic: true, ele: 'wind', src: 'evo' }); X.stun(p, x, 2); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} }] },
       valk: { n: '女武神', d: '單體', s: [
-        { p: '雷電一閃冷卻 -5 秒', cd: { flash: 5 }, u: '雷神之槍：單體 600% 雷擊', ult: function (p, t) { X.deal(p, t, 6, { magic: true, ele: 'wind', src: 'evo' }); } },
-        { p: '對王的傷害 +10%', dealt: function (p, t) { return t.boss ? 1.1 : 1; }, u: '等離子護身：回復 30% HP、解除控制', ult: function (p) { X.heal(p, N(p.mhp) * 0.3); var z = p.statuses || {}; ['stun', 'freeze', 'stone', 'sleep'].forEach(function (k) { if (z[k]) z[k] = 0; }); } },
-        { p: '近距離爆擊 +10%', stat: function (p, d) { d.meleeCrit += 10; }, u: '女武神審判：單體 1500% 雷擊', ult: function (p, t) { X.deal(p, t, 15, { magic: true, ele: 'wind', src: 'evo' }); } }] }
+        { p: '雷電一閃冷卻 -5 秒', cd: { flash: 5 }, u: '雷神之槍：單體 600% 雷擊', ult: function (p, t) {var __pi=__P.e(17532);try{ X.deal(p, t, 6, { magic: true, ele: 'wind', src: 'evo' }); }finally{__P.x(__pi)}} },
+        { p: '對王的傷害 +10%', dealt: function (p, t) { return t.boss ? 1.1 : 1; }, u: '等離子護身：回復 30% HP、解除控制', ult: function (p) {var __pi=__P.e(17533);try{ X.heal(p, N(p.mhp) * 0.3); var z = p.statuses || {}; ['stun', 'freeze', 'stone', 'sleep'].forEach(function (k) { if (z[k]) z[k] = 0; }); }finally{__P.x(__pi)}} },
+        { p: '近距離爆擊 +10%', stat: function (p, d) { d.meleeCrit += 10; }, u: '女武神審判：單體 1500% 雷擊', ult: function (p, t) {var __pi=__P.e(17534);try{ X.deal(p, t, 15, { magic: true, ele: 'wind', src: 'evo' }); }finally{__P.x(__pi)}} }] }
     },
     paladin: {
       judge: { n: '審判', d: '控場', s: [
-        { p: '造成的傷害 +5%', dealt: function () { return 1.05; }, u: '神聖制裁・陣：全場 300%，全隊回復 10% HP', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 3, { magic: true, src: 'evo' }); }); X.areaHeal(p, 0.1); } },
-        { p: '審判的易傷再 +4%', skill: { judge: 1.2 }, u: '懲罰：400% 並昏迷 3 秒（王改成易傷）', ult: function (p, t) { X.deal(p, t, 4, { magic: true, src: 'evo' }); X.stun(p, t, 3); } },
-        { p: '造成的傷害 +10%', dealt: function () { return 1.1; }, u: '審判之光：全場 800%', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 8, { magic: true, src: 'evo' }); }); } }] },
+        { p: '造成的傷害 +5%', dealt: function () { return 1.05; }, u: '神聖制裁・陣：全場 300%，全隊回復 10% HP', ult: function (p, t) {var __pi=__P.e(17536);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17535);try{ X.deal(p, x, 3, { magic: true, src: 'evo' }); }finally{__P.x(__pi)}}); X.areaHeal(p, 0.1); }finally{__P.x(__pi)}} },
+        { p: '審判的易傷再 +4%', skill: { judge: 1.2 }, u: '懲罰：400% 並昏迷 3 秒（王改成易傷）', ult: function (p, t) {var __pi=__P.e(17537);try{ X.deal(p, t, 4, { magic: true, src: 'evo' }); X.stun(p, t, 3); }finally{__P.x(__pi)}} },
+        { p: '造成的傷害 +10%', dealt: function () { return 1.1; }, u: '審判之光：全場 800%', ult: function (p, t) {var __pi=__P.e(17539);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17538);try{ X.deal(p, x, 8, { magic: true, src: 'evo' }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} }] },
       guard: { n: '守護', d: '隊伍', s: [
         { p: '全隊受到的傷害 -5%', taken: function (p, dmg) { return dmg * 0.95; }, u: '神聖恩典・群：全隊回復 25% HP', ult: function (p) { X.areaHeal(p, 0.25); } },
         { p: '神聖十字架多落 1 個（傷害 +50%）', skill: { cross: 1.5 }, u: '神聖屏障：8 秒內受到的傷害 -40%', ult: function (p) { st(p).evoBuf = X.now() + 8; } },
-        { p: '團結的經驗上限 +5%', unity: 0.05, u: '化身降臨：15 秒內造成的傷害 ×1.5、每秒回 3% HP', ult: function (p) { st(p).evoRage = X.now() + 15; st(p).evoRegen = X.now() + 15; } }] }
+        { p: '團結的經驗上限 +5%', unity: 0.05, u: '化身降臨：15 秒內造成的傷害 ×1.5、每秒回 3% HP', ult: function (p) {var __pi=__P.e(17540);try{ st(p).evoRage = X.now() + 15; st(p).evoRegen = X.now() + 15; }finally{__P.x(__pi)}} }] }
     },
     darkknight: {
       avenger: { n: '復仇者', d: '反擊', s: [
-        { p: '受到攻擊時 5% 機率完全迴避', taken: function (p, dmg) { return Math.random() < 0.05 ? 0 : dmg; }, u: '復仇昏迷：300% 並昏迷 2 秒（王改成易傷）', ult: function (p, t) { X.deal(p, t, 3, { src: 'evo' }); X.stun(p, t, 2); } },
+        { p: '受到攻擊時 5% 機率完全迴避', taken: function (p, dmg) {var __pi=__P.e(17541);try{ return Math.random() < 0.05 ? 0 : dmg; }finally{__P.x(__pi)}}, u: '復仇昏迷：300% 並昏迷 2 秒（王改成易傷）', ult: function (p, t) {var __pi=__P.e(17542);try{ X.deal(p, t, 3, { src: 'evo' }); X.stun(p, t, 2); }finally{__P.x(__pi)}} },
         { p: '復仇之劍的傷害 +50%', skill: { revsword: 1.5 }, u: '幻影迴避：10 秒內受到的傷害 -50%', ult: function (p) { st(p).evoBuf = X.now() + 10; } },
-        { p: '造成的傷害 +10%', dealt: function () { return 1.1; }, u: '卡呂普索・墜：全場 900%', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 9, { magic: true, src: 'evo' }); }); } }] },
+        { p: '造成的傷害 +10%', dealt: function () { return 1.1; }, u: '卡呂普索・墜：全場 900%', ult: function (p, t) {var __pi=__P.e(17544);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17543);try{ X.deal(p, x, 9, { magic: true, src: 'evo' }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} }] },
       demon: { n: '黑魔王', d: '吸血', s: [
         { p: '一般攻擊吸取 2% 傷害', hit: function (p, t, v) { X.heal(p, v * 0.02); }, u: '深淵黑手：目標 15 秒內受到的傷害 +20%', ult: function (p, t) { X.deb(t, 'vuln', 0.2, 15); } },
         { p: '擊殺時回復 5% HP', kill: 0.05, u: '變形怪王・醒：15 秒內攻速 +20%、吸血 5%', ult: function (p) { st(p).evoLeech = X.now() + 15; } },
-        { p: '爆擊時再吸取 10% 傷害', hit: function (p, t, v, o) { if (o && o.crit) X.heal(p, v * 0.1); }, u: '虛空吞噬：單體 1200%，回復造成傷害的 30%', ult: function (p, t) { var v = X.deal(p, t, 12, { magic: true, src: 'evo' }); X.heal(p, v * 0.3); } }] }
+        { p: '爆擊時再吸取 10% 傷害', hit: function (p, t, v, o) {var __pi=__P.e(17545);try{ if (o && o.crit) X.heal(p, v * 0.1); }finally{__P.x(__pi)}}, u: '虛空吞噬：單體 1200%，回復造成傷害的 30%', ult: function (p, t) {var __pi=__P.e(17546);try{ var v = X.deal(p, t, 12, { magic: true, src: 'evo' }); X.heal(p, v * 0.3); }finally{__P.x(__pi)}} }] }
     },
     runeblade: {
       ace: { n: '王牌', d: '連擊', s: [
-        { p: '攻擊適應上限 +2 階（傷害 +4%）', dealt: function () { return 1.04; }, u: '符石陣：全場 300% 並昏迷 1 秒（王改成易傷）', ult: function (p, t) { X.near(t, 8).forEach(function (x) { X.deal(p, x, 3, { magic: true, src: 'evo' }); X.stun(p, x, 1); }); } },
-        { p: '三位一體冷卻 -5 秒', cd: { trinity: 5 }, u: '刀劍亂舞：單體連斬 8 下各 120%', ult: function (p, t) { for (var i = 0; i < 8; i++) X.deal(p, t, 1.2, { src: 'evo', show: i === 0 }); } },
+        { p: '攻擊適應上限 +2 階（傷害 +4%）', dealt: function () { return 1.04; }, u: '符石陣：全場 300% 並昏迷 1 秒（王改成易傷）', ult: function (p, t) {var __pi=__P.e(17548);try{ X.near(t, 8).forEach(function (x) {var __pi=__P.e(17547);try{ X.deal(p, x, 3, { magic: true, src: 'evo' }); X.stun(p, x, 1); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} },
+        { p: '三位一體冷卻 -5 秒', cd: { trinity: 5 }, u: '刀劍亂舞：單體連斬 8 下各 120%', ult: function (p, t) {var __pi=__P.e(17549);try{ for (var i = 0; i < 8; i++) X.deal(p, t, 1.2, { src: 'evo', show: i === 0 }); }finally{__P.x(__pi)}} },
         { p: '造成的傷害 +10%', dealt: function () { return 1.1; }, u: '三位一體・極：單體 1000%', ult: function (p, t) { X.deal(p, t, 10, { src: 'evo' }); } }] },
       life: { n: '生命', d: '回復', s: [
         { p: 'LFE +15%', lfe: 1.15, u: '生命流・湧：全隊回復 20% HP', ult: function (p) { X.areaHeal(p, 0.2); } },
         { p: '最大 HP +10%', stat: function (p) { return N(p.mhp) * 0.1; }, u: '生命護盾：10 秒內受到的傷害 -40%', ult: function (p) { st(p).evoBuf = X.now() + 10; } },
-        { p: 'HP 低於 40% 時受到的傷害 -15', taken: function (p, dmg) { return N(p.hp) < N(p.mhp) * 0.4 ? Math.max(0, dmg - 15) : dmg; }, u: '世界樹之息：全隊回滿 HP，10 秒內受到的傷害 -30%', ult: function (p) { X.areaHeal(p, 1); st(p).evoBuf = X.now() + 10; } }] }
+        { p: 'HP 低於 40% 時受到的傷害 -15', taken: function (p, dmg) {var __pi=__P.e(17550);try{ return N(p.hp) < N(p.mhp) * 0.4 ? Math.max(0, dmg - 15) : dmg; }finally{__P.x(__pi)}}, u: '世界樹之息：全隊回滿 HP，10 秒內受到的傷害 -30%', ult: function (p) {var __pi=__P.e(17551);try{ X.areaHeal(p, 1); st(p).evoBuf = X.now() + 10; }finally{__P.x(__pi)}} }] }
     }
   };
-  var ST = new WeakMap(); var st = function (p) { var s = ST.get(p); if (!s) { s = {}; ST.set(p, s); } return s; };
-  var reflect = function (p, mob, dmg) { try { var api = W.AFK_RELIC_RUNTIME && W.AFK_RELIC_RUNTIME.api; if (api && X.alive(mob)) api.damage(mob, Math.floor(dmg), { actor: p, source: 'awk:reflect', type: 'physical', origin: 'class', generated: true, direct: true, settle: true }); } catch (e) {} };
+  var ST = new WeakMap(); var st = function (p) {var __pi=__P.e(17552);try{ var s = ST.get(p); if (!s) { s = {}; ST.set(p, s); } return s; }finally{__P.x(__pi)}};
+  var reflect = function (p, mob, dmg) {var __pi=__P.e(17553);try{ try { var api = W.AFK_RELIC_RUNTIME && W.AFK_RELIC_RUNTIME.api; if (api && X.alive(mob)) api.damage(mob, Math.floor(dmg), { actor: p, source: 'awk:reflect', type: 'physical', origin: 'class', generated: true, direct: true, settle: true }); } catch (e) {} }finally{__P.x(__pi)}};
   // 覺醒轉職（afk-awaken-transfer.js 填 TROUTES）：跟覺醒進化共用同一套被動、大絕的引擎；兩者永久二選一
   var TROUTES = {};
-  var evo = function (p) {
+  var evo = function (p) {var __pi=__P.e(17554);try{
     if (!awk(p)) return null;
     var tr = p.awkTransfer; if (tr && N(tr.stage) > 0) { var tq = TROUTES[p.cls] && TROUTES[p.cls][tr.route]; return tq ? { route: tq, stage: Math.max(0, Math.min(3, N(tr.stage))), transfer: true } : null; }
     var e = p.awkEvo; if (!e || !ROUTES[p.cls] || !ROUTES[p.cls][e.route]) return null; return { route: ROUTES[p.cls][e.route], stage: Math.max(0, Math.min(3, N(e.stage))) };
-  };
-  var stages = function (p) { var e = evo(p); return e ? e.route.s.slice(0, e.stage) : []; };
+  }finally{__P.x(__pi)}};
+  var stages = function (p) {var __pi=__P.e(17555);try{ var e = evo(p); return e ? e.route.s.slice(0, e.stage) : []; }finally{__P.x(__pi)}};
 
   // ================================================================ 效果 ==
   A.MODS.push({
-    skillMult: function (p, src) {
+    skillMult: function (p, src) {var __pi=__P.e(17557);try{
       var m = 1;
       var g = SIGS[p.cls], s = suStage(p); m *= 1 + suPct(p);
       if (g && s && g.slice(0, 3).indexOf(src) >= 0) m *= 1 + [0, 0.15, 0.30, 0.50][s];
       var a = artOf(p); if (a === 'aw_t_drive' && /^(chain|bolt|shock|arrow|static|flash|tempest|ragnarok|potential)$/.test(src)) m *= 2;
       if (a === 'aw_b_hercules' && /^(roar|axes)$/.test(src)) m *= 2;
-      stages(p).forEach(function (x) { if (x.skill && x.skill[src]) m *= x.skill[src]; });
+      stages(p).forEach(function (x) {var __pi=__P.e(17556);try{ if (x.skill && x.skill[src]) m *= x.skill[src]; }finally{__P.x(__pi)}});
       return m;
-    },
-    lfeMult: function (p) { var m = artOf(p) === 'aw_r_flow' ? 1.3 : 1; stages(p).forEach(function (x) { if (x.lfe) m *= x.lfe; }); return m; },
-    unityAdd: function (p) { var v = 0; stages(p).forEach(function (x) { if (x.unity) v += x.unity; }); return v; },
-    cd: function (p, s, cd) {
-      var g = SIGS[p.cls]; if (g && suStage(p) >= 3 && SK[s.id] && g.slice(0, 3).some(function (k) { return s.key === k || (k === 'imp' && false); })) cd *= 0.8;
+    }finally{__P.x(__pi)}},
+    lfeMult: function (p) {var __pi=__P.e(17558);try{ var m = artOf(p) === 'aw_r_flow' ? 1.3 : 1; stages(p).forEach(function (x) { if (x.lfe) m *= x.lfe; }); return m; }finally{__P.x(__pi)}},
+    unityAdd: function (p) {var __pi=__P.e(17559);try{ var v = 0; stages(p).forEach(function (x) { if (x.unity) v += x.unity; }); return v; }finally{__P.x(__pi)}},
+    cd: function (p, s, cd) {var __pi=__P.e(17562);try{
+      var g = SIGS[p.cls]; if (g && suStage(p) >= 3 && SK[s.id] && g.slice(0, 3).some(function (k) {var __pi=__P.e(17560);try{ return s.key === k || (k === 'imp' && false); }finally{__P.x(__pi)}})) cd *= 0.8;
       if (artOf(p) === 'aw_p_avatar' && /^(stun|judge|storm)$/.test(s.key)) cd *= 0.7;
-      stages(p).forEach(function (x) { if (x.cd && x.cd[s.key]) cd = Math.max(1, cd - x.cd[s.key]); });
+      stages(p).forEach(function (x) {var __pi=__P.e(17561);try{ if (x.cd && x.cd[s.key]) cd = Math.max(1, cd - x.cd[s.key]); }finally{__P.x(__pi)}});
       return cd;
-    },
-    dealt: function (p, t, v, o) {
+    }finally{__P.x(__pi)}},
+    dealt: function (p, t, v, o) {var __pi=__P.e(17564);try{
       var m = 1, a = artOf(p);
       if (a && ARTS[a] && ARTS[a].cls === p.cls) m *= ARTS[a].mult;
       if (a === 'aw_p_avatar' && t && X.debV(t, 'noHeal')) m *= 1.1;
       if (a === 'aw_k_dim' && o.kind !== 'magic') m *= 1.08;
       if (a === 'aw_t_storm' && t && st(t).shockUntil > X.now()) m *= 1.1;
-      stages(p).forEach(function (x) { if (x.dealt) m *= x.dealt(p, t, v, o) || 1; });
+      stages(p).forEach(function (x) {var __pi=__P.e(17563);try{ if (x.dealt) m *= x.dealt(p, t, v, o) || 1; }finally{__P.x(__pi)}});
       if (st(p).evoRage > X.now()) m *= 1.5;
       return m;
-    },
-    taken: function (p, dmg, mob, kind) {
+    }finally{__P.x(__pi)}},
+    taken: function (p, dmg, mob, kind) {var __pi=__P.e(17566);try{
       var a = artOf(p), S = st(p);
       if (a === 'aw_p_seraph') dmg *= 0.75;
       if (a === 'aw_b_hercules') dmg *= 0.85;
@@ -156,118 +156,118 @@
       }
       if (S.undying > X.now()) dmg = Math.min(dmg, Math.max(0, N(p.hp) - 1));
       if (a === 'aw_b_heart' && N(p.hp) < N(p.mhp) * 0.3 && N(S.lastStand) <= X.now()) { S.lastStand = X.now() + 60; S.undying = X.now() + 5; }
-      stages(p).forEach(function (x) { if (x.taken) dmg = x.taken(p, dmg, mob, kind); });
+      stages(p).forEach(function (x) {var __pi=__P.e(17565);try{ if (x.taken) dmg = x.taken(p, dmg, mob, kind); }finally{__P.x(__pi)}});
       if (S.evoBuf > X.now()) dmg *= S.evoReflect > X.now() ? 0.7 : 0.5;
       if (S.evoReflect > X.now() && X.alive(mob) && kind !== 'magic') reflect(p, mob, dmg * 0.5);
       return dmg;
-    },
-    hit: function (p, t, v, o) {
+    }finally{__P.x(__pi)}},
+    hit: function (p, t, v, o) {var __pi=__P.e(17570);try{
       var a = artOf(p);
       if (a === 'aw_b_heart') X.heal(p, v * 0.03);
       if (a === 'aw_p_seraph' && Math.random() < 0.1) X.deal(p, t, 2, { magic: true, src: 'wing' });
-      if (a === 'aw_k_wave' && Math.random() < 0.12) X.near(t, 4).forEach(function (x) { X.deal(p, x, 3, { magic: true, src: 'darkwave', show: false }); });
-      if (a === 'aw_k_dim') { X.near(t, 8).slice(1).forEach(function (x) { X.deal(p, x, 0.35, { src: 'swordwave', show: false }); }); if (o && o.crit) X.heal(p, v * 0.05); }
-      if (a === 'aw_t_drive' && Math.random() < 0.15) { try { X.near(t, 3).forEach(function (x) { X.deal(p, x, 0.6, { magic: true, ele: 'wind', src: 'chain', show: false }); }); } catch (e) {} }
+      if (a === 'aw_k_wave' && Math.random() < 0.12) X.near(t, 4).forEach(function (x) {var __pi=__P.e(17567);try{ X.deal(p, x, 3, { magic: true, src: 'darkwave', show: false }); }finally{__P.x(__pi)}});
+      if (a === 'aw_k_dim') { X.near(t, 8).slice(1).forEach(function (x) {var __pi=__P.e(17568);try{ X.deal(p, x, 0.35, { src: 'swordwave', show: false }); }finally{__P.x(__pi)}}); if (o && o.crit) X.heal(p, v * 0.05); }
+      if (a === 'aw_t_drive' && Math.random() < 0.15) { try { X.near(t, 3).forEach(function (x) {var __pi=__P.e(17569);try{ X.deal(p, x, 0.6, { magic: true, ele: 'wind', src: 'chain', show: false }); }finally{__P.x(__pi)}}); } catch (e) {} }
       if (st(p).evoLeech > X.now()) X.heal(p, v * 0.05);
       stages(p).forEach(function (x) { if (x.hit) x.hit(p, t, v, o); });
-    },
-    stat: function (p, d) {
+    }finally{__P.x(__pi)}},
+    stat: function (p, d) {var __pi=__P.e(17572);try{
       var hp = 0, a = artOf(p), S = st(p);
       if (a === 'aw_b_hercules') d.meleeDmg += 0;   // 力量在 attr 那邊加（見下）
       if (a === 'aw_b_heart' && S.undying > X.now()) d.meleeDmg += Math.floor(N(p.mhp) * 0.02);
       if (st(p).evoLeech > X.now()) d.atkSpdPct += 20;
-      stages(p).forEach(function (x) { if (x.stat) { var r = x.stat(p, d); if (r > 0) hp += r; } });
+      stages(p).forEach(function (x) {var __pi=__P.e(17571);try{ if (x.stat) { var r = x.stat(p, d); if (r > 0) hp += r; } }finally{__P.x(__pi)}});
       return hp;
-    },
-    tick: function (p, S0, isMe) {
+    }finally{__P.x(__pi)}},
+    tick: function (p, S0, isMe) {var __pi=__P.e(17576);try{
       var a = artOf(p), S = st(p), now = X.now(), t = X.target();
-      if (a === 'aw_t_storm' && t && N(S.storm) <= now) { S.storm = now + 6; X.near(t, 8).forEach(function (x) { X.deal(p, x, 3, { magic: true, ele: 'wind', src: 'stormgod', show: false }); st(x).shockUntil = now + 3; }); X.pop(p, 'stormgod', '風暴之神', '#93c5fd'); }
+      if (a === 'aw_t_storm' && t && N(S.storm) <= now) { S.storm = now + 6; X.near(t, 8).forEach(function (x) {var __pi=__P.e(17573);try{ X.deal(p, x, 3, { magic: true, ele: 'wind', src: 'stormgod', show: false }); st(x).shockUntil = now + 3; }finally{__P.x(__pi)}}); X.pop(p, 'stormgod', '風暴之神', '#93c5fd'); }
       if (a === 'aw_r_dance' && t && N(S.dance) <= now) { S.dance = now + 8; for (var i = 0; i < 4; i++) X.deal(p, t, 2 + X.LFE(p) * 5 / Math.max(1, X.base(p)), { src: 'dance', show: i === 0 }); X.stun(p, t, 2); }
       if (a === 'aw_r_flow' && N(S.flow) <= now) { S.flow = now + 10; X.areaHeal(p, 0.1); }
-      if (a === 'aw_p_seraph' && N(S.purge) <= now) { S.purge = now + 10; var z = p.statuses || {}; var k = Object.keys(z).find(function (x) { return N(z[x]) > 0 && /poison|blind|curse|slow|silence|stun|freeze|paralyze|sleep/.test(x); }); if (k) z[k] = 0; }
-      if (S.evoField > now && t && N(S.field) <= now) { S.field = now + 1; X.near(t, 8).forEach(function (x) { X.deal(p, x, 1, { magic: true, ele: 'wind', src: 'evo', show: false }); }); }
+      if (a === 'aw_p_seraph' && N(S.purge) <= now) { S.purge = now + 10; var z = p.statuses || {}; var k = Object.keys(z).find(function (x) {var __pi=__P.e(17574);try{ return N(z[x]) > 0 && /poison|blind|curse|slow|silence|stun|freeze|paralyze|sleep/.test(x); }finally{__P.x(__pi)}}); if (k) z[k] = 0; }
+      if (S.evoField > now && t && N(S.field) <= now) { S.field = now + 1; X.near(t, 8).forEach(function (x) {var __pi=__P.e(17575);try{ X.deal(p, x, 1, { magic: true, ele: 'wind', src: 'evo', show: false }); }finally{__P.x(__pi)}}); }
       if (S.evoRegen > now && N(S.regenAt) <= now) { S.regenAt = now + 1; X.heal(p, N(p.mhp) * 0.03); }
       // 覺醒進化大絕：戰鬥中自動放，最高段優先，各自冷卻 60 秒
       var e = evo(p); if (!e || !t) return;
       var inFight = W.__afkProc && W.__afkProc.inCombat ? W.__afkProc.inCombat() : true; if (!inFight) return;
       S.ucd = S.ucd || {};
       for (var j = e.stage - 1; j >= 0; j--) { if (N(S.ucd[j]) > now) continue; S.ucd[j] = now + 60; try { e.route.s[j].ult(p, t); } catch (er) { console.warn('[AFK-awaken-ext] ult', er); } X.pop(p, 'ult', e.route.s[j].u.split('：')[0], '#fbbf24'); break; }
-    }
+    }finally{__P.x(__pi)}}
   });
   // 擊殺回血（黑魔王第二段）
-  try { if (W.__afkProc) W.__afkProc.on('kill', function () { var p = P(); stages(p).forEach(function (x) { if (x.kill) X.heal(p, N(p.mhp) * x.kill); }); }); } catch (e) {}
+  try { if (W.__afkProc) W.__afkProc.on('kill', function () {var __pi=__P.e(17578);try{ var p = P(); stages(p).forEach(function (x) {var __pi=__P.e(17577);try{ if (x.kill) X.heal(p, N(p.mhp) * x.kill); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); } catch (e) {}
   // 海克力斯：力量 +30
-  var oOwn = W.__afkOwnStats; W.__afkOwnStats = function (p, d) { if (typeof oOwn === 'function') try { oOwn.apply(this, arguments); } catch (e) {} if (awk(p) && artOf(p) === 'aw_b_hercules') d.str += 30; };
+  var oOwn = W.__afkOwnStats; W.__afkOwnStats = function (p, d) {var __pi=__P.e(17579);try{ if (typeof oOwn === 'function') try { oOwn.apply(this, arguments); } catch (e) {} if (awk(p) && artOf(p) === 'aw_b_hercules') d.str += 30; }finally{__P.x(__pi)}};
 
   // ================================================================ 覺醒進化：導師面板 ==
   var REQ = [{ lv: 50, rb: 0 }, { lv: 1, rb: 1 }, { lv: 1, rb: 2 }];
   var reqTxt = function (i) { return i === 0 ? 'Lv50' : i + ' 轉'; };
-  var nextGate = function (p, route) {
+  var nextGate = function (p, route) {var __pi=__P.e(17580);try{
     if (!awk(p)) return '要先覺醒。';
     if (N(p.awkTransfer && p.awkTransfer.stage) > 0) return '已選擇覺醒轉職，不能進化（只能二選一）。';
     var e = p.awkEvo || {}, i = N(e.stage); if (i >= 3) return '三段都完成了。';
     if (i > 0 && e.route !== route) return '流派已經選定。';
     var q = REQ[i]; if (N(p.rebirth) < q.rb || (q.rb === 0 && N(p.lv) < q.lv)) return '第' + '一二三'.charAt(i) + '段需要 ' + reqTxt(i) + '。';
     return '';
-  };
+  }finally{__P.x(__pi)}};
   // Ping 11-15 05:48：每一段都要本職 0 轉、1 轉、2 轉 Lv100 魂魄各一顆（三顆）
-  var soulsFor = function (p, v) { var base = CLS[p.cls].base, used = {}; return [0, 1, 2].map(function (r) { var s = (v.souls || []).find(function (x) { return !used[x.id] && x.cls === base && N(x.rebirth) === r && N(x.level) >= 100 && !!x.classic === !!p.classicMode; }); if (s) used[s.id] = 1; return s || null; }); };
-  var soulFor = function (p, v) { var a = soulsFor(p, v); return a.every(Boolean) ? a : null; };
-  var advance = function (route) {
+  var soulsFor = function (p, v) {var __pi=__P.e(17583);try{ var base = CLS[p.cls].base, used = {}; return [0, 1, 2].map(function (r) {var __pi=__P.e(17582);try{ var s = (v.souls || []).find(function (x) {var __pi=__P.e(17581);try{ return !used[x.id] && x.cls === base && N(x.rebirth) === r && N(x.level) >= 100 && !!x.classic === !!p.classicMode; }finally{__P.x(__pi)}}); if (s) used[s.id] = 1; return s || null; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var soulFor = function (p, v) {var __pi=__P.e(17584);try{ var a = soulsFor(p, v); return a.every(Boolean) ? a : null; }finally{__P.x(__pi)}};
+  var advance = function (route) {var __pi=__P.e(17587);try{
     var p = P(), g = nextGate(p, route); if (g) return Promise.reject(Error(g));
     var LC = W.LineageClasses, i = N((p.awkEvo || {}).stage);
-    return LC.commit('覺醒進化：' + ROUTES[p.cls][route].n + ' 第' + '一二三'.charAt(i) + '段', function (q, v) {
+    return LC.commit('覺醒進化：' + ROUTES[p.cls][route].n + ' 第' + '一二三'.charAt(i) + '段', function (q, v) {var __pi=__P.e(17585);try{
       var g2 = nextGate(q, route); if (g2) throw Error(g2);
       var ss = soulFor(q, v); if (!ss) throw Error('需要' + X.BASE_N[CLS[q.cls].base] + ' 0 轉、1 轉、2 轉 Lv100 魂魄各一顆。');
       var ids = ss.map(function (x) { return x.id; });
       v.souls = v.souls.filter(function (x) { return ids.indexOf(x.id) < 0; }); ids.forEach(function (id) { v.spent[id] = Date.now(); }); v.revision = N(v.revision) + 1;
       q.awkEvo = { route: route, stage: i + 1 };
       return { player: q, vault: v };
-    }).then(function () { try { loadGame(currentSlot); } catch (e) {} return '覺醒進化：' + ROUTES[P().cls][route].n + ' 第' + '一二三'.charAt(i) + '段完成。'; });
-  };
+    }finally{__P.x(__pi)}}).then(function () {var __pi=__P.e(17586);try{ try { loadGame(currentSlot); } catch (e) {} return '覺醒進化：' + ROUTES[P().cls][route].n + ' 第' + '一二三'.charAt(i) + '段完成。'; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   A.tabs.push({
     id: 'evo', label: '覺醒進化', show: function (p) { return awk(p); },
-    render: function (p) {
+    render: function (p) {var __pi=__P.e(17590);try{
       var e = p.awkEvo || {}, h = '<div class="ax-h">覺醒進化（兩條流派選一條，共三段）</div><div class="ax-note">每段要 3 顆 Lv100 魂魄：覺醒前的原職業「' + esc(X.BASE_N[CLS[p.cls].base]) + '」0 轉、1 轉、2 轉各 1 顆（不用' + esc(CLS[p.cls].n) + '魂魄）。三段共 9 顆。跟覺醒轉職只能二選一。條件：第一段 Lv50、第二段 1 轉、第三段 2 轉。每段給一個被動，並學會一招大絕（戰鬥中自動施放，冷卻 60 秒）。</div>';
       var v = null; try { v = W.LineageClasses.vault(); } catch (er) {}
-      Object.keys(ROUTES[p.cls]).forEach(function (rk) {
+      Object.keys(ROUTES[p.cls]).forEach(function (rk) {var __pi=__P.e(17589);try{
         var r = ROUTES[p.cls][rk], mine = e.route === rk, lock = e.stage > 0 && !mine;
         h += '<div class="ax-row' + (lock ? ' off' : '') + '"><div class="ax-main"><div class="ax-ico"><img src="assets/icons/awaken/' + encodeURIComponent('進化_' + r.n) + '.webp" alt=""></div><div><div class="ax-name">' + esc(r.n) + '（' + esc(r.d) + '）' + (mine ? ' <span class="ok">第 ' + e.stage + ' 段</span>' : '') + '</div>';
-        r.s.forEach(function (x, i) { var done = mine && e.stage > i; h += '<div class="ax-desc">' + (done ? '✔ ' : '') + '第' + '一二三'.charAt(i) + '段（' + reqTxt(i) + '）：' + esc(x.p) + '；大絕「' + esc(x.u) + '」</div>'; });
+        r.s.forEach(function (x, i) {var __pi=__P.e(17588);try{ var done = mine && e.stage > i; h += '<div class="ax-desc">' + (done ? '✔ ' : '') + '第' + '一二三'.charAt(i) + '段（' + reqTxt(i) + '）：' + esc(x.p) + '；大絕「' + esc(x.u) + '」</div>'; }finally{__P.x(__pi)}});
         var g = nextGate(p, rk), sl = v && N(e.stage) < 3 ? soulFor(p, v) : null;
         h += '</div></div><div class="ax-act">' + (g ? '<span class="ax-note">' + esc(g) + '</span>' : '<button type="button" data-aw-x="evo" data-aw-arg="' + rk + '"' + (sl ? '' : ' disabled') + '>' + (sl ? '進化（用三顆魂魄）' : '缺魂魄（0／1／2 轉 Lv100 各一）') + '</button>') + '</div></div>';
-      });
+      }finally{__P.x(__pi)}});
       return h;
-    },
-    click: function (act, arg) { if (act === 'evo') return advance(arg); }
+    }finally{__P.x(__pi)}},
+    click: function (act, arg) {var __pi=__P.e(17591);try{ if (act === 'evo') return advance(arg); }finally{__P.x(__pi)}}
   });
 
   // ── 薇爾娜「職業進化」「職業轉職」分頁：覺醒職業改顯示覺醒進化（同一套，跟覺醒導師那頁一樣）──
-  var evoTab = function () { return (A.tabs || []).filter(function (t) { return t.id === 'evo'; })[0]; };
-  var paintVerna = function () {
+  var evoTab = function () {var __pi=__P.e(17592);try{ return (A.tabs || []).filter(function (t) { return t.id === 'evo'; })[0]; }finally{__P.x(__pi)}};
+  var paintVerna = function () {var __pi=__P.e(17593);try{
     var p = P(), host = document.getElementById('class-overlay'); if (!host || !awk(p)) return;
     var pg = host.dataset.page, main = host.querySelector('main'); if (!main || (pg !== 'route' && pg !== 'transfer')) return; vernaMsg = vernaMsg || '';
     var t = evoTab(), h;
     if (pg === 'transfer') h = '<div class="ax-note">覺醒職業的轉職請到席琳神殿「覺醒導師 伊瑟拉」的「覺醒轉職」分頁。</div>';
     else h = t ? t.render(p) : '';
     main.innerHTML = '<div class="afk-ax" data-aw-verna="1">' + (vernaMsg ? '<div class="ax-note" style="color:#fbbf24">' + esc(vernaMsg) + '</div>' : '') + h + '</div>';
-  };
+  }finally{__P.x(__pi)}};
   var vernaMsg = '';
   // 薇爾娜面板內部重畫不經過匯出的 render，所以用 MutationObserver 看面板內容換了就補畫
   var vernaBusy = false;
-  var watchVerna = new MutationObserver(function () {
+  var watchVerna = new MutationObserver(function () {var __pi=__P.e(17594);try{
     if (vernaBusy) return; var host = document.getElementById('class-overlay'), main = host && host.querySelector('main');
     if (!main || main.querySelector('[data-aw-verna]') || !awk(P())) return;
     vernaBusy = true; try { paintVerna(); } catch (e) {} vernaBusy = false;
-  });
-  var vernaHost = null, attachVerna = function () { var h = document.getElementById('class-overlay'); if (h && h !== vernaHost) { vernaHost = h; watchVerna.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-page'] }); } if (h) setTimeout(function () { var m = h.querySelector('main'); if (m && !m.querySelector('[data-aw-verna]') && awk(P())) { vernaBusy = true; try { paintVerna(); } catch (e) {} vernaBusy = false; } }, 0); };
+  }finally{__P.x(__pi)}});
+  var vernaHost = null, attachVerna = function () {var __pi=__P.e(17596);try{ var h = document.getElementById('class-overlay'); if (h && h !== vernaHost) { vernaHost = h; watchVerna.observe(h, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-page'] }); } if (h) setTimeout(function () {var __pi=__P.e(17595);try{ var m = h.querySelector('main'); if (m && !m.querySelector('[data-aw-verna]') && awk(P())) { vernaBusy = true; try { paintVerna(); } catch (e) {} vernaBusy = false; } }finally{__P.x(__pi)}}, 0); }finally{__P.x(__pi)}};
   attachVerna(); new MutationObserver(attachVerna).observe(document.body, { childList: true });
-  document.addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {var __pi=__P.e(17598);try{
     var b = e.target.closest && e.target.closest('[data-aw-verna] [data-aw-x]'); if (!b) return;
     e.preventDefault(); e.stopPropagation(); var t = evoTab(); if (!t) return;
-    var fin = function (m) { vernaMsg = (m && m.err) || m || ''; try { updateUI(); saveGame(); } catch (er) {} try { paintVerna(); } catch (er) {} };
+    var fin = function (m) {var __pi=__P.e(17597);try{ vernaMsg = (m && m.err) || m || ''; try { updateUI(); saveGame(); } catch (er) {} try { paintVerna(); } catch (er) {} }finally{__P.x(__pi)}};
     try { var r = t.click(b.getAttribute('data-aw-x'), b.getAttribute('data-aw-arg')); if (r && r.then) r.then(fin, function (er) { fin(er.message || String(er)); }); else fin(r); } catch (er) { fin(er.message); }
-  }, true);
+  }finally{__P.x(__pi)}}, true);
 
   W.__afkAwakenExt = { ARTS: ARTS, SIGS: SIGS, ROUTES: ROUTES, TROUTES: TROUTES, evo: evo, advance: advance, st: st, reflect: reflect, stages: stages };
-})();
+}finally{__P.x(__pi)}})();

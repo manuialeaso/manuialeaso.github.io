@@ -1,5 +1,5 @@
-/* Retire seven catalogue entries and unify snowman definitions without rewriting saves. */
-(function(root,factory){
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Retire seven catalogue entries and unify snowman definitions without rewriting saves. */
+(function(root,factory){var __pi=__P.e(16741);try{
  if(typeof module==='object'&&module.exports)module.exports=factory();
  else{
   const api=root.LineageDollPolicy=factory();
@@ -9,17 +9,17 @@
    catalogs:[{groups:typeof MISC_CAT_ITEMS==='undefined'?null:MISC_CAT_ITEMS,index:typeof MISC_ITEM_CAT==='undefined'?null:MISC_ITEM_CAT},{groups:typeof EQUIP_CAT_ITEMS==='undefined'?null:EQUIP_CAT_ITEMS,index:typeof EQUIP_ITEM_CAT==='undefined'?null:EQUIP_ITEM_CAT}],
    obtainable:typeof OBTAINABLE_MISC==='undefined'?null:OBTAINABLE_MISC});
  }
-})(typeof globalThis!=='undefined'?globalThis:this,function(){
- 'use strict';
+}finally{__P.x(__pi)}})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';var __pi=__P.e(16744);try{
  const retired=Object.freeze(['ttmi_12520','ttmi_12521','ttmi_14336','ttmi_14337','ttmi_14340','ttmi_14341','ttmi_14535']);
  const snow=Object.freeze(['ttmi_10574','ttmi_10575','ttmi_10576','ttmi_10578']);
  const canonical='doll_雪人';
  const idOf=x=>Array.isArray(x)?x[0]:x&&typeof x==='object'?x.id:x;
- function strip(table,set){
+ function strip(table,set){var __pi=__P.e(16742);try{
   if(!table)return;
   for(const rows of Object.values(table))if(Array.isArray(rows))for(let i=rows.length-1;i>=0;i--)if(set[idOf(rows[i])])rows.splice(i,1);
- }
- function install(env){
+ }finally{__P.x(__pi)}}
+ function install(env){var __pi=__P.e(16743);try{
   const items=env.items,base=items&&items[canonical];
   if(!base)throw Error('缺少原版雪人娃娃定義，未執行娃娃合併。');
   const set=Object.fromEntries([...retired,...snow].map(id=>[id,true]));
@@ -43,6 +43,6 @@
    if(env.ttmi&&env.ttmi.sourceIds)env.ttmi.sourceIds[Number(id.slice(5))]=canonical;
   }
   return {retired:retired.slice(),aliases:snow.slice(),canonical};
- }
+ }finally{__P.x(__pi)}}
  return Object.freeze({install,retired,snow,canonical});
-});
+}finally{__P.x(__pi)}});

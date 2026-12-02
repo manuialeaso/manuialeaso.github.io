@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-scarab.js — 成長型遺物「日輪聖甲蟲」（玩家 2026-11-02 13:56 定案；設計稿 docs/scarab-relic-design.md 第二版；外掛開關 scarab；經典模式沒有）
  *
  *   一、取得：說話之島「新手指導員 莉娜」每個角色免費給一個；不能交易、賣、強化。
@@ -16,41 +16,41 @@
  *   圖示：玩家提供的銅、銀、金三張（assets/icons/items/afk_scarab_1～3.png）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12034);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'scarab', name: '成長型遺物：日輪聖甲蟲', group: '遊戲內容', seal: true,
     desc: '莉娜免費給的新手遺物，裝在聖物格，打怪與完成任務成長到 100 級，加基礎屬性、四屬性抗性、HP，進化後再加寵物召喚物與異常抵抗' });
   if (T && !T.enabled('scarab')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
   var X = W.__afkProc;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  var P = function () {var __pi=__P.e(11992);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var esc = function (x) {var __pi=__P.e(11994);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(11993);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(11995);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
   var on = function (p) { return !!(p && !p.classicMode); };
-  var tk = function () { return (typeof state !== 'undefined' && state) ? (Number(state.ticks) || 0) : 0; };
+  var tk = function () {var __pi=__P.e(11996);try{ return (typeof state !== 'undefined' && state) ? (Number(state.ticks) || 0) : 0; }finally{__P.x(__pi)}};
 
   var ID = 'afk_scarab', NPC_ID = 'npc_afk_novice';
   var FORM = [null, { n: '沉睡的聖甲蟲', max: 49, c: '#d97706' }, { n: '展翅的聖甲蟲', max: 74, c: '#cbd5e1' }, { n: '日輪聖甲蟲', max: 100, c: '#fbbf24' }];
   var K = 1900, POW = 1.2, BOSS_X = 20;
   var MS = { novice: 12500, trial: 25000, story: 7500, mastery: 15000, rank: 20000, region: 15000, event: 3750, eventDay: 5 };
-  var need = function (lv) { return Math.round(K * Math.pow(lv, POW)); };
+  var need = function (lv) {var __pi=__P.e(11997);try{ return Math.round(K * Math.pow(lv, POW)); }finally{__P.x(__pi)}};
   var STATS = ['str', 'dex', 'con', 'int', 'wis', 'cha'], RES4 = ['resFire', 'resWater', 'resWind', 'resEarth'];
-  var fx = function (s) {
+  var fx = function (s) {var __pi=__P.e(11998);try{
     var lv = s.lv, o = { stat: Math.floor(lv / 10), res: Math.round(lv * 0.3 * 10) / 10, mhp: lv * 5, pet: 0, petDr: 0, abn: 0 };
     if (s.form >= 2) { o.pet = Math.round(Math.max(0, lv - 49) * 0.24 * 10) / 10; o.petDr = Math.floor(Math.max(0, lv - 49) * 0.12); }
     if (s.form >= 3) o.abn = Math.round(Math.max(0, lv - 74) * 0.6 * 10) / 10;
     return o;
-  };
+  }finally{__P.x(__pi)}};
   // 太陽神凱布利（decisions-1107）：數值 ×1.2；之魂憶起＋凱布利一起取回力量 5%
   //   11-16（Ping）：不再自動變，滿等的日輪聖甲蟲要回說話之島莉娜那裡換（s.kh）；以前已經變過的（khepriEver）保留
-  var khepri = function (p, s) { try { return !!(p && s && s.lv >= 100 && s.form >= 3 && equipped(p) && (s.kh || (p.afkDimRift && p.afkDimRift.khepriEver))); } catch (e) { return false; } };
-  var fxK = function (p, s) { var o = fx(s); if (!khepri(p, s)) return o; ['stat', 'res', 'mhp', 'pet', 'petDr', 'abn'].forEach(function (k) { o[k] = Math.round(o[k] * 1.2 * 10) / 10; }); o.stat = Math.floor(o.stat); o.mhp = Math.round(o.mhp); o.petDr = Math.floor(o.petDr); return o; };
-  var fxText = function (o) {
+  var khepri = function (p, s) {var __pi=__P.e(11999);try{ try { return !!(p && s && s.lv >= 100 && s.form >= 3 && equipped(p) && (s.kh || (p.afkDimRift && p.afkDimRift.khepriEver))); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var fxK = function (p, s) {var __pi=__P.e(12001);try{ var o = fx(s); if (!khepri(p, s)) return o; ['stat', 'res', 'mhp', 'pet', 'petDr', 'abn'].forEach(function (k) {var __pi=__P.e(12000);try{ o[k] = Math.round(o[k] * 1.2 * 10) / 10; }finally{__P.x(__pi)}}); o.stat = Math.floor(o.stat); o.mhp = Math.round(o.mhp); o.petDr = Math.floor(o.petDr); return o; }finally{__P.x(__pi)}};
+  var fxText = function (o) {var __pi=__P.e(12002);try{
     var t = ['力量、敏捷、體質、智力、精神、魅力各 +' + o.stat, '火水風地抗性各 +' + o.res, '最大 HP +' + o.mhp];
     if (o.pet) t.push('寵物與召喚物的傷害、命中各 +' + o.pet); if (o.petDr) t.push('寵物傷害減免 +' + o.petDr);
     if (o.abn) t.push('異常狀態抵抗 +' + o.abn + '%');
     return t.join('、');
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 道具 ──
   if (!DB.items[ID]) DB.items[ID] = { n: '日輪聖甲蟲', type: 'acc', slot: 'holy', req: 'all', safe: 0, p: 0, gachaWeight: 0, noEnhance: true, noTrade: true, noSell: true, noJunk: true, afkScarab: true,
@@ -58,15 +58,15 @@
   try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[ID].n] == null) ITEM_WEIGHTS[DB.items[ID].n] = 0; } catch (e) {}
   try { if (typeof WEIGHT_COUNT_SLOTS !== 'undefined' && WEIGHT_COUNT_SLOTS.indexOf('holy') < 0) WEIGHT_COUNT_SLOTS.push('holy'); } catch (e) {}
 
-  var store = function (p) { if (!p.afkScarab || typeof p.afkScarab !== 'object') p.afkScarab = { got: false, lv: 1, exp: 0, form: 1, ms: 0, weSeen: -1, weDay: '', weToday: 0 }; return p.afkScarab; };
-  var owns = function (p) { if (!p) return false; if (p.eq && p.eq.holy && p.eq.holy.id === ID) return true; return (p.inv || []).some(function (i) { return i && i.id === ID; }); };
-  var equipped = function (p) { return !!(p && on(p) && p.eq && p.eq.holy && p.eq.holy.id === ID); };
+  var store = function (p) {var __pi=__P.e(12003);try{ if (!p.afkScarab || typeof p.afkScarab !== 'object') p.afkScarab = { got: false, lv: 1, exp: 0, form: 1, ms: 0, weSeen: -1, weDay: '', weToday: 0 }; return p.afkScarab; }finally{__P.x(__pi)}};
+  var owns = function (p) {var __pi=__P.e(12004);try{ if (!p) return false; if (p.eq && p.eq.holy && p.eq.holy.id === ID) return true; return (p.inv || []).some(function (i) { return i && i.id === ID; }); }finally{__P.x(__pi)}};
+  var equipped = function (p) {var __pi=__P.e(12005);try{ return !!(p && on(p) && p.eq && p.eq.holy && p.eq.holy.id === ID); }finally{__P.x(__pi)}};
   // 11-16 afk-tamper（Ping）：被標記的聖甲蟲照樣成長、照樣變凱布利／拉（看得到），但公式裡全部沒有效果
-  var active = function (p) { return equipped(p) && !(W.__afkTpBad && W.__afkTpBad(p, 'scarab')); };
+  var active = function (p) {var __pi=__P.e(12006);try{ return equipped(p) && !(W.__afkTpBad && W.__afkTpBad(p, 'scarab')); }finally{__P.x(__pi)}};
   W.__afkScarabOwns = function (p) { return on(p) && owns(p); };   // 聖物格的判斷在 afk-expedition（__afkHolySlotOn）
 
   // 道具數值照「目前角色」的聖甲蟲填（重算前）
-  var sync = function () {
+  var sync = function () {var __pi=__P.e(12008);try{
     var p = P(), d = DB.items[ID]; if (!d) return;
     STATS.concat(RES4, ['mhp', 'petDmgAll', 'petHitAll', 'summonDmg', 'summonHit', 'abnormalResist']).forEach(function (k) { delete d[k]; });
     if (!p || !on(p)) return;
@@ -74,26 +74,26 @@
     var s = store(p), o = fxK(p, s), kp = khepri(p, s);
     try { if (p.afkDimRift || kp) { (p.afkDimRift = p.afkDimRift || {}).khepri = kp; if (kp) p.afkDimRift.khepriEver = 1; } } catch (e) {}
     STATS.forEach(function (k) { if (o.stat) d[k] = o.stat; });
-    RES4.forEach(function (k) { if (o.res) d[k] = Math.floor(o.res); });
+    RES4.forEach(function (k) {var __pi=__P.e(12007);try{ if (o.res) d[k] = Math.floor(o.res); }finally{__P.x(__pi)}});
     if (o.mhp) d.mhp = o.mhp;
     if (o.pet) { d.petDmgAll = Math.floor(o.pet); d.petHitAll = Math.floor(o.pet); d.summonDmg = Math.floor(o.pet); d.summonHit = Math.floor(o.pet); }
     if (o.abn) d.abnormalResist = o.abn;
     d.img = 'assets/icons/items/afk_scarab_' + s.form + '.png';
     d.n = (kp ? '太陽神凱布利' : FORM[s.form].n) + ' Lv' + s.lv;
     d.d = '成長型遺物。裝在聖物格（裝備視窗第二頁左下）才會成長、才有效果。目前：' + fxText(o) + '。' + (s.form < 3 ? 'Lv' + FORM[s.form].max + ' 時在說話之島莉娜那裡免費進化。' : (!kp && !s.kh ? 'Lv100 時在說話之島莉娜那裡換成太陽神凱布利。' : ''));
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () { try { sync(); } catch (e) {} return oRe.apply(this, arguments); };
+    W.recomputeStats = function () {var __pi=__P.e(12009);try{ try { sync(); } catch (e) {} return oRe.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
   }
   if (typeof W.petDerive === 'function') {
     var oPD = W.petDerive;
-    W.petDerive = function () { var r = oPD.apply(this, arguments); try { var p = P(); if (r && active(p)) { var o = fxK(p, store(p)); if (o.petDr) r.dr = (r.dr || 0) + o.petDr; } } catch (e) {} return r; };
+    W.petDerive = function () {var __pi=__P.e(12010);try{ var r = oPD.apply(this, arguments); try { var p = P(); if (r && active(p)) { var o = fxK(p, store(p)); if (o.petDr) r.dr = (r.dr || 0) + o.petDr; } } catch (e) {} return r; }finally{__P.x(__pi)}};
     // ⚡ 11-12 效能：同一個 tick 裡同一隻寵物（同主人、同等級、同型態）的能力只算一次（實測每 tick 被問 26 次，每次都穿過整串外掛重算）
     //    只在 tick 進行中快取；介面上換裝備、看寵物資料時照舊即時算。回傳複本，呼叫端改了也不影響快取。
     var oPDc = W.petDerive, pdC = new WeakMap(); W.__afkPdStat = { hit: 0, miss: 0 };
-    W.petDerive = function (pet) {
+    W.petDerive = function (pet) {var __pi=__P.e(12011);try{
       var S = (typeof state !== 'undefined') ? state : null;
       if (!S || !S.inTick || !pet || typeof pet !== 'object') return oPDc.apply(this, arguments);
       var who = (typeof player !== 'undefined') ? player : null, c = pdC.get(pet);
@@ -102,15 +102,15 @@
       var r = oPDc.apply(this, arguments);
       if (r && typeof r === 'object') pdC.set(pet, { t: S.ticks, who: who, lv: pet.lv, form: pet.form, eq: pet.eq && pet.eq.arm, r: Object.assign({}, r) });
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('petDerive = window.petDerive'); } catch (e) {}
   }
 
   // ── 成長 ──
   // 繼承繁星 1 階「太陽神拉」：莉娜介面、彈出提示也換成拉的圖（afk-bloodline）
-  var icon = function (p, form) { try { var B = W.LineageBloodline; if (B && B.ra && B.ra(p)) return 'assets/icons/items/afk_scarab_ra.png'; } catch (e) {} return 'assets/icons/items/afk_scarab_' + form + '.png'; };
-  var fire = function (text) { var p = P(); if (X && p) X.pop('scarab', icon(p, store(p).form), text, FORM[store(p).form].c); };
-  var levelUp = function (p) {
+  var icon = function (p, form) {var __pi=__P.e(12012);try{ try { var B = W.LineageBloodline; if (B && B.ra && B.ra(p)) return 'assets/icons/items/afk_scarab_ra.png'; } catch (e) {} return 'assets/icons/items/afk_scarab_' + form + '.png'; }finally{__P.x(__pi)}};
+  var fire = function (text) {var __pi=__P.e(12013);try{ var p = P(); if (X && p) X.pop('scarab', icon(p, store(p).form), text, FORM[store(p).form].c); }finally{__P.x(__pi)}};
+  var levelUp = function (p) {var __pi=__P.e(12014);try{
     var s = store(p), up = 0;
     while (s.lv < FORM[s.form].max && s.exp >= need(s.lv)) { s.exp -= need(s.lv); s.lv++; up++; }
     if (up) {
@@ -119,23 +119,23 @@
       try { recomputeStats(); } catch (e) {}
     }
     return up;
-  };
-  var addExp = function (p, n) { if (!p || !(n > 0)) return; var s = store(p); s.exp += Math.floor(n); levelUp(p); };
-  var today = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  }finally{__P.x(__pi)}};
+  var addExp = function (p, n) {var __pi=__P.e(12015);try{ if (!p || !(n > 0)) return; var s = store(p); s.exp += Math.floor(n); levelUp(p); }finally{__P.x(__pi)}};
+  var today = function () {var __pi=__P.e(12016);try{ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }finally{__P.x(__pi)}};
   // 里程碑：目前應得的總量（只算有紀錄的）
   var CLS_TRIAL = /^(royal|knight|elf|mage|dark|dragon|illusion|warrior)\d+$/;
-  var msTotal = function (p) {
+  var msTotal = function (p) {var __pi=__P.e(12020);try{
     var n = 0, det = { novice: 0, trial: 0, story: 0, mastery: 0, rank: 0, region: 0 };
     try { if (p.afkNovQ && p.afkNovQ.st === 2) det.novice = 1; } catch (e) {}
-    try { Object.keys(p.trialQ || {}).forEach(function (k) { if (p.trialQ[k] === 2) { if (CLS_TRIAL.test(k)) det.trial++; else det.story++; } }); } catch (e) {}
+    try { Object.keys(p.trialQ || {}).forEach(function (k) {var __pi=__P.e(12017);try{ if (p.trialQ[k] === 2) { if (CLS_TRIAL.test(k)) det.trial++; else det.story++; } }finally{__P.x(__pi)}}); } catch (e) {}
     try { if (p.mastery) det.mastery = 1; } catch (e) {}
-    try { var H = W.__afkHunter, pts = Number(p.afkHunter && p.afkHunter.pts) || 0; if (H && H.RANKS) H.RANKS.forEach(function (r, i) { if (i > 0 && pts >= r[1]) det.rank++; }); } catch (e) {}
-    try { var st = p.afkRb && p.afkRb.stats; if (st) Object.keys(st).forEach(function (k) { if (st[k] && st[k].kills > 0) det.region++; }); } catch (e) {}
+    try { var H = W.__afkHunter, pts = Number(p.afkHunter && p.afkHunter.pts) || 0; if (H && H.RANKS) H.RANKS.forEach(function (r, i) {var __pi=__P.e(12018);try{ if (i > 0 && pts >= r[1]) det.rank++; }finally{__P.x(__pi)}}); } catch (e) {}
+    try { var st = p.afkRb && p.afkRb.stats; if (st) Object.keys(st).forEach(function (k) {var __pi=__P.e(12019);try{ if (st[k] && st[k].kills > 0) det.region++; }finally{__P.x(__pi)}}); } catch (e) {}
     n = det.novice * MS.novice + det.trial * MS.trial + det.story * MS.story + det.mastery * MS.mastery + det.rank * MS.rank + det.region * MS.region;
     return { n: n, det: det };
-  };
-  var weKills = function (p) { var st = p.afkWe && p.afkWe.stats, n = 0; if (st) Object.keys(st).forEach(function (k) { n += (st[k] && st[k].kills) || 0; }); return n; };
-  var checkMs = function (p) {
+  }finally{__P.x(__pi)}};
+  var weKills = function (p) {var __pi=__P.e(12021);try{ var st = p.afkWe && p.afkWe.stats, n = 0; if (st) Object.keys(st).forEach(function (k) { n += (st[k] && st[k].kills) || 0; }); return n; }finally{__P.x(__pi)}};
+  var checkMs = function (p) {var __pi=__P.e(12022);try{
     if (!p || !on(p) || !store(p).got) return;
     var s = store(p), m = msTotal(p).n;
     if (m > s.ms) { var d = m - s.ms; s.ms = m; addExp(p, d); sys('<span style="color:#fbbf24">🪲 聖甲蟲從你完成的事蹟得到成長經驗 ' + d.toLocaleString() + '。</span>'); }
@@ -146,27 +146,27 @@
       var c = Math.min(wk - s.weSeen, Math.max(0, MS.eventDay - s.weToday)); s.weSeen = wk;
       if (c > 0) { s.weToday += c; addExp(p, c * MS.event); }
     }
-  };
+  }finally{__P.x(__pi)}};
   if (X) {
-    X.on('kill', function (m) {
+    X.on('kill', function (m) {var __pi=__P.e(12023);try{
       var p = P(); if (!equipped(p) || !m || m._train || m.siegeEnemy || m.pledgeEnemy || (typeof state !== 'undefined' && state.riftRun)) return;
       addExp(p, (Number(m.lv) || 1) * (m.boss ? BOSS_X : 1));
-    });
+    }finally{__P.x(__pi)}});
     var nextMs = 0;
-    X.on('tick', function () { var t = tk(); if (t < nextMs) return; nextMs = t + 600; try { checkMs(P()); } catch (e) {} });
+    X.on('tick', function () {var __pi=__P.e(12024);try{ var t = tk(); if (t < nextMs) return; nextMs = t + 600; try { checkMs(P()); } catch (e) {} }finally{__P.x(__pi)}});
   }
 
   // ── 領取、進化 ──
-  var claim = function () {
+  var claim = function () {var __pi=__P.e(12025);try{
     var p = P(); if (!on(p)) return false; var s = store(p);
     if (s.got && owns(p)) return false;
     s.got = true; gainItem(ID, 1, true, true);
     sys('<span style="color:#fbbf24;font-weight:bold">🪲 莉娜把一隻沉睡的聖甲蟲放到你手上：「裝在聖物格，牠會跟你一起長大。」</span>');
     checkMs(p); try { recomputeStats(); saveGame(); } catch (e) {}
     return true;
-  };
-  var canKhepri = function (p, s) { return s.form >= 3 && s.lv >= 100 && !s.kh && !(p.afkDimRift && p.afkDimRift.khepriEver); };
-  var evolve = function () {
+  }finally{__P.x(__pi)}};
+  var canKhepri = function (p, s) {var __pi=__P.e(12026);try{ return s.form >= 3 && s.lv >= 100 && !s.kh && !(p.afkDimRift && p.afkDimRift.khepriEver); }finally{__P.x(__pi)}};
+  var evolve = function () {var __pi=__P.e(12027);try{
     var p = P(); if (!on(p)) return false; var s = store(p);
     if (canKhepri(p, s)) {   // 11-16：Lv100 回莉娜換成太陽神凱布利
       s.kh = 1; fire('太陽神凱布利');
@@ -180,13 +180,13 @@
     sys('<span style="color:' + FORM[s.form].c + ';font-weight:bold">🪲 聖甲蟲展開了翅膀——進化成「' + FORM[s.form].n + '」。</span>');
     try { recomputeStats(); saveGame(); } catch (e) {}
     return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 莉娜的頁面多一塊「日輪聖甲蟲」──
-  var section = function (p) {
+  var section = function (p) {var __pi=__P.e(12029);try{
     var s = store(p), o = fx(s), f = FORM[s.form], nx = s.form < 3 ? fx({ lv: FORM[s.form].max + 1, form: s.form + 1 }) : null, m = msTotal(p).det;
     var pct = s.lv >= 100 ? 100 : Math.min(100, Math.floor(s.exp / need(s.lv) * 100));
-    var btn = function (act, label, ok) { return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-sc="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; };
+    var btn = function (act, label, ok) {var __pi=__P.e(12028);try{ return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-sc="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; }finally{__P.x(__pi)}};
     var h = '<div id="afk-scarab-box" style="margin:10px 16px;padding:10px 12px;border:1px solid #8a6a2a;border-radius:8px;background:linear-gradient(135deg,rgba(120,80,20,.25),rgba(30,27,36,.9) 60%)">'
       + '<div style="font-weight:bold;color:#fde68a;margin-bottom:6px">🪲 日輪聖甲蟲（成長型遺物）</div>';
     if (!s.got || !owns(p)) return h + '<div class="text-sm text-slate-300">給新手用的成長型聖物：裝在聖物格（裝備視窗第二頁左下），打怪、完成任務會一起成長到 100 級。</div><div class="mt-2">' + btn('claim', s.got ? '再領一隻（原本的不見了）' : '領取日輪聖甲蟲', true) + '</div></div>';
@@ -202,17 +202,17 @@
       + '<div class="text-xs text-slate-300 mt-2">成長經驗：打倒怪物＝怪物等級（頭目 ×' + BOSS_X + '）。里程碑：新手任務 ' + (m.novice ? '✅' : '⬜') + '、職業試煉 ' + m.trial + ' 個、劇情 ' + m.story + ' 章、精通任務 ' + (m.mastery ? '✅' : '⬜') + '、冒險者等級 ' + m.rank + ' 級、地區霸主首殺 ' + m.region + ' 個地區、世界事件今天 ' + (s.weDay === today() ? s.weToday : 0) + '／' + MS.eventDay + ' 次。</div>'
       + '</div>';
     return h;
-  };
-  var paint = function () {
+  }finally{__P.x(__pi)}};
+  var paint = function () {var __pi=__P.e(12032);try{
     var p = P(), host = document.getElementById('interaction-content'); if (!p || !host || !on(p)) return;
     var old = host.querySelector('#afk-scarab-box'); if (old) old.remove();
     checkMs(p);
     var wrap = document.createElement('div'); wrap.innerHTML = section(p); var box = wrap.firstChild; host.appendChild(box);
-    box.querySelectorAll('[data-afk-sc]').forEach(function (b) { b.onclick = function () { var a = b.getAttribute('data-afk-sc'); if (a === 'claim') claim(); else if (a === 'evolve') evolve(); paint(); }; });
-  };
+    box.querySelectorAll('[data-afk-sc]').forEach(function (b) {var __pi=__P.e(12031);try{ b.onclick = function () {var __pi=__P.e(12030);try{ var a = b.getAttribute('data-afk-sc'); if (a === 'claim') claim(); else if (a === 'evolve') evolve(); paint(); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) { var r = oNpc.apply(this, arguments); try { if (npcId === NPC_ID) paint(); } catch (e) { console.warn('[AFK-scarab]', e); } return r; };
+    W.interactNPC = function (npcId) {var __pi=__P.e(12033);try{ var r = oNpc.apply(this, arguments); try { if (npcId === NPC_ID) paint(); } catch (e) { console.warn('[AFK-scarab]', e); } return r; }finally{__P.x(__pi)}};
   }
   W.__afkScarab = { ID: ID, FORM: FORM, MS: MS, K: K, POW: POW, BOSS_X: BOSS_X, need: need, fx: fx, fxText: fxText, store: store, owns: owns, equipped: equipped, active: active, claim: claim, evolve: evolve, addExp: addExp, msTotal: msTotal, checkMs: checkMs, sync: sync, paint: paint };
-})();
+}finally{__P.x(__pi)}})();

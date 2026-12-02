@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-maps.js — 地圖補齊（資料來源：天堂透視鏡 www.ttmi.me 地點怪物清單，玩家 2026-10-22 指定）
  *
  * 37 張新地圖（清單與怪物見 data/ttmi-maps.json → afk-maps-data.js），依所在地區放進地圖選單：
@@ -19,7 +19,7 @@
  * 透視鏡上沒有列怪物的地點（魔法師研究所、伊娃神殿、奇怪的村落、妖魔內城、隱藏之港、天空之園、屍魂塔等）沒有加。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7126);try{
   var HD_ONLY = { '黑暗妖精聖地': 1 };   // 只有 1920×1080 版的背景
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('maps')) return;
@@ -74,19 +74,19 @@
     '潔尼斯女王': '扭曲的潔尼斯女王', '幻象眼魔': '不幸的幻象眼魔', '吸血鬼': '恐怖的吸血鬼', '殭屍王': '死亡的殭屍王', '黑豹': '地獄的黑豹', '木乃伊王': '不死的木乃伊王', '艾莉絲': '冷酷的艾莉絲', '騎士范德': '闇黑的騎士范德', '巫妖': '不滅的巫妖', '烏格奴斯': '不滅的巫妖', '邪惡的鐮刀死神': '邪惡的鐮刀死神'
   };
   var byName = {};   // 名稱 → 第一個非攻城／血盟的 DB id
-  Object.keys(DB.mobs).forEach(function (id) { var m = DB.mobs[id]; if (!m || m.siegeEnemy || m.pledgeEnemy) return; if (!byName[m.n]) byName[m.n] = id; });
+  Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(7108);try{ var m = DB.mobs[id]; if (!m || m.siegeEnemy || m.pledgeEnemy) return; if (!byName[m.n]) byName[m.n] = id; }finally{__P.x(__pi)}});
   var round = function (x) { return Math.max(1, Math.round(x)); };
   var made = 0, missingTpl = [];
-  var animCopy = function (n, t) {
+  var animCopy = function (n, t) {var __pi=__P.e(7111);try{
     try {
       var target = (MOB_ANIM_ALIAS && MOB_ANIM_ALIAS[t]) || t;
       MOB_ANIM_ALIAS[n] = target;
-      [MOB_ANIM_NAMES, MOB_ANIM_BAKED_SHADOW, MOB_SHADOW_TINT, MOB_ANIM_BIG, MOB_ANIM_SMALL, MOB_ANIM_SPRITE_SHADOW, MOB_ANIM_WEAPON_FX, MOB_ANIM_WEAPON_FX2, MOB_ANIM_8DIR].forEach(function (S) { try { if (S && S.has(t)) S.add(n); } catch (e) {} });
-      [MOB_YLIFT, MOB_ANIM_DEATH_FX, MOB_ANIM_SKILL_FX].forEach(function (O) { try { if (O && O[t] != null && O[n] == null) O[n] = O[t]; } catch (e) {} });
+      [MOB_ANIM_NAMES, MOB_ANIM_BAKED_SHADOW, MOB_SHADOW_TINT, MOB_ANIM_BIG, MOB_ANIM_SMALL, MOB_ANIM_SPRITE_SHADOW, MOB_ANIM_WEAPON_FX, MOB_ANIM_WEAPON_FX2, MOB_ANIM_8DIR].forEach(function (S) {var __pi=__P.e(7109);try{ try { if (S && S.has(t)) S.add(n); } catch (e) {} }finally{__P.x(__pi)}});
+      [MOB_YLIFT, MOB_ANIM_DEATH_FX, MOB_ANIM_SKILL_FX].forEach(function (O) {var __pi=__P.e(7110);try{ try { if (O && O[t] != null && O[n] == null) O[n] = O[t]; } catch (e) {} }finally{__P.x(__pi)}});
     } catch (e) {}
-  };
-  var scaleMag = function (g, f) { if (!g) return g; var o = JSON.parse(JSON.stringify(g)); if (o.db != null) o.db = round(o.db * f); return o; };
-  var newMob = function (name, lv, boss, tplName) {
+  }finally{__P.x(__pi)}};
+  var scaleMag = function (g, f) {var __pi=__P.e(7112);try{ if (!g) return g; var o = JSON.parse(JSON.stringify(g)); if (o.db != null) o.db = round(o.db * f); return o; }finally{__P.x(__pi)}};
+  var newMob = function (name, lv, boss, tplName) {var __pi=__P.e(7113);try{
     var tName = tplName || TPL[name], tid = tName && byName[tName], t = tid && DB.mobs[tid];
     if (!t) { missingTpl.push(name); return null; }
     var f = lv / Math.max(1, t.lv || 1), g = Math.pow(f, 1.6);
@@ -106,7 +106,7 @@
     // 掉落：沿用樣板
     try { if (MOB_DROPS[tName] && !MOB_DROPS[name]) MOB_DROPS[name] = MOB_DROPS[tName].map(function (x) { return x.slice(); }); } catch (e) {}
     return id;
-  };
+  }finally{__P.x(__pi)}};
 
   // 地圖選單：支配者傲慢之塔獨立一組，排在傲慢之塔後面
   if (!MAP_REGIONS.some(function (r) { return r.key === 'domtower'; })) {
@@ -116,10 +116,10 @@
   var REG = {}; MAP_REGIONS.forEach(function (r) { REG[r.key] = r; });
   var domIds = {};   // 支配者傲慢之塔：透視鏡名稱 → 新怪 id（跨樓層共用，例如鐮刀死神的監視者）
   var addedMaps = [];
-  Object.keys(DATA).forEach(function (mapId) {
+  Object.keys(DATA).forEach(function (mapId) {var __pi=__P.e(7116);try{
     if (mapId[0] === '_' || DB.maps[mapId]) return;
     var info = DATA[mapId], k = info.k || 1, ids = [];
-    info.mobs.forEach(function (row) {
+    info.mobs.forEach(function (row) {var __pi=__P.e(7114);try{
       var name = row[0], boss = !!row[2], id;
       if (info.dom) {
         id = domIds[name];
@@ -129,7 +129,7 @@
         if (!id) id = newMob(name, round(row[1] * k), boss);
       }
       if (id && ids.indexOf(id) < 0) ids.push(id);
-    });
+    }finally{__P.x(__pi)}});
     if (!ids.length) return;
     DB.maps[mapId] = ids;
     var entry = { v: mapId, t: info.t, c: '#93c5fd' };
@@ -137,17 +137,17 @@
     if (REG[info.region]) {
       // 樓層地圖接在同系列前一層之後（玩家 2026-10-26：龍之谷地監7樓原本排在沉默洞穴周邊後面）
       var rm = REG[info.region].maps, fm = /^(.*?)(\d+)樓$/.exec(info.t), at = -1;
-      if (fm) rm.forEach(function (x, i) { var m2 = /^(.*?)(\d+)樓$/.exec(x.t || ''); if (m2 && m2[1] === fm[1] && Number(m2[2]) < Number(fm[2])) at = i; });
+      if (fm) rm.forEach(function (x, i) {var __pi=__P.e(7115);try{ var m2 = /^(.*?)(\d+)樓$/.exec(x.t || ''); if (m2 && m2[1] === fm[1] && Number(m2[2]) < Number(fm[2])) at = i; }finally{__P.x(__pi)}});
       if (at >= 0) rm.splice(at + 1, 0, { v: mapId, t: info.t }); else rm.push({ v: mapId, t: info.t });
     }
     // 11-20 Ping：闇龍的傷痕沒有背景——「黑暗妖精聖地」只有 1920×1080 版（assets/area/ 底下沒有舊檔），直接指到新版
     try { if (info.bg) SPECIAL_AREA_BG[mapId] = HD_ONLY[info.bg] ? 'assets/area/1920x1080/' + info.bg + '.jpg' : 'assets/area/' + info.bg + '.jpg'; } catch (e) {}
     addedMaps.push(info.t);
-  });
+  }finally{__P.x(__pi)}});
   // 變異實驗體搬到魔族實驗室 2 樓（afk-sets 原本暫放在黑魔法研究室）
   try { if (DB.maps.demon_lab_2 && DB.maps.dark_magic_lab) DB.maps.dark_magic_lab = DB.maps.dark_magic_lab.filter(function (id) { return id !== 'afk_boss_mutant'; }); } catch (e) {}
   // 火焰之影（暗影神殿 3 樓首領）掉火焰之影素材
-  try { [['afk_mat_yh_head', 20], ['afk_mat_yh_tail', 20], ['afk_mat_yh_spine', 30], ['afk_mat_yh_wing', 50], ['afk_mat_yh_nail', 50]].forEach(function (r) { if (!DB.items[r[0]]) return; var a = MOB_DROPS['火焰之影'] = MOB_DROPS['火焰之影'] || []; if (!a.some(function (x) { return x[0] === r[0]; })) a.push(r); }); } catch (e) {}
+  try { [['afk_mat_yh_head', 20], ['afk_mat_yh_tail', 20], ['afk_mat_yh_spine', 30], ['afk_mat_yh_wing', 50], ['afk_mat_yh_nail', 50]].forEach(function (r) {var __pi=__P.e(7117);try{ if (!DB.items[r[0]]) return; var a = MOB_DROPS['火焰之影'] = MOB_DROPS['火焰之影'] || []; if (!a.some(function (x) { return x[0] === r[0]; })) a.push(r); }finally{__P.x(__pi)}}); } catch (e) {}
 
   // ── 卡片收集（玩家 2026-10-22 改）──
   //   ‧新地圖的怪併進原本所屬地區（歐瑞、亞丁、奇岩…），不另開一組
@@ -157,47 +157,47 @@
   try {
     if (typeof CARD_REGIONS !== 'undefined' && typeof CARD_MOB_INFO !== 'undefined' && typeof cardId === 'function') {
       var byRegion = {};
-      Object.keys(DATA).forEach(function (mapId) { if (mapId[0] === '_' || !DB.maps[mapId] || !DATA[mapId].region) return; (byRegion[DATA[mapId].region] = byRegion[DATA[mapId].region] || []).push(mapId); });
+      Object.keys(DATA).forEach(function (mapId) {var __pi=__P.e(7118);try{ if (mapId[0] === '_' || !DB.maps[mapId] || !DATA[mapId].region) return; (byRegion[DATA[mapId].region] = byRegion[DATA[mapId].region] || []).push(mapId); }finally{__P.x(__pi)}});
       var extra = { tower: ['afk_boss_kenrauhel', 'afk_boss_cerenis'] };
       var regByKey = {}; CARD_REGIONS.forEach(function (r) { regByKey[r.key] = r; });
       // 支配者傲慢之塔：自己一個收集地區（加成：額外傷害，數值與傲慢之塔同一組）
       if (byRegion.domtower && !regByKey.domtower) {
         var dr = { key: 'domtower', name: '支配者傲慢之塔', stat: 'extraDmg', maps: byRegion.domtower.slice() };
-        (function (b) { Object.defineProperty(dr, 'vals', { enumerable: true, get: function () { return (b && b.vals) || [1, 2, 3, 4, 5]; } }); })(regByKey.tower);
+        (function (b) {var __pi=__P.e(7120);try{ Object.defineProperty(dr, 'vals', { enumerable: true, get: function () {var __pi=__P.e(7119);try{ return (b && b.vals) || [1, 2, 3, 4, 5]; }finally{__P.x(__pi)}} }); }finally{__P.x(__pi)}})(regByKey.tower);
         var ti2 = CARD_REGIONS.findIndex(function (r) { return r.key === 'tower'; });
         CARD_REGIONS.splice(ti2 >= 0 ? ti2 + 1 : CARD_REGIONS.length, 0, dr); regByKey.domtower = dr;
         CARD_REGION_MOBS.domtower = [];
       }
-      var lvOf = function (n) { var x = CARD_MOB_INFO[n]; return (x && x.mob && x.mob.lv) || 0; };
-      Object.keys(byRegion).concat(Object.keys(extra)).forEach(function (rk) {
+      var lvOf = function (n) {var __pi=__P.e(7121);try{ var x = CARD_MOB_INFO[n]; return (x && x.mob && x.mob.lv) || 0; }finally{__P.x(__pi)}};
+      Object.keys(byRegion).concat(Object.keys(extra)).forEach(function (rk) {var __pi=__P.e(7125);try{
         var reg0 = regByKey[rk]; if (!reg0) return;
         var maps = byRegion[rk] || [], list = CARD_REGION_MOBS[rk] = CARD_REGION_MOBS[rk] || [], added = 0;
         var mapFor = rk === 'tower' ? 'pride_41_50' : null;
-        var reg = function (id, mk) {
+        var reg = function (id, mk) {var __pi=__P.e(7123);try{
           var mob = DB.mobs[id]; if (!mob || !mob.n || mob.race === '血盟' || mob.race === '建築') return; var n = mob.n;
           if (!CARD_MOB_INFO[n]) CARD_MOB_INFO[n] = { id: id, mob: mob };
           if (list.indexOf(n) < 0) { list.push(n); added++; }
           (CARD_MOB_REGIONS[n] = CARD_MOB_REGIONS[n] || []); if (CARD_MOB_REGIONS[n].indexOf(rk) < 0) CARD_MOB_REGIONS[n].push(rk);
           (CARD_MOB_MAPS[n] = CARD_MOB_MAPS[n] || []); if (CARD_MOB_MAPS[n].indexOf(mk) < 0) CARD_MOB_MAPS[n].push(mk);
-          CARD_TIERS.forEach(function (ct) {
+          CARD_TIERS.forEach(function (ct) {var __pi=__P.e(7122);try{
             var cid = cardId(n, ct.t); if (DB.items[cid]) return;
             DB.items[cid] = { n: n + ' 的' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: n, c: ct.col, img: ct.img, p: ct.price, gachaWeight: ct.weight,
               d: '怪物卡片。使用以在卡片收集冊中登錄「' + n + '」（' + ct.sfx + '效果）。' };
-          });
-        };
-        maps.forEach(function (mk) {
+          }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}};
+        maps.forEach(function (mk) {var __pi=__P.e(7124);try{
           (DB.maps[mk] || []).forEach(function (id) { reg(id, mk); });
           try { _CARD_MAP_NAMES[mk] = DATA[mk].t; } catch (e) {}
           if (Array.isArray(reg0.maps) && reg0.maps.indexOf(mk) < 0) reg0.maps.push(mk);
-        });
+        }finally{__P.x(__pi)}});
         (extra[rk] || []).forEach(function (id) { if (DB.mobs[id]) reg(id, mapFor); });
         list.sort(function (a, b) { return lvOf(a) - lvOf(b); });
         cardRegions.push(rk + ':+' + added);
-      });
+      }finally{__P.x(__pi)}});
     }
   } catch (e) { console.warn('[AFK-maps] 卡片', e); }
 
   window.__afkMaps = { cardRegions: cardRegions, maps: addedMaps, newMobs: made, missingTpl: missingTpl };
   if (missingTpl.length) console.warn('[AFK-maps] 找不到樣板：', missingTpl.join('、'));
   console.log('[AFK-maps] 已啟用：新增 ' + addedMaps.length + ' 張地圖、' + made + ' 種怪物');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-    const MOB_DROPS = {
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());    const MOB_DROPS = {
         // ===== 🏴‍☠️ 海賊島 =====
         '狂野之毒': [['arm_bluepirate_boots',0.5],['acc_curse_green',0.1],['new_item_157',1],['new_item_179',10]],
         '狂暴蜥蜴人': [['wpn_pirate_shortblade',1],['arm_bluepirate_cloak',0.8],['acc_curse_red',0.1],['new_item_154',1],['bk_dragon_awaken_falion',0.3],['acc_curse_diamond_ring',0.1],['acc_curse_emerald_ring',0.1]],
@@ -697,7 +697,7 @@
         ['柯利', 'relic_collie_fur', 0.0001],
         ['袋鼠', 'relic_kangaroo_gloves', 0.0001],
         ['猴子', 'relic_monkey_staff', 0.0001],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(95);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🏺 v3.5.27 遺物第十八批掉落（5 件·各 0.0001%·push 追加安全）
     [
         ['暗黑黑騎士', 'relic_bk_lance', 0.0001],
@@ -705,14 +705,14 @@
         ['遺忘之島阿魯巴', 'relic_broken_halfhelm', 0.0001],
         ['遺忘之島食人妖精王', 'relic_fire_hide', 0.0001],
         ['深淵食屍鬼', 'relic_ghoul_visage', 0.0001],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(96);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🐾 v3.2.17 夥伴更新：新捕捉動物一般掉落（皮革／專屬飼料 10%·依「夥伴更新.md」）
     [
         ['老虎', 'new_item_179', 10], ['貓', 'new_item_179', 10], ['浣熊', 'new_item_179', 10], ['聖伯納犬', 'new_item_179', 10],
         ['狐狸', 'new_item_179', 10], ['小獵犬', 'new_item_179', 10], ['柯利', 'new_item_179', 10],
         ['熊貓', 'item_panda_feed', 10], ['高麗幼犬', 'item_koreadog_feed', 10], ['暴走兔', 'item_carrot', 10],
         ['袋鼠', 'item_kangaroo_feed', 10], ['猴子', 'item_monkey_feed', 10],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(97);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🌅 日出之國（依《日出之國.md》）：13 一般怪＋3 掉落頭目（玉藻/九尾＝變身中間階段·無掉落）＋遺物 0.0001%
     //  ⚠️「體能項鍊」MD 原文對映既有「體質項鍊 acc_121」（con:1·DB 無「體能項鍊」）；體力戒指＝新增 acc_ring_con
     [
@@ -732,12 +732,12 @@
         ['白面金毛九尾狐・殺生石', 'mat_youkai_soul', 5], ['白面金毛九尾狐・殺生石', 'scroll_weapon', 10], ['白面金毛九尾狐・殺生石', 'scroll_armor', 10], ['白面金毛九尾狐・殺生石', 'scroll_attr_water', 1], ['白面金毛九尾狐・殺生石', 'scroll_attr_fire', 1], ['白面金毛九尾狐・殺生石', 'glv_water_spirit', 1], ['白面金毛九尾狐・殺生石', 'glv_fire_spirit', 1], ['白面金毛九尾狐・殺生石', 'acc_117', 1], ['白面金毛九尾狐・殺生石', 'bk_resurrection', 3], ['白面金毛九尾狐・殺生石', 'bk_fire_storm', 1], ['白面金毛九尾狐・殺生石', 'bk_meteor', 0.5], ['白面金毛九尾狐・殺生石', 'bk_heal_energy_storm', 0.5], ['白面金毛九尾狐・殺生石', 'bk_elf_attrfire', 1], ['白面金毛九尾狐・殺生石', 'bk_elf_lifebless', 1], ['白面金毛九尾狐・殺生石', 'bk_elf_lifespring', 1], ['白面金毛九尾狐・殺生石', 'wpn_onmyoji_fan', 0.1], ['白面金毛九尾狐・殺生石', 'wpn_qigu_sapphire', 0.1], ['白面金毛九尾狐・殺生石', 'acc_126', 1], ['白面金毛九尾狐・殺生石', 'amu_int', 1], ['白面金毛九尾狐・殺生石', 'wpn_katana', 10], ['白面金毛九尾狐・殺生石', 'wpn_siruge', 2], ['白面金毛九尾狐・殺生石', 'wpn_crimson_spear', 2], ['白面金毛九尾狐・殺生石', 'arm_95', 1], ['白面金毛九尾狐・殺生石', 'acc_136', 0.01], ['白面金毛九尾狐・殺生石', 'bk_warrior_titan_magic', 1], ['白面金毛九尾狐・殺生石', 'relic_sr_kyuubi_wand', 0.0001],
         ['牛鬼', 'mat_youkai_soul', 5], ['牛鬼', 'scroll_weapon', 10], ['牛鬼', 'scroll_armor', 10], ['牛鬼', 'scroll_attr_earth', 3], ['牛鬼', 'glv_earth_spirit', 3], ['牛鬼', 'clk_pride_earth', 1], ['牛鬼', 'acc_summon_ctrl', 1], ['牛鬼', 'bk_earthquake', 10], ['牛鬼', 'bk_quake', 3], ['牛鬼', 'bk_soul_up', 1], ['牛鬼', 'bk_elf_steelguard', 3], ['牛鬼', 'bk_elf_earthbless', 3], ['牛鬼', 'bk_elf_physboost', 1], ['牛鬼', 'bk_dragon_awaken_antares', 3], ['牛鬼', 'bk_elf_triple', 2], ['牛鬼', 'wpn_onmyoji_fan', 0.1], ['牛鬼', 'wpn_qigu_obsidian', 1], ['牛鬼', 'wpn_chain_destroyer', 1], ['牛鬼', 'wpn_official_2h', 3], ['牛鬼', 'wpn_vengeance', 0.1], ['牛鬼', 'acc_138', 1], ['牛鬼', 'rng_mr', 1], ['牛鬼', 'amu_str', 1], ['牛鬼', 'acc_121', 1], ['牛鬼', 'wpn_katana', 10], ['牛鬼', 'wpn_siruge', 2], ['牛鬼', 'wpn_claw_abyss', 1], ['牛鬼', 'bk_warrior_titan_rock', 1], ['牛鬼', 'relic_sr_ushioni_horn', 0.0001],
         ['巨大骷髏', 'mat_youkai_soul', 5], ['巨大骷髏', 'mat_gasha_soul', 1], ['巨大骷髏', 'scroll_weapon', 10], ['巨大骷髏', 'scroll_armor', 10], ['巨大骷髏', 'scroll_attr_earth', 3], ['巨大骷髏', 'scroll_attr_water', 3], ['巨大骷髏', 'scroll_attr_fire', 3], ['巨大骷髏', 'scroll_attr_wind', 3], ['巨大骷髏', 'acc_117', 5], ['巨大骷髏', 'acc_summon_ctrl', 5], ['巨大骷髏', 'acc_116', 5], ['巨大骷髏', 'bk_abs_barrier', 5], ['巨大骷髏', 'bk_resurrection', 1], ['巨大骷髏', 'bk_blizzard_storm', 1], ['巨大骷髏', 'bk_disintegrate', 1], ['巨大骷髏', 'bk_meteor', 1], ['巨大骷髏', 'bk_elf_stormshot', 3], ['巨大骷髏', 'bk_elf_flamesoul', 3], ['巨大骷髏', 'bk_dragon_awaken_baraka', 3], ['巨大骷髏', 'bk_elf_triple', 2], ['巨大骷髏', 'bk_elf_soul', 2], ['巨大骷髏', 'wpn_onmyoji_fan', 0.1], ['巨大骷髏', 'blt_gasha_ring', 0.1], ['巨大骷髏', 'wpn_qigu_meditate', 1], ['巨大骷髏', 'wpn_chain_bloodthirst', 1], ['巨大骷髏', 'wpn_giantaxe', 10], ['巨大骷髏', 'wpn_demon_axe', 1], ['巨大骷髏', 'wpn_thor_hammer', 1], ['巨大骷髏', 'wpn_demon_axehead', 1], ['巨大骷髏', 'acc_122', 1], ['巨大骷髏', 'acc_121', 1], ['巨大骷髏', 'wpn_katana', 10], ['巨大骷髏', 'wpn_siruge', 2], ['巨大骷髏', 'wpn_dual_abyss', 1], ['巨大骷髏', 'wpn_rond_dual', 1], ['巨大骷髏', 'bot_courage', 1], ['巨大骷髏', 'bot_mana', 1], ['巨大骷髏', 'bk_dark_armorbreak', 1], ['巨大骷髏', 'acc_136', 1], ['巨大骷髏', 'acc_137', 1], ['巨大骷髏', 'acc_135', 1], ['巨大骷髏', 'bk_counter_barrier', 1], ['巨大骷髏', 'relic_sr_gasha_skull', 0.0001],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(98);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🗡️ v3.4.33 倫得雙刀（黑暗妖精雙刀·雙擊33/貫穿/5% 復仇尖石）：死亡騎士 0.1%／真‧死亡騎士 冥皇丹特斯 1%
     [
         ['死亡騎士', 'wpn_rond_dual', 0.1],
         ['真‧死亡騎士 冥皇丹特斯', 'wpn_rond_dual', 1],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(99);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🌑 v3.4.67 解除詛咒的真死亡騎士．冥皇執行劍：真‧死亡騎士 冥皇丹特斯 0.0001%
     (MOB_DROPS['真‧死亡騎士 冥皇丹特斯'] = MOB_DROPS['真‧死亡騎士 冥皇丹特斯'] || []).push(['wpn_uncursed_emperor_blade', 0.0001]);
     // 🌀 魔法書(治癒能量風暴)：長老．巴塔斯 0.1%／吉爾塔斯 1%／翼龍 0.01%
@@ -745,13 +745,13 @@
         ['長老．巴塔斯', 'bk_heal_energy_storm', 0.1],
         ['吉爾塔斯', 'bk_heal_energy_storm', 1],
         ['翼龍', 'bk_heal_energy_storm', 0.01],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(100);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🌊 精靈水晶(污濁之水)：法利昂 1%／水精靈王 0.01%／黑長者 0.1%
     [
         ['法利昂', 'bk_elf_muddywater', 1],
         ['水精靈王', 'bk_elf_muddywater', 0.01],
         ['黑長者', 'bk_elf_muddywater', 0.1],
-    ].forEach(function (r) { (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); });
+    ].forEach(function (r) {var __pi=__P.e(101);try{ (MOB_DROPS[r[0]] = MOB_DROPS[r[0]] || []).push([r[1], r[2]]); }finally{__P.x(__pi)}});
     // 🏺 v3.1.15：潛行者的祕密箱子 改由「密密」掉落（原艾爾摩法師取消，該怪僅保留凋零法師的護身符）；巨大鱷魚的狩獵牙 改由「巨大鱷魚」掉落（原格利芬取消，該怪僅保留獅鷲的鋒利鷹爪）。
 
     // 區域額外掉落（眠龍洞穴1~3樓=zone_15/16/17、妖精森林周邊=zone_01 所有怪物）
@@ -776,7 +776,7 @@ const BUFF_NAMES = {   // buff 鍵 → 顯示名稱（DB.skills 查不到時使�
 // 遠古變體 true→'A'（其餘 'eternal'/'immortal'/'primordial' 原值）、屬性詞綴 attr。
 // 使用處：gainItem 堆疊、卸裝/換裝退回背包合併、倉庫一鍵存入(whSig)/堆疊(_whStackFind)、
 // 載入合併(consolidateInventory)、分頁重繪記憶簽章(renderTabs)。勿再各自手寫比對條件。
-function itemSig(it) { let _ams = Math.max(1, Math.min(3, Math.floor(Number(it.attrMagicStar) || 1))); return it.id + '|' + (it.en || 0) + '|' + (it.bless === true ? 'B' : (it.bless ? 'C' : 0)) + '|' + (it.anc === true ? 'A' : (it.anc || 0)) + '|' + (it.attr || '') + '|' + (it.seteff || '') + (it.attrMagic ? '|' + it.attrMagic + (_ams > 1 ? '@' + _ams : '') : ''); }   // 來源、uid、鎖定與廢品旗標不入鍵；同能力物品不論來源皆可疊加。
+function itemSig(it) {var __pi=__P.e(102);try{ let _ams = Math.max(1, Math.min(3, Math.floor(Number(it.attrMagicStar) || 1))); return it.id + '|' + (it.en || 0) + '|' + (it.bless === true ? 'B' : (it.bless ? 'C' : 0)) + '|' + (it.anc === true ? 'A' : (it.anc || 0)) + '|' + (it.attr || '') + '|' + (it.seteff || '') + (it.attrMagic ? '|' + it.attrMagic + (_ams > 1 ? '@' + _ams : '') : ''); }finally{__P.x(__pi)}}   // 來源、uid、鎖定與廢品旗標不入鍵；同能力物品不論來源皆可疊加。
 function sameItemSig(a, b) { return itemSig(a) === itemSig(b); }
 // 🔒 v3.6.92 「退回背包」的堆疊合併單一真相（卸裝/換裝/箭矢同步/副手同步/舊檔遷移共 6 處呼叫）：
 //    ① 併入同簽章堆疊——含鎖定疊（現行不變量＝同簽章永遠只有一格；舊制刻意跳過鎖定疊會多開一格）。
@@ -784,12 +784,12 @@ function sameItemSig(a, b) { return itemSig(a) === itemSig(b); }
 //    ③ 保護狀態只會擴散、不會遺失：來源鎖定→整疊鎖定並清掉廢品標記
 //       （舊制沒有這步——鎖定的裝備卸下併入未鎖疊時，鎖定狀態會靜默消失）。
 //    ④ 巨靈願望戒指(gw)每只的願望各自獨立，而 itemSig 不含 gw → 兩側都要排除，否則併疊會吃掉一份願望。
-function _invStackFind(e, includeJunk) {
+function _invStackFind(e, includeJunk) {var __pi=__P.e(103);try{
     if (!e || e.gw || !Array.isArray(player.inv)) return null;
     return player.inv.find(i => !i.gw && (includeJunk || !i.junk) && sameItemSig(i, e));
-}
+}finally{__P.x(__pi)}}
 // 新取得的物品統一入口：來源不影響疊加；鎖定只會擴散，不會因合併遺失。
-function invAddOrStack(e) {
+function invAddOrStack(e) {var __pi=__P.e(104);try{
     if (!e) return null;
     if (!Array.isArray(player.inv)) player.inv = [];
     let ex = _invStackFind(e, true);
@@ -797,16 +797,16 @@ function invAddOrStack(e) {
     ex.cnt = (ex.cnt || 1) + (e.cnt || 1);
     if (e.lock) { ex.lock = true; ex.junk = false; }
     return ex;
-}
+}finally{__P.x(__pi)}}
 // 回傳 true＝已併入既有堆疊；false＝呼叫端需自行 player.inv.push(e)。
-function invMergeBack(e) {
+function invMergeBack(e) {var __pi=__P.e(105);try{
     if (!e || e.gw) return false;
     let ex = _invStackFind(e, false);
     if (!ex) return false;
     ex.cnt = (ex.cnt || 1) + (e.cnt || 1);
     if (e.lock) { ex.lock = true; ex.junk = false; }
     return true;
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🔧 架構#6：存檔版本與集中式預設值 =====
 // 存檔寫入 v 欄位（SAVE_VERSION）；loadGame 在跑完「轉換型」舊檔遷移後呼叫 applySaveDefaults()
@@ -830,7 +830,7 @@ const SAVE_DEFAULTS = {
     siege:   { active:false, city:'kent', gateKilled:false, towerKilled:false, endTime:0, kills:0, result:null,
                cooldownUntil:0, accCdUntil:0 }
 };
-function applySaveDefaults(p) {
+function applySaveDefaults(p) {var __pi=__P.e(106);try{
     for (let k in SAVE_DEFAULTS) {
         let dv = SAVE_DEFAULTS[k];
         if (dv !== null && typeof dv === 'object' && !Array.isArray(dv)) {
@@ -840,7 +840,7 @@ function applySaveDefaults(p) {
             p[k] = dv;
         }
     }
-}
+}finally{__P.x(__pi)}}
 
 // ============================================================================
 // 🔮 席琳的世界（席琳神殿「祈禱」開關，Lv40+；存於 player.sherineWorld / player.sherineMad，兩者互斥）
@@ -856,9 +856,9 @@ function applySaveDefaults(p) {
 //  - 恩賜（applySherineGrace）：席琳世界每次刷新 1% 機率讓場上一隻怪（含頭目）獲恩賜；
 //      無冷卻、場上同時僅一隻；HP×10／經驗×10／金錢×10／掉落×10／持續傷害再×2
 // ============================================================================
-function sherineWorldActive() { return !!(player && (player.sherineWorld || player.sherineMad)); }   // 🔮 一般或瘋狂任一開啟皆視為「席琳的世界」（主題/排名/結晶/套裝效果/出怪強化共用此閘）
-function sherineMadActive() { return !!(player && player.sherineMad); }   // 🔮 僅「瘋狂的席琳世界」：供倍率分流
-function applySherineTheme() { document.body.classList.toggle('sherine-world', sherineWorldActive()); document.body.classList.toggle('sherine-mad', sherineMadActive()); }
+function sherineWorldActive() {var __pi=__P.e(107);try{ return !!(player && (player.sherineWorld || player.sherineMad)); }finally{__P.x(__pi)}}   // 🔮 一般或瘋狂任一開啟皆視為「席琳的世界」（主題/排名/結晶/套裝效果/出怪強化共用此閘）
+function sherineMadActive() {var __pi=__P.e(108);try{ return !!(player && player.sherineMad); }finally{__P.x(__pi)}}   // 🔮 僅「瘋狂的席琳世界」：供倍率分流
+function applySherineTheme() {var __pi=__P.e(109);try{ document.body.classList.toggle('sherine-world', sherineWorldActive()); document.body.classList.toggle('sherine-mad', sherineMadActive()); }finally{__P.x(__pi)}}
 let _sherineLootCtx = null;   // 擊殺掉落上下文：killMob 期間設定 { mad }，try/finally 清除。一般怪祝福率 ×3/×5；頭目搭配 _lootMobInfo.boss 固定為席琳 20%／瘋狂席琳 30%。
 //   （🗑️ v3.5.95 刪除此處三行舊註解：它們還在描述已於 v3.5.94 移除的 boss / grace 兩欄，與上一行的「單鍵」敘述互斥，
 //     會讓維護者去找兩個不存在的欄位。所有必要資訊都已併入上一行。）
@@ -917,14 +917,14 @@ const SHERINE_REMAINS = [
 // 🔮 席琳套裝效果「可附加部位」判定（唯一真相；⚠️v3.1.68 起 gainItem 不再對裝備附加席琳詞綴——本函式僅供
 //   菈克希絲拆分/舊資料判讀等沿用；試煉「席琳兌換」綠鈕已移除）
 //   合法部位：武器（非箭矢）/頭盔/盔甲/手套/長靴/斗篷/腰帶；盾牌(slot:shield)等不符 → 不可附帶套裝效果。
-function sherineSetEligible(d) {
+function sherineSetEligible(d) {var __pi=__P.e(110);try{
     if (isRelic(d)) return false;   // 🏺 遺物永不附帶席琳套裝詞綴（席琳的世界亦然）→ 永遠維持單一能力
     return !!(d && (
         (d.type === 'wpn' && !d.isArrow)
         || (d.type === 'arm' && ['helm','armor','shin','gloves','boots','cloak','shield'].includes(d.slot))   // 🛡️ shield 槽＝盾牌＋臂甲（副手）：可附席琳套裝詞綴；🦵 shin=脛甲
         || ((d.type === 'acc' || d.type === 'arm') && d.slot === 'belt')
     ));
-}
+}finally{__P.x(__pi)}}
 // 🔧 黑暗妖精武器掉落表（怪物名稱 → [[武器ID, 機率%], ...]；於擊殺結算套用，受席琳世界 _dropMult 影響）
 const DARK_WEAPON_DROPS = {
     '妖魔殭屍': [['wpn_claw_bronze',0.1],['wpn_claw_steel',0.1]],
@@ -1069,7 +1069,7 @@ const TRIAL_ITEM_CLASS = {
     'new_item_197': 'royal', 'new_item_211': 'royal', 'item_lost_soul': 'royal', 'mat_flame_heart': 'royal'   // 🔧 v3.0.80 搜索狀(new_item_197)＝王族15試煉道具（黑騎士搜索隊掉·接取制）
 };
 // 值可為「單一職業字串」或「職業陣列」（古代鑰匙＝騎士+妖精共用）。非允許職業擊殺則略過掉落、也不顯示於掉落表。
-function trialDropBlocked(id) {
+function trialDropBlocked(id) {var __pi=__P.e(111);try{
     if (typeof TRIAL_ITEM_CLASS === 'undefined') return false;
     let owner = TRIAL_ITEM_CLASS[id]; if (!owner) return false;
     if (typeof player === 'undefined') return false;
@@ -1079,7 +1079,7 @@ function trialDropBlocked(id) {
     if (mainClassOk && (typeof trialItemActive !== 'function' || trialItemActive(id))) return false;
     if (typeof allyTrialItemActive === 'function' && allyTrialItemActive(id)) return false;
     return true;
-}
+}finally{__P.x(__pi)}}
 // 🔧 三階黑暗精靈水晶掉落表（怪物名稱 → [[水晶ID, 機率%], ...]；於擊殺結算套用，受席琳世界 _dropMult 影響）
 // bk_dark_fang=暗影之牙 / bk_dark_dodge=暗影閃避 / bk_dark_crit=會心一擊 / bk_dark_erup=迴避提升 / bk_dark_double=雙重破壞 / bk_dark_armorbreak=破壞盔甲
 const DARK_CRYSTAL_DROPS = {
@@ -1117,7 +1117,7 @@ const DARK_CRYSTAL_DROPS = {
     '安塔瑞斯':   [['bk_dark_armorbreak',5]]
 };
 // 脆弱（白鳥5）：受所有來源傷害 +10%
-function fragileMult(t) {
+function fragileMult(t) {var __pi=__P.e(112);try{
     let m = 1;
     if (t && t.st) { if (t.st.fragile > 0) m *= 1.1; if (t.st.armorbreak > 0) m *= 1.58; }
     // 👑 精準目標：場上所有敵人受傷 +[1+(施放者等級/15)]%（🏅 血盟精通→/10）。v2.7.92 修稽核：王族「傭兵」施放的也生效——隊長優先、否則取第一個有此 buff 的傭兵（不疊加·單一來源）；v2.6.50 維持閘本就讓傭兵只在隊長沒開時補位＝互補
@@ -1128,7 +1128,7 @@ function fragileMult(t) {
     }
     if (_pp) { let _div = ((typeof _afkM === 'function' ? _afkM(_pp, 'k_royal_pledge') : _pp.mastery === 'k_royal_pledge')) ? 10 : 15; m *= (1 + (1 + (_pp.lv || 1) / _div) / 100); }
     return m;
-}   // 🔮 脆弱(白鳥5)+10%、🔧 破壞盔甲+58%；👑 精準目標（隊長或傭兵擇一）
+}finally{__P.x(__pi)}}   // 🔮 脆弱(白鳥5)+10%、🔧 破壞盔甲+58%；👑 精準目標（隊長或傭兵擇一）
 
 // ============================================================================
 // 🏅 職業精通系統（威頓村 NPC 漢，Lv50+）
@@ -1193,20 +1193,20 @@ const MASTERY_POS_STYLE = {   // 四向按鈕四色（上紅/左藍/右紫/下�
     bottom: 'bg-emerald-950/80 border-emerald-500 hover:bg-emerald-900'
 };
 const MAGIC_MASTERY_SKILLS = ['sk_blizzard', 'sk_tornado', 'sk_quake', 'sk_fire_storm'];   // 魔導精通可學的法師法術
-function hasMastery(id) { return !!(player && player.mastery === id); }
-function allyHasMastery(ally, id) { return !!(ally && ally.mastery === id); }   // 🔧 傭兵吃「自身存檔」的精通（不吃主玩家精通）
-function repairMasteryState(p) {
+function hasMastery(id) {var __pi=__P.e(113);try{ return !!(player && player.mastery === id); }finally{__P.x(__pi)}}
+function allyHasMastery(ally, id) {var __pi=__P.e(114);try{ return !!(ally && ally.mastery === id); }finally{__P.x(__pi)}}   // 🔧 傭兵吃「自身存檔」的精通（不吃主玩家精通）
+function repairMasteryState(p) {var __pi=__P.e(116);try{
     let result = { changed: false, reset: false, reason: null };
     if (!p || typeof p !== 'object') return result;
 
-    let reset = reason => {
+    let reset = reason => {var __pi=__P.e(115);try{
         p.masteryQuest = null;
         p.mastery = null;
         p.masteryChangeCnt = 0;
         result.changed = true;
         result.reset = true;
         result.reason = reason;
-    };
+    }finally{__P.x(__pi)}};
     let hasSavedMastery = p.mastery != null || p.masteryQuest != null || Number(p.masteryChangeCnt) > 0;
 
     // 經典模式不開放精通；清除舊版刪角殘留或外部匯入的不合法狀態。
@@ -1248,7 +1248,7 @@ function repairMasteryState(p) {
         if (!result.reason) result.reason = 'invalid-change-count';
     }
     return result;
-}
+}finally{__P.x(__pi)}}
 // 🌟 v3.0.99 隊長團隊光環：任一隊員(玩家或未倒地傭兵)維持該 buff 即全隊生效。清單供「傭兵可維持/隊伍面板可開關/避免重複施放」使用。
 //   ⚠️不含完全免疫類(絕對屏障/大地屏障/魔法屏障·刻意不給傭兵)。golem/ogre/lich 為幻術幻象召喚(illuSummon)·此處僅列其「光環」由玩家提供·傭兵暫不維持(見 _isMercSelfBuff)。
 const TEAM_AURA_SKILLS = ['sk_elf_earthbless', 'sk_royal_burnweapon', 'sk_royal_shield', 'sk_elf_dancefire'];   // 傭兵可維持的團隊光環（大地祝福AC-7·灼熱武器傷害/命中+5·閃亮之盾AC-8·🔥v3.8.3 舞躍之火近距離傷害+3）。任一來源施放一次即惠及玩家、傭兵、寵物與召喚物，同技能不重複疊加。鋼鐵防護為施法者自身 AC-10，不列入團隊光環。⚠️v3.4.45 水之元氣/化身已改「單體共享」(TEAM_SHARE_BUFFS)→移出此清單。⚠️此陣列＝唯一註冊點（勿在 DB.skills 加 teamAura 旗標·無人讀取）。
@@ -1257,15 +1257,15 @@ const TEAM_AURA_SKILLS = ['sk_elf_earthbless', 'sk_royal_burnweapon', 'sk_royal_
 const TEAM_SHARE_BUFFS = new Set(['sk_holy_wpn', 'sk_dex_up', 'sk_haste_spell', 'sk_greater_haste', 'sk_bless_wpn', 'sk_str_up', 'sk_holy_barrier', 'sk_illu_ogre', 'sk_illu_focus', 'sk_illu_lich', 'sk_illu_golem', 'sk_illu_avatar', 'sk_elf_watervital', 'sk_elf_windshot', 'sk_elf_earthshield', 'sk_elf_preciseshot', 'sk_elf_stormeye', 'sk_heal_energy_storm']);   // 🌀 v3.4.71 治癒能量風暴＝單體輔助共享（施法者有→幫缺的傭兵/玩家補·各自 320s 結束才再補）；v3.5.87 補強力加速術（漏列·原本「只有強力加速術」的施法者不分享加速）
 // ⚠️ v3.4.45 暴風之眼(sk_elf_stormeye·+2遠傷/+2遠命)＝用戶要「一次施放全隊生效」：以自動共享達成（一位維持者→鋪給全隊玩家/傭兵·各自 recompute d 生效）。寵物/召喚未涵蓋（真．全隊 ranged 光環需改 8 個傷害熱點·邊際效益低·暫以共享代之）。
 // 團隊光環是否有「任一隊員(排除 exclude)」維持中：exclude 傳「受益者本身」→其自身光環已由 recomputeStats 套進自身 d，避免與此 helper 雙算（僅對 recompute 有套進 d 的光環需排除·如 AC/攻擊）。
-function _teamAuraHas(sid, exclude) {
+function _teamAuraHas(sid, exclude) {var __pi=__P.e(117);try{
     if (typeof player !== 'undefined' && player && player !== exclude && player.buffs && (player.buffs[sid] || 0) > 0) return true;
     let al = GiranPartyView.combatAllies();
     for (let i = 0; i < al.length; i++) { let a = al[i]; if (a && a !== exclude && !a._downed && a.buffs && (a.buffs[sid] || 0) > 0) return true; }
     return false;
-}
+}finally{__P.x(__pi)}}
 function masteryChangeCost() { return { gold: 3000000 }; }   // 固定費用：每次更換都維持 300 萬金幣，不隨次數遞增
 // 技能職業需求等級（單一事實來源）：🏅 魔導精通的妖精可學四項法師法術（需求等級沿用法師）
-function skillReqLv(sk, skId) {
+function skillReqLv(sk, skId) {var __pi=__P.e(118);try{
     if (player.cls === 'dark') {
         if (sk.reqD !== undefined) return sk.reqD;                                  // 黑暗妖精專屬魔法
         if (sk.reqM !== undefined && (sk.tier === 1 || sk.tier === 2)) return sk.tier === 1 ? 12 : 24;   // 基礎法師魔法：一階 Lv12 / 二階 Lv24（學不到精靈水晶與高階法師魔法）
@@ -1288,7 +1288,7 @@ function skillReqLv(sk, skId) {
     let lv = player.cls === 'mage' ? sk.reqM : (player.cls === 'knight' ? sk.reqK : sk.reqE);
     if (lv === undefined && player.cls === 'elf' && (typeof _afkM === 'function' ? _afkM(player, 'e_magic') : player.mastery === 'e_magic') && skId && MAGIC_MASTERY_SKILLS.includes(skId)) lv = sk.reqM;
     return lv;
-}
+}finally{__P.x(__pi)}}
 let _echoFree = false;        // 🏅 迴響精通：免費連發旗標（連發那次不耗MP、不再連鎖）
 let _royalFreeCast = false;   // 👑 魔法精通：一般攻擊命中 10% 免MP額外施放選定攻擊技的旗標
 
@@ -1308,26 +1308,26 @@ let _gameLoopId = null;              // 主迴圈 setInterval id（用於避免�
 let _saveLoopId = null;             // 自動存檔 setInterval id
 let currentSlot = 1;                // 目前所在的存檔位（1~4）
 
-function catchupActive() {
+function catchupActive() {var __pi=__P.e(119);try{
     return !!(state && (state.ff || _tickDebt >= TICK_MS));
-}
+}finally{__P.x(__pi)}}
 
-function deferCatchupSave() {
+function deferCatchupSave() {var __pi=__P.e(120);try{
     _ffSavePending = true;
     return false;
-}
+}finally{__P.x(__pi)}}
 
-function takeCatchupSaveRequest() {
+function takeCatchupSaveRequest() {var __pi=__P.e(121);try{
     let pending = _ffSavePending;
     _ffSavePending = false;
     return pending;
-}
+}finally{__P.x(__pi)}}
 
-function catchupPendingMs() {
+function catchupPendingMs() {var __pi=__P.e(122);try{
     return Math.max(0, Number(_tickDebt) || 0);
-}
+}finally{__P.x(__pi)}}
 
-function queueCatchupMs(ms) {
+function queueCatchupMs(ms) {var __pi=__P.e(123);try{
     ms = Number(ms);
     if (!Number.isFinite(ms) || ms <= 0 || !state || !state.running || !player || !player.cls || player.dead) return false;
     _loopLast = _perfNow();
@@ -1335,10 +1335,10 @@ function queueCatchupMs(ms) {
     _tickDebt += ms;
     if (typeof _ffScheduleNext === 'function') _ffScheduleNext();
     return true;
-}
+}finally{__P.x(__pi)}}
 
 // 背景分頁回前景：把整段時間排入真實 tick 補跑；分批執行以維持畫面可操作。
-function settleBackgroundMs(ms, reason) {
+function settleBackgroundMs(ms, reason) {var __pi=__P.e(124);try{
     ms = Math.max(0, Number(ms) || 0);
     if (ms < TICK_MS) return true;
     if (queueCatchupMs(ms)) return true;
@@ -1346,10 +1346,10 @@ function settleBackgroundMs(ms, reason) {
         logSys('<span class="text-red-400 font-bold">掛機補跑排程失敗，本次未進行補跑，請重新整理後再試。</span>');
     }
     return false;
-}
+}finally{__P.x(__pi)}}
 
 // 統一啟動遊戲計時器：先清除既有的，再重新註冊，確保整個工作階段只會有一組計時器
-function startGameTimers() {
+function startGameTimers() {var __pi=__P.e(125);try{
     if (typeof _ffCancelScheduledLoop === 'function') _ffCancelScheduledLoop();
     if (_gameLoopId !== null) clearInterval(_gameLoopId);
     if (_saveLoopId !== null) clearInterval(_saveLoopId);
@@ -1361,9 +1361,9 @@ function startGameTimers() {
     if (typeof initSysLogLock === 'function') initSysLogLock();         // 🔒 綁定系統與物品日誌捲動鎖定（含去重）
     if (typeof applyCombatFilter === 'function') applyCombatFilter();   // ⚔️ 套用已儲存的戰鬥日誌來源過濾（按鈕點亮/點暗 + 隱藏對應訊息）
     if (typeof _initTabGuard === 'function') _initTabGuard();           // 🚀 綁定分頁面板點擊保護＋重繪節流（避免狩獵時 賣出/強化 按鈕卡頓、點擊失效）
-}
+}finally{__P.x(__pi)}}
 
-function stopGameTimers() {
+function stopGameTimers() {var __pi=__P.e(126);try{
     if (typeof _ffCancelScheduledLoop === 'function') _ffCancelScheduledLoop();
     if (typeof resetCatchupForRoleSwitch === 'function') resetCatchupForRoleSwitch();
     if (_gameLoopId !== null) clearInterval(_gameLoopId);
@@ -1374,14 +1374,14 @@ function stopGameTimers() {
     _tickDebt = 0;
     _ffSavePending = false;
     _ffHiddenAt = 0;
-}
+}finally{__P.x(__pi)}}
 
-function _perfNow() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
-function _resetGameLoopClock() { if (typeof _ffCancelScheduledLoop === 'function') _ffCancelScheduledLoop(); _loopLast = _perfNow(); _tickDebt = 0; _ffSavePending = false; }
+function _perfNow() {var __pi=__P.e(127);try{ return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }finally{__P.x(__pi)}}
+function _resetGameLoopClock() {var __pi=__P.e(128);try{ if (typeof _ffCancelScheduledLoop === 'function') _ffCancelScheduledLoop(); _loopLast = _perfNow(); _tickDebt = 0; _ffSavePending = false; }finally{__P.x(__pi)}}
 // 背景期間由被 Chrome 降頻後仍能執行的 gameLoop 先增量補跑；回前景只補最後一次 callback 後的剩餘差額。
 // _loopLast 會在每次背景 gameLoop 更新，因此不能再用整段 hidden 時間入帳，否則會把已處理部分重複計算。
 let _ffHiddenAt = (typeof document !== 'undefined' && document.hidden) ? _perfNow() : 0;
-function _resumeIncrementalBackground(reason) {
+function _resumeIncrementalBackground(reason) {var __pi=__P.e(129);try{
     let _now = _perfNow();
     let _anchor = (Number.isFinite(_loopLast) && _loopLast > 0) ? _loopLast : _ffHiddenAt;
     _ffHiddenAt = 0;
@@ -1392,15 +1392,15 @@ function _resumeIncrementalBackground(reason) {
     }
     // 若背景已完全追平而只剩摘要待結束，這次零差額 gameLoop 會負責統一重繪與顯示。
     if (typeof gameLoop === 'function') gameLoop();
-}
+}finally{__P.x(__pi)}}
 if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('visibilitychange', function () {
+    document.addEventListener('visibilitychange', function () {var __pi=__P.e(130);try{
         if (document.hidden) { if (!_ffHiddenAt) _ffHiddenAt = _perfNow(); return; }
         _resumeIncrementalBackground('visibility');
-    });
+    }finally{__P.x(__pi)}});
 }
 if (typeof window !== 'undefined' && window.addEventListener) {
-    window.addEventListener('pageshow', function (ev) {
+    window.addEventListener('pageshow', function (ev) {var __pi=__P.e(131);try{
         // bfcache 完全凍結期間沒有 callback：以最後一次 gameLoop 為錨，只補尚未執行的尾段。
         if (ev && ev.persisted) {
             _resumeIncrementalBackground('bfcache');
@@ -1409,7 +1409,7 @@ if (typeof window !== 'undefined' && window.addEventListener) {
         _ffHiddenAt = 0;
         // 初次 pageshow 可能晚於讀檔開戰。此時沿用正在累計的時間與待處理刻數。
         if (_gameLoopId === null || _loopLast === null) _resetGameLoopClock();
-    });
+    }finally{__P.x(__pi)}});
 }
 
 // 🧵 v3.7.33 背景全速心跳：主執行緒計時器在背景分頁會被 Chrome 節流（最壞每分鐘一拍），
@@ -1420,14 +1420,14 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 //    ⚠️限制：分頁被瀏覽器整個凍結／丟棄（省電模式、記憶體回收）時 message 也不會送達，
 //    該情境由回前景的差額補跑兜底（v3.7.94 起已無離線結算這條退路）。
 let _bgHeartbeatWorker = null;
-(function _initBgHeartbeat() {
+(function _initBgHeartbeat() {var __pi=__P.e(133);try{
     if (typeof window === 'undefined' || typeof Worker === 'undefined' || typeof Blob === 'undefined'
         || typeof URL === 'undefined' || !URL.createObjectURL) return;
     try {
         let _u = URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1);},1000);'], { type: 'text/javascript' }));
         _bgHeartbeatWorker = new Worker(_u);
         URL.revokeObjectURL(_u);
-        _bgHeartbeatWorker.onmessage = function () {
+        _bgHeartbeatWorker.onmessage = function () {var __pi=__P.e(132);try{
             if (typeof document === 'undefined' || !document.hidden) return;   // 前景由 100ms 主迴圈驅動
             if (typeof gameLoop !== 'function' || !state.running) return;
             gameLoop();
@@ -1436,9 +1436,9 @@ let _bgHeartbeatWorker = null;
             if (_tickDebt < TICK_MS && takeCatchupSaveRequest() && typeof saveGame === 'function') {
                 try { saveGame(); } catch (e) {}
             }
-        };
+        }finally{__P.x(__pi)}};
     } catch (e) { _bgHeartbeatWorker = null; }
-})();
+}finally{__P.x(__pi)}})();
 
 let player = {
     cls: null, name: null, lv: 1, exp: 0, gold: 1000, hp: 0, mhp: 0, mp: 0, mmp: 0, alignmentValue: 0, pvpOn: false, pvpRevengeList: [], socialNpcContacts: [],
@@ -1467,8 +1467,8 @@ let mapState = { current: "training", mobs: [null, null, null, null, null], targ
 //   ⚠️ 刻意不套 applySaveDefaults()：目標就是「與重新整理後創角完全等價」，多補欄位反而偏離該基準。
 const PLAYER_INIT_SNAPSHOT = JSON.stringify(player);
 const MAPSTATE_INIT_SNAPSHOT = JSON.stringify(mapState);
-function freshPlayerState() { return JSON.parse(PLAYER_INIT_SNAPSHOT); }
-function freshMapState() { return JSON.parse(MAPSTATE_INIT_SNAPSHOT); }
+function freshPlayerState() {var __pi=__P.e(134);try{ return JSON.parse(PLAYER_INIT_SNAPSHOT); }finally{__P.x(__pi)}}
+function freshMapState() {var __pi=__P.e(135);try{ return JSON.parse(MAPSTATE_INIT_SNAPSHOT); }finally{__P.x(__pi)}}
 let _mobBornSeq = 0;   // 🎯 全域單調遞增「出生序」（每隻怪生成時 +1；越小＝越早出生／在場上存活越久）→ getTarget 用來「優先打先出生的怪」
 let createBase = { 
     knight: {str:16, dex:12, con:14, int:8, wis:9, cha:8, pts:8}, 
@@ -1484,46 +1484,46 @@ let curCreate = { rawCls: 'm_royal', cls: 'royal', str:0, dex:0, con:0, int:0, w
 
 // 🚫 v3.2.17 舊項圈夥伴 PET_DEF 已移除——新夥伴系統唯一真相＝js/22-pets.js 的 PET_BOOK（39 型態·獨立等級/技能）。
 // 🦴 寵物裝備加成（v3.2.37 個別裝備制）：讀「該寵物」p.eq.wpn 的之牙 → 額外傷害/命中（含強化：每+1 各+1，上限+5）；收集冊/遺物全體加成照舊
-function petGearBonus(p) {
+function petGearBonus(p) {var __pi=__P.e(137);try{
     let _collHit = (player._equipPetHit || 0);   // 🗡️ 裝備收集冊：寵物裝備部位全收集 → 寵物命中加成（不需裝備之牙也生效）
     // 🏺 遺物「所有寵物額外傷害/命中」：掃玩家＋未倒地傭兵全部裝備欄的 petDmgAll/petHitAll 加總（牧神的放牧棍 傷害+3；食人妖精王的尖刺項圈 傷害/命中各+3；武器/防具/腰帶皆生效）
     // 🩹 v3.2.42 稽核修：範圍與 _relicPetSkillMult（訓狗棒）一致——傭兵持有也生效（原本只掃玩家·同類遺物範圍不一）
     let _allDmg = 0, _allHit = 0;
-    let _scanPA = function (c) { if (!c || !c.eq) return; for (let _k in c.eq) { let _e = c.eq[_k]; if (!_e) continue; let _dd = DB.items[_e.id]; if (_dd && _dd.petDmgAll) _allDmg += _dd.petDmgAll; if (_dd && _dd.petHitAll) _allHit += _dd.petHitAll; } };
+    let _scanPA = function (c) {var __pi=__P.e(136);try{ if (!c || !c.eq) return; for (let _k in c.eq) { let _e = c.eq[_k]; if (!_e) continue; let _dd = DB.items[_e.id]; if (_dd && _dd.petDmgAll) _allDmg += _dd.petDmgAll; if (_dd && _dd.petHitAll) _allHit += _dd.petHitAll; } }finally{__P.x(__pi)}};
     _scanPA(player); GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed) _scanPA(a); });
     let inst = p && p.eq && p.eq.wpn;
     let d = inst ? DB.items[inst.id] : null;
     if(!inst || !d) return { dmg:_allDmg, hit:_collHit + _allHit };
     let en = capEn(inst.en || 0, d);   // 上限 +5
     return { dmg: (d.petDmg || 0) + en + _allDmg, hit: (d.petHit || 0) + en + _collHit + _allHit };
-}
+}finally{__P.x(__pi)}}
 // 🐾 召喚物裝備加成（喚獸師的訓練鞭 summonDmg/summonHit）：掃 owner(玩家或傭兵) 全部裝備欄加總，餵給 summonAttack 的命中/傷害。
-function summonGearBonus(owner) {
+function summonGearBonus(owner) {var __pi=__P.e(138);try{
     let o = owner || player, dmg = 0, hit = 0;
     if (o && o.eq) { for (let k in o.eq) { let e = o.eq[k]; if (!e) continue; let d = DB.items[e.id]; if (d && d.summonDmg) dmg += d.summonDmg; if (d && d.summonHit) hit += d.summonHit; } }
     return { dmg: dmg, hit: hit };
-}
+}finally{__P.x(__pi)}}
 // 🏺 遺物屬性洞察（巨大螞蟻的複眼）：屬性名/色對照＋掃玩家裝備欄是否含 showMobEle（怪卡顯示敵人屬性）。
 const RELIC_ELE_LABEL = { fire: '火', water: '水', earth: '地', wind: '風' };
 const RELIC_ELE_COLOR = { fire: '#fca5a5', water: '#7dd3fc', earth: '#fcd34d', wind: '#86efac' };
-function _relicShowMobEle() {
+function _relicShowMobEle() {var __pi=__P.e(139);try{
     if (!player || !player.eq) return false;
     for (let k in player.eq) { let e = player.eq[k]; if (e) { let d = DB.items[e.id]; if (d && d.showMobEle) return true; } }
     return false;
-}
+}finally{__P.x(__pi)}}
 // 🏺 遺物「以敵人弱點屬性攻擊命中→額外固定傷害」（複眼 weakHitBonus）：掃 entity(玩家/傭兵) 全部裝備欄加總。
-function _relicWeakHitBonus(entity) {
+function _relicWeakHitBonus(entity) {var __pi=__P.e(140);try{
     let o = entity || player; if (!o || !o.eq) return 0; let s = 0;
     for (let k in o.eq) { let e = o.eq[k]; if (e) { let d = DB.items[e.id]; if (d && d.weakHitBonus) s += d.weakHitBonus; } }
     return s;
-}
+}finally{__P.x(__pi)}}
 // 🚫 v3.2.17 petProcSpellDamage／petCollarCount／totalCollarCount 已隨舊項圈夥伴系統移除（新寵物技能傷害於 js/22 petCastSkill 自行結算）。
 
-function uid() { return Math.random().toString(36).substr(2, 9); }
-function roll(n, s) { let res = 0; for(let i=0; i<n; i++) res += Math.floor(Math.random() * s) + 1; return res; }
+function uid() {var __pi=__P.e(141);try{ return Math.random().toString(36).substr(2, 9); }finally{__P.x(__pi)}}
+function roll(n, s) {var __pi=__P.e(142);try{ let res = 0; for(let i=0; i<n; i++) res += Math.floor(Math.random() * s) + 1; return res; }finally{__P.x(__pi)}}
 
 // 👇 新增這段：自動對照並產生對應素材路徑的函數
-function getIconUrl(d, isSkill = false) {
+function getIconUrl(d, isSkill = false) {var __pi=__P.e(143);try{
     if (d.img) return d.img; // 如果資料庫有手動寫 img 網址，以它優先
     
     if (isSkill) return `assets/icons/skills/${d.n}.png`;
@@ -1533,19 +1533,19 @@ function getIconUrl(d, isSkill = false) {
     if (d.type === 'acc') return `assets/icons/accessories/${d.n}.png`;   // 飾品
     
     return `assets/icons/items/${d.n}.png`;                               // 其他消耗品與道具
-}
+}finally{__P.x(__pi)}}
 
 // ===== 能力換算輔助函數（依照「職業與基本設定」完整對照表）=====
 // 通用：依「門檻->數值」的階梯表查值（門檻為該級距上限）
-function lookupStep(val, table, def) {
+function lookupStep(val, table, def) {var __pi=__P.e(144);try{
     for (let i = 0; i < table.length; i++) {
         if (val <= table[i][0]) return table[i][1];
     }
     return def;
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 力量 STR：近距離傷害 / 近距離命中 / 近距離爆擊率 ----------
-function getStrMeleeDmg(str) {
+function getStrMeleeDmg(str) {var __pi=__P.e(145);try{
     return lookupStep(str, [
         [7,1],[9,2],[11,3],[13,4],[15,5],[17,6],[19,7],[21,8],[23,9],[24,10],
         [25,11],[27,12],[29,13],[31,14],[33,15],[34,16],[35,17],[37,18],[39,19],
@@ -1554,8 +1554,8 @@ function getStrMeleeDmg(str) {
         [70,40],[72,41],[74,42],[76,43],[78,44],
         [80,45],[82,46],[84,47],[85,48],[87,49],[89,50],[90,52],[92,53],[94,54],[96,55],[98,56]
     ], 57); // …77~78=+44；79~80=+45；81~82=+46…（81~100 依 60→80 段曲線鏡射拓展·90 跳階+2）…97~98=+56；99~100=+57
-}
-function getStrMeleeHit(str) {
+}finally{__P.x(__pi)}}
+function getStrMeleeHit(str) {var __pi=__P.e(146);try{
     return lookupStep(str, [
         [7,4],[8,5],[10,6],[11,7],[13,8],[14,9],[16,10],[17,11],[19,12],[20,13],
         [22,14],[23,15],[24,16],[25,17],[26,18],[28,19],[29,20],[31,21],[32,22],
@@ -1565,8 +1565,8 @@ function getStrMeleeHit(str) {
         [71,51],[72,52],[73,53],[74,54],[75,55],[76,56],[77,57],[78,58],[79,59],
         [80,60],[82,61],[84,62],[85,63],[87,64],[89,65],[91,66],[92,67],[93,68],[94,69],[95,70],[96,71],[97,72],[98,73],[99,74]
     ], 75); // …79=+59；80=+60；81~82=+61…（81~100 依 60→80 段曲線鏡射拓展·91 起逐項+1）…99=+74；100=+75
-}
-function getStrMeleeCrit(str) {
+}finally{__P.x(__pi)}}
+function getStrMeleeCrit(str) {var __pi=__P.e(147);try{
     if (str <= 39) return 0;
     if (str <= 44) return 1;
     if (str <= 49) return 2;
@@ -1580,10 +1580,10 @@ function getStrMeleeCrit(str) {
     if (str <= 94) return 12;  // 90~94 = 12%（鏡射 70 跳階+2）
     if (str <= 99) return 13;  // 95~99 = 13%
     return 14;                 // 100 = 14%
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 敏捷 DEX：遠距離傷害 / 遠距離命中 / 遠距離爆擊率 / AC / ER ----------
-function getDexRangedDmg(dex) {
+function getDexRangedDmg(dex) {var __pi=__P.e(148);try{
     return lookupStep(dex, [
         [8,2],[11,3],[14,4],[17,5],[20,6],[23,7],[24,8],[26,9],[29,10],[32,11],
         [34,12],[35,13],[38,14],[41,15],[44,16],[47,20],[50,21],[53,22],[56,23],[59,24],
@@ -1591,8 +1591,8 @@ function getDexRangedDmg(dex) {
         [71,31],[73,32],[75,33],[77,34],[79,35],
         [80,36],[82,37],[84,38],[85,39],[87,40],[89,41],[91,42],[93,43],[95,44],[97,45],[99,46]
     ], 47); // …78~79=+35；80=+36；81~82=+37…（81~100 依 60→80 段曲線鏡射拓展）…98~99=+46；100=+47
-}
-function getDexRangedHit(dex) {
+}finally{__P.x(__pi)}}
+function getDexRangedHit(dex) {var __pi=__P.e(149);try{
     // 敏捷7=-3 起，逐項對照
     return lookupStep(dex, [
         [7,-3],[8,-2],[9,-1],[10,0],[11,1],[12,2],[13,3],[14,4],[15,5],[16,6],
@@ -1606,8 +1606,8 @@ function getDexRangedHit(dex) {
         [80,74],[81,75],[82,76],[83,77],[84,78],[85,79],[86,80],[87,81],[88,82],[89,83],
         [91,84],[92,85],[93,86],[94,87],[95,88],[96,89],[97,90],[98,91],[99,92]
     ], 93); // …79=+73；80=+74；81=+75…逐項+1…89=+83；90~91=+84（鏡射 70~71 併階）；92=+85…99=+92；100=+93
-}
-function getDexRangedCrit(dex) {
+}finally{__P.x(__pi)}}
+function getDexRangedCrit(dex) {var __pi=__P.e(150);try{
     if (dex <= 39) return 0;
     if (dex <= 44) return 1;
     if (dex <= 49) return 2;
@@ -1621,8 +1621,8 @@ function getDexRangedCrit(dex) {
     if (dex <= 94) return 10;  // 90~94 = 10%
     if (dex <= 99) return 11;  // 95~99 = 11%
     return 12;                 // 100 = 12%
-}
-function getDexAC(dex) {
+}finally{__P.x(__pi)}}
+function getDexAC(dex) {var __pi=__P.e(151);try{
     // 回傳 AC 變化量（負值代表防禦提升）
     return lookupStep(dex, [
         [8,-2],[11,-3],[14,-4],[17,-5],[20,-6],[23,-7],[26,-8],[29,-9],[32,-10],[35,-11],
@@ -1630,28 +1630,28 @@ function getDexAC(dex) {
         [60,-20],[63,-21],[66,-22],[70,-23],[73,-24],[77,-25],
         [80,-26],[83,-27],[86,-28],[90,-29],[93,-30],[97,-31]
     ], -32); // …74~77=-25；78~80=-26；81~83=-27；84~86=-28；87~90=-29；91~93=-30；94~97=-31；98~100=-32
-}
-function getDexER(dex) {
+}finally{__P.x(__pi)}}
+function getDexER(dex) {var __pi=__P.e(152);try{
     return Math.floor(Math.min(dex, 60) / 2); // ER = floor(敏捷/2)；敏捷超過60以60計，上限+30
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 智力 INT：魔法傷害 / 魔法命中 / 魔法爆擊率 / 額外魔法點數 / MP消耗減少 ----------
-function getIntMagicDmg(int) {
+function getIntMagicDmg(int) {var __pi=__P.e(153);try{
     return lookupStep(int, [
         [14,0],[19,1],[24,2],[29,4],[34,5],[39,7],[44,8],[49,12],[54,13],[59,14],
         [60,15],[63,16],[66,17],[69,18],[72,20],[75,21],[77,22],[79,23],
         [80,25],[83,26],[86,27],[89,28],[92,30],[95,31],[97,32],[99,33]
     ], 35); // …78~79=+23；80=+25；81~83=+26…（81~100 依 60→80 段曲線鏡射拓展·90/100 跳階+2）…98~99=+33；100=+35
-}
-function getIntMagicHit(int) {
+}finally{__P.x(__pi)}}
+function getIntMagicHit(int) {var __pi=__P.e(154);try{
     return lookupStep(int, [
         [8,-4],[11,-3],[14,-2],[17,-1],[22,0],[24,1],[25,2],[28,3],[31,4],[34,5],
         [37,7],[40,8],[43,9],[44,10],[46,13],[49,14],[52,15],[55,16],[58,17],
         [60,18],[63,19],[66,20],[69,21],[72,22],[75,23],[79,24],
         [80,25],[83,26],[86,27],[89,28],[92,29],[95,30],[99,31]
     ], 32); // …76~79=+24；80=+25；81~83=+26…（81~100 依 60→80 段曲線鏡射拓展）…96~99=+31；100=+32
-}
-function getIntMagicCrit(int) {
+}finally{__P.x(__pi)}}
+function getIntMagicCrit(int) {var __pi=__P.e(155);try{
     if (int <= 34) return 0;
     if (int <= 39) return 1;
     if (int <= 44) return 2;
@@ -1667,26 +1667,26 @@ function getIntMagicCrit(int) {
     if (int <= 94) return 13;  // 90~94 = 13%
     if (int <= 99) return 14;  // 95~99 = 14%
     return 15;                 // 100 = 15%
-}
-function getIntExtraMp(int) {
+}finally{__P.x(__pi)}}
+function getIntExtraMp(int) {var __pi=__P.e(156);try{
     return lookupStep(int, [
         [11,2],[15,3],[19,4],[23,5],[27,6],[31,7],[35,8],[39,9],[43,10],[47,11],
         [51,12],[55,13],[59,14],
         [60,15],[63,16],[66,17],[69,18],[72,20],[75,21],[77,23],[79,24],
         [80,25],[83,26],[86,27],[89,28],[92,30],[95,31],[97,33],[99,34]
     ], 35); // …78~79=+24；80=+25；81~83=+26…（81~100 依 60→80 段曲線鏡射拓展·90/96 跳階+2）…98~99=+34；100=+35
-}
-function getIntMpReduce(int) {
+}finally{__P.x(__pi)}}
+function getIntMpReduce(int) {var __pi=__P.e(157);try{
     // MP消耗減少 %
     return lookupStep(int, [
         [8,5],[10,6],[11,7],[13,8],[14,9],[16,10],[17,11],[19,12],[20,13],[22,14],
         [23,15],[25,16],[26,17],[28,18],[29,19],[31,20],[32,21],[34,22],[35,23],[37,24],
         [38,25],[40,26],[41,27],[43,28],[44,29]
     ], 30); // 45~60 = 30%
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 體質 CON：HP成長 / HP自然恢復量上限 / 藥水額外恢復% ----------
-function getConGrowth(con, cls) {
+function getConGrowth(con, cls) {var __pi=__P.e(158);try{
     // 體質8 = 0；CON 21 前維持完整成長，之後逐段遞減。
     // 最終 CON 仍會由 calcStats 追溯套用全部既有等級；這裡只降低高體質每點的 HP 成長效率。
     let per = (cls === 'knight' || cls === 'dragon' || cls === 'warrior') ? 1.5 : ((cls === 'dark' || cls === 'illusion') ? 0.5 : (cls === 'royal' ? 0.75 : 0.8));
@@ -1697,8 +1697,8 @@ function getConGrowth(con, cls) {
     if (pts > 52) effective += Math.min(pts - 52, 20) * 0.125;              // CON 61~80：12.5%
     if (pts > 72) effective += Math.min(pts - 72, 20) * 0.0625;             // CON 81~100：6.25%
     return effective * per;
-}
-function getConHpRegenMax(con) {
+}finally{__P.x(__pi)}}
+function getConHpRegenMax(con) {var __pi=__P.e(159);try{
     if (con < 11) return 0;
     return lookupStep(con, [
         [11,5],[13,6],[15,7],[17,8],[19,9],[21,10],[23,11],[24,12],[25,13],[27,14],
@@ -1707,14 +1707,14 @@ function getConHpRegenMax(con) {
         [60,35],[63,36],[66,37],[69,38],[73,40],[76,42],[79,43],
         [80,45],[83,46],[86,47],[89,48],[93,50],[96,52],[99,53]
     ], 55); // …77~79=1~43；80=1~45；81~83=1~46…（81~100 依 60→80 段曲線鏡射拓展）…97~99=1~53；100=1~55
-}
+}finally{__P.x(__pi)}}
 // 🍶 藥水恢復基準量：有 valMin/valMax 則隨機取整數區間（紅10~20/橙30~50/白60~80·v3.1.53），否則回固定 val。飲用瞬間擲（非掉落·不需 committed RNG；SL 重抽無經濟意義·同戰鬥擲骰）。
-function potionHealBase(d) {
+function potionHealBase(d) {var __pi=__P.e(160);try{
     if (!d) return 0;
     if (d.valMin != null && d.valMax != null) return d.valMin + Math.floor(Math.random() * (d.valMax - d.valMin + 1));
     return d.val || 0;
-}
-function getConPotionPct(con) {
+}finally{__P.x(__pi)}}
+function getConPotionPct(con) {var __pi=__P.e(161);try{
     // 藥水額外恢復量 %
     if (con <= 19) return 0;
     if (con <= 24) return 1;
@@ -1735,31 +1735,31 @@ function getConPotionPct(con) {
     if (con <= 94) return 16;  // 91~94 = +16%
     if (con <= 99) return 17;  // 95~99 = +17%
     return 18;                 // 100 = +18%
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 精神 WIS：MP成長 / MP自然恢復量 / MR / 藍色藥水加成 ----------
-function getWisGrowth(wis) {
+function getWisGrowth(wis) {var __pi=__P.e(162);try{
     // 精神9 = 0；之後每+1精神 +0.5
     return Math.max(0, wis - 9) * 0.5;
-}
-function getWisMpRegen(wis) {
+}finally{__P.x(__pi)}}
+function getWisMpRegen(wis) {var __pi=__P.e(163);try{
     return lookupStep(wis, [
         [9,1],[14,2],[19,3],[24,4],[29,6],[34,7],[39,9],[44,10],[49,14],[54,15],[59,17],
         [64,20],[69,21],[72,23],[75,24],[77,25],[79,26],
         [84,27],[89,28],[92,30],[95,31],[97,32],[99,33]
     ], 34); // …78~79=+26；80~84=+27；85~89=+28；90~92=+30；93~95=+31；96~97=+32；98~99=+33；100=+34（81~100 依 60→80 段曲線鏡射拓展）
-}
-function wisMpRegenIntervalTicks(wis) {
+}finally{__P.x(__pi)}}
+function wisMpRegenIntervalTicks(wis) {var __pi=__P.e(164);try{
     // 基準為 16 秒；每 10 點精神縮短 1 秒，最低仍保留 1 秒自然回魔間隔。
     let steps = Math.max(0, Math.floor((Number(wis) || 0) / 10));
     return Math.max(10, 160 - steps * 10);
-}
-function getWisMR(wis) {
+}finally{__P.x(__pi)}}
+function getWisMR(wis) {var __pi=__P.e(165);try{
     // 精神7~10 = 0；11 = +4；之後每精神+1 MR+4；精神超過60以60計（上限 +200）
     if (wis <= 10) return 0;
     return (Math.min(wis, 60) - 10) * 4;
-}
-function getWisBlueBonus(wis) {
+}finally{__P.x(__pi)}}
+function getWisBlueBonus(wis) {var __pi=__P.e(166);try{
     // 藍色藥水：提升MP自然恢復量
     return lookupStep(wis, [
         [11,1],[13,2],[15,3],[17,4],[19,5],[21,6],[23,7],[24,8],[25,9],[27,10],
@@ -1768,36 +1768,36 @@ function getWisBlueBonus(wis) {
         [60,31],[63,32],[66,33],[69,34],[71,35],[74,36],[77,37],[79,38],
         [80,40],[83,41],[86,42],[89,43],[91,44],[94,45],[97,46],[99,47]
     ], 49); // …78~79=+38；80=+40；81~83=+41…（81~100 依 60→80 段曲線鏡射拓展·80/100 跳階+2）…98~99=+47；100=+49
-}
+}finally{__P.x(__pi)}}
 
 // 🔒 戰鬥日誌捲動鎖定：玩家向上捲動查看舊訊息時，鎖定自動捲到底（避免新訊息把畫面拉走）；
 //    捲回接近底部則自動解除。鎖定期間保留量加大（150 行），確保往上看得到更多歷史。
 let _combatLogLocked = false;
 const COMBAT_LOG_MAX = 50;          // 一般保留行數
 const COMBAT_LOG_MAX_LOCKED = 150;  // 鎖定捲動時的加大保留量
-function _combatLogIsAtBottom(el) { return (el.scrollHeight - el.scrollTop - el.clientHeight) < 24; }
-function combatLogToBottom() {
+function _combatLogIsAtBottom(el) {var __pi=__P.e(167);try{ return (el.scrollHeight - el.scrollTop - el.clientHeight) < 24; }finally{__P.x(__pi)}}
+function combatLogToBottom() {var __pi=__P.e(168);try{
     let el = document.getElementById('combat-log');
     if (!el) return;
     _combatLogLocked = false;
     el.scrollTop = el.scrollHeight;
     let btn = document.getElementById('combat-log-unlock'); if (btn) btn.classList.add('hidden');
-}
-function initCombatLogLock() {
+}finally{__P.x(__pi)}}
+function initCombatLogLock() {var __pi=__P.e(170);try{
     let el = document.getElementById('combat-log');
     if (!el || el._lockInit) return;
     el._lockInit = true;
-    let onScroll = () => {
+    let onScroll = () => {var __pi=__P.e(169);try{
         let btn = document.getElementById('combat-log-unlock');
         if (_combatLogIsAtBottom(el)) {            // 回到底部：自動解除鎖定
             if (_combatLogLocked) { _combatLogLocked = false; if (btn) btn.classList.add('hidden'); }
         } else {                                    // 離開底部（向上看）：鎖定
             if (!_combatLogLocked) { _combatLogLocked = true; if (btn) btn.classList.remove('hidden'); }
         }
-    };
+    }finally{__P.x(__pi)}};
     el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('touchmove', onScroll, { passive: true });
-}
+}finally{__P.x(__pi)}}
 
 // ⚡ 快速強化（批次強化）狀態：wpn=武器分頁、arm=防具分頁（含飾品）。sel 為 uid→true 的勾選集合。
 let quickEnh = { wpn: { active: false, target: 6, sel: {}, useBless: false }, arm: { active: false, target: 6, sel: {}, useBless: false } };   // 🌟 useBless：快速強化是否使用祝福卷（成功時 +1~+3）
@@ -1809,50 +1809,50 @@ let quickJunk = { wpn: { active: false, sel: {}, known: {} }, arm: { active: fal
 let _combatSrc = null;
 const COMBAT_FILTER_KEY = 'lineage_idle_combat_filter';
 let _combatFilter = { enemy: true, player: true, mercenary: true, summon: true, pet: true };
-(function(){ try { let s = localStorage.getItem(COMBAT_FILTER_KEY); if (s) { let o = JSON.parse(s); for (let k in _combatFilter) if (typeof o[k] === 'boolean') _combatFilter[k] = o[k]; } } catch(e){} })();
-function saveCombatFilter(){ try { localStorage.setItem(COMBAT_FILTER_KEY, JSON.stringify(_combatFilter)); } catch(e){} }
-function applyCombatFilter(){
+(function(){var __pi=__P.e(171);try{ try { let s = localStorage.getItem(COMBAT_FILTER_KEY); if (s) { let o = JSON.parse(s); for (let k in _combatFilter) if (typeof o[k] === 'boolean') _combatFilter[k] = o[k]; } } catch(e){} }finally{__P.x(__pi)}})();
+function saveCombatFilter(){var __pi=__P.e(172);try{ try { localStorage.setItem(COMBAT_FILTER_KEY, JSON.stringify(_combatFilter)); } catch(e){} }finally{__P.x(__pi)}}
+function applyCombatFilter(){var __pi=__P.e(173);try{
     let el = document.getElementById('combat-log');
     if (el) for (let k in _combatFilter) el.classList.toggle('cf-hide-' + k, !_combatFilter[k]);   // 以 CSS class 隱藏 → 既有與未來訊息一併套用，重新點亮即還原
     for (let k in _combatFilter) { let b = document.getElementById('cf-btn-' + k); if (b) b.classList.toggle('cf-off', !_combatFilter[k]); }   // 按鈕點亮/點暗
     { let sb = document.getElementById('cf-btn-status'); if (sb) sb.classList.toggle('cf-off', !_showMobStatus); }   // 🩹 狀態顯示鈕點亮/點暗（與過濾列同步初始化）
     syncMobHpControls();
-}
-function toggleCombatFilter(k){ if (!(k in _combatFilter)) return; _combatFilter[k] = !_combatFilter[k]; saveCombatFilter(); applyCombatFilter(); }
+}finally{__P.x(__pi)}}
+function toggleCombatFilter(k){var __pi=__P.e(174);try{ if (!(k in _combatFilter)) return; _combatFilter[k] = !_combatFilter[k]; saveCombatFilter(); applyCombatFilter(); }finally{__P.x(__pi)}}
 // 🩹 怪物異常狀態/出血鈍擊等標示顯示開關（按鈕在戰鬥日誌過濾列最左·點暗即隱藏怪卡上的狀態徽章與狀態列；頭目/席琳恩賜標籤不受影響）
 let _showMobStatus = true;
 // 11-30 Ping：怪物狀態、血條一律強制開啟（不讀以前存的關閉設定；畫面上的開關只在這次遊玩有效）
-function toggleMobStatus(){ _showMobStatus = !_showMobStatus; try { localStorage.setItem('lineage_idle_mob_status', _showMobStatus ? '1' : '0'); } catch(e){} let b = document.getElementById('cf-btn-status'); if (b) b.classList.toggle('cf-off', !_showMobStatus); renderMobs(); let tm = document.getElementById('town-npc-map'); if (tm) { tm.classList.toggle('show-labels', _showMobStatus); if (_showMobStatus && typeof _resolveTownLabelOverlap === 'function') _resolveTownLabelOverlap(); } }   /* 🏷️ v3.2.92 同步切換城鎮 NPC 名牌常駐顯示 */
+function toggleMobStatus(){var __pi=__P.e(175);try{ _showMobStatus = !_showMobStatus; try { localStorage.setItem('lineage_idle_mob_status', _showMobStatus ? '1' : '0'); } catch(e){} let b = document.getElementById('cf-btn-status'); if (b) b.classList.toggle('cf-off', !_showMobStatus); renderMobs(); let tm = document.getElementById('town-npc-map'); if (tm) { tm.classList.toggle('show-labels', _showMobStatus); if (_showMobStatus && typeof _resolveTownLabelOverlap === 'function') _resolveTownLabelOverlap(); } }finally{__P.x(__pi)}}   /* 🏷️ v3.2.92 同步切換城鎮 NPC 名牌常駐顯示 */
 // 新玩家預設顯示怪物血條，已有偏好仍沿用上次設定。
 let _showMobHp = true;
 
-function syncMobHpControls(){
+function syncMobHpControls(){var __pi=__P.e(176);try{
     document.getElementById('cf-btn-hp')?.classList.toggle('cf-off', !_showMobHp);
     const setting=document.getElementById('giran-show-mob-hp');
     if(setting)setting.checked=_showMobHp;
-}
-function toggleMobHp(visible = !_showMobHp){
+}finally{__P.x(__pi)}}
+function toggleMobHp(visible = !_showMobHp){var __pi=__P.e(177);try{
     _showMobHp=visible;
     try { localStorage.setItem('lineage_idle_mob_hp', visible ? '1' : '0'); } catch(e){}
     syncMobHpControls();
     renderMobs();
-}
+}finally{__P.x(__pi)}}
 
 let _showCaptainVitals = false;
 try { _showCaptainVitals = localStorage.getItem('lineage_idle_captain_vitals') === '1'; } catch(e){}
-function syncCaptainVitalsControl() {
+function syncCaptainVitalsControl() {var __pi=__P.e(178);try{
     document.documentElement.classList.toggle('show-captain-vitals', _showCaptainVitals);
     const input = document.getElementById('set-captain-vitals');
     if (input) input.checked = _showCaptainVitals;
-}
-function setCaptainVitals(visible) {
+}finally{__P.x(__pi)}}
+function setCaptainVitals(visible) {var __pi=__P.e(179);try{
     _showCaptainVitals = visible;
     try { localStorage.setItem('lineage_idle_captain_vitals', visible ? '1' : '0'); } catch(e){}
     syncCaptainVitalsControl();
-}
+}finally{__P.x(__pi)}}
 syncCaptainVitalsControl();
 
-function logCombat(msg, type="player", src=null) {
+function logCombat(msg, type="player", src=null) {var __pi=__P.e(180);try{
     if(state.ff) return; // 補跑期間不洗版
     const el = document.getElementById('combat-log');
     let colorClass = "text-white";
@@ -1879,39 +1879,39 @@ function logCombat(msg, type="player", src=null) {
     let _max = _combatLogLocked ? COMBAT_LOG_MAX_LOCKED : COMBAT_LOG_MAX;
     while(el.children.length > _max && el.children.length > 1) el.removeChild(el.firstChild);
     if(!_combatLogLocked) el.scrollTop = el.scrollHeight;   // 鎖定時不自動捲到底，保留玩家檢視位置
-}
+}finally{__P.x(__pi)}}
 
 // 🔒 系統與物品日誌捲動鎖定：與戰鬥日誌相同（向上捲動鎖定刷新、保留 150 行、捲回底部自動解除）
 let _sysLogLocked = false;
 const SYS_LOG_MAX = 50;           // 一般保留行數
 const SYS_LOG_MAX_LOCKED = 150;   // 鎖定捲動時的加大保留量
-function sysLogToBottom() {
+function sysLogToBottom() {var __pi=__P.e(181);try{
     let el = document.getElementById('sys-log');
     if (!el) return;
     _sysLogLocked = false;
     el.scrollTop = el.scrollHeight;
     let btn = document.getElementById('sys-log-unlock'); if (btn) btn.classList.add('hidden');
-}
-function initSysLogLock() {
+}finally{__P.x(__pi)}}
+function initSysLogLock() {var __pi=__P.e(183);try{
     let el = document.getElementById('sys-log');
     if (!el || el._lockInit) return;
     el._lockInit = true;
-    let onScroll = () => {
+    let onScroll = () => {var __pi=__P.e(182);try{
         let btn = document.getElementById('sys-log-unlock');
         if ((el.scrollHeight - el.scrollTop - el.clientHeight) < 24) {   // 回到底部：自動解除鎖定
             if (_sysLogLocked) { _sysLogLocked = false; if (btn) btn.classList.add('hidden'); }
         } else {                                                          // 離開底部（向上看）：鎖定
             if (!_sysLogLocked) { _sysLogLocked = true; if (btn) btn.classList.remove('hidden'); }
         }
-    };
+    }finally{__P.x(__pi)}};
     el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('touchmove', onScroll, { passive: true });
-}
+}finally{__P.x(__pi)}}
 
 // 📌 v3.6.73 未讀點改為「只有傳說／遺物掉落才亮」（用戶指示：其餘訊息一律不顯示紅點）。
 //    第二參 rare＝'legend'｜'relic'，只有這兩種才點亮並帶對應顏色（傳說橘／遺物藍）。
 //    ⚠️ 既有 471 個呼叫端不傳第二參＝不亮點，無須逐一修改。
-function logSys(msg, rare) {
+function logSys(msg, rare) {var __pi=__P.e(184);try{
     if(state.ff) return; // 補跑期間不洗版
     const el = document.getElementById('sys-log');
     if (!el) return;
@@ -1925,11 +1925,11 @@ function logSys(msg, rare) {
         let d = document.getElementById('logtab-dot-sys');
         if (d) { d.classList.remove('hidden', 'logtab-dot-legend', 'logtab-dot-relic'); d.classList.add('logtab-dot-' + rare); }   // 後到的稀有度覆蓋前一顆（點只有一顆）
     }
-}
+}finally{__P.x(__pi)}}
 
 // 🗂️ v3.6.50 戰鬥／系統日誌合併於同一視窗：標題列分頁鈕切換（過濾 pill 只在戰鬥分頁顯示）。
 let _logTab = 'combat';
-function switchLogTab(tab) {
+function switchLogTab(tab) {var __pi=__P.e(185);try{
     _logTab = (tab === 'sys') ? 'sys' : 'combat';
     let onSys = (_logTab === 'sys');
     let cl = document.getElementById('combat-log'), sl = document.getElementById('sys-log');
@@ -1947,35 +1947,35 @@ function switchLogTab(tab) {
         if (sl && !_sysLogLocked) sl.scrollTop = sl.scrollHeight;
         initSysLogLock();
     } else if (cl && !_combatLogLocked) cl.scrollTop = cl.scrollHeight;
-}
+}finally{__P.x(__pi)}}
 
 // 🌐 v3.6.50 世界頻道：只放 NPC 對話（叫賣廣播／嗆聲／提問回覆），與系統日誌完全分流。
 let _worldLogLocked = false;
 const WORLD_LOG_MAX = 60;
 const WORLD_LOG_MAX_LOCKED = 200;
-function worldLogToBottom() {
+function worldLogToBottom() {var __pi=__P.e(186);try{
     let el = document.getElementById('world-log');
     if (!el) return;
     _worldLogLocked = false;
     el.scrollTop = el.scrollHeight;
     let btn = document.getElementById('world-log-unlock'); if (btn) btn.classList.add('hidden');
-}
-function initWorldLogLock() {
+}finally{__P.x(__pi)}}
+function initWorldLogLock() {var __pi=__P.e(188);try{
     let el = document.getElementById('world-log');
     if (!el || el._lockInit) return;
     el._lockInit = true;
-    let onScroll = () => {
+    let onScroll = () => {var __pi=__P.e(187);try{
         let btn = document.getElementById('world-log-unlock');
         if ((el.scrollHeight - el.scrollTop - el.clientHeight) < 24) {
             if (_worldLogLocked) { _worldLogLocked = false; if (btn) btn.classList.add('hidden'); }
         } else {
             if (!_worldLogLocked) { _worldLogLocked = true; if (btn) btn.classList.remove('hidden'); }
         }
-    };
+    }finally{__P.x(__pi)}};
     el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('touchmove', onScroll, { passive: true });
-}
-function logWorld(msg, cls) {
+}finally{__P.x(__pi)}}
+function logWorld(msg, cls) {var __pi=__P.e(189);try{
     if (state.ff) return;   // 補跑期間不洗版（與其他日誌一致）
     const el = document.getElementById('world-log');
     if (!el) return;
@@ -1983,7 +1983,7 @@ function logWorld(msg, cls) {
     let _max = _worldLogLocked ? WORLD_LOG_MAX_LOCKED : WORLD_LOG_MAX;
     while (el.children.length > _max && el.children.length > 1) el.removeChild(el.firstChild);
     if (!_worldLogLocked) el.scrollTop = el.scrollHeight;
-}
+}finally{__P.x(__pi)}}
 
 // 🔧 架構#4：calcStats 職責拆分 ——
 // recomputeStats()：純數值重算（屬性/裝備/套裝/變身/buff → player.d），含「裝備授予技能」同步，無畫面副作用。
@@ -2090,41 +2090,41 @@ Object.assign(MOB_DROPS, {
     ]
 });
 // ⚖️ 負重顯示色：0～49% 暖白、50～81% 介面金黃、82%以上介面紅（loadTier 0/1/2～3）。
-function getLoadColor(tier){ return Number(tier) >= 2 ? 'load-tone-danger' : (Number(tier) >= 1 ? 'load-tone-warning' : 'load-tone-normal'); }
+function getLoadColor(tier){var __pi=__P.e(190);try{ return Number(tier) >= 2 ? 'load-tone-danger' : (Number(tier) >= 1 ? 'load-tone-warning' : 'load-tone-normal'); }finally{__P.x(__pi)}}
 // 🪆 取目前裝備之魔法娃娃的某 % 欄位值（expBonus/goldBonus/potionBonus…；未裝娃娃→0）
-function dollFieldVal(field){ let e = player.eq && player.eq.doll; let dd = e ? DB.items[e.id] : null; return (dd && dd[field]) || 0; }
+function dollFieldVal(field){var __pi=__P.e(191);try{ let e = player.eq && player.eq.doll; let dd = e ? DB.items[e.id] : null; return (dd && dd[field]) || 0; }finally{__P.x(__pi)}}
 
 // ===== 🔧 強化系統：上限與分段加成（武器+15 / 防具+15 / 飾品+5）=====
 //  +0~+10 維持原本「每階 +1」線性；+11 起在「+10 的量」之上再加下表（表值＝超過 +10 的額外部分）。
 //  名稱一律顯示 +N（夾擠至上限：武器+15/防具+15/飾品+5；過往超過上限資料以上限顯示與套用，見 getItemFullName / capEn）。
 //  ⚠️ v3.0.75 用戶：武器上限 +20→+15，既有 >+15 武器一律以 +15 計（顯示 capEn／能力 capWpnEn／最終傷害倍率 enhanceWpnFinalMult 皆已夾至此上限；loadGame 另做一次性實體降級）。
 const ENHANCE_CAP = { wpn: 15, arm: 15, acc: 5 };
-function enhanceCap(d) { return (d && (d.maxEn || ENHANCE_CAP[d.type])) || 10; }             // 依物品類型取強化上限（maxEn 可逐物品覆蓋·寵物防具+5）
+function enhanceCap(d) {var __pi=__P.e(192);try{ return (d && (d.maxEn || ENHANCE_CAP[d.type])) || 10; }finally{__P.x(__pi)}}             // 依物品類型取強化上限（maxEn 可逐物品覆蓋·寵物防具+5）
 function enhancementAtCap(en, cap) { return (Number(en) || 0) >= cap; }
-function isMaxEnhanced(item) { let d = DB.items[item.id]; return !!d && enhancementAtCap(item.en, enhanceCap(d)); }
+function isMaxEnhanced(item) {var __pi=__P.e(193);try{ let d = DB.items[item.id]; return !!d && enhancementAtCap(item.en, enhanceCap(d)); }finally{__P.x(__pi)}}
 // 🏺 遺物判定（單一真相）：relic:true。維持 wpn/arm/acc 型別（供 equipCatKey 分類·遺物圖鑑）但用此旗標排除 強化/祝福/賦予/潘朵拉，並套海藍色。
 function isRelic(d) { return !!(d && d.relic); }
 // 🏺 遺物「寵物專屬命中」加成：掃玩家所有裝備欄，回傳 partnerHit[petName] 總和；高等進化型同時繼承原型效果。
-function _relicPartnerHit(petName) { if (!petName || typeof player === 'undefined' || !player || !player.eq) return 0; let names = [petName]; if (/^高等/.test(petName)) names.push(petName.replace(/^高等/, '')); let s = 0; for (let k in player.eq) { let e = player.eq[k]; if (!e) continue; let dd = DB.items[e.id]; if (!dd || !dd.partnerHit) continue; for (let n of names) { if (dd.partnerHit[n]) { s += dd.partnerHit[n]; break; } } } return s; }
+function _relicPartnerHit(petName) {var __pi=__P.e(194);try{ if (!petName || typeof player === 'undefined' || !player || !player.eq) return 0; let names = [petName]; if (/^高等/.test(petName)) names.push(petName.replace(/^高等/, '')); let s = 0; for (let k in player.eq) { let e = player.eq[k]; if (!e) continue; let dd = DB.items[e.id]; if (!dd || !dd.partnerHit) continue; for (let n of names) { if (dd.partnerHit[n]) { s += dd.partnerHit[n]; break; } } } return s; }finally{__P.x(__pi)}}
 // 🏺 v3.1.80 馴獸師的訓狗棒：隊伍（玩家＋非倒地傭兵）任一人裝備 petSkillDmgMult → 寵物技能傷害 ×N（多件不疊加·取最高）
-function _relicPetSkillMult() {
+function _relicPetSkillMult() {var __pi=__P.e(196);try{
     let m = 1;
     try {
-        let _scan = function (c) { if (!c || !c.eq) return; for (let k in c.eq) { let e = c.eq[k]; if (!e) continue; let dd = DB.items[e.id]; if (dd && dd.petSkillDmgMult) m = Math.max(m, dd.petSkillDmgMult); } };
+        let _scan = function (c) {var __pi=__P.e(195);try{ if (!c || !c.eq) return; for (let k in c.eq) { let e = c.eq[k]; if (!e) continue; let dd = DB.items[e.id]; if (dd && dd.petSkillDmgMult) m = Math.max(m, dd.petSkillDmgMult); } }finally{__P.x(__pi)}};
         if (typeof player !== 'undefined' && player) { _scan(player); GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed) _scan(a); }); }
     } catch (e) {}
     return m;
-}
+}finally{__P.x(__pi)}}
 // 🔧 強化值上限夾擠：凡「隨強化提升」的基本能力與特效（額外傷害/命中、MP自然恢復、吸取MP、觸發機率、特效傷害…）
 //    一律以淬鍊上限計算——武器超過 +15 以 +15 計、防具超過 +15 以 +15 計、飾品超過 +5 以 +5 計。
-function capEn(en, d) { return Math.min(Math.max(0, Number(en) || 0), enhanceCap(d)); }
-function capWpnEn(en) { return Math.min(Math.max(0, Number(en) || 0), ENHANCE_CAP.wpn); }   // 武器專用（上限 +15）
+function capEn(en, d) {var __pi=__P.e(197);try{ return Math.min(Math.max(0, Number(en) || 0), enhanceCap(d)); }finally{__P.x(__pi)}}
+function capWpnEn(en) {var __pi=__P.e(198);try{ return Math.min(Math.max(0, Number(en) || 0), ENHANCE_CAP.wpn); }finally{__P.x(__pi)}}   // 武器專用（上限 +15）
 // ===== 🏰 天堂經典衝裝規則（v3.0.76 強化規則變更·機率單一真相：js/08 doEnhance／js/10 executeAutoSafeEnhance／js/10 _quickEnhanceUnit 共用）=====
 //  安定值內(en < safe)：100% 成功（含負值——詛咒卷軸降至 -1 後再衝必成，即「紅變」技巧）。達到/超過安定值後：
 //   武器：+9 前 1/3 成功、2/3 爆裝；+9 起 1/6 成功、1/6 無事發生、4/6 爆裝
 //   防具(安定值>0)：成功率 = 1/目前強化值（例 +7 過 +8 為 1/7），失敗爆裝
 //   防具(安定值0)／飾品：+0 成功率 1/2；+1 以上 = 1/(目前強化值×2)（例 +2 過 +3 為 1/4），失敗爆裝
-function enhanceOutcomeFromRoll(type, safe, en, r) {
+function enhanceOutcomeFromRoll(type, safe, en, r) {var __pi=__P.e(199);try{
     if (en < safe) return 'ok';
     if (type === 'wpn') {
         if (en < 9) return r < 1 / 3 ? 'ok' : 'break';
@@ -2132,48 +2132,48 @@ function enhanceOutcomeFromRoll(type, safe, en, r) {
     }
     let rate = safe > 0 ? 1 / Math.max(1, en) : (en <= 0 ? 0.5 : 1 / (en * 2));
     return r < rate ? 'ok' : 'break';
-}
-function enhanceRollOutcome(d, en) {   // 擲一次衝裝骰 → 'ok'成功 | 'break'爆裝 | 'none'無事（僅武器 +9 起）
+}finally{__P.x(__pi)}}
+function enhanceRollOutcome(d, en) {var __pi=__P.e(200);try{   // 擲一次衝裝骰 → 'ok'成功 | 'break'爆裝 | 'none'無事（僅武器 +9 起）
     let safe = (d && d.safe) || 0;
     en = Number(en) || 0;
     let r = en < safe ? 0 : Math.random();   // 🎲 安定值內不消耗亂數；其餘每次嘗試獨立，可 save/load 重抽
     return enhanceOutcomeFromRoll(d && d.type, safe, en, r);
-}
+}finally{__P.x(__pi)}}
 // 🌟 祝福卷軸成功時的提升量：+2 以下(含負值) 各 1/3 機率 +1/+2/+3；+3~+5 各 1/2 機率 +1/+2；+6 以上無特殊功能（等同一般卷軸 +1）
-function blessEnhanceGainFromRoll(en, r) {
+function blessEnhanceGainFromRoll(en, r) {var __pi=__P.e(201);try{
     if (en <= 2) return 1 + Math.floor(r * 3);
     if (en <= 5) return 1 + Math.floor(r * 2);
     return 1;
-}
-function blessEnhanceGain(en) {
+}finally{__P.x(__pi)}}
+function blessEnhanceGain(en) {var __pi=__P.e(202);try{
     en = Number(en) || 0;
     return blessEnhanceGainFromRoll(en, en <= 5 ? Math.random() : 0);
-}
+}finally{__P.x(__pi)}}
 // 🛡️ runtime 合理性檢查：把「遊戲規則上不可能」的玩家數值夾回合法範圍，抓「隨手用 DevTools Console / 改存檔」調參數的笨外掛。
 //    只夾「有硬性上限、超過即證明不可能」者：等級≤100（checkLvUp 硬上限）、裝備強化值≤各類上限、經驗/金幣為非負有限數。
 //    ⚠️金幣的「高但合法」值與屬性點(player.base/bonus)無乾淨上限 → 刻意不夾，避免誤傷合法玩家（純客戶端分辨不出高額合法 vs 作弊）。
 //    掛點：saveGame(寫檔前) + loadGame(讀檔後)；recomputeStats 另即時夾等級。失敗即爆裝/重算 hp/mp 等已由既有機制處理。
-function sanitizeState() {
+function sanitizeState() {var __pi=__P.e(204);try{
     if (typeof player !== 'object' || !player) return;
     let fin = (v, dft) => (typeof v === 'number' && isFinite(v)) ? v : dft;   // NaN/Infinity/非數 → 預設值
     player.lv   = Math.max(1, Math.min((typeof window.__afkLvCap === 'function' ? window.__afkLvCap(player) : 100), Math.floor(fin(player.lv, 1)) || 1));   // 等級 [1,100]   /* 🔌 加掛版補丁:轉生等級上限 150（存檔前夾值） */
     player.exp  = Math.max(0, fin(player.exp, 0));                                   // 經驗非負有限
     player.gold = Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, fin(player.gold, 0)));   // 金幣：僅擋負值/NaN/Infinity，不擋高額合法金幣
-    let clampEn = it => { let dd = it && DB.items[it.id]; if (dd && (dd.type === 'wpn' || dd.type === 'arm' || dd.type === 'acc')) it.en = Math.min(Math.max(-1, Number(it.en) || 0), enhanceCap(dd)); };   // 只夾裝備類（素材/消耗品不碰）；🏰 下限 -1（詛咒卷軸紅變，見 executeCurseDeEnhance）
+    let clampEn = it => {var __pi=__P.e(203);try{ let dd = it && DB.items[it.id]; if (dd && (dd.type === 'wpn' || dd.type === 'arm' || dd.type === 'acc')) it.en = Math.min(Math.max(-1, Number(it.en) || 0), enhanceCap(dd)); }finally{__P.x(__pi)}};   // 只夾裝備類（素材/消耗品不碰）；🏰 下限 -1（詛咒卷軸紅變，見 executeCurseDeEnhance）
     if (Array.isArray(player.inv)) player.inv.forEach(clampEn);
     if (player.eq) for (let k in player.eq) clampEn(player.eq[k]);
-}
+}finally{__P.x(__pi)}}
 // 武器強化 → { dmg:額外傷害, hit:額外命中 }
 //  額外傷害：+0~+20 每階+1（實務受 ENHANCE_CAP.wpn=15 夾擠，最高 +15）；
 //  額外命中：+0~+10 每階+1，+10 之後依 WPN_EN_HIT_OVER10 累加。
 const WPN_EN_HIT_OVER10 = { 11:1, 12:2, 13:4, 14:6, 15:8 };   // +11~+15 額外命中（超過 +10 的「累加」量；每階增量 1,1,2,2,2 逐級累加 → 總命中 +11/+12/+14/+16/+18）
-function _enhanceWpnBonusRaw(en, hitOver) {
+function _enhanceWpnBonusRaw(en, hitOver) {var __pi=__P.e(205);try{
     return { dmg: Math.min(en, 20), hit: Math.min(en, 10) + hitOver };
-}
-function enhanceWpnBonusJson(en, hitOver) {
+}finally{__P.x(__pi)}}
+function enhanceWpnBonusJson(en, hitOver) {var __pi=__P.e(206);try{
     return JSON.stringify(_enhanceWpnBonusRaw(en, hitOver));
-}
-function enhanceWpnBonus(en) {
+}finally{__P.x(__pi)}}
+function enhanceWpnBonus(en) {var __pi=__P.e(207);try{
     en = Math.max(0, Number(en) || 0);
     let hitOver = (en > 10) ? (WPN_EN_HIT_OVER10[Math.min(en, 20)] || 0) : 0;               // +11~+20：額外命中累積
     try {
@@ -2181,7 +2181,7 @@ function enhanceWpnBonus(en) {
         if (parsed && Number.isFinite(parsed.dmg) && Number.isFinite(parsed.hit)) return parsed;
     } catch (e) {}
     return _enhanceWpnBonusRaw(en, hitOver);                                                // 🔧 額外傷害每階+1；額外命中+1~+10後依表續加
-}
+}finally{__P.x(__pi)}}
 // 武器強化 → 最終傷害倍率（一般物理攻擊）；+1~+20「取該階段數值」（非累加），+0 為 1.0
 // 基準曲線（最高檔）：+1 ×1.02（平緩）→ +10 ×1.37 → +20 ×2.50（爆發）；總數值 100→250 對應的倍率（總數值/100）。
 const WPN_EN_FINALMULT = {
@@ -2191,7 +2191,7 @@ const WPN_EN_FINALMULT = {
 // 🔧 v2.6.65：+20 上限依「潘朵拉權重」分五級（曲線形狀相同·bonus 部分等比縮放）
 //    分級用「未加倍」權重：js/14 initGachaWeights 對權重≥50 一律×2（提高低稀有度出現率）→ runtime≥100 者先還原÷2 再分級
 //    權重1→×2.5；2~20→×2.25；21~50→×2.0；51~75→×1.75；76~100→×1.5；權重0(非潘朵拉)：legend 傳說→×2.5、其餘(店賣/量產)→×1.5
-function wpnEnCurveMax(def) {
+function wpnEnCurveMax(def) {var __pi=__P.e(208);try{
     if (!def) return 2.5;                        // 查無定義（防呆）→ 沿用最高檔（舊行為）
     if (def.legend) return 2.5;                  // 🔧 v2.6.66：傳說(legend)武器一律最高檔（不看權重·修 蕾雅魔杖 w10 落 ×2.25）
     let w = def.gachaWeight;
@@ -2203,11 +2203,11 @@ function wpnEnCurveMax(def) {
     if (w <= 50) return 2.0;
     if (w <= 75) return 1.75;
     return 1.5;
-}
-function enhanceWpnFinalMult(en, def) {
+}finally{__P.x(__pi)}}
+function enhanceWpnFinalMult(en, def) {var __pi=__P.e(209);try{
     return 1;   // 🔧 v3.1.25 用戶要求移除「武器強化最終傷害倍率」機制：一律回傳 1（所有戰鬥呼叫點 ×1＝無效化）。強化仍保留固定命中/傷害加成（實作＝js/02 calcStats 內 enhanceWpnBonus() 的 _enW，每+1→近/遠 傷害各+1、命中 +1~+10 後依 WPN_EN_HIT_OVER10 續加·⚠️改用符號名指路，行號會漂移）。⚠️ 上方 WPN_EN_FINALMULT 曲線與 wpnEnCurveMax 保留供日後還原（把本函式改回原計算即可）。
-}
-function wpnEnFinalMult(wpnInst) { return enhanceWpnFinalMult(wpnInst && wpnInst.en, wpnInst && DB.items[wpnInst.id]); }      // 由武器實例取倍率（未裝備→1）
+}finally{__P.x(__pi)}}
+function wpnEnFinalMult(wpnInst) {var __pi=__P.e(210);try{ return enhanceWpnFinalMult(wpnInst && wpnInst.en, wpnInst && DB.items[wpnInst.id]); }finally{__P.x(__pi)}}      // 由武器實例取倍率（未裝備→1）
 
 // ===== ⚔️ 攻擊速度改由「職業性別 × 武器種類」決定（2026-07 用戶要求·武器 def 的 spd 欄位停用） =====
 // 表值單位＝「動作/分鐘」（interval 秒 = 60/APM）。基準＝用戶表A（單手劍72/單手鈍器65/弓60/單手矛68/魔杖72/匕首75/雙手劍65/雙刀72/鋼爪72/鎖鏈劍68/雙斧72/奇古獸72）；
@@ -2239,7 +2239,7 @@ const CAST_TICKS = { '王子':14, '公主':14, '男騎士':13, '女騎士':13, '
 const ATK_APM_DEFAULT = { '單手劍':72, '單手鈍器':65, '弓':60, '十字弓':60, '單手矛':68, '雙手矛':66, '魔杖':72, '匕首':75, '雙手劍':65, '雙手鈍器':65, '雙刀':72, '鋼爪':72, '鎖鏈劍':68, '雙斧':72, '奇古獸':72 };   // 表A基準（未知頭像後備）
 const ATK_AV_BY_CLS = { royal:'王子', knight:'男騎士', elf:'男妖精', mage:'男法師', dark:'男黑暗妖精', dragon:'男龍騎士', warrior:'男戰士', illusion:'男幻術士' };   // 舊檔缺 avatar → 依職業取男性列
 // 🗂️ 武器 → 攻速種類：WEAPON_TAGS 優先，再依旗標（isBow/qigu/chainsword/isWandWeapon），最後名稱後備；結果快取於 def._spdFam
-function atkSpdFamily(id) {
+function atkSpdFamily(id) {var __pi=__P.e(211);try{
     let d = DB.items[id]; if (!d || d.type !== 'wpn') return null;
     if (d.isArrow || (!d.isBow && /箭$/.test(d.n || ''))) return null;   // 箭矢（箭/銀箭/米索莉箭/沙哈之箭／🏺 改造便利箭筒 isArrow·type:wpn 但裝於箭矢欄·非揮擊武器）；🏹 v3.5.8 isBow 放行：隱藏的魔族弓箭/艾庫尤卡的吹箭是弓非箭矢·原被「箭」字尾誤殺→動態變空手、攻速/tooltip 掉單手劍 fallback
     if (d._spdFam) return d._spdFam;
@@ -2261,13 +2261,13 @@ function atkSpdFamily(id) {
     else if (/匕首|小刀|之刺/.test(n)) fam = '匕首';
     else fam = d.w2h ? '雙手劍' : '單手劍';
     d._spdFam = fam; return fam;
-}
+}finally{__P.x(__pi)}}
 // 取「動作/分鐘」：p＝玩家或傭兵（讀 avatar·缺→依 cls 男性列）；id 未給→取 p.eq.wpn；戰士雙持（offwpn）→雙斧速度
-function atkSpdApmResolved(hasWeapon, avatarFamilyApm, defaultFamilyApm) {
+function atkSpdApmResolved(hasWeapon, avatarFamilyApm, defaultFamilyApm) {var __pi=__P.e(212);try{
     if (!hasWeapon) return 60;
     return avatarFamilyApm || defaultFamilyApm || 60;
-}
-function atkSpdApm(p, id) {
+}finally{__P.x(__pi)}}
+function atkSpdApm(p, id) {var __pi=__P.e(213);try{
     let av = (p && p.avatar && ATK_APM[p.avatar]) ? p.avatar : ATK_AV_BY_CLS[(p && p.cls) || ''];
     let row = ATK_APM[av] || ATK_APM_DEFAULT;
     let wid = id || (p && p.eq && p.eq.wpn ? p.eq.wpn.id : null);
@@ -2278,27 +2278,27 @@ function atkSpdApm(p, id) {
     //   現在兩手各用自己的武器家族，副手的間隔由 d.aspdOff 另計（js/02）。
     //   （'雙斧' 這一欄在 ATK_APM 全 16 職與 '單手鈍器' 數值完全相同＝純別名，移除覆蓋不影響單手鈍器主手。）
     return atkSpdApmResolved(true, row[fam], ATK_APM_DEFAULT[fam]);
-}
-function atkSpdBaseIntervalFromApm(apm) { return Math.round(6000 / Math.max(1, apm)) / 100; }
-function atkSpdBaseItv(p) { return atkSpdBaseIntervalFromApm(atkSpdApm(p)); }   // 基礎攻擊間隔（秒·2位小數·未含加速/精通等倍率）
-function hitstunTicks(p) { let av = (p && p.avatar && HITSTUN_TICKS[p.avatar]) ? p.avatar : ATK_AV_BY_CLS[(p && p.cls) || '']; return HITSTUN_TICKS[av] != null ? HITSTUN_TICKS[av] : 5; }   // ⚔️ 職業硬直 tick（被擊時延遲攻擊）
-function castLockTicks(p) { let av = (p && p.avatar && CAST_TICKS[p.avatar]) ? p.avatar : ATK_AV_BY_CLS[(p && p.cls) || '']; return CAST_TICKS[av] != null ? CAST_TICKS[av] : 12; }   // 🔮 職業施法冷卻下限 tick
-function castIntervalTicks(p, support) {
+}finally{__P.x(__pi)}}
+function atkSpdBaseIntervalFromApm(apm) {var __pi=__P.e(214);try{ return Math.round(6000 / Math.max(1, apm)) / 100; }finally{__P.x(__pi)}}
+function atkSpdBaseItv(p) {var __pi=__P.e(215);try{ return atkSpdBaseIntervalFromApm(atkSpdApm(p)); }finally{__P.x(__pi)}}   // 基礎攻擊間隔（秒·2位小數·未含加速/精通等倍率）
+function hitstunTicks(p) {var __pi=__P.e(216);try{ let av = (p && p.avatar && HITSTUN_TICKS[p.avatar]) ? p.avatar : ATK_AV_BY_CLS[(p && p.cls) || '']; return HITSTUN_TICKS[av] != null ? HITSTUN_TICKS[av] : 5; }finally{__P.x(__pi)}}   // ⚔️ 職業硬直 tick（被擊時延遲攻擊）
+function castLockTicks(p) {var __pi=__P.e(217);try{ let av = (p && p.avatar && CAST_TICKS[p.avatar]) ? p.avatar : ATK_AV_BY_CLS[(p && p.cls) || '']; return CAST_TICKS[av] != null ? CAST_TICKS[av] : 12; }finally{__P.x(__pi)}}   // 🔮 職業施法冷卻下限 tick
+function castIntervalTicks(p, support) {var __pi=__P.e(218);try{
     let key = support ? 'supportCastLock' : 'castLock';
     let v = (p && p.d && p.d[key] != null) ? p.d[key]
           : ((p && p.d && p.d.castLock != null) ? p.d.castLock : castLockTicks(p));
     return window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.castInterval(p,v):Math.max(1, Number(v) || 12); /* card-combat:monster-cast-zero */
-}   // 🔮 施法間隔：攻擊／輔助可分流；保留小數 tick 才能準確呈現 CSV 的每分鐘次數，攻擊速度增減不介入。
-function nextCastCooldown(current, p, support) {
+}finally{__P.x(__pi)}}   // 🔮 施法間隔：攻擊／輔助可分流；保留小數 tick 才能準確呈現 CSV 的每分鐘次數，攻擊速度增減不介入。
+function nextCastCooldown(current, p, support) {var __pi=__P.e(219);try{
     let carry = Number(current);
     carry = Number.isFinite(carry) && carry < 0 ? Math.max(-0.999999, carry) : 0;
     let next = Math.round((castIntervalTicks(p, support) + carry) * 1000000) / 1000000;
     return Math.max(0.000001, next);
-}   // 🔮 小數施法間隔補差：例如 7.5 tick 會交替 8/7 tick，長期維持 80 次／分。
+}finally{__P.x(__pi)}}   // 🔮 小數施法間隔補差：例如 7.5 tick 會交替 8/7 tick，長期維持 80 次／分。
 // 防具強化 → AC 減免量（值越大防禦越好）：v3.0.69 用戶要求改「線性·每 +1 固定 AC−1」（原 +11~+15 每階多給 +2 已取消→ +11 以上不再大幅提升，每階仍只 −1；+15＝AC−15）。
-function enhanceArmAc(en) {
+function enhanceArmAc(en) {var __pi=__P.e(220);try{
     return Math.max(0, Number(en) || 0);   // 每 +1 固定 AC−1
-}
+}finally{__P.x(__pi)}}
 
 // ===== 🏛️ 傳統模式（⚠️v3.0.83 已取消）=====
 //  一般+傳統已併入一般、經典+傳統已併入經典：舊角色 loadGame 時清除 traditionalMode 旗標（js/13）；

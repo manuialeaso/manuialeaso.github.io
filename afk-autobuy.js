@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-autobuy.js — 外掛自動購買:在「自動買銀箭」下方加一個「外掛」框,提供
  *   ② 自動購買魔法卷軸(魔法屏障) (原版只有自動「施放」、沒有自動「補貨」,卷軸用完屏障就斷)
  *
@@ -17,7 +17,7 @@
  * 純包 tick + 自注 DOM,無「必須命中的原作者 DOM 掛點」(設定面板找不到只是不注入 UI),故不列入 smoke-hooks。
  */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4575);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('autobuy')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
 
@@ -38,34 +38,34 @@
   }
 
   // 依存檔位分開的設定鍵 / 讀寫(有選到存檔位即有效,不綁格數;currentSlot 由原作設成真實格號)
-  function validSlot() { var n = +currentSlot; return Number.isInteger(n) && n >= 1; }
-  function prefKey(base) { return LS_PREFIX + base + '_' + currentSlot; }
+  function validSlot() {var __pi=__P.e(4561);try{ var n = +currentSlot; return Number.isInteger(n) && n >= 1; }finally{__P.x(__pi)}}
+  function prefKey(base) {var __pi=__P.e(4562);try{ return LS_PREFIX + base + '_' + currentSlot; }finally{__P.x(__pi)}}
   // 🚀 偏好快取:prefOn 每次查 localStorage(同步 IO)很貴,tick 迴圈裡定期打。本外掛是唯一寫入者
   //   (prefSet 同步更新快取),快取鍵含存檔位,切角色自然分開。多分頁同開同角極端情境下另一頁改設定
   //   本頁要重整才吃到——可接受(原本 UI 勾選狀態也不跨頁同步)。
   var _prefCache = {};
-  function prefOn(base) {
+  function prefOn(base) {var __pi=__P.e(4563);try{
     if (!validSlot()) return false;
     var k = base + '_' + currentSlot;
     if (k in _prefCache) return _prefCache[k];
     var v; try { v = localStorage.getItem(prefKey(base)) === '1'; } catch (e) { v = false; }
     _prefCache[k] = v;
     return v;
-  }
-  function prefSet(base, on) { try { if (validSlot()) { localStorage.setItem(prefKey(base), on ? '1' : '0'); _prefCache[base + '_' + currentSlot] = !!on; } } catch (e) {} }
+  }finally{__P.x(__pi)}}
+  function prefSet(base, on) {var __pi=__P.e(4564);try{ try { if (validSlot()) { localStorage.setItem(prefKey(base), on ? '1' : '0'); _prefCache[base + '_' + currentSlot] = !!on; } } catch (e) {} }finally{__P.x(__pi)}}
 
-  function invCount(id) {
+  function invCount(id) {var __pi=__P.e(4565);try{
     var c = 0, inv = (typeof player !== 'undefined' && player && player.inv) ? player.inv : [];
     for (var i = 0; i < inv.length; i++) if (inv[i] && inv[i].id === id) c += (inv[i].cnt || 1);
     return c;
-  }
+  }finally{__P.x(__pi)}}
 
   // 安靜時(離線結算 state.ff)不寫日誌,避免補跑數千 tick 洗頻
-  function buyLog(msg) {
+  function buyLog(msg) {var __pi=__P.e(4566);try{
     try { if (typeof state !== 'undefined' && state && state.ff) return; if (typeof logSys === 'function') logSys(msg); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  function autoBuyCheck() {
+  function autoBuyCheck() {var __pi=__P.e(4567);try{
     if (typeof player === 'undefined' || !player) return;
 
 
@@ -80,25 +80,25 @@
         }
       }
     }
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 包住 tick:正常與離線(離線=迴圈呼叫 tick)共用 --------------------
   // 🚀 快轉(state.ff)時降頻 ×10(每 100 拍=遊戲 10 秒檢查一次):卷軸消耗速度慢,10 秒內見底
   //   再補完全來得及;invCount 每次全背包掃兩趟,離線補跑 86 萬拍時降頻省下 90% 的掃描。
   var _tick = window.tick;
-  window.tick = function () {
+  window.tick = function () {var __pi=__P.e(4568);try{
     var r = _tick.apply(this, arguments);
     try {
       var every = (state.ff ? CHECK_EVERY * 10 : CHECK_EVERY);
       if (typeof state !== 'undefined' && state && (state.ticks % every === 0)) autoBuyCheck();
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   // ⚡ 供 js/offline.js(核心)的「混合快速結算」在不跑 tick 的快速段呼叫(肉/魔法卷軸見底時補貨,行為與線上一致)
   window.__afkAutobuyCheck = autoBuyCheck;
 
   // ----- 注入「外掛」框到設定面板「自動買銀箭」卡片下方 -------------------
-  function injectUI() {
+  function injectUI() {var __pi=__P.e(4569);try{
     if (document.getElementById('afk-autobuy-box')) return true;
     var anchor = document.getElementById('set-auto-buy-arrow');
     if (!anchor) return false;
@@ -118,38 +118,38 @@
     bindChange('set-auto-buy-magicbarrier', 'magicbarrier');
     restoreForSlot();   // 注入當下若已在遊戲中(熱重載/外掛後載)也立即還原該角色設定
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   // 勾選框改動 → 寫回「目前存檔位」的設定(localStorage 是真實來源)
-  function bindChange(id, base) {
+  function bindChange(id, base) {var __pi=__P.e(4570);try{
     var el = document.getElementById(id);
     if (!el) return;
     el.addEventListener('change', function () { prefSet(base, el.checked); });
-  }
+  }finally{__P.x(__pi)}}
 
   // 進到某角色時,把勾選框 UI 同步成該存檔位存的設定
-  function restoreForSlot() {
+  function restoreForSlot() {var __pi=__P.e(4571);try{
     var s = document.getElementById('set-auto-buy-magicbarrier');
     if (s) s.checked = prefOn('magicbarrier');
-  }
+  }finally{__P.x(__pi)}}
 
   // 載入存檔 / 新建角色後,currentSlot 已確定 → 還原該角色的勾選 UI
-  ['loadGame', 'startGame'].forEach(function (fn) {
+  ['loadGame', 'startGame'].forEach(function (fn) {var __pi=__P.e(4573);try{
     if (typeof window[fn] === 'function') {
       var orig = window[fn];
-      window[fn] = function () {
+      window[fn] = function () {var __pi=__P.e(4572);try{
         var r = orig.apply(this, arguments);
         try { restoreForSlot(); } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
     }
-  });
+  }finally{__P.x(__pi)}});
 
-  function init() {
+  function init() {var __pi=__P.e(4574);try{
     if (!injectUI()) console.warn('[AFK-autobuy] 找不到設定面板的「自動買銀箭」(#set-auto-buy-arrow),UI 未注入(自動購買邏輯仍會運作)。');
     console.log('[AFK-autobuy] hooks OK — 外掛自動購買(魔法卷軸)已啟用(設定依存檔位分開)。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

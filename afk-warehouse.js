@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-warehouse.js — 倉庫擴充(純外掛,自 main 的核心版移植):
  *   ① 金幣「全部存入/全部取出」鈕(填滿數量欄後走核心 whGold,交易快照/防複製全重用)。
  *   ② 主分類補「遺物」(橫跨武器/防具/飾品;原本分類下仍查得到,不動 whCategory)。
@@ -12,7 +12,7 @@
  * 作法:包 whSubCatOptions/whMatchFilter/whMatchSearch/renderWarehouseNPC 四支全域;缺任一→console.warn 後停用。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6810);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('warehouse')) return;   // 🎚️ 外掛開關
     if (typeof window.renderWarehouseNPC !== 'function' || typeof window.whGold !== 'function'
         || typeof window.loadWarehouse !== 'function' || typeof window.whSubCatOptions !== 'function'
@@ -27,21 +27,21 @@
     // 它只讀 item.id,故傳 {id:...} 即可(倉庫的過濾點只拿得到 id)。
     var _wearOnly = false;
     // 寵物裝備(petwpn/petarm)是給寵物穿的,拿玩家職業去判會一律變「不可穿」→ 排除(同核心 js/10 比較卡的作法)
-    function _isPlayerGear(d) {
+    function _isPlayerGear(d) {var __pi=__P.e(6762);try{
         return !!d && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc')
             && d.slot !== 'petwpn' && d.slot !== 'petarm';
-    }
-    function _cannotWear(id) {
+    }finally{__P.x(__pi)}}
+    function _cannotWear(id) {var __pi=__P.e(6763);try{
         var d = DB.items[id];
         if (!_isPlayerGear(d)) return false;   // 非玩家裝備(道具/材料/寵物裝)不參與判定
         try { return !checkCanEquip({ id: id }); } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
     // ── 魔法書:已學習／無法學習 ────────────────────────────────
     // 倉庫兩欄只印物品全名,顏色只反映稀有度 → 四個角色共用一個倉庫時,分不出哪本自己學過、
     // 哪本這個職業根本學不了。背包(核心 js/10:285-296)本來就有這兩個標記,這裡把同一件事補到倉庫。
     // 🚨 判定一律用核心自己那兩條,不重寫:已學習＝player.skills 有它;無法學習＝skillReqLv() 回 undefined
     //    (那支已經含魔導精通之類的特例,自己判職業表一定會漏)。
-    function _bookState(id) {
+    function _bookState(id) {var __pi=__P.e(6764);try{
         var d = DB.items[id];
         if (!d || d.type !== 'skillbk') return '';
         try {
@@ -49,31 +49,31 @@
             if (typeof skillReqLv === 'function' && skillReqLv(DB.skills[d.sk], d.sk) === undefined) return 'cant';
         } catch (e) {}
         return '';
-    }
-    window.__afkWhWearOnly = function (on) {
+    }finally{__P.x(__pi)}}
+    window.__afkWhWearOnly = function (on) {var __pi=__P.e(6765);try{
         _wearOnly = !!on;
         renderWarehouseNPC(document.getElementById('interaction-content'));
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 主分類擴充:relic / remains ──────────────────────────────
     var _subOpts = window.whSubCatOptions, _relicSubs = null;
-    window.whSubCatOptions = function () {
+    window.whSubCatOptions = function () {var __pi=__P.e(6769);try{
         try {
             // Ping 11-12 19:40：遺物改成依部位分（單手劍、頭盔、戒指…），只列遺物真的有的部位
             if (_whFilter === 'relic') {
                 if (_relicSubs) return _relicSubs;
                 var cats = (typeof EQUIP_CATEGORIES !== 'undefined' ? EQUIP_CATEGORIES : []), has = {};
-                Object.keys(DB.items).forEach(function (k) { var d = DB.items[k]; if (d && !/~/.test(k) && typeof isRelic === 'function' && isRelic(d)) { var c = typeof equipCatKey === 'function' ? equipCatKey(k, d) : null; if (c) has[c] = 1; } });
-                var out = cats.filter(function (c) { return has[c.key]; }).map(function (c) { return { key: c.key, name: (c.group === '武器' ? '武器・' : c.group === '飾品' ? '飾品・' : '防具・') + c.name }; });
-                Object.keys(has).forEach(function (k) { if (!out.some(function (o) { return o.key === k; })) out.push({ key: k, name: k === 'tshirt' ? '防具・內衣' : k === 'quiver' ? '武器・箭筒' : k }); });
+                Object.keys(DB.items).forEach(function (k) {var __pi=__P.e(6766);try{ var d = DB.items[k]; if (d && !/~/.test(k) && typeof isRelic === 'function' && isRelic(d)) { var c = typeof equipCatKey === 'function' ? equipCatKey(k, d) : null; if (c) has[c] = 1; } }finally{__P.x(__pi)}});
+                var out = cats.filter(function (c) { return has[c.key]; }).map(function (c) {var __pi=__P.e(6767);try{ return { key: c.key, name: (c.group === '武器' ? '武器・' : c.group === '飾品' ? '飾品・' : '防具・') + c.name }; }finally{__P.x(__pi)}});
+                Object.keys(has).forEach(function (k) {var __pi=__P.e(6768);try{ if (!out.some(function (o) { return o.key === k; })) out.push({ key: k, name: k === 'tshirt' ? '防具・內衣' : k === 'quiver' ? '武器・箭筒' : k }); }finally{__P.x(__pi)}});
                 return (_relicSubs = out);
             }
             if (_whFilter === 'remains') return (typeof SHERINE_EFFECTS !== 'undefined' ? SHERINE_EFFECTS : []).map(function (n) { return { key: n, name: n }; });
         } catch (e) {}
         return _subOpts.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     var _match = window.whMatchFilter;
-    window.whMatchFilter = function (id) {
+    window.whMatchFilter = function (id) {var __pi=__P.e(6770);try{
         try {
             if (_wearOnly && _cannotWear(id)) return false;
             if (_whFilter === 'relic') {
@@ -92,16 +92,16 @@
             }
         } catch (e) {}
         return _match.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     // 搜尋中核心走的是 whMatchSearch(不經 whMatchFilter)，「只列可穿」要在這裡也生效才一致
     var _search = window.whMatchSearch;
-    window.whMatchSearch = function (it) {
+    window.whMatchSearch = function (it) {var __pi=__P.e(6771);try{
         try { if (_wearOnly && it && _cannotWear(it.id)) return false; } catch (e) {}
         return _search.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 金幣全部存入/取出:填滿數量欄再走核心 whGold(整套交易保護重用) ──
-    window.__afkWhGoldAll = function (dir) {
+    window.__afkWhGoldAll = function (dir) {var __pi=__P.e(6772);try{
         try {
             var w = loadWarehouse();
             var amt = dir === 'in' ? (player.gold || 0) : ((w && w.gold) || 0);
@@ -110,7 +110,7 @@
             if (inp) inp.value = amt;
             whGold(dir);
         } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
 
     // ── 觸控長按看物品資料 ─────────────────────────────────────
     // 核心把格子的 click 寫死成 whDeposit/whWithdraw、資訊只掛在桌機 mousemove tooltip 上,
@@ -120,16 +120,16 @@
     var LP_CLICK_GUARD_MS = 900;   // 長按觸發後在此時間內攔掉一次 click(否則放開手指東西就被存/取走)
     var LP_Z = 2147483000;    // 11-12：手機整合版的倉庫頁（.lm-detail）是 z-index 100100，原本的 9700 被蓋在底下＝長按看不到；改成最上層（開機畫面 2147483646 以下）
 
-    var _isTouch = (function () {
+    var _isTouch = (function () {var __pi=__P.e(6773);try{
         try {
             return ('ontouchstart' in window)
                 || (window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
         } catch (e) { return false; }
-    })();
+    }finally{__P.x(__pi)}})();
 
     var _lpTimer = null, _lpX = 0, _lpY = 0, _lpGuardUntil = 0, _lpTip = null;
 
-    function _lpGetTip() {
+    function _lpGetTip() {var __pi=__P.e(6774);try{
         if (_lpTip && _lpTip.parentNode) return _lpTip;
         // 自建一顆,不重用核心 .game-tooltip:那顆有 _id 快取且 document mousedown 會 hideTip,兩邊會互踩
         var el = document.createElement('div');
@@ -142,13 +142,13 @@
         document.body.appendChild(el);
         _lpTip = el;
         return el;
-    }
-    function _lpHide() {
+    }finally{__P.x(__pi)}}
+    function _lpHide() {var __pi=__P.e(6775);try{
         try { if (_lpTip) _lpTip.style.display = 'none'; } catch (e) {}
         try { document.body.classList.remove('afk-wh-lp'); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
-    function _lpInjectCSS() {
+    function _lpInjectCSS() {var __pi=__P.e(6776);try{
         if (!_isTouch || document.getElementById('afk-wh-lp-style')) return;
         var s = document.createElement('style'); s.id = 'afk-wh-lp-style';
         s.textContent = [
@@ -161,20 +161,20 @@
             'body.afk-wh-lp .game-tooltip{display:none !important;}'
         ].join('\n');
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
 
     // 依格子的 data-tip-uid/data-tip-src 反查實例(與遺骸子分類過濾同一套反查邏輯)
-    function _lpFindItem(src, uidv) {
+    function _lpFindItem(src, uidv) {var __pi=__P.e(6779);try{
         try {
             if (src === 'wh') {
                 var w = loadWarehouse();
-                return ((w && w.items) || []).find(function (x) { return x && String(x.uid) === String(uidv); }) || null;
+                return ((w && w.items) || []).find(function (x) {var __pi=__P.e(6777);try{ return x && String(x.uid) === String(uidv); }finally{__P.x(__pi)}}) || null;
             }
-            return ((player && player.inv) || []).find(function (x) { return x && String(x.uid) === String(uidv); }) || null;
+            return ((player && player.inv) || []).find(function (x) {var __pi=__P.e(6778);try{ return x && String(x.uid) === String(uidv); }finally{__P.x(__pi)}}) || null;
         } catch (e) { return null; }
-    }
+    }finally{__P.x(__pi)}}
 
-    function _lpShow(host, x, y) {
+    function _lpShow(host, x, y) {var __pi=__P.e(6780);try{
         if (typeof getItemFullName !== 'function' || typeof buildItemDescHTML !== 'function') return;
         var it = _lpFindItem(host.getAttribute('data-tip-src') || 'inv', host.getAttribute('data-tip-uid'));
         if (!it) return;
@@ -193,33 +193,33 @@
         el.style.top = Math.max(4, top) + 'px';
         try { document.body.classList.add('afk-wh-lp'); } catch (e) {}   // 同時蓋掉核心的 hover 提示框(見 _lpInjectCSS)
         _lpGuardUntil = Date.now() + LP_CLICK_GUARD_MS;
-    }
+    }finally{__P.x(__pi)}}
 
-    function _lpClear() { if (_lpTimer) { clearTimeout(_lpTimer); _lpTimer = null; } }
+    function _lpClear() {var __pi=__P.e(6781);try{ if (_lpTimer) { clearTimeout(_lpTimer); _lpTimer = null; } }finally{__P.x(__pi)}}
 
-    function bindLongPress(host) {
+    function bindLongPress(host) {var __pi=__P.e(6786);try{
         if (!_isTouch || !host || host.dataset.afkLp) return;
         _lpInjectCSS();
         host.dataset.afkLp = '1';   // 容器由核心重繪時整顆換掉,旗標跟著消失 → 不會重複綁
 
-        host.addEventListener('touchstart', function (e) {
+        host.addEventListener('touchstart', function (e) {var __pi=__P.e(6783);try{
             _lpClear(); _lpHide();
             var t = e.touches && e.touches[0]; if (!t) return;
             var cell = e.target && e.target.closest ? e.target.closest('[data-tip-uid]') : null;
             if (!cell) return;
             _lpX = t.clientX; _lpY = t.clientY;
-            _lpTimer = setTimeout(function () {
+            _lpTimer = setTimeout(function () {var __pi=__P.e(6782);try{
                 _lpTimer = null;
                 try { _lpShow(cell, _lpX, _lpY); } catch (err) {}
-            }, LP_MS);
-        }, { passive: true });
+            }finally{__P.x(__pi)}}, LP_MS);
+        }finally{__P.x(__pi)}}, { passive: true });
 
         // 不 preventDefault:清單要能垂直捲動,只用位移取消長按
-        host.addEventListener('touchmove', function (e) {
+        host.addEventListener('touchmove', function (e) {var __pi=__P.e(6784);try{
             if (!_lpTimer) return;
             var t = e.touches && e.touches[0]; if (!t) return;
             if (Math.abs(t.clientX - _lpX) > LP_MOVE_TOL || Math.abs(t.clientY - _lpY) > LP_MOVE_TOL) _lpClear();
-        }, { passive: true });
+        }finally{__P.x(__pi)}}, { passive: true });
 
         host.addEventListener('touchend', _lpClear, { passive: true });
         host.addEventListener('touchcancel', function () { _lpClear(); }, { passive: true });
@@ -227,31 +227,31 @@
 
         // 🚨 長按已顯示資料 → 攔掉隨後那次 click,否則看資料的同時東西就被存入/取出了。
         // capture 階段才擋得住格子上 inline 的 onclick;逾時自動失效,不影響一般短點擊。
-        host.addEventListener('click', function (e) {
+        host.addEventListener('click', function (e) {var __pi=__P.e(6785);try{
             if (!_lpGuardUntil || Date.now() > _lpGuardUntil) { _lpGuardUntil = 0; return; }
             _lpGuardUntil = 0;
             e.preventDefault();
             e.stopPropagation();
             if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-        }, true);
-    }
+        }finally{__P.x(__pi)}}, true);
+    }finally{__P.x(__pi)}}
 
     if (_isTouch) {
         // 點畫面任一處 / 捲動任何祖先容器都收起
-        document.addEventListener('touchstart', function (e) {
+        document.addEventListener('touchstart', function (e) {var __pi=__P.e(6787);try{
             if (!_lpTip || _lpTip.style.display === 'none') return;
             var inList = e.target && e.target.closest ? e.target.closest('#wh-inv-list,#wh-store-list') : null;
             if (!inList) _lpHide();
-        }, true);
+        }finally{__P.x(__pi)}}, true);
         // 戰鬥日誌自動捲到底也會打進這個 capture handler(每秒數次)→ 資料框沒開就早退,不做無條件 DOM 寫入
-        document.addEventListener('scroll', function () {
+        document.addEventListener('scroll', function () {var __pi=__P.e(6788);try{
             if (!_lpTip || _lpTip.style.display === 'none') return;
             _lpHide();
-        }, { capture: true, passive: true });
+        }finally{__P.x(__pi)}}, { capture: true, passive: true });
     }
 
     // ── 「不可穿」列的樣式(核心兩欄只有物品全名,顏色只反映稀有度、跟能不能穿無關) ──
-    function _wearCSS() {
+    function _wearCSS() {var __pi=__P.e(6789);try{
         if (document.getElementById('afk-wh-wear-style')) return;
         var s = document.createElement('style'); s.id = 'afk-wh-wear-style';
         s.textContent = [
@@ -275,24 +275,24 @@
             '#wh-inv-list .afk-wh-learned::after,#wh-store-list .afk-wh-learned::after{content:"　[已學習]";font-size:10px;font-weight:bold;color:#94a3b8;}'
         ].join('\n');
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
     // 逐列反查實例 → 標「本職業穿不了」與魔法書的「已學習／無法學習」
     //   (「只列可穿」關掉時才看得到穿不了那些,開著時那些列本來就被濾掉了;魔法書不受該篩選影響)
-    function _markNoEquip() {
+    function _markNoEquip() {var __pi=__P.e(6793);try{
         var w = loadWarehouse();
-        [['wh-inv-list', (player && player.inv) || []], ['wh-store-list', (w && w.items) || []]].forEach(function (pair) {
+        [['wh-inv-list', (player && player.inv) || []], ['wh-store-list', (w && w.items) || []]].forEach(function (pair) {var __pi=__P.e(6792);try{
             var host = document.getElementById(pair[0]); if (!host) return;
-            host.querySelectorAll('[data-tip-uid]').forEach(function (el) {
+            host.querySelectorAll('[data-tip-uid]').forEach(function (el) {var __pi=__P.e(6791);try{
                 var uidv = el.getAttribute('data-tip-uid');
-                var it = pair[1].find(function (i) { return i && String(i.uid) === String(uidv); });
+                var it = pair[1].find(function (i) {var __pi=__P.e(6790);try{ return i && String(i.uid) === String(uidv); }finally{__P.x(__pi)}});
                 if (!it) return;
                 if (_cannotWear(it.id)) el.classList.add('afk-wh-noeq');
                 var st = _bookState(it.id);
                 if (st === 'cant') el.classList.add('afk-wh-nolearn');
                 else if (st === 'learned') el.classList.add('afk-wh-learned');
-            });
-        });
-    }
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
     // ── 背包區塊可摺疊 ──────────────────────────────────────────
     // 手機版面下上游把兩個清單的限高解掉(css/style.css 手機 MQ 內
     // `#warehouse-window-content #wh-inv-list,#wh-store-list{max-height:none!important}`),
@@ -303,17 +303,17 @@
     //   body.m-mobile 由可被玩家關掉的 afk-mobile 掛(關掉就判成桌機);複製 media query 則是上游改了
     //   我們這邊會安靜失效。max-height 有沒有被解掉,正是「會不會擋住倉庫」的直接成因。
     var LS_FOLD = 'afk_wh_invfold';
-    function _foldRead() { try { return localStorage.getItem(LS_FOLD) === '1'; } catch (e) { return false; } }
-    function _foldWrite(v) { try { localStorage.setItem(LS_FOLD, v ? '1' : '0'); } catch (e) {} }
+    function _foldRead() {var __pi=__P.e(6794);try{ try { return localStorage.getItem(LS_FOLD) === '1'; } catch (e) { return false; } }finally{__P.x(__pi)}}
+    function _foldWrite(v) {var __pi=__P.e(6795);try{ try { localStorage.setItem(LS_FOLD, v ? '1' : '0'); } catch (e) {} }finally{__P.x(__pi)}}
 
-    function _foldCSS() {
+    function _foldCSS() {var __pi=__P.e(6796);try{
         if (document.getElementById('afk-wh-fold-style')) return;
         var s = document.createElement('style'); s.id = 'afk-wh-fold-style';
         // 藏「標題以外的所有兄弟」而不是只藏 #wh-inv-list:批次存取(afk-whbatch)會把它的工具列
         // insertBefore 到清單前面,而且它的注入時機不保證早於這裡 → 用 CSS 涵蓋整欄才不會漏掉後來才出現的。
         s.textContent = '.afk-wh-invfold > *:not(:first-child){display:none !important;}';
         (document.head || document.documentElement).appendChild(s);
-    }
+    }finally{__P.x(__pi)}}
 
     // 摺疊時把標題後半的「(點擊存入 ▶)」換成灰色的「(已收起,點擊展開)」:
     //   ① 那句話在摺疊時是錯的指示 —— 清單都收起來了,根本沒東西可點。
@@ -321,7 +321,7 @@
     //      不講清楚會被讀成「背包是空的」。
     //   ③ 我們的 ▶ 箭頭跟原標題結尾的「存入 ▶」同一個符號,一行兩個 ▶ 很難看出哪個是摺疊狀態。
     // 只換括號那段、名字沿用上游原字(不寫死「背包」),上游改字也跟著變。
-    function _foldLabel(head, folded) {
+    function _foldLabel(head, folded) {var __pi=__P.e(6797);try{
         var lab = head.querySelector('.afk-wh-lab'); if (!lab) return;
         var orig = head.dataset.afkLabel || '';
         lab.textContent = '';
@@ -332,18 +332,18 @@
         tag.textContent = '（已收起，點擊展開）';
         tag.setAttribute('style', 'color:#94a3b8;font-weight:400;');
         lab.appendChild(tag);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _foldApply(col, head, folded) {
+    function _foldApply(col, head, folded) {var __pi=__P.e(6798);try{
         col.classList.toggle('afk-wh-invfold', folded);
         head.dataset.afkFold = folded ? '1' : '0';
         head.setAttribute('aria-expanded', folded ? 'false' : 'true');
         var caret = head.querySelector('.afk-wh-caret');
         if (caret) caret.textContent = folded ? '▶' : '▼';
         _foldLabel(head, folded);
-    }
+    }finally{__P.x(__pi)}}
 
-    function _injectInvFold() {
+    function _injectInvFold() {var __pi=__P.e(6800);try{
         var list = document.getElementById('wh-inv-list'); if (!list) return;
         if (getComputedStyle(list).maxHeight !== 'none') return;   // 清單本來就限高(桌機)→ 沒有擋住倉庫的問題
         var col = list.parentElement; if (!col) return;
@@ -366,16 +366,16 @@
         head.setAttribute('role', 'button');
         head.setAttribute('tabindex', '0');
         head.title = '摺疊／展開背包';
-        head.addEventListener('click', function () {
+        head.addEventListener('click', function () {var __pi=__P.e(6799);try{
             var next = head.dataset.afkFold !== '1';
             _foldWrite(next);
             _foldApply(col, head, next);
-        });
+        }finally{__P.x(__pi)}});
         _foldApply(col, head, _foldRead());
-    }
+    }finally{__P.x(__pi)}}
 
     // 分類列插入「只列可穿」勾選(核心每次重繪整塊 innerHTML → 每次重新插)
-    function _injectWearToggle() {
+    function _injectWearToggle() {var __pi=__P.e(6802);try{
         var sel = document.querySelector('select[onchange*="whSetFilter"]');
         if (!sel || document.getElementById('afk-wh-wearonly')) return;
         var searching = false;
@@ -385,14 +385,14 @@
         lab.className = 'flex items-center gap-1 text-sm cursor-pointer select-none whitespace-nowrap ' + (_wearOnly ? 'text-emerald-300' : 'text-slate-300');
         lab.title = '只列出本職業穿得上的裝備（判定同背包的「無法裝備」；道具、材料、寵物裝備不受影響）';
         lab.innerHTML = '<input type="checkbox" id="afk-wh-wearonly" class="w-4 h-4"' + (_wearOnly ? ' checked' : '') + '> 只列可穿';
-        lab.querySelector('input').addEventListener('change', function () { window.__afkWhWearOnly(this.checked); });
+        lab.querySelector('input').addEventListener('change', function () {var __pi=__P.e(6801);try{ window.__afkWhWearOnly(this.checked); }finally{__P.x(__pi)}});
         var sub = document.querySelector('select[onchange*="whSetSubFilter"]');
         var anchor = sub || sel;
         anchor.parentNode.insertBefore(lab, anchor.nextSibling);
-    }
+    }finally{__P.x(__pi)}}
 
     // ── render 後處理:注入鈕/選項 + 遺骸套裝子分類過濾 ─────────────
-    function afterRender() {
+    function afterRender() {var __pi=__P.e(6808);try{
         try {
             bindLongPress(document.getElementById('wh-inv-list'));
             bindLongPress(document.getElementById('wh-store-list'));
@@ -402,7 +402,7 @@
         try { _wearCSS(); _injectWearToggle(); _markNoEquip(); _injectInvFold(); } catch (e) {}
         var goldRow = inp.parentElement;
         if (goldRow && !document.getElementById('afk-wh-allin')) {
-            var mk = function (id, txt, tip, dir, style) {
+            var mk = function (id, txt, tip, dir, style) {var __pi=__P.e(6803);try{
                 var b = document.createElement('button');
                 b.id = id; b.type = 'button'; b.textContent = txt;
                 b.title = tip; b.setAttribute('aria-label', tip);
@@ -410,7 +410,7 @@
                 b.setAttribute('style', style);
                 b.addEventListener('click', function () { window.__afkWhGoldAll(dir); });
                 return b;
-            };
+            }finally{__P.x(__pi)}};
             // 圖示鈕(文字太佔位);沿用核心存入/取出鈕的配色,一眼看得出同組
             goldRow.appendChild(mk('afk-wh-allin', '📥', '金幣全部存入', 'in', 'background: linear-gradient(135deg, #0c4a5e 0%, #0e7490 28%, #0a3d4d 52%, #11657e 76%, #093440 100%); color: #a5f3fc; border-color: #0891b2;'));
             goldRow.appendChild(mk('afk-wh-allout', '📤', '金幣全部取出', 'out', 'background: linear-gradient(135deg, #6b2a10 0%, #b3490e 28%, #5a230e 52%, #9a3e0c 76%, #4a1d0c 100%); color: #fed7aa; border-color: #c2410c;'));
@@ -418,30 +418,30 @@
         // 主分類下拉補 遺物/席琳遺骸(核心每次重繪都重建 select → 每次補)
         var sel = document.querySelector('select[onchange*="whSetFilter"]');
         if (sel && !sel.querySelector('option[value="relic"]')) {
-            [['relic', '遺物'], ['remains', '席琳遺骸']].forEach(function (o) {
+            [['relic', '遺物'], ['remains', '席琳遺骸']].forEach(function (o) {var __pi=__P.e(6804);try{
                 var op = document.createElement('option');
                 op.value = o[0]; op.textContent = o[1];
                 sel.appendChild(op);
-            });
+            }finally{__P.x(__pi)}});
         }
         if (sel && (_whFilter === 'relic' || _whFilter === 'remains')) sel.value = _whFilter;
         // 席琳遺骸+選了套裝名:依清單列 uid 反查實例 seteff 過濾(核心 whMatchFilter 只吃 id 看不到詞綴)
         if (_whFilter === 'remains' && _whSubFilter) {
             var w = loadWarehouse();
             var lists = [['wh-inv-list', (player && player.inv) || []], ['wh-store-list', (w && w.items) || []]];
-            lists.forEach(function (pair) {
+            lists.forEach(function (pair) {var __pi=__P.e(6807);try{
                 var host = document.getElementById(pair[0]); if (!host) return;
-                host.querySelectorAll('[data-tip-uid]').forEach(function (el) {
+                host.querySelectorAll('[data-tip-uid]').forEach(function (el) {var __pi=__P.e(6806);try{
                     var uidv = el.getAttribute('data-tip-uid');
-                    var it = pair[1].find(function (i) { return i && String(i.uid) === String(uidv); });
+                    var it = pair[1].find(function (i) {var __pi=__P.e(6805);try{ return i && String(i.uid) === String(uidv); }finally{__P.x(__pi)}});
                     var g = it && it.seteff ? String(it.seteff).slice(0, 2) : '';
                     if (g !== String(_whSubFilter).slice(0, 2)) el.style.display = 'none';
-                });
-            });
+                }finally{__P.x(__pi)}});
+            }finally{__P.x(__pi)}});
         }
-    }
+    }finally{__P.x(__pi)}}
     var _render = window.renderWarehouseNPC;
-    window.renderWarehouseNPC = function () {
+    window.renderWarehouseNPC = function () {var __pi=__P.e(6809);try{
         // 📌 捲動保底:手機 PWA 上核心的「innerHTML 重繪→立刻恢復 scrollTop」會偏移(iOS 在版面
         //   還沒重算時設 scrollTop 可能被舊高度鉗制/錨定,玩家回報捲下去後每存一次往上跳一格),
         //   且本外掛 afterRender 又在核心恢復之後才補注入金幣鈕。這裡在「重繪+補注入都完成」後
@@ -455,7 +455,7 @@
             if (c1 && s0 > 0) { c1.scrollTop = s0; requestAnimationFrame(function () { c1.scrollTop = s0; }); }
         } catch (e) {}
         return r;
-    };
+    }finally{__P.x(__pi)}};
 
     try { console.log('[AFK-warehouse] hooks OK — 倉庫擴充(金幣全存取/遺物/席琳遺骸分類/只列可穿)已啟用。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

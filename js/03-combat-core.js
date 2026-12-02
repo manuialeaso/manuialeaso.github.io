@@ -1,4 +1,4 @@
-// ===== 🎯 DPS 統計（本圖效率統計用）=====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 🎯 DPS 統計（本圖效率統計用）=====
 // 以「HP-delta 歸因」量測各來源每秒輸出：在 tick 各攻擊階段前後快照在場怪 curHp，差值歸給該階段來源。
 // 來源：player（玩家·含自動施法/持續增益/中毒出血 DoT）、summon（玩家召喚/迷魅/幻術立方）、pet（寵物）、
 //       per-ally（每個傭兵獨立·key=存檔槽 _slot）。累積傷害÷觀測秒數＝DPS。換地圖/重置歸零（auditReset→_dpsReset），非存檔。
@@ -7,44 +7,44 @@ let _dpsAllyTurn = false;   // alliesTick 逐傭兵量測期間為 true：令 _a
 // 原版方向的魔法係數：1－屬性防禦＋3×max(1, INT提供SP＋道具SP)÷32。
 // Fable 的 INT 可超過原版上限，因此 INT 提供的 SP 封頂 33（等同原版 INT 45 → INT-12）。
 // extraMp 仍是畫面上的「總額外魔法點數」；扣除 INT 原始提供量後才是道具／套裝／增益 SP，避免重複計算。
-function magicIntSp(dStats) {
+function magicIntSp(dStats) {var __pi=__P.e(278);try{
     if (!dStats) return 0;
     if (dStats.intSp != null) return Math.max(0, Math.min(33, Number(dStats.intSp) || 0));
     let raw = (typeof getIntExtraMp === 'function') ? getIntExtraMp(Number(dStats.int) || 0) : 0;
     return Math.max(0, Math.min(33, Number(raw) || 0));
-}
-function magicItemSp(dStats) {
+}finally{__P.x(__pi)}}
+function magicItemSp(dStats) {var __pi=__P.e(279);try{
     if (!dStats) return 0;
     if (dStats.itemSp != null) return Math.max(0, Number(dStats.itemSp) || 0);
     let rawIntSp = (typeof getIntExtraMp === 'function') ? getIntExtraMp(Number(dStats.int) || 0) : 0;
     return Math.max(0, (Number(dStats.extraMp) || 0) - (Number(rawIntSp) || 0));
-}
-function magicAttrDefense(target, ele) {
+}finally{__P.x(__pi)}}
+function magicAttrDefense(target, ele) {var __pi=__P.e(280);try{
     if (!target) return 0;
     let d = target.d || target;
     let key = ele === 'fire' ? 'resFire' : ele === 'water' ? 'resWater' : ele === 'wind' ? 'resWind' : ele === 'earth' ? 'resEarth' : 'resNone';
     let raw = Number(d[key]) || 0;
     let effective = (typeof effResistPct === 'function') ? effResistPct(raw) : raw;
     return Math.max(0, Math.min(1, effective / 100));
-}
-function magicTierMult(tier) {
+}finally{__P.x(__pi)}}
+function magicTierMult(tier) {var __pi=__P.e(281);try{
     return 1 + Math.max(0, Number(tier) || 0) / 10;
-}
-function magicDamageCoef(dStats, attrDefense, spellTier) {
+}finally{__P.x(__pi)}}
+function magicDamageCoef(dStats, attrDefense, spellTier) {var __pi=__P.e(282);try{
     let sp = Math.max(1, magicIntSp(dStats) + magicItemSp(dStats));
     let attr = Math.max(0, Math.min(1, Number(attrDefense) || 0));
     let base = Math.max(0, 1 - attr + 3 * sp / 32);
     return base * (spellTier == null ? 1 : magicTierMult(spellTier));
-}
+}finally{__P.x(__pi)}}
 // 魔法傷害 stat 視為骰值以外的固定魔法傷害，每次施法只加入一次。
-function magicBaseDamage(rolled, dStats, flatBase, includeStat) {
+function magicBaseDamage(rolled, dStats, flatBase, includeStat) {var __pi=__P.e(283);try{
     let stat = includeStat === false ? 0 : Math.max(0, Number(dStats && dStats.magicDmg) || 0);
     return Math.max(0, Number(rolled) || 0) + Math.max(0, Number(flatBase) || 0) + stat;
-}
+}finally{__P.x(__pi)}}
 // 舊版方向治癒：INT 25 前沿用原始魔力加成級距；之後每 5 INT +1，INT 80 封頂。
 // 治癒不吃魔法傷害、道具 SP、法術階級、魔法爆擊；×2 為 classicHeal 基礎倍率（與正義值無關）。
 // ⚖️ 正義值加成另由 justiceHeal 旗標在 rollHealingSpell 內以 pvpJusticeHealMultValue 乘算（滿正義 +20%·紅名不加成）。
-function classicHealMagicBonus(dStats) {
+function classicHealMagicBonus(dStats) {var __pi=__P.e(284);try{
     let int = Math.max(0, Math.floor(Number(dStats && dStats.int) || 0));
     if (int <= 9) return -1;
     if (int <= 11) return 0;
@@ -53,31 +53,31 @@ function classicHealMagicBonus(dStats) {
     if (int === 18) return 3;
     if (int <= 25) return int - 15;   // INT19~25：4~10
     return Math.min(21, 10 + Math.floor((int - 25) / 5));   // INT60=17、INT80+=21
-}
-function healingSpellTargetHp(target) {
+}finally{__P.x(__pi)}}
+function healingSpellTargetHp(target) {var __pi=__P.e(285);try{
     if (!target) return 0;
     if (typeof _supHp === 'function') return Math.max(0, Number(_supHp(target)) || 0);
     return Math.max(0, Number(target === player ? target.hp : (target.curHp != null ? target.curHp : target.hp)) || 0);
-}
-function healingSpellTargetMhp(target) {
+}finally{__P.x(__pi)}}
+function healingSpellTargetMhp(target) {var __pi=__P.e(286);try{
     if (!target) return 1;
     if (typeof _supMhp === 'function') return Math.max(1, Number(_supMhp(target)) || 1);
     return Math.max(1, Number(target.mhp) || 1);
-}
-function healingSpellCasterMult(sk, caster) {
+}finally{__P.x(__pi)}}
+function healingSpellCasterMult(sk, caster) {var __pi=__P.e(287);try{
     if (!sk || !sk.groupHeal || !caster || !caster.eq || !caster.eq.wpn || typeof DB === 'undefined') return 1;
     let w = DB.items[caster.eq.wpn.id];
     return Math.max(0, Number(w && w.groupHealMult) || 1);
-}
+}finally{__P.x(__pi)}}
 // 🌊 v3.6.20 汙濁之水（玩家NPC二模板·妖精）：目標受到的治癒（藥水與技能）效果減半。
 //   技能治癒統一在 rollHealingSpell 收口；藥水另有三掛點（玩家 js/08／傭兵 js/06／寵物 js/22 各自讀自己的狀態）。
 //   target 可能是 player（statuses）/傭兵（statuses）/寵物（_statuses），三型通吃。
-function foulWaterHealMult(target) {
+function foulWaterHealMult(target) {var __pi=__P.e(288);try{
     if (!target) return 1;
     let st = (typeof player !== 'undefined' && target === player) ? player.statuses : (target.statuses || target._statuses);
     return (st && (st.foulWater || 0) > 0) ? 0.5 : 1;
-}
-function rollHealingSpell(sk, dStats, caster, target) {
+}finally{__P.x(__pi)}}
+function rollHealingSpell(sk, dStats, caster, target) {var __pi=__P.e(289);try{
     if (!sk) return 0;
     let _fw = foulWaterHealMult(target);
     if (sk.fullRestore) return Math.max(0, Math.floor((healingSpellTargetMhp(target) - healingSpellTargetHp(target)) * _fw));
@@ -101,9 +101,9 @@ function rollHealingSpell(sk, dStats, caster, target) {
     if (sk.healDice) return Math.max(1, Math.floor((rollDice(sk.healDice[0], sk.healDice[1]) + (sk.healBase || 0)) * (1 + 3 * (Number(dStats && dStats.magicDmg) || 0) / 32) * _jm * _fw));
     if (sk.valDice) return Math.max(1, Math.floor(((sk.valBase || 0) + roll(sk.valDice[0], sk.valDice[1]) + (Number(dStats && dStats.magicDmg) || 0)) * _jm * _fw));
     return 0;
-}
+}finally{__P.x(__pi)}}
 // 魔法型武器特效／奇古獸普攻依潘朵拉權重換算法術階級；傳說與遺物固定視為 5 階。
-function weaponMagicTier(wpn) {
+function weaponMagicTier(wpn) {var __pi=__P.e(290);try{
     if (!wpn) return 0;
     let w = Number(wpn.gachaWeight) || 0;
     if (wpn.legend || wpn.relic || w === 1) return 5;
@@ -112,16 +112,16 @@ function weaponMagicTier(wpn) {
     if (w <= 60 && w >= 41) return 2;
     if (w <= 80 && w >= 61) return 1;
     return 0;
-}
-function weaponMagicDamageCoef(dStats, wpn, target, ele) {
+}finally{__P.x(__pi)}}
+function weaponMagicDamageCoef(dStats, wpn, target, ele) {var __pi=__P.e(291);try{
     return magicDamageCoef(dStats, magicAttrDefense(target, ele), weaponMagicTier(wpn));
-}
-function _dpsReset() { _dps = { player: 0, summon: 0, pet: 0, allies: {} }; _dpsReactAllyAccum = 0; }
-function _dpsSnap() {   // 快照在場（未死）怪物 curHp（依索引；tick 內怪物陣列不位移→索引穩定）
+}finally{__P.x(__pi)}}
+function _dpsReset() {var __pi=__P.e(292);try{ _dps = { player: 0, summon: 0, pet: 0, allies: {} }; _dpsReactAllyAccum = 0; }finally{__P.x(__pi)}}
+function _dpsSnap() {var __pi=__P.e(293);try{   // 快照在場（未死）怪物 curHp（依索引；tick 內怪物陣列不位移→索引穩定）
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) return null;
     return mapState.mobs.map(m => (m && !m._dead) ? (m.curHp || 0) : null);
-}
-function _dpsDealt(snap) {   // 與快照比對：加總掉血量（補血/再生→負值忽略；新生怪 snap=null 忽略；溢殺以 0 計）
+}finally{__P.x(__pi)}}
+function _dpsDealt(snap) {var __pi=__P.e(294);try{   // 與快照比對：加總掉血量（補血/再生→負值忽略；新生怪 snap=null 忽略；溢殺以 0 計）
     if (!snap || typeof mapState === 'undefined' || !mapState || !mapState.mobs) return 0;
     let mobs = mapState.mobs, d = 0;
     for (let i = 0; i < snap.length; i++) {
@@ -132,40 +132,40 @@ function _dpsDealt(snap) {   // 與快照比對：加總掉血量（補血/再�
         if (lost > 0) d += lost;
     }
     return d;
-}
-function _dpsAddAlly(ally, amt) {   // 累加某傭兵輸出（key=存檔槽·名稱隨時更新）
+}finally{__P.x(__pi)}}
+function _dpsAddAlly(ally, amt) {var __pi=__P.e(295);try{   // 累加某傭兵輸出（key=存檔槽·名稱隨時更新）
     if (!(amt > 0) || !ally) return;
     let k = ally._slot != null ? String(ally._slot) : (ally._allyName || 'ally');
     if (!_dps.allies[k]) _dps.allies[k] = { name: ally._allyName || (typeof allyName === 'function' ? allyName(ally) : '傭兵'), dmg: 0 };
     else if (ally._allyName) _dps.allies[k].name = ally._allyName;
     _dps.allies[k].dmg += amt;
-}
+}finally{__P.x(__pi)}}
 // 🎯 反應/DoT 歸因擴充：把「怪物行動迴圈」內的玩家受擊反應（反擊/居合/反射/荊棘/爆彈/受傷施法）補計入玩家，
 //    並讓 DoT（中毒/出血/猛爆/灼燒）依「施加者」歸因（玩家/傭兵/寵物/召喚），而非一律算玩家。
 let _dpsReactAllyAccum = 0;   // 反應視窗內·傭兵反應傷害（反擊/居合/反射/荊棘/爆彈）已由 _allyDamageMob/_dpsAllyReact 歸因的量；從玩家反應 delta 扣除避免重複
-function _dpsReactWrap(fn) {   // 包住怪物一次攻擊/施法：期間對怪掉血＝玩家受擊反應（扣掉同 window 內已歸傭兵的部分）→歸玩家
+function _dpsReactWrap(fn) {var __pi=__P.e(296);try{   // 包住怪物一次攻擊/施法：期間對怪掉血＝玩家受擊反應（扣掉同 window 內已歸傭兵的部分）→歸玩家
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) { fn(); return; }
     let _s = _dpsSnap(), _a0 = _dpsReactAllyAccum;
     fn();
     let _d = _dpsDealt(_s) - (_dpsReactAllyAccum - _a0);
     if (_d > 0) _dps.player += _d;
-}
-function _dpsAllySrc(ally) {   // 由傭兵物件產生 DoT 施加者標記（與 _dpsAddAlly 同鍵：存檔槽 _slot）
+}finally{__P.x(__pi)}}
+function _dpsAllySrc(ally) {var __pi=__P.e(297);try{   // 由傭兵物件產生 DoT 施加者標記（與 _dpsAddAlly 同鍵：存檔槽 _slot）
     if (!ally) return 'player';
     return { slot: (ally._slot != null ? String(ally._slot) : (ally._allyName || 'ally')), name: ally._allyName || '傭兵' };
-}
-function _dpsAllyReact(ally, preHp, dmg) {   // 傭兵受擊反應(反射/荊棘)直接歸該傭兵＋累加至反應視窗扣除量（不經 _allyDamageMob→不重複套 royalAllyMult）
+}finally{__P.x(__pi)}}
+function _dpsAllyReact(ally, preHp, dmg) {var __pi=__P.e(298);try{   // 傭兵受擊反應(反射/荊棘)直接歸該傭兵＋累加至反應視窗扣除量（不經 _allyDamageMob→不重複套 royalAllyMult）
     let amt = Math.max(0, Math.min(dmg, preHp));
     if (amt > 0) { _dpsAddAlly(ally, amt); _dpsReactAllyAccum += amt; }
-}
-function _dpsAllyReactWrap(ally, fn) {   // 傭兵受擊 AoE 反應(爆彈花/受擊強制連射)：量測對怪掉血→歸該傭兵；扣掉 fn 內已由 _allyDamageMob 歸因的部分(如月光爆裂)避免重複，並累加供外層玩家反應視窗扣除
+}finally{__P.x(__pi)}}
+function _dpsAllyReactWrap(ally, fn) {var __pi=__P.e(299);try{   // 傭兵受擊 AoE 反應(爆彈花/受擊強制連射)：量測對怪掉血→歸該傭兵；扣掉 fn 內已由 _allyDamageMob 歸因的部分(如月光爆裂)避免重複，並累加供外層玩家反應視窗扣除
     if (typeof mapState === 'undefined' || !mapState || !mapState.mobs) { fn(); return; }
     let _s = _dpsSnap(), _a0 = _dpsReactAllyAccum;
     fn();
     let _net = _dpsDealt(_s) - (_dpsReactAllyAccum - _a0);
     if (_net > 0) { _dpsAddAlly(ally, _net); _dpsReactAllyAccum += _net; }
-}
-function _dpsCreditDot(src, amt) {   // DoT 依施加者標記歸因：'player'/'pet'/'summon'/{slot,name}=傭兵；未標記(undefined)→玩家（相容舊 DoT）
+}finally{__P.x(__pi)}}
+function _dpsCreditDot(src, amt) {var __pi=__P.e(300);try{   // DoT 依施加者標記歸因：'player'/'pet'/'summon'/{slot,name}=傭兵；未標記(undefined)→玩家（相容舊 DoT）
     if (!(amt > 0)) return;
     if (src === 'pet') { _dps.pet += amt; return; }
     if (src === 'summon') { _dps.summon += amt; return; }
@@ -177,11 +177,11 @@ function _dpsCreditDot(src, amt) {   // DoT 依施加者標記歸因：'player'/
         return;
     }
     _dps.player += amt;
-}
+}finally{__P.x(__pi)}}
 
 // Chrome can delay the interval for over a second even while presenting several
 // field frames. Both paths use the same elapsed-time anchor and the same real ticks.
-function serviceForegroundClock() {
+function serviceForegroundClock() {var __pi=__P.e(301);try{
     if (_gameLoopId === null || _loopLast === null || state.inTick || state.ff ||
         player.dead || !state.running || document.hidden || _perfNow() - _loopLast < TICK_MS * 2) return;
     if (_ffAcc && !(_ffAcc.fg && _ffAcc.spatial)) return;
@@ -190,8 +190,8 @@ function serviceForegroundClock() {
         _ffCancelScheduledLoop();
     }
     gameLoop();
-}
-function gameLoop() {
+}finally{__P.x(__pi)}}
+function gameLoop() {var __pi=__P.e(302);try{
     if (_ffResumeTimer !== null && _tickDebt >= TICK_MS) return;   // 快速續跑已排程時，忽略一般 100ms 計時器插隊
     // 🛡️ 反盜用：非官方網域時橫幅若被移除則自動重掛（官方/本機為快取布林值判定，成本可忽略）
     if (typeof _origEnforce === 'function') _origEnforce();
@@ -325,9 +325,9 @@ function gameLoop() {
     } else {
         _ffScheduleNext();   // 尚未還清：讓出短暫時間後立即續跑，不等待下一次 100ms 主迴圈
     }
-}
+}finally{__P.x(__pi)}}
 
-function _ffFinishCatchup() {
+function _ffFinishCatchup() {var __pi=__P.e(304);try{
     let _acc = _ffAcc;
     if (!_acc) { flushTickRender(); return; }
     let _longCatchup = _acc.ticks >= 30 && !_acc.fg;   /* 🔌 加掛版補丁:前景跟不上的收尾不算長補跑 */
@@ -353,10 +353,10 @@ function _ffFinishCatchup() {
             // 🎁 v3.6.86 前舊格式（用戶指示恢復）：補跑期間獲得物品彙整輸出（物品名依稀有度上色·頓號串接·只列淨正值）
             let _gains = [];
             let _invAfter = _ffInventoryCounts();
-            new Set([...Object.keys(_acc.invStart || {}), ...Object.keys(_invAfter)]).forEach(id => {
+            new Set([...Object.keys(_acc.invStart || {}), ...Object.keys(_invAfter)]).forEach(id => {var __pi=__P.e(303);try{
                 let n = (_invAfter[id] || 0) - ((_acc.invStart || {})[id] || 0);
                 if (n > 0 && DB.items[id]) _gains.push({ id: id, n: n });
-            });
+            }finally{__P.x(__pi)}});
             if (_gains.length) {
                 logSys(`<span class="sys-item-gain">掛機期間獲得：` + _gains
                     .map(g => `<span class="${getItemColor({ id: g.id, en: 0 })} font-bold">${DB.items[g.id].n} ×${g.n}</span>`)
@@ -371,7 +371,7 @@ function _ffFinishCatchup() {
     if (typeof resetCatchupGainItemIndex === 'function') resetCatchupGainItemIndex();
     _ffErrorStreak = 0;
     _ffProgressHide();
-}
+}finally{__P.x(__pi)}}
 // ⏩ 補跑專用快速排程：每批最多運算 80ms、讓出 8ms 後續跑；仍逐 tick 真實結算。
 const FF_BUDGET_MS = 80;
 const FF_YIELD_MS = 8;
@@ -384,7 +384,7 @@ let _ffErrorStreak = 0;
 let _ffResumeTimer = null;
 let _ffProgressEl = null;
 
-function _ffProgressEnsure() {
+function _ffProgressEnsure() {var __pi=__P.e(305);try{
     if (typeof document === 'undefined' || !document.body) return null;
     if (_ffProgressEl && _ffProgressEl.isConnected) return _ffProgressEl;
     if (!document.getElementById('ff-progress-style')) {
@@ -413,15 +413,15 @@ function _ffProgressEnsure() {
     document.body.appendChild(el);
     _ffProgressEl = el;
     return el;
-}
+}finally{__P.x(__pi)}}
 
-function _ffProgressDuration(ms) {
+function _ffProgressDuration(ms) {var __pi=__P.e(306);try{
     let seconds = Math.max(0, Math.ceil((Number(ms) || 0) / 1000));
     if (seconds >= 60) return Math.floor(seconds / 60) + ' 分 ' + (seconds % 60) + ' 秒';
     return seconds + ' 秒';
-}
+}finally{__P.x(__pi)}}
 
-function _ffProgressUpdate(acc, remainingMs) {
+function _ffProgressUpdate(acc, remainingMs) {var __pi=__P.e(307);try{
     if (!acc || typeof document === 'undefined' || document.hidden) return;
     let doneMs = Math.max(0, Number(acc.ticks) || 0) * TICK_MS;
     let remainMs = Math.max(0, Math.floor((Number(remainingMs) || 0) / TICK_MS) * TICK_MS);
@@ -437,26 +437,26 @@ function _ffProgressUpdate(acc, remainingMs) {
     if (pct) pct.textContent = percent + '%';
     if (fill) fill.style.width = percent + '%';
     el.classList.add('is-visible');
-}
+}finally{__P.x(__pi)}}
 
-function _ffProgressHide() {
+function _ffProgressHide() {var __pi=__P.e(308);try{
     if (_ffProgressEl) _ffProgressEl.classList.remove('is-visible');
-}
+}finally{__P.x(__pi)}}
 
-function _ffScheduleNext() {
+function _ffScheduleNext() {var __pi=__P.e(310);try{
     if (_ffResumeTimer !== null || _tickDebt < TICK_MS || !state || !state.running || !player || player.dead) return;
     if (typeof document !== 'undefined' && document.hidden) return;
-    _ffResumeTimer = setTimeout(function () {
+    _ffResumeTimer = setTimeout(function () {var __pi=__P.e(309);try{
         _ffResumeTimer = null;
         if (_tickDebt >= TICK_MS && state && state.running && player && !player.dead) gameLoop();
-    }, FF_YIELD_MS);
-}
-function _ffCancelScheduledLoop() {
+    }finally{__P.x(__pi)}}, FF_YIELD_MS);
+}finally{__P.x(__pi)}}
+function _ffCancelScheduledLoop() {var __pi=__P.e(311);try{
     if (_ffResumeTimer !== null) clearTimeout(_ffResumeTimer);
     _ffResumeTimer = null;
-}
+}finally{__P.x(__pi)}}
 
-function resetCatchupForRoleSwitch() {
+function resetCatchupForRoleSwitch() {var __pi=__P.e(312);try{
     _ffCancelScheduledLoop();
     _ffAcc = null;
     _ffErrorStreak = 0;
@@ -468,56 +468,56 @@ function resetCatchupForRoleSwitch() {
         state.ffSmall = false;
         state.inTick = false;
     }
-}
-function _ffInventoryCounts() {
+}finally{__P.x(__pi)}}
+function _ffInventoryCounts() {var __pi=__P.e(314);try{
     let counts = {};
-    try { (player.inv || []).forEach(i => { counts[i.id] = (counts[i.id] || 0) + (Number(i.cnt) || 0); }); } catch (e) {}
+    try { (player.inv || []).forEach(i => {var __pi=__P.e(313);try{ counts[i.id] = (counts[i.id] || 0) + (Number(i.cnt) || 0); }finally{__P.x(__pi)}}); } catch (e) {}
     return counts;
-}
+}finally{__P.x(__pi)}}
 
 // 經驗「總累積進度」（exp＋已升等級需求總和）：跨升級仍單調，前後差＝實得經驗（升級瞬間也算得對）
-function _ffExpProgress() {
+function _ffExpProgress() {var __pi=__P.e(315);try{
     let lv = Math.max(1, Math.min(100, Math.floor(Number(player.lv) || 1)));
     let total = Math.max(0, Number(player.exp) || 0);
     if (typeof getExpReq !== 'function') return total;
     for (let n = 1; n < lv; n++) { let r = Number(getExpReq(n)); if (Number.isFinite(r) && r > 0) total += r; }
     return total;
-}
-function _ffAllyProgress(a) {
+}finally{__P.x(__pi)}}
+function _ffAllyProgress(a) {var __pi=__P.e(316);try{
     let lv = Math.max(1, Math.min(100, Math.floor(Number(a.lv) || 1)));
     let total = Math.max(0, Number(a.exp) || 0);
     if (typeof getExpReq !== 'function') return total;
     for (let n = 1; n < lv; n++) { let r = Number(getExpReq(n)); if (Number.isFinite(r) && r > 0) total += r; }
     return total;
-}
-function _ffPetProgressSum() {
+}finally{__P.x(__pi)}}
+function _ffPetProgressSum() {var __pi=__P.e(318);try{
     if (typeof petsOutList !== 'function' || typeof petExpReq !== 'function') return 0;
     let sum = 0;
     try {
-        petsOutList().forEach(p => {
+        petsOutList().forEach(p => {var __pi=__P.e(317);try{
             let t = Math.max(0, Number(p.exp) || 0);
             for (let n = 1; n < (p.lv || 1); n++) { let r = Number(petExpReq(n)); if (Number.isFinite(r) && r > 0) t += r; }
             sum += t;
-        });
+        }finally{__P.x(__pi)}});
     } catch (e) {}
     return sum;
-}
+}finally{__P.x(__pi)}}
 // 🛡️ 絕對屏障：與世界隔絕——無法攻擊/施法/用道具、不自然恢復、不受任何傷害（持續期間 player.buffs.sk_abs_barrier>0）
-function inAbsBarrier() { return !!(player.buffs && player.buffs.sk_abs_barrier > 0); }
+function inAbsBarrier() {var __pi=__P.e(319);try{ return !!(player.buffs && player.buffs.sk_abs_barrier > 0); }finally{__P.x(__pi)}}
 // 🚀 重繪合併：tick 進行中(state.inTick)時 updateUI/renderMobs 只標記 dirty，於 tick 結尾 flushTickRender() 統一重繪一次，
 //   避免單一 tick 內(玩家＋多傭兵＋持續傷害＋特效＋擊殺)重複重繪十數次；tick 外(點擊/裝備/用道具/開面板)維持立即重繪、體感不變。
 let _uiDirty = false, _mobsDirty = false;
 let worldRenderDepth=0;
-function batchWorldRender(fn,...args) {
+function batchWorldRender(fn,...args) {var __pi=__P.e(320);try{
     worldRenderDepth++;
     try { return fn(...args); }
     finally {
         worldRenderDepth--;
         if (!worldRenderDepth && !state.inTick && (_mobsDirty || _uiDirty)) flushTickRender();
     }
-}
-function updateUI() { if (worldRenderDepth || state.inTick || (typeof catchupActive === 'function' && catchupActive())) { _uiDirty = true; return; } _uiDirty = false; _updateUIImpl(); }
-function renderMobs() {
+}finally{__P.x(__pi)}}
+function updateUI() {var __pi=__P.e(321);try{ if (worldRenderDepth || state.inTick || (typeof catchupActive === 'function' && catchupActive())) { _uiDirty = true; return; } _uiDirty = false; _updateUIImpl(); }finally{__P.x(__pi)}}
+function renderMobs() {var __pi=__P.e(322);try{
     if (state.inTick || (typeof catchupActive === 'function' && catchupActive())) { _mobsDirty=true; return; }
     if (worldRenderDepth) {
         // Capture each individual strike before another ally changes the target's HP.
@@ -528,26 +528,26 @@ function renderMobs() {
         _mobsDirty=true;return;
     }
     _mobsDirty=false;_renderMobsImpl();
-}
-function flushTickRender() { if (worldRenderDepth || (typeof catchupActive === 'function' && catchupActive())) return; if (_uiDirty) { _uiDirty = false; _updateUIImpl(); } if (_mobsDirty) { _mobsDirty = false; _renderMobsImpl(); } }
+}finally{__P.x(__pi)}}
+function flushTickRender() {var __pi=__P.e(323);try{ if (worldRenderDepth || (typeof catchupActive === 'function' && catchupActive())) return; if (_uiDirty) { _uiDirty = false; _updateUIImpl(); } if (_mobsDirty) { _mobsDirty = false; _renderMobsImpl(); } }finally{__P.x(__pi)}}
 // 🚀 怪物卡互動穩定：① 滑鼠所在怪的 uid 以 JS 追蹤(_hoverMobUid)、每次重繪都重新套用「顯示名字」class→避免重繪(每 tick 換掉 #mob-list 內容)使 :hover 瞬間失效造成名字一直閃；② 按住怪物卡期間(_mobPointerDown)延後重繪→避免 mousedown↔mouseup 之間整列被換掉使點擊切換目標失效。
 let _hoverMobUid = null, _mobPointerDown = false, _mobRebuildPending = false;
-function _applyHoverName() {   // 依 _hoverMobUid 即時切換各卡名字顯示(不整列重繪)
+function _applyHoverName() {var __pi=__P.e(324);try{   // 依 _hoverMobUid 即時切換各卡名字顯示(不整列重繪)
     let ml = document.getElementById('mob-list'); if (!ml) return;
     ml.querySelectorAll('.mob-target').forEach(c => c.classList.toggle('name-show', !!_hoverMobUid && c.getAttribute('data-uid') === _hoverMobUid));
-}
-function _initMobListGuard() {   // 在 #mob-list(穩定父節點·只換其 innerHTML)上掛委派事件，跨重繪存活
+}finally{__P.x(__pi)}}
+function _initMobListGuard() {var __pi=__P.e(329);try{   // 在 #mob-list(穩定父節點·只換其 innerHTML)上掛委派事件，跨重繪存活
     let ml = document.getElementById('mob-list'); if (!ml || ml._guardInit) return;
     ml._guardInit = true;
     ml.addEventListener('pointerdown', () => { _mobPointerDown = true; });
-    ml.addEventListener('mouseover', e => {   // 只有滑到「怪物圖片區」才顯示名字(圖 pointer-events:none→事件落在 .mob-img-inner)
+    ml.addEventListener('mouseover', e => {var __pi=__P.e(325);try{   // 只有滑到「怪物圖片區」才顯示名字(圖 pointer-events:none→事件落在 .mob-img-inner)
         let inImg = e.target.closest && e.target.closest('.mob-img-wrap');
         let card = e.target.closest && e.target.closest('.mob-target');
         let uid = (card && inImg) ? card.getAttribute('data-uid') : null;
         if (uid !== _hoverMobUid) { _hoverMobUid = uid; _applyHoverName(); }
-    });
-    ml.addEventListener('mouseleave', () => { if (_hoverMobUid !== null) { _hoverMobUid = null; _applyHoverName(); } });   // 真正離開整個怪物列才清(不受內部重繪影響)
-    ml.addEventListener('click', e => {   // 🖱️ v2.6.46 點擊怪物卡＝手動指定攻擊目標(依 uid 找 index·僅活怪)。setTarget 後 getTarget 只在該目標死亡/消失才自動改鎖→手動鎖定會維持到目標死亡。委派於穩定父節點·跨重繪存活。
+    }finally{__P.x(__pi)}});
+    ml.addEventListener('mouseleave', () => {var __pi=__P.e(326);try{ if (_hoverMobUid !== null) { _hoverMobUid = null; _applyHoverName(); } }finally{__P.x(__pi)}});   // 真正離開整個怪物列才清(不受內部重繪影響)
+    ml.addEventListener('click', e => {var __pi=__P.e(327);try{   // 🖱️ v2.6.46 點擊怪物卡＝手動指定攻擊目標(依 uid 找 index·僅活怪)。setTarget 後 getTarget 只在該目標死亡/消失才自動改鎖→手動鎖定會維持到目標死亡。委派於穩定父節點·跨重繪存活。
         let card = e.target.closest && e.target.closest('.mob-target');
         if (!card) return;
         let uid = card.getAttribute('data-uid');
@@ -557,27 +557,27 @@ function _initMobListGuard() {   // 在 #mob-list(穩定父節點·只換其 inn
             if (window.GiranRoam) GiranRoam.choose(mapState.mobs[idx]);
             else if (idx !== mapState.targetIdx) setTarget(idx);
         }
-    });
-    let release = () => { if (!_mobPointerDown) return; _mobPointerDown = false; if (_mobRebuildPending) { _mobRebuildPending = false; setTimeout(() => _renderMobsImpl(), 0); } };   // 放開後(讓 click→setTarget 先在存活節點上觸發)再補一次重繪
+    }finally{__P.x(__pi)}});
+    let release = () => {var __pi=__P.e(328);try{ if (!_mobPointerDown) return; _mobPointerDown = false; if (_mobRebuildPending) { _mobRebuildPending = false; setTimeout(() => _renderMobsImpl(), 0); } }finally{__P.x(__pi)}};   // 放開後(讓 click→setTarget 先在存活節點上觸發)再補一次重繪
     document.addEventListener('pointerup', release);
     document.addEventListener('pointercancel', release);
-}
+}finally{__P.x(__pi)}}
 // 玩家一般攻擊間隔保留小數 tick，避免 0.19 秒被向下取整成 0.1 秒。
 // 0.1 秒主迴圈仍維持每 tick 最多攻擊一次，因此技術上限為 600 次／分鐘。
-function playerAttackIntervalTicks(includeTemporarySlow, rawTicks) {
+function playerAttackIntervalTicks(includeTemporarySlow, rawTicks) {var __pi=__P.e(330);try{
     let aspd = (player && player.d) ? Number(player.d.aspd) : 0.1;
     if (!Number.isFinite(aspd) || aspd <= 0) aspd = 0.1;
     let ticks = rawTicks ? aspd * 10 : Math.max(1, aspd * 10);
     if (includeTemporarySlow !== false && player.statuses && player.statuses.slowAtk > 0) ticks *= 2;
     return ticks;
-}
+}finally{__P.x(__pi)}}
 // 隱藏規則：攻擊間隔鎖在 0.1 秒；算出來的間隔到 0.05 秒以下，每 0.1 秒多打 floor(0.1/間隔)-1 下（最多 9 下）。
 //   多打的只算普通攻擊傷害：不判爆擊、重擊，不觸發任何特效（走原生傷害函式、不經任何外掛包裝）。只限玩家本人。
-function playerExtraHitCount(rawTicks) {
+function playerExtraHitCount(rawTicks) {var __pi=__P.e(331);try{
     if (!(rawTicks > 0) || rawTicks > 0.5 + 1e-9) return 0;
     return Math.max(0, Math.min(9, Math.floor(1 / rawTicks + 1e-6) - 1));
-}
-function playerExtraPlainHits(n, offhand) {   // offhand：雙持副手（11-30 Ping：副手也算）
+}finally{__P.x(__pi)}}
+function playerExtraPlainHits(n, offhand) {var __pi=__P.e(332);try{   // offhand：雙持副手（11-30 Ping：副手也算）
     for (let k = 0; k < n; k++) {
         let t = getTarget();
         if (!t || !(t.curHp > 0) || t._dead) return;
@@ -599,27 +599,27 @@ function playerExtraPlainHits(n, offhand) {   // offhand：雙持副手（11-30 
         t.curHp -= dmg;
         if (t.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); return; }
     }
-}
+}finally{__P.x(__pi)}}
 // ⚔️ v3.5.100 副手攻擊間隔（tick）：與主手同公式，只是讀 d.aspdOff（js/02 以「副手/主手 基礎間隔比」推導）。
 //   回傳 0＝沒有可用副手 → 呼叫端不跑副手計時器。
-function playerOffhandIntervalTicks(includeTemporarySlow, rawTicks) {
+function playerOffhandIntervalTicks(includeTemporarySlow, rawTicks) {var __pi=__P.e(333);try{
     if (!player || !player.eq || !player.eq.offwpn) return 0;
     let aspd = (player.d) ? Number(player.d.aspdOff) : 0;
     if (!Number.isFinite(aspd) || aspd <= 0) return 0;
     let ticks = rawTicks ? aspd * 10 : Math.max(1, aspd * 10);
     if (includeTemporarySlow !== false && player.statuses && player.statuses.slowAtk > 0) ticks *= 2;   // 寒冰吐息等減速：兩手同步吃
     return ticks;
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 天堂職業硬直：玩家被「直接命中」（物理/魔法·非 DoT）時，延遲下次一般攻擊 d.hitstun 個 tick。每個攻擊週期最多硬直一次（不無限疊加·避免被群毆時完全鎖死）。
-function applyPlayerHitstun() {
+function applyPlayerHitstun() {var __pi=__P.e(334);try{
     if (!state || state._pStunCycle || player.dead) return;
     let hs = (player.d && player.d.hitstun) || 0;
     if (hs <= 0) return;
     state.pDmgTick = (state.pDmgTick || 0) - hs;   // 攻擊累加器倒退 → 下次攻擊延後 hs tick
     state._pStunCycle = true;
-}
+}finally{__P.x(__pi)}}
 // 🔌 加掛版補丁(apply-core-patches)：出怪排程抽成具名函式，供 afk-offline 離線快速結算與 tick() 共用同一份排程。
-function maybeSpawnMobs() {
+function maybeSpawnMobs() {var __pi=__P.e(335);try{
         if (window.GiranRoam?.owns()) return;
         let isPureBossMap = !KING_ROOMS[mapState.current] && (PURE_BOSS_MAPS.includes(mapState.current) || window.GiranBossRooms?.singleSlot(mapState.current,DB.maps[mapState.current]));
         if(!mapState.spawnAt) mapState.spawnAt = [null, null, null, null, null];
@@ -675,8 +675,8 @@ function maybeSpawnMobs() {
                 }
             }
         }
-    }
-function tick() {
+    }finally{__P.x(__pi)}}
+function tick() {var __pi=__P.e(345);try{
     if(!state.running || player.dead) return;
     if(player.giranHunt&&state.ticks%10===0&&window.GiranHunt?.step()){
         state.ticks++;return;
@@ -687,13 +687,13 @@ function tick() {
     // 🏺 v3.7.52 同型到期重算：_golemMrDebuffUntil（高崙印記 MR-100）／_fangFuryUntil（邪惡利牙攻速+30%）／_spellbladeUntil（魔劍士之刀施法增益）
     let _giltasWandExpired = [];
     let _tickExpireFields = ['_giltasWandFuryUntil', '_golemMrDebuffUntil', '_fangFuryUntil', '_spellbladeUntil', '_eyePetrifyUntil'];   // 🐉 v3.7.57 +地龍之魔眼增益到期
-    _tickExpireFields.forEach(f => {
+    _tickExpireFields.forEach(f => {var __pi=__P.e(337);try{
         if (player[f] && state.ticks >= player[f]) { player[f] = 0; if (!_giltasWandExpired.includes(player)) _giltasWandExpired.push(player); }
-        if (player.allies && player.allies.length) player.allies.forEach(a => { if (a && a[f] && state.ticks >= a[f]) { a[f] = 0; if (!_giltasWandExpired.includes(a)) _giltasWandExpired.push(a); } });
-    });
+        if (player.allies && player.allies.length) player.allies.forEach(a => {var __pi=__P.e(336);try{ if (a && a[f] && state.ticks >= a[f]) { a[f] = 0; if (!_giltasWandExpired.includes(a)) _giltasWandExpired.push(a); } }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     if (_giltasWandExpired.length) {
         if (_giltasWandExpired.includes(player)) calcStats();
-        _giltasWandExpired.forEach(a => { if (a !== player && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); });
+        _giltasWandExpired.forEach(a => {var __pi=__P.e(338);try{ if (a !== player && typeof _allyLevelRecompute === 'function') _allyLevelRecompute(a); }finally{__P.x(__pi)}});
     }
     _combatSrc = null;   // ⚔️ 戰鬥日誌來源：每 tick 起始重置（玩家攻擊/施法/DoT 等預設依顏色type推定；友方派發點會各自設定）
     _dpsAllyTurn = false; let _dpsPlayerSnap = _dpsSnap();   // 🎯 DPS：玩家階段起點快照（至怪物行動前的所有掉血＝玩家輸出·含自動施法/持續增益）
@@ -984,7 +984,7 @@ function tick() {
         let _magBest = (m._pvpDuelFoe && typeof pvpDuelBestSpellKey === 'function') ? pvpDuelBestSpellKey(m) : null;
         let _magKeys = ['mag','mag2','mag3','mag4','mag5'];
         if (_magBest) _magKeys = [_magBest].concat(_magKeys.filter(k => k !== _magBest));   // 最高傷害排最前（玩家若被這招打死，後面的就不用放了）
-        _dpsReactWrap(() => _magKeys.forEach(mk => {   // 🌑 v3.3.33 mag4：吉爾塔斯第四技（血壁空間）；😤 v3.6.20 mag5：二模板法師第五技（究極光裂術）；🎯 DPS：怪物施法引發的玩家受擊反應（鏡反射等）歸玩家
+        _dpsReactWrap(() => _magKeys.forEach(mk => {var __pi=__P.e(339);try{   // 🌑 v3.3.33 mag4：吉爾塔斯第四技（血壁空間）；😤 v3.6.20 mag5：二模板法師第五技（究極光裂術）；🎯 DPS：怪物施法引發的玩家受擊反應（鏡反射等）歸玩家
             if(!m[mk]) return;
             if(m[mk].reqAlign != null && pvpClampAlignment(m._pvpAlignment || 0) < m[mk].reqAlign) return;   // ⚖️ v3.6.20 性向門檻技（究極光裂術≥500）：未達＝視同沒有此技（不進冷卻）
             // 檢查發動機率
@@ -1005,7 +1005,7 @@ function tick() {
                      if(!player.dead) castMobMagic(m, m[mk]);   // 🤝 Phase4：攻擊型魔法可依全體名單/仇恨權重打玩家或傭兵
                  }
             }
-        }));
+        }finally{__P.x(__pi)}}));
         if(player.dead) break;
     }
 
@@ -1029,11 +1029,11 @@ function tick() {
                     : Math.max(1, Math.floor((roll(_h.valDice[0], _h.valDice[1]) + (_h.magicDmg || 0)) * (_h.healMult || 1)));   // 🏺 v3.1.80 治癒者的恢復魔棒：施放者持有 groupHealMult 武器→每跳回復 ×2（施放時快照在 HoT 實例；v3.5.94 欄位更名同步）
                 if (typeof window.__afkGdHealMult === 'function') heal = Math.max(1, Math.floor(heal * window.__afkGdHealMult()));   /* 🔌 加掛版補丁:GD之子的期待 治療降低 */
                 player.hp = Math.min(player.mhp, player.hp + heal);   // 🔧 水之元氣不套用於持續回復(HoT)
-                _hotAllies.forEach(a => { a.curHp = Math.min(a.mhp || 1, (a.curHp || 0) + heal); });   // 🍃 全體傭兵同步回復
-                try { if (typeof petsOutList === 'function') petsOutList().forEach(p => { if (p && !p._downed && (p.hp || 0) > 0) p.hp = Math.min(p.mhp || 1, (p.hp || 0) + heal); }); } catch (e) {}   // 🩹 v3.2.67 團隊 HoT 也回復出戰寵物
-                try { if (typeof summonV2List === 'function') summonV2List().forEach(s => { if (s && !s._downed && (s.hp || 0) > 0) s.hp = Math.min(s.mhp || 1, (s.hp || 0) + heal); }); } catch (e) {}   // 🩹 v3.2.67 團隊 HoT 也回復召喚物
-                try { if (typeof mercSummonList === 'function') mercSummonList().forEach(s => { if (s && !s._downed && (s.hp || 0) > 0) s.hp = Math.min(s.mhp || 1, (s.hp || 0) + heal); }); } catch (e) {}   // 🩹 v3.4.71 團隊 HoT 也回復傭兵召喚物
-                try { if (typeof guardAliveList === 'function') guardAliveList().forEach(g => { if (g && !g._downed && (g.hp || 0) > 0) g.hp = Math.min(g.mhp || 1, (g.hp || 0) + heal); }); } catch (e) {}   // 🛡️ v3.8.4 團隊 HoT 也回復城堡護衛
+                _hotAllies.forEach(a => {var __pi=__P.e(340);try{ a.curHp = Math.min(a.mhp || 1, (a.curHp || 0) + heal); }finally{__P.x(__pi)}});   // 🍃 全體傭兵同步回復
+                try { if (typeof petsOutList === 'function') petsOutList().forEach(p => {var __pi=__P.e(341);try{ if (p && !p._downed && (p.hp || 0) > 0) p.hp = Math.min(p.mhp || 1, (p.hp || 0) + heal); }finally{__P.x(__pi)}}); } catch (e) {}   // 🩹 v3.2.67 團隊 HoT 也回復出戰寵物
+                try { if (typeof summonV2List === 'function') summonV2List().forEach(s => {var __pi=__P.e(342);try{ if (s && !s._downed && (s.hp || 0) > 0) s.hp = Math.min(s.mhp || 1, (s.hp || 0) + heal); }finally{__P.x(__pi)}}); } catch (e) {}   // 🩹 v3.2.67 團隊 HoT 也回復召喚物
+                try { if (typeof mercSummonList === 'function') mercSummonList().forEach(s => {var __pi=__P.e(343);try{ if (s && !s._downed && (s.hp || 0) > 0) s.hp = Math.min(s.mhp || 1, (s.hp || 0) + heal); }finally{__P.x(__pi)}}); } catch (e) {}   // 🩹 v3.4.71 團隊 HoT 也回復傭兵召喚物
+                try { if (typeof guardAliveList === 'function') guardAliveList().forEach(g => {var __pi=__P.e(344);try{ if (g && !g._downed && (g.hp || 0) > 0) g.hp = Math.min(g.mhp || 1, (g.hp || 0) + heal); }finally{__P.x(__pi)}}); } catch (e) {}   // 🛡️ v3.8.4 團隊 HoT 也回復城堡護衛
                 _h.ticksLeft--;
                 logCombat(`${_h.skName} 為全隊回復了 ${heal} 點 HP。${_h.msg || ''}`, 'heal');
                 if(_h.ticksLeft <= 0) { delete player.hots[_hsk]; logCombat(`${_h.skName} 的持續回復效果結束。`, 'heal'); }
@@ -1045,19 +1045,19 @@ function tick() {
 
     // 🐾 v3.2.17 夥伴系統 v2：出戰寵物獨立行動（攻速/施法/喝水/復活皆在 petsTick 內·攻擊不再消耗肉）
     if (typeof petsTick === 'function') { _combatSrc = 'pet'; try { petsTick(); } catch (e) {} _combatSrc = null; }
-}
+}finally{__P.x(__pi)}}
 
 // 體能激發/能量激發：負重狀態下仍可自然恢復 HP、MP（身上任一 loadFreeRegen 增益生效即放行）
-function hasLoadFreeRegen() {
+function hasLoadFreeRegen() {var __pi=__P.e(346);try{
     if(!player.buffs) return false;
     for(let _sid in player.buffs) {
         if(player.buffs[_sid] > 0 && DB.skills[_sid] && DB.skills[_sid].loadFreeRegen) return true;
     }
     return false;
-}
+}finally{__P.x(__pi)}}
 
 // 🏺 v3.4.x 拆分為 HP／MP 兩段，供 gameLoop 排程用不同節奏（巨魔的再生戒指只加速 HP·MP 維持 16 秒）。合併版 regenTick 已於 v3.5.83 移除（零呼叫點）。
-function _regenHP() {
+function _regenHP() {var __pi=__P.e(347);try{
     if(!state.running || player.dead) return;
     let _loadFreeRegen = hasLoadFreeRegen();
     if(player.hp < player.mhp && !(player.buffs.sk_berserk > 0) && (_loadFreeRegen || (player.d.loadTier||0) < 1)) {
@@ -1069,8 +1069,8 @@ function _regenHP() {
             player.hp = Math.min(player.mhp, player.hp + totalHpRegen);
         }
     }
-}
-function _regenMP() {
+}finally{__P.x(__pi)}}
+function _regenMP() {var __pi=__P.e(348);try{
     if(!state.running || player.dead) return;
     let _loadFreeRegen = hasLoadFreeRegen();
     if(player.mp < player.mmp && (_loadFreeRegen || (player.d.loadTier||0) < 1)) {
@@ -1082,7 +1082,7 @@ function _regenMP() {
             player.mp = Math.min(player.mmp, player.mp + totalMpRegen);
         }
     }
-}
+}finally{__P.x(__pi)}}
 // 🗑️ v3.5.83 移除 regenTick()：零呼叫點。HP/MP 恢復由 tick() 內的 _hpIv/_mpIv 排程直接呼叫 _regenHP()/_regenMP()。
 
 // 純BOSS房（不會出現一般怪）
@@ -1101,7 +1101,7 @@ const PURE_BOSS_MAPS = ['antaras_lair', 'fafurion_lair', 'valakas_lair', 'king_b
 // 🌑 v3.4.18 聖地/崩壞廳 BOSS「復活收費」：擊敗頭目後每次復活扣 1 入場道具（首次生成免費·入場費已付於 sanctuaryEnter）；沒道具→傳送出去。map→入場道具 id。
 const SANCT_RESPAWN_COST = { cursed_dark_elf_sanctuary: 'item_dk_book', collapsed_elder_council_hall: 'item_giltas_seal' };
 //   回傳 true=已扣道具可生成、false=沒道具已強制傳送出去(呼叫端勿再 spawn)。首次生成免費由呼叫端 mapState._sanctBossSpawned 旗標把關(sanctuaryEnter 進場時重置為 false·此旗標隨 mapState 入存檔→save/load 不可刷)。
-function sanctBossRespawnCharge() {
+function sanctBossRespawnCharge() {var __pi=__P.e(349);try{
     let cost = SANCT_RESPAWN_COST[mapState.current];
     if(!cost) return true;
     let d0 = DB.items[cost];
@@ -1118,20 +1118,20 @@ function sanctBossRespawnCharge() {
     logSys(`<span class="text-cyan-300">你獻祭了 1 個 ${d0 ? d0.n : cost}，${bossName} 再度降臨……</span>`);
     try { renderTabs(true); saveGame(); } catch(e){}
     return true;
-}
+}finally{__P.x(__pi)}}
 const BOSS_BIG_MAPS = ['antaras_lair', 'fafurion_lair', 'valakas_lair'];   // 👑 方案B放大版面只套用這3個龍窟(不含底比斯祭壇等其餘純BOSS房)
 
 // 🆕 後排雙格：一般狩獵、攻城、時空裂痕與四個軍王之室追加兩格「後排」→場上最多同時 5 隻。
 //    單體純BOSS房與雙BOSS祭壇維持三格；攻城建築出現時也不會壓縮為三格。
-function backSlotsActive() {
+function backSlotsActive() {var __pi=__P.e(350);try{
     let kingRoom = KING_ROOMS[mapState.current];
     return mapState.current === 'rift_battle'
         || !!(kingRoom && !kingRoom.dual)
         || !PURE_BOSS_MAPS.includes(mapState.current);
-}
+}finally{__P.x(__pi)}}
 
 // 血盟敵人：等級與能力隨玩家等級縮放，於生成當下依各自的 scale 參數計算
-function applySiegeEnemyScaling(mob) {
+function applySiegeEnemyScaling(mob) {var __pi=__P.e(351);try{
     let L = Math.max(1, player.lv);
     let s = mob.siege || {};
     if (s.fixed) {                                  // 攻城塔/城門：HP 固定值或依玩家等級（hpPerLv），其餘屬性不成長
@@ -1156,7 +1156,7 @@ function applySiegeEnemyScaling(mob) {
     mob.regenHp = (L >= 50) ? 60 : 40;
     mob.regenEvery = 20;
     if (s.er) mob.er = s.er;
-}
+}finally{__P.x(__pi)}}
 
 
 // 😤 v3.5.59 白目玩家：叫賣NPC 頭像→白目怪 id；等級=玩家+5(上限100)·常駐回血 40/60 每2秒(王族 regenFix 60)·經驗/金幣 0
@@ -1164,10 +1164,10 @@ const TROLL_CLASS_BY_AVATAR = { "王子": "troll_royal", "公主": "troll_royal"
 // 😤 v3.6.20 第二能力模板：決定玩家 NPC 能力時 70% 抽原模板、30% 抽第二模板（troll2_*·js/00）。三個生成點（攻城/PVP野遇/記仇）統一走 trollPickClassMob。
 const TROLL_TEMPLATE2_CHANCE = 0.3;
 const TROLL_CLASS_TEMPLATE2 = { troll_royal: "troll2_royal", troll_knight: "troll2_knight", troll_elf: "troll2_elf", troll_mage: "troll2_mage", troll_dark: "troll2_dark", troll_dragon: "troll2_dragon", troll_illusion: "troll2_illusion", troll_warrior: "troll2_warrior" };
-function trollPickClassMob(avatar) {
+function trollPickClassMob(avatar) {var __pi=__P.e(352);try{
     let base = TROLL_CLASS_BY_AVATAR[avatar] || "troll_warrior";
     return (Math.random() < TROLL_TEMPLATE2_CHANCE && TROLL_CLASS_TEMPLATE2[base] && DB.mobs[TROLL_CLASS_TEMPLATE2[base]]) ? TROLL_CLASS_TEMPLATE2[base] : base;
-}
+}finally{__P.x(__pi)}}
 const PVP_ALIGN_MIN = -32767;
 const PVP_ALIGN_MAX = 32767;
 const PVP_ALIGN_EVIL = -1000;
@@ -1194,11 +1194,11 @@ const PVP_NAME_WRAPPERS = [
     ['霸氣a', 'a霸氣'], ['最愛a', 'a最愛'], ['闇夜a', 'a闇夜'], ['神之', '之神'],
     ['惡魔a', 'a惡魔'], ['天使a', 'a天使'], ['戀愛a', 'a戀愛']
 ];
-function pvpClampAlignment(v) {
+function pvpClampAlignment(v) {var __pi=__P.e(353);try{
     v = Math.round(Number(v) || 0);
     return Math.max(PVP_ALIGN_MIN, Math.min(PVP_ALIGN_MAX, v));
-}
-function _pvpNormalizeKillWhisperRecord(raw) {
+}finally{__P.x(__pi)}}
+function _pvpNormalizeKillWhisperRecord(raw) {var __pi=__P.e(354);try{
     if (!raw || !raw.n) return null;
     let whisperSeq = Math.max(0, Math.floor(Number(raw.whisperSeq) || 0));
     let revengeCount = Math.max(0, Math.min(PVP_KILL_WHISPER_REVENGE_MAX, Math.floor(Number(raw.revengeCount) || 0)));
@@ -1216,26 +1216,26 @@ function _pvpNormalizeKillWhisperRecord(raw) {
         repliedSeq: Math.max(0, Math.min(whisperSeq, Math.floor(Number(raw.repliedSeq) || 0))),
         updatedAt: Math.max(0, Math.floor(Number(raw.updatedAt) || 0))
     };
-}
+}finally{__P.x(__pi)}}
 // 🔒 同名 NPC 的性向值在世界頻道、追殺、復仇與有效密語期間共用同一份鎖。
 //   進入戰鬥不解鎖；只有相關追蹤全部結束後才允許釋放。NPC 擊殺非邪惡玩家而轉紅時，
 //   會透過 pvpSetNpcAlignment 同步所有紀錄，不屬於隨機重抽。
 const PVP_ALIGN_LOCK_MAX = 200;   // 世界頻道會不斷產生新名字 → 上限保護；淘汰最舊且未凍結者
-function pvpAlignLockAll() {
+function pvpAlignLockAll() {var __pi=__P.e(355);try{
     if (!player.pvpAlignLock || typeof player.pvpAlignLock !== 'object' || Array.isArray(player.pvpAlignLock)) player.pvpAlignLock = {};
     return player.pvpAlignLock;
-}
+}finally{__P.x(__pi)}}
 // 宣戰凍結：鎖上記的血盟目前「與玩家」交戰中。
 // ⚠️ 必須走 npcClanWarIds（有 2 秒快取）而非 npcClanGetById——後者每次都 _clanReadState() 重讀＋解壓 localStorage，
 //    淘汰迴圈逐筆呼叫會變成 O(n²) 次儲存讀取，實測 230 筆就把分頁卡死。
-function pvpAlignLockFrozen(rec) {
+function pvpAlignLockFrozen(rec) {var __pi=__P.e(356);try{
     if (!rec || !rec.c) return false;
     try {
         if (typeof npcClanWarIds !== 'function') return false;
         return npcClanWarIds(player).indexOf(rec.c) >= 0;
     } catch (e) { return false; }
-}
-function pvpAlignmentInUse(name) {
+}finally{__P.x(__pi)}}
+function pvpAlignmentInUse(name) {var __pi=__P.e(357);try{
     if (!player || !player.cls || !name) return false;
     let key = String(name).slice(0, 24);
     let same = rec => rec && String(rec.n || '').slice(0, 24) === key;
@@ -1246,8 +1246,8 @@ function pvpAlignmentInUse(name) {
     return Array.isArray(player.pvpKillWhispers) && player.pvpKillWhispers.some(rec =>
         same(rec) && (!!rec.awaitingRevenge || Math.max(0, Number(rec.expiresAt) || 0) > now)
     );
-}
-function pvpLockAlignment(name, align, clanId) {
+}finally{__P.x(__pi)}}
+function pvpLockAlignment(name, align, clanId) {var __pi=__P.e(358);try{
     if (!player || !player.cls || !name) return pvpClampAlignment(align);
     let all = pvpAlignLockAll(), key = String(name).slice(0, 24);
     if (all[key]) {
@@ -1264,8 +1264,8 @@ function pvpLockAlignment(name, align, clanId) {
     }
     all[key] = { v: pvpClampAlignment(align), t: Date.now(), c: clanId ? String(clanId).slice(0, 64) : null };
     return all[key].v;
-}
-function pvpSetNpcAlignment(name, align, clanId) {
+}finally{__P.x(__pi)}}
+function pvpSetNpcAlignment(name, align, clanId) {var __pi=__P.e(362);try{
     if (!player || !player.cls || !name) return pvpClampAlignment(align);
     let key = String(name).slice(0, 24);
     let value = pvpClampAlignment(align);
@@ -1273,51 +1273,51 @@ function pvpSetNpcAlignment(name, align, clanId) {
     let old = all[key];
     let resolvedClanId = clanId ? String(clanId).slice(0, 64) : (old && old.c ? old.c : null);
     all[key] = { v:value, t:Date.now(), c:resolvedClanId };
-    let sync = rec => {
+    let sync = rec => {var __pi=__P.e(359);try{
         if (!rec || String(rec.n || '').slice(0, 24) !== key) return;
         rec.alignmentValue = value;
         if (resolvedClanId && !rec.clanId) rec.clanId = resolvedClanId;
-    };
+    }finally{__P.x(__pi)}};
     if (Array.isArray(player.trollPlayers)) player.trollPlayers.forEach(sync);
     if (Array.isArray(player.pvpRevengeList)) player.pvpRevengeList.forEach(sync);
     if (Array.isArray(player.socialNpcContacts)) player.socialNpcContacts.forEach(sync);
     if (Array.isArray(player.pvpKillWhispers)) player.pvpKillWhispers.forEach(sync);
     try {
         if (typeof mapState !== 'undefined' && mapState && Array.isArray(mapState.mobs)) {
-            mapState.mobs.forEach(mob => {
+            mapState.mobs.forEach(mob => {var __pi=__P.e(360);try{
                 if (mob && mob.trollPlayer && String(mob.n || '').slice(0, 24) === key) mob._pvpAlignment = value;
-            });
+            }finally{__P.x(__pi)}});
         }
     } catch (e) {}
     try {
         if (typeof _wcNpcs !== 'undefined' && _wcNpcs) {
-            Object.keys(_wcNpcs).forEach(id => {
+            Object.keys(_wcNpcs).forEach(id => {var __pi=__P.e(361);try{
                 let npc = _wcNpcs[id];
                 if (npc && String(npc.name || '').slice(0, 24) === key) npc.alignmentValue = value;
-            });
+            }finally{__P.x(__pi)}});
         }
     } catch (e) {}
     try { if (typeof npcClanUpdateMemberAlignment === 'function') npcClanUpdateMemberAlignment(key, value, player); } catch (e) {}
     try { if (typeof pandoraUpdateWandererAlignment === 'function') pandoraUpdateWandererAlignment(key, value); } catch (e) {}
     return value;
-}
-function pvpLockedAlignment(name, fallback) {
+}finally{__P.x(__pi)}}
+function pvpLockedAlignment(name, fallback) {var __pi=__P.e(363);try{
     if (!player || !player.cls || !name) return pvpClampAlignment(fallback);
     let rec = pvpAlignLockAll()[String(name).slice(0, 24)];
     return rec ? pvpClampAlignment(rec.v) : pvpClampAlignment(fallback);
-}
-function pvpIsAlignLocked(name) {
+}finally{__P.x(__pi)}}
+function pvpIsAlignLocked(name) {var __pi=__P.e(364);try{
     if (!player || !player.cls || !name) return false;
     return !!pvpAlignLockAll()[String(name).slice(0, 24)];
-}
-function pvpReleaseAlignLock(name) {
+}finally{__P.x(__pi)}}
+function pvpReleaseAlignLock(name) {var __pi=__P.e(365);try{
     if (!player || !player.cls || !name) return false;
     let all = pvpAlignLockAll(), key = String(name).slice(0, 24), rec = all[key];
     if (!rec || pvpAlignLockFrozen(rec) || pvpAlignmentInUse(key)) return false;
     delete all[key];
     return true;
-}
-function pvpEnsureState() {
+}finally{__P.x(__pi)}}
+function pvpEnsureState() {var __pi=__P.e(372);try{
     if (!player || !player.cls) return;
     player.alignmentValue = pvpClampAlignment(player.alignmentValue);
     {   // 🔒 v3.6.81 性向值鎖正規化（舊存檔無此欄位／型別異常一律重建）
@@ -1342,14 +1342,14 @@ function pvpEnsureState() {
         deaths: Math.max(1, Number(r.deaths) || 1),
         t: Number(r.t) || Date.now()
     }));
-    player.pvpRevengeList.forEach(rec => {
+    player.pvpRevengeList.forEach(rec => {var __pi=__P.e(366);try{
         rec.alignmentValue = pvpLockAlignment(rec.n, rec.alignmentValue, rec.clanId);
-    });
-    if (Array.isArray(player.trollPlayers)) player.trollPlayers.forEach(rec => {
+    }finally{__P.x(__pi)}});
+    if (Array.isArray(player.trollPlayers)) player.trollPlayers.forEach(rec => {var __pi=__P.e(367);try{
         if (rec && rec.n) rec.alignmentValue = pvpLockAlignment(rec.n, rec.alignmentValue, rec.clanId);
-    });
+    }finally{__P.x(__pi)}});
     let socialByName = Object.create(null);
-    (Array.isArray(player.socialNpcContacts) ? player.socialNpcContacts : []).forEach(raw => {
+    (Array.isArray(player.socialNpcContacts) ? player.socialNpcContacts : []).forEach(raw => {var __pi=__P.e(368);try{
         if (!raw || !raw.n) return;
         let name = String(raw.n).trim().slice(0, 24);
         if (!name) return;
@@ -1376,101 +1376,101 @@ function pvpEnsureState() {
             lastChatAt:Math.max(0, Math.floor(Number(raw.lastChatAt) || 0))
         };
         if (!socialByName[name] || rec.lastChatAt >= socialByName[name].lastChatAt) socialByName[name] = rec;
-    });
+    }finally{__P.x(__pi)}});
     player.socialNpcContacts = Object.keys(socialByName)
         .map(name => socialByName[name])
         .sort((a, b) => b.lastChatAt - a.lastChatAt)
         .slice(0, 20);
-    player.socialNpcContacts.forEach(rec => {
+    player.socialNpcContacts.forEach(rec => {var __pi=__P.e(369);try{
         rec.alignmentValue = pvpLockAlignment(rec.n, rec.alignmentValue, rec.clanId);
-    });
+    }finally{__P.x(__pi)}});
     let whisperByName = Object.create(null);
-    (Array.isArray(player.pvpKillWhispers) ? player.pvpKillWhispers : []).forEach(raw => {
+    (Array.isArray(player.pvpKillWhispers) ? player.pvpKillWhispers : []).forEach(raw => {var __pi=__P.e(370);try{
         let rec = _pvpNormalizeKillWhisperRecord(raw);
         if (!rec) return;
         if (!whisperByName[rec.n] || rec.updatedAt >= whisperByName[rec.n].updatedAt) whisperByName[rec.n] = rec;
-    });
+    }finally{__P.x(__pi)}});
     player.pvpKillWhispers = Object.keys(whisperByName)
         .map(n => whisperByName[n])
         .sort((a, b) => b.updatedAt - a.updatedAt)
         .slice(0, PVP_KILL_WHISPER_RECORD_MAX);
-    player.pvpKillWhispers.forEach(rec => {
+    player.pvpKillWhispers.forEach(rec => {var __pi=__P.e(371);try{
         rec.alignmentValue = pvpLockAlignment(rec.n, rec.alignmentValue, rec.clanId);
-    });
-}
-function pvpAlignmentKind(v) {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function pvpAlignmentKind(v) {var __pi=__P.e(373);try{
     v = pvpClampAlignment(v);
     if (v >= PVP_ALIGN_JUSTICE) return 'justice';
     if (v <= PVP_ALIGN_EVIL) return 'evil';
     return 'neutral';
-}
-function pvpAlignmentLabel(v) {
+}finally{__P.x(__pi)}}
+function pvpAlignmentLabel(v) {var __pi=__P.e(374);try{
     let k = pvpAlignmentKind(v);
     return k === 'justice' ? '正義' : (k === 'evil' ? '邪惡' : '中立');
-}
-function _pvpMix(a, b, t) {
+}finally{__P.x(__pi)}}
+function _pvpMix(a, b, t) {var __pi=__P.e(375);try{
     let ah = parseInt(a.slice(1), 16), bh = parseInt(b.slice(1), 16);
     let ar = (ah >> 16) & 255, ag = (ah >> 8) & 255, ab = ah & 255;
     let br = (bh >> 16) & 255, bg = (bh >> 8) & 255, bb = bh & 255;
     let rr = Math.round(ar + (br - ar) * t), rg = Math.round(ag + (bg - ag) * t), rb = Math.round(ab + (bb - ab) * t);
     return '#' + [rr, rg, rb].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-function pvpAlignmentColor(v) {
+}finally{__P.x(__pi)}}
+function pvpAlignmentColor(v) {var __pi=__P.e(376);try{
     v = pvpClampAlignment(v);
     if (v >= PVP_ALIGN_JUSTICE) return _pvpMix('#ffffff', '#3b82f6', (v - PVP_ALIGN_JUSTICE) / (PVP_ALIGN_MAX - PVP_ALIGN_JUSTICE));
     if (v <= PVP_ALIGN_EVIL) return _pvpMix('#ffffff', '#ff4d4d', (Math.abs(v) - Math.abs(PVP_ALIGN_EVIL)) / (PVP_ALIGN_MAX - Math.abs(PVP_ALIGN_EVIL)));
     return '#ffffff';
-}
-function pvpNameStyleByValue(v) {
+}finally{__P.x(__pi)}}
+function pvpNameStyleByValue(v) {var __pi=__P.e(377);try{
     let c = pvpAlignmentColor(v);
     return `color:${c}!important;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 0 5px ${c}!important;`;
-}
-function pvpNameStyle(m) {
+}finally{__P.x(__pi)}}
+function pvpNameStyle(m) {var __pi=__P.e(378);try{
     if (!m || !m.trollPlayer) return '';
     return ` style="${pvpNameStyleByValue(m._pvpAlignment || 0)}"`;
-}
-function pvpNameHtml(name, align, cls) {
+}finally{__P.x(__pi)}}
+function pvpNameHtml(name, align, cls) {var __pi=__P.e(379);try{
     return `<span class="${cls || 'font-bold'}" style="${pvpNameStyleByValue(align)}">${_trollEncounterEsc(name)}</span>`;
-}
-function pvpEvilBonus(max) {
+}finally{__P.x(__pi)}}
+function pvpEvilBonus(max) {var __pi=__P.e(380);try{
     if (!player) return 0;
     return Math.floor((max || 0) * Math.max(0, -pvpClampAlignment(player.alignmentValue)) / Math.abs(PVP_ALIGN_MIN));
-}
+}finally{__P.x(__pi)}}
 // 💙 v3.5.75 正義性向法術：主玩家是否為正義（性向值 ≥ 1000）——究極光裂術施放門檻用
-function pvpIsJustice() {
+function pvpIsJustice() {var __pi=__P.e(381);try{
     if (typeof player === 'undefined' || !player) return false;
     return pvpClampAlignment(player.alignmentValue) >= PVP_ALIGN_JUSTICE;
-}
+}finally{__P.x(__pi)}}
 // 💙 v3.5.75 正義治癒加成倍率：正義門檻(1000)起隨性向值線性提升最終恢復量·滿正義(32767)＝+20%·中立/邪惡＝1（無提升）。
 //   適用＝justiceHeal 旗標技能（初/中/高級治癒術·體力回復術·全部治癒術·生命的祝福·治癒魔法頭盔兩式）·rollHealingSpell 接線。
 //   💙 v3.5.76 傭兵亦適用：判定「施法者自己」的性向值——主玩家=player.alignmentValue·傭兵=招募時記錄的來源存檔性向值(ally.alignmentValue·buildAlly 快照+載入掃描同步)。
-function pvpJusticeHealMultValue(a) {
+function pvpJusticeHealMultValue(a) {var __pi=__P.e(382);try{
     a = pvpClampAlignment(a);
     if (a < PVP_ALIGN_JUSTICE) return 1;
     return 1 + 0.2 * (a - PVP_ALIGN_JUSTICE) / (PVP_ALIGN_MAX - PVP_ALIGN_JUSTICE);
-}
-function pvpJusticeHealMult() {
+}finally{__P.x(__pi)}}
+function pvpJusticeHealMult() {var __pi=__P.e(383);try{
     if (typeof player === 'undefined' || !player || !player.cls) return 1;
     return pvpJusticeHealMultValue(player.alignmentValue);
-}
-function pvpChangeAlignment(delta) {
+}finally{__P.x(__pi)}}
+function pvpChangeAlignment(delta) {var __pi=__P.e(384);try{
     pvpEnsureState();
     if (!player || !player.cls || !delta) return 0;
     let before = pvpClampAlignment(player.alignmentValue);
     player.alignmentValue = pvpClampAlignment(before + delta);
     if (typeof alliesChangeAlignment === 'function') alliesChangeAlignment(delta);
     return player.alignmentValue - before;
-}
-function _pvpNameRand(rand) {
+}finally{__P.x(__pi)}}
+function _pvpNameRand(rand) {var __pi=__P.e(385);try{
     let n = (typeof rand === 'function') ? Number(rand()) : Math.random();
     if (!Number.isFinite(n)) n = Math.random();
     return Math.max(0, Math.min(0.999999999, n));
-}
-function _pvpNamePick(list, rand) {
+}finally{__P.x(__pi)}}
+function _pvpNamePick(list, rand) {var __pi=__P.e(386);try{
     if (!list || !list.length) return '';
     return list[Math.floor(_pvpNameRand(rand) * list.length)];
-}
-function pvpRandomNameWith(rand) {
+}finally{__P.x(__pi)}}
+function pvpRandomNameWith(rand) {var __pi=__P.e(387);try{
     rand = (typeof rand === 'function') ? rand : Math.random;
     let name;
     if (_pvpNameRand(rand) < 0.45) {
@@ -1490,27 +1490,27 @@ function pvpRandomNameWith(rand) {
         name = wrapper[0] + name + wrapper[1];
     }
     return name;
-}
-function pvpRandomName() {
+}finally{__P.x(__pi)}}
+function pvpRandomName() {var __pi=__P.e(388);try{
     return pvpRandomNameWith(Math.random);
-}
-function pvpRandomAlignment() {
+}finally{__P.x(__pi)}}
+function pvpRandomAlignment() {var __pi=__P.e(389);try{
     return pvpClampAlignment(Math.floor(PVP_ALIGN_MIN + Math.random() * (PVP_ALIGN_MAX - PVP_ALIGN_MIN + 1)));
-}
-function pvpRandomLevelOffset() {
+}finally{__P.x(__pi)}}
+function pvpRandomLevelOffset() {var __pi=__P.e(390);try{
     return Math.floor(Math.random() * 21) - 10;
-}
-function pvpClampLevelOffset(offset) {
+}finally{__P.x(__pi)}}
+function pvpClampLevelOffset(offset) {var __pi=__P.e(391);try{
     return Math.max(-10, Math.min(10, Math.round(offset)));
-}
-function pvpResolveLevelOffset(entry) {
+}finally{__P.x(__pi)}}
+function pvpResolveLevelOffset(entry) {var __pi=__P.e(392);try{
     let offset = Number(entry && entry.levelOffset);
     if (!Number.isFinite(offset)) offset = pvpRandomLevelOffset();
     offset = pvpClampLevelOffset(offset);
     if (entry) entry.levelOffset = offset;
     return offset;
-}
-function pvpCreateRandomOpponent(onFieldNames, clanOptions) {
+}finally{__P.x(__pi)}}
+function pvpCreateRandomOpponent(onFieldNames, clanOptions) {var __pi=__P.e(393);try{
     let tries = 0, n = '';
     do { n = pvpRandomName(); tries++; } while (onFieldNames && onFieldNames.includes(n) && tries < 8);
     let entry = {
@@ -1528,8 +1528,8 @@ function pvpCreateRandomOpponent(onFieldNames, clanOptions) {
         entry.alignmentValue = pvpLockAlignment(entry.n, entry.alignmentValue, entry.clanId);
     }
     return entry;
-}
-function pvpMarkForChase(entry) {
+}finally{__P.x(__pi)}}
+function pvpMarkForChase(entry) {var __pi=__P.e(394);try{
     if (!entry || !entry.n) return;
     pvpEnsureState();
     if (!Array.isArray(player.trollPlayers)) player.trollPlayers = [];
@@ -1552,16 +1552,16 @@ function pvpMarkForChase(entry) {
     };
     player.trollPlayers = player.trollPlayers.filter(t => t && t.n !== rec.n);
     player.trollPlayers.push(rec);
-}
-function pvpOpponentLevel(siegeConfigured, siegeLevel, playerLevel, levelOffset, revengeCount, revengeMax, clanAtWar, groupBattle) {
+}finally{__P.x(__pi)}}
+function pvpOpponentLevel(siegeConfigured, siegeLevel, playerLevel, levelOffset, revengeCount, revengeMax, clanAtWar, groupBattle) {var __pi=__P.e(395);try{
     let normalizedPlayerLevel = Math.max(1, Math.round(Number(playerLevel) || 1));
     let normalizedRevengeCount = Math.max(0, Math.min(revengeMax, Math.floor(Number(revengeCount) || 0)));
     let baseLevel = siegeConfigured
         ? siegeLevel
         : normalizedPlayerLevel + levelOffset + normalizedRevengeCount * 3;
     return Math.max(1, baseLevel + (clanAtWar ? 5 : 0) + (groupBattle ? 3 : 0));
-}
-function pvpTrollLevelOverride(entry) {
+}finally{__P.x(__pi)}}
+function pvpTrollLevelOverride(entry) {var __pi=__P.e(396);try{
     let siegeLevel = Number(entry && entry.siegeLevel);
     let siegeConfigured = Number.isFinite(siegeLevel);
     let levelOffset = siegeConfigured ? 0 : pvpResolveLevelOffset(entry);
@@ -1575,8 +1575,8 @@ function pvpTrollLevelOverride(entry) {
         !!(entry && entry.clanAtWar),
         !!(entry && entry._npcClanBattle)
     );
-}
-function pvpRegisterKillWhisper(mob) {
+}finally{__P.x(__pi)}}
+function pvpRegisterKillWhisper(mob) {var __pi=__P.e(397);try{
     if (!mob || !mob.trollPlayer || mob._siegePlayer || !mob.n || !player || !player.cls) return;
     pvpEnsureState();
     let now = Date.now();
@@ -1613,8 +1613,8 @@ function pvpRegisterKillWhisper(mob) {
         rec.nextCheckAt = now + PVP_KILL_WHISPER_INTERVAL_MS;
     }
     player.pvpKillWhispers = [rec].concat(list.filter(entry => entry && entry.n !== rec.n)).slice(0, PVP_KILL_WHISPER_RECORD_MAX);
-}
-function pvpAddRevengeFromMob(mob) {
+}finally{__P.x(__pi)}}
+function pvpAddRevengeFromMob(mob) {var __pi=__P.e(398);try{
     if (!mob || !mob.trollPlayer || !mob.n) return;
     pvpEnsureState();
     let clanId = mob._npcClanId || null;
@@ -1646,14 +1646,14 @@ function pvpAddRevengeFromMob(mob) {
         });
     }
     player.pvpRevengeList = list.slice(0, PVP_REVENGE_MAX);
-}
-function pvpOnPlayerDeath(killers) {
+}finally{__P.x(__pi)}}
+function pvpOnPlayerDeath(killers) {var __pi=__P.e(399);try{
     if (!Array.isArray(killers) || !killers.length) return;
     if (typeof npcClanOnPlayerKilledBy === 'function') npcClanOnPlayerKilledBy(killers);
     killers.forEach(m => pvpAddRevengeFromMob(m));
     try { if (typeof renderPvpTab === 'function') renderPvpTab(); } catch (e) {}
-}
-function pvpOnKillMob(mob) {
+}finally{__P.x(__pi)}}
+function pvpOnKillMob(mob) {var __pi=__P.e(400);try{
     if (!mob || !player || !player.cls) return;
     pvpEnsureState();
     if (mob.trollPlayer && mob._wcMassTauntBattle && typeof wcMassTauntGroupBattleOnKill === 'function') wcMassTauntGroupBattleOnKill(mob);
@@ -1674,7 +1674,7 @@ function pvpOnKillMob(mob) {
     }
     pvpChangeAlignment(1);
     if (typeof npcClanMaybeStartGroupBattle === 'function') npcClanMaybeStartGroupBattle(mob);
-}
+}finally{__P.x(__pi)}}
 const TROLL_ENCOUNTER_PLAYER_TAUNTS = [
     '剛剛不是很會喊？出來講啊', '別躲安全區，現在換我找你', '你不是要 PK？我到門口了', '座標不用報，我自己來了', '剛剛嘴很快，手有跟上嗎', '少裝路過，看到你了',
     '你的廣播比掉寶還煩', '不是很嗆？紅水帶夠沒', '你先別飛，打完再說', '來，讓我看看你幾等', '剛剛那句再講一次', '安全區外還這麼大聲嗎',
@@ -1758,23 +1758,23 @@ const PVP_KILL_WHISPER_DISMISS_REPLIES = [
 let _pvpKillWhisperMenu = null;
 let _pvpKillWhisperMenuHandler = null;
 let _pvpKillWhisperChoiceState = null;
-function _trollEncounterPick(list) {
+function _trollEncounterPick(list) {var __pi=__P.e(401);try{
     return list[Math.floor(Math.random() * list.length)] || '';
-}
-function _trollEncounterEsc(s) {
+}finally{__P.x(__pi)}}
+function _trollEncounterEsc(s) {var __pi=__P.e(402);try{
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
-}
-function logTrollEncounterTrashTalk(entry) {
+}finally{__P.x(__pi)}}
+function logTrollEncounterTrashTalk(entry) {var __pi=__P.e(403);try{
     let name = entry && entry.n ? entry.n : entry;
     if (typeof logWorld !== 'function' || !name) return;
     let align = entry && entry.alignmentValue != null ? pvpClampAlignment(entry.alignmentValue) : 0;
     let nameHtml = pvpNameHtml(name, align, 'font-bold');
     logWorld(`<span class="wander-chat-out"><span class="wander-chat-arrow">-&gt;</span> <span class="wander-chat-target">[${nameHtml}]</span> ${_trollEncounterEsc(_trollEncounterPick(TROLL_ENCOUNTER_PLAYER_TAUNTS))}</span>`);
     logWorld(`<span class="wander-chat-in"><span class="wander-chat-speaker">[${nameHtml}]</span> ${_trollEncounterEsc(_trollEncounterPick(TROLL_ENCOUNTER_NPC_TAUNTS))}</span>`);
-}
-function logPvpRevengeTrashTalk(entry) {
+}finally{__P.x(__pi)}}
+function logPvpRevengeTrashTalk(entry) {var __pi=__P.e(404);try{
     if (typeof logWorld !== 'function') return;
     let name = entry && entry.n ? entry.n : entry;
     if (!name) return;
@@ -1782,26 +1782,26 @@ function logPvpRevengeTrashTalk(entry) {
     let nameHtml = pvpNameHtml(name, align, 'font-bold');
     logWorld(`<span class="wander-chat-out"><span class="wander-chat-arrow">-&gt;</span> <span class="wander-chat-target">[${nameHtml}]</span> ${_trollEncounterEsc(_trollEncounterPick(PVP_KILL_WHISPER_PLAYER_REPLIES))}</span>`);
     logWorld(`<span class="wander-chat-in"><span class="wander-chat-speaker">[${nameHtml}]</span> ${_trollEncounterEsc(_trollEncounterPick(PVP_KILL_WHISPER_REVENGE_REPLIES))}</span>`);
-}
-function _pvpKillWhisperRecord(name) {
+}finally{__P.x(__pi)}}
+function _pvpKillWhisperRecord(name) {var __pi=__P.e(405);try{
     pvpEnsureState();
     return (player.pvpKillWhispers || []).find(rec => rec && rec.n === name) || null;
-}
-function _pvpKillWhisperArg(name) {
+}finally{__P.x(__pi)}}
+function _pvpKillWhisperArg(name) {var __pi=__P.e(406);try{
     return encodeURIComponent(String(name || '')).replace(/'/g, '%27');
-}
-function _pvpKillWhisperTestBuild() {
+}finally{__P.x(__pi)}}
+function _pvpKillWhisperTestBuild() {var __pi=__P.e(407);try{
     return !!(typeof window !== 'undefined' && window.__FB5_TEST_BUILD);
-}
-function _pvpKillWhisperPickThree() {
+}finally{__P.x(__pi)}}
+function _pvpKillWhisperPickThree() {var __pi=__P.e(408);try{
     let pool = PVP_KILL_WHISPER_PLAYER_REPLIES.slice();
     for (let i = pool.length - 1; i > 0; i--) {
         let j = Math.floor(Math.random() * (i + 1));
         let tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     return pool.slice(0, 3);
-}
-function _pvpKillWhisperLog(rec) {
+}finally{__P.x(__pi)}}
+function _pvpKillWhisperLog(rec) {var __pi=__P.e(409);try{
     if (!rec || typeof logWorld !== 'function') return;
     let arg = _pvpKillWhisperArg(rec.n);
     let name = pvpNameHtml(rec.n, rec.alignmentValue, 'font-bold');
@@ -1811,8 +1811,8 @@ function _pvpKillWhisperLog(rec) {
         `onclick="openPvpKillWhisperMenu(decodeURIComponent('${arg}'),${rec.whisperSeq},event)">[${name}]</button> ` +
         `${_trollEncounterEsc(line)}</span>`
     );
-}
-function pvpPostKillWhisperTick() {
+}finally{__P.x(__pi)}}
+function pvpPostKillWhisperTick() {var __pi=__P.e(411);try{
     if (!player || !player.cls) return;
     pvpEnsureState();
     let now = Date.now();
@@ -1820,7 +1820,7 @@ function pvpPostKillWhisperTick() {
     let list = player.pvpKillWhispers || [];
     let kept = [];
     let expiredNames = [];
-    list.forEach(rec => {
+    list.forEach(rec => {var __pi=__P.e(410);try{
         if (!rec) { changed = true; return; }
         if (!rec.awaitingRevenge && rec.expiresAt && now >= rec.expiresAt) {
             expiredNames.push(rec.n);
@@ -1842,7 +1842,7 @@ function pvpPostKillWhisperTick() {
             rec.whisperSeq += 1;
             _pvpKillWhisperLog(rec);
         }
-    });
+    }finally{__P.x(__pi)}});
     if (kept.length !== list.length) {
         player.pvpKillWhispers = kept;
         expiredNames.forEach(name => pvpReleaseAlignLock(name));
@@ -1850,8 +1850,8 @@ function pvpPostKillWhisperTick() {
     if (changed) {
         try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
     }
-}
-function _closePvpKillWhisperMenu() {
+}finally{__P.x(__pi)}}
+function _closePvpKillWhisperMenu() {var __pi=__P.e(412);try{
     if (_pvpKillWhisperMenu && _pvpKillWhisperMenu.parentNode) _pvpKillWhisperMenu.parentNode.removeChild(_pvpKillWhisperMenu);
     _pvpKillWhisperMenu = null;
     _pvpKillWhisperChoiceState = null;
@@ -1859,8 +1859,8 @@ function _closePvpKillWhisperMenu() {
         try { document.removeEventListener('click', _pvpKillWhisperMenuHandler); } catch (e) {}
         _pvpKillWhisperMenuHandler = null;
     }
-}
-function _mountPvpKillWhisperMenu(menu, ev) {
+}finally{__P.x(__pi)}}
+function _mountPvpKillWhisperMenu(menu, ev) {var __pi=__P.e(415);try{
     document.body.appendChild(menu);
     let x = ev && Number.isFinite(ev.clientX) ? ev.clientX : Math.round(window.innerWidth / 2);
     let y = ev && Number.isFinite(ev.clientY) ? ev.clientY : Math.round(window.innerHeight / 2);
@@ -1868,15 +1868,15 @@ function _mountPvpKillWhisperMenu(menu, ev) {
     menu.style.left = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8)) + 'px';
     menu.style.top = Math.max(8, Math.min(y + 8, window.innerHeight - rect.height - 8)) + 'px';
     _pvpKillWhisperMenu = menu;
-    setTimeout(() => {
+    setTimeout(() => {var __pi=__P.e(414);try{
         if (_pvpKillWhisperMenu !== menu) return;
-        _pvpKillWhisperMenuHandler = e => {
+        _pvpKillWhisperMenuHandler = e => {var __pi=__P.e(413);try{
             if (!_pvpKillWhisperMenu || !_pvpKillWhisperMenu.contains(e.target)) _closePvpKillWhisperMenu();
-        };
+        }finally{__P.x(__pi)}};
         document.addEventListener('click', _pvpKillWhisperMenuHandler);
-    }, 0);
-}
-function openPvpKillWhisperMenu(name, whisperSeq, ev) {
+    }finally{__P.x(__pi)}}, 0);
+}finally{__P.x(__pi)}}
+function openPvpKillWhisperMenu(name, whisperSeq, ev) {var __pi=__P.e(416);try{
     if (ev) {
         ev.preventDefault();
         ev.stopPropagation();
@@ -1902,8 +1902,8 @@ function openPvpKillWhisperMenu(name, whisperSeq, ev) {
             `<button type="button" onclick="pvpReplyToKillWhisper(decodeURIComponent('${arg}'),${whisperSeq},${index})">${_trollEncounterEsc(line)}</button>`
         ).join('');
     _mountPvpKillWhisperMenu(menu, ev);
-}
-function pvpReplyToKillWhisper(name, whisperSeq, choiceIndex) {
+}finally{__P.x(__pi)}}
+function pvpReplyToKillWhisper(name, whisperSeq, choiceIndex) {var __pi=__P.e(417);try{
     let active = _pvpKillWhisperChoiceState;
     let line = active && active.name === name && active.whisperSeq === whisperSeq && Date.now() - active.createdAt < 5 * 60 * 1000
         ? active.choices[Math.max(0, Math.floor(Number(choiceIndex) || 0))]
@@ -1938,24 +1938,24 @@ function pvpReplyToKillWhisper(name, whisperSeq, choiceIndex) {
         logWorld(`<span class="wander-chat-in"><span class="wander-chat-speaker">[${nameHtml}]</span> ${_trollEncounterEsc(_trollEncounterPick(PVP_KILL_WHISPER_DISMISS_REPLIES))}</span>`);
     }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
-}
+}finally{__P.x(__pi)}}
 // 🎲 v3.6.22 玩家NPC普攻傷害＝「同等級怪物」傷害骰模型（用戶拍板·v3.6.23 起兩個模板 troll_*/troll2_* 全數適用）：移植 tools/mob-designer.js designMob 的非頭目路徑——
 //   單一真相在工具（改曲線先改工具再同步這裡）；等級動態（玩家±10）→ 只能生成時計算。
 //   只取 dmg/db：命中維持模板規則（hitBase + L/2·規格另有王族+5 等命中設定）；王族/戰士的常駐「額外傷害」(dbPlus) 疊在曲線 db 之上。
 //   工具的「單擊帽壓 DPS→拉高命中補償」只動 hit 不動骰，此處不取 hit 故不移植該迴圈。
 const _TROLL_CURVE_AC_PTS = [[1, -4], [20, -13], [40, -42], [60, -68], [65, -83], [75, -95], [90, -110]];
-function _trollCurveGearedAC(L) {
+function _trollCurveGearedAC(L) {var __pi=__P.e(418);try{
     if (L <= 1) return -4;
     for (let i = 1; i < _TROLL_CURVE_AC_PTS.length; i++) {
         let x1 = _TROLL_CURVE_AC_PTS[i - 1][0], y1 = _TROLL_CURVE_AC_PTS[i - 1][1], x2 = _TROLL_CURVE_AC_PTS[i][0], y2 = _TROLL_CURVE_AC_PTS[i][1];
         if (L <= x2) return y1 + (L - x1) * (y2 - y1) / (x2 - x1);
     }
     return -110;
-}
-function _trollCurveStretchHv(raw) { if (raw >= 8) return Math.min(20, raw); let e = Math.min(30, 8 - raw), f = e / 30, h = 2 * f - f * f; return 8 - 7 * h; }
+}finally{__P.x(__pi)}}
+function _trollCurveStretchHv(raw) {var __pi=__P.e(419);try{ if (raw >= 8) return Math.min(20, raw); let e = Math.min(30, 8 - raw), f = e / 30, h = 2 * f - f * f; return 8 - 7 * h; }finally{__P.x(__pi)}}
 // 第三參 mult（😤 v3.6.24 用戶拍板）：曲線解出的每擊傷害 B「套完單擊帽後」整體倍率——一模板 2.0／二模板 2.5（v3.6.26·首設1.5/2.0）／法師兩模板皆 1（不掛 dmgMult）。
 // 倍率放帽後＝刻意允許超出標準怪單擊上限；骰/db 比例與取整沿用同一套推導。
-function _trollCurveDmgRaw(lv, atkSpd, mult) {
+function _trollCurveDmgRaw(lv, atkSpd, mult) {var __pi=__P.e(420);try{
     lv = Math.max(1, Math.round(lv)); atkSpd = +atkSpd || 0.67;
     mult = (Number(mult) > 0) ? Number(mult) : 1;
     let fast = atkSpd < 2, sd = fast ? 5 / 6 : 2 / 3, n = fast ? 1 : 2;
@@ -1981,37 +1981,37 @@ function _trollCurveDmgRaw(lv, atkSpd, mult) {
     let sides = Math.max(2, Math.round(2 * eRoll / n - 1));
     while (sides > 99) { n++; sides = Math.max(2, Math.round(2 * eRoll / n - 1)); }
     return { dmg: [n, sides], db: db };
-}
-function trollCurveDmgJson(lv, atkSpd, mult) {
+}finally{__P.x(__pi)}}
+function trollCurveDmgJson(lv, atkSpd, mult) {var __pi=__P.e(421);try{
     return JSON.stringify(_trollCurveDmgRaw(lv, atkSpd, mult));
-}
-function trollCurveDmg(lv, atkSpd, mult) {
+}finally{__P.x(__pi)}}
+function trollCurveDmg(lv, atkSpd, mult) {var __pi=__P.e(422);try{
     try {
         let parsed = JSON.parse(trollCurveDmgJson(lv, atkSpd, mult));
         if (parsed && Array.isArray(parsed.dmg) && parsed.dmg.length === 2
             && parsed.dmg.every(Number.isFinite) && Number.isFinite(parsed.db)) return parsed;
     } catch (e) {}
     return _trollCurveDmgRaw(lv, atkSpd, mult);
-}
+}finally{__P.x(__pi)}}
 function scaledEnemyHp(level, coefficient) {
     return coefficient * level;
 }
-function scaledEnemyArmorClass(level, baseArmorClass, divisor) {
+function scaledEnemyArmorClass(level, baseArmorClass, divisor) {var __pi=__P.e(423);try{
     return baseArmorClass - Math.floor(level / divisor);
-}
-function scaledEnemyMagicResistance(level, baseResistance, divisor) {
+}finally{__P.x(__pi)}}
+function scaledEnemyMagicResistance(level, baseResistance, divisor) {var __pi=__P.e(424);try{
     return baseResistance + Math.floor(level / divisor);
-}
-function scaledEnemyDamageBonus(level, halfLevel, extra) {
+}finally{__P.x(__pi)}}
+function scaledEnemyDamageBonus(level, halfLevel, extra) {var __pi=__P.e(425);try{
     return (halfLevel ? Math.floor(level / 2) : level) + extra;
-}
-function scaledEnemyHit(level, baseHit) {
+}finally{__P.x(__pi)}}
+function scaledEnemyHit(level, baseHit) {var __pi=__P.e(426);try{
     return baseHit + Math.floor(level / 2);
-}
-function scaledEnemyThresholdValue(level, threshold, lowValue, highValue) {
+}finally{__P.x(__pi)}}
+function scaledEnemyThresholdValue(level, threshold, lowValue, highValue) {var __pi=__P.e(427);try{
     return level >= threshold ? highValue : lowValue;
-}
-function applyTrollScaling(mob, levelOverride) {
+}finally{__P.x(__pi)}}
+function applyTrollScaling(mob, levelOverride) {var __pi=__P.e(428);try{
     let requested = Number(levelOverride);
     let L = Number.isFinite(requested) ? Math.round(requested) : Math.round(Number(player.lv) || 1) + pvpRandomLevelOffset();
     L = Math.max(1, L);
@@ -2034,9 +2034,9 @@ function applyTrollScaling(mob, levelOverride) {
     mob.regenHp = mob.regenFix || scaledEnemyThresholdValue(L, 50, 40, 60);
     mob.regenEvery = 20;
     if (s.er) mob.er = s.er;
-}
+}finally{__P.x(__pi)}}
 
-function applyPledgeEnemyScaling(mob) {
+function applyPledgeEnemyScaling(mob) {var __pi=__P.e(429);try{
     let L = Math.max(1, player.lv);
     let s = mob.scale || {};
     mob.lv = L;
@@ -2053,10 +2053,10 @@ function applyPledgeEnemyScaling(mob) {
     mob.atkSpd = s.atkSpd || 0.67;
     mob.regenHp = scaledEnemyThresholdValue(L, 50, 15, 40);            // 常駐被動：HP 未滿時的回復量
     mob.regenEvery = scaledEnemyThresholdValue(L, 50, 10, 20);        // 50~100：每2秒回40；50以下：每1秒回15
-}
+}finally{__P.x(__pi)}}
 
 // 生命的祝福：每 tick 推進；達到間隔時為場上所有血盟怪物（HP 未滿）回復，持續期滿自動結束
-function pledgeBlessTick() {
+function pledgeBlessTick() {var __pi=__P.e(431);try{
     let pb = mapState.pledgeBless;
     if(!pb) return;
     pb.left--;
@@ -2064,18 +2064,18 @@ function pledgeBlessTick() {
     if(pb.nextIn <= 0) {
         pb.nextIn = pb.interval;
         let healed = false;
-        mapState.mobs.forEach(m => {
+        mapState.mobs.forEach(m => {var __pi=__P.e(430);try{
             if(m && m.race === '血盟' && m.curHp > 0 && m.curHp < m.hp) {
                 m.curHp = Math.min(m.hp, m.curHp + roll(pb.dice[0], pb.dice[1]) + pb.bonus);
                 healed = true;
             }
-        });
+        }finally{__P.x(__pi)}});
         if(healed && !state.ff) renderMobs();
     }
     if(pb.left <= 0) mapState.pledgeBless = null;
-}
+}finally{__P.x(__pi)}}
 
-function spawnMob(idx) {
+function spawnMob(idx) {var __pi=__P.e(433);try{
     if (mapState.current === 'rift_battle') { spawnRiftMob(idx); return; }   // 🌀 時空裂痕：自訂動態出怪（不靠 DB.maps）
     const twisted = window.TwistedSpace?.here();
     if (twisted && !TwistedSpace.canPlace(idx)) return;
@@ -2211,7 +2211,7 @@ function spawnMob(idx) {
                     let _keep = new Set(_tl.map(t => t && t.n));
                     let _expiredNames = player.trollPlayers.filter(t => t && t.n && !_keep.has(t.n)).map(t => t.n);
                     player.trollPlayers = _tl;
-                    _expiredNames.forEach(n => { if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(n); });
+                    _expiredNames.forEach(n => {var __pi=__P.e(432);try{ if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(n); }finally{__P.x(__pi)}});
                 }
                 if (_tl.length && !PURE_BOSS_MAPS.includes(mapState.current) && !isSiegeArea(mapState.current) && Math.random() < ((typeof window !== 'undefined' && window.__FB5_TEST_BUILD) ? 1 : 0.05)) {   // 🧪 TEST版：野外重生必定遭遇（正式版 5%）
                     let _onF = mapState.mobs.filter(m => m).map(m => m.n);
@@ -2360,23 +2360,23 @@ function spawnMob(idx) {
     if (base.boss && typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(mapState.mobs[idx]); } catch (e) {} }   // 🐉 頭目出場特效＋螢幕震動（cosmetic·v3.4.95 起全頭目通用：名單有專屬配色/稱號·未註冊者依屬性配色·吃 __vfxOff/補跑）
     if (mapState.mobs[idx]._wcMassTauntBattle && typeof wcMassTauntGroupBattleFill === 'function') wcMassTauntGroupBattleFill();
     if (!state.ff && !mapState._wcMassTauntBattleFilling && !window.GiranRoam?.spawning) renderMobs();
-}
+}finally{__P.x(__pi)}}
 
-function getMobColor(mobLv) {
+function getMobColor(mobLv) {var __pi=__P.e(434);try{
     return "mc-mobname";   // 🔧 戰鬥日誌怪名＝淡金色（2026-06）：怪卡名已統一白色(getMobNameClass 直接回白)，日誌怪名改金色以與其他白色訊息區隔；getMobColor 主要供 logCombat 怪名 span 使用
-}
+}finally{__P.x(__pi)}}
 
 // 怪物名稱顯示用 class：一律白。白鎖規則＝css/style.css 的 `#battle-view .mob-name, #battle-view .mob-name span { color:#fff!important }`
 //   （⚠️改用選擇器指路·行號會漂移；同區塊另有 `#battle-view .mob-name { opacity:0 }` 的名字淡入規則，勿混）；
 //   頭目(含血盟頭目)固定鮮紅由其下一條 `#battle-view .mob-name span.mob-name-boss` 高優先規則設定
 // 🗑️ v3.5.87 修正過時註解：舊「血盟固定鮮紅+特效／頭目保留等差」描述已與實作相反（等差色與 pledgeNameGlow 皆已移除）
-function getMobNameClass(m) {
+function getMobNameClass(m) {var __pi=__P.e(435);try{
     // 👑 頭目(含血盟頭目)名稱固定鮮紅(mob-name-boss·紅色由 CSS 設定)；其餘(含血盟一般怪)維持白色
     if (m && m.boss) return 'mc-white font-bold mob-name-boss';
     return 'mc-white font-bold';
-}
+}finally{__P.x(__pi)}}
 
-function getTarget() {
+function getTarget() {var __pi=__P.e(436);try{
     if(window.GiranCombat?.pinned)return GiranCombat.pinned;
     if(window.GiranRoam && (GiranRoam.manual() || GiranRoam.owns() || GiranCombat.inWorld() && window.GiranBossRooms?.room(mapState.current))) {
         const choice=GiranRoam.selectTarget(), target=(choice && window.__afkHardin?.protectingClone?.(choice)) || choice;
@@ -2409,19 +2409,19 @@ function getTarget() {
         return guard;
     }
     return t;
-}
+}finally{__P.x(__pi)}}
 
-function setTarget(idx) {
+function setTarget(idx) {var __pi=__P.e(437);try{
     mapState.targetIdx = idx;
     renderMobs();
-}
+}finally{__P.x(__pi)}}
 
 // ===== 物理傷害與命中核心計算（遠近距離拆分）=====
 // 近距離武器：依 力量(近距離傷害/命中/爆擊)；遠距離武器：依 敏捷(遠距離傷害/命中/爆擊)
 // 命中判定值重塑：rawHitValue >= 8(約 40% 命中)以上維持原樣；低於此不再急墜到地板，
 // 而是把「剩下到地板(hitValue=1)的命中差」用遞減方式分配到接下來 30 點 AC，逐步逼近地板，
 // 保留 5% 必中(nat20)＋5% 擦傷(nat19，僅玩家打怪)的命中地板。小數判定值以隨機進位實現期望值。
-function stretchedHitExpectedValue(raw) {
+function stretchedHitExpectedValue(raw) {var __pi=__P.e(438);try{
     let hv;
     if (raw >= 8) hv = Math.min(20, raw);
     else {
@@ -2431,28 +2431,28 @@ function stretchedHitExpectedValue(raw) {
         hv = 8 - 7 * h;                     // 由 8 遞減到 1（可為小數）
     }
     return hv;
-}
-function stretchHitValue(raw) {
+}finally{__P.x(__pi)}}
+function stretchHitValue(raw) {var __pi=__P.e(439);try{
     let hv = stretchedHitExpectedValue(raw);
     let lo = Math.floor(hv);
     let hvInt = lo + ((Math.random() < (hv - lo)) ? 1 : 0);
     return Math.max(1, Math.min(20, hvInt));
-}
+}finally{__P.x(__pi)}}
 
 // 高難度目標的物理命中軟下限：近戰與遠距離共用，依角色的總物理命中逐階提升。
 // 一般怪物不套用；席琳世界、頭目與困難怪才啟用，最高只保證判定值 5，仍會逐擊擲骰。
-function physicalHitSoftFloor(hitBonus, target) {
+function physicalHitSoftFloor(hitBonus, target) {var __pi=__P.e(440);try{
     if (!target || !(target.boss || target.hard || target._sherine)) return 1;
     return Math.max(1, Math.min(5,
         1 + Math.floor(Math.max(0, Number(hitBonus) || 0) / 20)
     ));
-}
+}finally{__P.x(__pi)}}
 // 🏺 遺物 魔力塑造的海洋水晶球：潮濕（_wetUntil）目標受到的下一次「風屬性」傷害 ×2 並立即解除潮濕。回傳傷害乘數（1 或 2）。掛在各風屬性傷害結算點（物理 getPhysicalDmg／魔法 castSkillInner／procFreeMagicSkill）。
-function consumeWetMult(target, ele) {
+function consumeWetMult(target, ele) {var __pi=__P.e(441);try{
     if (target && ele === 'wind' && (target._wetUntil || 0) > state.ticks) { target._wetUntil = 0; return 2; }
     return 1;
-}
-function getPhysicalDmg(diceStr, target, wpn, arrowData, forceHeavy, forceHit, forceLand, forceCrit, wpnInst, forceGraze, probe) {
+}finally{__P.x(__pi)}}
+function getPhysicalDmg(diceStr, target, wpn, arrowData, forceHeavy, forceHit, forceLand, forceCrit, wpnInst, forceGraze, probe) {var __pi=__P.e(442);try{
     let isRanged = !!(wpn && wpn.ranged);
     let hitBonus = (isRanged ? player.d.rangedHit : player.d.meleeHit) + player.d.extraHit + (player._skillHitBonus || 0);   // 🗼 范德之劍：施展衝擊之暈時本次技能近距離命中+1
     if(window.LineageTalents)hitBonus+=window.LineageTalents.hitBonus(player,isRanged?'ranged':'melee',probe);
@@ -2568,15 +2568,15 @@ function getPhysicalDmg(diceStr, target, wpn, arrowData, forceHeavy, forceHit, f
     if (_natRoll && !graze && _cw && _cw.dblStrikeRate && Math.random() * 100 < _cw.dblStrikeRate) { _dualX2 = true; _outDmg = Math.max(1, _outDmg * 2); }   // 🏺 v3.7.20 艾爾摩古戰場巨劍：一般攻擊 3% 機率 2 倍傷害（沿用 dualx2 標記顯示「×2」·非一般限定=經典亦觸發）
     markBossPhysicalHit(target);
     return { dmg: _outDmg, hit: true, heavy: heavy, crit: isCrit, graze: graze, crush: crush, dualx2: _dualX2, ranged: isRanged };
-}
+}finally{__P.x(__pi)}}
 
 // 最近一次「物理攻擊命中」時間；屬性武器仍屬物理，法術／奇古獸／DoT 不呼叫此函式。
-function markBossPhysicalHit(m) {
+function markBossPhysicalHit(m) {var __pi=__P.e(443);try{
     if (m && m.boss && typeof state !== 'undefined') m._lastPhysicalHitTick = state.ticks;
-}
+}finally{__P.x(__pi)}}
 
 var __nativePhysDmg = getPhysicalDmg;   // 隱藏攻速規則用：外掛包裝之前的原生傷害函式
-function consumeArrow() {
+function consumeArrow() {var __pi=__P.e(444);try{
     if (!player.eq.arrow || player.eq.arrow.cnt <= 0) {
         // 1. 嘗試從背包尋找任何箭矢自動裝上
         let invArrow = player.inv.find(i => DB.items[i.id] && DB.items[i.id].isArrow);
@@ -2615,19 +2615,19 @@ function consumeArrow() {
     }
     renderTabs(); // 👈 移到 if 判斷式外面，每次攻擊扣箭後都會即時刷新畫面！
     return DB.items[arrowId];
-}
+}finally{__P.x(__pi)}}
 
 // ===== 法杖共鳴：裝備指定魔法杖時，一般攻擊(不論命中與否)有 智力/60 機率免費施展光箭 =====
 const WAND_LIGHTARROW_IDS = ['wpn_oakwand', 'wpn_38', 'wpn_witchwand', 'wpn_manawand', 'wpn_crystalwand', 'wpn_baless', 'wpn_wand_rasta', 'wpn_red_crystalwand', 'wpn_laia_wand', 'wpn_icequeen_wand', 'wpn_demon_scythe', 'wpn_darkmage_wand', 'wpn_baphomet_wand', 'wpn_illu_wand', 'wpn_demon_wand_hidden', 'wpn_dark_crystalball', 'wpn_steel_manawand_blue', 'relic_amp_staff', 'relic_elder_thunder', 'relic_cerberus_wand', 'relic_evillizard_eye', 'relic_lightbeam_wand', 'relic_warlock_grimoire', 'relic_windking_roar', 'relic_rockmage_secret', 'wpn_onmyoji_fan', 'relic_sr_kyuubi_wand', 'relic_water_orb', 'relic_unsealed_baphomet_wand', 'wpn_angel_wand'];   // 😇 v3.7.74 天使魔杖亦共鳴   // 🏺 v3.7.20 解除封印的巴風特魔杖亦共鳴   // 🏺 v3.5.27 水靈的魔力珠亦共鳴（一般限定＝wandLightArrowProc 開頭 classicMode 早退）   // 🌅 日出之國：陰陽師的扇子（傳說）＋九尾妖狐的怒火（遺物）亦共鳴   // 🏺 遺物 安普長老的拐杖／長老的雷電能量／三頭犬魔杖／邪惡蜥蜴的眼瞳／光束強化魔杖／風精靈王的狂嘯／破岩法師的秘術亦共鳴 // 🔮 幻術士魔杖：共鳴（👹 隱藏的魔族魔杖亦共鳴；🏴‍☠️ 漆黑水晶球亦共鳴）   // 🏅 共鳴：含蕾雅魔杖／冰之女王魔杖／惡魔鐮刀／黑法師之杖／🔧巴風特魔杖（👑惡魔王魔杖已改為魔爆 eff:magicburst）
 // Upgraded relics keep their native weapon family; affix donors are not the host.
-function equipmentBaseId(item) {
+function equipmentBaseId(item) {var __pi=__P.e(445);try{
     const id = typeof item === 'string' ? item : item && item.id;
     const def = id && DB.items[id];
     return def && def.relicBase && DB.items[def.relicBase] ? def.relicBase : id;
-}
+}finally{__P.x(__pi)}}
 const RESONANCE_WEAPON_BASES = new Set(WAND_LIGHTARROW_IDS);
-function isResonanceWeapon(item) { return RESONANCE_WEAPON_BASES.has(equipmentBaseId(item)); }
-function wandLightArrowProc(target) {
+function isResonanceWeapon(item) {var __pi=__P.e(446);try{ return RESONANCE_WEAPON_BASES.has(equipmentBaseId(item)); }finally{__P.x(__pi)}}
+function wandLightArrowProc(target) {var __pi=__P.e(447);try{
     if (player.classicMode) return;   // 🎮 經典模式：停用共鳴
     let wpn = player.eq.wpn;
     if (!wpn || !isResonanceWeapon(wpn.id)) return;
@@ -2642,9 +2642,9 @@ function wandLightArrowProc(target) {
     }
     if (_ms) { procMagicStrike(t); return; }   // 🏅 改為發動魔擊（含擴散·不再施放光箭/回魔）
     procLightArrow(t);
-}
+}finally{__P.x(__pi)}}
 // 光箭傷害：武器共鳴觸發，不耗魔力、不吃冷卻；階級依觸發武器的潘朵拉權重／傳說標記。
-function procLightArrow(t) {
+function procLightArrow(t) {var __pi=__P.e(448);try{
     let sk = DB.skills['sk_lightarrow'];
     if (!sk || !t || t.curHp <= 0) return;
     let effMr = (t.st && t.st.mrhalf > 0) ? (t.mr / 2) : t.mr;
@@ -2688,9 +2688,9 @@ function procLightArrow(t) {
         player._witchResCnt = (player._witchResCnt || 0) + 1;
         if (player._witchResCnt >= 5) { player._witchResCnt = 0; if (typeof stormBuffTick === 'function' && DB.skills['sk_blizzard']) stormBuffTick(DB.skills['sk_blizzard'], true); }
     }
-}
+}finally{__P.x(__pi)}}
 // ===== 月光爆裂：對指定目標造成 1D30 + 2×強化等級 的風屬性魔法傷害（🔮 v3.4.91 改「受魔法傷害公式影響」：固定魔傷＋SP 係數＋武器特效階級＋屬性防禦＋MR·統一 proc 公式比照紅惡靈逆襲/冰矛圍籬）=====
-function procMoonburst(t) {
+function procMoonburst(t) {var __pi=__P.e(449);try{
     if (!t || t.curHp <= 0) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     let en = capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0);
@@ -2716,9 +2716,9 @@ function procMoonburst(t) {
     } else {
         renderMobs();
     }
-}
+}finally{__P.x(__pi)}}
 // 月光爆裂 proc 判定：裝備熾炎天使弓時 8% 觸發；主目標已死則轉移到場上隨機存活怪（與共鳴相同）
-function moonburstProc(target) {
+function moonburstProc(target) {var __pi=__P.e(450);try{
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     if (!wpn || wpn.eff !== 'moonburst') return;
     if (Math.random() >= 0.08) return;
@@ -2729,10 +2729,10 @@ function moonburstProc(target) {
         t = alive[Math.floor(Math.random() * alive.length)];
     }
     procMoonburst(t);
-}
+}finally{__P.x(__pi)}}
 // ===== 魔擊（力量魔法杖）：對指定目標打一次「必定命中且必定重擊」的物理攻擊，沿用一般攻擊完整傷害計算 =====
 // 🏅 魔擊精通：觸發魔擊時「必定」額外觸發「擴散魔擊」——對所有敵人各自造成等同 1 次魔擊的傷害（擴散不再連鎖）
-function procMagicStrike(t, isSpread) {
+function procMagicStrike(t, isSpread) {var __pi=__P.e(451);try{
     if (!t || t.curHp <= 0) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     let dice = wpn ? (t.s === 'L' ? wpn.dmgL : wpn.dmgS) : 2;
@@ -2756,16 +2756,16 @@ function procMagicStrike(t, isSpread) {
             _all.forEach(m => procMagicStrike(m, true));
         }
     }
-}
+}finally{__P.x(__pi)}}
 // 🏺 遺物「蠅災的詛咒」等 auraDmg 裝備：每 interval tick 對場上所有敵人造成固定魔法傷害（無屬性·不吃魔抗/防禦·固定值）。
 //    掃玩家全部裝備欄（各件依自身 interval 節流）；於玩家階段呼叫→掉血計入玩家 DPS。安全區無怪自動跳過。經典模式亦生效（非「一般限定」武器特效）。
-function relicAuraTick() {
+function relicAuraTick() {var __pi=__P.e(455);try{
     if (!player || player.dead || !player.eq) return;
     let live = mapState.mobs ? mapState.mobs.filter(m => m && m.curHp > 0 && !m._dead) : [];
     if (!live.length) return;
     // 🩹 v3.1.76 傭兵吃遺物：光環來源＝玩家＋各未倒地傭兵的裝備欄（傭兵光環標示持有者·掉血仍於玩家階段結算）
     let _auraSrcs = [{ eq: player.eq, tag: '' }];
-    GiranPartyView.combatAllies().forEach(a => { if (a && !a._downed && (a.curHp || 0) > 0 && a.eq) _auraSrcs.push({ eq: a.eq, tag: `協力·${a._allyName}·` }); });
+    GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(452);try{ if (a && !a._downed && (a.curHp || 0) > 0 && a.eq) _auraSrcs.push({ eq: a.eq, tag: `協力·${a._allyName}·` }); }finally{__P.x(__pi)}});
     for (let _s of _auraSrcs) for (let k in _s.eq) {
         let e = _s.eq[k]; if (!e) continue; let d = DB.items[e.id];
         // 🏺 v3.7.20 俯瞰大地的雷電（auraSkill）：每 interval tick 免費施放一次指定法術（procFreeMagicSkill 走玩家魔傷係數·
@@ -2781,22 +2781,22 @@ function relicAuraTick() {
         let a = d.auraDmg, iv = a.interval || 20, dmg = a.dmg || 0;
         if (dmg <= 0 || (state.ticks % iv) !== 0) continue;
         let names = [];
-        mapState.mobs.forEach(m => {
+        mapState.mobs.forEach(m => {var __pi=__P.e(453);try{
             if (!m || m.curHp <= 0 || m._dead) return;
             let _cardAura=window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(window.AFK_CARD_COMBAT.ownerOfEquipment(_s.eq),m,dmg,{kind:'dot'}):dmg; m.curHp -= _cardAura; m.justHit /* card-combat:native-aura */ = (a.ele && a.ele !== 'none') ? a.ele : 'magic'; mobWake(m);
             names.push(`<span class="${getMobColor(m.lv)}">${m.n}</span> ${_cardAura}`); /* card-combat:native-aura-log */
-        });
+        }finally{__P.x(__pi)}});
         if (names.length) logCombat(`<span class="font-bold" style="color:#a3e635;text-shadow:0 0 6px #65a30d;">【${_s.tag}${d.n}】</span>${names.join('、')}`, 'dot');
         // 擊殺結算：uid 快照後逐一 killMob（避免 killMob 改動索引造成位移/漏殺）
-        mapState.mobs.filter(m => m && m.curHp <= 0 && !m._dead).map(m => m.uid).forEach(uid => {
+        mapState.mobs.filter(m => m && m.curHp <= 0 && !m._dead).map(m => m.uid).forEach(uid => {var __pi=__P.e(454);try{
             let idx = mapState.mobs.findIndex(m => m && m.uid === uid && m.curHp <= 0 && !m._dead);
             if (idx !== -1) killMob(idx);
-        });
+        }finally{__P.x(__pi)}});
     }
     if (!state.ff) renderMobs();
-}
+}finally{__P.x(__pi)}}
 // 魔擊 proc 判定：裝備力量魔法杖時，每次攻擊(命中與否) 力量/60 機率；主目標已死則轉移到場上隨機存活怪
-function magicStrikeProc(target) {
+function magicStrikeProc(target) {var __pi=__P.e(456);try{
     if (player.classicMode) return;   // 🎮 經典模式：停用魔擊
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     if (!wpn || wpn.eff !== 'magicstrike') return;
@@ -2808,9 +2808,9 @@ function magicStrikeProc(target) {
         t = alive[Math.floor(Math.random() * alive.length)];
     }
     procMagicStrike(t);
-}
+}finally{__P.x(__pi)}}
 // ===== 連射：發動攻擊時依機率追加 1~3 箭；每箭各自接受命中判定(可未命中/重擊/爆擊)，傷害為該箭結算的 30%；每箭也各判定月光爆裂 =====
-function rapidfireProc(arrowData, forceProc, classicOk) {
+function rapidfireProc(arrowData, forceProc, classicOk) {var __pi=__P.e(458);try{
     if (player.classicMode && !classicOk) return;   // 🎮 經典模式：一般連射停用；地精靈王的抗拒受擊連射為指定例外
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     if (!wpn || !wpn.rapidfire) return;
@@ -2819,7 +2819,7 @@ function rapidfireProc(arrowData, forceProc, classicOk) {
     let _rfN = wpn.rapidCount ? (wpn.rapidFixed ? wpn.rapidCount : roll(1, Math.max(_rfMax, wpn.rapidCount))) : (wpn.rapidMax ? _rfMax : roll(1, _rfMax));   /* 🔌 加掛版補丁:遺物強化特效 */   // 🏅 連射精通：額外箭數 1~3 → 隨機 1~5；🏺 復仇者的十字弩弓 rapidMax：必定觸發最大箭數
     for (let _r = 0; _r < _rfN; _r++) {
         let _alive = [];
-        mapState.mobs.forEach((m, i) => { if (m && m.curHp > 0) _alive.push(i); });
+        mapState.mobs.forEach((m, i) => {var __pi=__P.e(457);try{ if (m && m.curHp > 0) _alive.push(i); }finally{__P.x(__pi)}});
         if (_alive.length === 0) break;
         let _ti = _alive[Math.floor(Math.random() * _alive.length)];
         let _t = mapState.mobs[_ti];
@@ -2849,9 +2849,9 @@ function rapidfireProc(arrowData, forceProc, classicOk) {
         moonburstProc(_t);   // 熾炎天使弓：每支連射箭矢也有機會觸發月光爆裂（主目標死亡自動轉移）
     }
     renderMobs();
-}
+}finally{__P.x(__pi)}}
 // 🏺 地精靈王的抗拒：裝備者受到傷害時必定額外發動一次連射；這個受擊觸發在經典模式仍有效。
-function hurtRapidfireProc() {
+function hurtRapidfireProc() {var __pi=__P.e(459);try{
     if (!player || player.dead || player.hp <= 0 || !player.eq || !player.eq.wpn) return;
     let wpn = DB.items[player.eq.wpn.id];
     if (!wpn || !wpn.hurtRapidfire || !wpn.isBow) return;
@@ -2859,11 +2859,11 @@ function hurtRapidfireProc() {
     if (!arrowData) return;
     logCombat(`<span class="font-bold" style="color:#fcd34d;text-shadow:0 0 6px #a16207;">【${wpn.n}】</span>承受衝擊後立刻反射連射！`, 'player-special');
     rapidfireProc(arrowData, true, true);
-}
+}finally{__P.x(__pi)}}
 // 🛡️ 臂甲判定：臂甲裝在副手(slot:shield)但帶 armguard 旗標；反擊/居合用它區分「真盾牌 vs 臂甲」
-function _isArmguard(shRef) { return !!(shRef && DB.items[shRef.id] && DB.items[shRef.id].armguard); }
+function _isArmguard(shRef) {var __pi=__P.e(460);try{ return !!(shRef && DB.items[shRef.id] && DB.items[shRef.id].armguard); }finally{__P.x(__pi)}}
 // ===== 反擊（單手劍）：對攻擊者打一次「必定命中、必定非重擊、傷害 50%」的一般攻擊；只打攻擊者，不轉移 =====
-function procCounter(t) {
+function procCounter(t) {var __pi=__P.e(461);try{
     if (player.classicMode) return;   // 🎮 經典模式：停用反擊
     if (!t || t.curHp <= 0) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -2881,9 +2881,9 @@ function procCounter(t) {
     let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (idx !== -1) killMob(idx); }
     else renderMobs();
-}
+}finally{__P.x(__pi)}}
 // ===== 居合（武士刀）：對攻擊者打一次「必定命中、可自然重擊/爆擊」的一般攻擊；只打攻擊者 =====
-function procIai(t) {
+function procIai(t) {var __pi=__P.e(462);try{
     if (player.classicMode) return;   // 🎮 經典模式：停用居合
     if (!t || t.curHp <= 0) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -2900,41 +2900,41 @@ function procIai(t) {
     let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (idx !== -1) killMob(idx); }
     else renderMobs();
-}
+}finally{__P.x(__pi)}}
 // 雙擊（鋼爪/雙刀）：暗影 3/5 裝備鋼爪／雙刀時，於武器基礎機率額外 +20%。
-function comboTriggerChance(owner, wpn, wpnRef) {
+function comboTriggerChance(owner, wpn, wpnRef) {var __pi=__P.e(463);try{
     if (!wpn || wpn.eff !== 'combo') return 0;
     let chance = Math.max(0, Number(wpn.comboRate) || 0);
     let ref = wpnRef || (owner && owner.eq && owner.eq.wpn);
     let tags = ref && typeof getWeaponTags === 'function' ? getWeaponTags(ref.id) : [];
     if (owner && owner._setShadow3 && (tags.includes('鋼爪') || tags.includes('雙刀'))) chance += 20;
     return Math.min(100, chance);
-}
+}finally{__P.x(__pi)}}
 // 雙擊（鋼爪/雙刀）：依武器雙擊機率追加一次「額外一般攻擊」，獨立判定命中、傷害＝完整一般攻擊（暗影5/5→額外攻擊傷害加倍）；本身不再觸發雙擊/穿透等（不遞迴）。fullDmg=false（爆擊精通沿用）保留舊倍率×0.5（暗影5/5×1.0）
 // ===== 🐉 弱點曝光（weakExpose）：鎖鏈劍一般攻擊命中時依機率對目標附加堆疊（最多3層，鎖刃精通5層）；屠宰者命中時消耗並轉為額外傷害（見 castSkill 屠宰者）=====
-function weakExposeMaxLayers() { return hasMastery('k_chainblade') ? 5 : 3; }   // 🏅 鎖刃精通：上限 5 層
-function playerCanWeakExpose() {
+function weakExposeMaxLayers() {var __pi=__P.e(464);try{ return hasMastery('k_chainblade') ? 5 : 3; }finally{__P.x(__pi)}}   // 🏅 鎖刃精通：上限 5 層
+function playerCanWeakExpose() {var __pi=__P.e(465);try{
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     if (!wpn || wpn.isBow || wpn.ranged) return false;   // 近距離武器專用
     return !!wpn.weakExpose || hasMastery('k_weakness');   // 鎖鏈劍 或 🏅 弱點精通（任意近戰武器）
-}
-function applyPlayerWeakExpose(target) {
+}finally{__P.x(__pi)}}
+function applyPlayerWeakExpose(target) {var __pi=__P.e(466);try{
     if (!target || target.curHp <= 0) return;
     if (!playerCanWeakExpose()) return;
     let always = hasMastery('k_chainblade') || hasMastery('k_weakness');   // 鎖刃／弱點精通：必定附加；否則 12%
     if (!always && Math.random() >= 0.12) return;
     let before = target.weakExpose || 0;
     target.weakExpose = Math.min(weakExposeMaxLayers(), before + 1);
-}
+}finally{__P.x(__pi)}}
 // 🏅 鎖刃精通：目標每有 1 層弱點曝光，對其最終傷害 +10%（最高 5 層 +50%）
-function weakExposeDmgMult(m) { return (hasMastery('k_chainblade') && m && m.weakExpose > 0) ? (1 + 0.1 * Math.min(5, m.weakExpose)) : 1; }
+function weakExposeDmgMult(m) {var __pi=__P.e(467);try{ return (hasMastery('k_chainblade') && m && m.weakExpose > 0) ? (1 + 0.1 * Math.min(5, m.weakExpose)) : 1; }finally{__P.x(__pi)}}
 // 🐉 龍血精通：所有技能 HP 消耗減半
-function effHpCost(sk) {
+function effHpCost(sk) {var __pi=__P.e(468);try{
     if (sk && sk.hpCost && player && player._setDragonblood3 && player.buffs) player.buffs.sk_set_dragonscion = 100;   // 🐉 龍血3/5：施放HP消耗技→獲得「龍裔」10秒（受傷-15%·由減傷乘算鏈讀此 buff）
     return Math.ceil((sk.hpCost || 0) * (hasMastery('k_dragonblood') ? 0.5 : 1));
-}
+}finally{__P.x(__pi)}}
 // 🐉 龍鱗臂甲 額外攻擊：每攻擊週期追加 d.equipExtraAtk 次全傷害一般近戰攻擊（各自命中判定；不遞迴再觸發額外攻擊）
-function dragonExtraAttackProc(target) {
+function dragonExtraAttackProc(target) {var __pi=__P.e(469);try{
     let n = (player.d && player.d.equipExtraAtk) || 0;
     if (n <= 0) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
@@ -2955,8 +2955,8 @@ function dragonExtraAttackProc(target) {
         if (t.curHp <= 0) { if (idx !== -1) killMob(idx); }
         else renderMobs();
     }
-}
-function procCombo(t, fullDmg) {
+}finally{__P.x(__pi)}}
+function procCombo(t, fullDmg) {var __pi=__P.e(470);try{
     if (!t || t.curHp <= 0 || t._dead) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     let dice = wpn ? (t.s === 'L' ? wpn.dmgL : wpn.dmgS) : 2;
@@ -2985,28 +2985,28 @@ function procCombo(t, fullDmg) {
     let idx = mapState.mobs.findIndex(m => m && m.uid === t.uid);
     if (t.curHp <= 0) { if (idx !== -1) killMob(idx); }
     else renderMobs();
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 戰士可作雙持的武器：單手鈍器；🏅 巨斧精通(k_giantaxe)時雙手鈍器亦可（雙手鈍器單手化）
-function warriorDualWieldWpnOk(id) {
+function warriorDualWieldWpnOk(id) {var __pi=__P.e(471);try{
     if (!id) return false;
     let tags = getWeaponTags(id);
     if (tags.includes('單手鈍器')) return true;
     return player.cls === 'warrior' && hasMastery('k_giantaxe') && tags.includes('雙手鈍器');
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 🏅 巨斧精通：戰士的雙手鈍器視為單手（可與盾牌／副手並用）；其餘走通用雙手判定
-function effTwoHanded(d, id) {
+function effTwoHanded(d, id) {var __pi=__P.e(472);try{
     if (player.cls === 'warrior' && hasMastery('k_giantaxe') && d && d.type === 'wpn' && getWeaponTags(id).includes('雙手鈍器')) return false;
     return isTwoHandedWpn(d);
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 反彈精通：忍耐(泰坦)系觸發閾值（k_rebound→HP 80% 以下，否則 40%）
-function titanThreshold() { return (player.cls === 'warrior' && hasMastery('k_rebound')) ? 0.8 : 0.4; }
+function titanThreshold() {var __pi=__P.e(473);try{ return (player.cls === 'warrior' && hasMastery('k_rebound')) ? 0.8 : 0.4; }finally{__P.x(__pi)}}
 // ⚔️ 迅猛雙斧：為戰士、已學迅猛雙斧、且主手可雙持(單手鈍器／巨斧精通的雙手鈍器)時，可於 offwpn 欄再持一把
-function dualWieldOffhandOk() {
+function dualWieldOffhandOk() {var __pi=__P.e(474);try{
     return player.cls === 'warrior' && player.skills.includes('sk_warrior_dualaxe')
         && player.eq.wpn && warriorDualWieldWpnOk(player.eq.wpn.id);
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 迅猛雙斧：副手單手鈍器追加一次完整一般攻擊（第二攻擊來源·獨立命中·吃狂暴；副手不重複觸發出血/弱點等主手特效）
-function dualWieldOffhandAttack(t) {
+function dualWieldOffhandAttack(t) {var __pi=__P.e(475);try{
     if (!t || t.curHp <= 0 || t._dead) return;
     if (!dualWieldOffhandOk() || !player.eq.offwpn) return;
     let owpn = DB.items[player.eq.offwpn.id];
@@ -3030,18 +3030,18 @@ function dualWieldOffhandAttack(t) {
     // ⚔️ v3.5.97 副手武器的附魔施放（procSkill／spellProc／procStatusSkill／procFireSkillRate 家族）。
     //   ⚠️ 擺在擊殺結算「之後」＝比照主手（playerAttack 先 killMob 再呼叫 weaponSpellProc），該函式內部自帶目標死亡處理與轉移。
     if (typeof weaponSpellProc === 'function') weaponSpellProc(t, true, player.eq.offwpn);
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 迅猛雙斧：副手武器有效性同步——主手不再可雙持／失去迅猛雙斧／副手武器不合格時，退回背包
-function syncDualWield() {
+function syncDualWield() {var __pi=__P.e(476);try{
     if (player.eq.offwpn && (!dualWieldOffhandOk() || !warriorDualWieldWpnOk(player.eq.offwpn.id))) {
         let e = player.eq.offwpn;
         if (!invMergeBack(e)) player.inv.push(e);   // 🔒 v3.6.92 單一真相 invMergeBack（js/01）
         player.eq.offwpn = null;
         logSys('副手武器已卸下（不符迅猛雙斧雙持條件）。');
     }
-}
+}finally{__P.x(__pi)}}
 // ⚔️ 反彈精通：觸發忍耐被動時，額外對攻擊者發動一次普通攻擊（副手有雙持武器則主副手各一次）
-function reboundExtraAttack(mob) {
+function reboundExtraAttack(mob) {var __pi=__P.e(477);try{
     if (!mob || mob.curHp <= 0 || mob._dead) return;
     let wpn = player.eq.wpn ? DB.items[player.eq.wpn.id] : null;
     if (wpn && !wpn.isBow && !wpn.ranged) {
@@ -3061,10 +3061,10 @@ function reboundExtraAttack(mob) {
     if (mob.curHp > 0 && player.eq.offwpn && warriorDualWieldWpnOk(player.eq.offwpn.id)) dualWieldOffhandAttack(mob);   // 副手：再一次
     let idx = mapState.mobs.findIndex(m => m && m.uid === mob.uid);
     if (mob.curHp <= 0 && idx !== -1) killMob(idx);
-}
+}finally{__P.x(__pi)}}
 
 // 🔮 冰矛圍籬（鑽石高崙武器 10% proc·js/07 c.iceLance→本函式）：免費單體水魔法（不耗 MP、不需學會；公式同 castSkill 單體魔法）。⚠️魔女5/5 已改走 stormBuffTick(sk_blizzard)＝冰雪暴，不再用本函式。
-function witchIceLance() {
+function witchIceLance() {var __pi=__P.e(478);try{
     let sk = DB.skills['sk_ice_lance'];
     if (!sk) return;
     let t = getTarget();
@@ -3095,10 +3095,10 @@ function witchIceLance() {
     logCombat(`<span class="font-bold" style="color:#7dd3fc;text-shadow:0 0 6px #0ea5e9;">【冰矛圍籬】</span>對 <span class="${getMobColor(t.lv)}">${t.n}</span> 造成 ${dmg} 點傷害。${isCrit ? ' (爆擊!)' : ''}`, 'magic');
     if (t.curHp <= 0) { let ri = mapState.mobs.findIndex(m => m && m.uid === t.uid); if (ri !== -1) killMob(ri); }
     else renderMobs();
-}
+}finally{__P.x(__pi)}}
 // 🔧 水之元氣（sk_elf_watervital）：buff 期間內，下次受到「治癒術」（瞬間治癒·不含 HoT）治癒時恢復量加倍，觸發後 7 秒冷卻。
 // 🤝 v3.4.45 改單體：只有「被治癒者本身」持有水之元氣才加倍（per-entity 冷卻 _waterVitalCd·玩家在 js/03:325 遞減、傭兵在 allyMaintainBuffs 遞減）。
-function waterVitalHeal(heal, target) {
+function waterVitalHeal(heal, target) {var __pi=__P.e(479);try{
     let t = target || (typeof player !== 'undefined' ? player : null);   // 省略 target→玩家（相容舊呼叫）
     if (heal > 0 && t && t.buffs && (t.buffs.sk_elf_watervital || 0) > 0 && (t._waterVitalCd || 0) <= 0) {   // 寵物/召喚無 buffs→不加倍（單體語意）
         t._waterVitalCd = 7;   // 該實體 7 秒冷卻
@@ -3106,29 +3106,29 @@ function waterVitalHeal(heal, target) {
         return heal * 2;
     }
     return heal;
-}
+}finally{__P.x(__pi)}}
 
 // 🔮 幻術士 魔力精通：消耗 MP 時，所有有 MP 的傭兵恢復消耗量 10% 的 MP
-function manaMasteryRefund(spent) {
+function manaMasteryRefund(spent) {var __pi=__P.e(481);try{
     if (!spent || spent <= 0) return;
     let give = Math.max(1, Math.floor(spent * 0.10));
-    if (player.allies) GiranPartyView.combatAllies().forEach(a => { if (a && (a.mmp || 0) > 0) a.mp = Math.min(a.mmp, (a.mp || 0) + give); });
-}
+    if (player.allies) GiranPartyView.combatAllies().forEach(a => {var __pi=__P.e(480);try{ if (a && (a.mmp || 0) > 0) a.mp = Math.min(a.mmp, (a.mp || 0) + give); }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
 // 🔮 是否為魔杖/法杖類武器（沿用 js/10 同一套名稱判定，排除黃金權杖＝王族單手劍）：
 //    魔劍精通(i_magicsword)只把「非奇古獸的近戰武器」轉成奇古獸必中魔法路徑，魔杖本即施法武器、不應再轉（必中/攻速+30% 皆排除）。
-function isWandWeapon(d) { return !!(d && d.type === 'wpn' && (d.isWand || /魔杖|法杖/.test(d.n || '') || (/杖/.test(d.n || '') && !/權杖/.test(d.n || '')))); }   // 🔮 d.isWand：名稱非「杖」但實為單手魔杖者（惡魔鐮刀）顯式標記
+function isWandWeapon(d) {var __pi=__P.e(482);try{ return !!(d && d.type === 'wpn' && (d.isWand || /魔杖|法杖/.test(d.n || '') || (/杖/.test(d.n || '') && !/權杖/.test(d.n || '')))); }finally{__P.x(__pi)}}   // 🔮 d.isWand：名稱非「杖」但實為單手魔杖者（惡魔鐮刀）顯式標記
 // 💧 一般攻擊命中回 MP 的恢復量（單一真相·玩家/傭兵/tooltip 共用）：mpOnHitAmt 固定量最優先（邪惡蜥蜴的眼瞳 +6）；
 //    否則 = mpOnHitBase（預設 1·鋼鐵瑪那魔杖 2）＋ 突破安定值 6 之後每 +1 再多恢復 1。en 需先過 capWpnEn。
-function mpOnHitAmount(wpn, en) {
+function mpOnHitAmount(wpn, en) {var __pi=__P.e(483);try{
     if (!wpn) return 0;
     if (wpn.mpOnHitAmt != null) return wpn.mpOnHitAmt;
     return (wpn.mpOnHitBase || 1) + Math.max(0, (en || 0) - 6);
-}
+}finally{__P.x(__pi)}}
 // 🔮 幻術士 奇古獸一般攻擊：（奇古獸骰＋魔法傷害＋額外傷害）× 原版方向 SP／屬性防禦係數，100%命中、受目標MR減免（奇古獸精通無視MR）。
 //    觸發路徑：裝備奇古獸(wpn.qigu)恆走此式；或 魔劍精通 + 任意非弓「且非魔杖」武器亦套用此式。屬性詞綴→對應屬性(剋屬性+6)。
 // 🔮 幻術士專屬加成：所有傷害(奇古獸普攻/特效/傷害技能/立方/幻覺召喚物)最終 ×(1+等級/50)；非幻術士回 1（玩家傳 player、傭兵傳 ally）
 function illuLvMult(a){ return 1; }   // 🔧 幻術士等級加成 (1+等級/50) 已移除(2026-07 用戶要求)
-function qiguPlayerAttack(target, wpn) {
+function qiguPlayerAttack(target, wpn) {var __pi=__P.e(484);try{
     let d = player.d;
     if (target.curHp === target.hp && target.beh === '被動') target._delayTicks = 30;   // 命中滿血被動怪：3秒延遲（同魔法攻擊）
     if (wpn && wpn.procInstakill) { let _pk = wpn.procInstakill; let _thp = target.hp || 1; if ((!_pk.maxLv || target.lv <= _pk.maxLv) && tryInstakill(target, { p: _pk.p, tag: _pk.tag || null }, wpn.n, mapState.targetIdx)) { if (_pk.healPct) { (window.AFK_RELIC_WEAPON_BRIDGE ? window.AFK_RELIC_WEAPON_BRIDGE.procHeal(player,Math.max(1, Math.floor(_thp * _pk.healPct)),wpn) : (player.hp = Math.min(player.mhp, player.hp + Math.max(1, Math.floor(_thp * _pk.healPct))))) /* relic-weapon-bridge:source-heal-7 */; updateUI(); } return; } }   // 🏺 遺物 曼陀羅之靈：奇古獸即死 proc（playerAttack 的 procInstakill 早退在 qigu 分支前→此處補上·傭兵版走 allyWeaponProcs 已含）；🐍 阿茲特獻祭亡靈 healPct：即死恢復被消滅敵人 HP%
@@ -3166,11 +3166,11 @@ function qiguPlayerAttack(target, wpn) {
     }
     magicStrikeProc(target);            // 魔擊（力量魔法杖）
     weaponSpellProc(target);            // 附魔施放：spellProc/procSkill/procPoison/procStatusSkill（巴風特魔杖/冰之女王魔杖/死亡之指等）
-}
+}finally{__P.x(__pi)}}
 // 奇古獸武器特效（隨強化提升機率）：共鳴=幻影衝擊(80~160無屬性固定)、寒冰=心靈破壞(玩家最大MP5%、不耗MP)
 /* relic-runtime:spell-qiguPlayerAttack */
 
-function qiguWeaponProc(target, wpn) {
+function qiguWeaponProc(target, wpn) {var __pi=__P.e(485);try{
     if (!wpn || !wpn.qiguProc || !target || target.curHp <= 0) return;
     let en = capWpnEn((player.eq.wpn && player.eq.wpn.en) || 0);
     if (Math.random() >= (1 + en) / 100) return;   // 1% + 每強化 +1%
@@ -3188,4 +3188,4 @@ function qiguWeaponProc(target, wpn) {
     dmg = (typeof window.__afkIlluWpnFix === 'function' && window.__afkIlluWpnFix()) ? illusionMagicDmg(dmg, true) : dmg;   /* 🔌 加掛版補丁:奇古獸內建魔法(幻影衝擊/心靈破壞)補上幻覺套裝 2/5 件 */ target.curHp -= (dmg=(window.AFK_CARD_COMBAT?window.AFK_CARD_COMBAT.damage(player,target,dmg,{nativeRefund:'terror',kind:'magic'}):dmg)); /* card-combat:refund-qiguWeaponProc */ /* card-combat:settle-qiguWeaponProc */ if (typeof terrorVisageOnDamage === 'function') terrorVisageOnDamage(target, dmg, 'magic'); target.justHit = 'magic'; mobWake(target);   // 🌅 巨大骷髏：奇古獸觸發法術視為魔法
     logCombat(`<span class="font-bold" style="color:#a78bfa;text-shadow:0 0 6px #7c3aed;">【${label}】</span>對 <span class="${getMobColor(target.lv)}">${target.n}</span> 造成 ${dmg} 點傷害！`, cls);
     if (target.curHp <= 0) killMob(mapState.targetIdx); else renderMobs();
-}
+}finally{__P.x(__pi)}}

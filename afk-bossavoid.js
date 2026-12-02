@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-bossavoid.js — 只迴避指定頭目：上游的「迴避頭目(瞬移卷軸)」原本全部都躲，改成每張地圖各自挑要躲哪幾隻
  *
  * 為什麼是「借上游的 noAutoTeleport 旗標」而不是自己攔瞬移：
@@ -20,7 +20,7 @@
  * ⚠️ DB / mapState / player / currentSlot 都是核心的 const/let，不掛 window：一律裸名存取。
  */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6420);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('bossavoid')) return;   // 🎚️ 外掛開關（id 已列在 afk-toggles 內建目錄）
 
   if (typeof window.autoActions !== 'function' || typeof DB === 'undefined' || !DB.maps || !DB.mobs) {
@@ -36,9 +36,9 @@
   var _nameMapKey = '';    // 名字集合的快取（場上的怪實例只有 n、沒有 id）
   var _nameSet = null;
 
-  function slotOf() { var n = +currentSlot; return (Number.isInteger(n) && n >= 1) ? n : 0; }
+  function slotOf() {var __pi=__P.e(6392);try{ var n = +currentSlot; return (Number.isInteger(n) && n >= 1) ? n : 0; }finally{__P.x(__pi)}}
 
-  function load() {
+  function load() {var __pi=__P.e(6393);try{
     var s = slotOf();
     if (_slot === s) return _byMap;
     _slot = s; _byMap = null; _nameMapKey = ''; _nameSet = null;
@@ -48,23 +48,23 @@
       if (o && typeof o === 'object' && !Array.isArray(o)) _byMap = o;
     } catch (e) {}
     return _byMap;
-  }
+  }finally{__P.x(__pi)}}
 
-  function save() {
+  function save() {var __pi=__P.e(6394);try{
     var s = slotOf();
     if (!s) return;
     try { localStorage.setItem(LS_PREFIX + s, JSON.stringify(_byMap || {})); } catch (e) {}
     _nameMapKey = ''; _nameSet = null;
-  }
+  }finally{__P.x(__pi)}}
 
-  function pickedIds(mapKey) {
+  function pickedIds(mapKey) {var __pi=__P.e(6395);try{
     var m = load();
     var a = m && m[mapKey];
     return (a && a.length) ? a : null;
-  }
+  }finally{__P.x(__pi)}}
 
   /** 這張圖玩家挑了哪幾隻（名字集合）；null＝沒挑＝全部迴避 */
-  function pickedNames(mapKey) {
+  function pickedNames(mapKey) {var __pi=__P.e(6396);try{
     var ids = pickedIds(mapKey);
     if (!ids) return null;
     if (_nameMapKey === mapKey && _nameSet) return _nameSet;
@@ -72,19 +72,19 @@
     for (var i = 0; i < ids.length; i++) { var d = DB.mobs[ids[i]]; if (d) set[d.n] = 1; }   // 認不得的 id 忽略：上游改 id 只會讓那一條失效
     _nameMapKey = mapKey; _nameSet = set;
     return set;
-  }
+  }finally{__P.x(__pi)}}
 
-  function setPicked(mapKey, ids) {
+  function setPicked(mapKey, ids) {var __pi=__P.e(6397);try{
     load();
     if (!_byMap) _byMap = {};
     if (ids && ids.length) _byMap[mapKey] = ids.slice();
     else delete _byMap[mapKey];   // 空的就不留條目，語意＝回到「全部迴避」
     save();
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 核心掛點 ──────────────────────────────────────────────────────
   var _origAutoActions = window.autoActions;
-  window.autoActions = function () {
+  window.autoActions = function () {var __pi=__P.e(6398);try{
     var picked = null;
     try {
       var cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current : '';
@@ -106,7 +106,7 @@
 
     try { return _origAutoActions.apply(this, arguments); }
     finally { if (touched) for (var j = 0; j < touched.length; j++) delete touched[j].noAutoTeleport; }
-  };
+  }finally{__P.x(__pi)}};
 
   /**
    * 給 afk-offline 的快速段用。
@@ -114,24 +114,24 @@
    * 所以上面那招在那裡吃不到，要由它主動問一次。
    * 回 true＝這隻該躲（等同上游今天的行為）。
    */
-  function shouldAvoid(m) {
+  function shouldAvoid(m) {var __pi=__P.e(6399);try{
     try {
       if (!m || !m.boss || m.noAutoTeleport) return false;
       var picked = pickedNames((typeof mapState !== 'undefined' && mapState) ? mapState.current : '');
       return !picked || !!picked[m.n];
     } catch (e) { return true; }   // 判斷不出來就照上游原行為（全部躲），不要因為外掛出錯而改變遊戲
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_BOSSAVOID = {
     shouldAvoid: shouldAvoid,
-    picked: function (mapKey) { var a = pickedIds(mapKey); return a ? a.slice() : []; },
+    picked: function (mapKey) {var __pi=__P.e(6400);try{ var a = pickedIds(mapKey); return a ? a.slice() : []; }finally{__P.x(__pi)}},
     set: setPicked,
     open: function () { openPanel(); }
   };
 
   // ── 這張圖有哪些「躲得掉」的頭目 ──────────────────────────────────
   //   帶 noAutoTeleport 的排除：上游對牠們從來就不會瞬移，列出來讓玩家勾等於騙人。
-  function bossesOf(mapKey) {
+  function bossesOf(mapKey) {var __pi=__P.e(6402);try{
     var out = [];
     try {
       var pool = DB.maps[mapKey];
@@ -144,23 +144,23 @@
         out.push({ id: id, n: d.n, lv: d.lv || 0 });
       }
     } catch (e) {}
-    out.sort(function (a, b) { return (a.lv - b.lv) || (a.n < b.n ? -1 : 1); });
+    out.sort(function (a, b) {var __pi=__P.e(6401);try{ return (a.lv - b.lv) || (a.n < b.n ? -1 : 1); }finally{__P.x(__pi)}});
     return out;
-  }
+  }finally{__P.x(__pi)}}
 
-  function curMap() { try { return (mapState && mapState.current) || ''; } catch (e) { return ''; } }
-  function mapLabel(k) {
+  function curMap() {var __pi=__P.e(6403);try{ try { return (mapState && mapState.current) || ''; } catch (e) { return ''; } }finally{__P.x(__pi)}}
+  function mapLabel(k) {var __pi=__P.e(6404);try{
     try {
       if (typeof _CARD_MAP_NAMES !== 'undefined' && _CARD_MAP_NAMES[k]) return _CARD_MAP_NAMES[k];
       return (typeof mapDisplayName === 'function' ? mapDisplayName(k) : null) || '';
     } catch (e) { return ''; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 面板 ──────────────────────────────────────────────────────────
   var layer = null, _panelMap = '';
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) {var __pi=__P.e(6406);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(6405);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
-  function renderRows() {
+  function renderRows() {var __pi=__P.e(6407);try{
     var box = document.getElementById('m-bav-list');
     if (!box) return;
     var list = bossesOf(_panelMap);
@@ -178,18 +178,18 @@
     box.innerHTML = html;
     var clr = document.getElementById('m-bav-clear');
     if (clr) clr.disabled = !AFK_BOSSAVOID.picked(_panelMap).length;
-  }
+  }finally{__P.x(__pi)}}
 
-  function toggleId(id) {
+  function toggleId(id) {var __pi=__P.e(6408);try{
     var ids = AFK_BOSSAVOID.picked(_panelMap);
     var at = ids.indexOf(id);
     if (at < 0) ids.push(id); else ids.splice(at, 1);
     setPicked(_panelMap, ids);
     renderRows();
     syncButton();
-  }
+  }finally{__P.x(__pi)}}
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(6411);try{
     if (document.getElementById('m-bav-modal')) return;
     var wrap = document.createElement('div');
     wrap.id = 'm-bav-modal';
@@ -202,16 +202,16 @@
     document.body.appendChild(wrap);
     wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
     document.getElementById('m-bav-x').addEventListener('click', close);
-    document.getElementById('m-bav-clear').addEventListener('click', function () {
+    document.getElementById('m-bav-clear').addEventListener('click', function () {var __pi=__P.e(6409);try{
       setPicked(_panelMap, []); renderRows(); syncButton();
-    });
-    document.getElementById('m-bav-list').addEventListener('click', function (e) {
+    }finally{__P.x(__pi)}});
+    document.getElementById('m-bav-list').addEventListener('click', function (e) {var __pi=__P.e(6410);try{
       var row = e.target.closest ? e.target.closest('.m-bav-row') : null;
       if (row) toggleId(row.getAttribute('data-id'));
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function openPanel() {
+  function openPanel() {var __pi=__P.e(6412);try{
     buildModal();
     _panelMap = curMap();
     var t = document.getElementById('m-bav-title');
@@ -220,17 +220,17 @@
     renderRows();
     document.getElementById('m-bav-modal').style.display = 'flex';
     layer = (window.AFK_UI && AFK_UI.openLayer) ? AFK_UI.openLayer(doClose) : null;   // 手機返回鍵 / ESC 可關
-  }
-  function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }
-  function doClose() {
+  }finally{__P.x(__pi)}}
+  function close() {var __pi=__P.e(6413);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else doClose(); }finally{__P.x(__pi)}}
+  function doClose() {var __pi=__P.e(6414);try{
     layer = null;
     var m = document.getElementById('m-bav-modal');
     if (m) m.style.display = 'none';
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 入口：緊接在上游「迴避頭目(瞬移卷軸)」那一列下面 ───────────────
   //   放這裡而不是自動化分頁底部的外掛列：這是那顆勾選框的細部設定，隔一整頁玩家不會把兩件事聯想在一起。
-  function syncButton() {
+  function syncButton() {var __pi=__P.e(6415);try{
     var b = document.getElementById('m-bav-entry');
     if (!b) return;
     var map = curMap();
@@ -241,9 +241,9 @@
     else if (ids.length === 1 && DB.mobs[ids[0]]) txt = '迴避對象：' + DB.mobs[ids[0]].n;
     else txt = '迴避對象：' + ids.length + ' 隻';
     if (b.textContent !== txt) b.textContent = txt;
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectEntry() {
+  function injectEntry() {var __pi=__P.e(6416);try{
     if (document.getElementById('m-bav-entry')) { syncButton(); return true; }
     var tp = document.getElementById('set-teleport');
     if (!tp) return false;
@@ -258,9 +258,9 @@
     host.parentElement.insertBefore(b, host.nextSibling);
     syncButton();
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCss() {
+  function injectCss() {var __pi=__P.e(6417);try{
     if (document.getElementById('m-bav-css')) return;
     var st = document.createElement('style');
     st.id = 'm-bav-css';
@@ -289,16 +289,16 @@
       '.m-bav-btn:disabled{opacity:.45;cursor:default;background:#334155;}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6419);try{
     injectCss();
     injectEntry();
     // 勾選框那一列是靜態 DOM，但換地圖/換角色時按鈕文字要跟著變；順便兜「入口被重繪洗掉」的情況。
-    setInterval(function () { if (document.hidden) return; if (!injectEntry()) return; syncButton(); }, 1500);   // 純 DOM,背景分頁跳過(迴避邏輯在 autoActions wrapper,不受影響)
+    setInterval(function () {var __pi=__P.e(6418);try{ if (document.hidden) return; if (!injectEntry()) return; syncButton(); }finally{__P.x(__pi)}}, 1500);   // 純 DOM,背景分頁跳過(迴避邏輯在 autoActions wrapper,不受影響)
     try { console.log('[AFK-bossavoid] hooks OK — 只迴避指定頭目已啟用。'); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-polys.js — 變身補齊（資料來源：天堂透視鏡 www.ttmi.me 速度表．變身，玩家 2026-10-22 指定）
  *
  * 新增（攻擊速度、移動速度、施法速度、硬直都照透視鏡速度表；同名多等級的取最低等級那一列）：
@@ -14,18 +14,18 @@
  * 戰鬥動畫：死騎四種借用烈焰的死亡騎士、絲莉安借用莉絲安；其他沒有專屬圖的借用氣質相近的變身（見 BORROW），夏納穿真夏納的圖
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(7100);try{
   var T = window.AFK_TOGGLES;
   if (typeof POLY_TIERS === 'undefined') { console.warn('[AFK-polys] 找不到變身表，略過'); return; }
 
   // 透視鏡 11 欄 → 遊戲武器家族
   var COLS = [['單手劍'], ['單手鈍器', '雙手鈍器'], ['弓', '十字弓'], ['單手矛', '雙手矛'], ['魔杖'], ['匕首'], ['雙手劍'], ['雙刀'], ['鋼爪', '奇古獸'], ['鎖鏈劍'], ['雙斧']];
-  var form = function (n, lv, atk, walk, castDir, stunSec, extra) {
+  var form = function (n, lv, atk, walk, castDir, stunSec, extra) {var __pi=__P.e(7091);try{
     var apm = {};
-    atk.forEach(function (v, i) { if (v > 0) COLS[i].forEach(function (f) { apm[f] = v; }); });
+    atk.forEach(function (v, i) {var __pi=__P.e(7090);try{ if (v > 0) COLS[i].forEach(function (f) { apm[f] = v; }); }finally{__P.x(__pi)}});
     var o = { n: n, lv: lv, apm: apm, wlk: Math.max(6, Math.round(1440 / (walk || 90))), cast: castDir > 0 ? Math.round(600 / castDir * 10) / 10 : 12, stun: Math.max(1, Math.round(stunSec * 10)) };
     return Object.assign(o, extra || {});
-  };
+  }finally{__P.x(__pi)}};
   var DK = [120, 96, 0, 110, 120, 130, 102, 120, 120, 110, 96];
   var LV52 = [
     form('拉曼斯', 52, [96, 84, 0, 96, 96, 102, 84, 96, 96, 0, 84], 90, 75, 0.58),
@@ -58,11 +58,11 @@
   // is disabled. This is data only; inserting normal forms still obeys its switch.
   window.__afkPolyCatalog = LV52.concat(LV80, CTRL);
   if (T && !T.enabled('polys')) return;
-  var exists = function (n) { return POLY_TIERS.some(function (t) { return t.forms.some(function (f) { return f.n === n; }); }); };
-  var tierFor = function (lv) { for (var i = 0; i < POLY_TIERS.length; i++) if (lv >= POLY_TIERS[i].min && lv <= POLY_TIERS[i].max) return POLY_TIERS[i]; return POLY_TIERS[POLY_TIERS.length - 1]; };
+  var exists = function (n) {var __pi=__P.e(7093);try{ return POLY_TIERS.some(function (t) {var __pi=__P.e(7092);try{ return t.forms.some(function (f) { return f.n === n; }); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var tierFor = function (lv) {var __pi=__P.e(7094);try{ for (var i = 0; i < POLY_TIERS.length; i++) if (lv >= POLY_TIERS[i].min && lv <= POLY_TIERS[i].max) return POLY_TIERS[i]; return POLY_TIERS[POLY_TIERS.length - 1]; }finally{__P.x(__pi)}};
   var added = [];
-  LV52.concat(LV80).forEach(function (f) { if (exists(f.n)) return; tierFor(f.lv).forms.push(f); added.push(f.n); });
-  try { CTRL.forEach(function (f) { if (CONTROL_ONLY_POLY_FORMS.some(function (x) { return x.n === f.n; })) return; f.c = 'text-pink-300'; CONTROL_ONLY_POLY_FORMS.push(f); added.push(f.n); }); } catch (e) {}
+  LV52.concat(LV80).forEach(function (f) {var __pi=__P.e(7095);try{ if (exists(f.n)) return; tierFor(f.lv).forms.push(f); added.push(f.n); }finally{__P.x(__pi)}});
+  try { CTRL.forEach(function (f) {var __pi=__P.e(7096);try{ if (CONTROL_ONLY_POLY_FORMS.some(function (x) { return x.n === f.n; })) return; f.c = 'text-pink-300'; CONTROL_ONLY_POLY_FORMS.push(f); added.push(f.n); }finally{__P.x(__pi)}}); } catch (e) {}
   try { ['安迪斯', '姬武者', '絲莉安'].forEach(function (n) { RANGED_POLY_FORMS.add(n); }); } catch (e) {}
   // 戰鬥動畫借用
   try {
@@ -81,23 +81,23 @@
   };
   // 自製變身圖（scripts/forge-morph.py 以相近變身逐幀重新上色、加配件）：有自己的三方向資料夾，直接當成正式動畫
   var FORGED = { '忍者': '黑暗妖精刺客' };
-  try { Object.keys(FORGED).forEach(function (n) { MORPH_BATTLE_ANIM.add(n); if (MORPH_ANIM_3DIR.has(FORGED[n])) MORPH_ANIM_3DIR.add(n); }); } catch (e) {}
+  try { Object.keys(FORGED).forEach(function (n) {var __pi=__P.e(7097);try{ MORPH_BATTLE_ANIM.add(n); if (MORPH_ANIM_3DIR.has(FORGED[n])) MORPH_ANIM_3DIR.add(n); }finally{__P.x(__pi)}}); } catch (e) {}
   var borrowed = [];
-  try { Object.keys(BORROW).forEach(function (n) { if (!MORPH_BATTLE_ALIAS[n] && MORPH_BATTLE_ANIM.has(BORROW[n])) { MORPH_BATTLE_ALIAS[n] = BORROW[n]; borrowed.push(n); } }); } catch (e) {}
+  try { Object.keys(BORROW).forEach(function (n) {var __pi=__P.e(7098);try{ if (!MORPH_BATTLE_ALIAS[n] && MORPH_BATTLE_ANIM.has(BORROW[n])) { MORPH_BATTLE_ALIAS[n] = BORROW[n]; borrowed.push(n); } }finally{__P.x(__pi)}}); } catch (e) {}
   // 夏納：原本維持職業外觀，改穿真夏納的職業式變身圖（速度仍是夏納自己的）
   try {
     if (typeof window._actorBattleForm === 'function' && typeof TRUE_SHANNA_ANIM_SETS !== 'undefined') {
       var oABF = window._actorBattleForm;
-      window._actorBattleForm = function (actor, allyGrp) {
+      window._actorBattleForm = function (actor, allyGrp) {var __pi=__P.e(7099);try{
         try {
           var pf = actor && (actor._setPoly || ((actor.buffs && actor.buffs.poly > 0 && actor.poly) ? actor.poly : null));
           if (pf && pf.n === '夏納' && actor.avatar && TRUE_SHANNA_ANIM_SETS[actor.avatar]) { var cf = _classForm(actor, !!allyGrp, '真夏納'); if (cf) return cf; }
         } catch (e) {}
         return oABF.apply(this, arguments);
-      };
+      }finally{__P.x(__pi)}};
     }
   } catch (e) {}
 
   window.__afkPolys = { added: added, borrowed: borrowed, BORROW: BORROW, FORGED: FORGED };
   console.log('[AFK-polys] 已啟用：新增 ' + added.length + ' 種變身');
-})();
+}finally{__P.x(__pi)}})();

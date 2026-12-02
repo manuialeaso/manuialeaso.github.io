@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-ancient.js — 古代藥水系列＋席琳夢域鏡補血 ×1.5（玩家 2026-10-25 指定；2026-10-28 由 ×3 降為 ×1.5）
  *
  * 古代藥水（天堂透視鏡：古代體力恢復劑系列；本作補量依原作 ×10）
@@ -12,39 +12,39 @@
  *   例：古代終極 480～540 → 720～810；之後才算體質／娃娃加成、轉生 ×3、命運迴響等，最後才是四龍的死亡藥水
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(5912);try{
   if (typeof DB === 'undefined' || !DB.items) return;
   var POTS = [
     ['potion_heal_anc1', '古代體力恢復劑', 100, 160, 2000, 'text-rose-300', '古代體力恢復劑.png', '古代人以失傳的鍊金術調配的治癒藥水，玻璃瓶上刻著已經沒人讀得懂的文字。'],
     ['potion_heal_anc2', '古代強力體力恢復劑', 160, 480, 6000, 'text-amber-300', '古代強力體力恢復劑.png', '古代戰士出征前一定會帶上的濃縮藥劑，喝下時能聽見遠方戰鼓的回音。'],
     ['potion_heal_anc3', '古代終極體力恢復劑', 480, 540, 20000, 'text-sky-200', '古代終極體力恢復劑.png', '據說是殷海薩的神官為聖戰調製的秘藥。瓶底沉著一點點不會溶解的光。']
   ];
-  POTS.forEach(function (x) {
+  POTS.forEach(function (x) {var __pi=__P.e(5902);try{
     if (DB.items[x[0]]) return;
     DB.items[x[0]] = { n: x[1], type: 'pot', req: 'all', p: x[4], c: x[5], val: Math.round((x[2] + x[3]) / 2), valMin: x[2], valMax: x[3], gachaWeight: 0,
       img: 'assets/icons/items/' + x[6], d: x[7] + '恢復 ' + x[2] + '～' + x[3] + ' 點體力（天堂透視鏡：古代體力恢復劑系列）。席琳夢域鏡中基礎補量 ×1.5。' };
-  });
+  }finally{__P.x(__pi)}});
   // 濃縮古代藥水（玩家 2026-11-02 01:02）：一罐＝三罐古代藥水的補量；工匠薩克的濃縮藥水配方改做這個（古代藥水 ×3＋金幣），圖示沿用原本的濃縮藥水
   var CPOTS = [
     ['potion_heal_canc1', '濃縮古代體力恢復劑', 'potion_heal_anc1', 'text-rose-300', 'assets/icons/ttmi/i158.png'],
     ['potion_heal_canc2', '濃縮古代強力體力恢復劑', 'potion_heal_anc2', 'text-amber-300', 'assets/icons/items/食人巨魔的血.png'],
     ['potion_heal_canc3', '濃縮古代終極體力恢復劑', 'potion_heal_anc3', 'text-sky-200', 'assets/icons/ttmi/i159.png']
   ];
-  CPOTS.forEach(function (x) {
+  CPOTS.forEach(function (x) {var __pi=__P.e(5903);try{
     var b = DB.items[x[2]]; if (!b || DB.items[x[0]]) return;
     var lo = b.valMin * 3, hi = b.valMax * 3;
     DB.items[x[0]] = { n: x[1], type: 'pot', req: 'all', p: b.p * 3, c: x[3], val: Math.round((lo + hi) / 2), valMin: lo, valMax: hi, gachaWeight: 0, img: x[4], afkCondensed: x[2],
       d: '把三罐' + b.n + '濃縮成一罐。恢復 ' + lo + '～' + hi + ' 點體力（＝' + b.n + ' ×3）。奇岩的工匠 薩克用' + b.n + ' ×3 製作。' };
-  });
+  }finally{__P.x(__pi)}});
   var PACKS = [['potion_anc_pack2_30', 'potion_heal_anc2', 30], ['potion_anc_pack3_30', 'potion_heal_anc3', 30], ['potion_anc_pack2_45', 'potion_heal_anc2', 45], ['potion_anc_pack3_45', 'potion_heal_anc3', 45], ['potion_anc_pack2_300', 'potion_heal_anc2', 300], ['potion_anc_pack3_300', 'potion_heal_anc3', 300]];
-  PACKS.forEach(function (x) {
+  PACKS.forEach(function (x) {var __pi=__P.e(5904);try{
     var t = DB.items[x[1]]; if (!t || DB.items[x[0]]) return;
     DB.items[x[0]] = { n: t.n + x[2] + '個包', type: 'etc', p: Math.round(t.p * x[2] * 0.95), c: t.c, gachaWeight: 0, eff: 'afk_pack', afkPack: { id: x[1], n: x[2] }, img: t.img,
       d: '用皮繩捆好的一包' + t.n + '。開啟能獲得' + t.n + ' ' + x[2] + ' 個。' };
-  });
+  }finally{__P.x(__pi)}});
   if (typeof window.useItem === 'function') {
     var oUse = window.useItem;
-    window.useItem = function (u) {
+    window.useItem = function (u) {var __pi=__P.e(5905);try{
       try {
         var it = (player.inv || []).find(function (i) { return i && i.uid === u; }), d = it && DB.items[it.id];
         if (d && d.afkPack && DB.items[d.afkPack.id]) {
@@ -57,33 +57,33 @@
         }
       } catch (e) {}
       return oUse.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   // 商店：賣白色藥水的商人一起賣古代藥水與藥水包
   if (typeof window.getShopItemsForNpc === 'function') {
     var oShop = window.getShopItemsForNpc;
-    window.getShopItemsForNpc = function () {
+    window.getShopItemsForNpc = function () {var __pi=__P.e(5907);try{
       var r = oShop.apply(this, arguments);
-      try { if (r && r.indexOf('potion_ult') >= 0) { var add = POTS.map(function (x) { return x[0]; }).concat(PACKS.map(function (x) { return x[0]; })).filter(function (id) { return DB.items[id] && r.indexOf(id) < 0; }); var at = r.indexOf('potion_ult') + 1; r = r.slice(0, at).concat(add, r.slice(at)); } } catch (e) {}
+      try { if (r && r.indexOf('potion_ult') >= 0) { var add = POTS.map(function (x) { return x[0]; }).concat(PACKS.map(function (x) { return x[0]; })).filter(function (id) {var __pi=__P.e(5906);try{ return DB.items[id] && r.indexOf(id) < 0; }finally{__P.x(__pi)}}); var at = r.indexOf('potion_ult') + 1; r = r.slice(0, at).concat(add, r.slice(at)); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 喝藥水的下拉選單
   try {
     var sel = document.getElementById('set-pot');
-    if (sel) POTS.concat(CPOTS.map(function (x) { return [x[0], x[1], 0, 0, 0, x[3]]; })).forEach(function (x) { if (sel.querySelector('option[value="' + x[0] + '"]')) return; var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; o.className = x[5]; sel.appendChild(o); });
+    if (sel) POTS.concat(CPOTS.map(function (x) { return [x[0], x[1], 0, 0, 0, x[3]]; })).forEach(function (x) {var __pi=__P.e(5908);try{ if (sel.querySelector('option[value="' + x[0] + '"]')) return; var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; o.className = x[5]; sel.appendChild(o); }finally{__P.x(__pi)}});
   } catch (e) {}
 
   // ── 席琳夢域鏡：治癒藥水基礎補量 ×1.5 ──
-  var dreamOn = function () { try { return !!(player && player.sherineDream && player.sherineMad); } catch (e) { return false; } };
+  var dreamOn = function () {var __pi=__P.e(5909);try{ try { return !!(player && player.sherineDream && player.sherineMad); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var DREAM_POT = 1.5;
   if (typeof window.potionHealBase === 'function') {
     var oPHB = window.potionHealBase;
-    window.potionHealBase = function () { var v = oPHB.apply(this, arguments); return dreamOn() ? Math.floor(v * DREAM_POT) : v; };
+    window.potionHealBase = function () {var __pi=__P.e(5910);try{ var v = oPHB.apply(this, arguments); return dreamOn() ? Math.floor(v * DREAM_POT) : v; }finally{__P.x(__pi)}};
   }
   if (typeof window._updateUIImpl === 'function') {
     var oUI = window._updateUIImpl;
-    window._updateUIImpl = function () {
+    window._updateUIImpl = function () {var __pi=__P.e(5911);try{
       var r = oUI.apply(this, arguments);
       try {
         var el = document.getElementById('dt-potion'); if (!el) return r;
@@ -91,8 +91,8 @@
         if (base > 1) { var t = String(el.textContent).replace(/\s*·.*$/, '') + ' · 基礎 ×' + base + (dreamOn() ? '（夢域）' : ''); if (el.textContent !== t) el.textContent = t; }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   window.__afkAncient = { CPOTS: CPOTS.map(function (x) { return x[0]; }), CBASE: CPOTS.map(function (x) { return x[2]; }), POTS: POTS.map(function (x) { return x[0]; }), PACKS: PACKS.map(function (x) { return x[0]; }), DREAM_POT: DREAM_POT };
   console.log('[AFK-ancient] 已啟用：古代藥水系列、席琳夢域鏡藥水 ×1.5');
-})();
+}finally{__P.x(__pi)}})();

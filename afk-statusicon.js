@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-statusicon.js — 手機的狀態圖示縮小一半
  *
  * 問題:狀態列(#status-icon-bar)是絕對定位浮在戰鬥畫面上的,圖示固定 28px。桌機的戰鬥區很寬,
@@ -17,7 +17,7 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-statusicon.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3970);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -43,4 +43,4 @@
   (document.head || document.documentElement).appendChild(s);
 
   console.log('[AFK-statusicon] hooks OK — 手機狀態圖示 28→' + SIZE + 'px。');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mapsync.js — 地圖下拉選單自我校正（不改任何回城/出發規則）
  *
  * 問題（玩家回報，2026-10-20）：回城／出發後，「地區」下拉偶爾顯示成清單第一項（銀騎士村），
@@ -17,37 +17,37 @@
  * 成本：每秒讀兩個 select 的 value＋一次 mapRegionOf 查表，不寫 DOM（不一致時才寫）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3331);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('mapsync')) return;
   if (typeof window.syncMapSelectors !== 'function' || typeof window.mapRegionOf !== 'function') return;
 
   var trail = [];
-  var note = function (what) {
+  var note = function (what) {var __pi=__P.e(3322);try{
     var st = '';
     try { st = (new Error().stack || '').split('\n').slice(2, 6).map(function (s) { return s.trim(); }).join(' ← '); } catch (e) {}
     trail.push(new Date().toLocaleTimeString() + ' ' + what + '  ' + st);
     if (trail.length > 8) trail.shift();
-  };
+  }finally{__P.x(__pi)}};
 
   // 診斷：攔左選單的 value / selectedIndex 寫入與選項重建（只記錄，不改行為）
-  var hookCat = function () {
+  var hookCat = function () {var __pi=__P.e(3326);try{
     var c = document.getElementById('map-category');
     if (!c || c.__afkMapsync) return;
     c.__afkMapsync = true;
     try {
       var dv = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
-      Object.defineProperty(c, 'value', { configurable: true, get: function () { return dv.get.call(this); }, set: function (v) { dv.set.call(this, v); note('左選單.value=' + v); } });
+      Object.defineProperty(c, 'value', { configurable: true, get: function () { return dv.get.call(this); }, set: function (v) {var __pi=__P.e(3323);try{ dv.set.call(this, v); note('左選單.value=' + v); }finally{__P.x(__pi)}} });
       var di = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
-      Object.defineProperty(c, 'selectedIndex', { configurable: true, get: function () { return di.get.call(this); }, set: function (v) { di.set.call(this, v); note('左選單.selectedIndex=' + v); } });
-      new MutationObserver(function () { trail.push(new Date().toLocaleTimeString() + ' 左選單選項被重建（' + c.options.length + ' 項，目前=' + c.value + '）'); if (trail.length > 8) trail.shift(); }).observe(c, { childList: true });
+      Object.defineProperty(c, 'selectedIndex', { configurable: true, get: function () { return di.get.call(this); }, set: function (v) {var __pi=__P.e(3324);try{ di.set.call(this, v); note('左選單.selectedIndex=' + v); }finally{__P.x(__pi)}} });
+      new MutationObserver(function () {var __pi=__P.e(3325);try{ trail.push(new Date().toLocaleTimeString() + ' 左選單選項被重建（' + c.options.length + ' 項，目前=' + c.value + '）'); if (trail.length > 8) trail.shift(); }finally{__P.x(__pi)}}).observe(c, { childList: true });
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
-  var hiddenMode = function () {
+  var hiddenMode = function () {var __pi=__P.e(3327);try{
     var c = document.getElementById('map-category'), s = document.getElementById('map-select');
     return !c || !s || c.classList.contains('hidden') || s.classList.contains('hidden');
-  };
-  var check = function (reason) {
+  }finally{__P.x(__pi)}};
+  var check = function (reason) {var __pi=__P.e(3328);try{
     try {
       if (typeof player === 'undefined' || !player || !player.cls || typeof mapState === 'undefined' || !mapState.current) return;
       if (typeof state !== 'undefined' && state.ff) return;
@@ -62,20 +62,20 @@
       console.warn('[AFK-mapsync] 下拉與所在地不一致，已校正（' + reason + '）：左=' + c.value + ' 右=' + s.value + ' → 地區=' + exp + ' 地圖=' + cur + '\n最近的選單變動：\n' + trail.join('\n'));
       syncMapSelectors();
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   hookCat();
   setInterval(function () { hookCat(); check('定期檢查'); }, 1000);
-  ['returnToTown', 'departToLastBattle', 'loadGame'].forEach(function (fn) {
+  ['returnToTown', 'departToLastBattle', 'loadGame'].forEach(function (fn) {var __pi=__P.e(3330);try{
     var orig = window[fn];
     if (typeof orig !== 'function') return;
-    window[fn] = function () {
+    window[fn] = function () {var __pi=__P.e(3329);try{
       var r = orig.apply(this, arguments);
       setTimeout(function () { check(fn + ' 之後'); }, 0);
       setTimeout(function () { check(fn + ' 之後 0.5 秒'); }, 500);
       return r;
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   window.__afkMapsyncTrail = function () { return trail.slice(); };
   console.log('[AFK-mapsync] 地圖下拉自我校正已啟用');
-})();
+}finally{__P.x(__pi)}})();

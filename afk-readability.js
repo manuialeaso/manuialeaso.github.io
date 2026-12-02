@@ -1,19 +1,19 @@
-/* Consistent typography and bounded dialogs. No battle timer or save writes. */
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* Consistent typography and bounded dialogs. No battle timer or save writes. */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(9520);try{
     var T = window.AFK_TOGGLES;
     if (T) T.register({ id: 'readability', name: '文字與對話框整理', desc: '統一說明字級、加大操作區，讓長說明與對話框在手機和平板內完整捲動。', group: '遊戲介面' });
-    function apply() { if (document.body) document.body.classList.toggle('afk-readable', !T || T.enabled('readability')); }
+    function apply() {var __pi=__P.e(9511);try{ if (document.body) document.body.classList.toggle('afk-readable', !T || T.enabled('readability')); }finally{__P.x(__pi)}}
     apply();
     if (T && T.set) {
         var oldSet = T.set;
-        T.set = function (id) { var v = oldSet.apply(this, arguments); if (id === 'readability') apply(); return v; };
+        T.set = function (id) {var __pi=__P.e(9512);try{ var v = oldSet.apply(this, arguments); if (id === 'readability') apply(); return v; }finally{__P.x(__pi)}};
     }
     // Reuse native stat values; change only their labels and the relic's
     // acquisition route. The native "noEnhance" flag still blocks scrolls.
     if (typeof window.buildItemDescHTML === 'function') {
         var oldDescription = window.buildItemDescHTML;
-        window.buildItemDescHTML = function (item) {
+        window.buildItemDescHTML = function (item) {var __pi=__P.e(9514);try{
             var html = oldDescription.apply(this, arguments);
             if (T && !T.enabled('readability')) return html;
             var d = item && typeof DB !== 'undefined' && DB.items[item.id];
@@ -25,25 +25,25 @@
                     : '請至燃柳村找哈瑪大師合成；一般強化卷軸不適用。';
                 html = html.replace(/<span class="text-rose-300 font-bold">無法強化<\/span>/g, '<span class="text-amber-300">' + route + '</span>');
             }
-            return html.split(/(<[^>]*>)/g).map(function (part) {
+            return html.split(/(<[^>]*>)/g).map(function (part) {var __pi=__P.e(9513);try{
                 if (part.charAt(0) === '<') return part;
                 return part.replace(/HP恢復/g, '生命自然恢復').replace(/MP恢復/g, '魔力自然恢復')
                     .replace(/防禦\(AC\):/g, '防禦：').replace(/魔防\(MR\):/g, '魔法防禦：')
                     .replace(/迴避\(ER\)/g, '遠距迴避').replace(/([\u3400-\u9fff])([+−-])(?=\d)/g, '$1 $2');
-            }).join('');
-        };
+            }finally{__P.x(__pi)}}).join('');
+        }finally{__P.x(__pi)}};
     }
     // 說明文字去掉重複數值時，「最大 HP +50」會剩下「最大」，套裝【…】段落也會被誤刪 → 套裝段落原樣保留、先拿掉「最大」前綴
     if (typeof window.tooltipItemDescription === 'function' && !window.tooltipItemDescription.__afkFix) {
         var oldTip = window.tooltipItemDescription;
-        var fixTip = function (d, itemId) {
+        var fixTip = function (d, itemId) {var __pi=__P.e(9515);try{
             if (!d || typeof d.d !== 'string' || !d.d) return oldTip.apply(this, arguments);
             var raw = d.d, cut = raw.indexOf('【'), head = cut >= 0 ? raw.slice(0, cut) : raw, tail = cut >= 0 ? raw.slice(cut) : '';
             head = head.replace(/最大\s*(?=[HM]P\s*[+＋])/g, '');
             if (d.ac) head = head.replace(new RegExp('(^|[、，；;。\\s])AC\\s*' + Math.abs(Number(d.ac)) + '(?!\\d)', 'g'), '$1AC +' + Math.abs(Number(d.ac)));
             var out = oldTip.call(this, Object.assign({}, d, { d: head }), itemId);
             return (out + tail).trim();
-        };
+        }finally{__P.x(__pi)}};
         fixTip.__afkFix = true;
         window.tooltipItemDescription = fixTip;
         try { (0, eval)('tooltipItemDescription = window.tooltipItemDescription'); } catch (e) {}
@@ -128,19 +128,19 @@ body.afk-readable #modal-actions button{white-space:normal;min-height:44px}
     document.head.appendChild(s);
     // Only new top-level overlays are observed; battle subtree updates are not.
     var dialogs = { 'm-wiki-modal': '冒險小百科', 'm-dex-modal': '怪物與掉落查詢', 'item-modal': '物品說明', 'poly-modal': '選擇變身', 'afk-toggles-overlay': '外掛開關', 'afk-alert-card': '提示', 'afk-confirm-card': '確認' };
-    function label(node) {
+    function label(node) {var __pi=__P.e(9516);try{
         if (!node || node.nodeType !== 1) return;
         if (dialogs[node.id]) { node.setAttribute('role','dialog'); node.setAttribute('aria-modal','true'); node.setAttribute('aria-label',dialogs[node.id]); }
-    }
+    }finally{__P.x(__pi)}}
     Object.keys(dialogs).forEach(function (id) { label(document.getElementById(id)); });
-    if (document.body && window.MutationObserver) new MutationObserver(function (list) { list.forEach(function (record) { record.addedNodes.forEach(label); }); }).observe(document.body,{childList:true});
+    if (document.body && window.MutationObserver) new MutationObserver(function (list) {var __pi=__P.e(9517);try{ list.forEach(function (record) { record.addedNodes.forEach(label); }); }finally{__P.x(__pi)}}).observe(document.body,{childList:true});
     // Keep keyboard navigation within the dialog that currently owns focus.
-    document.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', function (e) {var __pi=__P.e(9519);try{
         if (e.key !== 'Tab' || T && !T.enabled('readability')) return;
         var d = document.activeElement && document.activeElement.closest('[role="dialog"]'); if (!d) return;
-        var list = Array.from(d.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]')).filter(function (el) { return el.getClientRects().length > 0; });
+        var list = Array.from(d.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex="0"]')).filter(function (el) {var __pi=__P.e(9518);try{ return el.getClientRects().length > 0; }finally{__P.x(__pi)}});
         if (!list.length) return;
         if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); list[list.length-1].focus(); }
         else if (!e.shiftKey && document.activeElement === list[list.length-1]) { e.preventDefault(); list[0].focus(); }
-    });
-})();
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}})();

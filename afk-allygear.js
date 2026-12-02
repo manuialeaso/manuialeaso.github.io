@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-allygear.js — 傭兵的兩個介面（Ping 2026-11-13 17:31 確認，參考 lostshin 版的做法、照本版架構重寫）
  *
  *   一、傭兵公會「裝備」改成圖形畫面（取代原本的文字清單 renderAllyEquipmentManager）：
@@ -8,15 +8,15 @@
  *   二、隊伍名單點傭兵 → 即時小視窗（能力：增益、異常狀態、角色能力；裝備：紙娃娃、負重、AC，只能看），每秒更新。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19541);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'allygear', name: '傭兵換裝畫面與隊員即時視窗', group: '介面', desc: '傭兵公會的圖形換裝畫面；隊伍名單點名字看隊員的增益、能力與裝備' });
   if (T && !T.enabled('allygear')) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(19476);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var N = function (x) { return Number(x) || 0; };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var strip = function (h) { return String(h || '').replace(/<[^>]*>/g, ''); };
-  var fmt = function (v) { v = Math.round(N(v) * 10) / 10; return v.toLocaleString(); };
+  var esc = function (s) {var __pi=__P.e(19478);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(19477);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var strip = function (h) {var __pi=__P.e(19479);try{ return String(h || '').replace(/<[^>]*>/g, ''); }finally{__P.x(__pi)}};
+  var fmt = function (v) {var __pi=__P.e(19480);try{ v = Math.round(N(v) * 10) / 10; return v.toLocaleString(); }finally{__P.x(__pi)}};
 
   // ── 紙娃娃（座標同 js/19 裝備視窗）──
   var PAGES = [
@@ -28,19 +28,19 @@
   var LBL = { helm: '頭盔', ear1: '耳環 1', ear2: '耳環 2', amulet: '項鍊', gloves: '手套', cloak: '斗篷', tshirt: 'T恤', wpn: '主手', shield: '盾牌', offwpn: '副手', armor: '盔甲', ring1: '戒指 1', ring2: '戒指 2', belt: '腰帶', ring3: '戒指 3', ring4: '戒指 4', shin: '脛甲', boots: '長靴', doll: '娃娃', arrow: '箭矢',
     eye: '魔眼', rem_eye: '遺骸・眼', rem_soul: '之魂', rem_blood: '遺骸・血', rem_scale: '遺骸・鱗', rem_bone: '遺骸・骨', rem_fang: '遺骸・牙', rem_heart: '遺骸・心', rem_flesh: '遺骸・肉', rem_claw: '遺骸・爪', holy: '聖物', engrave: '遠征徽記', bracelet: '手環', bracelet2: '手環', mio: '密奧', sigil: '聖紋', guard: '守護者' };
   var TPL = { royal: '王族', knight: '騎士', mage: '法師', elf: '妖精', dark: '黑妖', illusion: '幻術', dragon: '龍騎', warrior: '戰士' };
-  var tplUrl = function (a) {
+  var tplUrl = function (a) {var __pi=__P.e(19481);try{
     var c = TPL[a && a.cls]; if (!c) return 'public/assets/login/EQ%20UI/' + encodeURIComponent('原圖.webp') + '?v=20260713';
     var av = String(a.avatar || ''), f = av.indexOf('女') === 0 || av === '公主';
     return 'public/assets/login/EQ%20UI/' + encodeURIComponent((f ? '女' : '男') + c + '.webp') + '?v=20260713';
-  };
-  var icon = function (d) { try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return ''; } };
-  var enOf = function (it, d) { try { return typeof capEn === 'function' ? capEn(it.en, d) : N(it.en); } catch (e) { return N(it.en); } };
-  var itemName = function (it, actor) {
+  }finally{__P.x(__pi)}};
+  var icon = function (d) {var __pi=__P.e(19482);try{ try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  var enOf = function (it, d) {var __pi=__P.e(19483);try{ try { return typeof capEn === 'function' ? capEn(it.en, d) : N(it.en); } catch (e) { return N(it.en); } }finally{__P.x(__pi)}};
+  var itemName = function (it, actor) {var __pi=__P.e(19484);try{
     try { if (actor && typeof _withAllyEquipmentContext === 'function' && actor !== P()) return strip(_withAllyEquipmentContext(actor, function () { return getItemFullName(it); })); return strip(getItemFullName(it)); } catch (e) { var d = DB.items[it.id]; return d ? d.n : it.id; }
-  };
-  var doll = function (actor, page, mode) {
+  }finally{__P.x(__pi)}};
+  var doll = function (actor, page, mode) {var __pi=__P.e(19486);try{
     var eq = actor.eq || {}, h = '<div class="ag-doll" data-ag-mode="' + mode + '"><img class="ag-doll-bg" src="' + tplUrl(actor) + '" alt="" draggable="false">';
-    PAGES[page].forEach(function (pos) {
+    PAGES[page].forEach(function (pos) {var __pi=__P.e(19485);try{
       var k = pos[0], alt = pos[3], key = alt && eq[alt] ? alt : k, it = eq[key], d = it && DB.items[it.id];
       if (page === 1 && !it && !/^(eye|rem_)/.test(k)) return;   // 第二頁：有裝東西才畫（聖物、徽記、手環…看本人的開放條件，這裡只列出已裝備的）
       var nm = d ? itemName(it, actor) : '';
@@ -52,14 +52,14 @@
         if (N(it.en) > 0) h += '<span class="equipment-slot-enhance">+' + enOf(it, d) + '</span>'; else if (N(it.cnt) > 1) h += '<span class="equipment-slot-count">' + N(it.cnt).toLocaleString() + '</span>';
       }
       h += '<span class="ag-slot-lbl">' + esc(LBL[key] || key) + '</span></button>';
-    });
+    }finally{__P.x(__pi)}});
     return h + '</div>';
-  };
-  var pager = function (cur, attr) { return '<div class="ag-pages">' + [0, 1].map(function (i) { return '<button type="button" class="ag-page" ' + attr + '="' + i + '" aria-pressed="' + (cur === i) + '">裝備 ' + (i + 1) + '</button>'; }).join('') + '</div>'; };
+  }finally{__P.x(__pi)}};
+  var pager = function (cur, attr) {var __pi=__P.e(19488);try{ return '<div class="ag-pages">' + [0, 1].map(function (i) {var __pi=__P.e(19487);try{ return '<button type="button" class="ag-page" ' + attr + '="' + i + '" aria-pressed="' + (cur === i) + '">裝備 ' + (i + 1) + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div>'; }finally{__P.x(__pi)}};
 
   // ── 部位分類（篩選）──
-  var groupOfKey = function (k) { return /^ring/.test(k) ? 'ring' : /^ear/.test(k) ? 'ear' : k === 'offwpn' ? 'shield' : /^bracelet/.test(k) ? 'bracelet' : k; };
-  var groupOfDef = function (d) { if (!d) return ''; if (d.isArrow) return 'arrow'; if (d.type === 'wpn') return d.slot === 'offwpn' ? 'shield' : 'wpn'; var s = String(d.slot || ''); return groupOfKey(s); };
+  var groupOfKey = function (k) {var __pi=__P.e(19489);try{ return /^ring/.test(k) ? 'ring' : /^ear/.test(k) ? 'ear' : k === 'offwpn' ? 'shield' : /^bracelet/.test(k) ? 'bracelet' : k; }finally{__P.x(__pi)}};
+  var groupOfDef = function (d) {var __pi=__P.e(19490);try{ if (!d) return ''; if (d.isArrow) return 'arrow'; if (d.type === 'wpn') return d.slot === 'offwpn' ? 'shield' : 'wpn'; var s = String(d.slot || ''); return groupOfKey(s); }finally{__P.x(__pi)}};
   var GROUPS = [['all', '全部部位'], ['wpn', '武器'], ['helm', '頭盔'], ['armor', '盔甲'], ['tshirt', 'T恤'], ['cloak', '斗篷'], ['gloves', '手套'], ['shield', '盾牌／副手'], ['boots', '長靴'], ['shin', '脛甲'], ['belt', '腰帶'], ['amulet', '項鍊'], ['ear', '耳環'], ['ring', '戒指'], ['doll', '娃娃'], ['arrow', '箭矢']];
 
   // ── 能力預覽：在複本上穿上去重算，比較前後 ──
@@ -68,49 +68,49 @@
     ['魔法傷害', function (a) { return a.d && a.d.magicDmg; }], ['魔法命中', function (a) { return a.d && a.d.magicHit; }], ['傷害減免', function (a) { return a.d && a.d.dr; }], ['迴避', function (a) { return a.d && a.d.er; }],
     ['力量', function (a) { return a.d && a.d.str; }], ['敏捷', function (a) { return a.d && a.d.dex; }], ['體質', function (a) { return a.d && a.d.con; }], ['智力', function (a) { return a.d && a.d.int; }], ['精神', function (a) { return a.d && a.d.wis; }], ['魅力', function (a) { return a.d && a.d.cha; }],
     ['負重', function (a) { return a.d && a.d.weightPct; }, true]];
-  var quiet = function (fn) {
+  var quiet = function (fn) {var __pi=__P.e(19493);try{
     var keep = {}, names = ['logSys', 'logCombat', 'saveGame', 'updateUI', 'renderTabs'];
-    names.forEach(function (n) { keep[n] = W[n]; W[n] = function () {}; try { (0, eval)(n + ' = window.' + n); } catch (e) {} });
-    try { return fn(); } finally { names.forEach(function (n) { W[n] = keep[n]; try { (0, eval)(n + ' = window.' + n); } catch (e) {} }); }
-  };
-  var snap = function (a) { return STATS.map(function (s) { return N(s[1](a)); }); };
-  var preview = function (source, item) {
+    names.forEach(function (n) {var __pi=__P.e(19491);try{ keep[n] = W[n]; W[n] = function () {}; try { (0, eval)(n + ' = window.' + n); } catch (e) {} }finally{__P.x(__pi)}});
+    try { return fn(); } finally { names.forEach(function (n) {var __pi=__P.e(19492);try{ W[n] = keep[n]; try { (0, eval)(n + ' = window.' + n); } catch (e) {} }finally{__P.x(__pi)}}); }
+  }finally{__P.x(__pi)}};
+  var snap = function (a) {var __pi=__P.e(19494);try{ return STATS.map(function (s) { return N(s[1](a)); }); }finally{__P.x(__pi)}};
+  var preview = function (source, item) {var __pi=__P.e(19497);try{
     try {
-      return quiet(function () {
+      return quiet(function () {var __pi=__P.e(19496);try{
         var a = JSON.parse(JSON.stringify(source)), b = JSON.parse(JSON.stringify(source));
         _withAllyEquipmentContext(a, function () { recomputeStats(); });
         var ok = false;
-        _withAllyEquipmentContext(b, function () { var t = JSON.parse(JSON.stringify(item)); t.cnt = 1; t.uid = 'agpv' + Date.now(); t._agpv = 1; b.inv.push(t); equipItem(t); ok = Object.values(b.eq || {}).some(function (x) { return x && x._agpv; }); recomputeStats(); });
+        _withAllyEquipmentContext(b, function () {var __pi=__P.e(19495);try{ var t = JSON.parse(JSON.stringify(item)); t.cnt = 1; t.uid = 'agpv' + Date.now(); t._agpv = 1; b.inv.push(t); equipItem(t); ok = Object.values(b.eq || {}).some(function (x) { return x && x._agpv; }); recomputeStats(); }finally{__P.x(__pi)}});
         return { ok: ok, before: snap(a), after: snap(b) };
-      });
+      }finally{__P.x(__pi)}});
     } catch (e) { return null; }
-  };
+  }finally{__P.x(__pi)}};
 
   // ════════ 一、傭兵公會的換裝畫面 ════════
   var G = { slot: null, page: 0, group: 'all', q: '', sel: null, pv: null, pvFor: null };
-  var render = function (div, slotN) {
+  var render = function (div, slotN) {var __pi=__P.e(19506);try{
     var ctx = typeof _allyManagerSource === 'function' ? _allyManagerSource(slotN, true) : null;
     if (!ctx) { try { renderAllyNPC(div); } catch (e) {} return; }
     if (G.slot !== String(slotN)) { G.slot = String(slotN); G.sel = null; G.pv = null; G.pvFor = null; G.page = 0; }
     var src = ctx.source, p = P(), allies = (p.allies || []).filter(Boolean);
-    var inv = (p.inv || []).filter(function (it) { var d = it && DB.items[it.id]; return d && (d.type === 'wpn' || !!d.slot) && _allyCanEquipLeaderItem(src, it); });
+    var inv = (p.inv || []).filter(function (it) {var __pi=__P.e(19498);try{ var d = it && DB.items[it.id]; return d && (d.type === 'wpn' || !!d.slot) && _allyCanEquipLeaderItem(src, it); }finally{__P.x(__pi)}});
     var q = G.q.trim().toLowerCase();
-    var list = inv.filter(function (it) { var d = DB.items[it.id]; if (G.group !== 'all' && groupOfDef(d) !== G.group) return false; if (q && itemName(it).toLowerCase().indexOf(q) < 0 && String(d.n || '').toLowerCase().indexOf(q) < 0) return false; return true; });
+    var list = inv.filter(function (it) {var __pi=__P.e(19499);try{ var d = DB.items[it.id]; if (G.group !== 'all' && groupOfDef(d) !== G.group) return false; if (q && itemName(it).toLowerCase().indexOf(q) < 0 && String(d.n || '').toLowerCase().indexOf(q) < 0) return false; return true; }finally{__P.x(__pi)}});
     if (G.sel && !inv.some(function (it) { return String(it.uid) === G.sel; })) { G.sel = null; G.pv = null; }
     var selIt = G.sel ? inv.filter(function (it) { return String(it.uid) === G.sel; })[0] : null;
     if (selIt && G.pvFor !== G.sel) { G.pv = preview(src, selIt); G.pvFor = G.sel; }
     var h = '<div class="ag-wrap"><div class="ag-left">' + doll(src, G.page, 'guild') + pager(G.page, 'data-ag-page') + '</div><div class="ag-right">';
     h += '<div class="ag-head"><b>傭兵公會・換裝</b><button type="button" class="btn ag-btn" data-ag-back="1">返回</button></div>';
     var idx = allies.findIndex(function (a) { return String(a._slot) === G.slot; });
-    h += '<div class="ag-pick"><button type="button" class="btn ag-btn" data-ag-step="-1" ' + (allies.length > 1 ? '' : 'disabled') + '>‹</button><select data-ag-ally>' + allies.map(function (a) { return '<option value="' + esc(a._slot) + '"' + (String(a._slot) === G.slot ? ' selected' : '') + '>' + esc((a._allyName || '隊員') + ' · ' + ((typeof CLAN_CLASS_NAMES !== 'undefined' && CLAN_CLASS_NAMES[a.cls]) || a.cls) + ' Lv.' + (a.lv || 1)) + '</option>'; }).join('') + '</select><button type="button" class="btn ag-btn" data-ag-step="1" ' + (allies.length > 1 ? '' : 'disabled') + '>›</button></div>';
+    h += '<div class="ag-pick"><button type="button" class="btn ag-btn" data-ag-step="-1" ' + (allies.length > 1 ? '' : 'disabled') + '>‹</button><select data-ag-ally>' + allies.map(function (a) {var __pi=__P.e(19500);try{ return '<option value="' + esc(a._slot) + '"' + (String(a._slot) === G.slot ? ' selected' : '') + '>' + esc((a._allyName || '隊員') + ' · ' + ((typeof CLAN_CLASS_NAMES !== 'undefined' && CLAN_CLASS_NAMES[a.cls]) || a.cls) + ' Lv.' + (a.lv || 1)) + '</option>'; }finally{__P.x(__pi)}}).join('') + '</select><button type="button" class="btn ag-btn" data-ag-step="1" ' + (allies.length > 1 ? '' : 'disabled') + '>›</button></div>';
     if(W.GiranTraining)h+=W.GiranTraining.controls(ctx);
     h += '<div class="ag-sub">隊長背包・可穿戴裝備（' + inv.length + '）</div>';
-    h += '<div class="ag-filter"><select data-ag-group>' + GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (G.group === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select><input type="search" data-ag-q placeholder="搜尋裝備" value="' + esc(G.q) + '"></div>';
+    h += '<div class="ag-filter"><select data-ag-group>' + GROUPS.map(function (g) {var __pi=__P.e(19501);try{ return '<option value="' + g[0] + '"' + (G.group === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }finally{__P.x(__pi)}}).join('') + '</select><input type="search" data-ag-q placeholder="搜尋裝備" value="' + esc(G.q) + '"></div>';
     var LIM = 240, more = list.length - LIM; if (more > 0) list = list.slice(0, LIM);
-    h += '<div class="ag-grid" tabindex="0">' + (list.length ? list.map(function (it) {
+    h += '<div class="ag-grid" tabindex="0">' + (list.length ? list.map(function (it) {var __pi=__P.e(19502);try{
       var d = DB.items[it.id], c = Math.max(1, Math.floor(N(it.cnt) || 1));
       return '<button type="button" class="ag-item' + (String(it.uid) === G.sel ? ' sel' : '') + '" data-ag-item="' + esc(it.uid) + '" title="' + esc(itemName(it)) + '"><img src="' + esc(icon(d)) + '" alt="" draggable="false">' + (N(it.en) > 0 ? '<i>+' + enOf(it, d) + '</i>' : c > 1 ? '<i>' + c.toLocaleString() + '</i>' : '') + '<span>' + esc(itemName(it)) + '</span></button>';
-    }).join('') + (more > 0 ? '<div class="ag-empty">還有 ' + more.toLocaleString() + ' 件沒有列出，請用搜尋或部位篩選。</div>' : '') : '<div class="ag-empty">' + (inv.length ? '沒有符合條件的裝備。' : '隊長背包沒有這名傭兵可穿戴的裝備。') + '</div>') + '</div>';
+    }finally{__P.x(__pi)}}).join('') + (more > 0 ? '<div class="ag-empty">還有 ' + more.toLocaleString() + ' 件沒有列出，請用搜尋或部位篩選。</div>' : '') : '<div class="ag-empty">' + (inv.length ? '沒有符合條件的裝備。' : '隊長背包沒有這名傭兵可穿戴的裝備。') + '</div>') + '</div>';
     h += '<div class="ag-pv">';
     var offIt = G.slotSel && src.eq && src.eq[G.slotSel];
     if (offIt) h += '<div class="ag-pv-h">身上：' + esc(itemName(offIt)) + '</div><button type="button" class="btn ag-btn ag-wear" data-ag-off="' + esc(G.slotSel) + '">卸下</button>';
@@ -121,25 +121,25 @@
       if (!pv) h += '<div class="ag-note">這件裝備無法預覽。</div>';
       else if (!pv.ok) h += '<div class="ag-note">這名隊員穿不上這件裝備。</div>';
       else {
-        var rows = STATS.map(function (s, i) { var a = pv.before[i], b = pv.after[i]; if (Math.abs(b - a) < 0.05) return ''; var up = s[2] ? b < a : b > a; return '<tr><td>' + s[0] + '</td><td>' + fmt(a) + '</td><td>→</td><td class="' + (up ? 'up' : 'dn') + '">' + fmt(b) + '（' + (b > a ? '+' : '') + fmt(b - a) + '）</td></tr>'; }).join('');
+        var rows = STATS.map(function (s, i) {var __pi=__P.e(19503);try{ var a = pv.before[i], b = pv.after[i]; if (Math.abs(b - a) < 0.05) return ''; var up = s[2] ? b < a : b > a; return '<tr><td>' + s[0] + '</td><td>' + fmt(a) + '</td><td>→</td><td class="' + (up ? 'up' : 'dn') + '">' + fmt(b) + '（' + (b > a ? '+' : '') + fmt(b - a) + '）</td></tr>'; }finally{__P.x(__pi)}}).join('');
         h += rows ? '<table class="ag-diff">' + rows + '</table>' : '<div class="ag-note">能力沒有變化。</div>';
       }
       h += '<button type="button" class="btn ag-btn ag-wear" data-ag-wear="1">穿上</button>';
     }
     h += '</div><div class="ag-hint">點背包裡的裝備再按「穿上」（或雙擊）；點左邊有裝備的部位再按「卸下」（或雙擊）；點左邊部位也會只列出那個部位的裝備。Enter 也可以穿上選到的裝備。只能在安全區操作。</div></div></div>';
     // 重畫時保留捲動位置（點了候選裝備不跳回最上面）
-    var keep = []; try { ['.ag-grid', '.ag-right', '.ag-left'].forEach(function (q) { var e = div.querySelector(q); if (e) keep.push([q, e.scrollTop]); }); keep.push([null, div.scrollTop]); var pc = div.parentElement; if (pc) keep.push(['^', pc.scrollTop]); } catch (e) {}
+    var keep = []; try { ['.ag-grid', '.ag-right', '.ag-left'].forEach(function (q) {var __pi=__P.e(19504);try{ var e = div.querySelector(q); if (e) keep.push([q, e.scrollTop]); }finally{__P.x(__pi)}}); keep.push([null, div.scrollTop]); var pc = div.parentElement; if (pc) keep.push(['^', pc.scrollTop]); } catch (e) {}
     div.innerHTML = h;
-    try { keep.forEach(function (k) { var e = k[0] === null ? div : k[0] === '^' ? div.parentElement : div.querySelector(k[0]); if (e && k[1]) e.scrollTop = k[1]; }); } catch (e) {}
+    try { keep.forEach(function (k) {var __pi=__P.e(19505);try{ var e = k[0] === null ? div : k[0] === '^' ? div.parentElement : div.querySelector(k[0]); if (e && k[1]) e.scrollTop = k[1]; }finally{__P.x(__pi)}}); } catch (e) {}
     bindGuild(div);
     if (G.focusQ) { var qi = div.querySelector('[data-ag-q]'); if (qi) { qi.focus(); try { qi.setSelectionRange(qi.value.length, qi.value.length); } catch (e) {} } G.focusQ = false; }
-  };
-  var rerender = function () { var div = document.getElementById('interaction-content'); if (div && G.slot) render(div, G.slot); };
-  var off = function (k) { if (!k) return; G.slotSel = null; try { allyUnequipItem(G.slot, k); } catch (e) {} };
-  var wear = function (uid) { if (!uid) return; G.sel = null; G.pv = null; G.pvFor = null; try { allyEquipItem(G.slot, encodeURIComponent(String(uid))); } catch (e) {} };
-  var bindGuild = function (div) {
+  }finally{__P.x(__pi)}};
+  var rerender = function () {var __pi=__P.e(19507);try{ var div = document.getElementById('interaction-content'); if (div && G.slot) render(div, G.slot); }finally{__P.x(__pi)}};
+  var off = function (k) {var __pi=__P.e(19508);try{ if (!k) return; G.slotSel = null; try { allyUnequipItem(G.slot, k); } catch (e) {} }finally{__P.x(__pi)}};
+  var wear = function (uid) {var __pi=__P.e(19509);try{ if (!uid) return; G.sel = null; G.pv = null; G.pvFor = null; try { allyEquipItem(G.slot, encodeURIComponent(String(uid))); } catch (e) {} }finally{__P.x(__pi)}};
+  var bindGuild = function (div) {var __pi=__P.e(19515);try{
     if (div.__agBound) return; div.__agBound = true;
-    div.addEventListener('click', function (e) {
+    div.addEventListener('click', function (e) {var __pi=__P.e(19511);try{
       if(W.GiranTraining&&W.GiranTraining.click(e,G.slot,div))return;
       if (!div.querySelector('.ag-wrap')) return;
       var t = e.target.closest('[data-ag-back],[data-ag-step],[data-ag-page],[data-ag-item],[data-ag-slot],[data-ag-wear],[data-ag-off]'); if (!t) return;
@@ -151,41 +151,41 @@
       // 畫面每點一下都會重畫，瀏覽器的 dblclick 抓不到；自己用兩次點擊的間隔判斷雙擊
       var key = t.hasAttribute('data-ag-item') ? 'i:' + t.getAttribute('data-ag-item') : 's:' + t.getAttribute('data-ag-slot'), now = Date.now(), dbl = G.lastKey === key && now - G.lastAt < 500;
       G.lastKey = dbl ? null : key; G.lastAt = now;
-      var stamp = function () { if (G.lastKey === key) G.lastAt = Date.now(); };   // 從重畫完開始算，預覽計算慢時不會漏掉第二下
+      var stamp = function () {var __pi=__P.e(19510);try{ if (G.lastKey === key) G.lastAt = Date.now(); }finally{__P.x(__pi)}};   // 從重畫完開始算，預覽計算慢時不會漏掉第二下
       if (t.hasAttribute('data-ag-item')) { if (dbl) { wear(t.getAttribute('data-ag-item')); return; } G.sel = t.getAttribute('data-ag-item'); G.slotSel = null; rerender(); stamp(); return; }
       if (t.hasAttribute('data-ag-slot')) {
         var k = t.getAttribute('data-ag-slot'), filled = t.classList.contains('is-filled') && t.closest('.ag-doll');
         if (dbl && filled) { off(k); return; }
         var g = groupOfKey(k); G.group = GROUPS.some(function (x) { return x[0] === g; }) ? g : 'all'; G.slotSel = filled ? k : null; rerender(); stamp();
       }
-    });
-    div.addEventListener('change', function (e) {
+    }finally{__P.x(__pi)}});
+    div.addEventListener('change', function (e) {var __pi=__P.e(19512);try{
       if (!div.querySelector('.ag-wrap')) return;
       if (e.target.matches('[data-ag-ally]')) { openAllyEquipmentManager(e.target.value); return; }
       if (e.target.matches('[data-ag-group]')) { G.group = e.target.value; rerender(); }
-    });
-    div.addEventListener('input', function (e) { if (!div.querySelector('.ag-wrap') || !e.target.matches('[data-ag-q]')) return; G.q = e.target.value; G.focusQ = true; rerender(); });
-    div.addEventListener('keydown', function (e) { if (!div.querySelector('.ag-wrap')) return; if (e.key === 'Enter' && G.sel && !e.target.matches('input,select')) { e.preventDefault(); wear(G.sel); } });
-  };
-  var hookGuild = function () {
+    }finally{__P.x(__pi)}});
+    div.addEventListener('input', function (e) {var __pi=__P.e(19513);try{ if (!div.querySelector('.ag-wrap') || !e.target.matches('[data-ag-q]')) return; G.q = e.target.value; G.focusQ = true; rerender(); }finally{__P.x(__pi)}});
+    div.addEventListener('keydown', function (e) {var __pi=__P.e(19514);try{ if (!div.querySelector('.ag-wrap')) return; if (e.key === 'Enter' && G.sel && !e.target.matches('input,select')) { e.preventDefault(); wear(G.sel); } }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var hookGuild = function () {var __pi=__P.e(19517);try{
     if (typeof W.renderAllyEquipmentManager !== 'function' || W.renderAllyEquipmentManager.__ag) return;
-    W.renderAllyEquipmentManager = function (div, slotN) { try { render(div, slotN); } catch (e) { console.warn('[allygear]', e); } };
+    W.renderAllyEquipmentManager = function (div, slotN) {var __pi=__P.e(19516);try{ try { render(div, slotN); } catch (e) { console.warn('[allygear]', e); } }finally{__P.x(__pi)}};
     W.renderAllyEquipmentManager.__ag = true;
     try { (0, eval)('renderAllyEquipmentManager = window.renderAllyEquipmentManager'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   hookGuild(); W.addEventListener('load', hookGuild);
 
   // ════════ 二、隊伍名單點名字 → 即時視窗 ════════
   var PI = { slot: null, tab: 'ability', page: 0, timer: null, sig: '' };
-  var allyOf = function (s) { var p = P(); return p ? (p.allies || []).filter(function (a) { return a && String(a._slot) === String(s); })[0] : null; };
-  var buffRows = function (a) {
-    var rows = [], seen = {}, add = function (name, sec, label, ic) { if (!name || seen[name]) return; seen[name] = 1; rows.push({ label: label || name, sec: Math.max(0, Math.ceil(N(sec))), icon: ic || name }); };
+  var allyOf = function (s) {var __pi=__P.e(19519);try{ var p = P(); return p ? (p.allies || []).filter(function (a) {var __pi=__P.e(19518);try{ return a && String(a._slot) === String(s); }finally{__P.x(__pi)}})[0] : null; }finally{__P.x(__pi)}};
+  var buffRows = function (a) {var __pi=__P.e(19522);try{
+    var rows = [], seen = {}, add = function (name, sec, label, ic) {var __pi=__P.e(19520);try{ if (!name || seen[name]) return; seen[name] = 1; rows.push({ label: label || name, sec: Math.max(0, Math.ceil(N(sec))), icon: ic || name }); }finally{__P.x(__pi)}};
     var b = a.buffs || {};
     if (N(b.sk_greater_haste) > 0) add('加速術', b.sk_greater_haste, '強力加速術');
     if (N(b.haste) > 0 || a._equipHaste || a._wpnHaste || a._mercPermanentPotions) add('加速術', b.haste, '加速');
     if (N(b.brave) > 0) add('勇敢藥水', b.brave); if (N(b.blue) > 0) add('藍色藥水', b.blue); if (N(b.cautious) > 0) add('慎重藥水', b.cautious); if (N(b.elfcookie) > 0) add('精靈餅乾', b.elfcookie);
     if (a._setPoly || (N(b.poly) > 0 && a.poly)) add('變形術', b.poly, '變身');
-    try { Object.keys(STATUS_ICON_SKILLS).forEach(function (id) { if (N(b[id]) > 0) add(STATUS_ICON_SKILLS[id], b[id], DB.skills[id] ? DB.skills[id].n : STATUS_ICON_SKILLS[id]); }); } catch (e) {}
+    try { Object.keys(STATUS_ICON_SKILLS).forEach(function (id) {var __pi=__P.e(19521);try{ if (N(b[id]) > 0) add(STATUS_ICON_SKILLS[id], b[id], DB.skills[id] ? DB.skills[id].n : STATUS_ICON_SKILLS[id]); }finally{__P.x(__pi)}}); } catch (e) {}
     if(W.GiranPartyEffects)for(const r of GiranPartyEffects.current().rows){
       const active=r.members.get(a);if(!active||rows.some(row=>row.label===r.name||row.icon===STATUS_ICON_SKILLS[r.id]))continue;
       const d=r.id.startsWith('ttmi_food:')?DB.items[r.id.slice(10)]:null;
@@ -193,58 +193,58 @@
       rows.push({label:r.name,sec:Number.isFinite(active.seconds)?active.seconds:0,icon:STATUS_ICON_SKILLS[r.id]||null,url});
     }
     return rows;
-  };
-  var debuffRows = function (a) { var out = [], st = a.statuses || {}; try { Object.keys(st).forEach(function (k) { var t = N(st[k]); if (t <= 0) return; out.push({ label: (typeof PLAYER_DEBUFF_NAME !== 'undefined' && PLAYER_DEBUFF_NAME[k]) || k, sec: Math.ceil(t / 10), icon: typeof PLAYER_DEBUFF_ICON !== 'undefined' ? PLAYER_DEBUFF_ICON[k] : null }); }); } catch (e) {} return out; };
-  var iconsHtml = function (rows, empty) {
+  }finally{__P.x(__pi)}};
+  var debuffRows = function (a) {var __pi=__P.e(19524);try{ var out = [], st = a.statuses || {}; try { Object.keys(st).forEach(function (k) {var __pi=__P.e(19523);try{ var t = N(st[k]); if (t <= 0) return; out.push({ label: (typeof PLAYER_DEBUFF_NAME !== 'undefined' && PLAYER_DEBUFF_NAME[k]) || k, sec: Math.ceil(t / 10), icon: typeof PLAYER_DEBUFF_ICON !== 'undefined' ? PLAYER_DEBUFF_ICON[k] : null }); }finally{__P.x(__pi)}}); } catch (e) {} return out; }finally{__P.x(__pi)}};
+  var iconsHtml = function (rows, empty) {var __pi=__P.e(19526);try{
     if (!rows.length) return '<div class="ag-note">' + empty + '</div>';
-    return '<div class="ag-icons">' + rows.map(function (r) { var t = r.label + (r.sec > 0 ? '｜剩餘 ' + r.sec + ' 秒' : ''); return (r.icon||r.url) ? '<span class="status-icon" title="' + esc(t) + '"><img src="' + esc(r.url||('assets/state-icons/'+encodeURIComponent(r.icon)+'.jpg')) + '" alt="' + esc(r.label) + '"></span>' : '<span class="ag-tag" title="' + esc(t) + '">' + esc(r.label) + '</span>'; }).join('') + '</div>';
-  };
-  var pct = function (v) { return fmt(v) + '%'; }, sgn = function (v) { v = N(v); return (v > 0 ? '+' : '') + fmt(v); };
-  var abilityHtml = function (a, includeBuffs = true) {
+    return '<div class="ag-icons">' + rows.map(function (r) {var __pi=__P.e(19525);try{ var t = r.label + (r.sec > 0 ? '｜剩餘 ' + r.sec + ' 秒' : ''); return (r.icon||r.url) ? '<span class="status-icon" title="' + esc(t) + '"><img src="' + esc(r.url||('assets/state-icons/'+encodeURIComponent(r.icon)+'.jpg')) + '" alt="' + esc(r.label) + '"></span>' : '<span class="ag-tag" title="' + esc(t) + '">' + esc(r.label) + '</span>'; }finally{__P.x(__pi)}}).join('') + '</div>';
+  }finally{__P.x(__pi)}};
+  var pct = function (v) { return fmt(v) + '%'; }, sgn = function (v) {var __pi=__P.e(19527);try{ v = N(v); return (v > 0 ? '+' : '') + fmt(v); }finally{__P.x(__pi)}};
+  var abilityHtml = function (a, includeBuffs = true) {var __pi=__P.e(19530);try{
     var d = a.d || {}, cond = a._downed ? '倒地' : (String(mapState.current || '').indexOf('town_') === 0 ? '就緒' : '戰鬥中');
     var h = '<div class="ag-cap">Lv.' + (a.lv || 1) + ' · ' + cond + ' · HP ' + fmt(a === player ? a.hp : a.curHp) + ' / ' + fmt(a.mhp) + ' · MP ' + fmt(a.mp) + ' / ' + fmt(a.mmp) + ' · 即時更新</div>';
     if (includeBuffs) h += '<h4>生效增益</h4>' + iconsHtml(buffRows(a), '目前沒有增益');
     h += '<h4>異常狀態</h4>' + iconsHtml(debuffRows(a), '目前沒有異常狀態');
     var six = [['力量', d.str], ['敏捷', d.dex], ['體質', d.con], ['智力', d.int], ['精神', d.wis], ['魅力', d.cha]];
-    h += '<h4>角色能力</h4><div class="ag-six">' + six.map(function (x) { return '<span><b>' + x[0] + '</b>' + fmt(x[1]) + '</span>'; }).join('') + '</div>';
+    h += '<h4>角色能力</h4><div class="ag-six">' + six.map(function (x) {var __pi=__P.e(19528);try{ return '<span><b>' + x[0] + '</b>' + fmt(x[1]) + '</span>'; }finally{__P.x(__pi)}}).join('') + '</div>';
     var rows = [['近距離傷害', sgn(d.meleeDmg)], ['近距離命中', sgn(d.meleeHit)], ['近距離爆擊率', pct(d.meleeCrit)], ['近距離爆擊傷害', pct(d.meleeCritDmg)],
       ['遠距離傷害', sgn(d.rangedDmg)], ['遠距離命中', sgn(d.rangedHit)], ['遠距離爆擊率', pct(d.rangedCrit)], ['遠距離爆擊傷害', pct(d.rangedCritDmg)],
       ['魔法傷害', sgn(d.magicDmg)], ['魔法命中', sgn(d.magicHit)], ['額外魔法點數', sgn(d.extraMp)], ['魔法爆擊率', pct(d.magicCrit)], ['魔法爆擊傷害', pct(d.magicCritDmg)],
       ['AC', fmt(d.ac)], ['魔法防禦', fmt(d.mr)], ['傷害減免', fmt(d.dr)], ['迴避率', pct(Math.min(W.__afkEvadeCap || 100, typeof effResistPct === 'function' ? effResistPct(d.er) : N(d.er)))],
       ['HP 恢復量', fmt(d.hpR)], ['MP 恢復量', fmt(d.mpR)], ['MP 消耗減免', pct(d.mpReduce)],
       ['無屬性抗性', fmt(d.resNone)], ['火屬性抗性', fmt(d.resFire)], ['水屬性抗性', fmt(d.resWater)], ['風屬性抗性', fmt(d.resWind)], ['地屬性抗性', fmt(d.resEarth)]];
-    h += '<div class="ag-stats">' + rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="ag-stats">' + rows.map(function (r) {var __pi=__P.e(19529);try{ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }finally{__P.x(__pi)}}).join('') + '</div>';
     return h;
-  };
-  var gearHtml = function (a, page = PI.page) {
+  }finally{__P.x(__pi)}};
+  var gearHtml = function (a, page = PI.page) {var __pi=__P.e(19531);try{
     var d = a.d || {}, tier = Math.max(0, Math.min(3, N(d.loadTier)));
     var h = '<div class="ag-cap">負重 ' + (isFinite(d.weightCur) && isFinite(d.weightLimit) ? fmt(d.weightCur) + ' / ' + fmt(d.weightLimit) + ' · ' : '') + fmt(d.weightPct) + '%' + (tier >= 2 ? '（一般攻擊變慢）' : '') + '　防禦 AC ' + fmt(d.ac) + '</div>';
     var hint = a === player ? '可在角色手冊的穿戴頁調整裝備。' : '可在傭兵公會管理隊員裝備。';
     return h + '<div class="ag-pi-doll">' + doll(a, page, 'view') + pager(page, 'data-pi-page') + '</div><div class="ag-note">' + hint + '</div>';
-  };
-  var box = function () {
+  }finally{__P.x(__pi)}};
+  var box = function () {var __pi=__P.e(19533);try{
     var el = document.getElementById('afk-pi'); if (el) return el;
     el = document.createElement('section'); el.id = 'afk-pi'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '隊員狀態');
     el.innerHTML = '<header><b id="afk-pi-title"></b><button type="button" class="btn ag-btn" data-pi-close="1">關閉 ✕</button></header><nav><button type="button" data-pi-tab="ability">能力</button><button type="button" data-pi-tab="gear">裝備</button></nav><div id="afk-pi-body"></div>';
     document.body.appendChild(el);
-    el.addEventListener('click', function (e) {
+    el.addEventListener('click', function (e) {var __pi=__P.e(19532);try{
       var t = e.target.closest('[data-pi-close],[data-pi-tab],[data-pi-page]'); if (!t) return;
       if (t.hasAttribute('data-pi-close')) { closePI(); return; }
       if (t.hasAttribute('data-pi-tab')) { PI.tab = t.getAttribute('data-pi-tab'); PI.sig = ''; paintPI(); return; }
       if (t.hasAttribute('data-pi-page')) { PI.page = N(t.getAttribute('data-pi-page')); PI.sig = ''; paintPI(); }
-    });
+    }finally{__P.x(__pi)}});
     return el;
-  };
-  var paintPI = function () {
+  }finally{__P.x(__pi)}};
+  var paintPI = function () {var __pi=__P.e(19535);try{
     var el = document.getElementById('afk-pi'); if (!el || !PI.slot) return;
     var a = allyOf(PI.slot); if (!a) { el.querySelector('#afk-pi-body').innerHTML = '<div class="ag-note">這名隊員已經離隊。</div>'; return; }
     var cn = (typeof CLAN_CLASS_NAMES !== 'undefined' && CLAN_CLASS_NAMES[a.cls]) || a.cls;
     el.querySelector('#afk-pi-title').textContent = (a._allyName || '隊員') + '（' + cn + '）';
-    [].forEach.call(el.querySelectorAll('[data-pi-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pi-tab') === PI.tab)); });
+    [].forEach.call(el.querySelectorAll('[data-pi-tab]'), function (b) {var __pi=__P.e(19534);try{ b.setAttribute('aria-pressed', String(b.getAttribute('data-pi-tab') === PI.tab)); }finally{__P.x(__pi)}});
     var html = PI.tab === 'gear' ? gearHtml(a) : abilityHtml(a);
     if (html !== PI.sig) { var body = el.querySelector('#afk-pi-body'), sc = body.scrollTop; body.innerHTML = html; body.scrollTop = sc; PI.sig = html; }
-  };
-  var openPI = function (slot) {
+  }finally{__P.x(__pi)}};
+  var openPI = function (slot) {var __pi=__P.e(19537);try{
     if (document.body.classList.contains('giran-running') && W.GiranPanels?.inspectMember) {
       W.GiranPanels.inspectMember(slot);
       return;
@@ -253,16 +253,16 @@
     try { var sb = document.getElementById('squad-body'), r = sb && sb.getBoundingClientRect(); if (r && r.width && innerWidth > 760) { el.style.left = Math.max(8, Math.min(innerWidth - el.offsetWidth - 8, r.right + 8)) + 'px'; el.style.top = Math.max(8, Math.min(r.top, innerHeight - 700)) + 'px'; } else { el.style.left = ''; el.style.top = ''; } } catch (e) {}
     try { el.style.maxHeight = Math.max(240, innerHeight - el.getBoundingClientRect().top - 8) + 'px'; } catch (e) {}
     paintPI();
-    if (!PI.timer) PI.timer = setInterval(function () { if (document.hidden) return; var el = document.getElementById('afk-pi'); if (!el || !el.classList.contains('open')) return; paintPI(); }, 1000);
-  };
-  var closePI = function () { var el = document.getElementById('afk-pi'); if (el) el.classList.remove('open'); PI.slot = null; if (PI.timer) { clearInterval(PI.timer); PI.timer = null; } };
-  W.addEventListener('resize', function () { var el = document.getElementById('afk-pi'); if (!el || !el.classList.contains('open')) return; try { var t = el.getBoundingClientRect().top; if (t > innerHeight - 248) { el.style.top = Math.max(8, innerHeight - 700) + 'px'; t = el.getBoundingClientRect().top; } el.style.maxHeight = Math.max(240, innerHeight - t - 8) + 'px'; } catch (e) {} });
-  document.addEventListener('click', function (e) {
+    if (!PI.timer) PI.timer = setInterval(function () {var __pi=__P.e(19536);try{ if (document.hidden) return; var el = document.getElementById('afk-pi'); if (!el || !el.classList.contains('open')) return; paintPI(); }finally{__P.x(__pi)}}, 1000);
+  }finally{__P.x(__pi)}};
+  var closePI = function () {var __pi=__P.e(19538);try{ var el = document.getElementById('afk-pi'); if (el) el.classList.remove('open'); PI.slot = null; if (PI.timer) { clearInterval(PI.timer); PI.timer = null; } }finally{__P.x(__pi)}};
+  W.addEventListener('resize', function () {var __pi=__P.e(19539);try{ var el = document.getElementById('afk-pi'); if (!el || !el.classList.contains('open')) return; try { var t = el.getBoundingClientRect().top; if (t > innerHeight - 248) { el.style.top = Math.max(8, innerHeight - 700) + 'px'; t = el.getBoundingClientRect().top; } el.style.maxHeight = Math.max(240, innerHeight - t - 8) + 'px'; } catch (e) {} }finally{__P.x(__pi)}});
+  document.addEventListener('click', function (e) {var __pi=__P.e(19540);try{
     var card = e.target.closest && e.target.closest('#squad-tab-team .ally-compact-card'); if (!card) return;
     if (e.target.closest('button,select,input,a')) return;
     var hp = card.querySelector('[id^="squad-hp-"]'); if (!hp || /txt/.test(hp.id)) hp = card.querySelector('[id^="squad-hp-"]:not([id*="txt"])'); if (!hp) return;
     var s = hp.id.replace('squad-hp-', ''); if (PI.slot === s && document.getElementById('afk-pi') && document.getElementById('afk-pi').classList.contains('open')) { closePI(); return; } openPI(s);
-  });
+  }finally{__P.x(__pi)}});
 
   // ── 樣式 ──
   var css = document.createElement('style');
@@ -302,4 +302,4 @@
   document.head.appendChild(css);
 
   W.__afkAllyGear = { render: render, openPI: openPI, closePI: closePI, preview: preview, doll: doll, abilityHtml, gearHtml };
-})();
+}finally{__P.x(__pi)}})();

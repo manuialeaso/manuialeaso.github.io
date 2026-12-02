@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-trackmaps.js — 魔物追蹤選單補上選不到的地圖
  *
  * 為什麼需要（2026-08-05 玩家回報「地獄奴隸沒有地圖可以追蹤」）：
@@ -43,14 +43,14 @@
  * 掛接：只包 obelMapList（全域函式）。缺它就 warn 後停用。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6513);try{
 
   var FIXED_MAPS = [
     { v: 'dark_elf_sanctuary', t: '黑暗妖精聖地' },
     { v: 'pride_2_10', t: '傲慢之塔2~10樓' }
   ];
 
-  function enabled() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('trackmaps'); }
+  function enabled() {var __pi=__P.e(6508);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('trackmaps'); }finally{__P.x(__pi)}}
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -61,7 +61,7 @@
 
   //   HIDDEN_AREA_PARENT / HIDDEN_AREA_NAMES 是核心的頂層 const → 不掛 window，只能用裸名讀
   //   （寫 window.HIDDEN_AREA_NAMES 會靜默拿到 undefined）。js/15 讀它們也是同一種寫法。
-  function hiddenMaps() {
+  function hiddenMaps() {var __pi=__P.e(6509);try{
     var out = [];
     if (typeof HIDDEN_AREA_PARENT === 'undefined' || typeof HIDDEN_AREA_NAMES === 'undefined') return out;
     for (var parent in HIDDEN_AREA_PARENT) {
@@ -71,25 +71,25 @@
       out.push({ v: v, t: name + (pe && pe.t ? '（' + pe.t + '）' : '') });
     }
     return out;
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6512);try{
     var orig = window.obelMapList;
     if (typeof orig !== 'function') { console.warn('[AFK-trackmaps] 缺 obelMapList，停用'); return; }
-    window.obelMapList = function () {
+    window.obelMapList = function () {var __pi=__P.e(6511);try{
       var out = orig.apply(this, arguments);
       if (!enabled() || !Array.isArray(out)) return out;
       if (typeof DB === 'undefined' || !DB.maps) return out;   // DB 同樣是頂層 const，裸名讀
-      FIXED_MAPS.concat(hiddenMaps()).forEach(function (e) {
+      FIXED_MAPS.concat(hiddenMaps()).forEach(function (e) {var __pi=__P.e(6510);try{
         if (!DB.maps[e.v]) return;
         if (out.some(function (x) { return x && x.v === e.v; })) return;   // 上游自己補了就讓路，不出現兩筆
         out.push({ v: e.v, t: e.t });
-      });
+      }finally{__P.x(__pi)}});
       return out;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-trackmaps] hooks OK — 追蹤選單補上 ' + (FIXED_MAPS.length + hiddenMaps().length) + ' 張圖。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

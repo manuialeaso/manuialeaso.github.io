@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-nobanner.js — 隱藏「非官方轉載版本」橫幅（電腦預設關、手機預設開〈2026-11-01〉；不管哪種都要先確認過才生效）
  *
  * 橫幅是上游 js/00 的 _origEnforce 在非官方網域蓋的一條 fixed 列（id `_orig_pbar`）,
@@ -24,7 +24,7 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-nobanner.js">(排在 afk-banner 之後)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3228);try{
 
   var ID = 'nobanner';
   var ACK_KEY = 'afk_nobanner_ack';
@@ -37,42 +37,42 @@
 
   // ⚠️ 預設「關」→ 讀不到 AFK_TOGGLES 時要當**關閉**(同 afk-anyclass;那條「讀不到就當開啟」
   //    是給預設開的外掛用的,套在這裡等於沒有開關就自己把橫幅藏了)。
-  function on() { return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled(ID)); }
-  function acked() { try { return localStorage.getItem(ACK_KEY) === '1'; } catch (e) { return false; } }
-  function setAck(v) { try { v ? localStorage.setItem(ACK_KEY, '1') : localStorage.removeItem(ACK_KEY); } catch (e) {} }
+  function on() {var __pi=__P.e(3216);try{ return !!(window.AFK_TOGGLES && AFK_TOGGLES.enabled(ID)); }finally{__P.x(__pi)}}
+  function acked() {var __pi=__P.e(3217);try{ try { return localStorage.getItem(ACK_KEY) === '1'; } catch (e) { return false; } }finally{__P.x(__pi)}}
+  function setAck(v) {var __pi=__P.e(3218);try{ try { v ? localStorage.setItem(ACK_KEY, '1') : localStorage.removeItem(ACK_KEY); } catch (e) {} }finally{__P.x(__pi)}}
 
   // ⚠️ 這份 style **永遠是啟用的**,開關靠 <html> 上那個 class 切 —— 不可以改成整份
   //    `disabled = true/false`:墊高確認視窗那條規則會跟著一起被停掉,而它正好要在
   //    「還沒隱藏」的時候生效(玩家在面板裡勾選的那一刻),結果視窗開在面板底下、按不到。
-  function ensureStyle() {
+  function ensureStyle() {var __pi=__P.e(3219);try{
     if (document.getElementById(STYLE_ID)) return;
     var st = document.createElement('style');
     st.id = STYLE_ID;
     st.textContent = 'html.' + HIDE_CLASS + ' #_orig_pbar{display:none !important;}\n'
       + '#afk-confirm-modal.' + TOP_CLASS + '{z-index:100002 !important;}\n';
     (document.head || document.documentElement).appendChild(st);
-  }
+  }finally{__P.x(__pi)}}
 
   // 兩把鎖都開才藏;藏/現之後都要讓 afk-banner 重量一次,讓位規則才會當場跟著變
-  function apply() {
+  function apply() {var __pi=__P.e(3220);try{
     ensureStyle();
     var root = document.documentElement, hide = on() && acked();
     if (root.classList.contains(HIDE_CLASS) === hide) return;
     root.classList.toggle(HIDE_CLASS, hide);
     if (window.AFK_BANNER && typeof AFK_BANNER.remeasure === 'function') AFK_BANNER.remeasure();
-  }
+  }finally{__P.x(__pi)}}
 
   // 取消時把面板上那個勾撥回去(它不會自己跟著 set() 變)。找不到就算了——開關本身已經是關的。
-  function uncheckPanel() {
+  function uncheckPanel() {var __pi=__P.e(3221);try{
     try {
       var cb = document.querySelector('#afk-toggles-overlay input[data-tgid="' + ID + '"]');
       if (cb) cb.checked = false;
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   var _asking = false;
   var _modal = null;
-  function ask() {
+  function ask() {var __pi=__P.e(3223);try{
     if (_asking) {   // 開頁那次還開著、玩家又從面板勾一次 → 把同一個視窗墊到面板上面,不然勾了像沒反應
       if (_modal && document.getElementById('afk-toggles-overlay')) _modal.classList.add(TOP_CLASS);
       return;
@@ -83,14 +83,14 @@
       return;
     }
     _asking = true;
-    var done = function (ok) {
+    var done = function (ok) {var __pi=__P.e(3222);try{
       _asking = false;
       if (_modal) _modal.classList.remove(TOP_CLASS);
       _modal = null;
       setAck(ok);
       if (!ok && window.AFK_TOGGLES) { AFK_TOGGLES.set(ID, false); uncheckPanel(); }
       apply();
-    };
+    }finally{__P.x(__pi)}};
     AFK_UI.confirm({
       title: '確定要隱藏「非官方版本」橫幅？',
       // ⚠️ 官方網址寫死在這裡是刻意的:橫幅唯一的實質內容就是那個網址,藏掉之前至少讓玩家看過一次。
@@ -116,9 +116,9 @@
     //   插件壞掉的手機玩家第一眼就點不到「外掛開關」(smoke 第三輪抓到)。不墊＝10001,逃生門照常在它上面。
     _modal = _asking ? document.getElementById('afk-confirm-modal') : null;
     if (_modal && document.getElementById('afk-toggles-overlay')) _modal.classList.add(TOP_CLASS);
-  }
+  }finally{__P.x(__pi)}}
 
-  function addCloseButton() {
+  function addCloseButton() {var __pi=__P.e(3225);try{
     try {
       var bar = document.getElementById('_orig_pbar');
       if (!bar || bar.querySelector('.afk-pbar-x') || (on() && acked())) return;
@@ -126,23 +126,23 @@
       b.type = 'button'; b.className = 'afk-pbar-x'; b.textContent = '✕'; b.title = '隱藏這條提醒'; b.setAttribute('aria-label', '隱藏這條提醒');
       b.style.cssText = 'position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid #ffcf5a;'
         + 'background:rgba(13,31,58,.85);color:#ffcf5a;font:bold 16px/1 system-ui,sans-serif;cursor:pointer;padding:0';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); if (window.AFK_TOGGLES) AFK_TOGGLES.set(ID, true); else ask(); });
+      b.addEventListener('click', function (ev) {var __pi=__P.e(3224);try{ ev.preventDefault(); ev.stopPropagation(); if (window.AFK_TOGGLES) AFK_TOGGLES.set(ID, true); else ask(); }finally{__P.x(__pi)}});
       bar.style.paddingRight = '46px';
       bar.appendChild(b);
       if (window.AFK_BANNER && typeof AFK_BANNER.remeasure === 'function') AFK_BANNER.remeasure();
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(3227);try{
     ensureStyle();
     // 面板勾起來的當下就問(面板本身不會重新整理,不攔的話玩家要按了「重新整理」才會有反應)
     if (window.AFK_TOGGLES && typeof AFK_TOGGLES.set === 'function' && !AFK_TOGGLES.set.__afkNoBanner) {
       var origSet = AFK_TOGGLES.set;
-      AFK_TOGGLES.set = function (id, val) {
+      AFK_TOGGLES.set = function (id, val) {var __pi=__P.e(3226);try{
         var r = origSet.apply(this, arguments);
         if (id === ID) { if (val) ask(); else { setAck(false); apply(); } }
         return r;
-      };
+      }finally{__P.x(__pi)}};
       AFK_TOGGLES.set.__afkNoBanner = true;
     }
     // 開著但沒同意紀錄(上一場問到一半就關掉、或手動改過 localStorage)→ 補問一次,問到之前不藏
@@ -151,8 +151,8 @@
     addCloseButton(); setInterval(addCloseButton, 2000);
     window.__afkNoBanner = { addCloseButton: addCloseButton };
     console.log('[AFK-nobanner] hooks OK — 橫幅隱藏（預設關，開啟時會先確認）。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

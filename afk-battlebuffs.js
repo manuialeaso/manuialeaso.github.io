@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-battlebuffs.js — 手機戰鬥畫面下方鏡射一整條「狀態」欄（增益／異常／魔物追蹤）
  *
  * 上游把狀態欄（#dt-buffs：「狀態: 加速 / 保護罩 …」＋「異常: 中毒 …」）放在背包→能力分頁裡，
@@ -21,7 +21,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-battlebuffs.js">；DOM 掛點 #m-battle-buffs。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6656);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('battlebuffs')) return;   // 🎚️ 外掛開關:關掉就沒有這塊(狀態欄仍在能力分頁裡)
 
   // 與 css/style.css 手機版面那條完全一致（afk-mapbar / afk-battlehud 也用同一條）
@@ -29,15 +29,15 @@
   var host = null, lastHTML = '', mq = null;
 
   // 平板缺口:我方已套手機殼(單欄+底部導覽),但上游那條窄 media query 不成立 → CSS 不會生效,改用 body class 補
-  function tabletGap() {
+  function tabletGap() {var __pi=__P.e(6649);try{
     try {
       if (!document.body.classList.contains('m-mobile')) return false;
       if (!mq) mq = matchMedia(MOBILE_MQ);
       return !mq.matches;
     } catch (e) { return false; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(6650);try{
     if (document.getElementById('afk-battlebuffs-style')) return;
     var s = document.createElement('style');
     s.id = 'afk-battlebuffs-style';
@@ -51,20 +51,20 @@
       'body.afk-buffs-tab #m-battle-buffs.on{display:block;}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
   //  平板 body class 要在「遊戲迴圈還沒跑」時就正確(主選單/剛進遊戲),故 init 與視窗變動時也各套一次
-  function applyTab() {
+  function applyTab() {var __pi=__P.e(6651);try{
     var tab = tabletGap();
     if (document.body.classList.contains('afk-buffs-tab') !== tab) document.body.classList.toggle('afk-buffs-tab', tab);
-  }
+  }finally{__P.x(__pi)}}
 
-  function inBattle() {
+  function inBattle() {var __pi=__P.e(6652);try{
     var bv = document.getElementById('battle-view');
     return !!(bv && !bv.classList.contains('hidden'));
-  }
+  }finally{__P.x(__pi)}}
 
-  function sync() {
+  function sync() {var __pi=__P.e(6653);try{
     var src = (window.__afkBuffTextTarget || document.getElementById('dt-buffs'));
     if (!host || !src) return;
     var show = inBattle();
@@ -75,9 +75,9 @@
     if (html === lastHTML) return;           // 每 tick 都會經過 → 沒變就不動 DOM
     host.innerHTML = html;
     lastHTML = html;
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(6655);try{
     var bv = document.getElementById('battle-view');
     if (!bv || !bv.parentNode || typeof window.renderStatusEffects !== 'function') {
       console.warn('[AFK-battlebuffs] 找不到 #battle-view 或 renderStatusEffects（上游可能改了結構），戰鬥狀態欄停用。');
@@ -92,15 +92,15 @@
     addEventListener('orientationchange', applyTab);
 
     var orig = window.renderStatusEffects;
-    window.renderStatusEffects = function () {
+    window.renderStatusEffects = function () {var __pi=__P.e(6654);try{
       var r = orig.apply(this, arguments);
       if (typeof state !== 'undefined' && state.ff) return r;   // 離線補跑期間不動畫面
       try { sync(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-battlebuffs] hooks OK — 手機戰鬥畫面下方已鏡射狀態欄。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

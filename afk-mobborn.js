@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-mobborn.js — 讀檔後，場上留下來的怪重新排「出生序」（玩家 2026-10-30 11:42：底比斯祭壇 90 分鐘打了 698 隻賀洛斯、阿努比斯一隻都沒死）
  *
  * 原因：自動選目標是「挑出生序最小（在場上最久）的怪」。出生序是每次開遊戲從 0 重新算的計數器，
@@ -10,24 +10,24 @@
  * 改法：讀檔後依原本的先後順序，把場上的怪重新編進這次的出生序（最舊的仍然最先被打）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3155);try{
   var W = window;
-  var renumber = function () {
+  var renumber = function () {var __pi=__P.e(3153);try{
     try {
       if (typeof mapState === 'undefined' || !mapState || !Array.isArray(mapState.mobs) || typeof _mobBornSeq === 'undefined') return 0;
       var live = mapState.mobs.filter(function (m) { return m && typeof m === 'object'; });
       if (!live.length) return 0;
       // 出生序比目前計數器還大的＝存檔帶進來的（上一次開遊戲生的），一律排在這次新生的前面；兩組內各自保持原本先後
-      var cur = _mobBornSeq, key = function (m) { return m._born != null ? m._born : Infinity; };
+      var cur = _mobBornSeq, key = function (m) {var __pi=__P.e(3152);try{ return m._born != null ? m._born : Infinity; }finally{__P.x(__pi)}};
       var old = live.filter(function (m) { return !(key(m) <= cur); }).sort(function (a, b) { return key(a) - key(b); });
       var now = live.filter(function (m) { return key(m) <= cur; }).sort(function (a, b) { return key(a) - key(b); });
       old.concat(now).forEach(function (m) { m._born = ++_mobBornSeq; });
       return old.length;
     } catch (e) { return 0; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.loadGame === 'function') {
     var o = W.loadGame;
-    W.loadGame = function () { var r = o.apply(this, arguments); renumber(); return r; };
+    W.loadGame = function () {var __pi=__P.e(3154);try{ var r = o.apply(this, arguments); renumber(); return r; }finally{__P.x(__pi)}};
   }
   W.__afkMobBorn = { renumber: renumber };
-})();
+}finally{__P.x(__pi)}})();

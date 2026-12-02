@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-dex.js — 怪物 / 掉落查詢(圖鑑)
  *
  * 首頁(#main-menu)加一顆「📖 怪物 / 掉落查詢」按鈕,開搜尋面板。
@@ -10,7 +10,7 @@
  * 掛接:在 index.html 的 </body> 前加一行 <script src="afk-dex.js"></script>
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4161);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('dex')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   var MAX_RESULTS = 60;
@@ -19,25 +19,25 @@
   // 搜尋打字防抖:每次按鍵只重設計時器,停手這麼久才真的過濾+重渲染(降低逐字輸入的 INP)。
   var SEARCH_DEBOUNCE_MS = 150;
   var _searchTimer = null;
-  function debouncedSearch() { if (_searchTimer) clearTimeout(_searchTimer); _searchTimer = setTimeout(function () { _searchTimer = null; doSearch(); }, SEARCH_DEBOUNCE_MS); }
+  function debouncedSearch() {var __pi=__P.e(3996);try{ if (_searchTimer) clearTimeout(_searchTimer); _searchTimer = setTimeout(function () { _searchTimer = null; doSearch(); }, SEARCH_DEBOUNCE_MS); }finally{__P.x(__pi)}}
   var DROPPED_SET = {};   // itemId -> true:被任一隻怪掉落過(由 buildIndexes 統一收集;用於判斷物品「有沒有怪掉的固定來源」)
 
-  function ready(fn) {
+  function ready(fn) {var __pi=__P.e(3997);try{
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
-  }
+  }finally{__P.x(__pi)}}
   ready(init);
 
   // 獨立頁:網址帶 ?view=dex 時,把掉落查詢鋪滿整頁(藏掉遊戲畫面),像一個獨立網頁。
   var VIEW = 'dex';
-  function isStandalone() {
+  function isStandalone() {var __pi=__P.e(3998);try{
     try { return new URLSearchParams(location.search).get('view') === VIEW; } catch (e) { return false; }
-  }
-  function standaloneUrl() {
+  }finally{__P.x(__pi)}}
+  function standaloneUrl() {var __pi=__P.e(3999);try{
     return location.href.split('?')[0].split('#')[0] + '?view=' + VIEW;
-  }
+  }finally{__P.x(__pi)}}
   // 🔗 通用跨頁:是否在「獨立頁」(任一 ?view=,不限本外掛)→ 決定連結走「網址」還是「模態」
-  function inStandaloneView() { try { return !!new URLSearchParams(location.search).get('view'); } catch (e) { return false; } }
+  function inStandaloneView() {var __pi=__P.e(4000);try{ try { return !!new URLSearchParams(location.search).get('view'); } catch (e) { return false; } }finally{__P.x(__pi)}}
 
   // 🔇 獨立頁(?view=wiki / ?view=dex)不播背景音樂:小百科 / 掉落查詢是當「靜態查詢工具頁」開,
   //   不該有遊戲 BGM。作法:遊戲 BGM 引擎(js/17-audio.js)是在 DOMContentLoaded 才自我初始化的,
@@ -45,40 +45,40 @@
   //   → 音樂從不啟動。刻意不呼叫 setBgmOn(false)(那會寫存檔 fb5_bgm、關掉玩家在遊戲內的 BGM 偏好);
   //   防呆:萬一載入順序意外、引擎已先跑,補呼叫 _bgmStopAll 收掉。本外掛在任一 ?view= 皆載入,
   //   inStandaloneView() 對 wiki / dex 都為真,故一處即同時涵蓋兩個獨立頁。
-  (function () {
+  (function () {var __pi=__P.e(4001);try{
     if (!inStandaloneView()) return;
     try {
       if (typeof window._bgmInit === 'function') window._bgmInit = function () {};
       if (typeof window._bgmSwitch === 'function') window._bgmSwitch = function () {};
       if (typeof window._bgmStopAll === 'function') { try { window._bgmStopAll(); } catch (e) {} }
     } catch (e) {}
-  })();
+  }finally{__P.x(__pi)}})();
   // 🔗 通用「前往掉落查詢」(供小百科等任何跨頁連結重用):模態連模態、網址連網址。
   //    opts.q = 預設搜尋字。獨立頁 → 導去 ?view=dex&q=(dex 初始化讀 q 自動搜);模態(遊戲內) → 開 dex 模態並搜尋。
   // ◀ 上一步（11-24 Ping：從搜尋結果點進怪物／物品後，回不到剛剛的清單）
   //   每次點名字連結跳轉前，記下目前在看什麼（掉落查詢的搜尋字與捲動位置，或小百科的搜尋字／分頁／捲動位置）；掉落查詢上方的「◀」一層一層退回去。
   var navStack = [], _navLink = false;
-  function navSnap() {
+  function navSnap() {var __pi=__P.e(4002);try{
     var dm = document.getElementById('m-dex-modal');
     if (dm && _isOpenNow()) { var di = document.getElementById('m-dex-input'), dr = document.getElementById('m-dex-results'); return { w: 'dex', q: di ? di.value : '', sc: dr ? dr.scrollTop : 0 }; }
     if (window.AFK_WIKI_API && AFK_WIKI_API.isOpen && AFK_WIKI_API.isOpen() && AFK_WIKI_API.snap) { var s = AFK_WIKI_API.snap(); s.w = 'wiki'; return s; }
     return null;
-  }
-  function navPush() { var s = navSnap(); if (!s) return; var top = navStack[navStack.length - 1]; if (top && top.w === s.w && top.q === s.q && top.tab === s.tab) top.sc = s.sc; else navStack.push(s); if (navStack.length > 30) navStack.shift(); navBtn(); }
-  function navBtn() { var b = document.getElementById('m-dex-back'); if (b) b.style.display = navStack.length ? '' : 'none'; }
-  function navBack() {
+  }finally{__P.x(__pi)}}
+  function navPush() {var __pi=__P.e(4003);try{ var s = navSnap(); if (!s) return; var top = navStack[navStack.length - 1]; if (top && top.w === s.w && top.q === s.q && top.tab === s.tab) top.sc = s.sc; else navStack.push(s); if (navStack.length > 30) navStack.shift(); navBtn(); }finally{__P.x(__pi)}}
+  function navBtn() {var __pi=__P.e(4004);try{ var b = document.getElementById('m-dex-back'); if (b) b.style.display = navStack.length ? '' : 'none'; }finally{__P.x(__pi)}}
+  function navBack() {var __pi=__P.e(4008);try{
     var s = navStack.pop(); navBtn(); if (!s) return;
     if (s.w === 'dex') {
       var i = document.getElementById('m-dex-input'); if (i) i.value = s.q || '';
       doSearch();
-      setTimeout(function () { var r = document.getElementById('m-dex-results'); if (r) r.scrollTop = s.sc || 0; }, 60);
+      setTimeout(function () {var __pi=__P.e(4005);try{ var r = document.getElementById('m-dex-results'); if (r) r.scrollTop = s.sc || 0; }finally{__P.x(__pi)}}, 60);
     } else if (window.AFK_WIKI_API && AFK_WIKI_API.goto) {
       AFK_WIKI_API.goto({ q: s.q, tab: s.tab, cls: s.cls });
-      var y = s.sc || 0; [80, 400, 1200].forEach(function (ms) { setTimeout(function () { try { AFK_WIKI_API.scrollTo(y); } catch (e) {} }, ms); });
+      var y = s.sc || 0; [80, 400, 1200].forEach(function (ms) {var __pi=__P.e(4007);try{ setTimeout(function () {var __pi=__P.e(4006);try{ try { AFK_WIKI_API.scrollTo(y); } catch (e) {} }finally{__P.x(__pi)}}, ms); }finally{__P.x(__pi)}});
     }
-  }
-  function _isOpenNow() { var m = document.getElementById('m-dex-modal'); return !!(m && m.style.display !== 'none' && getComputedStyle(m).display !== 'none'); }
-  function gotoDex(opts) {
+  }finally{__P.x(__pi)}}
+  function _isOpenNow() {var __pi=__P.e(4009);try{ var m = document.getElementById('m-dex-modal'); return !!(m && m.style.display !== 'none' && getComputedStyle(m).display !== 'none'); }finally{__P.x(__pi)}}
+  function gotoDex(opts) {var __pi=__P.e(4010);try{
     opts = opts || {};
     _navLink = true;
     if (inStandaloneView()) {   // 網址連網址
@@ -92,25 +92,25 @@
     var i = document.getElementById('m-dex-input'); if (i) i.value = opts.q || '';
     doSearch();
     var r = document.getElementById('m-dex-results'); if (r) r.scrollTop = 0;
-  }
+  }finally{__P.x(__pi)}}
   // 跨頁切換用:關掉掉落查詢模態(含物品彈窗)並交出一層歷史(不 history.back,避免誤觸小百科 popstate),供對方接手顯示
-  function closeForNav() {
+  function closeForNav() {var __pi=__P.e(4011);try{
     if (_isPop()) closeItemPop();               // 詳情彈窗自己那層照常退掉
     var h = _hModal; _hModal = null;
     _hideModal();
     if (h && window.AFK_NAV) AFK_NAV.handoff(h);   // 模態那層寄放給對方 claim,整段跨頁切換只佔一格歷史
-  }
+  }finally{__P.x(__pi)}}
   // 獨立頁:把目前搜尋字寫進網址(replaceState,不灌爆上一頁/下一頁),方便複製連結分享給別人
-  function syncUrl() {
+  function syncUrl() {var __pi=__P.e(4012);try{
     if (!isStandalone()) return;
     try {
       var inp = document.getElementById('m-dex-input');
       var q = inp ? inp.value.trim() : '';
       history.replaceState(null, '', location.pathname + '?view=' + VIEW + (q ? '&q=' + encodeURIComponent(q) : ''));
     } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4013);try{
     if (typeof DB === 'undefined' || !DB || !DB.mobs || !DB.maps || !DB.items || typeof MOB_DROPS === 'undefined') {
       console.warn('[AFK-dex] 缺少遊戲資料(DB.mobs/maps/items/MOB_DROPS),查詢功能停用。');
       return;
@@ -126,10 +126,10 @@
     buildModal();
     injectAutoNav('m-afk-nav-dex', '📖 掉落查詢', openModal);   // 自動化設定面板:遊戲中也能開
     console.log('[AFK-dex] hooks OK — 怪物/掉落查詢已啟用(' + INDEX.length + ' 隻怪)。');
-  }
+  }finally{__P.x(__pi)}}
 
   // 獨立頁:藏掉創角/遊戲畫面、改標題、隱藏關閉鈕,把面板常駐展開,並加頁首導覽。
-  function enterStandalone() {
+  function enterStandalone() {var __pi=__P.e(4014);try{
     var cs = document.getElementById('creation-screen'); if (cs) cs.style.display = 'none';
     var gs = document.getElementById('game-screen'); if (gs) gs.style.display = 'none';
     document.title = '怪物 / 掉落查詢 — 放置天堂';
@@ -142,10 +142,10 @@
     openModal();
     // 網址帶 ?q= 時自動帶入搜尋(分享連結用)
     try { var q0 = new URLSearchParams(location.search).get('q'); if (q0) { var inp = document.getElementById('m-dex-input'); if (inp) { inp.value = q0; doSearch(); } } } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
 
   // 獨立頁頁首:首頁 / 小百科 / 掉落查詢 互切(與 afk-wiki 共用同一條,只在 active 標亮)。
-  function buildStandaloneNav(active) {
+  function buildStandaloneNav(active) {var __pi=__P.e(4015);try{
     if (document.getElementById('m-standalone-nav')) return;
     var base = location.href.split('?')[0].split('#')[0];
     var nav = document.createElement('div');
@@ -155,17 +155,17 @@
       '<a href="' + base + '?view=wiki"' + (active === 'wiki' ? ' class="on"' : '') + '>📚 小百科</a>' +
       '<a href="' + base + '?view=dex"' + (active === 'dex' ? ' class="on"' : '') + '>📖 掉落查詢</a>';
     document.body.appendChild(nav);
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 名稱查詢 ---------------------------------------------------------
   // CASTLE_EXTRA 類地圖(如風木地監)只有 getCastleAreas() 動態才有中文名、靜態表查不到,在這補上
   // 地圖 id → 中文名：統一委派 afk-extradata 的共用解析(唯一一份,涵蓋隱藏區/攀登/遺忘之島/攻城/村莊…)
   // 出沒地圖帶「領域」前綴(地圖改版後新人找圖用):「領域·地圖名」;委派共用解析,讀不到 helper 才退回純名
   // [name] 給村莊用:要冠領域的是 DB.towns 的名字(與 mapName 偶有出入),省略就用 mapName 自己解析
-  function mapNameOf(id, name) { try { return (window.AFK_EXTRA && AFK_EXTRA.mapNameWithRegion) ? AFK_EXTRA.mapNameWithRegion(id, name) : ((window.AFK_EXTRA && AFK_EXTRA.mapName) ? AFK_EXTRA.mapName(id) : (name || id)); } catch (e) { return name || id; } }
+  function mapNameOf(id, name) {var __pi=__P.e(4016);try{ try { return (window.AFK_EXTRA && AFK_EXTRA.mapNameWithRegion) ? AFK_EXTRA.mapNameWithRegion(id, name) : ((window.AFK_EXTRA && AFK_EXTRA.mapName) ? AFK_EXTRA.mapName(id) : (name || id)); } catch (e) { return name || id; } }finally{__P.x(__pi)}}
   // 隱藏地圖(hidden_*)→ 進入方式說明:這些圖不在地圖選單,要在母樓層手動施放傳送術/用瞬間移動卷軸進入。key 用 mapNameOf(與 h.maps 同一套解析,確保對得上)。lazy 建一次。
   var _hiddenEntry = null;
-  function hiddenEntryOf(mapName) {
+  function hiddenEntryOf(mapName) {var __pi=__P.e(4017);try{
     if (_hiddenEntry === null) {
       _hiddenEntry = {};
       try {
@@ -176,57 +176,57 @@
       } catch (e) {}
     }
     return _hiddenEntry[mapName] || '';
-  }
+  }finally{__P.x(__pi)}}
   // CASTLE_EXTRA 地圖(風木地監):攻城獲勝後才臨時開放的城堡狩獵區,不在地圖選單→出沒地圖後補上進入說明(同 hiddenEntryOf 模式)。key 用 mapNameOf,與 h.maps 同一套解析。lazy 建一次。
   var _castleCity = { windwood_dungeon: '風木城' };   // 城堡狩獵區→要攻下哪座城(作者新增別的城堡狩獵區時補這裡;小百科 afk-wiki 亦有一份)
   var _castleEntry = null;
-  function castleEntryOf(mapName) {
+  function castleEntryOf(mapName) {var __pi=__P.e(4019);try{
     if (_castleEntry === null) {
       _castleEntry = {};
       try {
-        if (typeof CASTLE_EXTRA !== 'undefined') CASTLE_EXTRA.forEach(function (v) { _castleEntry[mapNameOf(v)] = '攻下' + (_castleCity[v] || '對應城池') + '後才開放（持有該城期間一直開著）'; });
+        if (typeof CASTLE_EXTRA !== 'undefined') CASTLE_EXTRA.forEach(function (v) {var __pi=__P.e(4018);try{ _castleEntry[mapNameOf(v)] = '攻下' + (_castleCity[v] || '對應城池') + '後才開放（持有該城期間一直開著）'; }finally{__P.x(__pi)}});
       } catch (e) {}
     }
     return _castleEntry[mapName] || '';
-  }
+  }finally{__P.x(__pi)}}
   // ⚔ 經典模式（玩家 2026-10-28：掉落查詢、小百科加上經典版資料）——時代判定在 afk-classic（AFK_CLASSIC.mapEra／itemEra）
-  function CL() { return window.AFK_CLASSIC && AFK_CLASSIC.mapEra ? AFK_CLASSIC : null; }
-  function mobClassicEra(h) {   // 怪物在經典模式最早哪個時代遇得到：0／1；-1＝經典遇不到；null＝不受限（攻城等動態地圖）
+  function CL() {var __pi=__P.e(4020);try{ return window.AFK_CLASSIC && AFK_CLASSIC.mapEra ? AFK_CLASSIC : null; }finally{__P.x(__pi)}}
+  function mobClassicEra(h) {var __pi=__P.e(4022);try{   // 怪物在經典模式最早哪個時代遇得到：0／1；-1＝經典遇不到；null＝不受限（攻城等動態地圖）
     var c = CL(); if (!c || !h) return null;
     var best = null, anyStatic = false;
-    (h.mapIds || []).forEach(function (v) { var e = c.mapEra(v); if (e === null) return; anyStatic = true; if (e >= 0 && (best === null || e < best)) best = e; });
+    (h.mapIds || []).forEach(function (v) {var __pi=__P.e(4021);try{ var e = c.mapEra(v); if (e === null) return; anyStatic = true; if (e >= 0 && (best === null || e < best)) best = e; }finally{__P.x(__pi)}});
     return best !== null ? best : (anyStatic ? -1 : null);
-  }
-  function classicTag(e) { if (e === null || e === undefined) return ''; var txt = e === 0 ? '經典：序章起' : e === 1 ? '經典：黑妖三部曲起' : '經典沒有'; return '<span class="m-dex-tag" style="background:#3b2f1a;color:' + (e < 0 ? '#a8a29e' : '#fcd34d') + '">⚔ ' + txt + '</span>'; }
-  function itemNameOf(id) { return (DB.items[id] && DB.items[id].n) ? DB.items[id].n : id; }
-  function itemAcquireOf(id) {
+  }finally{__P.x(__pi)}}
+  function classicTag(e) {var __pi=__P.e(4023);try{ if (e === null || e === undefined) return ''; var txt = e === 0 ? '經典：序章起' : e === 1 ? '經典：黑妖三部曲起' : '經典沒有'; return '<span class="m-dex-tag" style="background:#3b2f1a;color:' + (e < 0 ? '#a8a29e' : '#fcd34d') + '">⚔ ' + txt + '</span>'; }finally{__P.x(__pi)}}
+  function itemNameOf(id) {var __pi=__P.e(4024);try{ return (DB.items[id] && DB.items[id].n) ? DB.items[id].n : id; }finally{__P.x(__pi)}}
+  function itemAcquireOf(id) {var __pi=__P.e(4025);try{
     var e=window.AFK_EXTRA,r=null;
     if(e)r=e.itemAcquireOf?e.itemAcquireOf(id):(e.itemAcquire&&e.itemAcquire[id]);
     if(!r){var x=extraAcq(id);if(x)r={short:x};}
     return r||null;
-  }
+  }finally{__P.x(__pi)}}
   // 外掛用程式碼發的掉落／取得方式(afk-dex-extra.js 統一登記):不在 MOB_DROPS,不登記的話查詢會顯示「沒有固定取得途徑」
   function _xr(){return window.AFK_DEX_EXTRA||null;}
-  function extraAcq(id){var x=_xr();if(!x||!x.acquire)return null;var v=x.acquire[id];try{return typeof v==='function'?v(id):(v||null);}catch(e){return null;}}
-  function extraDropsOf(nm){var x=_xr();return (x&&x.dropsOf)?x.dropsOf(nm):[];}
+  function extraAcq(id){var __pi=__P.e(4026);try{var x=_xr();if(!x||!x.acquire)return null;var v=x.acquire[id];try{return typeof v==='function'?v(id):(v||null);}catch(e){return null;}}finally{__P.x(__pi)}}
+  function extraDropsOf(nm){var __pi=__P.e(4027);try{var x=_xr();return (x&&x.dropsOf)?x.dropsOf(nm):[];}finally{__P.x(__pi)}}
   // 職業限定掉落附註:試煉/兌換道具(TRIAL_ITEM_CLASS)僅該職業擊殺才掉,標「🔒僅X」讓所有職業都看得到是誰限定;非限定道具(書板/鎖鏈劍/印記等全職可掉)不在表內→回 null 不附註。
   var _CLS_CN = { knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', dragon: '龍騎士', warrior: '戰士', royal: '王族' };
-  function trialClassOf(id) {
+  function trialClassOf(id) {var __pi=__P.e(4028);try{
     try {
       if (typeof TRIAL_ITEM_CLASS !== 'undefined' && TRIAL_ITEM_CLASS[id]) {
         var c = TRIAL_ITEM_CLASS[id]; return (Array.isArray(c) ? c : [c]).map(function (x) { return _CLS_CN[x] || x; });
       }
     } catch (e) {}
     return null;
-  }
-  function trialClassNote(id) { var a = trialClassOf(id); return a ? ('🔒僅' + a.join('／')) : null; }
+  }finally{__P.x(__pi)}}
+  function trialClassNote(id) {var __pi=__P.e(4029);try{ var a = trialClassOf(id); return a ? ('🔒僅' + a.join('／')) : null; }finally{__P.x(__pi)}}
 
   // ----- 預先建索引(只跑一次) ---------------------------------------------
-  function buildIndexes() {
+  function buildIndexes() {var __pi=__P.e(4038);try{
     INDEX = [];
     DROPPED_SET = {};
     var mobToMaps = {};
-    for (var mid in DB.maps) (DB.maps[mid] || []).forEach(function (mob) { (mobToMaps[mob] = mobToMaps[mob] || []).push(mid); });
+    for (var mid in DB.maps) (DB.maps[mid] || []).forEach(function (mob) {var __pi=__P.e(4030);try{ (mobToMaps[mob] = mobToMaps[mob] || []).push(mid); }finally{__P.x(__pi)}});
     // 🦊 變身鏈頭目(玉藻→九尾→殺生石):後續階不在任何出怪池,直接查會變成「沒有出沒地圖」;
     //    掉落實際上要打倒最終階才拿得到 → 出沒地圖沿用鏈根(玩家去那張圖就會遇到),掉落則整條鏈併進鏈根。
     var chainDropsOf = {};   // 鏈根 id → 後續各階 id[]
@@ -249,8 +249,8 @@
       // 合併「全部掉落表」——必須與原作 _auditMobDrops 讀的「同一組」表,否則他統計查得到、我們查不到(戰士印記那批踩過)。
       // 目前 6 張:MOB_DROPS、黑暗武器(DARK_WEAPON_DROPS)、三階黑精靈水晶(DARK_CRYSTAL_DROPS)、龍騎士(DRAGON_DROPS)、戰士印記(WARRIOR_DROPS)、記憶水晶(MEM_DROPS·幻術士法術書)。
       // 都用「怪物名」當 key、格式 [[id,%]]。任何表裡的職業限定試煉道具(TRIAL_ITEM_CLASS)一律附註「🔒僅X」;非限定道具(書板/鎖鏈劍/戰士印記/記憶水晶等全職可掉)→trialClassNote 回 null、不附註。
-      function _tagged(list) { return (list || []).map(function (e) { return [e[0], e[1], trialClassNote(e[0])]; }); }
-      function _allTables(nm) {
+      function _tagged(list) {var __pi=__P.e(4032);try{ return (list || []).map(function (e) {var __pi=__P.e(4031);try{ return [e[0], e[1], trialClassNote(e[0])]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
+      function _allTables(nm) {var __pi=__P.e(4033);try{
         return [].concat(
           _tagged((typeof MOB_DROPS !== 'undefined') ? MOB_DROPS[nm] : null),
           _tagged((typeof DARK_WEAPON_DROPS !== 'undefined') ? DARK_WEAPON_DROPS[nm] : null),
@@ -260,15 +260,15 @@
           _tagged((typeof MEM_DROPS !== 'undefined') ? MEM_DROPS[nm] : null),
           extraDropsOf(nm)   // [id, %, 附註, 固定機率(不吃席琳倍率)]
         );
-      }
+      }finally{__P.x(__pi)}}
       var raw = _allTables(mob.n);
-      (chainDropsOf[id] || []).forEach(function (cid) {   // 變身鏈:後續階的掉落併進鏈根
-        _allTables(DB.mobs[cid].n).forEach(function (e) {
+      (chainDropsOf[id] || []).forEach(function (cid) {var __pi=__P.e(4035);try{   // 變身鏈:後續階的掉落併進鏈根
+        _allTables(DB.mobs[cid].n).forEach(function (e) {var __pi=__P.e(4034);try{
           if (!raw.some(function (x) { return x[0] === e[0]; })) raw.push(e);
-        });
-      });
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
       var drops = raw
-        .map(function (e) { return [e[0], itemNameOf(e[0]), e[1], e[2], !!e[3]]; })   // [id, 名稱, 機率%, 附註, 固定機率]
+        .map(function (e) {var __pi=__P.e(4036);try{ return [e[0], itemNameOf(e[0]), e[1], e[2], !!e[3]]; }finally{__P.x(__pi)}})   // [id, 名稱, 機率%, 附註, 固定機率]
         .filter(function (d) { return DB.items[d[0]]; });
       drops.forEach(function (d) { DROPPED_SET[d[0]] = true; });   // 記錄「這個物品有怪會掉」
       drops.sort(function (a, b) { return b[2] - a[2]; });   // 機率高→低
@@ -277,15 +277,15 @@
       INDEX.push({ id: id, mob: mob, maps: maps, mapIds: mapIds, drops: drops, hay: hay });
     }
     // 怪物等級低→高排序(同級以名稱排,讓結果順序穩定);所有搜尋結果都依此順序顯示
-    INDEX.sort(function (a, b) { return (a.mob.lv || 0) - (b.mob.lv || 0) || String(a.mob.n).localeCompare(String(b.mob.n)); });
-  }
+    INDEX.sort(function (a, b) {var __pi=__P.e(4037);try{ return (a.mob.lv || 0) - (b.mob.lv || 0) || String(a.mob.n).localeCompare(String(b.mob.n)); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 物品名稱索引:讓搜尋能直接點出物品看詳情——
   //   ① 所有裝備(武器/防具/飾品):含製作/兌換/任務取得、沒有怪會掉的(如 50 級試煉獎勵、傳說裝備)
   //   ② 商店有賣的非裝備(魔法書/藥水/卷軸/布料/精靈・黑暗水晶…):這些既不一定被怪掉、又不是裝備,
   //      不收的話「只有商店賣」的東西完全搜不到(使用者回報的就是這個);收進來才查得到、點開看「商店販售」。
   var ITEM_INDEX = [];
-  function buildItemIndex() {
+  function buildItemIndex() {var __pi=__P.e(4040);try{
     ITEM_INDEX = [];
     if (_shopIndex === null) buildShopIndex();
     var shopSet = _shopIndex;
@@ -308,28 +308,28 @@
       if (!isEquip && !shopSet[id] && !hasAcq && !inGacha && !isDropped && !isCraftable) continue;
       ITEM_INDEX.push({ id: id, n: d.n, hay: String(d.n).toLowerCase() });
     }
-    ITEM_INDEX.sort(function (a, b) { return a.n.length - b.n.length || a.n.localeCompare(b.n); });   // 名稱短的(較接近完整匹配)排前面
-  }
+    ITEM_INDEX.sort(function (a, b) {var __pi=__P.e(4039);try{ return a.n.length - b.n.length || a.n.localeCompare(b.n); }finally{__P.x(__pi)}});   // 名稱短的(較接近完整匹配)排前面
+  }finally{__P.x(__pi)}}
   var ITEM_MATCH_MAX = 24;
-  function itemMatchesHTML(q) {
+  function itemMatchesHTML(q) {var __pi=__P.e(4042);try{
     var ms = [];
     for (var i = 0; i < ITEM_INDEX.length && ms.length <= ITEM_MATCH_MAX; i++) if (ITEM_INDEX[i].hay.indexOf(q) >= 0) ms.push(ITEM_INDEX[i]);
     if (!ms.length) return '';
     var more = ms.length > ITEM_MATCH_MAX; if (more) ms = ms.slice(0, ITEM_MATCH_MAX);
-    var names = ms.map(function (it) { return '<span class="m-dex-iname" data-id="' + esc(it.id) + '" title="看數值">' + hl(it.n, q) + '</span>'; }).join('、');
+    var names = ms.map(function (it) {var __pi=__P.e(4041);try{ return '<span class="m-dex-iname" data-id="' + esc(it.id) + '" title="看數值">' + hl(it.n, q) + '</span>'; }finally{__P.x(__pi)}}).join('、');
     return '<div class="m-dex-card"><div class="m-dex-imatch-h">🔎 符合的物品（點名稱看詳情）</div><div class="m-dex-imatch">' + names + (more ? '　…還有更多，請輸入更精確的名稱' : '') + '</div></div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 跨外掛統一搜尋 ---------------------------------------------------
   // 供小百科呼叫:回傳命中的怪物/物品名稱摘要(不渲染、不動面板;索引在 init 就建好,隨時可查)
-  function searchSummary(q, max) {
+  function searchSummary(q, max) {var __pi=__P.e(4044);try{
     q = String(q || '').trim().toLowerCase();
     if (!q || !INDEX.length) return null;
     max = max || 16;
     var qs = [q];
     if (q.indexOf(' ') >= 0) qs = qs.concat(q.split(/\s+/).filter(Boolean));   // 多詞時整串優先、再各詞補位(本索引是單字串比對)
     var mobs = [], items = [], seen = {};
-    qs.forEach(function (w) {
+    qs.forEach(function (w) {var __pi=__P.e(4043);try{
       for (var i = 0; i < INDEX.length && mobs.length < max; i++) {
         var e = INDEX[i];
         if (e.hay.indexOf(w) >= 0 && !seen['m' + e.mob.n]) { seen['m' + e.mob.n] = 1; mobs.push({ n: e.mob.n, lv: e.mob.lv || 0 }); }
@@ -338,28 +338,28 @@
         var it = ITEM_INDEX[j];
         if (it.hay.indexOf(w) >= 0 && !seen['i' + it.n]) { seen['i' + it.n] = 1; items.push(it.n); }
       }
-    });
+    }finally{__P.x(__pi)}});
     return { mobs: mobs, items: items };
-  }
+  }finally{__P.x(__pi)}}
   // 📚 小百科的命中摘要卡(點任一項→AFK_WIKI_API.goto({q}) 開小百科統一搜尋;gotoWiki 會自動關本模態/獨立頁走網址)
-  function wikiRowsHTML(ws, qRaw) {
-    var rows = ws.map(function (w) { return '<div class="m-dex-wikihit" data-q="' + esc(qRaw) + '">【' + esc(w.label) + '】' + hl(w.title, qRaw.toLowerCase()) + '</div>'; }).join('');
+  function wikiRowsHTML(ws, qRaw) {var __pi=__P.e(4046);try{
+    var rows = ws.map(function (w) {var __pi=__P.e(4045);try{ return '<div class="m-dex-wikihit" data-q="' + esc(qRaw) + '">【' + esc(w.label) + '】' + hl(w.title, qRaw.toLowerCase()) + '</div>'; }finally{__P.x(__pi)}}).join('');
     return '<div class="m-dex-card"><div class="m-dex-imatch-h">📚 小百科相關內容（點任一項前往搜尋）</div>' + rows + '</div>';
-  }
-  function wikiHitsHTML(qRaw) {
+  }finally{__P.x(__pi)}}
+  function wikiHitsHTML(qRaw) {var __pi=__P.e(4048);try{
     try {
       if (!window.AFK_WIKI_API || !AFK_WIKI_API.searchHits) return '';
       var ws = AFK_WIKI_API.searchHits(qRaw, 8);
       if (!ws || !ws.length) return '';
-      var rows = ws.map(function (w) {
+      var rows = ws.map(function (w) {var __pi=__P.e(4047);try{
         return '<div class="m-dex-wikihit" data-q="' + esc(qRaw) + '">【' + esc(w.label) + '】' + hl(w.title, qRaw.toLowerCase()) + '</div>';
-      }).join('');
+      }finally{__P.x(__pi)}}).join('');
       return '<div class="m-dex-card"><div class="m-dex-imatch-h">📚 小百科相關內容（點任一項前往搜尋）</div>' + rows + '</div>';
     } catch (e) { return ''; }
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 搜尋 + 渲染 ------------------------------------------------------
-  function doSearch() {
+  function doSearch() {var __pi=__P.e(4054);try{
     if (_searchTimer) { clearTimeout(_searchTimer); _searchTimer = null; }   // 直接呼叫(清除鈕/書籤/URL)蓋過待觸發的防抖
     var input = document.getElementById('m-dex-input');
     var results = document.getElementById('m-dex-results');
@@ -374,24 +374,24 @@
     if (!q) { results.innerHTML = '<div class="m-dex-hint">輸入 怪物名 / 地圖 / 掉落物 開始搜尋；搜物品名可直接點看詳情</div>'; return; }
     // 全域特殊掉落規則:每條只要「內文含查詢字」或「關鍵字雙向命中」就展開+金框+標色,可同時多條(如搜「祝福」會中 賦予祝福卷軸 與 施法卷軸)
     var special = false, firstHit = null;
-    Array.prototype.forEach.call(document.querySelectorAll('.m-dex-sp-item'), function (it) {
+    Array.prototype.forEach.call(document.querySelectorAll('.m-dex-sp-item'), function (it) {var __pi=__P.e(4050);try{
       it.classList.remove('m-dex-sp-hit'); clearMarksIn(it);
       var b = SPECIAL_BY_ID[it.getAttribute('data-spid')];
       var textMatch = it.textContent.toLowerCase().indexOf(q) >= 0;
-      var keyMatch = b && b.keys.some(function (k) { k = k.toLowerCase(); return k.indexOf(q) >= 0 || q.indexOf(k) >= 0; });
+      var keyMatch = b && b.keys.some(function (k) {var __pi=__P.e(4049);try{ k = k.toLowerCase(); return k.indexOf(q) >= 0 || q.indexOf(k) >= 0; }finally{__P.x(__pi)}});
       if (textMatch || keyMatch) { special = true; if (!firstHit) firstHit = it; it.open = true; it.classList.add('m-dex-sp-hit'); markIn(it, q); }
-    });
+    }finally{__P.x(__pi)}});
     if (special) { var sp = document.getElementById('m-dex-special'); if (sp) sp.open = true; if (firstHit) try { firstHit.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
     var itemHTML = itemMatchesHTML(q);   // 先列出名稱符合的裝備(可點看數值;含沒被怪掉的)
     // 📚 小百科命中：先把掉落結果畫出來，小百科的部分建好索引後再補在尾端（不再每打一個字就同步渲染整本小百科）
     var wikiHTML = '<div id="m-dex-wikislot"></div>', qNow = input.value.trim();
     if (window.AFK_WIKI_API && AFK_WIKI_API.searchReady && AFK_WIKI_API.searchReady()) wikiHTML = wikiHitsHTML(qNow);   // 索引已建好：直接查（很快）
     else if (window.AFK_WIKI_API && AFK_WIKI_API.searchHitsAsync) {
-      AFK_WIKI_API.searchHitsAsync(qNow, 8, function (ws) {
+      AFK_WIKI_API.searchHitsAsync(qNow, 8, function (ws) {var __pi=__P.e(4051);try{
         var slot = document.getElementById('m-dex-wikislot'), inp = document.getElementById('m-dex-input');
         if (!slot || !inp || inp.value.trim() !== qNow || !ws || !ws.length) return;
         slot.outerHTML = wikiRowsHTML(ws, qNow);
-      });
+      }finally{__P.x(__pi)}});
     } else wikiHTML = wikiHitsHTML(qNow);
     var hits = [];
     for (var i = 0; i < INDEX.length && hits.length <= MAX_RESULTS; i++) if (INDEX[i].hay.indexOf(q) >= 0) {
@@ -410,24 +410,24 @@
     // 結果卡分段畫：先畫第一屏（FIRST_CARDS 張），其餘每段 CHUNK_CARDS 張接在後面（手機上一次塞 60 張卡、數千個節點，排版會卡一下）
     var FIRST_CARDS = 10, CHUNK_CARDS = 10, gen = ++_renderGen;
     var tail = (truncated ? '<div class="m-dex-hint">符合的太多,只顯示前 ' + MAX_RESULTS + ' 筆,請輸入更精確的關鍵字。</div>' : '') + wikiHTML;
-    var cardsAt = function (a, b) { return hits.slice(a, b).map(function (h) { return cardHTML(h, mult, q); }).join(''); };
+    var cardsAt = function (a, b) {var __pi=__P.e(4052);try{ return hits.slice(a, b).map(function (h) { return cardHTML(h, mult, q); }).join(''); }finally{__P.x(__pi)}};
     results.innerHTML = itemHTML + cardsAt(0, FIRST_CARDS) + '<div id="m-dex-more"></div>' + tail;
     var at = FIRST_CARDS;
-    var more = function () {
+    var more = function () {var __pi=__P.e(4053);try{
       if (gen !== _renderGen) return;
       var slot = document.getElementById('m-dex-more'); if (!slot) return;
       if (at >= hits.length) { slot.remove(); return; }
       slot.insertAdjacentHTML('beforebegin', cardsAt(at, at + CHUNK_CARDS)); at += CHUNK_CARDS;
       setTimeout(more, 16);
-    };
+    }finally{__P.x(__pi)}};
     if (hits.length > FIRST_CARDS) setTimeout(more, 30); else { var ms = document.getElementById('m-dex-more'); if (ms) ms.remove(); }
-  }
+  }finally{__P.x(__pi)}}
   var _renderGen = 0;
 
   var ELE = { fire: '🔥 火', water: '💧 水', earth: '🪨 地', wind: '🌪 風', none: '無' };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) {var __pi=__P.e(4056);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4055);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
   // 把符合搜尋字串的部分用 <mark> 標色(不分大小寫;在已跳脫的字串上比對,Chinese 無大小寫問題)
-  function hl(text, q) {
+  function hl(text, q) {var __pi=__P.e(4057);try{
     var s = esc(text);
     if (!q) return s;
     var eq = esc(q); if (!eq) return s;
@@ -437,20 +437,20 @@
       i = idx + eq.length;
     }
     return out + s.slice(i);
-  }
+  }finally{__P.x(__pi)}}
   // DOM 版高亮(給已渲染好的靜態區塊用,如特殊掉落規則):只動文字節點、不破壞既有 <b> 標籤
-  function clearMarksIn(el) {
+  function clearMarksIn(el) {var __pi=__P.e(4058);try{
     if (!el) return;
     var ms = el.querySelectorAll('mark.m-dex-hl');
     for (var i = 0; i < ms.length; i++) { var m = ms[i]; m.parentNode.replaceChild(document.createTextNode(m.textContent), m); }
     el.normalize();
-  }
-  function markIn(el, q) {
+  }finally{__P.x(__pi)}}
+  function markIn(el, q) {var __pi=__P.e(4060);try{
     clearMarksIn(el);
     if (!el || !q) return;
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
     while ((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach(function (node) {
+    nodes.forEach(function (node) {var __pi=__P.e(4059);try{
       var txt = node.nodeValue, low = txt.toLowerCase(), idx = low.indexOf(q);
       if (idx < 0) return;
       var frag = document.createDocumentFragment(), pos = 0;
@@ -462,110 +462,110 @@
       }
       if (pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
       node.parentNode.replaceChild(frag, node);
-    });
-  }
-  function fmt(n) { try { return (n == null ? '-' : Number(n).toLocaleString()); } catch (e) { return '' + n; } }
-  function fmtPct(p) { return p < 0.01 ? (p < 0.001 ? p.toFixed(4) : p.toFixed(3)) : (p < 1 ? p.toFixed(2) : (Number.isInteger(p) ? '' + p : p.toFixed(1))); }
-  function st(k, v) { return '<span class="m-dex-stat"><b>' + k + '</b> ' + esc(v) + '</span>'; }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function fmt(n) {var __pi=__P.e(4061);try{ try { return (n == null ? '-' : Number(n).toLocaleString()); } catch (e) { return '' + n; } }finally{__P.x(__pi)}}
+  function fmtPct(p) {var __pi=__P.e(4062);try{ return p < 0.01 ? (p < 0.001 ? p.toFixed(4) : p.toFixed(3)) : (p < 1 ? p.toFixed(2) : (Number.isInteger(p) ? '' + p : p.toFixed(1))); }finally{__P.x(__pi)}}
+  function st(k, v) {var __pi=__P.e(4063);try{ return '<span class="m-dex-stat"><b>' + k + '</b> ' + esc(v) + '</span>'; }finally{__P.x(__pi)}}
   function sgn(v) { return (v > 0 ? '+' : '') + v; }   // 帶正負號:正數加「+」、負數本身就有「-」(避免「+-10」)
 
   // ----- 製作資訊:讀遊戲 CRAFT_RECIPES(物品→在哪個 NPC、要什麼材料);作者加新配方自動出現 ------
   var _craftIndex = null;   // itemId -> [{npcId, req, yield}]
   var _craftUses = null;    // materialId -> actual recipes that consume it
   var _npcInfo = null;      // npcId -> {name, town}
-  function buildCraftIndex() {
+  function buildCraftIndex() {var __pi=__P.e(4072);try{
     _craftIndex = {};
     _craftUses = {};
     if (typeof CRAFT_RECIPES === 'undefined' || !CRAFT_RECIPES) return;
     for (var npcId in CRAFT_RECIPES) {
-      (CRAFT_RECIPES[npcId] || []).forEach(function (r) {
+      (CRAFT_RECIPES[npcId] || []).forEach(function (r) {var __pi=__P.e(4064);try{
         if (!r || !r.result) return;
         var out=DB.items[r.result],plain=out&&['wpn','arm','acc'].indexOf(out.type)>=0;
         (_craftIndex[r.result] = _craftIndex[r.result] || []).push({ npcId: npcId, req: r.req || [], yield: r.yield || 1, note:r.ttmiRecipeKind?'工坊金幣需求包含工資。'+(plain?'成品為 +0，無詞綴。':''):'' });
-      });
+      }finally{__P.x(__pi)}});
     }
     // 👑 惡魔王武器:炎魔之影客製製作(消耗 +11 以上指定惡魔武器 + 素材,不在 CRAFT_RECIPES 裡,要另外補)
     if (typeof DEMONKING_RECIPES !== 'undefined' && DEMONKING_RECIPES) {
       var dkMats = (typeof DEMONKING_MATS !== 'undefined' && DEMONKING_MATS) ? DEMONKING_MATS : [];
-      DEMONKING_RECIPES.forEach(function (r) {
+      DEMONKING_RECIPES.forEach(function (r) {var __pi=__P.e(4065);try{
         if (!r || !r.result) return;
         var req = [{ id: r.src, cnt: 1, plus11: true }].concat(dkMats);
         (_craftIndex[r.result] = _craftIndex[r.result] || []).push({ npcId: 'npc_flame_shadow', req: req, yield: 1, note: '消耗 +11 以上的指定惡魔武器，會繼承它的強化值／詞綴／席琳套裝效果' });
-      });
+      }finally{__P.x(__pi)}});
     }
     // ⚔️ 神聖執行團裝備:琉米埃爾客製製作(消耗 +7 以上戰士團頭盔/斗篷 + 素材,不在 CRAFT_RECIPES 裡,要另外補)
     if (typeof LUMIEL_RECIPES !== 'undefined' && LUMIEL_RECIPES) {
-      LUMIEL_RECIPES.forEach(function (r) {
+      LUMIEL_RECIPES.forEach(function (r) {var __pi=__P.e(4066);try{
         if (!r || !r.result) return;
         var req = [{ id: r.src, cnt: 1, plus7: true }].concat(r.mats || []);
         (_craftIndex[r.result] = _craftIndex[r.result] || []).push({ npcId: 'npc_lumiel', req: req, yield: 1, note: '消耗 +7 以上的「' + (r.srcName || r.src) + '」，會繼承它的強化值／詞綴／席琳套裝效果' });
-      });
+      }finally{__P.x(__pi)}});
     }
     // 🔷🔶 鋼鐵瑪那魔杖:神秘的魔法師客製製作(消耗 +7 以上瑪那魔杖/力量魔法杖 + 素材,不在 CRAFT_RECIPES 裡,要另外補)
     if (typeof MYSTICWAND_RECIPES !== 'undefined' && MYSTICWAND_RECIPES) {
       var mwMats = (typeof MYSTICWAND_MATS !== 'undefined' && MYSTICWAND_MATS) ? MYSTICWAND_MATS : [];
-      MYSTICWAND_RECIPES.forEach(function (r) {
+      MYSTICWAND_RECIPES.forEach(function (r) {var __pi=__P.e(4067);try{
         if (!r || !r.result) return;
         var req = [{ id: r.src, cnt: 1, plus7: true }].concat(mwMats);
         (_craftIndex[r.result] = _craftIndex[r.result] || []).push({ npcId: 'npc_mystic_mage', req: req, yield: 1, note: '消耗 +7 以上的「' + (r.srcName || r.src) + '」；成品為 +0 白板，不繼承強化值／詞綴／屬性' });
-      });
+      }finally{__P.x(__pi)}});
     }
     // 🔥 滅魔系列:宙斯之熔岩高崙客製製作(另吃一件 +7 以上的抗魔法鏈甲,不在 CRAFT_RECIPES 裡)
     if (typeof SLAYER_RECIPES !== 'undefined' && SLAYER_RECIPES) {
-      SLAYER_RECIPES.forEach(function (r) {
+      SLAYER_RECIPES.forEach(function (r) {var __pi=__P.e(4068);try{
         if (!r || !r.result) return;
         var req = (r.mats || []).concat([{ id: 'arm_69', cnt: 1, plus7: true }]);
         (_craftIndex[r.result] = _craftIndex[r.result] || []).push({ npcId: 'npc_zeus_golem', req: req, yield: 1, note: '另需消耗 +7 以上的「抗魔法鏈甲」×1；成品為 +0 白板' });
-      });
+      }finally{__P.x(__pi)}});
     }
-    Object.keys(_craftIndex).forEach(function(result){_craftIndex[result].forEach(function(r){r.req.forEach(function(m){if(m.id&&m.id!=='gold')(_craftUses[m.id]=_craftUses[m.id]||[]).push({result:result,npcId:r.npcId,count:m.cnt,yield:r.yield});});});});
-  }
-  function buildNpcInfo() {
+    Object.keys(_craftIndex).forEach(function(result){var __pi=__P.e(4071);try{_craftIndex[result].forEach(function(r){var __pi=__P.e(4070);try{r.req.forEach(function(m){var __pi=__P.e(4069);try{if(m.id&&m.id!=='gold')(_craftUses[m.id]=_craftUses[m.id]||[]).push({result:result,npcId:r.npcId,count:m.cnt,yield:r.yield});}finally{__P.x(__pi)}});}finally{__P.x(__pi)}});}finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function buildNpcInfo() {var __pi=__P.e(4074);try{
     _npcInfo = {};
     try {
       if (typeof DB === 'undefined' || !DB.towns) return;
       for (var tid in DB.towns) {
         var t = DB.towns[tid]; if (!t || !t.npcs) continue;
         var tn = mapNameOf(tid, t.n);   // 帶「領域·」才知道要去地圖選單哪一組找(與小百科「製作」分頁同一種寫法)
-        t.npcs.forEach(function (n) { if (n && n.id && !_npcInfo[n.id]) _npcInfo[n.id] = { name: n.n, town: tn }; });
+        t.npcs.forEach(function (n) {var __pi=__P.e(4073);try{ if (n && n.id && !_npcInfo[n.id]) _npcInfo[n.id] = { name: n.n, town: tn }; }finally{__P.x(__pi)}});
       }
     } catch (e) {}
-  }
-  function craftInfoHTML(id) {
+  }finally{__P.x(__pi)}}
+  function craftInfoHTML(id) {var __pi=__P.e(4077);try{
     if (_craftIndex === null) buildCraftIndex();
     if (_npcInfo === null) buildNpcInfo();
     var recs = _craftIndex[id];
     if (!recs || !recs.length) return '';
-    var blocks = recs.map(function (rec) {
+    var blocks = recs.map(function (rec) {var __pi=__P.e(4076);try{
       var npc = _npcInfo[rec.npcId] || { name: rec.npcId, town: '' };
       var where = esc(npc.name) + (npc.town ? '（' + esc(npc.town) + '）' : '');
-      var mats = rec.req.map(function (m) {
+      var mats = rec.req.map(function (m) {var __pi=__P.e(4075);try{
         if (m.id === 'gold') return '金幣 ×' + m.cnt;   // 金幣是貨幣(存 player.gold、不在 DB.items)→ 給中文、不做 dexlink(否則 fallback 會露出英文 "gold")
         var mn = (DB.items[m.id] && DB.items[m.id].n) || m.id;
         return '<span class="m-dexlink" data-dexq="' + esc(mn) + '">' + esc(mn) + '</span>' + (m.plus11 ? '（須 +11 以上）' : m.plus7 ? '（須 +7 以上）' : '') + ' ×' + m.cnt;   // 🔗 材料名可點→查它哪來
-      }).join('、');
+      }finally{__P.x(__pi)}}).join('、');
       var y = (rec.yield && rec.yield > 1) ? '（一次產出 ' + rec.yield + ' 個）' : '';
       return '<div class="m-dex-craft-where">在 <b>' + where + '</b> 製作' + y + '</div>' +
         '<div class="m-dex-craft-mats">材料：' + (mats || '—') + '</div>' +
         (rec.note ? '<div class="m-dex-craft-mats">' + esc(rec.note) + '</div>' : '');
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     return '<div class="m-dex-craft"><div class="m-dex-craft-h">🔨 製作</div>' + blocks + '</div>';
-  }
-  function craftUsesHTML(id){
+  }finally{__P.x(__pi)}}
+  function craftUsesHTML(id){var __pi=__P.e(4079);try{
     if(_craftIndex===null)buildCraftIndex();if(_npcInfo===null)buildNpcInfo();
     var uses=_craftUses[id];if(!uses||!uses.length)return '';
-    function line(u){var npc=_npcInfo[u.npcId]||{name:u.npcId,town:''};return '<div class="m-dex-craft-mats">消耗 '+fmt(u.count)+' 個 → <span class="m-dex-iname" data-id="'+esc(u.result)+'">'+esc(itemNameOf(u.result))+'</span> ×'+fmt(u.yield)+'（'+esc(npc.name)+(npc.town?'・'+esc(npc.town):'')+'）</div>';}
+    function line(u){var __pi=__P.e(4078);try{var npc=_npcInfo[u.npcId]||{name:u.npcId,town:''};return '<div class="m-dex-craft-mats">消耗 '+fmt(u.count)+' 個 → <span class="m-dex-iname" data-id="'+esc(u.result)+'">'+esc(itemNameOf(u.result))+'</span> ×'+fmt(u.yield)+'（'+esc(npc.name)+(npc.town?'・'+esc(npc.town):'')+'）</div>';}finally{__P.x(__pi)}}
     var h=uses.slice(0,8).map(line).join('');
     if(uses.length>8)h+='<details><summary>另有 '+(uses.length-8)+' 條製作用途</summary>'+uses.slice(8).map(line).join('')+'</details>';
     return '<div class="m-dex-craft"><div class="m-dex-craft-h">🧰 製作用途</div>'+h+'</div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 商店販售:讀遊戲 SHOP_LISTS(NPC→販售物品)+ DB.towns(NPC→村莊) ------------
   //   潘朵拉黑市是 type:"exchange"、不在 SHOP_LISTS,故自然不列入(使用者要求不列)。
   //   通用消耗品(SHOP_LISTS.default,各村雜貨商人都賣)歸成一句「各村莊雜貨商人」,不逐家列;
   //   具名商人(武器商溫諾、魔法商巴耶斯、精靈水晶琳達…)只列「該商人獨有/非通用」的品項。
   var _shopIndex = null;   // itemId -> { specific: [{name, town}], general: bool }
-  function buildShopIndex() {
+  function buildShopIndex() {var __pi=__P.e(4088);try{
     _shopIndex = {};
     if (typeof SHOP_LISTS === 'undefined' || !SHOP_LISTS) return;
     if (_npcInfo === null) buildNpcInfo();
@@ -574,53 +574,53 @@
     for (var npcId in SHOP_LISTS) {
       if (npcId === 'default') continue;
       var info = _npcInfo[npcId] || { name: npcId, town: '' };
-      (SHOP_LISTS[npcId] || []).forEach(function (id) {
+      (SHOP_LISTS[npcId] || []).forEach(function (id) {var __pi=__P.e(4081);try{
         if (defaultSet[id]) return;   // 通用消耗品 → 歸「各村莊雜貨商人」,不重複掛在具名商人下
         var e = (_shopIndex[id] = _shopIndex[id] || { specific: [], general: false });
-        if (!e.specific.some(function (s) { return s.name === info.name && s.town === info.town; })) e.specific.push({ name: info.name, town: info.town });
-      });
+        if (!e.specific.some(function (s) {var __pi=__P.e(4080);try{ return s.name === info.name && s.town === info.town; }finally{__P.x(__pi)}})) e.specific.push({ name: info.name, town: info.town });
+      }finally{__P.x(__pi)}});
     }
-    (SHOP_LISTS.default || []).forEach(function (id) {
+    (SHOP_LISTS.default || []).forEach(function (id) {var __pi=__P.e(4082);try{
       (_shopIndex[id] = _shopIndex[id] || { specific: [], general: false }).general = true;
-    });
-    try { var xr = _xr(); (xr && xr.shopLike || []).forEach(function (r) {   // 外掛另外上架的商品:跟著某件既有商品一起賣(如古代藥水跟著終極治癒藥水)
+    }finally{__P.x(__pi)}});
+    try { var xr = _xr(); (xr && xr.shopLike || []).forEach(function (r) {var __pi=__P.e(4086);try{   // 外掛另外上架的商品:跟著某件既有商品一起賣(如古代藥水跟著終極治癒藥水)
       var like = _shopIndex[r.like]; if (!like) return;
-      r.ids.forEach(function (id) { if (!DB.items[id]) return; var e = (_shopIndex[id] = _shopIndex[id] || { specific: [], general: false }); like.specific.forEach(function (s) { if (!e.specific.some(function (x) { return x.name === s.name && x.town === s.town; })) e.specific.push(s); }); if (like.general) e.general = true; });
-    }); } catch (e) {}
+      r.ids.forEach(function (id) {var __pi=__P.e(4085);try{ if (!DB.items[id]) return; var e = (_shopIndex[id] = _shopIndex[id] || { specific: [], general: false }); like.specific.forEach(function (s) {var __pi=__P.e(4084);try{ if (!e.specific.some(function (x) {var __pi=__P.e(4083);try{ return x.name === s.name && x.town === s.town; }finally{__P.x(__pi)}})) e.specific.push(s); }finally{__P.x(__pi)}}); if (like.general) e.general = true; }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}); } catch (e) {}
     var tt=window.AFK_TTMI_ITEMS;
-    if(tt&&tt.shopStock&&tt.acquisition)tt.shopStock().forEach(function(id){
+    if(tt&&tt.shopStock&&tt.acquisition)tt.shopStock().forEach(function(id){var __pi=__P.e(4087);try{
       var d=DB.items[id],src=tt.acquisition(id),s=src&&src.shop;if(!d||d.gmOnly||!s)return;
       var npc=_npcInfo[s.npcId]||{name:s.npcId,town:mapNameOf(s.townId)};
       var e=(_shopIndex[id]=_shopIndex[id]||{specific:[],general:false});
       e.specific.push({name:npc.name,town:npc.town});e.customPrice=s.price;e.customCurrency=s.currency||null;e.discount=s.discount;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 箭/銀箭/肉:商店以「1000 個一組」的固定價賣,不是用 d.p(對齊遊戲 renderShopItems 的特例);其餘用定價 d.p。
   var SHOP_BUNDLE_PRICE = {
     wpn_5: { base: 100, unit: '1000 根' }, wpn_22: { base: 200, unit: '1000 根' }, new_item_143: { base: 100, unit: '1000 個' }
   };
-  function shopBuyPrice(id) {
+  function shopBuyPrice(id) {var __pi=__P.e(4089);try{
     if (SHOP_BUNDLE_PRICE[id]) return SHOP_BUNDLE_PRICE[id];
     var d = DB.items[id];
     return (d && d.p) ? { base: d.p, unit: '' } : null;
-  }
-  function shopInfoHTML(id) {
+  }finally{__P.x(__pi)}}
+  function shopInfoHTML(id) {var __pi=__P.e(4091);try{
     if (_shopIndex === null) buildShopIndex();
     var e = _shopIndex[id];
     if (!e) return '';
-    var lines = e.specific.map(function (s) {
+    var lines = e.specific.map(function (s) {var __pi=__P.e(4090);try{
       return '<div class="m-dex-craft-where">在 <b>' + esc(s.name) + (s.town ? '（' + esc(s.town) + '）' : '') + '</b> 販售</div>';
-    });
+    }finally{__P.x(__pi)}});
     if (e.general) lines.push('<div class="m-dex-craft-where">各村莊雜貨商人皆有販售</div>');
     if (!lines.length) return '';
     var pr = e.customPrice!=null?{base:e.customPrice,unit:''}:shopBuyPrice(id);
     var priceLine = pr ? '<div class="m-dex-craft-mats">售價：' + pr.base.toLocaleString() + (e.customCurrency === 'dia' ? ' 龍之鑽石' : ' 金幣') + (pr.unit ? '（' + pr.unit + '）' : '') + (e.discount===false?'；古物商人固定售價':'；攻城獲勝期間 8 折') + '</div>' : '';
     return '<div class="m-dex-craft"><div class="m-dex-craft-h">🏪 商店販售</div>' + priceLine + lines.join('') + '</div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // 物品「有沒有固定取得來源」:怪掉 / 商店 / 製作 / 手動取得方式(itemAcquire,含兌換·試煉·靈魂之球喚回)。
   //   不含潘朵拉抽獎(隨機池,依規則不算取得方式)。用於詳情卡:有來源就由各區塊各自呈現;查無才補中性句。
-  function hasFixedSource(id) {
+  function hasFixedSource(id) {var __pi=__P.e(4092);try{
     if (cardSourceHTML(id)) return true;                                      // 🎴 怪物卡／變身卡:打怪掉(通用規則,不在掉落表)
     if (DB.items[id] && DB.items[id].slot === 'doll') return true;            // 🎎 魔法娃娃:袋子/盒子/合成/卡片兌換/商人購買(非 MOB_DROPS),取得方式見 acquireHTML
     if (DROPPED_SET[id]) return true;                                         // 有怪會掉
@@ -632,69 +632,69 @@
     if (acq && acq.short) return true;                                        // 手動補的取得方式(兌換/試煉/喚回…)
     var bt = boxTiersOf(id); if (bt && bt.length) return true;                // 歐西里斯寶箱開出(底比斯武器)
     return !!trialSourceOf(id);                                               // 各職業試煉/兌換結構成品(50級試煉/希蓮恩/多文/普洛凱爾/尤麗婭/黑暗試煉)
-  }
+  }finally{__P.x(__pi)}}
 
   // ===== 對外 API:給小百科「裝備」分頁重用「取得方式」呈現(手動/製作/商店/怪物掉落) =====
   //   小百科裝備頁的「數值」用遊戲自己的 buildItemDescHTML,取得方式則接這裡(與掉落查詢同一套來源判斷)。
   var _dropBy = null;   // itemId -> [{n:怪名, lv:等級, pct:機率%}…](去重):哪些怪會掉這件、各多少機率
-  function buildDropBy() {
+  function buildDropBy() {var __pi=__P.e(4097);try{
     _dropBy = {};
-    INDEX.forEach(function (h) {
-      (h.drops || []).forEach(function (dr) {
+    INDEX.forEach(function (h) {var __pi=__P.e(4094);try{
+      (h.drops || []).forEach(function (dr) {var __pi=__P.e(4093);try{
         var iid = dr[0]; if (!iid) return;
         var arr = (_dropBy[iid] = _dropBy[iid] || []);
         if (!arr.some(function (x) { return x.n === h.mob.n; })) arr.push({ n: h.mob.n, lv: h.mob.lv || 0, pct: dr[2] });
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     // 機率高→低;同機率等級低→高(遺物全是 0.0001%,等級低的那隻最好打,排前面才有用)
-    Object.keys(_dropBy).forEach(function (iid) { _dropBy[iid].sort(function (a, b) { return b.pct - a.pct || a.lv - b.lv; }); });
-  }
+    Object.keys(_dropBy).forEach(function (iid) {var __pi=__P.e(4096);try{ _dropBy[iid].sort(function (a, b) {var __pi=__P.e(4095);try{ return b.pct - a.pct || a.lv - b.lv; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // 寶箱開出的物品(讀遊戲獎勵池 BOX_LOOT_BY_ID:歐西里斯/庫庫爾坎全寶箱,作者改池自動跟上);底比斯/提卡爾武器只此來源,否則會誤標「沒有固定取得途徑」
   var _boxBy = null;   // itemId -> { <寶箱全名>: 1 }
-  function buildBoxBy() {
+  function buildBoxBy() {var __pi=__P.e(4101);try{
     _boxBy = {};
-    function add(tbl, label) { if (typeof tbl === 'undefined' || !tbl) return; tbl.forEach(function (e) { var iid = e[0]; if (!iid) return; (_boxBy[iid] = _boxBy[iid] || {})[label] = 1; }); }
+    function add(tbl, label) {var __pi=__P.e(4099);try{ if (typeof tbl === 'undefined' || !tbl) return; tbl.forEach(function (e) {var __pi=__P.e(4098);try{ var iid = e[0]; if (!iid) return; (_boxBy[iid] = _boxBy[iid] || {})[label] = 1; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
     try {   // 🐍 新結構:BOX_LOOT_BY_ID(寶箱物品 id → loot 表);標籤=寶箱顯示名(上鎖的歐西里斯初級寶箱…)
-      if (typeof BOX_LOOT_BY_ID !== 'undefined') { Object.keys(BOX_LOOT_BY_ID).forEach(function (bid) { var bd = (typeof DB !== 'undefined' && DB.items) ? DB.items[bid] : null; add(BOX_LOOT_BY_ID[bid], (bd && bd.n) || bid); }); return; }
+      if (typeof BOX_LOOT_BY_ID !== 'undefined') { Object.keys(BOX_LOOT_BY_ID).forEach(function (bid) {var __pi=__P.e(4100);try{ var bd = (typeof DB !== 'undefined' && DB.items) ? DB.items[bid] : null; add(BOX_LOOT_BY_ID[bid], (bd && bd.n) || bid); }finally{__P.x(__pi)}}); return; }
     } catch (e) {}
     try { add(OSIRIS_BOX_BASIC, '上鎖的歐西里斯初級寶箱'); } catch (e) {}   // 舊後備:沒有 BOX_LOOT_BY_ID 時仍列歐西里斯兩箱
     try { add(OSIRIS_BOX_HIGH, '上鎖的歐西里斯高級寶箱'); } catch (e) {}
-  }
-  function boxTiersOf(id) { if (_boxBy === null) buildBoxBy(); return _boxBy[id] ? Object.keys(_boxBy[id]) : null; }
+  }finally{__P.x(__pi)}}
+  function boxTiersOf(id) {var __pi=__P.e(4102);try{ if (_boxBy === null) buildBoxBy(); return _boxBy[id] ? Object.keys(_boxBy[id]) : null; }finally{__P.x(__pi)}}
   // 各種「試煉／兌換設定結構」的成品(讀遊戲全域設定,作者改設定自動跟上)。這些不在 MOB_DROPS/商店/製作,
   //   否則會誤標「沒有固定取得途徑」(瑪那水晶球等踩過)。回傳一句白話來源,沒有則 null。
   var _trialBy = null;   // itemId -> 來源說明
   // NPC 名 → 所在村莊名(掃 DB.towns,作者搬 NPC 自動跟上);查不到回空字串、顯示端不加括號
-  function npcTownName(npc) {
+  function npcTownName(npc) {var __pi=__P.e(4103);try{
     try { for (var tid in DB.towns) { var tw = DB.towns[tid]; if ((tw.npcs || []).some(function (n) { return n && n.n === npc; })) return tw.n ? mapNameOf(tid, tw.n) : ''; } } catch (e) {}
     return '';
-  }
-  function npcWithTown(npc) { var t = npcTownName(npc); return (npc || '') + (t ? '（' + t + '）' : ''); }
-  function buildTrialBy() {
+  }finally{__P.x(__pi)}}
+  function npcWithTown(npc) {var __pi=__P.e(4104);try{ var t = npcTownName(npc); return (npc || '') + (t ? '（' + t + '）' : ''); }finally{__P.x(__pi)}}
+  function buildTrialBy() {var __pi=__P.e(4111);try{
     _trialBy = {};
-    var put = function (id, label) { if (id && !_trialBy[id]) _trialBy[id] = label; };
-    try { for (var c in TRIAL_50_CFG) { var t = TRIAL_50_CFG[c]; (t.rewards || []).forEach(function (r) { put(r.id || r, npcWithTown(t.npc) + ' 的 50 級試煉：以「' + (t.exMatNm || '指定材料') + '」兌換'); }); } } catch (e) {}
+    var put = function (id, label) {var __pi=__P.e(4105);try{ if (id && !_trialBy[id]) _trialBy[id] = label; }finally{__P.x(__pi)}};
+    try { for (var c in TRIAL_50_CFG) { var t = TRIAL_50_CFG[c]; (t.rewards || []).forEach(function (r) {var __pi=__P.e(4106);try{ put(r.id || r, npcWithTown(t.npc) + ' 的 50 級試煉：以「' + (t.exMatNm || '指定材料') + '」兌換'); }finally{__P.x(__pi)}}); } } catch (e) {}
     // 職業試煉 15/30/45：達等級後向 NPC 接取，指定怪物必定掉試煉道具,集齊回去交付換獎勵
     try {
       for (var tq in TRIAL_Q) {
         var q = TRIAL_Q[tq];
-        var reqNm = (q.reqs || []).map(function (r) { return itemNameOf(r[0]) + (r[1] > 1 ? ' ×' + r[1] : ''); }).join('、');
+        var reqNm = (q.reqs || []).map(function (r) {var __pi=__P.e(4107);try{ return itemNameOf(r[0]) + (r[1] > 1 ? ' ×' + r[1] : ''); }finally{__P.x(__pi)}}).join('、');
         var lbl = npcWithTown(q.npc) + ' 的 ' + q.lv + ' 級試煉（限' + (_CLS_CN[q.cls] || q.cls) + '）：交付 ' + (reqNm || '指定試煉道具');
         (q.rewards || []).forEach(function (id) { put(id, lbl); });
       }
     } catch (e) {}
-    try { YURIA_REWARDS.forEach(function (r) { put(r.id, '尤麗婭（說話之島）：以「歐林的日記本」兌換（三選一）'); }); } catch (e) {}
-    try { YURIA_HATIN_REWARDS.forEach(function (r) { put(r.id, '尤麗婭（說話之島）：以「黑暗哈汀的日記本」兌換（六選一）'); }); } catch (e) {}   // 👹 隱藏的魔族武器
-    try { SHIMIZHE_REWARDS.forEach(function (id) { put(id, '希米哲（海賊島村莊）：以「兒子的信＋遺骸＋肖像畫」各 1 兌換（五選一・無限次）'); }); } catch (e) {}   // 🏴‍☠️ 藍海賊裝備
+    try { YURIA_REWARDS.forEach(function (r) {var __pi=__P.e(4108);try{ put(r.id, '尤麗婭（說話之島）：以「歐林的日記本」兌換（三選一）'); }finally{__P.x(__pi)}}); } catch (e) {}
+    try { YURIA_HATIN_REWARDS.forEach(function (r) {var __pi=__P.e(4109);try{ put(r.id, '尤麗婭（說話之島）：以「黑暗哈汀的日記本」兌換（六選一）'); }finally{__P.x(__pi)}}); } catch (e) {}   // 👹 隱藏的魔族武器
+    try { SHIMIZHE_REWARDS.forEach(function (id) {var __pi=__P.e(4110);try{ put(id, '希米哲（海賊島村莊）：以「兒子的信＋遺骸＋肖像畫」各 1 兌換（五選一・無限次）'); }finally{__P.x(__pi)}}); } catch (e) {}   // 🏴‍☠️ 藍海賊裝備
     try { put('acc_summon_ctrl', '雷德（銀騎士村）：以五枚部下證明戒指＋魔法寶石 ×100 兌換'); } catch (e) {}   // RED_QUEST_REQS / doRedExchange 的成品(召喚控制戒指)
-  }
-  function trialSourceOf(id) { if (_trialBy === null) buildTrialBy(); return _trialBy[id] || null; }
+  }finally{__P.x(__pi)}}
+  function trialSourceOf(id) {var __pi=__P.e(4112);try{ if (_trialBy === null) buildTrialBy(); return _trialBy[id] || null; }finally{__P.x(__pi)}}
   // 🎴 卡片類:怪物卡(普/銀/金/白金/鑽石)與變身卡都是「打怪通用規則」掉,不在任何掉落表 → 讀遊戲設定自動產生說明
   var CARD_RATE_TXT = { 1: '0.1%', 2: '0.01%', 3: '0.001%', 4: '0.001%', 5: '0.001%' };
-  function cardSourceHTML(id) { var h = cardSourceHTML0(id); return h ? h.replace(/<\/div><\/div>$/, '<br><span style="color:#fcd34d">⚔ 經典模式不會掉落卡片。</span></div></div>') : h; }
-  function cardSourceHTML0(id) {
+  function cardSourceHTML(id) {var __pi=__P.e(4113);try{ var h = cardSourceHTML0(id); return h ? h.replace(/<\/div><\/div>$/, '<br><span style="color:#fcd34d">⚔ 經典模式不會掉落卡片。</span></div></div>') : h; }finally{__P.x(__pi)}}
+  function cardSourceHTML0(id) {var __pi=__P.e(4115);try{
     var d = DB.items[id]; if (!d) return '';
-    var box = function (h, t) { return '<div class="m-dex-craft"><div class="m-dex-craft-h">' + h + '</div><div class="m-dex-craft-mats">' + t + '</div></div>'; };
+    var box = function (h, t) {var __pi=__P.e(4114);try{ return '<div class="m-dex-craft"><div class="m-dex-craft-h">' + h + '</div><div class="m-dex-craft-mats">' + t + '</div></div>'; }finally{__P.x(__pi)}};
     if (d.eff === 'card' && d.cardMob && d.cardTier) {
       var nm = esc(d.cardMob), t = d.cardTier, rate = CARD_RATE_TXT[t] || '';
       if (t <= 3) return box('🎴 怪物卡片', '擊敗「<b>' + nm + '</b>」時 <b>' + rate + '</b> 掉落（普卡 0.1%／銀卡 0.01%／金卡 0.001%，再乘隊伍人數加成；不吃席琳倍率；變身中間階打倒也算一次）。圖鑑還沒開通時會自動登錄；同階 10 張可合成高一階。');
@@ -709,8 +709,8 @@
         '（乘上隊伍人數，最多 ×16）。條件：被打倒的怪在怪物卡冊已開到<b>銀卡</b>以上；全部變身都登錄青銅才開始掉銅卡、全部登錄銅才開始掉鐵卡（鐵卡登錄後仍會掉，當合成神話的材料）。');
     }
     return '';
-  }
-  function acquireHTML(id) {
+  }finally{__P.x(__pi)}}
+  function acquireHTML(id) {var __pi=__P.e(4117);try{
     if (!INDEX.length) buildIndexes();
     if (_dropBy === null) buildDropBy();
     var d = DB.items[id]; if (!d) return '';
@@ -726,7 +726,7 @@
     if (mobs && mobs.length) {
       var more = mobs.length > DROP_LIST_CAP;
       parts.push('<div class="m-dex-craft"><div class="m-dex-craft-h">👹 怪物掉落</div><div class="m-dex-craft-mats">' +
-        mobs.slice(0, DROP_LIST_CAP).map(function (m) { return esc(m.n) + ' ' + fmtPct(m.pct) + '%'; }).join('、') + (more ? ' …等 ' + mobs.length + ' 種' : '') + '</div></div>');
+        mobs.slice(0, DROP_LIST_CAP).map(function (m) {var __pi=__P.e(4116);try{ return esc(m.n) + ' ' + fmtPct(m.pct) + '%'; }finally{__P.x(__pi)}}).join('、') + (more ? ' …等 ' + mobs.length + ' 種' : '') + '</div></div>');
     }
     var tiers = boxTiersOf(id);
     if (tiers && tiers.length) {
@@ -745,10 +745,10 @@
     }
     if (body) return body + csec;
     return '<div class="m-dex-craft"><div class="m-dex-craft-mats" style="color:#94a3b8;">目前沒有固定取得途徑</div></div>' + csec;
-  }
-  function refreshIndexes(){_craftIndex=null;_craftUses=null;_npcInfo=null;_shopIndex=null;_dropBy=null;_boxBy=null;_trialBy=null;buildIndexes();buildItemIndex();}
+  }finally{__P.x(__pi)}}
+  function refreshIndexes(){var __pi=__P.e(4118);try{_craftIndex=null;_craftUses=null;_npcInfo=null;_shopIndex=null;_dropBy=null;_boxBy=null;_trialBy=null;buildIndexes();buildItemIndex();}finally{__P.x(__pi)}}
   // Query the actual encounter pool by ID. A text search also finds similarly named areas and items.
-  function areaDrops(map, living, refresh) {
+  function areaDrops(map, living, refresh) {var __pi=__P.e(4119);try{
     if (!map || /^town_/.test(map)) return [];
     if(refresh)ensureFresh();
     const pool=new Set(DB.maps[map] || []);
@@ -787,7 +787,7 @@
       if(drops.length)result.push({mob,drops:drops.sort((a,b)=>b[2]-a[2])});
     }
     return result;
-  }
+  }finally{__P.x(__pi)}}
   window.AFK_DEX_API = { acquireHTML: acquireHTML, itemDetailHTML: itemDetailHTML, goto: gotoDex, close: closeForNav, isOpen: _isModalClosable, searchSummary: searchSummary, refresh:refreshIndexes };   // goto({q}) 通用跨頁前往掉落查詢;close/isOpen 供跨頁切換(關閉來源、接手歷史層);searchSummary 供小百科統一搜尋
   window.AFK_DEX_API.areaDrops=areaDrops;
 
@@ -795,16 +795,16 @@
   var IT_TYPE = { wpn: '武器', arm: '防具', acc: '飾品', pot: '藥水', scroll: '卷軸', skillbk: '魔法書', misc: '道具', etc: '道具' };
   var IT_SLOT = { helm: '頭盔', armor: '盔甲', shin: '脛甲', tshirt: '內衣', boots: '長靴', gloves: '手套', shield: '盾牌', cloak: '斗篷', belt: '腰帶', ring: '戒指', amulet: '項鍊', ear: '耳環', ear1: '耳環', ear2: '耳環', pet: '寵物裝備', petwpn: '寵物武器', petarm: '寵物防具', doll: '娃娃', eye: '魔眼',
     rem_claw: '席琳遺骸', rem_eye: '席琳遺骸', rem_blood: '席琳遺骸', rem_flesh: '席琳遺骸', rem_heart: '席琳遺骸', rem_bone: '席琳遺骸', rem_fang: '席琳遺骸', rem_scale: '席琳遺骸' };
-  function _baseInst(id) { return { id: id, uid: 0, cnt: 1, en: 0, bless: false, anc: false, attr: false, seteff: false, lock: false, junk: false }; }
+  function _baseInst(id) {var __pi=__P.e(4120);try{ return { id: id, uid: 0, cnt: 1, en: 0, bless: false, anc: false, attr: false, seteff: false, lock: false, junk: false }; }finally{__P.x(__pi)}}
   // 適用職業:遊戲的 buildItemDescHTML 只擺一排職業 logo(16px 小圖、彼此又長得像,認不出誰是誰)→ 每個 logo 後補上職業名。
   //   職業名取自 logo 自己的 alt(遊戲產生時就填好中文名),作者加職業自動跟上;圖載入失敗(onerror 隱藏)時文字仍在。
-  function withClassNames(html) {
-    return String(html).replace(/<img\b[^>]*\bclass="[^"]*class-eq-icon[^"]*"[^>]*>/g, function (tag) {
+  function withClassNames(html) {var __pi=__P.e(4122);try{
+    return String(html).replace(/<img\b[^>]*\bclass="[^"]*class-eq-icon[^"]*"[^>]*>/g, function (tag) {var __pi=__P.e(4121);try{
       var m = tag.match(/\balt="([^"]*)"/);
       return (m && m[1]) ? tag + '<span class="m-dex-clsname">' + esc(m[1]) + '</span>' : tag;
-    });
-  }
-  function itemDetailHTML(id, opts) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function itemDetailHTML(id, opts) {var __pi=__P.e(4124);try{
     opts = opts || {};   // 🔧 noHead:不要圖示+名稱列(呼叫端自己有名稱,如小百科裝備卡)。「查掉落」鈕一律帶(只在有怪掉時)、click 走全域 handler,dex 內或小百科裝備頁皆可用
     var d = DB.items[id];
     if (!d) return '<div class="m-dex-hint">查無此物品資料。</div>';
@@ -854,44 +854,44 @@
     var dropList = '';
     if (dl.length) {
       dropList = '<div class="m-dex-craft"><div class="m-dex-craft-h">👹 誰會掉這件</div><table class="m-dex-drops">' +
-        dl.slice(0, DROP_LIST_CAP).map(function (m) {
+        dl.slice(0, DROP_LIST_CAP).map(function (m) {var __pi=__P.e(4123);try{
           return '<tr><td><span class="m-dexlink" data-dexq="' + esc(m.n) + '">' + esc(m.n) + '</span> <span class="m-dex-ik">Lv' + m.lv + '</span></td>' +
             '<td class="m-dex-pct">' + fmtPct(m.pct) + '%</td></tr>';
-        }).join('') + '</table>' +
+        }finally{__P.x(__pi)}}).join('') + '</table>' +
         (dl.length > DROP_LIST_CAP ? '<div class="m-dex-craft-mats" style="margin-top:4px;">…等 ' + dl.length + ' 種怪物</div>' : '') + '</div>';
     }
     var tail = dl.length ? '<button class="m-dex-pop-search" data-item="' + esc(d.n) + '">🔍 查有哪些怪會掉這件</button>' : '';
     return head + typeLine + trialLine + body + spdLine + priceLine + bmLine + craftInfoHTML(id) + craftUsesHTML(id) + shopInfoHTML(id) + acq + dropList + tail;
-  }
-  function openItemPop(id) {
+  }finally{__P.x(__pi)}}
+  function openItemPop(id) {var __pi=__P.e(4125);try{
     var pop = document.getElementById('m-dex-itempop'); if (!pop) return;
     var wasOpen = pop.classList.contains('open');
     document.getElementById('m-dex-itempop-body').innerHTML = itemDetailHTML(id);
     pop.classList.add('open');
     var c = document.getElementById('m-dex-itempop-card'); if (c) c.scrollTop = 0;
     if (!wasOpen && window.AFK_NAV) _hPop = AFK_NAV.push(_hidePop);   // 開啟(非同層換內容)才壓一層歷史 → 手機返回鍵可關
-  }
-  function closeItemPop() { var h = _hPop; _hPop = null; if (h && window.AFK_NAV) AFK_NAV.pop(h); else _hidePop(); }
+  }finally{__P.x(__pi)}}
+  function closeItemPop() {var __pi=__P.e(4126);try{ var h = _hPop; _hPop = null; if (h && window.AFK_NAV) AFK_NAV.pop(h); else _hidePop(); }finally{__P.x(__pi)}}
 
   // ----- 手機返回鍵 / ESC 關閉(modal→物品彈窗 兩層,歷史層統一交給 AFK_NAV) -----
   //   ⚠ 不自己聽 popstate:popstate 是 window 級的,別人(彈窗/小百科)發的 back 也會通知本檔,
   //     過去靠 _suppressPop 擋不住 → 誤把別人的 back 當自己的、減了計數卻沒退掉自己那格歷史,
   //     累積成「返回鍵要按好幾下才離得開」。改由 AFK_NAV 依序號統一回捲。
   var _hModal = null, _hPop = null;
-  function _isPop() { var p = document.getElementById('m-dex-itempop'); return !!(p && p.classList.contains('open')); }
-  function _isModalClosable() { var m = document.getElementById('m-dex-modal'); return !!(m && m.classList.contains('open') && !m.getAttribute('data-standalone')); }   // 獨立頁的常駐 modal 不算可關層
-  function _hidePop() { var p = document.getElementById('m-dex-itempop'); if (p) p.classList.remove('open'); _hPop = null; }
-  function _hideModal() { var m = document.getElementById('m-dex-modal'); if (m && !m.getAttribute('data-standalone')) m.classList.remove('open'); _hModal = null; }
-  function _pushNav() { if (window.AFK_NAV) _hModal = AFK_NAV.push(_hideModal); }
-  function userCloseTop() {   // X鈕 / 點背景 / ESC:關最上層(彈窗優先,其次 modal),歷史層一起退掉
+  function _isPop() {var __pi=__P.e(4127);try{ var p = document.getElementById('m-dex-itempop'); return !!(p && p.classList.contains('open')); }finally{__P.x(__pi)}}
+  function _isModalClosable() {var __pi=__P.e(4128);try{ var m = document.getElementById('m-dex-modal'); return !!(m && m.classList.contains('open') && !m.getAttribute('data-standalone')); }finally{__P.x(__pi)}}   // 獨立頁的常駐 modal 不算可關層
+  function _hidePop() {var __pi=__P.e(4129);try{ var p = document.getElementById('m-dex-itempop'); if (p) p.classList.remove('open'); _hPop = null; }finally{__P.x(__pi)}}
+  function _hideModal() {var __pi=__P.e(4130);try{ var m = document.getElementById('m-dex-modal'); if (m && !m.getAttribute('data-standalone')) m.classList.remove('open'); _hModal = null; }finally{__P.x(__pi)}}
+  function _pushNav() {var __pi=__P.e(4131);try{ if (window.AFK_NAV) _hModal = AFK_NAV.push(_hideModal); }finally{__P.x(__pi)}}
+  function userCloseTop() {var __pi=__P.e(4132);try{   // X鈕 / 點背景 / ESC:關最上層(彈窗優先,其次 modal),歷史層一起退掉
     if (_isPop()) { var h = _hPop; _hPop = null; if (h && window.AFK_NAV) AFK_NAV.pop(h); else _hidePop(); return; }
     if (_isModalClosable()) { var m = _hModal; _hModal = null; if (m && window.AFK_NAV) AFK_NAV.pop(m); else _hideModal(); }
-  }
-  document.addEventListener('keydown', function (e) {
+  }finally{__P.x(__pi)}}
+  document.addEventListener('keydown', function (e) {var __pi=__P.e(4133);try{
     if (e.key === 'Escape' && (_isPop() || _isModalClosable())) { e.preventDefault(); userCloseTop(); }
-  });
+  }finally{__P.x(__pi)}});
 
-  function cardHTML(h, mult, q) {
+  function cardHTML(h, mult, q) {var __pi=__P.e(4138);try{
     var modeLabel = mult >= 7 ? '（席琳夢域鏡 ×7・裝備 50% 祝福）' : (mult >= 5 ? '（瘋狂的席琳世界 ×5）' : (mult > 1 ? '（席琳的世界 ×3）' : ''));
     var m = h.mob;
     var tags = '';
@@ -908,18 +908,18 @@
       st('AC', m.ac != null ? m.ac : '-') + st('魔防', m.mr != null ? m.mr : '-') +
       st('經驗', fmt(m.exp)) + st('金幣', gold) + '</div>';
     var mapNames = h.maps;
-    if (cMode !== null && CL()) mapNames = (h.mapIds || []).filter(function (v) { var e = CL().mapEra(v); return e === null || (e >= 0 && e <= cMode); }).map(function (v) { return mapNameOf(v); }).filter(function (n, i, a) { return a.indexOf(n) === i; });   // 經典：只列這個時代進得去的地圖
+    if (cMode !== null && CL()) mapNames = (h.mapIds || []).filter(function (v) {var __pi=__P.e(4134);try{ var e = CL().mapEra(v); return e === null || (e >= 0 && e <= cMode); }finally{__P.x(__pi)}}).map(function (v) { return mapNameOf(v); }).filter(function (n, i, a) { return a.indexOf(n) === i; });   // 經典：只列這個時代進得去的地圖
     var mapsHTML = mapNames.length
-      ? mapNames.map(function (nm) {
+      ? mapNames.map(function (nm) {var __pi=__P.e(4135);try{
           var link = '<span class="m-dex-maplink" data-map="' + esc(nm) + '">' + hl(nm, q) + '</span>';
           var ent = hiddenEntryOf(nm) || castleEntryOf(nm);   // 隱藏地圖/城堡狩獵區(風木地監):後面附進入方式
           return link + (ent ? '<span class="m-dex-hidden-entry">（' + esc(ent) + '）</span>' : '');
-        }).join('、')
+        }finally{__P.x(__pi)}}).join('、')
       : '—';
     var cl = CL(), dropList = h.drops;
-    if (cMode !== null && cl) dropList = dropList.filter(function (d) { var e = cl.itemEra(d[0]); return e >= 0 && e <= cMode; });
+    if (cMode !== null && cl) dropList = dropList.filter(function (d) {var __pi=__P.e(4136);try{ var e = cl.itemEra(d[0]); return e >= 0 && e <= cMode; }finally{__P.x(__pi)}});
     var dropsHTML = dropList.length
-      ? '<table class="m-dex-drops"><tbody>' + dropList.map(function (d) {
+      ? '<table class="m-dex-drops"><tbody>' + dropList.map(function (d) {var __pi=__P.e(4137);try{
           var pct = d[4] ? d[2] : d[2] * mult; if (pct > 100) pct = 100;
           var tag = d[3] ? ' <span class="m-dex-droptag">' + esc(d[3]) + '</span>' : '';
           if (d[4] && mult > 1) tag += ' <span class="m-dex-droptag">不吃倍率</span>';
@@ -930,17 +930,17 @@
             '<td><span class="m-dex-iname" data-id="' + esc(d[0]) + '" title="看詳情">' + hl(d[1], q) + '</span>' + tag + '</td>' +
             '<td class="m-dex-pct">' + (forced ? '接取後必掉' : fmtPct(pct) + '%') + '</td>' +
             '</tr>';
-        }).join('') + '</tbody></table>'
+        }finally{__P.x(__pi)}}).join('') + '</tbody></table>'
       : '<div class="m-dex-nodrop">無專屬掉落表</div>';
     return '<div class="m-dex-card">' +
       '<div class="m-dex-name">' + hl(m.n, q) + ' ' + tags + '</div>' + stats +
       '<div class="m-dex-sub">出沒地圖</div><div class="m-dex-maps">' + mapsHTML + '</div>' +
       '<div class="m-dex-sub">掉落' + (cMode !== null ? '（經典模式・' + (cMode ? '黑妖三部曲' : '序章') + '：只列這個時代會掉的；機率與一般相同）' : modeLabel) + '</div>' + dropsHTML +
       '</div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 首頁入口按鈕 -----------------------------------------------------
-  function injectButton(menu) {
+  function injectButton(menu) {var __pi=__P.e(4140);try{
     if (document.getElementById('m-dex-open')) return;
     var row = document.createElement('div');
     row.className = 'm-dex-entry-row';
@@ -957,16 +957,16 @@
     nt.textContent = '↗';
     nt.title = '在新分頁開啟掉落查詢';
     nt.setAttribute('aria-label', '在新分頁開啟掉落查詢');
-    nt.addEventListener('click', function () { window.open(standaloneUrl(), '_blank'); });
+    nt.addEventListener('click', function () {var __pi=__P.e(4139);try{ window.open(standaloneUrl(), '_blank'); }finally{__P.x(__pi)}});
     row.appendChild(b);
     row.appendChild(nt);
     menu.appendChild(row);
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 自動化設定面板「🔌 外掛」列:遊戲中也能開掉落查詢/小百科/木人場 ------
   // dex/wiki/training 各自注入自己的鈕到同一列(共用 id m-afk-navrow),呼叫各自功能,零耦合;誰先載入誰建列。
   // 標題統一「🔌 外掛」(這列不只查詢,還有木人場)→ 三支建列字串一致,不靠事後改名。
-  function injectAutoNav(btnId, label, onClick) {
+  function injectAutoNav(btnId, label, onClick) {var __pi=__P.e(4141);try{
     var panel = document.getElementById('tab-automation');   // v2.6.74 起自動化設定改為遊戲分頁(靜態 DOM,不會被重繪洗掉)
     if (!panel) return;
     var row = document.getElementById('m-afk-navrow');
@@ -986,7 +986,7 @@
     b.textContent = label;
     b.addEventListener('click', onClick);
     row.querySelector('#m-afk-navrow-btns').appendChild(b);
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 全域特殊掉落規則 -------------------------------------------------
   // 這些不在任一隻怪的 MOB_DROPS 表內,是遊戲依「等級/類型/地圖/技能」即時判定的條件掉落,
@@ -1098,18 +1098,18 @@
     { id: 'relic', title: '🏺 遺物（各怪專屬的極稀有裝備）', keys: ['遺物', 'relic', '遺物收集冊'], lines: [
       '<b>每隻怪物各有一件專屬遺物</b>，擊殺時 <b>0.0001%</b>（百萬分之一）機率掉落——搜怪物名，該怪的掉落表就會列出那件遺物',
       '機率<b>會吃掉落倍率</b>：席琳的世界 <b>×3</b>、瘋狂的席琳世界 <b>×5</b>、恩賜怪 <b>×10</b>',
-      function () {
+      function () {var __pi=__P.e(4142);try{
         var on = !window.AFK_TOGGLES || AFK_TOGGLES.enabled('relicplus');
         return on && window.__afkRelicPlus
           ? '遺物不使用一般強化卷軸。前往<b>燃柳村的哈瑪大師</b>合成：武器／防具最高 +15，飾品最高 +10；之後依條件進入<b>昇華支配</b>。+5、+10 與昇華階段的專屬效果，以物品說明為準。'
           : '遺物不使用一般強化卷軸；<b>遺物合成功能目前停用</b>。已持有的強化遺物與收藏仍會保留。';
-      },
-      function () {
+      }finally{__P.x(__pi)}},
+      function () {var __pi=__P.e(4143);try{
         var on = !window.AFK_TOGGLES || AFK_TOGGLES.enabled('relicaffix');
         return on && typeof window.__afkRelicAffix === 'function'
           ? '首次取得的遺物維持基本版本；已收錄後<b>再次打到</b>時，<b>祝福</b>與<b>遠古系詞綴</b>各有 50% 機會，武器另有 50% 機會附上<b>屬性詞綴</b>，三者各自判定（兌換、抽獎拿到的不帶詞綴）。黑市買到的是基本版本。'
           : '<b>重複遺物詞綴功能目前停用</b>，新取得的遺物不會因此附上祝福、遠古系或屬性詞綴；已持有的詞綴保留。';
-      },
+      }finally{__P.x(__pi)}},
       '<b>第二種取得途徑：潘朵拉黑市</b>——黑市換貨時偶爾會上架 +0 遺物，用血龍鑽購買；也可以在黑市「遺物自選」分頁用血龍鑽挑。玩法詳見小百科「遺物市場」分頁',
       '能給哪些職業用，以裝備卡上標示的職業為準',
       '取得任何遺物會登錄「<b>遺物收集冊</b>」（遊戲內「收藏」面板第 4 本；進度依一般／經典兩種模式各自一份、與倉庫同規則；只記錄進度、無全收集加成）',
@@ -1118,26 +1118,26 @@
   ];
   var SPECIAL_KEYS = SPECIAL_BLOCKS.reduce(function (a, b) { return a.concat(b.keys); }, []);
   var SPECIAL_BY_ID = {}; SPECIAL_BLOCKS.forEach(function (b) { SPECIAL_BY_ID[b.id] = b; });
-  function matchSpecialId(q) {
+  function matchSpecialId(q) {var __pi=__P.e(4144);try{
     if (!q) return null;
     // 雙向比對:關鍵字含查詢字(搜「席琳」中「席琳結晶」)或查詢字含關鍵字(搜「屬性萬能藥」中「萬能藥」)都算命中
     for (var i = 0; i < SPECIAL_BLOCKS.length; i++) { var b = SPECIAL_BLOCKS[i]; for (var j = 0; j < b.keys.length; j++) { var k = b.keys[j].toLowerCase(); if (k.indexOf(q) >= 0 || q.indexOf(k) >= 0) return b.id; } }
     return null;
-  }
+  }finally{__P.x(__pi)}}
   function matchesSpecial(q) { return matchSpecialId(q) !== null; }
-  function specialPanelHTML() {
-    var body = SPECIAL_BLOCKS.map(function (b) {
+  function specialPanelHTML() {var __pi=__P.e(4147);try{
+    var body = SPECIAL_BLOCKS.map(function (b) {var __pi=__P.e(4146);try{
       return '<details class="m-dex-sp-item" data-spid="' + b.id + '"><summary class="m-dex-sp-h">' + b.title + '</summary>' +
-        '<ul>' + b.lines.map(function (l) { return '<li>' + (typeof l === 'function' ? l() : l) + '</li>'; }).join('') + '</ul></details>';
-    }).join('');
+        '<ul>' + b.lines.map(function (l) {var __pi=__P.e(4145);try{ return '<li>' + (typeof l === 'function' ? l() : l) + '</li>'; }finally{__P.x(__pi)}}).join('') + '</ul></details>';
+    }finally{__P.x(__pi)}}).join('');
     return '<details id="m-dex-special">' +
       '<summary><span class="m-dex-sp-label">📋 全域特殊掉落規則（依條件觸發，不列在各怪掉落表內）</span></summary>' +
       '<div class="m-dex-sp-body">' + body + '</div>' +
       '</details>';
-  }
+  }finally{__P.x(__pi)}}
 
   // ----- 搜尋面板 ---------------------------------------------------------
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(4154);try{
     if (document.getElementById('m-dex-modal')) return;
     var m = document.createElement('div');
     m.id = 'm-dex-modal';
@@ -1160,14 +1160,14 @@
     document.body.appendChild(m);
     document.getElementById('m-dex-input').addEventListener('input', debouncedSearch);
     document.getElementById('m-dex-mode').addEventListener('change', doSearch);
-    document.getElementById('m-dex-close').addEventListener('click', function () { navStack = []; navBtn(); userCloseTop(); });
+    document.getElementById('m-dex-close').addEventListener('click', function () {var __pi=__P.e(4148);try{ navStack = []; navBtn(); userCloseTop(); }finally{__P.x(__pi)}});
     document.getElementById('m-dex-back').addEventListener('click', navBack);
-    document.getElementById('m-dex-clear').addEventListener('click', function () {
+    document.getElementById('m-dex-clear').addEventListener('click', function () {var __pi=__P.e(4149);try{
       var i = document.getElementById('m-dex-input');
       i.value = ''; doSearch(); i.focus();
-    });
+    }finally{__P.x(__pi)}});
     // 點「出沒地圖」→ 查該圖所有怪;點「掉落物」→ 查所有會掉這件的怪。事件委派,結果重繪也持續有效。
-    document.getElementById('m-dex-results').addEventListener('click', function (e) {
+    document.getElementById('m-dex-results').addEventListener('click', function (e) {var __pi=__P.e(4150);try{
       if (!e.target.closest) return;
       var iname = e.target.closest('.m-dex-iname');
       if (iname) { openItemPop(iname.getAttribute('data-id')); return; }   // 點物品名 → 看詳情(數值/圖片/掉落來源)
@@ -1177,34 +1177,34 @@
       i.value = link.getAttribute('data-map') || '';
       doSearch();
       var r = document.getElementById('m-dex-results'); if (r) r.scrollTop = 0;
-    });
+    }finally{__P.x(__pi)}});
     m.addEventListener('click', function (e) { if (e.target === m) userCloseTop(); });   // 點背景關閉
     document.getElementById('m-dex-itempop-close').addEventListener('click', userCloseTop);
-    document.getElementById('m-dex-itempop').addEventListener('click', function (e) { if (e.target.id === 'm-dex-itempop') userCloseTop(); });   // 點彈窗背景關閉
+    document.getElementById('m-dex-itempop').addEventListener('click', function (e) {var __pi=__P.e(4151);try{ if (e.target.id === 'm-dex-itempop') userCloseTop(); }finally{__P.x(__pi)}});   // 點彈窗背景關閉
     // 通用跨頁委派:「查掉落」鈕(.m-dex-pop-search,data-item) + 任何「名字連結」([data-dexq]) → gotoDex(模態連模態、網址連網址)。小百科/掉落查詢頁皆可用。
-    document.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {var __pi=__P.e(4152);try{
       var b = e.target.closest ? e.target.closest('.m-dex-pop-search,[data-dexq]') : null;
       if (!b) return;
       navPush();
       gotoDex({ q: b.getAttribute('data-dexq') || b.getAttribute('data-item') || '' });
-    });
+    }finally{__P.x(__pi)}});
     // 📚 統一搜尋:點「小百科相關內容」列 → 前往小百科開同字搜尋(gotoWiki 會關本模態/獨立頁走網址)
-    document.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {var __pi=__P.e(4153);try{
       var w = e.target.closest ? e.target.closest('.m-dex-wikihit') : null;
       if (!w || !window.AFK_WIKI_API || !AFK_WIKI_API.goto) return;
       AFK_WIKI_API.goto({ q: w.getAttribute('data-q') || '' });
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   // adopt===true:接手來源模態(小百科)交出的歷史層、不另壓(跨頁切換用,避免返回鍵殘留)。
   //   嚴格比對 true:按鈕 onclick 會把 MouseEvent 當參數傳進來,不可當 adopt
   // 資料有變(外掛晚載入、作者更新、模式切換後新增怪物/掉落)就重建索引:開面板時比對簽名,一樣就不重建(便宜)
   var _dataSig = '';
-  function dataSig() {
+  function dataSig() {var __pi=__P.e(4155);try{
     var n = 0; try { for (var k in MOB_DROPS) n += (MOB_DROPS[k] || []).length; } catch (e) {}
     var x = _xr(); return Object.keys(DB.mobs).length + '/' + Object.keys(DB.items).length + '/' + n + '/' + ((x && x.rev) || 0);
-  }
-  function ensureFresh() { var s = dataSig(); if (s !== _dataSig) { var first = !_dataSig; _dataSig = s; if (!first) refreshIndexes(); } }
-  function openModal(adopt) {
+  }finally{__P.x(__pi)}}
+  function ensureFresh() {var __pi=__P.e(4156);try{ var s = dataSig(); if (s !== _dataSig) { var first = !_dataSig; _dataSig = s; if (!first) refreshIndexes(); } }finally{__P.x(__pi)}}
+  function openModal(adopt) {var __pi=__P.e(4158);try{
     var m = document.getElementById('m-dex-modal'); if (!m) return;
     if (!_navLink) navStack = []; _navLink = false; navBtn();   // 不是從名字連結跳過來（自己打開掉落查詢）＝重新開始
     try { ensureFresh(); } catch (e) {}
@@ -1215,7 +1215,7 @@
       var expanded = Array.prototype.map.call(oldRules.querySelectorAll('details[open][data-spid]'), function (d) { return d.getAttribute('data-spid'); });
       oldRules.outerHTML = specialPanelHTML();
       var newRules = document.getElementById('m-dex-special'); newRules.open = wasExpanded;
-      expanded.forEach(function (id) { var d = newRules.querySelector('[data-spid="' + id + '"]'); if (d) d.open = true; });
+      expanded.forEach(function (id) {var __pi=__P.e(4157);try{ var d = newRules.querySelector('[data-spid="' + id + '"]'); if (d) d.open = true; }finally{__P.x(__pi)}});
     }
     var wasOpen = m.classList.contains('open');
     m.classList.add('open');
@@ -1224,11 +1224,11 @@
     if (wasOpen || m.getAttribute('data-standalone')) return;
     if (adopt === true && window.AFK_NAV) _hModal = AFK_NAV.claim(_hideModal);
     if (!_hModal) _pushNav();
-  }
-  function closeModal() { if (_isModalClosable()) userCloseTop(); }   // 一律走 userCloseTop:直接 remove('open') 會留下沒人認領的歷史格
+  }finally{__P.x(__pi)}}
+  function closeModal() {var __pi=__P.e(4159);try{ if (_isModalClosable()) userCloseTop(); }finally{__P.x(__pi)}}   // 一律走 userCloseTop:直接 remove('open') 會留下沒人認領的歷史格
 
   // ----- CSS --------------------------------------------------------------
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(4160);try{
     if (document.getElementById('m-dex-style')) return;
     var css = [
       '#main-menu .m-dex-entry-row{display:flex;gap:8px;align-items:stretch;justify-content:center;width:100%;max-width:18rem;margin:0 auto;}',   /* 整列總寬對齊原生首頁按鈕 w-72(18rem);主按鈕 flex 撐滿、扣掉 ↗ 鈕 */
@@ -1332,5 +1332,5 @@
     s.id = 'm-dex-style';
     s.textContent = css;
     document.head.appendChild(s);
-  }
-})();
+  }finally{__P.x(__pi)}}
+}finally{__P.x(__pi)}})();

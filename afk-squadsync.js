@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-squadsync.js — 傭兵的技能清單變了，隊伍面板的下拉要跟著重建
  *
  * 為什麼需要（2026-08-07 玩家回報「傭兵裝了遺物卻選不到寒冰尖刺」）：
@@ -24,7 +24,7 @@
  * 掛接：只包 renderSquadPanel（全域函式）。缺它就 warn 後停用。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(4783);try{
 
     if (window.AFK_TOGGLES) AFK_TOGGLES.register({
         id: 'squadsync', name: '傭兵技能清單即時更新', group: '遊戲介面', def: true,
@@ -37,7 +37,7 @@
     }
     if (window.renderSquadPanel.__afkSquadSync) { console.log('[AFK-squadsync] hooks OK'); return; }   // 冪等：重複載入不疊包
 
-    function skillSig() {
+    function skillSig() {var __pi=__P.e(4781);try{
         var list = (typeof player !== 'undefined' && player && player.allies) || [];
         var out = '';
         for (var i = 0; i < list.length; i++) {
@@ -46,11 +46,11 @@
             out += a._slot + ':' + ((a.skills && a.skills.length) || 0) + ':' + ((a.grantedSkills || []).join('.')) + '|';
         }
         return out;
-    }
+    }finally{__P.x(__pi)}}
 
     var _lastSig = null;
     var _orig = window.renderSquadPanel;
-    window.renderSquadPanel = function () {
+    window.renderSquadPanel = function () {var __pi=__P.e(4782);try{
         if (!window.AFK_TOGGLES || AFK_TOGGLES.enabled('squadsync')) {
             try {
                 var sig = skillSig();
@@ -59,8 +59,8 @@
             } catch (e) { /* 上游改了簽章變數名 → 維持原本行為，不擋畫面 */ }
         }
         return _orig.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     window.renderSquadPanel.__afkSquadSync = true;
 
     console.log('[AFK-squadsync] hooks OK — 傭兵技能清單變動會即時反映到隊伍面板。');
-})();
+}finally{__P.x(__pi)}})();

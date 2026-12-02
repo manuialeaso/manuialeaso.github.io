@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-fix1030.js — 2026-10-30 第二輪實玩 QA 的修正（外掛開關 fix1030，預設開）
  *
  *   一、攻城塔／城門 0 血卻沒結算（玩家回報「打死卻沒辦法解除攻城狀態」）：
@@ -13,21 +13,21 @@
  *   五、攻城戰敗 30 分鐘鎖住期間，攻城選單的宣戰按鈕直接停用並寫明原因。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(10803);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'fix1030', name: '修正：攻城 0 血結算、裂痕／最終決戰視窗', group: '系統與其他', seal: true,
     desc: '攻城塔或城門 0 血卻沒結算、時空裂痕重複進場、最終決戰視窗蓋住畫面、中途重新整理留在死亡之海等問題的修正' });
   if (T && !T.enabled('fix1030')) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var closeNpc = function () { try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {} };
+  var P = function () {var __pi=__P.e(10780);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(10781);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(10782);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var closeNpc = function () {var __pi=__P.e(10783);try{ try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {} }finally{__P.x(__pi)}};
 
   // ── 一、0 血結算 ──
-  var sweep = function () {
+  var sweep = function () {var __pi=__P.e(10785);try{
     var p = P(); if (!p || typeof mapState === 'undefined' || !mapState.mobs) return;
     var sg = p.siege;
-    mapState.mobs.forEach(function (m, i) {
+    mapState.mobs.forEach(function (m, i) {var __pi=__P.e(10784);try{
       if (!m || m._dead || !(m.curHp <= 0) || m._afkNoSweep) return;
       if (!p.dead) { try { killMob(i); } catch (e) {} return; }
       if (sg && sg.active && m.siegeEnemy && typeof siegeCityCfg === 'function') {   // 你倒下時：建築直接算攻破
@@ -35,35 +35,35 @@
         if (m.n === c.tower && !sg.towerKilled) { sg.towerKilled = true; try { endSiege('win'); } catch (e) {} }
         else if (m.n === c.gate && !sg.gateKilled) { sg.gateKilled = true; sys('🏰 <span class="text-yellow-300 font-bold">' + c.gate + '已被攻破！</span>' + c.innerName + '已開啟。'); }
       }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var t0 = S().ticks, r = oTick.apply(this, arguments); try { if (!S().ff && (S().ticks !== t0 || (P() && P().dead))) sweep(); } catch (e) {} return r; };
+    W.tick = function () {var __pi=__P.e(10786);try{ var t0 = S().ticks, r = oTick.apply(this, arguments); try { if (!S().ff && (S().ticks !== t0 || (P() && P().dead))) sweep(); } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   // 存下的塔／城門血量是 0 → 不要當成沒有紀錄（核心只在 >0 時沿用）：直接算攻破
   if (typeof W.saveSiegeBossHp === 'function') {
     var oSave = W.saveSiegeBossHp;
-    W.saveSiegeBossHp = function () { try { sweep(); } catch (e) {} return oSave.apply(this, arguments); };
+    W.saveSiegeBossHp = function () {var __pi=__P.e(10787);try{ try { sweep(); } catch (e) {} return oSave.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // ── 二、時空裂痕 ──
   if (typeof W.enterRift === 'function') {
     var oRift = W.enterRift;
-    W.enterRift = function () {
+    W.enterRift = function () {var __pi=__P.e(10788);try{
       if (S().riftRun) { sys('<span class="text-amber-300">你已經在時空裂痕裡了。</span>'); closeNpc(); return; }
       var r = oRift.apply(this, arguments);
       if (S().riftRun) closeNpc();
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { enterRift = W.enterRift; } catch (e) {}
   }
   if (typeof W.pickRiftMob === 'function') {
     var oPick = W.pickRiftMob;
-    W.pickRiftMob = function () {
+    W.pickRiftMob = function () {var __pi=__P.e(10789);try{
       for (var k = 0; k < 12; k++) { var id = oPick.apply(this, arguments), m = id && DB.mobs[id]; if (!m || !(m.trollPlayer || m.race === '玩家')) return id; }
       return null;
-    };
+    }finally{__P.x(__pi)}};
     try { pickRiftMob = W.pickRiftMob; } catch (e) {}
   }
 
@@ -71,19 +71,19 @@
   var FB = W.__afkFinalBoss;
   if (typeof W.afkFinalEnter === 'function') {
     var oFE = W.afkFinalEnter;
-    W.afkFinalEnter = function () {
+    W.afkFinalEnter = function () {var __pi=__P.e(10791);try{
       var oLog = W.logSys, r;
-      if (typeof oLog === 'function') W.logSys = function (h) { if (String(h).indexOf('遺忘之島途中') >= 0) return; return oLog.apply(this, arguments); };
+      if (typeof oLog === 'function') W.logSys = function (h) {var __pi=__P.e(10790);try{ if (String(h).indexOf('遺忘之島途中') >= 0) return; return oLog.apply(this, arguments); }finally{__P.x(__pi)}};
       try { r = oFE.apply(this, arguments); } finally { if (typeof oLog === 'function') W.logSys = oLog; }
       if (S()._afkFinal) closeNpc();
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () {
+    W.loadGame = function () {var __pi=__P.e(10793);try{
       var r = oLoad.apply(this, arguments);
-      setTimeout(function () {
+      setTimeout(function () {var __pi=__P.e(10792);try{
         try {
           var map = FB && FB.MAP;
           if (map && P() && typeof mapState !== 'undefined' && mapState.current === map && !S()._afkFinal) {
@@ -92,29 +92,29 @@
             sys('<span class="text-slate-300">死亡之海的門已經關上了，你被送回了村莊。</span>');
           }
         } catch (e) {}
-      }, 2500);
+      }finally{__P.x(__pi)}}, 2500);
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { loadGame = W.loadGame; } catch (e) {}
   }
   try {   // 改名後的頭目沿用本來的動畫與圖示
     if (FB && FB.TIER && typeof MOB_ANIM_ALIAS !== 'undefined') {
-      var get = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+      var get = function (n) {var __pi=__P.e(10794);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
       var SETS = ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].map(get);
       var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'].map(get);
       var src = FB.BOSS_NAME;
-      Object.keys(FB.TIER).forEach(function (k) {
+      Object.keys(FB.TIER).forEach(function (k) {var __pi=__P.e(10797);try{
         var nm = FB.TIER[k].n + ' ' + src;
         if (MOB_ANIM_ALIAS[src] && !MOB_ANIM_ALIAS[nm]) MOB_ANIM_ALIAS[nm] = MOB_ANIM_ALIAS[src];
-        SETS.forEach(function (s) { if (s && s.has && s.has(src)) s.add(nm); });
-        OBJS.forEach(function (o) { if (o && o[src] != null && o[nm] == null) o[nm] = o[src]; });
-      });
+        SETS.forEach(function (s) {var __pi=__P.e(10795);try{ if (s && s.has && s.has(src)) s.add(nm); }finally{__P.x(__pi)}});
+        OBJS.forEach(function (o) {var __pi=__P.e(10796);try{ if (o && o[src] != null && o[nm] == null) o[nm] = o[src]; }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     }
   } catch (e) {}
 
   // ── 四、手機寬度關掉手機版面 ──
   var mobileHint = false;
-  var hint = function () {
+  var hint = function () {var __pi=__P.e(10799);try{
     try {
       if (mobileHint || !T || T.enabled('mobile') || W.innerWidth > 640) return;
       var gs = document.getElementById('game-screen'); if (!gs || gs.classList.contains('hidden')) return;
@@ -122,27 +122,27 @@
       var d = document.createElement('div'); d.id = 'afk-mobile-hint';
       d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#1e293b;border:1px solid #38bdf8;border-radius:10px;padding:10px 12px;color:#e2e8f0;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.6)';
       d.innerHTML = '目前的畫面寬度建議開啟「手機版面」，否則村莊的日誌會蓋住地圖與 NPC。<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end"><button type="button" data-x="no" style="padding:6px 12px;border-radius:8px;background:#334155;color:#e2e8f0;border:0">先不要</button><button type="button" data-x="yes" style="padding:6px 12px;border-radius:8px;background:#0ea5e9;color:#04263a;font-weight:700;border:0">開啟並重新整理</button></div>';
-      d.addEventListener('click', function (e) { var b = e.target.closest('[data-x]'); if (!b) return; if (b.getAttribute('data-x') === 'yes') { try { T.set('mobile', true); if (typeof saveGame === 'function') saveGame(); } catch (er) {} location.reload(); } else d.remove(); });
+      d.addEventListener('click', function (e) {var __pi=__P.e(10798);try{ var b = e.target.closest('[data-x]'); if (!b) return; if (b.getAttribute('data-x') === 'yes') { try { T.set('mobile', true); if (typeof saveGame === 'function') saveGame(); } catch (er) {} location.reload(); } else d.remove(); }finally{__P.x(__pi)}});
       document.body.appendChild(d);
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   setInterval(hint, 3000);
 
   // ── 五、戰敗鎖住期間停用宣戰按鈕 ──
   if (typeof W.openSiegeSelect === 'function') {
     var oOSS = W.openSiegeSelect;
-    W.openSiegeSelect = function () {
+    W.openSiegeSelect = function () {var __pi=__P.e(10802);try{
       var r = oOSS.apply(this, arguments);
       try {
         var L = W.__afkSiegeLose; if (!L || !(L.left() > 0)) return r;
-        setTimeout(function () {
-          document.querySelectorAll('button[onclick*="startSiege"],button[onclick*="openPreparation"],button[onclick*="siegeV2"],[data-siege-city]').forEach(function (b) { b.disabled = true; b.style.opacity = '.5'; b.title = L.text(); });
+        setTimeout(function () {var __pi=__P.e(10801);try{
+          document.querySelectorAll('button[onclick*="startSiege"],button[onclick*="openPreparation"],button[onclick*="siegeV2"],[data-siege-city]').forEach(function (b) {var __pi=__P.e(10800);try{ b.disabled = true; b.style.opacity = '.5'; b.title = L.text(); }finally{__P.x(__pi)}});
           var host = document.getElementById('interaction-content') || document.body, n = document.getElementById('afk-siege-lock-note');
           if (!n && host) { n = document.createElement('div'); n.id = 'afk-siege-lock-note'; n.className = 'text-red-300 text-sm font-bold p-2'; n.textContent = '⛔ ' + L.text(); host.insertBefore(n, host.firstChild); }
-        }, 0);
+        }finally{__P.x(__pi)}}, 0);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   W.__afkFix1030 = { sweep: sweep };
-})();
+}finally{__P.x(__pi)}})();

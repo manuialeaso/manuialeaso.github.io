@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-corrupt.js — 三座龍副本：破滅法利昂（水）、深淵巴拉卡斯（火）、災厄林德拜爾（風）（玩家 2026-10-21 指定；
  *   四大龍副本＝侵蝕安塔瑞斯、破滅法利昂、災厄林德拜爾、深淵巴拉卡斯）
  *
@@ -20,7 +20,7 @@
  * 外觀：借用遊戲現有的龍與元素怪動畫，畫面上加暗紫色「侵蝕」光暈；背景圖由 scratchpad mkbg.py 產生。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(5819);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('corrupt')) return;
   if (typeof DB === 'undefined' || typeof ANTHARAS_AREA_BOSS === 'undefined' || typeof window.antharasOnBossKill !== 'function' || typeof window.enterOblivionMap !== 'function') {
@@ -47,21 +47,21 @@
 
   // ── 龍專屬材料（三龍各八種，比照安塔瑞斯）──
   var MAT = { scale: '鱗', bone: '骨', claw: '爪', blood: '血', flesh: '肉', fang: '牙', eye: '眼', heart: '心' };
-  Object.keys(DRAGONS).forEach(function (key) {
+  Object.keys(DRAGONS).forEach(function (key) {var __pi=__P.e(5721);try{
     var C = DRAGONS[key];
-    Object.keys(MAT).forEach(function (part) {
+    Object.keys(MAT).forEach(function (part) {var __pi=__P.e(5720);try{
       var id = 'mat_' + key + '_' + part; if (DB.items[id]) return;
       var a = DB.items['mat_antharas_' + part] || {};
       DB.items[id] = { n: C.dragon + '之' + MAT[part], type: 'etc', p: a.p || 1000, c: 'text-amber-300', noUse: true, gachaWeight: 0,
         img: 'assets/icons/items/' + C.dragon + '之' + MAT[part] + '.png',
         d: '取自' + C.pre + '的' + C.dragon + '的龍之素材（' + MAT[part] + '），仍殘留古龍氣息。同一條龍的心、爪、眼、牙、肉、骨、血、鱗各 1 個，可以請艾格尼絲化成龍印碎片；心、鱗、骨也是龍之盔甲的材料。' };   // 11-12：材料工坊的舊提煉配方已拿掉（融合版改四龍水晶），說明跟著改
-    });
-  });
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}});
 
   // ── 怪物 ──
-  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-  var reSkill = function (m, sk, ele) {
-    Object.keys(m).forEach(function (f) {
+  var clone = function (o) {var __pi=__P.e(5722);try{ return JSON.parse(JSON.stringify(o)); }finally{__P.x(__pi)}};
+  var reSkill = function (m, sk, ele) {var __pi=__P.e(5724);try{
+    Object.keys(m).forEach(function (f) {var __pi=__P.e(5723);try{
       if (!/^mag\d*$/.test(f) || !m[f] || typeof m[f] !== 'object') return;
       var g = m[f];
       if (g.ele === 'earth') g.ele = ele;
@@ -69,31 +69,31 @@
       else if (g.skn === '地裂術' || g.skn === '地面震裂') g.skn = sk.crack;
       else if (g.skn === '屬性噴吐') g.skn = sk.breath;
       else if (g.skn === '礦石投擲') g.skn = sk.quake;
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   var aliasPairs = [], allMaps = [], finals = {}, areasOf = {}, keyOfMap = {};
   // 龍的變身：基本 → 狂怒 → 發瘋 → 癲狂 → 墮落 → 滅塵 → 時空（玩家 2026-10-21 指定；新加的階段每階 HP +10%、傷害 +1%）
   var STAGES = ['狂怒', '發瘋', '癲狂', '墮落', '滅塵', '時空'];
-  var grow = function (m) {
+  var grow = function (m) {var __pi=__P.e(5726);try{
     m.hp = Math.round((m.hp || 1) * 1.1); m.lv = (m.lv || 95) + 1;
     if (m.db != null) m.db = Math.round(m.db * 1.01);
     if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(1, Math.round(m.dmg[1] * 1.01))];
-    Object.keys(m).forEach(function (f) { if (/^mag\d*$/.test(f) && m[f] && typeof m[f] === 'object' && m[f].db != null) m[f].db = Math.round(m[f].db * 1.01); });
-  };
-  var chainUp = function (ids, names) {   // ids[0..6]：把七階串成變身鏈
-    ids.forEach(function (id, i) {
+    Object.keys(m).forEach(function (f) {var __pi=__P.e(5725);try{ if (/^mag\d*$/.test(f) && m[f] && typeof m[f] === 'object' && m[f].db != null) m[f].db = Math.round(m[f].db * 1.01); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var chainUp = function (ids, names) {var __pi=__P.e(5728);try{   // ids[0..6]：把七階串成變身鏈
+    ids.forEach(function (id, i) {var __pi=__P.e(5727);try{
       var m = DB.mobs[id]; if (!m) return;
       m.n = names[i]; m._afkDragonStage = i + 1;
       if (i < ids.length - 1) { m.transformTo = ids[i + 1]; m.transformHpPct = 0.01; m.transformFxText = names[i] + '陷入' + STAGES[i]; m.transformLogText = '的力量再度暴走，化為「' + STAGES[i] + '」型態'; }
       else { delete m.transformTo; delete m.transformHpPct; delete m.transformFxText; delete m.transformLogText; }
-    });
-  };
-  var extend = function (ids, names, fromIdx) {   // 從第 fromIdx 階往後複製並成長
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var extend = function (ids, names, fromIdx) {var __pi=__P.e(5729);try{   // 從第 fromIdx 階往後複製並成長
     for (var i = fromIdx; i < 7; i++) { if (DB.mobs[ids[i]]) continue; var m = clone(DB.mobs[ids[i - 1]]); m.n = names[i]; grow(m); DB.mobs[ids[i]] = m; }
-  };
-  Object.keys(DRAGONS).forEach(function (key) {
+  }finally{__P.x(__pi)}};
+  Object.keys(DRAGONS).forEach(function (key) {var __pi=__P.e(5736);try{
     var C = DRAGONS[key], ids = {};
-    var mk = function (id, tpl, n, anim, extra) {
+    var mk = function (id, tpl, n, anim, extra) {var __pi=__P.e(5730);try{
       var b = DB.mobs[tpl]; if (!b) return null;
       var m = clone(b); m.n = n; m.e = C.ele; reSkill(m, C.skills, C.ele);
       if (extra) Object.keys(extra).forEach(function (k) { m[k] = extra[k]; });
@@ -101,7 +101,7 @@
       DB.mobs[id] = m; ids[id] = 1;
       if (anim) aliasPairs.push([n, anim]);
       return id;
-    };
+    }finally{__P.x(__pi)}};
     var p = 'cr_' + key + '_';
     mk(p + 'm1', 'ant_kama_nan', C.minions[0][0], C.minions[0][1]);
     mk(p + 'm2', 'ant_kama_flame', C.minions[1][0], C.minions[1][1]);
@@ -120,9 +120,9 @@
     var n3 = dn[6];
     finals[key] = n3;
     // 地圖
-    var maps = PARTS.map(function (part, i) { return 'cr_' + key + (i < 3 ? '_nest_' + (i + 1) : '_lair'); });
+    var maps = PARTS.map(function (part, i) {var __pi=__P.e(5731);try{ return 'cr_' + key + (i < 3 ? '_nest_' + (i + 1) : '_lair'); }finally{__P.x(__pi)}});
     areasOf[key] = maps;
-    maps.forEach(function (mp, i) {
+    maps.forEach(function (mp, i) {var __pi=__P.e(5732);try{
       allMaps.push(mp); keyOfMap[mp] = key;
       var nm = C.pre + '的' + C.dragon + PARTS[i];
       ANTHARAS_AREA_NAMES[mp] = nm;
@@ -130,20 +130,20 @@
       DB.maps[mp] = i < 2 ? [p + 'm1', p + 'm2'] : (i === 2 ? [p + 'm1', p + 'm2', p + 'm3'] : [p + 'm3']);
       try { if (typeof AREA_1920 !== 'undefined') AREA_1920.add(nm); } catch (e) {}
       try { if (typeof HUNT_BGM !== 'undefined') HUNT_BGM[mp] = ['music128', 'music130', 'music130', 'music133'][i]; } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     // 掉落：比照安塔瑞斯
     if (typeof MOB_DROPS !== 'undefined') {
-      var src = function (n) { return (MOB_DROPS[n] || []).map(function (x) { return x.slice(); }); };
+      var src = function (n) {var __pi=__P.e(5733);try{ return (MOB_DROPS[n] || []).map(function (x) { return x.slice(); }); }finally{__P.x(__pi)}};
       MOB_DROPS[C.minions[0][0]] = src('喀瑪南'); MOB_DROPS[C.minions[1][0]] = src('喀瑪焰'); MOB_DROPS[C.minions[2][0]] = src('大地荒龍');
       MOB_DROPS[C.bosses[0][0]] = src('喀瑪焰王'); MOB_DROPS[C.bosses[1][0]] = src('喀瑪南王'); MOB_DROPS[C.bosses[2][0]] = src('喀瑪王');
       // 龍專屬材料：比照安塔瑞斯八種（鱗／骨／爪／血／肉／牙／眼／心），同樣掉率；之後做該龍的特殊裝備
-      var fin = src('被侵蝕的瘋狂安塔瑞斯').filter(function (x) { return x[0] !== 'item_sealed_earth_eye'; }).map(function (x) {
+      var fin = src('被侵蝕的瘋狂安塔瑞斯').filter(function (x) {var __pi=__P.e(5734);try{ return x[0] !== 'item_sealed_earth_eye'; }finally{__P.x(__pi)}}).map(function (x) {var __pi=__P.e(5735);try{
         var m = /^mat_antharas_(\w+)$/.exec(x[0]); return m ? ['mat_' + key + '_' + m[1], x[1]] : x;
-      });
+      }finally{__P.x(__pi)}});
       if (DB.items[C.doll]) fin.push([C.doll, 1]);
       MOB_DROPS[n3] = fin;
     }
-  });
+  }finally{__P.x(__pi)}});
   // ── 侵蝕安塔瑞斯也改成七階（核心補丁 30 讓通關判定認新的最終階名字）──
   try {
     var AOLD = '被侵蝕的瘋狂安塔瑞斯';
@@ -164,32 +164,32 @@
   try {
     if (typeof CARD_REGIONS !== 'undefined' && typeof CARD_MOB_INFO !== 'undefined') {
       var RSTAT = { fafurion: 'resWater', valakas: 'resFire', lindvior: 'resWind' };
-      Object.keys(DRAGONS).forEach(function (key) {
+      Object.keys(DRAGONS).forEach(function (key) {var __pi=__P.e(5742);try{
         var C = DRAGONS[key], rk = 'cr_' + key, maps = areasOf[key];
         if (!CARD_REGIONS.some(function (r) { return r.key === rk; })) CARD_REGIONS.push({ key: rk, name: C.pre + C.dragon + '巢穴', stat: RSTAT[key], vals: [1, 2, 3, 4, 5], maps: maps });
         var names = [];
-        var reg = function (id, mk) {
+        var reg = function (id, mk) {var __pi=__P.e(5737);try{
           var mob = DB.mobs[id]; if (!mob) return; var n = mob.n;
           if (names.indexOf(n) < 0) names.push(n);
           if (!CARD_MOB_INFO[n]) CARD_MOB_INFO[n] = { id: id, mob: mob };
           (CARD_MOB_REGIONS[n] = CARD_MOB_REGIONS[n] || []); if (CARD_MOB_REGIONS[n].indexOf(rk) < 0) CARD_MOB_REGIONS[n].push(rk);
           (CARD_MOB_MAPS[n] = CARD_MOB_MAPS[n] || []); if (CARD_MOB_MAPS[n].indexOf(mk) < 0) CARD_MOB_MAPS[n].push(mk);
-        };
+        }finally{__P.x(__pi)}};
         var p = 'cr_' + key + '_';
         reg(p + 'm1', maps[0]); reg(p + 'm2', maps[0]); reg(p + 'm3', maps[2]);
         reg(p + 'b1', maps[0]); reg(p + 'b2', maps[1]); reg(p + 'b3', maps[2]); reg(p + 'd1', maps[3]);
-        try { if (typeof _CARD_MAP_NAMES !== 'undefined') maps.forEach(function (mk) { _CARD_MAP_NAMES[mk] = ANTHARAS_AREA_NAMES[mk]; }); } catch (e) {}
-        names.sort(function (a, b) { return (CARD_MOB_INFO[a].mob.lv || 0) - (CARD_MOB_INFO[b].mob.lv || 0); });
+        try { if (typeof _CARD_MAP_NAMES !== 'undefined') maps.forEach(function (mk) {var __pi=__P.e(5738);try{ _CARD_MAP_NAMES[mk] = ANTHARAS_AREA_NAMES[mk]; }finally{__P.x(__pi)}}); } catch (e) {}
+        names.sort(function (a, b) {var __pi=__P.e(5739);try{ return (CARD_MOB_INFO[a].mob.lv || 0) - (CARD_MOB_INFO[b].mob.lv || 0); }finally{__P.x(__pi)}});
         CARD_REGION_MOBS[rk] = names;
         if (typeof CARD_DROP_ALIAS !== 'undefined') CARD_DROP_ALIAS[finals[key]] = DB.mobs[p + 'd1'].n;
-        names.forEach(function (n) {
-          CARD_TIERS.forEach(function (ct) {
+        names.forEach(function (n) {var __pi=__P.e(5741);try{
+          CARD_TIERS.forEach(function (ct) {var __pi=__P.e(5740);try{
             var id = cardId(n, ct.t); if (DB.items[id]) return;
             DB.items[id] = { n: n + ' 的' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: n, c: ct.col, img: ct.img, p: ct.price, gachaWeight: ct.weight,
               d: '封著「' + n + '」身影的怪物卡片，卡面隱約透著龍息侵蝕的痕跡。使用後在卡片收集冊登錄（' + ct.sfx + '效果）。' };
-          });
-        });
-      });
+          }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     }
   } catch (e) { console.warn('[AFK-corrupt] 卡片', e); }
 
@@ -197,49 +197,49 @@
   try {
     var SETS = ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'];
     var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'BOSS_ENTRANCE_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'];
-    var get = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };   // 全域 const 需用間接 eval 取得
+    var get = function (n) {var __pi=__P.e(5743);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};   // 全域 const 需用間接 eval 取得
     var setObjs = SETS.map(get), objObjs = OBJS.map(get), names = get('MOB_ANIM_NAMES');
-    aliasPairs.forEach(function (pr) {
+    aliasPairs.forEach(function (pr) {var __pi=__P.e(5746);try{
       var n = pr[0], target = (typeof MOB_ANIM_ALIAS !== 'undefined' && MOB_ANIM_ALIAS[pr[1]]) || pr[1];
       if (!names || !names.has(pr[1])) return;   // 目標沒有動畫 → 用怪物圖示
       MOB_ANIM_ALIAS[n] = target;
-      setObjs.forEach(function (s) { if (s && s.has && s.has(pr[1])) s.add(n); });
-      objObjs.forEach(function (o) { if (o && o[pr[1]] != null && o[n] == null) o[n] = o[pr[1]]; });
-    });
+      setObjs.forEach(function (s) {var __pi=__P.e(5744);try{ if (s && s.has && s.has(pr[1])) s.add(n); }finally{__P.x(__pi)}});
+      objObjs.forEach(function (o) {var __pi=__P.e(5745);try{ if (o && o[pr[1]] != null && o[n] == null) o[n] = o[pr[1]]; }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
   } catch (e) { console.warn('[AFK-corrupt] 動畫 alias', e); }
 
   // 境滅亡域鑰匙、離線禁止
-  try { if (Array.isArray(window.__afkCorruptDragonMaps)) allMaps.forEach(function (m) { if (window.__afkCorruptDragonMaps.indexOf(m) < 0) window.__afkCorruptDragonMaps.push(m); }); } catch (e) {}
+  try { if (Array.isArray(window.__afkCorruptDragonMaps)) allMaps.forEach(function (m) {var __pi=__P.e(5747);try{ if (window.__afkCorruptDragonMaps.indexOf(m) < 0) window.__afkCorruptDragonMaps.push(m); }finally{__P.x(__pi)}}); } catch (e) {}
   window.__afkNoOfflineMaps = (window.__afkNoOfflineMaps || []).concat(allMaps);
 
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var cur = function () { var s = S(); return (s.antharas && s._afkDragon && DRAGONS[s._afkDragon]) ? s._afkDragon : null; };
-  var inMap = function () { var k = cur(); return k && keyOfMap[mapState.current] === k; };
+  var S = function () {var __pi=__P.e(5748);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var cur = function () {var __pi=__P.e(5749);try{ var s = S(); return (s.antharas && s._afkDragon && DRAGONS[s._afkDragon]) ? s._afkDragon : null; }finally{__P.x(__pi)}};
+  var inMap = function () {var __pi=__P.e(5750);try{ var k = cur(); return k && keyOfMap[mapState.current] === k; }finally{__P.x(__pi)}};
 
   // ── 每日次數：各副本分開（借用安塔瑞斯的整套機制，切換「目前副本」的存放鍵）──
   var ctx = null;   // 正在處理哪一座（入場檢查／NPC 畫面／結算）
-  var withCtx = function (k, fn) { var o = ctx; ctx = k; try { return fn(); } finally { ctx = o; } };
+  var withCtx = function (k, fn) {var __pi=__P.e(5751);try{ var o = ctx; ctx = k; try { return fn(); } finally { ctx = o; } }finally{__P.x(__pi)}};
   var oRef = window.antharasRoleRef;
-  window.antharasRoleRef = function (role) {
+  window.antharasRoleRef = function (role) {var __pi=__P.e(5752);try{
     var r = oRef.apply(this, arguments);
     if (r && ctx) r.savedDay = Math.max(0, Math.floor(Number(role && role['afkClearDay_' + ctx]) || 0));
     return r;
-  };
+  }finally{__P.x(__pi)}};
   var oKey = window.antharasRoleClearKey;
-  window.antharasRoleClearKey = function () { var k = oKey.apply(this, arguments); return ctx ? k + '__' + ctx : k; };
+  window.antharasRoleClearKey = function () {var __pi=__P.e(5753);try{ var k = oKey.apply(this, arguments); return ctx ? k + '__' + ctx : k; }finally{__P.x(__pi)}};
   var oClaim = window.antharasClaimDailyClear;
-  window.antharasClaimDailyClear = function () {
+  window.antharasClaimDailyClear = function () {var __pi=__P.e(5755);try{
     if (!ctx) return oClaim.apply(this, arguments);
     var roles = [player].concat((player.allies || []).filter(Boolean));
     var keep = roles.map(function (r) { return r.antharasClearDay; });
     var res = oClaim.apply(this, arguments);
     var today = (typeof antharasDayKey === 'function') ? antharasDayKey() : 0;
-    roles.forEach(function (r, i) { if (res && res.ok) r['afkClearDay_' + ctx] = today; r.antharasClearDay = keep[i]; });
+    roles.forEach(function (r, i) {var __pi=__P.e(5754);try{ if (res && res.ok) r['afkClearDay_' + ctx] = today; r.antharasClearDay = keep[i]; }finally{__P.x(__pi)}});
     return res;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 入場 ──
-  window.afkCorruptEnter = function (key) {
+  window.afkCorruptEnter = function (key) {var __pi=__P.e(5756);try{
     var C = DRAGONS[key]; if (!C) return;
     if (S().antharas) { logSys('你早已身在龍之巢穴。'); return; }
     if (typeof mercenaryRoleBattleBlocked === 'function' && mercenaryRoleBattleBlocked(areasOf[key][0])) return;
@@ -253,20 +253,20 @@
     enterOblivionMap(areasOf[key][0]);
     try { if (!document.getElementById('item-modal').classList.contains('hidden')) closeModal(); } catch (e) {}
     try { updateUI(); saveGame(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 七階變身只在席琳夢域鏡（玩家 2026-10-28）：其他時候照原本三段，第三段（發瘋）就是最終型態 ──
   //   變身鏈資料照舊是七階；第三段登場時若不在夢域鏡，就拿掉這隻的 transformTo，讓牠照一般頭目死亡、走通關與最終掉落。
   //   「最終王名字」改成依當下模式回答（finals[key]、window.__afkAntFinal；核心補丁 30 讀的就是後者）。
-  var dreamNow = function () { try { return !!(window.__afkDreamHell && window.__afkDreamHell.on()); } catch (e) { return false; } };
+  var dreamNow = function () {var __pi=__P.e(5757);try{ try { return !!(window.__afkDreamHell && window.__afkDreamHell.on()); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var FIN7 = {}, FIN3 = {};
-  Object.keys(finals).forEach(function (key) {
+  Object.keys(finals).forEach(function (key) {var __pi=__P.e(5759);try{
     var p = 'cr_' + key + '_', f3 = DB.mobs[p + 'd3'] && DB.mobs[p + 'd3'].n, f7 = finals[key];
     if (!f3) return; FIN7[key] = f7; FIN3[key] = f3;
     try { if (typeof MOB_DROPS !== 'undefined' && MOB_DROPS[f7]) MOB_DROPS[f3] = MOB_DROPS[f7]; } catch (e) {}
     try { if (typeof CARD_DROP_ALIAS !== 'undefined' && CARD_DROP_ALIAS[f7]) CARD_DROP_ALIAS[f3] = CARD_DROP_ALIAS[f7]; } catch (e) {}
-    Object.defineProperty(finals, key, { enumerable: true, configurable: true, get: function () { return dreamNow() ? FIN7[key] : FIN3[key]; } });
-  });
+    Object.defineProperty(finals, key, { enumerable: true, configurable: true, get: function () {var __pi=__P.e(5758);try{ return dreamNow() ? FIN7[key] : FIN3[key]; }finally{__P.x(__pi)}} });
+  }finally{__P.x(__pi)}});
   try {
     var A3 = DB.mobs.ant_antharas_mad && DB.mobs.ant_antharas_mad.n, A7 = window.__afkAntFinal;
     if (A3 && A7 && A3 !== A7) {
@@ -276,18 +276,18 @@
       FIN7.antharas = A7; FIN3.antharas = A3;
     }
   } catch (e) { console.warn('[AFK-corrupt] 安塔瑞斯三／七階', e); }
-  var stopAt3 = function (m) { if (m && m._afkDragonStage === 3 && m.transformTo && !dreamNow()) { delete m.transformTo; delete m.transformHpPct; delete m.transformFxText; delete m.transformLogText; } };
+  var stopAt3 = function (m) {var __pi=__P.e(5760);try{ if (m && m._afkDragonStage === 3 && m.transformTo && !dreamNow()) { delete m.transformTo; delete m.transformHpPct; delete m.transformFxText; delete m.transformLogText; } }finally{__P.x(__pi)}};
   if (typeof window.doMobTransform === 'function') {
     var oTf = window.doMobTransform;
-    window.doMobTransform = function (idx) { var r = oTf.apply(this, arguments); try { stopAt3(mapState.mobs[idx]); } catch (e) {} return r; };
+    window.doMobTransform = function (idx) {var __pi=__P.e(5761);try{ var r = oTf.apply(this, arguments); try { stopAt3(mapState.mobs[idx]); } catch (e) {} return r; }finally{__P.x(__pi)}};
   }
   // 已經在場上的第三段（例如讀檔、剛關掉夢域鏡）：每秒檢查一次
   var oTickTf = window.tick;
-  window.tick = function () { var r = oTickTf.apply(this, arguments); try { if (S().ticks % 10 === 0 && S().antharas) (mapState.mobs || []).forEach(stopAt3); } catch (e) {} return r; };
+  window.tick = function () {var __pi=__P.e(5762);try{ var r = oTickTf.apply(this, arguments); try { if (S().ticks % 10 === 0 && S().antharas) (mapState.mobs || []).forEach(stopAt3); } catch (e) {} return r; }finally{__P.x(__pi)}};
 
   // ── 推進與通關 ──
   var oBossKill = window.antharasOnBossKill;
-  window.antharasOnBossKill = function (bossName) {
+  window.antharasOnBossKill = function (bossName) {var __pi=__P.e(5763);try{
     var key = cur(); if (!key) return oBossKill.apply(this, arguments);
     var C = DRAGONS[key], s = S();
     if (bossName === finals[key]) {
@@ -302,9 +302,9 @@
     logSys('<span class="font-bold" style="color:' + C.color + '">守護者倒下了。你踏著龍血，走向更深處——' + ANTHARAS_AREA_NAMES[mp] + '。</span>');
     enterOblivionMap(mp);
     if (!s.ff) saveGame();
-  };
+  }finally{__P.x(__pi)}};
   var oKill = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(5764);try{
     var key = cur(), m = mapState.mobs[idx];
     if (key && m && !m._dead && m.n === finals[key] && !(m.transformTo) && mapState.current === areasOf[key][3]) {
       var res = withCtx(key, function () { return antharasClaimDailyClear(); });
@@ -322,10 +322,10 @@
     // 滅魔蔑視水晶：各龍最終王必掉對應屬性（侵蝕安塔瑞斯＝地，由 afk-dreamhell 處理）
     try { if (m && m._dead && !m._afkCrCry) { var fk = Object.keys(finals).find(function (k) { return finals[k] === m.n; }); if (fk) { m._afkCrCry = true; var cid = 'afk_contempt_' + DRAGONS[fk].ele; if (DB.items[cid] && !(typeof window.__afkDimRiftOn === 'function' && window.__afkDimRiftOn())) gainItem(cid, 1); } } } catch (e) {}   /* 11-12：次元裂縫不掉滅魔蔑視水晶 */
     return r;
-  };
+  }finally{__P.x(__pi)}};
   // 四大龍副本最終王（含安塔瑞斯）：隨機一隻怪的白金卡 0.001%（×隊伍人數、吃幸運爆走兔腳）、鑽白金幻化 0.01%
   var FINAL_ALL = [FIN7.antharas || '被侵蝕的瘋狂安塔瑞斯', FIN3.antharas].concat(Object.keys(FIN7).map(function (k) { return FIN7[k]; }), Object.keys(FIN3).map(function (k) { return FIN3[k]; })).filter(Boolean);   // 三段與七階的最終型態都算
-  var finalBonus = function (m) {
+  var finalBonus = function (m) {var __pi=__P.e(5765);try{
     var rx = (typeof window.__afkRelicDropMult === 'function') ? window.__afkRelicDropMult() : 1;
     var rate = (typeof partyDropRate === 'function') ? partyDropRate(0.00001 * rx) : 0.00001 * rx;
     if (typeof CARD_MOB_INFO !== 'undefined' && Math.random() < rate) {
@@ -336,10 +336,10 @@
       gainItem('afk_card_pick', 1);
       try { logSys('<span class="c-card-diamond font-bold">' + m.n + ' 的殘骸中，一張鑽白金幻化閃著冷光。</span>'); } catch (e) {}
     }
-  };
+  }finally{__P.x(__pi)}};
   // 棲息地：中央＝最終龍、其餘＝第三種小怪（同安塔瑞斯棲息地）
   var oSpawn = window.spawnMob;
-  window.spawnMob = function (idx) {
+  window.spawnMob = function (idx) {var __pi=__P.e(5766);try{
     var key = cur();
     if (!key || mapState.current !== areasOf[key][3]) return oSpawn.apply(this, arguments);
     var id = idx === 1 ? ANTHARAS_AREA_BOSS[mapState.current] : 'cr_' + key + '_m3';
@@ -350,20 +350,20 @@
     if (b.hard) initHardSkin(mapState.mobs[idx]);
     if (b.boss && typeof vfxBossEntrance === 'function') { try { vfxBossEntrance(mapState.mobs[idx]); } catch (e) {} }
     if (!S().ff) renderMobs();
-  };
+  }finally{__P.x(__pi)}};
   // 離開／死亡時清掉「目前副本」
-  ['changeMap', 'killPlayer'].forEach(function (fn) {
+  ['changeMap', 'killPlayer'].forEach(function (fn) {var __pi=__P.e(5768);try{
     var o = window[fn]; if (typeof o !== 'function') return;
-    window[fn] = function () { var r = o.apply(this, arguments); try { if (!S().antharas) S()._afkDragon = null; } catch (e) {} return r; };
-  });
+    window[fn] = function () {var __pi=__P.e(5767);try{ var r = o.apply(this, arguments); try { if (!S().antharas) S()._afkDragon = null; } catch (e) {} return r; }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
   // ── 治療減益（王施放）──
   var debuff = new WeakMap();   // 角色 → { pot, heal, half }（到期 tick）
   // 符文（afk-runefx）：「逆」不受死亡藥水、「解咒」不受死亡治療 → window.__afkRuneImmune(角色, 'pot'|'heal'|'half') 為真就當作沒中
-  var has = function (t, k) { var d = t && debuff.get(t); if (!(d && d[k] > (S().ticks || 0))) return false; try { if (typeof window.__afkRuneImmune === 'function' && window.__afkRuneImmune(t, k)) return false; } catch (e) {} return true; };
+  var has = function (t, k) {var __pi=__P.e(5769);try{ var d = t && debuff.get(t); if (!(d && d[k] > (S().ticks || 0))) return false; try { if (typeof window.__afkRuneImmune === 'function' && window.__afkRuneImmune(t, k)) return false; } catch (e) {} return true; }finally{__P.x(__pi)}};
   var DEB = [['pot', '死亡藥水', '喝治癒藥水會變成扣血'], ['heal', '死亡治療', '治癒魔法會變成扣血'], ['half', '減少治療', '受到的治癒效果減半']];
-  var team = function () { var a = []; if (!player.dead) a.push(player); GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) a.push(x); }); return a; };
-  var hurt = function (t, dmg, opts) {
+  var team = function () {var __pi=__P.e(5771);try{ var a = []; if (!player.dead) a.push(player); GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(5770);try{ if (x && !x._downed && (x.curHp || 0) > 0) a.push(x); }finally{__P.x(__pi)}}); return a; }finally{__P.x(__pi)}};
+  var hurt = function (t, dmg, opts) {var __pi=__P.e(5772);try{
     if (!t || (t === player ? player.dead || player.hp <= 0 : t._downed || t.curHp <= 0)) return false;
     dmg = Math.max(0, Math.floor(dmg));
     var R = window.AFK_RELIC_RUNTIME;
@@ -374,74 +374,74 @@
     if (t === player) { if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); return true; } }
     else if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; }
     return false;
-  };
+  }finally{__P.x(__pi)}};
   // 復活＝清掉所有異常（核心就是這樣做的），但這三個減益記在外掛自己的表裡、核心清不到：
   //   倒地前中了「死亡藥水／死亡治療」，原地復活（HP 50%）後馬上自動喝水或被補血 → 全部變成扣血，一下就又倒地（玩家 2026-10-27：復活 50% 被秒殺）
-  ['_reviveAllyDone', 'reviveInPlace', 'revive'].forEach(function (fn) {
+  ['_reviveAllyDone', 'reviveInPlace', 'revive'].forEach(function (fn) {var __pi=__P.e(5774);try{
     var o = window[fn]; if (typeof o !== 'function') return;
-    window[fn] = function (ally) {
+    window[fn] = function (ally) {var __pi=__P.e(5773);try{
       var t = fn === '_reviveAllyDone' ? ally : player;
       try { if (t) debuff.delete(t); } catch (e) {}
       return o.apply(this, arguments);
-    };
-  });
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
   if (typeof window.foulWaterHealMult === 'function') {
     var oFw = window.foulWaterHealMult;
-    window.foulWaterHealMult = function (t) { var m = oFw.apply(this, arguments); return has(t, 'half') ? m * (typeof window.__afkRuneHalfHeal === 'function' ? window.__afkRuneHalfHeal(t) : 0.5) : m; };
+    window.foulWaterHealMult = function (t) {var __pi=__P.e(5775);try{ var m = oFw.apply(this, arguments); return has(t, 'half') ? m * (typeof window.__afkRuneHalfHeal === 'function' ? window.__afkRuneHalfHeal(t) : 0.5) : m; }finally{__P.x(__pi)}};
   }
   if (typeof window.rollHealingSpell === 'function') {
     var oRoll = window.rollHealingSpell;
-    window.rollHealingSpell = function (sk, dStats, caster, target) {
+    window.rollHealingSpell = function (sk, dStats, caster, target) {var __pi=__P.e(5776);try{
       var v = oRoll.apply(this, arguments);
       if (v > 0 && has(target, 'heal')) { hurt(target, v); try { if (!S().ff) logCombat('<span class="text-red-400 font-bold">【死亡治療】</span>治癒之光化為腐蝕，反噬 ' + Math.floor(v) + ' 點。', 'enemy'); } catch (e) {} return 0; }
       return v;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var HEAL_POT = function (id) { return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); };
+  var HEAL_POT = function (id) {var __pi=__P.e(5777);try{ return !!id && (id.indexOf('potion_heal') >= 0 || id === 'potion_strong' || id === 'potion_ult' || id === 'new_item_141'); }finally{__P.x(__pi)}};
   var oUse = window.useItem;
-  window.useItem = function (u) {
+  window.useItem = function (u) {var __pi=__P.e(5778);try{
     var it = has(player, 'pot') ? player.inv.find(function (i) { return i.uid === u; }) : null;
     if (!it || !HEAL_POT(it.id)) return oUse.apply(this, arguments);
     var h0 = player.hp, r = oUse.apply(this, arguments), gain = player.hp - h0;
     if (gain > 0) { player.hp = h0; hurt(player, gain); try { if (!S().ff) logCombat('<span class="text-red-400 font-bold">【死亡藥水】</span>入喉的藥水化作毒液，你受到 ' + Math.floor(gain) + ' 點傷害。', 'enemy'); } catch (e) {} }
     return r;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.allyTryPotion === 'function') {
     var oAp = window.allyTryPotion;
-    window.allyTryPotion = function (ally) {
+    window.allyTryPotion = function (ally) {var __pi=__P.e(5779);try{
       if (!has(ally, 'pot')) return oAp.apply(this, arguments);
       var h0 = ally.curHp, r = oAp.apply(this, arguments), gain = (ally.curHp || 0) - h0;
       if (gain > 0) { ally.curHp = h0; hurt(ally, gain); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 每秒：房間屬性傷害；每 20 秒：王施放治療減益 ──
-  var effRes = function (t, ele) { if (window.__afkEleMult) return window.__afkEleMult(t.d || {}, ele, false, true); var d = t.d || {}, v = d[ELE_RES[ele]] || 0, pct = (typeof effResistPct === 'function') ? effResistPct(v) : v; return Math.max(0, Math.min(1, 1 - pct / 100)); };
+  var effRes = function (t, ele) {var __pi=__P.e(5780);try{ if (window.__afkEleMult) return window.__afkEleMult(t.d || {}, ele, false, true); var d = t.d || {}, v = d[ELE_RES[ele]] || 0, pct = (typeof effResistPct === 'function') ? effResistPct(v) : v; return Math.max(0, Math.min(1, 1 - pct / 100)); }finally{__P.x(__pi)}};
   var lastDeb = 0;
   // ── 四大龍副本（含侵蝕安塔瑞斯）共通：房間傷害、龍的反射／回血／鎖血／吸取（玩家 2026-10-21 指定）──
-  var inAny0 = function () { try { return !!(S().antharas && typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[mapState.current]); } catch (e) { return false; } };
+  var inAny0 = function () {var __pi=__P.e(5781);try{ try { return !!(S().antharas && typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[mapState.current]); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 玩家 2026-10-26：房間傷害、治療減益、最終龍的四種能力只在席琳夢域鏡發動
-  var dreamOnly = function () { if (window.__afkDragonFxAlways) return true; try { return !!(player && player.sherineDream && player.sherineMad); } catch (e) { return false; } };   // __afkDragonFxAlways：只給測試用
+  var dreamOnly = function () {var __pi=__P.e(5782);try{ if (window.__afkDragonFxAlways) return true; try { return !!(player && player.sherineDream && player.sherineMad); } catch (e) { return false; } }finally{__P.x(__pi)}};   // __afkDragonFxAlways：只給測試用
   var inAny = function () { return inAny0() && dreamOnly(); };
-  var dragonEle = function () { var k = cur(); return k ? DRAGONS[k].ele : 'earth'; };
-  var dlog = function (h) { try { if (!S().ff) logCombat(h, 'enemy'); } catch (e) {} };
-  var drain = function (m) {
-    team().forEach(function (x) {
+  var dragonEle = function () {var __pi=__P.e(5783);try{ var k = cur(); return k ? DRAGONS[k].ele : 'earth'; }finally{__P.x(__pi)}};
+  var dlog = function (h) {var __pi=__P.e(5784);try{ try { if (!S().ff) logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
+  var drain = function (m) {var __pi=__P.e(5786);try{
+    team().forEach(function (x) {var __pi=__P.e(5785);try{
       if (x === player) { player.hp = Math.max(1, player.hp - Math.floor((player.mhp || 0) * 0.2)); player.mp = Math.max(0, player.mp - Math.floor((player.mmp || 0) * 0.8)); }
       else { x.curHp = Math.max(1, (x.curHp || 0) - Math.floor((x.mhp || 0) * 0.2)); x.mp = Math.max(0, (x.mp || 0) - Math.floor((x.mmp || 0) * 0.8)); }
-    });
+    }finally{__P.x(__pi)}});
     dlog('<span class="font-bold" style="color:#c084fc">【龍魂吸取】</span>' + m.n + ' 臨死前張口一吸，全隊的 20% 生命與 80% 魔力被捲入龍喉。');
-  };
-  var startLock = function (m) {
+  }finally{__P.x(__pi)}};
+  var startLock = function (m) {var __pi=__P.e(5787);try{
     if (m._afkLockUntil) return;
     m._afkLockUntil = (S().ticks || 0) + 100; m.curHp = 1;
     dlog('<span class="font-bold" style="color:#f87171">【不滅龍心】</span>' + m.n + ' 的龍心仍在跳動——以 1 點 HP 撐住 10 秒。');
-  };
+  }finally{__P.x(__pi)}};
   var HP_CUT = 0.6, REGEN_PCT = 0.05;   // 玩家 2026-10-26：龍 HP ×0.6、龍之再生 10% → 5%
-  var dragonTick = function () {
+  var dragonTick = function () {var __pi=__P.e(5789);try{
     var t = S().ticks || 0;
-    (mapState.mobs || []).forEach(function (m, idx) {
+    (mapState.mobs || []).forEach(function (m, idx) {var __pi=__P.e(5788);try{
       if (!m || m._dead || !m._afkDragonStage) return;
       if (m._afkBornT == null) { m._afkBornT = t; m._afkRefAt = t; }
       // 玩家 2026-10-26：最終龍太耐打 → 席琳夢域鏡中每一階的 HP 打 6 折（×50 → ×30），保留目前血量比例
@@ -471,120 +471,120 @@
         m._reflectWall = { kind: kind, until: t + 10 };   // 玩家 2026-10-26：反射 2 秒 → 1 秒
         dlog('<span class="font-bold" style="color:#fb7185">【龍鱗反射】</span>' + m.n + ' 的龍鱗泛起異光，1 秒內' + (kind === 'phys' ? '刀劍' : '咒文') + '將被彈回。');
       }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof window.doMobTransform === 'function') {
     var oTrans = window.doMobTransform;
-    window.doMobTransform = function (idx) {
+    window.doMobTransform = function (idx) {var __pi=__P.e(5790);try{
       var m = mapState.mobs[idx];
       if (m && m._afkDragonStage && !m._afkLockDone && inAny()) { startLock(m); return; }
       return oTrans.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   var oKillD = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(5791);try{
     var m = mapState.mobs[idx];
     if (m && !m._dead && m._afkDragonStage && !m._afkLockDone && inAny()) { if (m.transformTo) { startLock(m); m.curHp = 1; return; } startLock(m); m.curHp = 1; return; }
     return oKillD.apply(this, arguments);
-  };
-  var pulse = function () {
+  }finally{__P.x(__pi)}};
+  var pulse = function () {var __pi=__P.e(5795);try{
     if (inAny() && !player.dead) {
       var t0 = S().ticks || 0;
       try { dragonTick(); } catch (e) {}
       if (t0 % 10 === 0) {
         var ele = dragonEle(), died0 = false;
-        team().forEach(function (x) { if (!died0) died0 = hurt(x, 500 + 500 * effRes(x, ele), { dotKind: 'environment', origin: 'dragon-aura', element: ele }); });   // 500 真實傷害＋500 屬性傷害（吃屬性抗性），仍先經護盾與免死判定
+        team().forEach(function (x) {var __pi=__P.e(5792);try{ if (!died0) died0 = hurt(x, 500 + 500 * effRes(x, ele), { dotKind: 'environment', origin: 'dragon-aura', element: ele }); }finally{__P.x(__pi)}});   // 500 真實傷害＋500 屬性傷害（吃屬性抗性），仍先經護盾與免死判定
         if (died0) return;
       }
     }
     if (!inMap() || player.dead) return;
     var s = S(), t = s.ticks || 0, key = cur(), C = DRAGONS[key];
-    var boss = mapState.mobs.some(function (m) { return m && m.boss && !m._dead && m.curHp > 0 && !(window.__afkHalted && window.__afkHalted(m)); });
+    var boss = mapState.mobs.some(function (m) {var __pi=__P.e(5793);try{ return m && m.boss && !m._dead && m.curHp > 0 && !(window.__afkHalted && window.__afkHalted(m)); }finally{__P.x(__pi)}});
     if (boss && dreamOnly() && t - lastDeb >= 200) {
       lastDeb = t;
       var pick = DEB[Math.floor(Math.random() * DEB.length)];
-      team().forEach(function (x) { var d = debuff.get(x) || {}; d[pick[0]] = t + 100; debuff.set(x, d); });
+      team().forEach(function (x) {var __pi=__P.e(5794);try{ var d = debuff.get(x) || {}; d[pick[0]] = t + 100; debuff.set(x, d); }finally{__P.x(__pi)}});
       try { if (!s.ff) logCombat('<span class="font-bold" style="color:' + C.color + '">【' + pick[1] + '】</span>' + C.pre + '之龍的詛咒壓在全隊身上：' + pick[2] + '（10 秒）。', 'enemy'); } catch (e) {}
     }
     if (!boss) lastDeb = t - 100;   // 王一出現 10 秒後施放第一次
-  };
+  }finally{__P.x(__pi)}};
   var oTick = window.tick;
-  window.tick = function () { var t0 = S().ticks; try { return oTick.apply(this, arguments); } finally { if (S().ticks !== t0) { try { pulse(); } catch (e) {} } } };   // 暫停／倒地時 tick 不前進就不跑
+  window.tick = function () {var __pi=__P.e(5796);try{ var t0 = S().ticks; try { return oTick.apply(this, arguments); } finally { if (S().ticks !== t0) { try { pulse(); } catch (e) {} } } }finally{__P.x(__pi)}};   // 暫停／倒地時 tick 不前進就不跑
 
   // ── 畫面：侵蝕光暈 ──
   try { var st = document.createElement('style'); st.textContent = '.mob-target[data-afk-corrupt] .mob-img-inner img{filter:drop-shadow(0 0 6px #7e22ce) drop-shadow(0 0 2px #a855f7) saturate(.8)}'; document.head.appendChild(st); } catch (e) {}
   if (typeof window._renderMobsImpl === 'function') {
     var oR = window._renderMobsImpl;
-    window._renderMobsImpl = function () {
+    window._renderMobsImpl = function () {var __pi=__P.e(5798);try{
       var r = oR.apply(this, arguments);
-      try { (mapState.mobs || []).forEach(function (m) { if (!m || !(m.afkCorrupt || /^(被?侵蝕|破滅|深淵|災厄)的/.test(m.n || ''))) return; var el = document.querySelector('.mob-target[data-uid="' + m.uid + '"]'); if (el) el.setAttribute('data-afk-corrupt', '1'); }); } catch (e) {}
+      try { (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(5797);try{ if (!m || !(m.afkCorrupt || /^(被?侵蝕|破滅|深淵|災厄)的/.test(m.n || ''))) return; var el = document.querySelector('.mob-target[data-uid="' + m.uid + '"]'); if (el) el.setAttribute('data-afk-corrupt', '1'); }finally{__P.x(__pi)}}); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── NPC 多魯嘉貝爾：三座新副本的入口 ──
   if (typeof window.renderDorugaBell === 'function') {
     var oNpc = window.renderDorugaBell;
-    window.renderDorugaBell = function (div) {
+    window.renderDorugaBell = function (div) {var __pi=__P.e(5800);try{
       var r = oNpc.apply(this, arguments);
       try {
         var html = '<div class="border-t border-slate-700 pt-2 mt-2 space-y-2"><div class="font-bold text-fuchsia-300">其他龍之巢穴</div>'
           + '<div class="text-xs text-slate-400">每座副本每日可通關一次。席琳夢域鏡中：巢穴每秒造成 500 真實傷害與 500 龍屬性傷害（屬性部分可用抗性減免），頭目每 20 秒隨機施放死亡藥水、死亡治療或減少治療，最終龍會龍魂吸取、不滅龍心、龍之再生、龍鱗反射。</div>';
-        Object.keys(DRAGONS).forEach(function (key) {
+        Object.keys(DRAGONS).forEach(function (key) {var __pi=__P.e(5799);try{
           var C = DRAGONS[key], used = withCtx(key, function () { return antharasPartyUsedToday(); });
           html += '<button onclick="afkCorruptEnter(\'' + key + '\')" ' + (used.length ? 'disabled ' : '') + 'class="btn w-full font-bold py-2 rounded ' + (used.length ? 'bg-slate-700 border-slate-600 opacity-60 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 border-slate-500') + '" style="color:' + C.color + '">'
             + (used.length ? '今日已通關：' + C.pre + '的' + C.dragon + '巢穴（' + used.map(function (x) { return x.name; }).join('、') + '）' : '🐉 進入' + C.pre + '的' + C.dragon + '巢穴（' + ELE_N[C.ele] + '屬性）') + '</button>';
-        });
+        }finally{__P.x(__pi)}});
         html += '</div>';
         var box = div.querySelector('.text-sm.space-y-3') || div;
         box.insertAdjacentHTML('beforeend', html);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 萊利的輔佐官：四龍材料都能換積分；積分抽遺物／換昇華支配強化石／抽昇華支配遺物 ──
   //   席琳夢域鏡中換到的裝備必帶遠古系詞條（2026-10-28 晚：恢復，且一樣 5% 覺醒（第二階）、1% 創世（第三階））
   try {
     if (typeof ANT_POINT_VALUES !== 'undefined') {
-      Object.keys(ANT_POINT_VALUES).slice().forEach(function (id) {
+      Object.keys(ANT_POINT_VALUES).slice().forEach(function (id) {var __pi=__P.e(5802);try{
         var m = /^mat_antharas_(\w+)$/.exec(id); if (!m) return;
-        Object.keys(DRAGONS).forEach(function (key) { var nid = 'mat_' + key + '_' + m[1]; if (DB.items[nid] && !ANT_POINT_VALUES[nid]) ANT_POINT_VALUES[nid] = ANT_POINT_VALUES[id]; });
-      });
+        Object.keys(DRAGONS).forEach(function (key) {var __pi=__P.e(5801);try{ var nid = 'mat_' + key + '_' + m[1]; if (DB.items[nid] && !ANT_POINT_VALUES[nid]) ANT_POINT_VALUES[nid] = ANT_POINT_VALUES[id]; }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     }
   } catch (e) {}
-  var ptsSet = function (v) { _lzSet(_antPointsKey(), String(Math.max(0, Math.floor(v)))); };
-  var rileyRefresh = function () { try { saveGame(); updateUI(); renderTabs(true); } catch (e) {} var c = document.getElementById('interaction-content'); if (c && typeof renderRileyAide === 'function') renderRileyAide(c); };
-  var dreamOnR = function () { return !!(player && player.sherineDream && player.sherineMad); };
+  var ptsSet = function (v) {var __pi=__P.e(5803);try{ _lzSet(_antPointsKey(), String(Math.max(0, Math.floor(v)))); }finally{__P.x(__pi)}};
+  var rileyRefresh = function () {var __pi=__P.e(5804);try{ try { saveGame(); updateUI(); renderTabs(true); } catch (e) {} var c = document.getElementById('interaction-content'); if (c && typeof renderRileyAide === 'function') renderRileyAide(c); }finally{__P.x(__pi)}};
+  var dreamOnR = function () {var __pi=__P.e(5805);try{ return !!(player && player.sherineDream && player.sherineMad); }finally{__P.x(__pi)}};
   var ANC = [true, 'eternal', 'immortal', 'primordial'];
   var ANC_EXCHANGE = true;   // 玩家 2026-10-28：萊利的輔佐官照舊必帶遠古，也有隨機階段
-  var ancTier = function (it) { if (window.__afkAffixPlus && window.__afkAffixPlus.on === false) return; var t = Math.random(), lv = t < 0.01 ? 3 : t < 0.06 ? 2 : 0; if (lv) { it.ancLv = lv; try { var A = window.__afkAffixPlus, nm = (A && A.ancTierName) ? A.ancTierName(it.anc, lv) : ''; logSys('<span class="c-sherine font-bold">✦✦ ' + ((DB.items[it.id] || {}).n || '') + ' 帶著「' + nm + '」！（遠古效果 ×' + lv + '）✦✦</span>'); } catch (e) {} } };
-  var withAnc = function (fn) {   // 席琳夢域鏡：這次拿到的裝備強制帶遠古系詞條
+  var ancTier = function (it) {var __pi=__P.e(5806);try{ if (window.__afkAffixPlus && window.__afkAffixPlus.on === false) return; var t = Math.random(), lv = t < 0.01 ? 3 : t < 0.06 ? 2 : 0; if (lv) { it.ancLv = lv; try { var A = window.__afkAffixPlus, nm = (A && A.ancTierName) ? A.ancTierName(it.anc, lv) : ''; logSys('<span class="c-sherine font-bold">✦✦ ' + ((DB.items[it.id] || {}).n || '') + ' 帶著「' + nm + '」！（遠古效果 ×' + lv + '）✦✦</span>'); } catch (e) {} } }finally{__P.x(__pi)}};
+  var withAnc = function (fn) {var __pi=__P.e(5808);try{   // 席琳夢域鏡：這次拿到的裝備強制帶遠古系詞條
     if (!ANC_EXCHANGE || !dreamOnR()) return fn();
     var before = {}; player.inv.forEach(function (i) { before[i.uid] = i.cnt || 1; });
     var r = fn();
     try {
-      player.inv.slice().forEach(function (it) {
+      player.inv.slice().forEach(function (it) {var __pi=__P.e(5807);try{
         var d = DB.items[it.id]; if (!d || (d.type !== 'wpn' && d.type !== 'arm' && d.type !== 'acc') || d.isArrow) return;
         var was = before[it.uid] || 0, now = it.cnt || 1; if (now <= was || it.anc) return;
         var anc = ANC[Math.floor(Math.random() * ANC.length)];
         if (was === 0 && now === 1) { it.anc = anc; ancTier(it); return; }
         it.cnt = was; var nu = Object.assign({}, it, { uid: uid(), cnt: now - was, anc: anc }); player.inv.push(nu); ancTier(nu);
-      });
+      }finally{__P.x(__pi)}});
     } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.antHeirloomOpen === 'function') {
     var oHeir = window.antHeirloomOpen;
-    window.antHeirloomOpen = function () { var self = this, args = arguments; return withAnc(function () { return oHeir.apply(self, args); }); };
+    window.antHeirloomOpen = function () {var __pi=__P.e(5809);try{ var self = this, args = arguments; return withAnc(function () { return oHeir.apply(self, args); }); }finally{__P.x(__pi)}};
   }
-  window.afkRileyBuy = function (kind, arg) {
+  window.afkRileyBuy = function (kind, arg) {var __pi=__P.e(5811);try{
     var pts = antPointsGet();
     var cost = { relic: 1000, stone: 500, asc: 5000 }[kind];
     if (!cost) return;
     if (pts < cost) { logSys('<span class="text-red-400">你的積分還不夠（需要 ' + cost + ' 分）。</span>'); return; }
     var got = null;
-    withAnc(function () {
+    withAnc(function () {var __pi=__P.e(5810);try{
       if (kind === 'relic') {
         var pool = (typeof allRelicIds === 'function') ? allRelicIds() : []; if (!pool.length) return;
         got = pool[Math.floor(Math.random() * pool.length)]; gainItem(got, 1, true);
@@ -594,19 +594,19 @@
         got = (window.__afkDreamStar && window.__afkDreamStar.randomAscRelic) ? window.__afkDreamStar.randomAscRelic() : null;
         if (got) gainItem(got, 1, true, true);
       }
-    });
+    }finally{__P.x(__pi)}});
     if (!got) { logSys('<span class="text-red-400">兌換沒有成功，積分分毫未動。</span>'); return; }
     ptsSet(pts - cost);
     logSys('<span class="text-yellow-300 font-bold">萊利的輔佐官</span>收下 ' + cost + ' 積分，遞給你 <span class="text-amber-200">' + ((DB.items[got] || {}).n || got) + '</span>。');
     rileyRefresh();
-  };
+  }finally{__P.x(__pi)}};
   if (typeof window.renderRileyAide === 'function') {
     var oRiley = window.renderRileyAide;
-    window.renderRileyAide = function (div) {
+    window.renderRileyAide = function (div) {var __pi=__P.e(5813);try{
       var r = oRiley.apply(this, arguments);
       try {
         var pts = antPointsGet();
-        var b = function (on, label, js) { return '<button onclick="' + js + '" ' + (on ? '' : 'disabled') + ' class="btn font-bold py-2 rounded ' + (on ? 'bg-amber-800 hover:bg-amber-700 border-amber-500' : 'bg-slate-700 border-slate-600 opacity-60') + '">' + label + '</button>'; };
+        var b = function (on, label, js) {var __pi=__P.e(5812);try{ return '<button onclick="' + js + '" ' + (on ? '' : 'disabled') + ' class="btn font-bold py-2 rounded ' + (on ? 'bg-amber-800 hover:bg-amber-700 border-amber-500' : 'bg-slate-700 border-slate-600 opacity-60') + '">' + label + '</button>'; }finally{__P.x(__pi)}};
         var box = document.createElement('div');
         box.className = 'text-sm space-y-2 mt-3 border-t border-slate-700 pt-3';
         box.innerHTML = '<div class="text-amber-300 font-bold">積分兌換</div>'
@@ -620,17 +620,17 @@
         (div.firstElementChild || div).appendChild(box);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   window.__afkCorrupt = { DRAGONS: DRAGONS, areasOf: areasOf, finals: finals, cur: cur, debuff: function (t) { return debuff.get(t); }, pulse: pulse, withCtx: withCtx };
   // 11-28：自動遠征「繼續」時，人若還在這條龍的巢穴裡，就照所在地圖接回進度（見下方 resumeRun），不要整個副本從入口重打。
-  window.__afkCorrupt.resumeHere = function () { try { resumeRun(); } catch (e) {} return !!S().antharas; };
+  window.__afkCorrupt.resumeHere = function () {var __pi=__P.e(5814);try{ try { resumeRun(); } catch (e) {} return !!S().antharas; }finally{__P.x(__pi)}};
   // ── 讀檔後接回副本進度（11-24 Ping：深淵巴拉卡斯巢穴通道打一小時還在半路）──
   //   副本進度（第幾區、哪一座龍）只放在執行中的狀態、不進存檔；重新整理／自動更新後人還在巢穴地圖裡，但進度歸零，
   //   打倒區域頭目不會再往前推，就卡在原地。這裡依「目前所在的巢穴地圖」把進度接回去（四大龍副本都適用；存檔內容不變）。
   //   通關次數仍在打倒最終龍時才檢查與扣除，所以接回進度不會多拿通關。
-  var resumeRun = function () {
+  var resumeRun = function () {var __pi=__P.e(5815);try{
     try {
       var s = S(), mp = mapState && mapState.current;
       if (!mp || s.antharas || typeof ANTHARAS_AREA_BOSS === 'undefined' || !ANTHARAS_AREA_BOSS[mp]) return;
@@ -640,7 +640,7 @@
       var nm = key ? DRAGONS[key].pre + '的' + DRAGONS[key].dragon + '巢穴' : '侵蝕的安塔瑞斯巢穴';
       logSys('<span class="text-amber-200">你仍在' + nm + '（' + ((typeof ANTHARAS_AREA_NAMES !== 'undefined' && ANTHARAS_AREA_NAMES[mp]) || '') + '），挑戰繼續；擊敗這一區的頭目就會往更深處前進。</span>');
     } catch (e) { console.warn('[AFK-corrupt] 接回進度', e); }
-  };
+  }finally{__P.x(__pi)}};
   // 11-28 Ping：四龍又出現「打倒王不往下走、王一直重生」。11-24 只在讀檔時接回進度；進度若是在遊戲進行中被別的流程清掉（例如自動遠征接回、切換流程），就沒有人接。
   //   改成每秒檢查：人活著、站在巢穴地圖裡、進度卻是空的，連續 2 秒都這樣就照所在地圖接回去。正常離開副本一定會同時換地圖，不會被這裡誤接。
   // 11-28 Ping：自動遠征打四龍又出現「血沒了、死掉了，王還是一直復活」。核心只在「你還活著」時才記下打倒區域頭目要推進
@@ -648,7 +648,7 @@
   //   就一直打下去。改成：你倒下時打倒的區域頭目先記著；你在同一張巢穴地圖裡站起來（原地復活）就補推進；回村或換地圖就作廢。
   var oKillPend = window.killMob;
   if (typeof oKillPend === 'function') {
-    window.killMob = function (idx) {
+    window.killMob = function (idx) {var __pi=__P.e(5816);try{
       var m = mapState && mapState.mobs && mapState.mobs[idx];
       var r = oKillPend.apply(this, arguments);
       try {
@@ -656,11 +656,11 @@
         if (m && m._dead && m.boss && player && player.dead && s.antharas && typeof ANTHARAS_AREA_BOSS !== 'undefined' && ANTHARAS_AREA_BOSS[mp]) { s._afkPendAdvance = m.n; s._afkPendMap = mp; }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   var healSeen = 0, oTickHeal = window.tick;
   if (typeof oTickHeal === 'function') {
-    window.tick = function () {
+    window.tick = function () {var __pi=__P.e(5817);try{
       var r = oTickHeal.apply(this, arguments);
       try {
         var s = S();
@@ -678,14 +678,14 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof window.loadGame === 'function') {
     var oLoad = window.loadGame;
-    window.loadGame = function () { var r = oLoad.apply(this, arguments); resumeRun(); return r; };
+    window.loadGame = function () {var __pi=__P.e(5818);try{ var r = oLoad.apply(this, arguments); resumeRun(); return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   setTimeout(resumeRun, 0);
 
   console.log('[AFK-corrupt] 已啟用：破滅法利昂／深淵巴拉卡斯／災厄林德拜爾巢穴');
-})();
+}finally{__P.x(__pi)}})();

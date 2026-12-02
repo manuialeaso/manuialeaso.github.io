@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-fullsave.js — 完整資料備份與還原(本機檔案·零後端)
  *
  * 解決什麼:核心 exportSave/importSave 一次只搬「一格角色」,而倉庫/寵物/收集冊/血盟
@@ -33,20 +33,20 @@
  * 轉移碼使用旅人服務的八碼協定，有效 24 小時。檔案匯出仍可直接下載。
  */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4293);try{
   var VER = ((document.currentScript && /[?&]v=([\w]+)/.exec(document.currentScript.src)) || [])[1] || '';   // 錯誤訊息附版本，分辨手機是否還在跑舊版
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
     id: 'fullsave', parent: 'storage', name: '完整資料備份與還原', group: '系統與其他', def: true,
     desc: '把整台裝置的遊戲資料存成一個檔案，換手機時一次搬完，也可以傳給作者查問題'
   });
-  function on() { try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('fullsave'); } catch (e) { return true; } }
+  function on() {var __pi=__P.e(4228);try{ try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('fullsave'); } catch (e) { return true; } }finally{__P.x(__pi)}}
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
     id: 'fullsavecode', parent: 'fullsave', name: '用轉移碼搬家', group: '系統與其他', def: true,
     desc: '用轉移碼把資料搬到另一台裝置；資料會暫存在網路上，24 小時後自動刪除'
   });
-  function codeOn() { try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('fullsavecode'); } catch (e) { return true; } }
+  function codeOn() {var __pi=__P.e(4229);try{ try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('fullsavecode'); } catch (e) { return true; } }finally{__P.x(__pi)}}
 
   if (typeof window._lzSetStoredRaw !== 'function') {
     try { console.warn('[AFK-fullsave] 缺核心 _lzSetStoredRaw,完整資料備份與還原停用。'); } catch (e) {}
@@ -56,56 +56,56 @@
   var FORMAT = 'idle-lineage-full';
   var SCHEMA = 1;
 
-  function lsKeys() {
+  function lsKeys() {var __pi=__P.e(4230);try{
     var out = [];
     for (var k in localStorage) { if (Object.prototype.hasOwnProperty.call(localStorage, k)) out.push(k); }
     return out;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function stamp() {
+  }finally{__P.x(__pi)}}
+  function esc(s) {var __pi=__P.e(4232);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4231);try{ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
+  function stamp() {var __pi=__P.e(4233);try{
     var d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
     return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
-  }
+  }finally{__P.x(__pi)}}
 
   // 檔案裡只有三個「我們自己寫的」欄位:format(認得是不是我們的檔)、exportedAt(給玩家確認)、
   // keyCount(檔案有沒有被截斷)。keys 內容一律原封不動,不解析、不認識、不判斷。
   // 11-11：角色存檔、倉庫若是沒壓縮的明文（一格可達 180 萬字），打包時先壓縮——檔案小很多，手機也寫得進去（遊戲讀取本來就會自動解壓）
-  function packVal(k, v) {
+  function packVal(k, v) {var __pi=__P.e(4234);try{
     if (typeof LZString === 'undefined' || typeof v !== 'string' || v.length < 20000 || v.slice(0, 4) === 'LZ1:') return v;
     if (!/^lineage_idle_save(?:_\d+)?$/.test(k) && !/^lineage_idle_warehouse(?:_[a-z]+)*$/.test(k)) return v;
     try { var z = 'LZ1:' + LZString.compressToUTF16(v); return LZString.decompressFromUTF16(z.slice(4)) === v ? z : v; } catch (e) { return v; }
-  }
+  }finally{__P.x(__pi)}}
   // 11-16 資安（Ping 選 A）：轉移碼不帶旅人身分與交易所帳本——轉移碼外流時，拿到的人冒用不了你的交易所身分。
   //   新裝置會自己領一個新身分（72 小時後才能上架）；舊裝置沒領的交易所東西要回舊裝置領。檔案備份照舊整包。
-  function buildPack(forCode) {
+  function buildPack(forCode) {var __pi=__P.e(4236);try{
     var keys = {};
-    lsKeys().forEach(function (k) { if (k === 'lineage_growth_transaction_backup_v1' || k === 'afk_clock_v1') return; var v = localStorage.getItem(k); if (v != null) keys[k] = packVal(k, v); });   // 11-11：舊版交易備份（約 5MB）不打包
+    lsKeys().forEach(function (k) {var __pi=__P.e(4235);try{ if (k === 'lineage_growth_transaction_backup_v1' || k === 'afk_clock_v1') return; var v = localStorage.getItem(k); if (v != null) keys[k] = packVal(k, v); }finally{__P.x(__pi)}});   // 11-11：舊版交易備份（約 5MB）不打包
     if (forCode) keys=LineageTransfer.forCode(keys);
     return { format: FORMAT, schema: SCHEMA, exportedAt: new Date().toISOString(), keyCount: Object.keys(keys).length, keys: keys };
-  }
+  }finally{__P.x(__pi)}}
 
   // 🔁 與核心 exportSave(js/13:558)同一套,不要自己另立一種:showSaveFilePicker 可用就用
   //    (Chrome/Edge,含 Android → 跳出「選存到哪」),AbortError=玩家自己取消、不算失敗,
   //    其他錯或不支援(iOS Safari / Firefox)才退回 <a download>。
   //    ⚠️ 少了這段兩個匯出的手感就不一致——玩家實測:核心那顆會跳選擇位置,我們這顆直接下載。
   //    讓玩家自己挑位置順便繞開「Android 存到下載資料夾變 0 byte」的情形。
-  function download(text, fname) {
+  function download(text, fname) {var __pi=__P.e(4240);try{
     if (typeof window.showSaveFilePicker === 'function') {
       return window.showSaveFilePicker({
         suggestedName: fname,
         types: [{ description: '備份檔', accept: { 'application/json': ['.json'] } }]
-      }).then(function (handle) {
-        return handle.createWritable().then(function (w) {
+      }).then(function (handle) {var __pi=__P.e(4238);try{
+        return handle.createWritable().then(function (w) {var __pi=__P.e(4237);try{
           return w.write(text).then(function () { return w.close(); }).then(function () { return 'saved'; });
-        });
-      }).catch(function (e) {
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4239);try{
         if (e && e.name === 'AbortError') return 'cancel';   // 玩家自己按取消,不是失敗
         return downloadFallback(text, fname);                // 其他錯(權限/沙箱)→ 照舊下載
-      });
+      }finally{__P.x(__pi)}});
     }
     return Promise.resolve(downloadFallback(text, fname));
-  }
-  function downloadFallback(text, fname) {
+  }finally{__P.x(__pi)}}
+  function downloadFallback(text, fname) {var __pi=__P.e(4241);try{
     try {
       var blob = new Blob([text], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -115,25 +115,25 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       return 'saved';
     } catch (e) { return 'fail'; }
-  }
+  }finally{__P.x(__pi)}}
 
-  function doExport() {
+  function doExport() {var __pi=__P.e(4243);try{
     var fname = 'idle-lineage-backup-' + stamp() + '.json';
     var text;
     try { text = JSON.stringify(buildPack()); }
     catch (e) { note('❌ 打包失敗：' + (e && e.message || e), true); return Promise.resolve(null); }
-    return download(text, fname).then(function (r) {
+    return download(text, fname).then(function (r) {var __pi=__P.e(4242);try{
       if (r === 'cancel') return null;
       if (r !== 'saved') { note('❌ 存檔失敗（瀏覽器可能擋住了下載）。', true); return null; }
       return { fname: fname };
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // ── 轉移碼(同一包資料,換一個交出去的管道) ────────────────────
-  function uploadPack() {
+  function uploadPack() {var __pi=__P.e(4244);try{
     return LineageTransfer.put(JSON.stringify(buildPack(true))).then(code=>code.slice(0,4)+'-'+code.slice(4));
-  }
-  function validate(text) {
+  }finally{__P.x(__pi)}}
+  function validate(text) {var __pi=__P.e(4245);try{
     var d;
     try { d = JSON.parse(String(text || "").replace(/^\ufeff/, "")); } catch (e) { d = null; }   // 容許 UTF-8 BOM
     // 空檔也走這條(Android 下載到「下載」資料夾有變成 0 byte 的情形)→ 訊息要涵蓋,不然玩家只會以為自己選錯檔
@@ -145,10 +145,10 @@
     if (!names.length || (d.keyCount != null && d.keyCount !== names.length)) return { ok: false, err: '備份檔不完整，請重新匯出一份。' };
     for (var i = 0; i < names.length; i++) if (typeof keys[names[i]] !== 'string') return { ok: false, err: '備份檔不完整，請重新匯出一份。' };
     return { ok: true, pack: d };
-  }
+  }finally{__P.x(__pi)}}
 
   // 實際寫入:整個清空再原樣寫回。中途失敗立刻停手,回報寫到第幾個。
-  function applyPack(pack) {
+  function applyPack(pack) {var __pi=__P.e(4246);try{
     var names = Object.keys(pack.keys);
     try { localStorage.clear(); }
     catch (e) { return { ok: false, done: 0, err: '清除舊資料時失敗：' + (e && e.message || e) }; }
@@ -158,28 +158,28 @@
       if (!okw) return { ok: false, err: '儲存空間不足' };
     }
     return { ok: true, done: names.length };
-  }
+  }finally{__P.x(__pi)}}
 
-  function startRestore() {
+  function startRestore() {var __pi=__P.e(4249);try{
     var input = document.createElement('input');
     input.type = 'file';
     input.accept = '.json,application/json';
-    input.onchange = function () {
+    input.onchange = function () {var __pi=__P.e(4248);try{
       var f = input.files && input.files[0];
       if (!f) return;
       var reader = new FileReader();
       reader.onerror = function () { note('❌ 讀取檔案失敗。', true); };
-      reader.onload = function () {
+      reader.onload = function () {var __pi=__P.e(4247);try{
         var v = validate(String(reader.result || ''));
         if (!v.ok) { note('❌ ' + v.err, true); return; }
         confirmAndApply(v);
-      };
+      }finally{__P.x(__pi)}};
       reader.readAsText(f);
-    };
+    }finally{__P.x(__pi)}};
     input.click();
-  }
+  }finally{__P.x(__pi)}}
 
-  function confirmAndApply(v) {
+  function confirmAndApply(v) {var __pi=__P.e(4252);try{
     var pack = v.pack, when = pack.exportedAt || '?';
     try { when = new Date(pack.exportedAt).toLocaleString('zh-TW'); } catch (e) {}
     // 「先關掉其他分頁」不是客套話:還原同一個角色的舊備份時,核心的 _roleSaveAllowed(js/13:426)
@@ -189,33 +189,33 @@
     var G = window.LineageSaveGate;
     // 11-13：這台已經有角色 → 先問「整台換成備份」還是「合併」；合併時分不出新舊的角色、兩台都動過的共用資料讓玩家選
     if (window.LineageBoot && G && G.mergePreview) {
-      G.mergePreview(pack).then(function (pv) {
+      G.mergePreview(pack).then(function (pv) {var __pi=__P.e(4250);try{
         if (!pv || !pv.deviceHas) { ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。', function () { runApply(pack); }); return; }
         chooseMode(pack, pv, when);
-      }).catch(function () { ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。', function () { runApply(pack); }); });
+      }finally{__P.x(__pi)}}).catch(function () {var __pi=__P.e(4251);try{ ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。', function () { runApply(pack); }); }finally{__P.x(__pi)}});
       return;
     }
     ask('備份檔：' + when + '\n\n1. 請確認已關閉其他遊戲分頁。\n2. 這台裝置原本的紀錄將被覆蓋。',
       function () { runApply(pack); });
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 11-13：選擇還原方式（整台換成備份／合併）＋分岔角色逐一選 ──
   var CLSN = { royal: '王族', knight: '騎士', elf: '妖精', mage: '法師', dark: '黑暗妖精', dragon: '龍騎士', illusion: '幻術士', warrior: '戰士' };
-  function fmtAt(t) { if (!t) return '不明（舊存檔）'; try { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } catch (e) { return '不明'; } }
-  function sumTxt(x) { return x ? (CLSN[x.cls] || x.cls || '') + ' Lv' + x.lv + '・' + x.rb + ' 轉' : ''; }
-  function nm(x) { return x && x.name ? x.name : '（未命名）'; }
-  function modal(html, bind) {
+  function fmtAt(t) {var __pi=__P.e(4253);try{ if (!t) return '不明（舊存檔）'; try { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); } catch (e) { return '不明'; } }finally{__P.x(__pi)}}
+  function sumTxt(x) {var __pi=__P.e(4254);try{ return x ? (CLSN[x.cls] || x.cls || '') + ' Lv' + x.lv + '・' + x.rb + ' 轉' : ''; }finally{__P.x(__pi)}}
+  function nm(x) {var __pi=__P.e(4255);try{ return x && x.name ? x.name : '（未命名）'; }finally{__P.x(__pi)}}
+  function modal(html, bind) {var __pi=__P.e(4257);try{
     var old = document.getElementById('m-fsv-choose'); if (old) old.remove();
     var o = document.createElement('div'); o.id = 'm-fsv-choose';
     o.style.cssText = 'position:fixed;inset:0;z-index:100200;background:rgba(2,6,23,.82);display:flex;align-items:center;justify-content:center;padding:12px';
     o.innerHTML = '<div style="background:#0f172a;border:1px solid #334155;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;padding:16px;color:#e2e8f0;font-size:14px;line-height:1.6">' + html + '</div>';
     document.body.appendChild(o);
     var close = function () { o.remove(); };
-    o.addEventListener('click', function (e) { var b = e.target.closest('[data-fsv]'); if (!b) return; bind(b.getAttribute('data-fsv'), o, close); });
+    o.addEventListener('click', function (e) {var __pi=__P.e(4256);try{ var b = e.target.closest('[data-fsv]'); if (!b) return; bind(b.getAttribute('data-fsv'), o, close); }finally{__P.x(__pi)}});
     return o;
-  }
+  }finally{__P.x(__pi)}}
   var BTN = 'display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:14px';
-  function chooseMode(pack, pv, when) {
+  function chooseMode(pack, pv, when) {var __pi=__P.e(4259);try{
     var div = pv.roles.filter(function (r) { return r.rel === 'diverged'; });
     var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a;margin-bottom:4px">這台裝置已經有角色</div>'
       + '<div style="color:#94a3b8;font-size:12px">備份檔：' + esc(when) + '。不管選哪一個，這台目前的資料都會先自動備份一份。請先關閉其他遊戲分頁。</div>'
@@ -224,48 +224,48 @@
       + '<button type="button" data-fsv="merge" style="' + BTN + '"><b style="color:#c4b5fd">🔀 合併</b><br><span style="color:#cbd5e1;font-size:13px">每個角色各自比較，看得出哪邊是接著玩下去的就用那邊；分不出來的' + (div.length ? '（' + div.length + ' 個）' : '') + '讓你選。'
       + (pv.shared.length ? '兩台都動過的「' + esc(pv.shared.join('、')) + '」也讓你選。' : '') + '</span></button>'
       + '<button type="button" data-fsv="cancel" style="' + BTN + ';text-align:center;color:#94a3b8">取消</button>';
-    modal(h, function (a, o, close) {
+    modal(h, function (a, o, close) {var __pi=__P.e(4258);try{
       if (a === 'cancel') { close(); return; }
       if (a === 'replace') { close(); runApply(pack, { mode: 'replace' }); return; }
       if (a === 'merge') { if (!div.length && !pv.shared.length) { close(); runApply(pack, { mode: 'merge' }); return; } pickRoles(pack, pv, div); }
-    });
-  }
-  function pickRoles(pack, pv, div) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function pickRoles(pack, pv, div) {var __pi=__P.e(4266);try{
     var pick = {}, shared = 'device';
-    div.forEach(function (r) { pick[r.id] = (r.bak.at || 0) >= (r.dev.at || 0) ? 'backup' : 'device'; });
-    var card = function (r, side) {
+    div.forEach(function (r) {var __pi=__P.e(4260);try{ pick[r.id] = (r.bak.at || 0) >= (r.dev.at || 0) ? 'backup' : 'device'; }finally{__P.x(__pi)}});
+    var card = function (r, side) {var __pi=__P.e(4261);try{
       var x = side === 'backup' ? r.bak : r.dev, on = pick[r.id] === side;
       return '<button type="button" data-fsv="p|' + r.id + '|' + side + '" style="flex:1;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">'
         + (on ? '◉ ' : '○ ') + '<b>' + (side === 'backup' ? '備份的' : '這台的') + '</b><br>' + esc(sumTxt(x)) + '<br><span style="color:#94a3b8">最後存檔：' + esc(fmtAt(x.at)) + '</span></button>';
-    };
-    var draw = function (o) {
+    }finally{__P.x(__pi)}};
+    var draw = function (o) {var __pi=__P.e(4264);try{
       var h = '<div style="font-size:17px;font-weight:bold;color:#fde68a">要留哪一邊？</div><div style="color:#94a3b8;font-size:12px;margin-bottom:6px">這些角色兩台都各自玩過，分不出哪一邊比較新，請自己選。沒選到的那一邊會被蓋掉（還原前會自動備份）。</div>';
-      div.forEach(function (r) { h += '<div style="margin:10px 0 4px;color:#c4b5fd;font-weight:bold">第 ' + r.slot + ' 格「' + esc(nm(r.dev)) + '」</div><div style="display:flex;gap:8px">' + card(r, 'device') + card(r, 'backup') + '</div>'; });
+      div.forEach(function (r) {var __pi=__P.e(4262);try{ h += '<div style="margin:10px 0 4px;color:#c4b5fd;font-weight:bold">第 ' + r.slot + ' 格「' + esc(nm(r.dev)) + '」</div><div style="display:flex;gap:8px">' + card(r, 'device') + card(r, 'backup') + '</div>'; }finally{__P.x(__pi)}});
       if (pv.shared.length) {
-        var sb = function (side, label) { var on = shared === side; return '<button type="button" data-fsv="s|' + side + '" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">' + (on ? '◉ ' : '○ ') + label + '</button>'; };
+        var sb = function (side, label) {var __pi=__P.e(4263);try{ var on = shared === side; return '<button type="button" data-fsv="s|' + side + '" style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid ' + (on ? '#a78bfa' : '#334155') + ';background:' + (on ? 'rgba(76,29,149,.45)' : '#1e293b') + ';color:#e2e8f0;font-size:13px">' + (on ? '◉ ' : '○ ') + label + '</button>'; }finally{__P.x(__pi)}};
         h += '<div style="margin:12px 0 4px;color:#c4b5fd;font-weight:bold">' + esc(pv.shared.join('、')) + '</div><div style="color:#94a3b8;font-size:12px">兩台都有變動，選一邊：</div><div style="display:flex;gap:8px;margin-top:4px">' + sb('device', '這台的') + sb('backup', '備份的') + '</div>';
       }
       h += '<div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-fsv="back" style="flex:1;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#cbd5e1">返回</button><button type="button" data-fsv="go" style="flex:2;padding:10px;border-radius:10px;border:1px solid #a78bfa;background:linear-gradient(180deg,#7c3aed,#5b21b6);color:#fff;font-weight:bold">照這樣合併</button></div>';
       o.firstChild.innerHTML = h;
-    };
-    var o = modal('', function (a, o2, close) {
+    }finally{__P.x(__pi)}};
+    var o = modal('', function (a, o2, close) {var __pi=__P.e(4265);try{
       if (a === 'back') { close(); chooseMode(pack, pv, ''); return; }
       if (a === 'go') { close(); runApply(pack, { mode: 'merge', pick: pick, shared: shared }); return; }
       var t = a.split('|'); if (t[0] === 'p') pick[t[1]] = t[2]; else if (t[0] === 's') shared = t[1]; draw(o2);
-    });
+    }finally{__P.x(__pi)}});
     draw(o);
-  }
+  }finally{__P.x(__pi)}}
 
-  function runApply(pack, opt) {
+  function runApply(pack, opt) {var __pi=__P.e(4270);try{
     // Unified build: file and transfer-code restores share the same verified, reversible transaction.
     if (window.LineageBoot) {
       if (!window.LineageSaveGate) { note('存檔保護工具尚未載入，請重新開啟合併版。', true); return; }
       note('正在備份目前資料並還原…');
-      window.LineageSaveGate.restoreFull(pack, opt).then(function () {
+      window.LineageSaveGate.restoreFull(pack, opt).then(function () {var __pi=__P.e(4267);try{
         try { localStorage.setItem('afk_mkt_restore', String(Date.now())); } catch (e) {}   // 交易所：還原後 24 小時不能上架、購買（afk-trade）
         note('✅ 已還原，操作前資料已保留，重新載入中…');
         setTimeout(function () { location.reload(); }, 900);
-      }).catch(function (e) { note('❌ 還原未完成：' + String(e.message || '').replace(/。$/, '') + (e.causeCode ? '（' + ({ QuotaExceededError: '這台裝置的瀏覽器空間不夠', 22: '這台裝置的瀏覽器空間不夠', VERIFY: '寫入後讀回不一致', CONFLICT: '還原時資料被其他分頁改動' }[e.causeCode] || e.causeCode) + (e.failKey ? '；卡在 ' + e.failKey + '，' + Math.round((e.failSize || 0) / 1024) + 'K 字' : '') + (e.used ? '；目前已用 ' + Math.round(e.used / 1024) + 'K 字' : '') + '）' : '') + '。' + (VER ? '（程式版本 ' + VER.slice(0, 6) + '）' : '') + '可到「存檔與修復」查看操作前備份。', true); });
+      }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4268);try{ note('❌ 還原未完成：' + String(e.message || '').replace(/。$/, '') + (e.causeCode ? '（' + ({ QuotaExceededError: '這台裝置的瀏覽器空間不夠', 22: '這台裝置的瀏覽器空間不夠', VERIFY: '寫入後讀回不一致', CONFLICT: '還原時資料被其他分頁改動' }[e.causeCode] || e.causeCode) + (e.failKey ? '；卡在 ' + e.failKey + '，' + Math.round((e.failSize || 0) / 1024) + 'K 字' : '') + (e.used ? '；目前已用 ' + Math.round(e.used / 1024) + 'K 字' : '') + '）' : '') + '。' + (VER ? '（程式版本 ' + VER.slice(0, 6) + '）' : '') + '可到「存檔與修復」查看操作前備份。', true); }finally{__P.x(__pi)}});
       return;
     }
     note('還原中…請不要關掉頁面。');
@@ -276,25 +276,25 @@
     }
     try { localStorage.setItem('afk_mkt_restore', String(Date.now())); } catch (e) {}   // 交易所：還原後 24 小時不能上架、購買（afk-trade）
     note('✅ 已還原，重新載入中…');
-    setTimeout(function () { try { location.reload(); } catch (e) {} }, 900);
-  }
+    setTimeout(function () {var __pi=__P.e(4269);try{ try { location.reload(); } catch (e) {} }finally{__P.x(__pi)}}, 900);
+  }finally{__P.x(__pi)}}
 
-  function ask(message, onOk) {
+  function ask(message, onOk) {var __pi=__P.e(4271);try{
     if (window.AFK_UI && AFK_UI.confirm) {
       AFK_UI.confirm({ title: '⚠️ 還原完整資料備份', message: message, align: 'left', okText: '我了解，繼續', cancelText: '取消', danger: true, onOk: onOk });
     } else if (window.confirm(message)) { onOk(); }
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 面板 ───────────────────────────────────────────────────
   var _layer = null;
-  function note(html, bad) {
+  function note(html, bad) {var __pi=__P.e(4272);try{
     var el = document.getElementById('m-fsv-note');
     if (!el) return;
     el.className = bad ? 'fsv-note fsv-bad' : 'fsv-note';
     el.innerHTML = esc(html).replace(/\n/g, '<br>');
-  }
+  }finally{__P.x(__pi)}}
   // 文案只留玩家用得到的:容量、項目數、內部名詞對他們沒有任何幫助,寫了只會讓人不看。
-  function renderBody() {
+  function renderBody() {var __pi=__P.e(4273);try{
     // 玩家最常見的「存檔不見了」是清快取／換手機／瀏覽器自己回收資料——這句是叫他現在就去按匯出，不是純提醒
     return '<div class="fsv-warn">進度只存在這台裝置的瀏覽器裡，清除瀏覽器資料或換手機就會不見，記得定期匯出備份留一份。</div>'
       + '<div class="fsv-desc">把全部角色的進度存成一個檔案，換手機時一次搬完，也可以傳給作者查問題。</div>'
@@ -313,72 +313,72 @@
         + '<button id="m-fsv-use" class="fsv-b fsv-danger fsv-mini">搬過來</button></div>'
         + '</div>') : '')
       + '<div id="m-fsv-note" class="fsv-note"></div>';
-  }
+  }finally{__P.x(__pi)}}
 
   // 產生轉移碼:上傳整包 → 顯示八碼 + 複製鈕
   // fetch 直接拋 TypeError＝連線根本沒建立(不是伺服器回錯)。最常見的是 DNS 過濾/廣告封鎖把
   //   catbox 整個域名擋掉 —— 那時瀏覽器只給一句 "Failed to fetch",玩家不會聯想到是自己開的 DNS
   //   (2026-08-05 玩家實測 AdGuard DNS 會擋,關掉就通)。
-  function netErrMsg(e) {
+  function netErrMsg(e) {var __pi=__P.e(4274);try{
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return '沒有網路連線。';
     if (e instanceof TypeError) return '連不上轉移服務，你的 DNS 或廣告封鎖可能把它擋掉了。';
     return null;
-  }
+  }finally{__P.x(__pi)}}
 
-  function doGenerate() {
+  function doGenerate() {var __pi=__P.e(4278);try{
     var btn = document.getElementById('m-fsv-gen');
     if (btn) { btn.disabled = true; btn.textContent = '上傳中…'; }
     note('上傳中…請不要關掉頁面。');
-    uploadPack().then(function (code) {
+    uploadPack().then(function (code) {var __pi=__P.e(4275);try{
       var box = document.getElementById('m-fsv-codebox'), el = document.getElementById('m-fsv-code');
       if (el) el.textContent = code;
       if (box) box.classList.add('show');
       note('✅ 到另一台裝置輸入這組碼就搬過去了（24 小時內有效' + (/-/.test(code) ? '，最多用 3 次' : '') + '）。');
-    }).catch(function (e) {
+    }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4276);try{
       // 丟出來的 Error 自己就寫清楚是哪一步壞了(上傳失敗（500）/打包失敗：…)→ 直接用,不要再包一層
       note('❌ ' + (netErrMsg(e) || ((e && e.message || '產生轉移碼失敗') + '。'))
         + '\n可以改用上面的「匯出備份」存成檔案再自己傳過去。', true);
-    }).then(function () {
+    }finally{__P.x(__pi)}}).then(function () {var __pi=__P.e(4277);try{
       if (btn) { btn.disabled = false; btn.textContent = '🔑 產生轉移碼'; }
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 輸入轉移碼:抓回來 → 走與檔案還原完全相同的驗證與確認流程
-  function doUseCode() {
+  function doUseCode() {var __pi=__P.e(4281);try{
     var input = document.getElementById('m-fsv-in');
     var code = LineageTransfer.normalize(input && input.value);
     if (!LineageTransfer.valid(code)) { note('❌ 請輸入 8 碼轉移碼。', true); return; }
     var btn = document.getElementById('m-fsv-use');
     if (btn) btn.disabled = true;
     note('讀取中…');
-    LineageTransfer.get(code).then(function (text) {
+    LineageTransfer.get(code).then(function (text) {var __pi=__P.e(4279);try{
       var v = validate(text);
       if (!v.ok) { note('❌ ' + v.err, true); return; }
       v.pack=LineageTransfer.receive(v.pack,localStorage);
       note('');
       confirmAndApply(v);
-    }).catch(function (e) {
+    }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4280);try{
       // 🚨 只講「可能看錯」,不要自己拿相近字元重試——那可能抓到別人的存檔並覆蓋玩家進度
       note('❌ ' + (netErrMsg(e) || ((e && e.message || '讀取失敗') + '。'))
         + '\n可以改請對方用「匯出備份」存成檔案傳給你。', true);
-    }).then(function () { if (btn) btn.disabled = false; });
-  }
-  function openModal() {
+    }finally{__P.x(__pi)}}).then(function () { if (btn) btn.disabled = false; });
+  }finally{__P.x(__pi)}}
+  function openModal() {var __pi=__P.e(4285);try{
     if (!on()) return;
     buildModal();
     if (_layer) return;
     var m = document.getElementById('m-fsv-modal'); if (!m) return;
     document.getElementById('m-fsv-body').innerHTML = renderBody();
     var e1 = document.getElementById('m-fsv-exp');
-    if (e1) e1.addEventListener('click', function () {
+    if (e1) e1.addEventListener('click', function () {var __pi=__P.e(4282);try{
       doExport().then(function (b) { if (b) note('✅ 已匯出：' + b.fname); });
-    });
+    }finally{__P.x(__pi)}});
     var e2 = document.getElementById('m-fsv-imp');
     if (e2) e2.addEventListener('click', startRestore);
     var e3 = document.getElementById('m-fsv-gen');
     if (e3) e3.addEventListener('click', doGenerate);
     var e4 = document.getElementById('m-fsv-copy');
-    if (e4) e4.addEventListener('click', function () {
+    if (e4) e4.addEventListener('click', function () {var __pi=__P.e(4283);try{
       var t = (document.getElementById('m-fsv-code') || {}).textContent || '';
       if (!t) return;
       var done = function () { note('✅ 已複製轉移碼 ' + t + '。'); };
@@ -386,16 +386,16 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(t).then(done).catch(function () { selectCode(); });
       } else selectCode();
-    });
+    }finally{__P.x(__pi)}});
     var e5 = document.getElementById('m-fsv-use');
     if (e5) e5.addEventListener('click', doUseCode);
     var e6 = document.getElementById('m-fsv-in');
-    if (e6) e6.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') doUseCode(); });
+    if (e6) e6.addEventListener('keydown', function (ev) {var __pi=__P.e(4284);try{ if (ev.key === 'Enter') doUseCode(); }finally{__P.x(__pi)}});
     m.classList.add('open');
     _layer = window.AFK_UI ? AFK_UI.openLayer(hideModal) : null;
-  }
+  }finally{__P.x(__pi)}}
   // 複製 API 不能用時的保底:把八碼選起來,玩家長按/Ctrl+C 就能自己複製
-  function selectCode() {
+  function selectCode() {var __pi=__P.e(4286);try{
     var el = document.getElementById('m-fsv-code');
     if (!el) return;
     try {
@@ -403,11 +403,11 @@
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       note('請長按（或按 Ctrl+C）複製選取的六碼。');
     } catch (e) { note('請手動抄下上面的六碼。'); }
-  }
-  function hideModal() { var m = document.getElementById('m-fsv-modal'); if (m) m.classList.remove('open'); _layer = null; }
-  function closeModal() { if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }
+  }finally{__P.x(__pi)}}
+  function hideModal() {var __pi=__P.e(4287);try{ var m = document.getElementById('m-fsv-modal'); if (m) m.classList.remove('open'); _layer = null; }finally{__P.x(__pi)}}
+  function closeModal() {var __pi=__P.e(4288);try{ if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }finally{__P.x(__pi)}}
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(4290);try{
     injectCSS();
     if (document.getElementById('m-fsv-modal')) return;
     var modal = document.createElement('div');
@@ -417,11 +417,11 @@
       + '<div id="m-fsv-body"></div></div>';
     document.body.appendChild(modal);
     document.getElementById('m-fsv-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  }
+    modal.addEventListener('click', function (e) {var __pi=__P.e(4289);try{ if (e.target === modal) closeModal(); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // Tailwind 是預建置的(動態拼沒出現過的 class 會安靜失效)→ 一律用自己的具名 class
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(4291);try{
     if (document.getElementById('m-fsv-style')) return;
     var s = document.createElement('style'); s.id = 'm-fsv-style';
     s.textContent = [
@@ -454,13 +454,13 @@
       '.fsv-warn{margin:0 0 12px;padding:8px 10px;border:1px solid #78350f;background:rgba(120,53,15,.28);border-radius:8px;color:#fcd34d;font-size:12px;}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4292);try{
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '💾 完整資料備份與還原', onClick: openModal });
     try { console.log('[AFK-fullsave] hooks OK'); } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-slotinfo.js — 選角/載入畫面的「額外掛機資訊」掛載外掛(桌機 + 手機共用)
  *
  * 職責:在原作者 renderLoadSelect 渲染的選角卡片「底部疊一層」📍 目前掛在哪張地圖、
@@ -12,10 +12,10 @@
  *
  * 優雅降級:renderLoadSelect / __afk 不存在就安靜停用,不弄壞畫面。
  */
-(function () {
+(function () {var __pi=__P.e(3986);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('slotinfo')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
   // 把離線毫秒數格式化成「X 天 Y 小時 / X 小時 Y 分 / X 分鐘 / 剛剛」
-  function fmtIdle(ms) {
+  function fmtIdle(ms) {var __pi=__P.e(3976);try{
     if (ms < 0) ms = 0;
     var s = Math.floor(ms / 1000);
     if (s < 60) return '剛剛';
@@ -25,10 +25,10 @@
     if (h < 24) return rm ? (h + ' 小時 ' + rm + ' 分') : (h + ' 小時');
     var d = Math.floor(h / 24), rh = h % 24;
     return rh ? (d + ' 天 ' + rh + ' 小時') : (d + ' 天');
-  }
+  }finally{__P.x(__pi)}}
 
   // 唯一資料源:給一個存檔位編號,回「掛機地圖中文名」與「已掛機多久」文字(沒有就回空字串)
-  function read(slot) {
+  function read(slot) {var __pi=__P.e(3977);try{
     // 存檔解析一次:優先用原作的 _lzGet(解壓 LZ1) + _saveUnwrap(去簽章),才讀得到壓縮存檔的 ms/p。
     var save = null;
     try {
@@ -57,11 +57,11 @@
     var sherine = p ? (p.sherineMad ? (p.sherineDream ? 'dream' : 'mad') : (p.sherineWorld ? 'world' : '')) : '';   // 2026-10-28：席琳夢域鏡另外標（暗紫色）
 
     return { mapName: mapName, idleText: idleText, sherine: sherine };
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_SLOTINFO = { version: '1.0.0', read: read };
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) {var __pi=__P.e(3979);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(3978);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
   // --- 卡片式選角(openLoadSelect/renderLoadSelect)：卡片在 #load-slot-grid，每張是角色立繪。
   //   掛機資訊直接疊在「每張卡底部」，一頁 4 張一眼全看到(使用者要求，不用只顯示選中角色的共用資訊面板)。
@@ -73,16 +73,16 @@
   // 上游 v3.7.39 起自己在卡片底部畫「離線 / 10分 · 經 xx 金 xx · 地圖名」(.load-offline-detail)，
   // 佔掉整條底緣 → 席琳標籤要疊到它上方，否則會把地圖名那行壓掉。該區塊由上游每 2 秒重繪
   // (出現/消失/高度都會變)，所以定位每次現量，並靠 grid 的 MutationObserver 跟著重算。
-  function placeCaption(card, cap) {
+  function placeCaption(card, cap) {var __pi=__P.e(3980);try{
     var det = card.querySelector('.load-offline-detail');
     if (!det) { cap.style.cssText = CAP_BASE + CAP_ALONE; return; }
     var gap = card.getBoundingClientRect().height * UPSTREAM_DETAIL_BOTTOM_PCT;
     cap.style.cssText = CAP_BASE
       + 'left:4%;right:4%;bottom:' + Math.round(det.getBoundingClientRect().height + gap) + 'px;'
       + 'background:rgba(2,6,23,.9);';
-  }
+  }finally{__P.x(__pi)}}
 
-  function decorateCards() {
+  function decorateCards() {var __pi=__P.e(3981);try{
     var grid = document.getElementById('load-slot-grid');
     if (!grid) return;
     var cards = grid.querySelectorAll('.load-slot-card');
@@ -105,28 +105,28 @@
       placeCaption(card, cap);
     }
     watchGrid(grid);
-  }
+  }finally{__P.x(__pi)}}
 
   var _watched = null;
-  function watchGrid(grid) {
+  function watchGrid(grid) {var __pi=__P.e(3983);try{
     if (_watched === grid || typeof MutationObserver !== 'function') return;
     _watched = grid;
-    new MutationObserver(function () {
+    new MutationObserver(function () {var __pi=__P.e(3982);try{
       grid.querySelectorAll('.afk-card-slotinfo').forEach(function (cap) { placeCaption(cap.parentNode, cap); });
-    }).observe(grid, { childList: true, subtree: true });
-  }
-  function wrapRenderLoad() {
+    }finally{__P.x(__pi)}}).observe(grid, { childList: true, subtree: true });
+  }finally{__P.x(__pi)}}
+  function wrapRenderLoad() {var __pi=__P.e(3985);try{
     if (typeof window.renderLoadSelect !== 'function' || window.renderLoadSelect.__afkSlotInfo) return false;
     var orig = window.renderLoadSelect;
-    var wrapped = function () { orig.apply(this, arguments); try { decorateCards(); } catch (e) {} };
+    var wrapped = function () {var __pi=__P.e(3984);try{ orig.apply(this, arguments); try { decorateCards(); } catch (e) {} }finally{__P.x(__pi)}};
     wrapped.__afkSlotInfo = true;
     window.renderLoadSelect = wrapped;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   if (wrapRenderLoad()) {            // 卡片式選角:每張卡底部疊掛機資訊
     console.log('[AFK-slotinfo] hooks OK — 選角卡片附加掛機地點/已掛機時間。');
   } else {
     console.warn('[AFK-slotinfo] 找不到 renderLoadSelect,選角畫面掛機資訊停用。');
   }
-})();
+}finally{__P.x(__pi)}})();

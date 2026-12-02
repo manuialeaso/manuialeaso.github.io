@@ -1,4 +1,4 @@
-/*
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/*
  * afk-relic-defense.js — 91 件防具、28 件飾品的分階效果。
  * 只登錄規則；傷害、護盾、狀態與治癒由 afk-relic-runtime 統一結算。
  * 時間一律為秒。固定數值／倍率來自 2026-10-22 定稿；遺物治療按原來源共用冷卻。
@@ -6,7 +6,7 @@
  * 受擊事件 target/attacker 是敵方，傷害仍未扣生命時才派發 beforeHurt。
  */
 (function (global) {
-  'use strict';
+  'use strict';var __pi=__P.e(5150);try{
   var db = typeof DB !== 'undefined' ? DB : global.DB;
   var byId = Object.create(null), byKey = Object.create(null), byName = Object.create(null);
   var DATA = [
@@ -131,9 +131,9 @@
     {"id":250,"key":"relic_ghoul_bracelet","name":"食屍鬼的手環","lore":"食屍鬼腐朽的手環，戴上後肢體不再僵麻。","description":["免疫麻痺。","免疫麻痺；擊殺敵人時回復最大生命 5%（本件治療冷卻 5 秒）。","免疫麻痺；擊殺敵人時回復最大生命 10%（本件治療冷卻 5 秒）。","【腐肉儲糧】免疫麻痺；擊殺敵人時回復最大生命 10%；每擊殺 1 名敵人儲存 1 份腐肉（最多 3 份），受傷後生命低於 40% 且本件治療就緒時吃 1 份，回復最大生命 30%；兩種回復共用 5 秒冷卻。","【食屍盛宴】免疫麻痺；擊殺敵人時回復最大生命 10%；每擊殺 1 名敵人儲存 1 份腐肉，對首領每 5 次普通攻擊命中也取得 1 份（最多 9 份），受傷後生命低於 50% 且本件治療就緒時吃 1 份，回復最大生命 50%；兩種回復共用 5 秒冷卻。"]}
   ];
 
-  DATA.forEach(function (r) { byId[r.id] = r; byKey[r.key] = r; byName[r.name] = r; });
-  var tier = function (n, asc) { return asc != null ? (asc >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; };
-  var pick = function (s, a, b, c, d) { return [0, a, b, c == null ? b : c, d == null ? (c == null ? b : c) : d][s]; };
+  DATA.forEach(function (r) {var __pi=__P.e(5049);try{ byId[r.id] = r; byKey[r.key] = r; byName[r.name] = r; }finally{__P.x(__pi)}});
+  var tier = function (n, asc) {var __pi=__P.e(5050);try{ return asc != null ? (asc >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; }finally{__P.x(__pi)}};
+  var pick = function (s, a, b, c, d) {var __pi=__P.e(5051);try{ return [0, a, b, c == null ? b : c, d == null ? (c == null ? b : c) : d][s]; }finally{__P.x(__pi)}};
   var configs = {
     132: { add: { meleeHit:[10,20], meleeDmg:[10,30] } },
     133: {}, 134: { set: { mrPerWis:[1.5,2] } }, 135: {},
@@ -182,17 +182,17 @@
     246:{set:{dex:[5,10],int:[5,10],mpR:[15,30]}},247:{clear:['lowHpPotionX2']},
     248:{set:{con:[5,10],int:[5,10],mmp:[150,300]},clear:['lowMpRegenBonus']},249:{},250:{}
   };
-  function val(a, s) { return a[Math.min(s - 1, a.length - 1)]; }
-  function hpSpeedBonus(actor,api) {
+  function val(a, s) {var __pi=__P.e(5052);try{ return a[Math.min(s - 1, a.length - 1)]; }finally{__P.x(__pi)}}
+  function hpSpeedBonus(actor,api) {var __pi=__P.e(5053);try{
     return Math.max(0,Math.min(99,Math.floor((1-api.hp(actor)/Math.max(1,api.mhp(actor)))*100)));
-  }
+  }finally{__P.x(__pi)}}
   // Only changes that alter a derived numeric stat enter this key. Duration
   // countdowns and combat counters with no stat effect never force a rebuild.
-  function dynamicStatsKey(actor,api) {
+  function dynamicStatsKey(actor,api) {var __pi=__P.e(5056);try{
     if(!actor||!api)return '';
     var runtime=global.AFK_RELIC_RUNTIME,list=api.sources?api.sources(actor):runtime&&runtime.sources?runtime.sources(actor):[];
     var now=api.now?Number(api.now())||0:0,key=[];
-    list.forEach(function(source){
+    list.forEach(function(source){var __pi=__P.e(5055);try{
       var id=Number(source.catalogId),s=source.stage!=null?source.stage:tier(source.n||0,source.asc);
       if([142,157,164,221,233,235,248].indexOf(id)<0||!s)return;
       var st=api.state(actor,source.sourceId||source.key||byId[id].key),value;
@@ -201,22 +201,22 @@
       case 157: if(s>=2){var move=api.state(actor,'_movement'),still=move.moving?0:Math.max(0,now-(Number(move.last)||0));value=still>=(s===4?2:3)?1:0;}break;
       case 164: if(s>=3)value=['meleeForm','rangedForm','magicForm'].map(function(k){return st[k]&&st[k].until>now?1:0;}).join(',');break;
       case 221: if(s>=3)value=Number(st.devour)||0;break;
-      case 233: if(s>=3)value=api.pets(actor).reduce(function(best,p){return p&&!p.dead&&!p._downed&&api.hp(p)>0?Math.max(best,Number(p.lv||p.level)||1):best;},0);break;
+      case 233: if(s>=3)value=api.pets(actor).reduce(function(best,p){var __pi=__P.e(5054);try{return p&&!p.dead&&!p._downed&&api.hp(p)>0?Math.max(best,Number(p.lv||p.level)||1):best;}finally{__P.x(__pi)}},0);break;
       case 235: if(s>=3)value=Number(st.plunder)||0;break;
       case 248: if(s<4)value=(Number(actor.mp)||0)/Math.max(1,Number(actor.mmp)||0)<pick(s,.25,.35,.5,1)?1:0;break;
       }
       if(value!==undefined)key.push(id+':'+s+':'+value);
-    });
+    }finally{__P.x(__pi)}});
     return key.join('|');
-  }
-  function configure(d, b, n, asc) {
+  }finally{__P.x(__pi)}}
+  function configure(d, b, n, asc) {var __pi=__P.e(5058);try{
     var r = byKey[d.relicBase] || byKey[b.relicBase] || byName[b.n];
     if (!r) return false;
     var s = tier(n, asc), cfg = configs[r.id];
     d.relicCatalogId = r.id; d.relicStage = s;
     if (s) {
       Object.keys(cfg.set || {}).forEach(function (k) { d[k] = val(cfg.set[k], s); });
-      Object.keys(cfg.add || {}).forEach(function (k) { d[k] = (Number(b[k]) || 0) + val(cfg.add[k], s); });
+      Object.keys(cfg.add || {}).forEach(function (k) {var __pi=__P.e(5057);try{ d[k] = (Number(b[k]) || 0) + val(cfg.add[k], s); }finally{__P.x(__pi)}});
       (cfg.clear || []).forEach(function (k) { delete d[k]; });
       if ([193,197,198,201].indexOf(r.id) >= 0) d.eleWpnMult = {ele:({193:'earth',197:'water',198:'fire',201:'wind'})[r.id],mult:pick(s,1.2,1.3,1.5,1.8)};
       if (r.id === 160 && s >= 3) d.immFreeze = true;
@@ -234,12 +234,12 @@
     if((r.id===157&&s>=2)||(r.id===162&&s>=3)||(r.id===179&&s>=3)||(r.id===207&&s===2||r.id===207&&s===3)) d.relicEffectsText+=' 遇敵後視為站定；清空敵人後開始接敵行進時，站定計時歸零。';
     d.d = '【遺物】' + r.lore + ' ' + d.relicEffectsText;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
   var HANDLED_EVENTS=Object.create(null);
   'battleStart move onStats beforeAttack miss afterHit beforeHurt afterHurt beforeDeath beforeStatus onStatusAttempt onStatusApplied onStatusEnd onKill tick beforeCast onCast beforeHeal onHeal onPotion beforeDot afterDot shieldBreak onMarkConsume onCompanionStats beforePetSkillCost petHit petHurt petRevive summonLimit petSlots trackingChance trackingHit threat knockback regen beforeAllyHurt'.split(' ').forEach(function(event){HANDLED_EVENTS[event]=true;});
   var NARROW_EVENTS={onCompanionStats:{152:1,189:1,241:1,245:1},beforeAllyHurt:{155:1,186:1},threat:{153:1,154:1,184:1},beforeDot:{139:1},afterDot:{143:1}};
-  function dispatch(event, c, api) {
+  function dispatch(event, c, api) {var __pi=__P.e(5129);try{
     // The runtime still delivers every callback. Events without a handler need
     // no per-source closures or native stat queries.
     if(!HANDLED_EVENTS[event])return;
@@ -267,56 +267,56 @@
     var t = c.target, enemy = c.attacker || t, a5 = s === 4, asc = s >= 3;
     var hp = function (x) { return api.hp(x); }, mhp = function (x) { return api.mhp(x); };
     var pct = function (x) { return hp(x) / Math.max(1,mhp(x)); };
-    var living = function (x) { return x && hp(x) > 0 && !x.dead && !x._downed && !x._dead; };
+    var living = function (x) {var __pi=__P.e(5059);try{ return x && hp(x) > 0 && !x.dead && !x._downed && !x._dead; }finally{__P.x(__pi)}};
     var team = function () { return api.team().filter(living); };
-    var others = function () { return team().filter(function(x){return x !== p;}); };
+    var others = function () {var __pi=__P.e(5060);try{ return team().filter(function(x){return x !== p;}); }finally{__P.x(__pi)}};
     var pets = function () { return api.pets(p).filter(living); };
-    var summons = function () { return api.summons(p).filter(living); };
-    var friends = function () { return team().concat(pets(),summons()).filter(function(x,i,a){return a.indexOf(x)===i;}); };
-    var foes = function () { return api.targets().filter(living); };
+    var summons = function () {var __pi=__P.e(5061);try{ return api.summons(p).filter(living); }finally{__P.x(__pi)}};
+    var friends = function () {var __pi=__P.e(5062);try{ return team().concat(pets(),summons()).filter(function(x,i,a){return a.indexOf(x)===i;}); }finally{__P.x(__pi)}};
+    var foes = function () {var __pi=__P.e(5063);try{ return api.targets().filter(living); }finally{__P.x(__pi)}};
     var kind = c.kind || c.damageType || (c.skillId ? 'magic' : c.ranged ? 'ranged' : 'melee');
     var hurtReaction = event === 'beforeHurt' || event === 'afterHurt' || event === 'beforeAllyHurt' || event === 'petHurt';
-    var friendlyTarget = function(x) { return x===p || api.team().indexOf(x)>=0 || api.pets().indexOf(x)>=0 || api.summons().indexOf(x)>=0; };
+    var friendlyTarget = function(x) {var __pi=__P.e(5064);try{ return x===p || api.team().indexOf(x)>=0 || api.pets().indexOf(x)>=0 || api.summons().indexOf(x)>=0; }finally{__P.x(__pi)}};
     var canRetaliate = !hurtReaction || !!enemy && !friendlyTarget(enemy) && !c.noProc && !c.redirected && c.origin!=='self' && c.origin!=='redirect';
     // Protection and recovery still run on self costs and transferred damage.
     // Only offensive reactions require a hostile attacker and hostile target.
-    var canHarm = function(x,opts) { return !!x && (!hurtReaction || canRetaliate && (!friendlyTarget(x) || x===p && opts && opts.origin==='self')); };
+    var canHarm = function(x,opts) {var __pi=__P.e(5065);try{ return !!x && (!hurtReaction || canRetaliate && (!friendlyTarget(x) || x===p && opts && opts.origin==='self')); }finally{__P.x(__pi)}};
     var main = c.main !== false && c.origin !== 'proc' && c.origin !== 'counter' && c.origin !== 'iai';
     var direct = c.direct !== false && kind !== 'dot';
     var physical = kind === 'melee' || kind === 'ranged' || kind === 'physical';
     var D = Math.max(0, Number(c.snapshot == null ? c.damage : c.snapshot) || 0);
     var lost = Math.max(0, Number(c.actualDamage) || 0);
-    var rand = function (chance) { return chance >= 1 || (api.random ? api.random() : Math.random()) < chance; };
+    var rand = function (chance) {var __pi=__P.e(5066);try{ return chance >= 1 || (api.random ? api.random() : Math.random()) < chance; }finally{__P.x(__pi)}};
     var cd = function (key,sec) { return api.cooldown(p,src,key,sec); };
-    var count = function (key,n) { st[key]=(st[key]||0)+1;if(st[key]>=n){st[key]=0;return true;}return false; };
-    var mul = function (m) { c.damage = Math.max(0,Number(c.damage)||0)*m; };
-    var add = function (n) { c.damage = Math.max(0,Number(c.damage)||0)+n; };
-    var stat = function (key,n) { var d=c.stats||(p.d||{});d[key]=(Number(d[key])||0)+n; };
+    var count = function (key,n) {var __pi=__P.e(5067);try{ st[key]=(st[key]||0)+1;if(st[key]>=n){st[key]=0;return true;}return false; }finally{__P.x(__pi)}};
+    var mul = function (m) {var __pi=__P.e(5068);try{ c.damage = Math.max(0,Number(c.damage)||0)*m; }finally{__P.x(__pi)}};
+    var add = function (n) {var __pi=__P.e(5069);try{ c.damage = Math.max(0,Number(c.damage)||0)+n; }finally{__P.x(__pi)}};
+    var stat = function (key,n) {var __pi=__P.e(5070);try{ var d=c.stats||(p.d||{});d[key]=(Number(d[key])||0)+n; }finally{__P.x(__pi)}};
     var timed = function (key,sec,v) { st[key]={until:now+sec,value:v}; };
-    var active = function (key) { return st[key] && st[key].until > now ? st[key].value : 0; };
-    var hit = function (x,n,ele,opts) { if(!canHarm(x,opts))return 0;return api.damage(x,Math.max(0,n),Object.assign({actor:p,source:src,kind:ele&&ele!=='none'?'magic':'physical',element:ele||'none',origin:'relic',main:false},opts||{})); };
-    var snapshot = function (x,n,ele) { return hit(x,n,ele,{snapshot:true,consumeMarks:false,applyMarks:false}); };
-    var trueHit = function (x,n) { return hit(x,n,'none',{kind:'true',trueDamage:true,consumeMarks:false,applyMarks:false}); };
-    var dot = function (x,kind,n,layers,duration,opts) { if(!canHarm(x,opts))return false;return api.dot(x,kind,Object.assign({damage:n,layers:layers,duration:duration,cap:50,source:src,owner:p,ascended:asc},opts||{})); };
-    var shield = function (x,n,dur,cap,opts) { return api.shield(x,n,Object.assign({source:src,owner:p,cap:cap==null?n:cap,duration:dur},opts||{})); };
-    var heal = function (x,n,opts) { return api.heal(x,n,Object.assign({source:src,owner:p,cd:10,prepaid:true},opts||{})); };
-    var healReady = function (sec) { return cd('heal',Math.max(10,sec||10)); };
-    var healSelf = function (n,sec,opts) { if(healReady(sec)) return heal(p,n,opts);return 0; };
-    var healGroup = function (list,fn,sec,opts) { if(!healReady(sec))return false;list.forEach(function(x){heal(x,fn(x),opts);});return true; };
+    var active = function (key) {var __pi=__P.e(5071);try{ return st[key] && st[key].until > now ? st[key].value : 0; }finally{__P.x(__pi)}};
+    var hit = function (x,n,ele,opts) {var __pi=__P.e(5072);try{ if(!canHarm(x,opts))return 0;return api.damage(x,Math.max(0,n),Object.assign({actor:p,source:src,kind:ele&&ele!=='none'?'magic':'physical',element:ele||'none',origin:'relic',main:false},opts||{})); }finally{__P.x(__pi)}};
+    var snapshot = function (x,n,ele) {var __pi=__P.e(5073);try{ return hit(x,n,ele,{snapshot:true,consumeMarks:false,applyMarks:false}); }finally{__P.x(__pi)}};
+    var trueHit = function (x,n) {var __pi=__P.e(5074);try{ return hit(x,n,'none',{kind:'true',trueDamage:true,consumeMarks:false,applyMarks:false}); }finally{__P.x(__pi)}};
+    var dot = function (x,kind,n,layers,duration,opts) {var __pi=__P.e(5075);try{ if(!canHarm(x,opts))return false;return api.dot(x,kind,Object.assign({damage:n,layers:layers,duration:duration,cap:50,source:src,owner:p,ascended:asc},opts||{})); }finally{__P.x(__pi)}};
+    var shield = function (x,n,dur,cap,opts) {var __pi=__P.e(5076);try{ return api.shield(x,n,Object.assign({source:src,owner:p,cap:cap==null?n:cap,duration:dur},opts||{})); }finally{__P.x(__pi)}};
+    var heal = function (x,n,opts) {var __pi=__P.e(5077);try{ return api.heal(x,n,Object.assign({source:src,owner:p,cd:10,prepaid:true},opts||{})); }finally{__P.x(__pi)}};
+    var healReady = function (sec) {var __pi=__P.e(5078);try{ return cd('heal',Math.max(10,sec||10)); }finally{__P.x(__pi)}};
+    var healSelf = function (n,sec,opts) {var __pi=__P.e(5079);try{ if(healReady(sec)) return heal(p,n,opts);return 0; }finally{__P.x(__pi)}};
+    var healGroup = function (list,fn,sec,opts) {var __pi=__P.e(5080);try{ if(!healReady(sec))return false;list.forEach(function(x){heal(x,fn(x),opts);});return true; }finally{__P.x(__pi)}};
     var mp = function (x,n) { return api.mp(x,n); };
     var cleanse = function (x,k) { return api.removeStatus(x,k); };
     var has = function (x,k) { return api.hasStatus(x,k); };
-    var status = function (x,k,sec,power) { if(!canHarm(x))return false;return api.status(x,k,sec,power); };
-    var immune = function(x,k,sec){return api.buff(x,src+':immune:'+k,{immune:k,source:src},sec);};
-    var cast = function (x,sk,m,n) { if(!canHarm(x))return 0;return api.cast(x,sk,{source:src,owner:p,mult:m||1,count:n||1,origin:'relic'}); };
+    var status = function (x,k,sec,power) {var __pi=__P.e(5081);try{ if(!canHarm(x))return false;return api.status(x,k,sec,power); }finally{__P.x(__pi)}};
+    var immune = function(x,k,sec){var __pi=__P.e(5082);try{return api.buff(x,src+':immune:'+k,{immune:k,source:src},sec);}finally{__P.x(__pi)}};
+    var cast = function (x,sk,m,n) {var __pi=__P.e(5083);try{ if(!canHarm(x))return 0;return api.cast(x,sk,{source:src,owner:p,mult:m||1,count:n||1,origin:'relic'}); }finally{__P.x(__pi)}};
     var autoCast = function(x,m,n){return cast(x,'auto',m,n);};
-    var marked = function(x,key){var v=x&&x._relicDefenseMarks&&x._relicDefenseMarks[src+':'+key];return v&&v.until>now?v:null;};
-    var mark = function(x,key,value,sec){if(!x)return null;var q=x._relicDefenseMarks;if(!q){q={};Object.defineProperty(x,'_relicDefenseMarks',{value:q,writable:true,configurable:true,enumerable:false});}   /* 不可列舉：裡面存 owner（整個角色），不能進存檔 */return q[src+':'+key]={owner:p,value:value,until:now+sec,source:src,key:key,catalogId:id,stage:s};};
-    var lowest = function(list){return list.filter(living).sort(function(a,b){return pct(a)-pct(b);})[0];};
-    var maxPet = function(){return pets().sort(function(a,b){return (b.lv||b.level||1)-(a.lv||a.level||1);})[0];};
-    var isBoss = function(x){return !!(x&&(x.boss||x.isBoss||x._boss));};
-    var undead = function(x){return !!(x&&(x.undead||/不死|骷髏|殭屍|亡靈/.test(x.race||'')));};
-    var eleWeak = function(x,e){return api.weakTo?api.weakTo(x,e):!!(x&&({water:'fire',wind:'water',earth:'wind',fire:'earth'})[e]===x.e);};
+    var marked = function(x,key){var __pi=__P.e(5084);try{var v=x&&x._relicDefenseMarks&&x._relicDefenseMarks[src+':'+key];return v&&v.until>now?v:null;}finally{__P.x(__pi)}};
+    var mark = function(x,key,value,sec){var __pi=__P.e(5085);try{if(!x)return null;var q=x._relicDefenseMarks;if(!q){q={};Object.defineProperty(x,'_relicDefenseMarks',{value:q,writable:true,configurable:true,enumerable:false});}   /* 不可列舉：裡面存 owner（整個角色），不能進存檔 */return q[src+':'+key]={owner:p,value:value,until:now+sec,source:src,key:key,catalogId:id,stage:s};}finally{__P.x(__pi)}};
+    var lowest = function(list){var __pi=__P.e(5086);try{return list.filter(living).sort(function(a,b){return pct(a)-pct(b);})[0];}finally{__P.x(__pi)}};
+    var maxPet = function(){var __pi=__P.e(5088);try{return pets().sort(function(a,b){var __pi=__P.e(5087);try{return (b.lv||b.level||1)-(a.lv||a.level||1);}finally{__P.x(__pi)}})[0];}finally{__P.x(__pi)}};
+    var isBoss = function(x){var __pi=__P.e(5089);try{return !!(x&&(x.boss||x.isBoss||x._boss));}finally{__P.x(__pi)}};
+    var undead = function(x){var __pi=__P.e(5090);try{return !!(x&&(x.undead||/不死|骷髏|殭屍|亡靈/.test(x.race||'')));}finally{__P.x(__pi)}};
+    var eleWeak = function(x,e){var __pi=__P.e(5091);try{return api.weakTo?api.weakTo(x,e):!!(x&&({water:'fire',wind:'water',earth:'wind',fire:'earth'})[e]===x.e);}finally{__P.x(__pi)}};
     var normal = main && c.origin!=='relic' && c.origin!=='reflection' && c.origin!=='self' && !c.skillId;
     // Only the swordguard reads weapon tags. In a GM packet this function is
     // called for every relic and event; querying them for the other 118 sources
@@ -329,9 +329,9 @@
     var moving = !!c.moving;
     var lowBack = id===172&&(event==='beforeAttack'||event==='afterHit')&&(hp(p)<1000 || pct(p)<=0.25 || active('duelInvuln'));
     var sourceState = function(x){return api.state(x,src);};
-    var cleanseSome = function(x,n){var keys=['poison','bleed','burn','slow','blind','silence','paralyze','stone','freeze','stun','fear','root'];for(var z=0;z<keys.length&&n>0;z++){if(has(x,keys[z])){cleanse(x,keys[z]);n--;}}};
-    var healSpell = function(x,sk,m,opts){var amount=api.healSpellAmount?api.healSpellAmount(x,sk,p):0;if(!amount&&db&&db.skills&&typeof global.rollHealingSpell==='function')amount=global.rollHealingSpell(db.skills[sk],p.d,p,x);return heal(x,amount*m,opts);};
-    var hot = function(list,fn,ticks,sec,opts){var i=0;for(i=1;i<=ticks;i++)(function(k){api.delay(k*sec,function(){list.filter(living).forEach(function(x){if(!opts||!opts.requireStill||!st.movedSinceHot)heal(x,fn(x),opts);});});})(i);};
+    var cleanseSome = function(x,n){var __pi=__P.e(5092);try{var keys=['poison','bleed','burn','slow','blind','silence','paralyze','stone','freeze','stun','fear','root'];for(var z=0;z<keys.length&&n>0;z++){if(has(x,keys[z])){cleanse(x,keys[z]);n--;}}}finally{__P.x(__pi)}};
+    var healSpell = function(x,sk,m,opts){var __pi=__P.e(5093);try{var amount=api.healSpellAmount?api.healSpellAmount(x,sk,p):0;if(!amount&&db&&db.skills&&typeof global.rollHealingSpell==='function')amount=global.rollHealingSpell(db.skills[sk],p.d,p,x);return heal(x,amount*m,opts);}finally{__P.x(__pi)}};
+    var hot = function(list,fn,ticks,sec,opts){var __pi=__P.e(5097);try{var i=0;for(i=1;i<=ticks;i++)(function(k){var __pi=__P.e(5096);try{api.delay(k*sec,function(){var __pi=__P.e(5095);try{list.filter(living).forEach(function(x){var __pi=__P.e(5094);try{if(!opts||!opts.requireStill||!st.movedSinceHot)heal(x,fn(x),opts);}finally{__P.x(__pi)}});}finally{__P.x(__pi)}});}finally{__P.x(__pi)}})(i);}finally{__P.x(__pi)}};
 
     if (event === 'battleStart') {
       // Only per-battle resources reset. Shared healing clocks live in the runtime, outside this state.
@@ -428,7 +428,7 @@
       case 154: if(asc&&normal&&now-(st.lastHurt||st.started||0)>=(a5?5:10)){hit(t,D*(a5?4:2));st.lastHurt=now;if(a5&&api.threat)api.threat(p,.5);}break;
       case 156: if(asc&&c.executed&&c.fullHpExecution){mp(p,(p.mmp||0)*.1);healSelf(mhp(p)*.1);}break;
       case 164: if(asc){if(normal&&kind==='melee')timed('meleeForm',10,1);if(normal&&kind==='ranged')timed('rangedForm',10,1);if(c.paid&&kind==='magic')timed('magicForm',10,1);}break;
-      case 167: if(asc&&c.skillId==='sk_fireball_burst'&&c.paid){var snapD=D,mainTarget=t;api.delay(2,function(){if(living(mainTarget))snapshot(mainTarget,snapD*(a5?1.5:1),'fire');});if(a5)api.delay(4,function(){foes().forEach(function(x){snapshot(x,snapD*1.5,'fire');});});}break;
+      case 167: if(asc&&c.skillId==='sk_fireball_burst'&&c.paid){var snapD=D,mainTarget=t;api.delay(2,function(){var __pi=__P.e(5098);try{if(living(mainTarget))snapshot(mainTarget,snapD*(a5?1.5:1),'fire');}finally{__P.x(__pi)}});if(a5)api.delay(4,function(){var __pi=__P.e(5099);try{foes().forEach(function(x){snapshot(x,snapD*1.5,'fire');});}finally{__P.x(__pi)}});}break;
       case 169: if(a5&&normal&&kind==='melee'&&(st.rage||0)>=10&&count('rageHits',3))hit(t,D*2);break;
       case 170: if(normal&&kind==='ranged'){if(st.sameTarget!==t){st.sameTarget=t;st.combo=0;}if(c._relicCalibrated){st.combo=0;if(a5)mp(p,(p.mmp||0)*.05);}else st.combo=(st.combo||0)+1;}break;
       case 172: if(a5&&normal&&kind==='melee'&&lowBack)healSelf(lost*.5);break;
@@ -446,16 +446,16 @@
       case 200: if(asc&&normal&&kind==='melee')for(var j=0;j<3;j++)snapshot(t,D*.5,c.element);break;
       case 201: if(asc&&normal&&(window.__afkElIs?window.__afkElIs(c,'wind'):c.element==='wind')){var other=foes().filter(function(x){return x!==t;});for(var j=0;j<(a5?4:2);j++)snapshot(other.length?other[j%other.length]:t,D*(a5?.75:.5),'wind');}break;
       case 202: if(asc&&normal&&st.shedDamage){hit(t,st.shedDamage*(a5?1.5:1));if(a5)healSelf(st.shedDamage*.25);st.shedDamage=0;}break;
-      case 204: if(asc&&normal&&count('goatHits',a5?3:5))foes().forEach(function(x){var ok=status(x,'stun',a5?1.5:1);hit(x,(a5?2500:1000)*(a5&&!ok?2:1),'earth');});break;
+      case 204: if(asc&&normal&&count('goatHits',a5?3:5))foes().forEach(function(x){var __pi=__P.e(5100);try{var ok=status(x,'stun',a5?1.5:1);hit(x,(a5?2500:1000)*(a5&&!ok?2:1),'earth');}finally{__P.x(__pi)}});break;
       case 205: if(s>=2&&normal&&st.evadeStrike){snapshot(t,D*pick(s,0,.5,1,2),c.element);st.evadeStrike=false;if(a5)healSelf(mhp(p)*.05);}break;
-      case 206: if(normal){if(rand(s>=2?.25:.1))status(t,'slow',s>=2?6:4,s>=2?.5:.3);if(asc){dot(t,'poison',D*(a5?.6:.3),a5?5:3,10);if(cd('web',5))foes().forEach(function(x){if(a5){if(!status(x,'root',3)&&isBoss(x))mark(x,'webVulnerable',1.3,8);api.delay(3,function(){if(living(x))status(x,'slow',5,.5);});}else status(x,'slow',5,.5);});}}break;
+      case 206: if(normal){if(rand(s>=2?.25:.1))status(t,'slow',s>=2?6:4,s>=2?.5:.3);if(asc){dot(t,'poison',D*(a5?.6:.3),a5?5:3,10);if(cd('web',5))foes().forEach(function(x){var __pi=__P.e(5101);try{if(a5){if(!status(x,'root',3)&&isBoss(x))mark(x,'webVulnerable',1.3,8);api.delay(3,function(){if(living(x))status(x,'slow',5,.5);});}else status(x,'slow',5,.5);}finally{__P.x(__pi)}});}}break;
       case 208: if(normal&&(c.targetHidden||t&&t.hidden||asc))status(t,'revealed',pick(s,2,5,5,10));break;
       case 209: if(asc&&normal&&kind==='ranged'){mark(t,'scope',a5?1.6:1.3,8);var ts=sourceState(t);ts.scopeHits=(ts.scopeHits||0)+1;if(a5&&ts.scopeHits>=5){ts.scopeHits=0;hit(t,D*3);}}break;
       case 211: if(normal&&kind==='melee')healSelf(lost*((asc&&(a5||st.moon))?(a5?.3:.2):s>=2?.1:.05));break;
       case 215: if(normal){if(rand(pick(s,.05,.15,.15,.3)))cast(t,'sk_mummy_curse');if(asc){var ts=sourceState(t);ts.stoneHits=(ts.stoneHits||0)+1;if(ts.stoneHits>=(a5?3:5)){ts.stoneHits=0;if(!status(t,'stone',a5?4:3))hit(t,D*(a5?4:2),'earth');}}}break;
       case 217: if(asc&&normal)mark(t,'petCommand',a5?2.5:1.5,a5?15:8);break;
       case 221: if(a5&&normal&&isBoss(t)&&count('bossDevour',10))st.devour=Math.min(20,(st.devour||0)+1);break;
-      case 224: if(asc&&c.skillId==='sk_frost_spike'&&c.paid){if(a5){snapshot(t,D,'water');snapshot(t,D,'water');if(c.consumedMarks&&c.consumedMarks.some(function(k){return ['scorch','hot','heat','灼熱'].indexOf(k)>=0;})&&cd('relay',10))api.mark(t,'wet',10);}else if(count('frostPaid',3))snapshot(t,D,'water');}break;
+      case 224: if(asc&&c.skillId==='sk_frost_spike'&&c.paid){if(a5){snapshot(t,D,'water');snapshot(t,D,'water');if(c.consumedMarks&&c.consumedMarks.some(function(k){var __pi=__P.e(5102);try{return ['scorch','hot','heat','灼熱'].indexOf(k)>=0;}finally{__P.x(__pi)}})&&cd('relay',10))api.mark(t,'wet',10);}else if(count('frostPaid',3))snapshot(t,D,'water');}break;
       case 226: if(a5&&normal)mark(t,'fleet',1.5,8);break;
       case 228: if(asc&&normal&&kind==='melee'){var fee=Math.max(1,Math.ceil((p.mmp||0)*.01));if((p.mp||0)>=fee){mp(p,-fee);trueHit(t,D*(a5?3:1.5));}else if(a5){var hfee=Math.max(1,Math.ceil(mhp(p)*.01));if(hp(p)>hfee){if(api.payHp)api.payHp(p,hfee);else if(p.curHp!=null)p.curHp-=hfee;else p.hp-=hfee;trueHit(t,D*3);}}}break;
       case 231: if(a5&&c.trackedTarget&&normal)sourceState(t).trackedFirst=true;break;
@@ -517,9 +517,9 @@
       if(c._defenseBlocked&&c._defenseBlocked[id]) {
         switch(id){
         case 175: healSelf(pick(s,100,250,250,500));if(asc)st.orders=Math.min(a5?2:3,(st.orders||0)+1);break;
-        case 177: if(asc){hit(enemy,a5?1500:500,'fire');st.soup=(st.soup||0)+1;if(st.soup>=(a5?2:3)&&healReady()){st.soup=0;team().forEach(function(x){heal(x,(a5?1000:500)+(x===p?150:0));if(a5)cleanse(x,'burn');});}}else if(s>=2)healSelf(150);break;
+        case 177: if(asc){hit(enemy,a5?1500:500,'fire');st.soup=(st.soup||0)+1;if(st.soup>=(a5?2:3)&&healReady()){st.soup=0;team().forEach(function(x){var __pi=__P.e(5103);try{heal(x,(a5?1000:500)+(x===p?150:0));if(a5)cleanse(x,'burn');}finally{__P.x(__pi)}});}}else if(s>=2)healSelf(150);break;
         case 179: if(healReady()){st.movedSinceHot=false;hot([p],function(){return s>=2?100:50;},3,1);}break;
-        case 185: if(asc)foes().forEach(function(x){hit(x,a5?1500:500,'water');status(x,'slow',3,.5);});break;
+        case 185: if(asc)foes().forEach(function(x){var __pi=__P.e(5104);try{hit(x,a5?1500:500,'water');status(x,'slow',3,.5);}finally{__P.x(__pi)}});break;
         }
       }
       switch(id) {
@@ -527,7 +527,7 @@
       case 144: if(normal&&physical&&!c.evaded&&rand(asc?1:s>=2?.4:.2)){mark(enemy,'acid',a5?.4:s>=2?.2:.1,a5?86400:10);if(asc){var ar=marked(enemy,'acidArmor');mark(enemy,'acidArmor',Math.min(10,(ar?ar.value:0)+1),a5?86400:10);}}break;
       case 148: if(asc&&direct&&(window.__afkElIs?window.__afkElIs(c,'water'):c.element==='water')&&!c.evaded&&cd('snowCounter',a5?3:5)){hit(enemy,a5?1500:500,'water');if(!status(enemy,'freeze',a5?2:1)&&a5)hit(enemy,1500,'water');}break;
       case 151: if(direct&&!c.evaded){var rr=sourceState(enemy),typ=kind+':'+(c.element||'none');rr.firstHurt=true;if(c._riddleReset){rr.riddleCount=0;}else rr.riddleCount=rr.riddleType===typ?(rr.riddleCount||0)+1:1;rr.riddleType=typ;}break;
-      case 153: if(asc&&direct&&lost>0)others().forEach(function(x){shield(x,lost*(a5?.6:.3),10,mhp(p)*(a5?1:.5),{additive:true});});break;
+      case 153: if(asc&&direct&&lost>0)others().forEach(function(x){var __pi=__P.e(5105);try{shield(x,lost*(a5?.6:.3),10,mhp(p)*(a5?1:.5),{additive:true});}finally{__P.x(__pi)}});break;
       case 155: if(direct&&!c.evaded&&enemy){st.races=st.races||{};st.raceOrder=st.raceOrder||[];var race=enemy.race||'unknown';st.races[race]=now+(a5?86400:s>=2?20:10);st.raceOrder=st.raceOrder.filter(function(x){return x!==race;});st.raceOrder.push(race);while(st.raceOrder.length>(a5?1000:asc?2:1))delete st.races[st.raceOrder.shift()];}break;
       case 159: if(a5&&direct&&!c.evaded&&count('skyAttacks',5))cast(enemy,'sk_tornado');break;
       case 161: if(asc&&direct&&lost>0&&(physical||kind==='magic'&&(!c.element||c.element==='none')))shield(p,lost*(a5?1:.5),10,mhp(p)*(a5?1:.5),{additive:true});break;
@@ -535,19 +535,19 @@
       case 165: if(asc&&normal&&physical&&lost>0&&rand(a5?1:.5))hit(enemy,lost*(a5?3:2));break;
       case 166: if(a5&&direct&&!c.evaded&&count('fireAttacks',3))cast(enemy,'sk_fire_storm');break;
       case 169: if(asc&&direct&&lost>0){st.rage=Math.min(10,(st.rageUntil>now||a5?st.rage||0:0)+1);st.rageUntil=now+5;}break;
-      case 178: if(direct&&!c.evaded&&healReady()){(asc?friends():[p]).forEach(function(x){healSpell(x,s>=2?'sk_heal2':'sk_heal_mid',a5?2:1.5,a5?{overhealShield:{ratio:.5,cap:.25,duration:6}}:null);});}break;
+      case 178: if(direct&&!c.evaded&&healReady()){(asc?friends():[p]).forEach(function(x){var __pi=__P.e(5106);try{healSpell(x,s>=2?'sk_heal2':'sk_heal_mid',a5?2:1.5,a5?{overhealShield:{ratio:.5,cap:.25,duration:6}}:null);}finally{__P.x(__pi)}});}break;
       case 180: if(asc&&hp(p)>0&&pct(p)<.3&&healReady(a5?10:20)){timed('shell',3,1);hot([p],function(x){return mhp(x)*(a5?.15:.1);},3,1);if(a5)api.delay(3,function(){if(living(p))shield(p,mhp(p)*.2,5);});}break;
-      case 182: if(direct&&!c.evaded&&healReady()){healSpell(p,'sk_heal1',pick(s,1.5,2,2,3));if(asc){var list=[p],lo=lowest(others());if(a5&&lo)list.push(lo);list.forEach(function(x){shield(x,mhp(x)*(a5?.2:.1),3,undefined,{onBreakHeal:a5?500:200,healPrepaid:true});});}}break;
+      case 182: if(direct&&!c.evaded&&healReady()){healSpell(p,'sk_heal1',pick(s,1.5,2,2,3));if(asc){var list=[p],lo=lowest(others());if(a5&&lo)list.push(lo);list.forEach(function(x){var __pi=__P.e(5107);try{shield(x,mhp(x)*(a5?.2:.1),3,undefined,{onBreakHeal:a5?500:200,healPrepaid:true});}finally{__P.x(__pi)}});}}break;
       case 183: if(asc&&direct&&!c.evaded&&!st.stoneReady){st.stoneLost=(st.stoneLost||0)+lost;if(count('stoneAttacks',a5?3:5)){st.stoneReady=st.stoneLost;st.stoneLost=0;}}break;
       case 191: if(direct&&!c.evaded&&enemy){if(asc)trueHit(enemy,a5?1000:500);else hit(enemy,s>=2?300:100);if(s>=2)dot(enemy,'bleed',pick(s,0,30,100,200),pick(s,0,1,3,5),a5?Infinity:8);}break;
       case 199: if(asc&&hp(p)>0&&pct(p)<.3&&(a5||!st.shed)&&healReady(30)){st.shed=true;['poison','bleed','paralyze'].forEach(function(k){cleanse(p,k);});heal(p,mhp(p)*(a5?1:.5));api.buff(p,src+':shed',{invulnerable:true},a5?3:2);}break;
       case 211: if(asc&&pct(p)<.5)st.moon=true;break;
-      case 213: if(canRetaliate&&direct&&!c.evaded&&c.origin!=='reflection'){foes().forEach(function(x){hit(x,pick(s,300,800,1500,3000),'fire');if(a5)dot(x,'burn',500,1,6,{cap:1,refresh:true,element:'fire'});});if(!asc)hit(p,100,'fire',{origin:'self',noProc:true});}break;
+      case 213: if(canRetaliate&&direct&&!c.evaded&&c.origin!=='reflection'){foes().forEach(function(x){var __pi=__P.e(5108);try{hit(x,pick(s,300,800,1500,3000),'fire');if(a5)dot(x,'burn',500,1,6,{cap:1,refresh:true,element:'fire'});}finally{__P.x(__pi)}});if(!asc)hit(p,100,'fire',{origin:'self',noProc:true});}break;
       case 214: if(direct&&kind==='melee'&&!c.evaded){if(a5)hit(enemy,500+lost,'none',{reflection:true});else if(asc&&lost>0)hit(enemy,300+lost*.5,'none',{reflection:true});else if(!asc&&lost>0)hit(enemy,s>=2?200:80,'none',{reflection:true});}break;
       case 218: if(direct&&lost>0&&rand(pick(s,.1,.2,.2,.4)))timed('willShield',s>=2?5:3,pick(s,.2,.3,.3,.5));break;
       case 223: if(kind==='dot'&&lost>0){var recovered=mp(p,lost*pick(s,.4,.6,.8,1));if(a5)others().forEach(function(x){mp(x,recovered*.5);});if(s>=2)timed('ghostCast',10,1);}break;
       case 225: if(!asc&&hp(p)>0&&pct(p)<=.3&&!(st.wishes||{}).life&&healReady()){st.wishes=st.wishes||{};st.wishes.life=true;heal(p,mhp(p)*(s>=2?.6:.3));}break;
-      case 237: if(direct&&!c.evaded&&enemy){var xs=asc?foes():[enemy],v=asc?Math.max(a5?500:200,lost*(a5?1:.5)):s>=2?200:80;xs.forEach(function(x){var mult=a5&&eleWeak(x,'fire')?2:1;hit(x,v*mult,'fire',{reflection:true});dot(x,'burn',(s>=2?100:50)*mult,1,6,{cap:1,refresh:true,element:'fire'});});}break;
+      case 237: if(direct&&!c.evaded&&enemy){var xs=asc?foes():[enemy],v=asc?Math.max(a5?500:200,lost*(a5?1:.5)):s>=2?200:80;xs.forEach(function(x){var __pi=__P.e(5109);try{var mult=a5&&eleWeak(x,'fire')?2:1;hit(x,v*mult,'fire',{reflection:true});dot(x,'burn',(s>=2?100:50)*mult,1,6,{cap:1,refresh:true,element:'fire'});}finally{__P.x(__pi)}});}break;
       case 238: if(asc&&direct&&lost>0&&rand(a5?.3:.1))foes().forEach(function(x){hit(x,mhp(p)*(a5?.4:.2),'earth');});break;
       case 240: if(hp(p)>0&&pct(p)<(s>=2?.4:.3)&&(st.tailCleanseNext||0)<=now&&healReady()){st.tailCleanseNext=now+(s>=2?20:30);cleanse(p,'bleed');heal(p,mhp(p)*(s>=2?.2:.1));}break;
       case 249: if(asc&&direct&&kind==='magic'&&(!c.element||c.element==='none')&&lost>0)hit(enemy,lost,'none',{kind:'magic',reflection:true});break;
@@ -556,14 +556,14 @@
     }
 
     if(event==='beforeDeath'&&asc&&!c.preventDeath) {
-      function survive(floor,invulnerable){c.preventDeath=true;c.damage=Math.max(0,hp(p)-floor);c.hpFloor=floor;if(invulnerable)api.buff(p,src+':lastStand',{invulnerable:true},invulnerable);}
+      function survive(floor,invulnerable){var __pi=__P.e(5110);try{c.preventDeath=true;c.damage=Math.max(0,hp(p)-floor);c.hpFloor=floor;if(invulnerable)api.buff(p,src+':lastStand',{invulnerable:true},invulnerable);}finally{__P.x(__pi)}}
       switch(id){
       case 172: if(!st.deathUses){st.deathUses=1;survive(1,a5?5:3);timed('duelInvuln',a5?5:3,1);}break;
       case 184: if((st.eggs||0)>0&&healReady(30)){st.eggs--;survive(1,3);c.damage=0;heal(p,mhp(p)*(a5?1:.5));if(a5)friends().filter(function(x){return x!==p;}).forEach(function(x){heal(x,mhp(x)*.3);});}break;
-      case 222: if((st.deathUses||0)<(a5?2:1)&&healReady(30)){st.deathUses=(st.deathUses||0)+1;survive(1,a5?1:3);api.buff(p,src+':stoneSeal',{cannotAct:true,immobilized:true,invulnerable:true},a5?1:3);api.delay(a5?1:3,function(){if(living(p)){heal(p,mhp(p)*(a5?1:.5));if(a5)st.stoneHardening={until:now+11,value:1};}});}break;
+      case 222: if((st.deathUses||0)<(a5?2:1)&&healReady(30)){st.deathUses=(st.deathUses||0)+1;survive(1,a5?1:3);api.buff(p,src+':stoneSeal',{cannotAct:true,immobilized:true,invulnerable:true},a5?1:3);api.delay(a5?1:3,function(){var __pi=__P.e(5111);try{if(living(p)){heal(p,mhp(p)*(a5?1:.5));if(a5)st.stoneHardening={until:now+11,value:1};}}finally{__P.x(__pi)}});}break;
       case 225: st.wishes=st.wishes||{};if(!st.wishes.life&&healReady()){st.wishes.life=true;survive(1,3);c.damage=0;heal(p,mhp(p));}break;
       case 240: if((a5||!st.tailUsed)&&(st.tailDeathNext||0)<=now&&(a5||(st.tailCleanseNext||0)<=now)&&healReady(a5?10:20)){st.tailUsed=true;st.tailDeathNext=now+(a5?30:20);if(!a5)st.tailCleanseNext=now+20;survive(1,3);c.damage=0;heal(p,mhp(p)*.5);if(api.threat)api.threat(p,0);if(a5)api.delay(3,function(){if(living(p))shield(p,mhp(p)*.5,5);});}break;
-      case 245: if(a5&&!st.devotionUsed&&pets().length&&healReady()){st.devotionUsed=true;survive(1,3);c.damage=0;pets().forEach(function(x){var cost=hp(x)*.2;if(api.payHp)api.payHp(x,cost);else if(x.curHp!=null)x.curHp-=cost;else x.hp-=cost;});heal(p,mhp(p)*.5);}break;
+      case 245: if(a5&&!st.devotionUsed&&pets().length&&healReady()){st.devotionUsed=true;survive(1,3);c.damage=0;pets().forEach(function(x){var __pi=__P.e(5112);try{var cost=hp(x)*.2;if(api.payHp)api.payHp(x,cost);else if(x.curHp!=null)x.curHp-=cost;else x.hp-=cost;}finally{__P.x(__pi)}});heal(p,mhp(p)*.5);}break;
       }
     }
 
@@ -577,8 +577,8 @@
       switch(id){
       case 135: if(sk==='paralyze'&&(blocked||event==='onStatusEnd'&&c.removed!==true)){if(cd('fingerCleanse',5))cleanseSome(p,s>=2?2:1);if(s>=2&&healReady()){heal(p,mhp(p)*.1+(asc&&blocked?(a5?600:300):0));if(asc&&blocked)others().forEach(function(x){heal(x,a5?600:300);});if(a5&&blocked)team().forEach(function(x){immune(x,'paralyze',5);});}}break;
       case 148: if(sk==='freeze'&&blocked&&cd('iceImmune',3))hit(enemy,s>=2?300:100,'water');break;
-      case 158: if(sk==='poison'&&blocked&&healReady()){heal(p,s>=2?300:100);if(s>=2)others().forEach(function(x){heal(x,100);});if(asc)(a5?foes():[enemy]).filter(Boolean).forEach(function(x){dot(x,'poison',a5?200:100,3,10);});if(a5)team().forEach(function(x){cleanse(x,'poison');immune(x,'poison',5);});}break;
-      case 168: if(asc&&sk==='burn'&&blocked&&cd('burnPrison',5))(a5?foes():[enemy]).filter(Boolean).forEach(function(x){dot(x,'burn',a5?500:200,1,a5?10:5,{cap:1,refresh:true,element:'fire'});if(a5)mark(x,'burnSuppressed',.2,10);});break;
+      case 158: if(sk==='poison'&&blocked&&healReady()){heal(p,s>=2?300:100);if(s>=2)others().forEach(function(x){heal(x,100);});if(asc)(a5?foes():[enemy]).filter(Boolean).forEach(function(x){dot(x,'poison',a5?200:100,3,10);});if(a5)team().forEach(function(x){var __pi=__P.e(5113);try{cleanse(x,'poison');immune(x,'poison',5);}finally{__P.x(__pi)}});}break;
+      case 168: if(asc&&sk==='burn'&&blocked&&cd('burnPrison',5))(a5?foes():[enemy]).filter(Boolean).forEach(function(x){var __pi=__P.e(5114);try{dot(x,'burn',a5?500:200,1,a5?10:5,{cap:1,refresh:true,element:'fire'});if(a5)mark(x,'burnSuppressed',.2,10);}finally{__P.x(__pi)}});break;
       case 218: if(asc&&sk==='silence'&&resolved&&event!=='onStatusEnd'&&cd('silentCounter',3)){autoCast(enemy,a5?1.5:1,a5?3:1);if(a5)mp(p,(p.mmp||0)*.1);}break;
       case 219: if(asc&&blocked&&event!=='onStatusEnd'){mp(p,(p.mmp||0)*.05);st.seals=Math.min(3,(st.sealsPermanent||st.sealUntil>now?st.seals||0:0)+1);st.sealUntil=now+6;if(a5&&st.seals>=3){st.sealsPermanent=true;immune(p,'stun',86400);}healSelf(mhp(p)*.05);}break;
       case 220: if(asc&&applied&&event!=='onStatusEnd'&&['stun','paralyze','stone','blind','silence'].indexOf(sk)>=0&&cd('skullCleanse',a5?5:10)){cleanse(p,sk);['stun','paralyze','stone','blind','silence'].forEach(function(k){immune(p,k,3);});if(a5)foes().forEach(function(x){trueHit(x,mhp(p)*.2);});}break;
@@ -595,7 +595,7 @@
       case 196: {
         var cap=pick(s,8,10,12,20),num=asc?(a5?3:2):1;
         if(api.summonSkeleton)api.summonSkeleton(p,{source:src,count:num,cap:cap,hpMult:asc?(a5?2:1.5):1,damageMult:asc?(a5?2:1.5):1});
-        if(healReady()){(api.healBeneficiaries?api.healBeneficiaries():friends()).forEach(function(x){heal(x,mhp(x)*pick(s,.03,.05,.1,.15));});var bones=api.necroSkeletons?api.necroSkeletons():summons().filter(function(x){return x.skId==='sk_zombie';});if(bones.length>=cap){if(a5)bones.filter(function(x){return !x._relicOwner||x._relicOwner===p;}).forEach(function(x){heal(x,mhp(x));});else {var weakest=bones.slice().sort(function(x,y){return hp(x)-hp(y);})[0];if(weakest)heal(weakest,mhp(weakest));}}}break;
+        if(healReady()){(api.healBeneficiaries?api.healBeneficiaries():friends()).forEach(function(x){var __pi=__P.e(5115);try{heal(x,mhp(x)*pick(s,.03,.05,.1,.15));}finally{__P.x(__pi)}});var bones=api.necroSkeletons?api.necroSkeletons():summons().filter(function(x){return x.skId==='sk_zombie';});if(bones.length>=cap){if(a5)bones.filter(function(x){var __pi=__P.e(5116);try{return !x._relicOwner||x._relicOwner===p;}finally{__P.x(__pi)}}).forEach(function(x){heal(x,mhp(x));});else {var weakest=bones.slice().sort(function(x,y){return hp(x)-hp(y);})[0];if(weakest)heal(weakest,mhp(weakest));}}}break;
       }
       case 221: healSelf(30+mhp(p)*pick(s,.03,.08,.08,.15));if(asc)st.devour=Math.min(a5?20:10,(st.devour||0)+(a5?2:1));break;
       case 230: {var list=asc?pets():[lowest(pets())].filter(Boolean);if(list.length)healGroup(list,function(x){return mhp(x)*pick(s,.2,.4,.4,.6);});break;}
@@ -610,12 +610,12 @@
       case 134: if(asc&&cd('willWard',a5?5:15))shield(p,((p.d||{}).wis||0)*(a5?60:30),15,undefined,{kind:'magic'});break;
       case 160: if(asc&&cd('frostWard',a5?5:10))shield(p,mhp(p)*(a5?.5:.3),a5?5:10);break;
       case 162: if(asc&&still>=5&&healReady()){st.movedSinceHot=false;hot([p],function(x){return mhp(x)*.05;},5,1,{requireStill:true,overhealShield:a5?{ratio:1,cap:.5,duration:10}:null});}break;
-      case 171: if(asc&&cd('snowSanctuary',a5?5:10)){var freed=[];team().forEach(function(x){var had=has(x,'freeze');if(had){cleanse(x,'freeze');freed.push(x);}else if(a5)shield(x,mhp(x)*.1,5);immune(x,'freeze',5);});if(a5&&freed.length)healGroup(freed,function(x){return mhp(x)*.2;});}break;
+      case 171: if(asc&&cd('snowSanctuary',a5?5:10)){var freed=[];team().forEach(function(x){var __pi=__P.e(5117);try{var had=has(x,'freeze');if(had){cleanse(x,'freeze');freed.push(x);}else if(a5)shield(x,mhp(x)*.1,5);immune(x,'freeze',5);}finally{__P.x(__pi)}});if(a5&&freed.length)healGroup(freed,function(x){return mhp(x)*.2;});}break;
       case 176: if(asc&&cd('purifyPulse',a5?3:5))foes().filter(undead).forEach(function(x){trueHit(x,a5?3000:1000);});break;
-      case 179: if(asc){if(still>=(a5?1:2)){timed('rootGrace',3,1);if(healReady()){st.movedSinceHot=false;hot(a5?team().concat(pets(),summons()):team(),function(x){return mhp(x)*(a5?.04:.02)+(x===p?100:0);},3,1,{requireStill:!a5});}}}break;
-      case 188: if(a5&&cd('packSkills',5)&&api.companionAttack)api.pets().filter(living).forEach(function(x){api.companionAttack(p,x,c.target||foes()[0],{source:src,skill:true,free:true,mult:1,count:1});});break;
-      case 189: if(a5&&summons().some(function(x){return /^sk_(summon|elf_summon2?)$/.test(x.skId);})&&healReady())hot(summons().filter(function(x){return /^sk_(summon|elf_summon2?)$/.test(x.skId);}),function(x){return mhp(x)*.01;},3,1);break;
-      case 203: if(moving){if(healReady()){st.movedSinceHot=false;hot(a5?team():[p],function(x){return mhp(x)*(x!==p?.02:pick(s,.01,.02,.03,.03));},3,1);}if(asc&&(c.movingFor||0)>=(a5?2:3)&&cd('pilgrimSeal',a5?2:3))st.pilgrimSeals=Math.min(a5?3:1,(st.pilgrimSeals||0)+1);}break;
+      case 179: if(asc){if(still>=(a5?1:2)){timed('rootGrace',3,1);if(healReady()){st.movedSinceHot=false;hot(a5?team().concat(pets(),summons()):team(),function(x){var __pi=__P.e(5118);try{return mhp(x)*(a5?.04:.02)+(x===p?100:0);}finally{__P.x(__pi)}},3,1,{requireStill:!a5});}}}break;
+      case 188: if(a5&&cd('packSkills',5)&&api.companionAttack)api.pets().filter(living).forEach(function(x){var __pi=__P.e(5119);try{api.companionAttack(p,x,c.target||foes()[0],{source:src,skill:true,free:true,mult:1,count:1});}finally{__P.x(__pi)}});break;
+      case 189: if(a5&&summons().some(function(x){var __pi=__P.e(5120);try{return /^sk_(summon|elf_summon2?)$/.test(x.skId);}finally{__P.x(__pi)}})&&healReady())hot(summons().filter(function(x){var __pi=__P.e(5121);try{return /^sk_(summon|elf_summon2?)$/.test(x.skId);}finally{__P.x(__pi)}}),function(x){return mhp(x)*.01;},3,1);break;
+      case 203: if(moving){if(healReady()){st.movedSinceHot=false;hot(a5?team():[p],function(x){var __pi=__P.e(5122);try{return mhp(x)*(x!==p?.02:pick(s,.01,.02,.03,.03));}finally{__P.x(__pi)}},3,1);}if(asc&&(c.movingFor||0)>=(a5?2:3)&&cd('pilgrimSeal',a5?2:3))st.pilgrimSeals=Math.min(a5?3:1,(st.pilgrimSeals||0)+1);}break;
       case 205: if(asc&&cd('phantomStep',10))st.guaranteedEvades=a5?3:1;break;
       case 207: if(asc&&(a5||still>=2)&&cd('manaArray',1))mp(p,(p.mmp||0)*(a5?.1:.05));break;
       case 212: if(asc&&poly&&cd('leafSubstitute',15))st.leaves=a5?3:1;break;
@@ -627,13 +627,13 @@
         if(a5&&st.wishes.life&&st.wishes.mana&&st.wishes.victory){if(!st.wishResetAt)st.wishResetAt=now+20;else if(now>=st.wishResetAt){st.wishes={life:false,mana:false,victory:true};st.wishResetAt=0;timed('victory',15,3);}}
         break;
       }
-      case 226: if(asc&&cd('captainOrder',a5?3:5)&&api.companionAttack)pets().concat(summons()).forEach(function(x){api.companionAttack(p,x,c.target||foes()[0],{source:src,skill:false,free:true,mult:1,count:a5?2:1});});break;
+      case 226: if(asc&&cd('captainOrder',a5?3:5)&&api.companionAttack)pets().concat(summons()).forEach(function(x){var __pi=__P.e(5123);try{api.companionAttack(p,x,c.target||foes()[0],{source:src,skill:false,free:true,mult:1,count:a5?2:1});}finally{__P.x(__pi)}});break;
       // 232 巨靈的承諾：改由 afk-relic-companions 處理（付費立即救援＋昇華免費救援）
-      case 234: if(cd('flyAura',s===1?1.5:1)){foes().forEach(function(x){hit(x,pick(s,100,200,500,1000),'none',{kind:'magic'});if(s>=2)dot(x,'poison',100,pick(s,0,1,3,5),10);if(asc)mark(x,'healReduce',.5,10);});}break;
+      case 234: if(cd('flyAura',s===1?1.5:1)){foes().forEach(function(x){var __pi=__P.e(5124);try{hit(x,pick(s,100,200,500,1000),'none',{kind:'magic'});if(s>=2)dot(x,'poison',100,pick(s,0,1,3,5),10);if(asc)mark(x,'healReduce',.5,10);}finally{__P.x(__pi)}});}break;
       case 239: if(a5){if(healReady())team().forEach(function(x){heal(x,mhp(x)*(x===p?.2:.1));});if(cd('manaPulse',5))team().forEach(function(x){mp(x,(x.mmp||0)*(x===p?.1:.05));});}break;
       case 242: if(cd('thunderAura',pick(s,10,8,5,3))){var charged=asc&&(st.thunder||0)>=(a5?2:3),boost=pick(s,1.5,2,3,4)*(charged?(a5?2:1.5):1);st.thunderCast={charged:charged,consumed:false};if(charged)st.thunder=0;cast(c.target||foes()[0],'sk_thunder_storm',boost);if(asc&&st.thunderCast.consumed&&!charged)st.thunder=Math.min(a5?2:3,(st.thunder||0)+1);st.thunderCast=null;}break;
-      case 243: if(asc&&cd('silenceCleanse',5))team().forEach(function(x){cleanse(x,'silence');if(a5)immune(x,'silence',6);});break;
-      case 246: if(asc&&healReady())friends().forEach(function(x){healSpell(x,'sk_elf_lifebless',a5?2:1,a5?{overhealShield:{ratio:1,cap:.5,duration:10}}:null);});break;
+      case 243: if(asc&&cd('silenceCleanse',5))team().forEach(function(x){var __pi=__P.e(5125);try{cleanse(x,'silence');if(a5)immune(x,'silence',6);}finally{__P.x(__pi)}});break;
+      case 246: if(asc&&healReady())friends().forEach(function(x){var __pi=__P.e(5126);try{healSpell(x,'sk_elf_lifebless',a5?2:1,a5?{overhealShield:{ratio:1,cap:.5,duration:10}}:null);}finally{__P.x(__pi)}});break;
       }
     }
 
@@ -676,8 +676,8 @@
     }
     if(event==='onPotion'&&c.hpPotion!==false) {
       var received=Number(c.actualHeal)||0,overflow=Number(c.overheal)||0;
-      if(id===229){cleanse(p,'bleed');if(s>=2)immune(p,'bleed',3);if(asc&&overflow>0)shield(p,overflow*(a5?1:.5),10,mhp(p)*(a5?.6:.3));if(a5&&healReady()){team().forEach(function(x){cleanse(x,'bleed');if(x!==p)heal(x,received*.3);});}}
-      if(id===247){cleanse(p,'slow');if(s>=2){var list=a5?others():[lowest(others().filter(function(x){return pct(x)<.3;}))].filter(Boolean);if(list.length&&healReady())list.forEach(function(x){heal(x,received*(asc?.5:.3));if(asc)cleanse(x,'slow');});}}
+      if(id===229){cleanse(p,'bleed');if(s>=2)immune(p,'bleed',3);if(asc&&overflow>0)shield(p,overflow*(a5?1:.5),10,mhp(p)*(a5?.6:.3));if(a5&&healReady()){team().forEach(function(x){var __pi=__P.e(5127);try{cleanse(x,'bleed');if(x!==p)heal(x,received*.3);}finally{__P.x(__pi)}});}}
+      if(id===247){cleanse(p,'slow');if(s>=2){var list=a5?others():[lowest(others().filter(function(x){return pct(x)<.3;}))].filter(Boolean);if(list.length&&healReady())list.forEach(function(x){var __pi=__P.e(5128);try{heal(x,received*(asc?.5:.3));if(asc)cleanse(x,'slow');}finally{__P.x(__pi)}});}}
     }
 
     if(event==='beforeDot'&&(c.dotKind==='poison'||c.dotKind==='bleed')) {
@@ -737,13 +737,13 @@
       if(id===186&&asc&&!c.redirected&&!c.noProc&&c.origin!=='self'&&c.origin!=='redirect'){var original=c.damage;c.damage*=a5?.6:.8;api.damage(p,original*.2,{source:src,owner:p,kind:'true',trueDamage:true,redirected:true,origin:'redirect',noProc:true});if(a5)healSelf(100);}
     }
 
-  }
+  }finally{__P.x(__pi)}}
   // Enemy-owned debuffs are consumed once per direct damage event, including team attacks.
-  function targetModifiers(c, api) {
+  function targetModifiers(c, api) {var __pi=__P.e(5131);try{
     var t=c.target,now=Number(c.now)||0;
     if(!t||!t._relicDefenseMarks||c.snapshotCopy||c.direct===false)return c;
     var kind=c.kind||c.damageType||'melee',owner=c.owner||c.actor;
-    Object.keys(t._relicDefenseMarks).forEach(function(k){
+    Object.keys(t._relicDefenseMarks).forEach(function(k){var __pi=__P.e(5130);try{
       var m=t._relicDefenseMarks[k];if(!m||m.until<=now)return;
       var own=m.owner===owner,physical=kind==='melee'||kind==='ranged'||kind==='physical';
       if(m.key==='guard'&&physical)c.damage*=1+m.value*.05;
@@ -755,53 +755,53 @@
       if(m.key==='webVulnerable'&&own)c.damage*=m.value;
       if(m.key==='acidArmor')c.fixedReductionPierce=(c.fixedReductionPierce||0)+m.value*(m.stage===4?20:10);
       if(m.key==='earthArmor')c.fixedReductionPierce=(c.fixedReductionPierce||0)+m.value*(m.stage===4?40:m.stage>=3?20:10);
-    });
+    }finally{__P.x(__pi)}});
     return c;
-  }
-  function incomingModifiers(c) {
+  }finally{__P.x(__pi)}}
+  function incomingModifiers(c) {var __pi=__P.e(5133);try{
     var e=c.attacker||c.target,now=Number(c.now)||0;
     if(!e||!e._relicDefenseMarks||c.direct===false)return c;
-    Object.keys(e._relicDefenseMarks).forEach(function(k){var m=e._relicDefenseMarks[k];if(m&&m.until>now&&m.key==='burnSuppressed')c.damage*=1-m.value;});
+    Object.keys(e._relicDefenseMarks).forEach(function(k){var __pi=__P.e(5132);try{var m=e._relicDefenseMarks[k];if(m&&m.until>now&&m.key==='burnSuppressed')c.damage*=1-m.value;}finally{__P.x(__pi)}});
     return c;
-  }
-  function healingReduction(entity, now) {
+  }finally{__P.x(__pi)}}
+  function healingReduction(entity, now) {var __pi=__P.e(5135);try{
     var reduction=0,marks=entity&&entity._relicDefenseMarks;
-    Object.keys(marks||{}).forEach(function(k){var m=marks[k];if(m&&m.until>now&&m.key==='healReduce')reduction=Math.max(reduction,m.value);});
+    Object.keys(marks||{}).forEach(function(k){var __pi=__P.e(5134);try{var m=marks[k];if(m&&m.until>now&&m.key==='healReduce')reduction=Math.max(reduction,m.value);}finally{__P.x(__pi)}});
     return reduction;
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 事件→遺物對照（從 dispatch 自己的原始碼算出來，不另外手寫）──
   //   dispatch 在閉包與旗標之後是一段段 `    if(event==='X'...) {...}`。一段只有在「看得出整段都以 id 為前提」時才限定遺物：
   //   ① 一行式 if(event==='X'&&id===N&&…)；② 段內第一層只有 switch(id){case…}（沒有 default）；③ 段內第一層每句都是 if(<每個 || 分支都以 id===N 開頭>)。
   //   其他寫法＝這個事件每件遺物都可能；有看不懂的段落＝整張表作廢（照原本每次都跑）。之前的閉包與旗標都是純計算。
   var ACTS = null;
-  function actsOn(event, id) { var e = ACTS[event]; return !!e && (e === true || !!e[id]); }
-  function buildActs(text) {
+  function actsOn(event, id) {var __pi=__P.e(5136);try{ var e = ACTS[event]; return !!e && (e === true || !!e[id]); }finally{__P.x(__pi)}}
+  function buildActs(text) {var __pi=__P.e(5148);try{
     var at = text.indexOf('var st = api.state(p, src)'); if (at < 0) return null;
     var lines = text.slice(at).split('\n').slice(1), first = -1;
     for (var li = 0; li < lines.length; li++) if (/^    if\s*\(\s*event\s*===/.test(lines[li])) { first = li; break; }
     if (first < 0) return null; lines = lines.slice(first);
     var segs = [], cur = null, bad = false;
-    lines.forEach(function (ln) {
+    lines.forEach(function (ln) {var __pi=__P.e(5137);try{
       if (/^    if\s*\(/.test(ln)) { cur = { head: ln, rows: [ln] }; segs.push(cur); }
       else if (/^    \S/.test(ln) && !/^    \}/.test(ln)) { if (!/^    (\/\/|return\b)/.test(ln) && !/^  \}/.test(ln)) bad = true; cur = null; }
       else if (cur) cur.rows.push(ln);
-    });
+    }finally{__P.x(__pi)}});
     if (bad || segs.length < 20) return null;
     // 從 s[i]（'('）找到配對的 ')'，略過字串
-    var close = function (s, i) { var d = 0, q = null; for (var k = i; k < s.length; k++) { var ch = s[k]; if (q) { if (ch === '\\') k++; else if (ch === q) q = null; continue; } if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue; } if (ch === '(') d++; else if (ch === ')') { d--; if (!d) return k; } } return -1; };
-    var split = function (s, op) { var out = [], d = 0, q = null, st = 0; for (var k = 0; k < s.length; k++) { var ch = s[k]; if (q) { if (ch === '\\') k++; else if (ch === q) q = null; continue; } if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue; } if (ch === '(' || ch === '[' || ch === '{') d++; else if (ch === ')' || ch === ']' || ch === '}') d--; else if (!d && s.substr(k, 2) === op) { out.push(s.slice(st, k)); st = k + 2; k++; } } out.push(s.slice(st)); return out.map(function (x) { return x.trim(); }); };
-    var idTerm = function (t) {   // 'id===N' 或 '(id===N||id===M)' → [N…]；不是就 null
+    var close = function (s, i) {var __pi=__P.e(5138);try{ var d = 0, q = null; for (var k = i; k < s.length; k++) { var ch = s[k]; if (q) { if (ch === '\\') k++; else if (ch === q) q = null; continue; } if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue; } if (ch === '(') d++; else if (ch === ')') { d--; if (!d) return k; } } return -1; }finally{__P.x(__pi)}};
+    var split = function (s, op) {var __pi=__P.e(5139);try{ var out = [], d = 0, q = null, st = 0; for (var k = 0; k < s.length; k++) { var ch = s[k]; if (q) { if (ch === '\\') k++; else if (ch === q) q = null; continue; } if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue; } if (ch === '(' || ch === '[' || ch === '{') d++; else if (ch === ')' || ch === ']' || ch === '}') d--; else if (!d && s.substr(k, 2) === op) { out.push(s.slice(st, k)); st = k + 2; k++; } } out.push(s.slice(st)); return out.map(function (x) { return x.trim(); }); }finally{__P.x(__pi)}};
+    var idTerm = function (t) {var __pi=__P.e(5140);try{   // 'id===N' 或 '(id===N||id===M)' → [N…]；不是就 null
       var m = /^id\s*===\s*(\d+)$/.exec(t); if (m) return [m[1]];
       if (t[0] === '(' && close(t, 0) === t.length - 1) { var ors = split(t.slice(1, -1), '||'), all = []; for (var i = 0; i < ors.length; i++) { var r = idTerm(ors[i]); if (!r) return null; all = all.concat(r); } return all; }
       return null;
-    };
-    var restrict = function (cond) {   // 每個 || 分支的第一個 && 項都是 id 限定 → 回傳 id 清單
+    }finally{__P.x(__pi)}};
+    var restrict = function (cond) {var __pi=__P.e(5141);try{   // 每個 || 分支的第一個 && 項都是 id 限定 → 回傳 id 清單
       var out = [], ors = split(cond, '||');
       for (var i = 0; i < ors.length; i++) { var ands = split(ors[i], '&&'), got = null; for (var j = 0; j < ands.length && !got; j++) got = idTerm(ands[j]); if (!got) return null; out = out.concat(got); }
       return out;
-    };
-    var condOf = function (ln) { var i = ln.indexOf('('); var j = close(ln, i); return j < 0 ? null : { cond: ln.slice(i + 1, j), rest: ln.slice(j + 1) }; };
+    }finally{__P.x(__pi)}};
+    var condOf = function (ln) {var __pi=__P.e(5142);try{ var i = ln.indexOf('('); var j = close(ln, i); return j < 0 ? null : { cond: ln.slice(i + 1, j), rest: ln.slice(j + 1) }; }finally{__P.x(__pi)}};
     var table = {};
     for (var g = 0; g < segs.length; g++) {
       var sg = segs[g], h = condOf(sg.head); if (!h) return null;
@@ -809,7 +809,7 @@
       if (!evs.length) return null;
       // 事件條件：可以是 event==='A'||event==='B'（整個包起來）或 event==='A'&&…；其餘 && 項看有沒有 id 限定
       var ors = split(h.cond, '||'), ids = null;
-      var evOnly = ors.every(function (o) { return /^event\s*===\s*'\w+'$/.test(o); });
+      var evOnly = ors.every(function (o) {var __pi=__P.e(5143);try{ return /^event\s*===\s*'\w+'$/.test(o); }finally{__P.x(__pi)}});
       if (!evOnly) {
         if (ors.length !== 1) ids = null;   // event==='A'&&x||… 這種：保守
         else { var ands = split(h.cond, '&&').filter(function (t) { return !/^event\s*===/.test(t); }), cond2 = ands.join('&&'); ids = ands.length ? restrict(cond2) : null; }
@@ -821,22 +821,22 @@
           var swIdx = body.indexOf(top[0]), endIdx = -1; for (var r = body.length - 1; r >= 0; r--) if (/^      \}\s*$/.test(body[r])) { endIdx = r; break; }
           var after = body.slice(endIdx + 1).join('\n').trim(), before = body.slice(0, swIdx).join('\n').trim(), inner = body.slice(swIdx + 1, endIdx);
           var innerTop = inner.filter(function (r) { return /^      \S/.test(r); });
-          if (endIdx > swIdx && !before && /^\}?$/.test(after) && innerTop.every(function (r) { return /^      case\s+\d+\s*:/.test(r) || /^      \}\s*$/.test(r) || /^      \S/.test(r) && false; }) && !/\bdefault\s*:/.test(inner.join('\n'))) {
+          if (endIdx > swIdx && !before && /^\}?$/.test(after) && innerTop.every(function (r) {var __pi=__P.e(5144);try{ return /^      case\s+\d+\s*:/.test(r) || /^      \}\s*$/.test(r) || /^      \S/.test(r) && false; }finally{__P.x(__pi)}}) && !/\bdefault\s*:/.test(inner.join('\n'))) {
             ids = []; inner.join('\n').replace(/\bcase\s+(\d+)\s*:/g, function (x, n) { ids.push(n); return x; });
           }
-        } else if (top.length && top.length === body.filter(function (r) { return r.trim() && !/^\s*\}\s*$/.test(r); }).length - body.filter(function (r) { return /^       /.test(r) && r.trim(); }).length) {
+        } else if (top.length && top.length === body.filter(function (r) {var __pi=__P.e(5145);try{ return r.trim() && !/^\s*\}\s*$/.test(r); }finally{__P.x(__pi)}}).length - body.filter(function (r) {var __pi=__P.e(5146);try{ return /^       /.test(r) && r.trim(); }finally{__P.x(__pi)}}).length) {
           var all = []; for (var t = 0; t < top.length; t++) { var c2 = /^      if\s*\(/.test(top[t]) ? condOf(top[t]) : null; var rr = c2 && restrict(c2.cond); if (!rr) { all = null; break; } all = all.concat(rr); }
           ids = all;
         }
       }
-      evs.forEach(function (ev) { if (!ids || !ids.length) table[ev] = true; else if (table[ev] !== true) { table[ev] = table[ev] || {}; ids.forEach(function (k) { table[ev][k] = 1; }); } });
+      evs.forEach(function (ev) {var __pi=__P.e(5147);try{ if (!ids || !ids.length) table[ev] = true; else if (table[ev] !== true) { table[ev] = table[ev] || {}; ids.forEach(function (k) { table[ev][k] = 1; }); } }finally{__P.x(__pi)}});
     }
     return table;
-  }
+  }finally{__P.x(__pi)}}
   try { ACTS = buildActs(String(dispatch)); } catch (e) { ACTS = null; }
   // dispatch 對這個事件／遺物會不會做事：與 dispatch 開頭三道 return 同一套判斷（runtime 用來略過一定立刻 return 的呼叫）
-  function handles(event,id){return !!HANDLED_EVENTS[event]&&!!byId[id]&&!(NARROW_EVENTS[event]&&!NARROW_EVENTS[event][id])&&(!ACTS||actsOn(event,id)||(id===163&&event==='beforeHurt'));}   // 163＝未強化時唯一還有作用的那段（dispatch 開頭的 !s 分支）
+  function handles(event,id){var __pi=__P.e(5149);try{return !!HANDLED_EVENTS[event]&&!!byId[id]&&!(NARROW_EVENTS[event]&&!NARROW_EVENTS[event][id])&&(!ACTS||actsOn(event,id)||(id===163&&event==='beforeHurt'));}finally{__P.x(__pi)}}   // 163＝未強化時唯一還有作用的那段（dispatch 開頭的 !s 分支）
   var exported = {handles:handles,_acts:function(){return ACTS;},byId:byId,byKey:byKey,configure:configure,tier:configure,dispatch:dispatch,stage:tier,dynamicStatsKey:dynamicStatsKey,hpSpeedBonus:hpSpeedBonus,targetModifiers:targetModifiers,incomingModifiers:incomingModifiers,healingReduction:healingReduction};
   global.AFK_RELIC_DEFENSE = exported;
   if (typeof module !== 'undefined' && module.exports) module.exports = exported;
-})(typeof window !== 'undefined' ? window : globalThis);
+}finally{__P.x(__pi)}})(typeof window !== 'undefined' ? window : globalThis);

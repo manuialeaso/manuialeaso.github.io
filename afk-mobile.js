@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-mobile.js — 手機薄殼（2026-07 重寫）
  *
  * 背景：上游 v3.5 手機版面已改成「流動式」——#app-stage 由 CSS position:fixed;inset:0 填滿視窗、
@@ -13,17 +13,17 @@
  *   2. 提供 window.__afkm.isMobile（afk-offline 等沿用）。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3846);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('mobile')) return;   // 🎚️ 外掛開關
 
-    function detectMobile() {
+    function detectMobile() {var __pi=__P.e(3796);try{
         if (document.documentElement.dataset.mobileShell === 'unified') return innerWidth <= 820 || (innerWidth <= 1024 && innerHeight <= 520 && matchMedia('(pointer: coarse)').matches);
         try {
             return (matchMedia && matchMedia('(pointer:coarse)').matches) ||
                 /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
                 (window.innerWidth || 9999) <= 820;
         } catch (e) { return false; }
-    }
+    }finally{__P.x(__pi)}}
 
     // 上游全螢幕彈窗/浮動窗的「安全區」讓位：頂端讓開橫幅(--orig-bar-h)、底部讓開底部導覽(--m-nav-h)。
     //   --orig-bar-h 由 afk-banner 量測寫入、--m-nav-h 由本外掛量測寫入(無橫幅/無導覽時為 0px → 規則等同不動)，公式一律：
@@ -43,7 +43,7 @@
     //   裸寫 body.m-mobile:not(.m-unified) 會讓平板拿到「我們的手機規則 + 上游的桌機幾何」的混搭版。
     var MOBILE_GEOM_MQ = '(max-width: 768px), (max-height: 520px) and (pointer: coarse)';
     var _styleInjected = false;
-    function ensureOffsetStyle() {
+    function ensureOffsetStyle() {var __pi=__P.e(3797);try{
         if (_styleInjected) return; _styleInjected = true;
         var st = document.createElement('style');
         st.id = 'afk-mobile-bar-offset';
@@ -128,7 +128,7 @@
             + 'body.m-mobile:not(.m-unified) #login-title-layer{ margin-top:14px; }\n'
             + 'body.m-mobile:not(.m-unified) #login-meta-layer{ margin:10px auto 18px !important; text-align:center; }';
         (document.head || document.documentElement).appendChild(st);
-    }
+    }finally{__P.x(__pi)}}
 
     // 選角畫面（手機直式）：#load-art-stage 是 overflow:hidden 的固定高（1040px）舞台，動作鈕區
     //   #load-action-panel 絕對定位在 top:854px；選到「有角色」的槽時鈕會變成 4 顆全寬（進入/匯出/刪除/返回）
@@ -137,34 +137,34 @@
     var LOAD_STAGE_PAD = 16;                                        // 撐高後留給底部的呼吸空間
     var LOAD_MOBILE_MQ = '(max-width: 600px) and (orientation: portrait)';   // 與 css/style.css 那條手機選角規則同條件
     var _loadMQ = null, _loadRO = null;
-    function fitLoadStage() {
+    function fitLoadStage() {var __pi=__P.e(3798);try{
         var stage = document.getElementById('load-art-stage');
         var panel = document.getElementById('load-action-panel');
         if (!stage || !panel) return;
         if (!_loadMQ) { try { _loadMQ = matchMedia(LOAD_MOBILE_MQ); } catch (e) { return; } }
         if (!_loadMQ.matches) { stage.style.minHeight = ''; return; }   // 桌機是 aspect-ratio 版面，不可干預
         stage.style.minHeight = (panel.offsetTop + panel.offsetHeight + LOAD_STAGE_PAD) + 'px';
-    }
-    function watchLoadStage() {
+    }finally{__P.x(__pi)}}
+    function watchLoadStage() {var __pi=__P.e(3799);try{
         var panel = document.getElementById('load-action-panel');
         if (!panel) return;
         fitLoadStage();
         if (_loadRO || typeof ResizeObserver !== 'function') return;
         try { _loadRO = new ResizeObserver(fitLoadStage); _loadRO.observe(panel); } catch (e) {}
-    }
+    }finally{__P.x(__pi)}}
 
     // body.m-mobile:not(.m-unified)：只是「現在是手機」的標記（afk-toast/mobname/diag/skin/training/dograce 靠它做各自的
     //   手機 QoL，如 toast 只手機顯示、怪名換行）。本外掛只設這個 class，不再掛任何版面覆寫 CSS。
-    function syncMobileClass() {
+    function syncMobileClass() {var __pi=__P.e(3800);try{
         if (!document.body) return;
         document.body.classList.toggle('m-mobile', detectMobile());
-    }
+    }finally{__P.x(__pi)}}
 
-    function run() {
+    function run() {var __pi=__P.e(3801);try{
         syncMobileClass();
         ensureOffsetStyle();
         watchLoadStage();
-    }
+    }finally{__P.x(__pi)}}
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
     else run();
@@ -182,7 +182,7 @@
         { id: 'logout', label: '🚪 登出' }   // 特判：不是切欄，而是跳確認窗→存檔→回首頁
     ];
     var _navStyled = false;
-    function ensureNavStyle() {
+    function ensureNavStyle() {var __pi=__P.e(3802);try{
         if (_navStyled) return; _navStyled = true;
         var css = [
             'body:not(.m-mobile) #m-nav,body:not(.m-mobile) #m-log-sheet{display:none !important;}',
@@ -248,11 +248,11 @@
         ].join('\n');
         var st = document.createElement('style'); st.id = 'afk-mobile-nav-style'; st.textContent = css;
         (document.head || document.documentElement).appendChild(st);
-    }
+    }finally{__P.x(__pi)}}
 
     // 浮動日誌：把 #log-row 搬進面板（記原始父層供還原）
     var _logHome = null;
-    function ensureLogSheet() {
+    function ensureLogSheet() {var __pi=__P.e(3803);try{
         var sheet = document.getElementById('m-log-sheet');
         if (!sheet) {
             sheet = document.createElement('div'); sheet.id = 'm-log-sheet';
@@ -262,56 +262,56 @@
             sheet.querySelector('.m-log-sw').addEventListener('click', switchLog);
         }
         return sheet;
-    }
-    function moveLogToSheet() {
+    }finally{__P.x(__pi)}}
+    function moveLogToSheet() {var __pi=__P.e(3804);try{
         var row = document.getElementById('log-row'); if (!row) return;
         var body = ensureLogSheet().querySelector('#m-log-body');
         if (row.parentNode !== body) { if (!_logHome) _logHome = row.parentNode; body.appendChild(row); }
-    }
-    function restoreLog() {
+    }finally{__P.x(__pi)}}
+    function restoreLog() {var __pi=__P.e(3805);try{
         var row = document.getElementById('log-row');
         if (row && _logHome && row.parentNode !== _logHome) _logHome.appendChild(row);
         var sheet = document.getElementById('m-log-sheet'); if (sheet) sheet.remove();
         document.body.classList.remove('mlog-open');
-    }
+    }finally{__P.x(__pi)}}
     // ⚠ #syslog-panel 的 id 是歷史遺留名，實際內容是「世界頻道」(上游 v3.6.50 起)；
     //   真正的系統日誌 #sys-log 在 #combat-log-panel 內、由核心 switchLogTab('sys') 切換。
     //   故手機 ⇆ 切換＝在「戰鬥/系統日誌面板」與「世界頻道」之間切，標題要照這個對應。
-    function setLogTitle() {
+    function setLogTitle() {var __pi=__P.e(3806);try{
         var t = document.getElementById('m-log-title'); if (!t) return;
         t.textContent = document.body.classList.contains('mlog-sys') ? '🌐 世界頻道' : '📜 戰鬥／系統日誌';
-    }
-    function switchLog() {
+    }finally{__P.x(__pi)}}
+    function switchLog() {var __pi=__P.e(3807);try{
         document.body.classList.toggle('mlog-sys');
         setLogTitle();
-    }
-    function openLog() { moveLogToSheet(); document.body.classList.add('mlog-open'); updateNavActive(); }
-    function closeLog() { document.body.classList.remove('mlog-open'); updateNavActive(); }
-    function toggleLog() { if (document.body.classList.contains('mlog-open')) closeLog(); else openLog(); }
+    }finally{__P.x(__pi)}}
+    function openLog() {var __pi=__P.e(3808);try{ moveLogToSheet(); document.body.classList.add('mlog-open'); updateNavActive(); }finally{__P.x(__pi)}}
+    function closeLog() {var __pi=__P.e(3809);try{ document.body.classList.remove('mlog-open'); updateNavActive(); }finally{__P.x(__pi)}}
+    function toggleLog() {var __pi=__P.e(3810);try{ if (document.body.classList.contains('mlog-open')) closeLog(); else openLog(); }finally{__P.x(__pi)}}
 
     // --- 登出回首頁：自製確認窗（不用原生 confirm，iOS Safari 會抑制）→ 存檔 → 記離線錨點 → reload ---
-    function saveBeforeLeaving() {
+    function saveBeforeLeaving() {var __pi=__P.e(3811);try{
         var previous = window.__fb5CloseFlush, saved = false;
         try { window.__fb5CloseFlush = true; saved = typeof window.saveGame === 'function' && window.saveGame() === true; }
         catch (e) { saved = false; }
         finally { window.__fb5CloseFlush = previous; }
         if (!saved) alert('進度尚未成功保存，已停止登出或切換角色。請保留目前畫面，先檢查存檔與修復。');
         return saved;
-    }
-    function doLogout() {
+    }finally{__P.x(__pi)}}
+    function doLogout() {var __pi=__P.e(3812);try{
         ensureNavStyle();
         var m = document.getElementById('m-logout-modal') || buildLogoutModal();
         renderLogoutRoster();   // 每次打開都重讀：別的分頁改過名字/刪過角色時不要顯示舊的
         try { var mm = m.querySelector('#m-logout-msg'); if (mm) mm.innerHTML = logoutMsg(); } catch (e) {}   // 2026-10-30 QA：依狀態說明會不會離線掛機
         m.classList.add('open');
-    }
-    function logoutMsg() {
+    }finally{__P.x(__pi)}}
+    function logoutMsg() {var __pi=__P.e(3813);try{
         var cap = (window.__afk && window.__afk.capHours) || 48, why = '';
         try { if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) why = '這隻角色目前受僱為其他角色的傭兵，登出後<b>不會</b>離線掛機。'; } catch (e) {}
         try { if (!why && typeof mapState !== 'undefined' && String(mapState.current || '').indexOf('town_') === 0) why = '目前人在村莊（安全區），登出後<b>不會</b>有離線收益；要離線掛機請先到狩獵地圖。'; } catch (e) {}
         return '回首頁前會<b>自動幫你存檔</b>，進度不會遺失。<br>' + (why || '登出後會開始離線掛機（上限 ' + cap + ' 小時）。') + '<br>確定回首頁？';
-    }
-    function buildLogoutModal() {
+    }finally{__P.x(__pi)}}
+    function buildLogoutModal() {var __pi=__P.e(3817);try{
         var m = document.createElement('div');
         m.id = 'm-logout-modal';
         m.innerHTML =
@@ -326,26 +326,26 @@
         function close() { m.classList.remove('open'); }
         m.addEventListener('click', function (e) { if (e.target === m) close(); });
         m.querySelector('#m-logout-cancel').addEventListener('click', close);
-        m.querySelector('#m-logout-ok').addEventListener('click', function () {
+        m.querySelector('#m-logout-ok').addEventListener('click', function () {var __pi=__P.e(3816);try{
             if (!saveBeforeLeaving()) return;   // Verified save is required before leaving the role.
             try { if (window.__afk && window.__afk.stamp) window.__afk.stamp(); } catch (e) {}   // 存完蓋錨點：存檔時間=離線起算時間
             showLogoutOverlay();   // 立刻蓋遮罩：reload 重開機那幾秒別看到殘留戰鬥畫面
-            requestAnimationFrame(function () { requestAnimationFrame(function () { try { location.reload(); } catch (e) {} }); });
-        });
+            requestAnimationFrame(function () {var __pi=__P.e(3815);try{ requestAnimationFrame(function () {var __pi=__P.e(3814);try{ try { location.reload(); } catch (e) {} }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
         return m;
-    }
-    function showLogoutOverlay(msg) {
+    }finally{__P.x(__pi)}}
+    function showLogoutOverlay(msg) {var __pi=__P.e(3818);try{
         if (document.getElementById('m-logout-overlay')) return;
         var o = document.createElement('div');
         o.id = 'm-logout-overlay';
         o.innerHTML = '<div id="m-logout-overlay-spin"></div><div id="m-logout-overlay-txt"></div>';
         o.querySelector('#m-logout-overlay-txt').textContent = msg || '已自動存檔，正在回首頁…';
         document.body.appendChild(o);
-    }
+    }finally{__P.x(__pi)}}
     // 回首頁那條走 reload、遮罩隨頁面一起消失；換角沒有重整，做完要自己收掉。
-    function hideLogoutOverlay() {
+    function hideLogoutOverlay() {var __pi=__P.e(3819);try{
         var o = document.getElementById('m-logout-overlay'); if (o) o.remove();
-    }
+    }finally{__P.x(__pi)}}
 
     // --- 登出窗裡的「切換角色」清單 ---------------------------------------
     //   只列「有角色」的存檔位：這個窗唯一能做的事是跳到別隻，空格子在這裡不能創角也不能匯入＝純佔位，
@@ -353,25 +353,25 @@
     //   有角色就列得出來，才不會有「某隻角色哪裡都進不去」的狀況）。
     //   名稱（未命名顯示職業）＋切換鈕；目前這隻標「目前」；名稱過長由 CSS 省略號處理。
     //   除了自己以外沒有別隻時，整段（標題／清單／分隔線）都不顯示，登出窗回到單純的確認窗。
-    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function esc(s) {var __pi=__P.e(3821);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(3820);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
     // 離線結算/補跑進行中＝不可換角：那兩支迴圈都是非同步的（做一段就讓出主執行緒），中途把 currentSlot／
     //   player 換掉，剩下的 tick 與錨點推進就會算到新角色頭上（實測會把上一隻的結算進度寫進新角色的
     //   afk_ts_<slot>）。結算幾秒就結束，等它跑完再換即可；玩家也可用結算畫面的「長按放棄」提早結束。
-    function settling() {
+    function settling() {var __pi=__P.e(3822);try{
         try { if (window.__afk && typeof __afk.busy === 'function' && __afk.busy()) return true; } catch (e) {}
         try { if (typeof catchupActive === 'function' && catchupActive()) return true; } catch (e) {}
         return false;
-    }
+    }finally{__P.x(__pi)}}
     // 上游沒有「存檔位數量」這種常數（選角畫面把 2 頁 × 每頁 4 格寫死在 js/13），
     //   SAVE_SLOT_MAX=16 是我方核心補丁加的；讀不到就退回上游的 8。
     var UPSTREAM_SLOT_MAX = 8;
-    function slotMax() { return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : UPSTREAM_SLOT_MAX; }
-    function showRoster(show, box, t, hr) {
+    function slotMax() {var __pi=__P.e(3823);try{ return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : UPSTREAM_SLOT_MAX; }finally{__P.x(__pi)}}
+    function showRoster(show, box, t, hr) {var __pi=__P.e(3824);try{
         box.style.display = show ? '' : 'none';
         if (t) t.style.display = show ? '' : 'none';
         if (hr) hr.style.display = show ? '' : 'none';
-    }
-    function renderLogoutRoster() {
+    }finally{__P.x(__pi)}}
+    function renderLogoutRoster() {var __pi=__P.e(3827);try{
         var box = document.getElementById('m-logout-slots'), t = document.getElementById('m-logout-roster-t'), hr = document.getElementById('m-logout-hr');
         if (!box) return;
         if (typeof slotSummary !== 'function') {   // 核心沒這支就整段不顯示（優雅降級，登出本身照常）
@@ -394,10 +394,10 @@
         if (!others) { box.innerHTML = ''; return; }
         if (t) t.textContent = busy ? '切換角色（離線結算中，結束後才能切換）' : '切換角色';
         box.innerHTML = html;
-        box.querySelectorAll('.m-logout-slot-go').forEach(function (b) {
-            b.addEventListener('click', function () { switchToSlot(parseInt(b.getAttribute('data-slot'), 10)); });
-        });
-    }
+        box.querySelectorAll('.m-logout-slot-go').forEach(function (b) {var __pi=__P.e(3826);try{
+            b.addEventListener('click', function () {var __pi=__P.e(3825);try{ switchToSlot(parseInt(b.getAttribute('data-slot'), 10)); }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
     // 換角＝就地「存檔→蓋離線錨點→換 currentSlot→loadGame()」，跟首頁選角按「進入遊戲」
     // （核心 loadEnterSelected）走的是同一條路，中間不重整。
@@ -406,7 +406,7 @@
     //   不再成長，活著的 interval 恆為 27，tick 速率全程 29~31/3s（＝不是漏，是兩隻角色與各種快取的穩態）。
     //   ⚠ 舊版走「sessionStorage 記一格 → location.reload → 重整後計時器接手載入」，重整途中任何一環
     //   （鍵被別人消掉、那格當下讀不到摘要）都只會安靜地停在首頁，玩家看到的就是「按了只是回首頁」。
-    function switchToSlot(n) {
+    function switchToSlot(n) {var __pi=__P.e(3830);try{
         if (!(n > 0) || typeof window.loadGame !== 'function') return;
         var ok = false;
         try { ok = (typeof slotSummary === 'function') && !!slotSummary(n); } catch (e) { ok = false; }
@@ -417,8 +417,8 @@
         if (!saveBeforeLeaving()) return;
         var m = document.getElementById('m-logout-modal'); if (m) m.classList.remove('open');
         showLogoutOverlay('已自動存檔，正在切換角色…');   // 下面是同步的、會卡住一下 → 先讓遮罩畫出來
-        requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
+        requestAnimationFrame(function () {var __pi=__P.e(3829);try{
+            requestAnimationFrame(function () {var __pi=__P.e(3828);try{
                 // ⚠ 蓋離線錨點必須排在最前面：stamp 看到 game-screen 被藏起來就會放棄（returnToCharacterSelect 會藏），
                 //   而 currentSlot 此時還是舊的＝錨點正好記在「要離開的這隻」身上。
                 try { if (window.__afk && window.__afk.stamp) window.__afk.stamp(); } catch (e) {}
@@ -429,18 +429,18 @@
                 if (!left) { hideLogoutOverlay(); alert('角色切換尚未完成，已保留目前角色。請先檢查存檔與修復。'); return; }
                 try { currentSlot = n; window.loadGame(); } catch (e) { try { console.warn('[AFK-mobile] 換角載入失敗', e); } catch (e2) {} }
                 hideLogoutOverlay();
-            });
-        });
-    }
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}}
 
-    function setView(id) {
+    function setView(id) {var __pi=__P.e(3831);try{
         if (document.body.classList.contains('mlog-open')) closeLog();   // 切欄一併收日誌
         document.body.classList.remove('mview-left', 'mview-center', 'mview-right');
         document.body.classList.add('mview-' + id);
         updateNavActive();
-    }
-    function currentView() { var m = document.body.className.match(/mview-(left|center|right)/); return m ? m[1] : null; }
-    function updateNavActive() {
+    }finally{__P.x(__pi)}}
+    function currentView() {var __pi=__P.e(3832);try{ var m = document.body.className.match(/mview-(left|center|right)/); return m ? m[1] : null; }finally{__P.x(__pi)}}
+    function updateNavActive() {var __pi=__P.e(3833);try{
         var nav = document.getElementById('m-nav'); if (!nav) return;
         var view = currentView(), logOpen = document.body.classList.contains('mlog-open');
         var btns = nav.querySelectorAll('.m-nav-btn');
@@ -448,18 +448,18 @@
             var id = btns[i].getAttribute('data-view');
             btns[i].classList.toggle('on', id === 'log' ? logOpen : (!logOpen && id === view));
         }
-    }
+    }finally{__P.x(__pi)}}
     // --m-nav-h：底部導覽實際佔高(含 safe-area padding)。無導覽(桌機/首頁)時 0 → 讓位規則自動失效。
-    function applyNavH() {
+    function applyNavH() {var __pi=__P.e(3834);try{
         var nav = document.getElementById('m-nav');
         var h = 0;
         if (nav && document.body.classList.contains('m-mobile')) {
             try { h = Math.ceil(nav.getBoundingClientRect().height); } catch (e) {}
         }
         document.documentElement.style.setProperty('--m-nav-h', h + 'px');
-    }
+    }finally{__P.x(__pi)}}
 
-    function buildNav() {
+    function buildNav() {var __pi=__P.e(3837);try{
         if (!detectMobile()) return;
         var gs = document.getElementById('game-screen');
         if (!gs || gs.classList.contains('hidden')) return;   // 只在遊戲畫面建
@@ -467,31 +467,31 @@
         moveLogToSheet();   // 手機一律把日誌搬出戰鬥欄（放進面板，預設收合）
         if (!document.getElementById('m-nav')) {
             var nav = document.createElement('div'); nav.id = 'm-nav';
-            VIEWS.forEach(function (v) {
+            VIEWS.forEach(function (v) {var __pi=__P.e(3836);try{
                 var btn = document.createElement('button');
                 btn.className = 'm-nav-btn'; btn.type = 'button';
                 btn.setAttribute('data-view', v.id); btn.textContent = v.label;
-                btn.addEventListener('click', v.id === 'log' ? toggleLog : (v.id === 'logout' ? doLogout : function (id) { return function () { setView(id); }; }(v.id)));
+                btn.addEventListener('click', v.id === 'log' ? toggleLog : (v.id === 'logout' ? doLogout : function (id) {var __pi=__P.e(3835);try{ return function () { setView(id); }; }finally{__P.x(__pi)}}(v.id)));
                 nav.appendChild(btn);
-            });
+            }finally{__P.x(__pi)}});
             document.body.appendChild(nav);
             var justEntered = true;   // nav 剛建立=剛進遊戲(navTick 每 1.5 秒重呼叫 buildNav,只有這輪為真)
         }
         if (!currentView()) setView('center');   // 預設戰鬥
         else updateNavActive();
         if (justEntered) autoOpenSysLog();   // 必須在 setView 之後:setView 會 closeLog,先開會被關掉
-    }
+    }finally{__P.x(__pi)}}
     // 登入即開日誌並切到「系統日誌」分頁:離線掛機結算摘要印在系統日誌,一進遊戲就看得到(使用者要求)。
     // ⚠ 系統日誌在 #combat-log-panel 內、由核心 switchLogTab('sys') 切;不是 #syslog-panel(那是世界頻道)。
     //   舊寫法 switchLog() 會把 mlog-sys 打開→顯示世界頻道、把離線摘要藏起來(標題也錯標成系統日誌)。
     // 只在「這次進入遊戲」做一次(nav 重建=重新登入才再做),之後玩家自己開關/切頁不受干擾。
-    function autoOpenSysLog() {
+    function autoOpenSysLog() {var __pi=__P.e(3838);try{
         openLog();
         if (document.body.classList.contains('mlog-sys')) switchLog();   // 確保顯示戰鬥/系統面板,不是世界頻道
         try { if (typeof switchLogTab === 'function') switchLogTab('sys'); } catch (e) {}   // 面板內分頁切到系統日誌(離線摘要在此)
         setLogTitle();
-    }
-    function navTick() {
+    }finally{__P.x(__pi)}}
+    function navTick() {var __pi=__P.e(3839);try{
         if (document.documentElement.dataset.mobileShell === 'unified') return;
         var gs = document.getElementById('game-screen');
         var inGame = detectMobile() && gs && !gs.classList.contains('hidden');
@@ -502,30 +502,30 @@
             document.body.classList.remove('mview-left', 'mview-center', 'mview-right');
         }
         applyNavH();
-    }
+    }finally{__P.x(__pi)}}
     // 嵌入式裝備視窗(js/19)的觸控捲動轉發:視窗是 body 層級 fixed、蓋滿分頁區,原生觸控捲不到 #game-screen。
     // 垂直拖曳改手動推 #game-screen.scrollTop(js/19 有掛 scroll→fitEquipmentWindowToViewport,視窗會跟著對齊);
     // 拖出位移就吞掉後續 click(capture),免得滑完誤點裝備格。
-    function bindEquipTouchScroll() {
+    function bindEquipTouchScroll() {var __pi=__P.e(3843);try{
         var win = document.getElementById('equipment-window');
         if (!win || win.__afkTouchScroll) return; win.__afkTouchScroll = true;
         var y0 = 0, st0 = 0, moved = false;
-        win.addEventListener('touchstart', function (e) {
+        win.addEventListener('touchstart', function (e) {var __pi=__P.e(3840);try{
             if (!document.body.classList.contains('m-mobile')) return;
             var gs = document.getElementById('game-screen'); if (!gs) return;
             y0 = e.touches[0].clientY; st0 = gs.scrollTop; moved = false;
-        }, { passive: true });
-        win.addEventListener('touchmove', function (e) {
+        }finally{__P.x(__pi)}}, { passive: true });
+        win.addEventListener('touchmove', function (e) {var __pi=__P.e(3841);try{
             if (!document.body.classList.contains('m-mobile')) return;
             var gs = document.getElementById('game-screen'); if (!gs) return;
             var dy = e.touches[0].clientY - y0;
             if (Math.abs(dy) > 8) moved = true;
             gs.scrollTop = st0 - dy;
-        }, { passive: true });
-        win.addEventListener('click', function (e) {
+        }finally{__P.x(__pi)}}, { passive: true });
+        win.addEventListener('click', function (e) {var __pi=__P.e(3842);try{
             if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); }
-        }, true);
-    }
+        }finally{__P.x(__pi)}}, true);
+    }finally{__P.x(__pi)}}
     if (document.documentElement.dataset.mobileShell !== 'unified') bindEquipTouchScroll();
 
     if (document.documentElement.dataset.mobileShell !== 'unified') setInterval(function () { if (!document.hidden) navTick(); }, 1500);   // 背景分頁不必維護版面;回前景由下一輪或下方 MutationObserver 補上
@@ -533,15 +533,15 @@
     // 🚀 遊戲畫面一顯示(#game-screen 移除 .hidden)就「立刻」重建手機殼,不等下一次 1.5s 輪詢。
     //    否則登入後會先看到上游桌機堆疊版面、隔最多 1.5 秒才 reshape 成手機殼(底部導覽/單欄)→ 明顯閃一下。
     //    MutationObserver 回呼在 class 變更後、下次繪製前以 microtask 觸發,手機殼多半趕在畫面繪出前套上。
-    (function () {
+    (function () {var __pi=__P.e(3844);try{
         var gs = document.getElementById('game-screen');
         if (!gs || typeof MutationObserver === 'undefined') return;
         try { new MutationObserver(function () { navTick(); }).observe(gs, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
-    })();
+    }finally{__P.x(__pi)}})();
 
     // ── 對外介面（afk-offline 沿用 isMobile；setView/openLog 供離線結算後開日誌）──
     //   setLog('sys')＝離線結算後把日誌切到「系統日誌」分頁（摘要印在那）；其餘只開日誌。
-    window.__afkm = { version: '2.0.0', logout: doLogout, isMobile: detectMobile, setView: setView, openLog: openLog, setLog: function (which) { if (which === 'sys') autoOpenSysLog(); else openLog(); } };
+    window.__afkm = { version: '2.0.0', logout: doLogout, isMobile: detectMobile, setView: setView, openLog: openLog, setLog: function (which) {var __pi=__P.e(3845);try{ if (which === 'sys') autoOpenSysLog(); else openLog(); }finally{__P.x(__pi)}} };
 
     try { console.log('[AFK-mobile] hooks OK — 手機薄殼（橫幅讓位·版面用上游原版）。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

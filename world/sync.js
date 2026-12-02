@@ -1,23 +1,23 @@
-'use strict';
-window.GiranSync=(()=>{
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());'use strict';
+window.GiranSync=(()=>{var __pi=__P.e(20361);try{
   let database, profileReady, pendingRestore=null, linked, queue=Promise.resolve();
   const pendingKey='giran.sync.pending', quotaMessage='今天的同步次數已用完';
-  function openSettings(){
-    return database ||= new Promise((resolve,reject)=>{
+  function openSettings(){var __pi=__P.e(20347);try{
+    return database ||= new Promise((resolve,reject)=>{var __pi=__P.e(20346);try{
       const req=indexedDB.open('giran-sync-settings',1);
       req.onupgradeneeded=()=>req.result.createObjectStore('link');
       req.onsuccess=()=>resolve(req.result);
       req.onerror=()=>{database=null;reject(req.error);};
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
   async function settings(value){
     const db=await openSettings();
-    return new Promise((resolve,reject)=>{
+    return new Promise((resolve,reject)=>{var __pi=__P.e(20349);try{
       const isWrite=value!==undefined,tx=db.transaction('link',isWrite?'readwrite':'readonly'),store=tx.objectStore('link');
       const req=!isWrite?store.get('current'):value===null?store.delete('current'):store.put(value,'current');
-      tx.oncomplete=()=>{const result=isWrite?value:req.result;linked=!!result;resolve(result);};
+      tx.oncomplete=()=>{var __pi=__P.e(20348);try{const result=isWrite?value:req.result;linked=!!result;resolve(result);}finally{__P.x(__pi)}};
       tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('未能儲存同步設定'));
-    });
+    }finally{__P.x(__pi)}});
   }
   async function request(action,data,leaving=false){
     const url=new URL(LineageSite.sync+'/'+action,location.href);
@@ -40,14 +40,14 @@ window.GiranSync=(()=>{
     if(!res.ok)throw await LineageTransfer.error(res);
     return res.json();
   }
-  function captured(legacy=false){
+  function captured(legacy=false){var __pi=__P.e(20350);try{
     window.GiranJournal?.flush();
     const keys=LineageRecovery.capture(localStorage);
     if(!LineageSaveBridge.roleKeys(keys).length)throw Error('這個瀏覽器尚未有角色存檔');
     if(!legacy)return LineageTransfer.forCode(keys);
     for(const k of Object.keys(keys))if(/^afk_diag_/.test(k)||['fb5_active_role_sessions_v1','lineage_admin_receipts_v1','lineage_growth_transaction_backup_v1'].includes(k))delete keys[k];
     return keys;
-  }
+  }finally{__P.x(__pi)}}
   async function checksum(keys){
     const raw=JSON.stringify(Object.keys(keys).sort().map(k=>[k,keys[k]]));
     return LineageClientCrypto.sha256(raw);
@@ -59,34 +59,34 @@ window.GiranSync=(()=>{
     const digest=await checksum(old)===link.digest?await checksum(filtered):link.digest;
     return settings({...link,digest,digestVersion:2,quotaUntil:0});
   }
-  function committed(reply,digest){
+  function committed(reply,digest){var __pi=__P.e(20351);try{
     const next={id:reply.id,revision:reply.revision,updated:reply.updated,digest,digestVersion:2,paused:false};
     if(reply.left===0){
       const offset=8*3600_000,day=86_400_000;
       next.quotaUntil=(Math.floor((Date.parse(reply.updated)+offset)/day)+1)*day-offset;
     }
     return settings(next);
-  }
-  function exclusive(fn){
+  }finally{__P.x(__pi)}}
+  function exclusive(fn){var __pi=__P.e(20352);try{
     if(navigator.locks)return navigator.locks.request('giran-sync-revision',fn);
     const next=queue.then(fn);
     queue=next.catch(()=>{});
     return next;
-  }
-  function profile(){
+  }finally{__P.x(__pi)}}
+  function profile(){var __pi=__P.e(20355);try{
     if(window.LineageCurrentProfile)return Promise.resolve(window.LineageCurrentProfile);
-    return profileReady||=new Promise((resolve,reject)=>{
+    return profileReady||=new Promise((resolve,reject)=>{var __pi=__P.e(20354);try{
       const script=document.createElement('script');script.src='merged/current-profile.js';
-      script.onload=()=>resolve(window.LineageCurrentProfile);script.onerror=()=>{profileReady=null;reject(Error('無法載入存檔版本對照'));};
+      script.onload=()=>resolve(window.LineageCurrentProfile);script.onerror=()=>{var __pi=__P.e(20353);try{profileReady=null;reject(Error('無法載入存檔版本對照'));}finally{__P.x(__pi)}};
       document.head.append(script);
-    });
-  }
-  function atMenu(){
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
+  function atMenu(){var __pi=__P.e(20356);try{
     const menu=document.getElementById('load-select-panel'),game=document.getElementById('game-screen');
     return !!menu&&!menu.classList.contains('hidden')&&game?.classList.contains('hidden')&&
       !document.hidden&&!document.body.classList.contains('giran-guest')&&!window.GiranPartyGuestPending;
-  }
-  function canReceive(){return atMenu()&&LineageRecovery.scan(LineageRecovery.capture(localStorage)).canRepair;}
+  }finally{__P.x(__pi)}}
+  function canReceive(){var __pi=__P.e(20357);try{return atMenu()&&LineageRecovery.scan(LineageRecovery.capture(localStorage)).canRepair;}finally{__P.x(__pi)}}
   async function receive(local,entry){
     const save=LineageSaveBridge.inspect(JSON.stringify(LineageTransfer.receive(entry.bundle,localStorage)));
     if(save.kind!=='full'||LineageRecovery.scan(save.keys).issues.some(row=>row.severity==='critical')||LineageRecovery.quarantinePlan(save.keys).count)throw Error('同步庫需要人工核對，請開啟存檔工具。');
@@ -191,25 +191,25 @@ window.GiranSync=(()=>{
         if(later&&later!==mark)void flush(away);
       }
     }
-    function leave(){
+    function leave(){var __pi=__P.e(20358);try{
       if(linked===false)return;
       away=true;
       localStorage.setItem(pendingKey,Date.now()+'-'+Math.random());
       void flush(true);
-    }
+    }finally{__P.x(__pi)}}
     const menu=document.getElementById('load-select-panel'),check=()=>checkMenu().catch(report);
     if(menu)new MutationObserver(check).observe(menu,{attributes:true,attributeFilter:['class']});
     setInterval(check,15_000);
     setInterval(flush,600_000);
-    function resume(){
+    function resume(){var __pi=__P.e(20359);try{
       away=false;
       if(localStorage.getItem(pendingKey))void flush();
       check();
-    }
+    }finally{__P.x(__pi)}}
     settings().then(resume).catch(report);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else resume();});
+    document.addEventListener('visibilitychange',()=>{var __pi=__P.e(20360);try{if(document.hidden)leave();else resume();}finally{__P.x(__pi)}});
     window.addEventListener('pagehide',leave);
     window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
   }
   return {settings,create,upload,preview,disconnect:()=>exclusive(()=>settings(null))};
-})();
+}finally{__P.x(__pi)}})();

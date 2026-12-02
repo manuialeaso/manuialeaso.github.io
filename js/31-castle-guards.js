@@ -1,4 +1,4 @@
-// ============================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ============================================================
 // js/31-castle-guards.js — 🏰 城堡護衛 v2（可招募的協同作戰角色）
 //   舊制「承擔 10% 傷害的城堡護衛」已移除；改為與召喚物同性質的可上場實體：
 //   ・招募後，同模式（一般/經典）所有主操作角色都會獲得護衛跟隨（血盟共用名冊）。
@@ -44,25 +44,25 @@ const CASTLE_GUARD_COST = 1000000;          // 每招募一隻的金幣
 const CASTLE_GUARD_REVIVE_MS = 30000;       // 死亡後 30 秒自動復活（不耗卷軸）
 const CASTLE_GUARD_HIRE_TICKS = Math.round(CASTLE_GUARD_REVIVE_MS / 100);   // 引擎 tick=100ms → 300 ticks
 
-function _guardSpecForCity(city) { return CASTLE_GUARD_BOOK[city] || null; }
-function _guardSpecForForm(form) { for (const k in CASTLE_GUARD_BOOK) if (CASTLE_GUARD_BOOK[k].form === form) return CASTLE_GUARD_BOOK[k]; return null; }
+function _guardSpecForCity(city) {var __pi=__P.e(2993);try{ return CASTLE_GUARD_BOOK[city] || null; }finally{__P.x(__pi)}}
+function _guardSpecForForm(form) {var __pi=__P.e(2994);try{ for (const k in CASTLE_GUARD_BOOK) if (CASTLE_GUARD_BOOK[k].form === form) return CASTLE_GUARD_BOOK[k]; return null; }finally{__P.x(__pi)}}
 
 // 血盟創盟王族盟主的魅力（跨存檔位讀·非當前角色）→ 可攜帶數量上限。
-function castleGuardLeaderCha() {
+function castleGuardLeaderCha() {var __pi=__P.e(2995);try{
     let role = (typeof clanLeaderRole === 'function') ? clanLeaderRole(player) : null;
     let lp = role && role.player;
     if (!lp) return 0;
     // 盟主的 d 可能未重算（讀自存檔）；優先取 d.cha，退而取六維 cha。
     let cha = (lp.d && Number(lp.d.cha)) || Number(lp.cha) || 0;
     return Math.max(0, Math.floor(cha));
-}
-function castleGuardCapacity() {   // floor(盟主魅力/15)·封頂 4
+}finally{__P.x(__pi)}}
+function castleGuardCapacity() {var __pi=__P.e(2996);try{   // floor(盟主魅力/15)·封頂 4
     return Math.max(0, Math.min(CASTLE_GUARD_MAX, Math.floor(castleGuardLeaderCha() / 15)));
-}
+}finally{__P.x(__pi)}}
 
 // 名冊（血盟模式共用）：{ city, count, hiredAt }｜null。
 //   動態驗證：血盟目前必須「持有 guards.city 這座城」，否則名冊失效（失去城堡／已佔領別城）。
-function castleGuardRosterActive() {
+function castleGuardRosterActive() {var __pi=__P.e(2997);try{
     if (typeof player === 'undefined' || !player || !player.cls) return null;
     let info = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
     if (!info || !info.guards) return null;
@@ -70,25 +70,25 @@ function castleGuardRosterActive() {
     if (!owned || owned !== info.guards.city) return null;   // 沒城 / 換城 → 失效
     if (!_guardSpecForCity(info.guards.city)) return null;
     return info.guards;
-}
+}finally{__P.x(__pi)}}
 // 實際跟隨數＝min(名冊已招募數, 目前魅力容量)。
-function castleGuardFollowCount() {
+function castleGuardFollowCount() {var __pi=__P.e(2998);try{
     let r = castleGuardRosterActive();
     if (!r) return 0;
     return Math.max(0, Math.min(r.count || 0, castleGuardCapacity()));
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 招募 / 遣散 / 失效 ----------
-function _guardWriteRoster(mutator) {
+function _guardWriteRoster(mutator) {var __pi=__P.e(3000);try{
     if (typeof _clanWithLock !== 'function') return { ok: false, error: '血盟系統未就緒。' };
     let mode = (typeof clanModeKey === 'function') ? clanModeKey(player) : 'normal';
-    return _clanWithLock(st => {
+    return _clanWithLock(st => {var __pi=__P.e(2999);try{
         let info = st.modes[mode];
         if (!info) return { commit: false, error: '你尚未加入血盟。' };
         return mutator(info) || {};
-    });
-}
-function hireCastleGuard(city) {
+    }finally{__P.x(__pi)}});
+}finally{__P.x(__pi)}}
+function hireCastleGuard(city) {var __pi=__P.e(3002);try{
     let spec = _guardSpecForCity(city);
     if (!spec) return;
     if (typeof siegeVictoryActive !== 'function' || !siegeVictoryActive()) { logSys('<span class="text-red-400">攻城獲勝（擁有城堡）期間才能招募城堡護衛。</span>'); return; }
@@ -101,14 +101,14 @@ function hireCastleGuard(city) {
     if (curCount >= cap) { logSys(`<span class="text-amber-300">已達可攜帶上限（${cap} 名·盟主魅力 ${castleGuardLeaderCha()}）。</span>`); return; }
     if ((player.gold || 0) < CASTLE_GUARD_COST) { logSys(`<span class="text-red-400">金幣不足，招募 ${spec.form} 需要 ${CASTLE_GUARD_COST.toLocaleString()} 金幣。</span>`); return; }
 
-    let res = _guardWriteRoster(info => {
+    let res = _guardWriteRoster(info => {var __pi=__P.e(3001);try{
         // 城堡不符或未持有 → 名冊視為空（換城時舊部隊本就失效）
         let g = info.guards && info.guards.city === city ? info.guards : null;
         let count = g ? (g.count || 0) : 0;
         if (count >= cap) return { commit: false, error: 'full' };
         info.guards = { city: city, count: count + 1, hiredAt: (g && g.hiredAt) || Date.now() };
         return { count: info.guards.count };
-    });
+    }finally{__P.x(__pi)}});
     if (!res.ok) { if (res.error && res.error !== 'full') logSys(`<span class="text-red-400">${res.error}</span>`); return; }
     player.gold -= CASTLE_GUARD_COST;
     logSys(`<span class="text-emerald-300 font-bold">招募了 ${spec.form}（第 ${res.count} 名·${spec.label}城）。</span>同盟同模式的角色都將獲得其跟隨。`);
@@ -116,13 +116,13 @@ function hireCastleGuard(city) {
     castleGuardSync(true);
     updateUI();
     let el = document.getElementById('interaction-content'); if (el) renderCastleGuard(el, city);
-}
-function disbandCastleGuards(city) {
-    let res = _guardWriteRoster(info => {
+}finally{__P.x(__pi)}}
+function disbandCastleGuards(city) {var __pi=__P.e(3004);try{
+    let res = _guardWriteRoster(info => {var __pi=__P.e(3003);try{
         if (!info.guards || (city && info.guards.city !== city)) return { commit: false };
         info.guards = null;
         return {};
-    });
+    }finally{__P.x(__pi)}});
     if (res.ok) {
         logSys('<span class="text-slate-300">已遣散城堡護衛。</span>');
         try { saveGame(); } catch (e) {}
@@ -131,17 +131,17 @@ function disbandCastleGuards(city) {
     castleGuardSync(true);
     updateUI();
     let el = document.getElementById('interaction-content'); if (el && city) renderCastleGuard(el, city);
-}
+}finally{__P.x(__pi)}}
 // 「宣戰其他城堡」時清空名冊（startSiege 成功後呼叫；宣戰自己的城會被上游 held===city 擋掉）。
-function castleGuardsOnSiegeDeclared() {
+function castleGuardsOnSiegeDeclared() {var __pi=__P.e(3005);try{
     let info = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
     if (!info || !info.guards) return;
     _guardWriteRoster(i => { i.guards = null; return {}; });
     if (player) player.guardsV2 = [];
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 數值反推（單一真相＝裸杜賓狗每擊平均·剔除夥伴精通） ----------
-function _guardDobBaseDps(lv) {
+function _guardDobBaseDps(lv) {var __pi=__P.e(3006);try{
     // 杜賓狗 apm=60（1 秒/擊）→ 每擊平均＝DPS。剔除 petMasteryDmgMult（護衛不吃寵物精通）。
     if (typeof petDerive !== 'function' || typeof PET_BOOK === 'undefined' || !PET_BOOK['杜賓狗']) return Math.max(1, lv * 1.2);
     let d = petDerive({ form: '杜賓狗', lv: Math.max(1, lv) });
@@ -149,8 +149,8 @@ function _guardDobBaseDps(lv) {
     let perHit = (d.flat + (d.dice + 1) / 2) * (d.damageMult || 1) * (d.attackMult || 1);
     let mm = (typeof petMasteryDmgMult === 'function') ? (petMasteryDmgMult() || 1) : 1;
     return Math.max(1, perHit / mm);
-}
-function _guardHit(lv, hitBonus) {   // 護衛命中＝自身等級＋部隊補強＋裸杜賓命中（剔除夥伴精通）
+}finally{__P.x(__pi)}}
+function _guardHit(lv, hitBonus) {var __pi=__P.e(3007);try{   // 護衛命中＝自身等級＋部隊補強＋裸杜賓命中（剔除夥伴精通）
     hitBonus = Math.max(0, Number(hitBonus) || 0);
     if (typeof petDerive === 'function' && typeof PET_BOOK !== 'undefined' && PET_BOOK['杜賓狗']) {
         let d = petDerive({ form: '杜賓狗', lv: Math.max(1, lv) });
@@ -158,8 +158,8 @@ function _guardHit(lv, hitBonus) {   // 護衛命中＝自身等級＋部隊補�
         if (d) return Math.max(1, Math.round(lv + hitBonus + (d.hit || 0) / hm));
     }
     return Math.max(1, Math.round(lv * 2.2 + hitBonus));
-}
-function guardDerive(g) {
+}finally{__P.x(__pi)}}
+function guardDerive(g) {var __pi=__P.e(3008);try{
     let spec = _guardSpecForForm(g.form); if (!spec) return { flat: 0, dice: 1, aspd: 10, hit: 1, ac: 10, dr: 0, mr: 0 };
     let lv = Math.max(1, g.lv || 1);
     let dps = spec.dpsRatio * _guardDobBaseDps(lv);
@@ -175,20 +175,20 @@ function guardDerive(g) {
         mr: spec.mrBase + Math.floor(lv / spec.mrLvDiv),
         aggroWeight: spec.aggroWeight,
     };
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 執行期實體同步（每個角色各自持有·依名冊維持隊形） ----------
-function guardRenderList() {   // 供 js/22 寵物圖層渲染（含死亡殘影 2 秒）
+function guardRenderList() {var __pi=__P.e(3009);try{   // 供 js/22 寵物圖層渲染（含死亡殘影 2 秒）
     if (typeof player === 'undefined' || !player || !player.cls) return [];
     const now = Date.now();
     return (player.guardsV2 || []).filter(s => !s._downed || (now - (s._diedAt || 0)) < 2000);
-}
-function guardV2List() { return (player && player.guardsV2) || []; }
-function guardAliveList() { return guardV2List().filter(s => s && !s._downed && (s.hp || 0) > 0); }   // 受害者池候選（未倒地·有血）
-function guardAggroWeight(s) { let sp = _guardSpecForForm(s && s.form); return sp ? sp.aggroWeight : 4; }   // 受擊權重（進 js/04 受害者池）
+}finally{__P.x(__pi)}}
+function guardV2List() {var __pi=__P.e(3010);try{ return (player && player.guardsV2) || []; }finally{__P.x(__pi)}}
+function guardAliveList() {var __pi=__P.e(3011);try{ return guardV2List().filter(s => s && !s._downed && (s.hp || 0) > 0); }finally{__P.x(__pi)}}   // 受害者池候選（未倒地·有血）
+function guardAggroWeight(s) {var __pi=__P.e(3012);try{ let sp = _guardSpecForForm(s && s.form); return sp ? sp.aggroWeight : 4; }finally{__P.x(__pi)}}   // 受擊權重（進 js/04 受害者池）
 
 // 依名冊維持場上護衛數量（缺補、換城/失效清空）；每次角色等級變動也重算數值。
-function castleGuardSync(force) {
+function castleGuardSync(force) {var __pi=__P.e(3013);try{
     if (typeof player === 'undefined' || !player || !player.cls) return;
     let r = castleGuardRosterActive();
     let want = r ? castleGuardFollowCount() : 0;
@@ -215,11 +215,11 @@ function castleGuardSync(force) {
     }
     // 同步每隻血量上限（等級變動）
     for (let s of player.guardsV2) { let mx = spec.hpPerLv * s.lv; if (s.mhp !== mx) { let ratio = s.mhp ? s.hp / s.mhp : 1; s.mhp = mx; if (!s._downed) s.hp = Math.max(1, Math.round(mx * ratio)); } }
-}
+}finally{__P.x(__pi)}}
 
 // ---------- tick（js/03 召喚階段呼叫） ----------
 let _guardSyncCd = 0;   // 🩹 v3.8.0 名冊驗證節流計數：castleGuardSync 會讀血盟共用狀態（localStorage＋LZ＋簽章＋JSON.parse），每 tick 讀取在補跑時嚴重拖慢
-function castleGuardTick() {
+function castleGuardTick() {var __pi=__P.e(3014);try{
     if (typeof player === 'undefined' || !player || !player.cls) return;
     if (player.dead) { if ((player.guardsV2 || []).length) { player.guardsV2 = []; renderGuardPanel(true); } return; }
     // 名冊驗證改「每 ~1 秒一次」，且補跑期間完全跳過（此期間玩家無法招募/遣散·名冊不會變）→ 免去補跑每 tick 的血盟狀態重讀
@@ -254,9 +254,9 @@ function castleGuardTick() {
     }
     // 死亡殘影過期清理（渲染保留 2 秒·倒地實體本身保留待復活）
     renderGuardPanel();
-}
+}finally{__P.x(__pi)}}
 
-function guardAttackOnce(s, d, t) {
+function guardAttackOnce(s, d, t) {var __pi=__P.e(3015);try{
     if(window.GiranCombat && !GiranCombat.permits(s,t,'basic'))return;
     if (typeof _petAnimAct === 'function') _petAnimAct(s, 'attack', t.uid);
     // 🛡️ v3.8.4 護衛比照寵物/召喚物吃「全隊攻擊光環」（用戶：護衛一併補齊）：teamIlluAura(自身, forMinion=true)
@@ -274,10 +274,10 @@ function guardAttackOnce(s, d, t) {
     logCombat(`<span class="text-cyan-300">${s.form}</span> 攻擊 <span class="${getMobColor(t.lv)}">${t.n}</span>，造成 ${dmg}${r === 20 ? '（重擊）' : ''} 點傷害。`, 'player');
     if (t.curHp <= 0) { let i = mapState.mobs.findIndex(x => x && x.uid === t.uid); if (i !== -1) killMob(i); }
     else { try { renderMobs(); } catch (e2) {} }
-}
+}finally{__P.x(__pi)}}
 
 // 怪物一般攻擊打護衛（js/04 受害者池呼叫·比照 enemyAttackSummon）
-function enemyAttackGuard(mob, s) {
+function enemyAttackGuard(mob, s) {var __pi=__P.e(3016);try{
     if(window.GiranCombat && !GiranCombat.permits(mob,s,'basic'))return;
     if (!mob || mob.curHp <= 0 || !s || s._downed || (s.hp || 0) <= 0) return;
     if (typeof _mobAnimTrigger === 'function') _mobAnimTrigger(mob, 'attack');
@@ -302,9 +302,9 @@ function enemyAttackGuard(mob, s) {
     logCombat(`<span class="${getMobColor(mob.lv)}">${mob.n}</span> 攻擊 <span class="text-cyan-300">${s.form}</span>，造成 ${dmg} 點傷害。`, 'enemy-attack', 'enemy');
     if (s.hp <= 0) _guardDown(s);
     renderGuardPanel();
-}
+}finally{__P.x(__pi)}}
 // 怪物攻擊型魔法作用於護衛（比照 applyMobMagicToSummon：只吃傷害型·純 CC/DoT 對其無效）
-function applyMobMagicToGuard(mob, sk, s) {
+function applyMobMagicToGuard(mob, sk, s) {var __pi=__P.e(3017);try{
     if (!mob || mob.curHp <= 0 || !sk || !sk.dmg || !s || s._downed || (s.hp || 0) <= 0) return;
     let d = guardDerive(s);
     let mr = d.mr || 0, dr = d.dr || 0;
@@ -320,29 +320,29 @@ function applyMobMagicToGuard(mob, sk, s) {
     if (sk.vamp || sk.vampFull) { let heal = sk.vampFull ? dmg : roll(sk.vamp[0], sk.vamp[1]); mob.curHp = Math.min(mob.hp, mob.curHp + heal); }
     if (s.hp <= 0) _guardDown(s);
     renderGuardPanel();
-}
-function _guardDown(s) {
+}finally{__P.x(__pi)}}
+function _guardDown(s) {var __pi=__P.e(3018);try{
     s.hp = 0; s._downed = true; s._diedAt = Date.now();
     s._reviveAt = Date.now() + CASTLE_GUARD_REVIVE_MS;
     if (typeof _petAnimAct === 'function') _petAnimAct(s, 'death');
     logCombat(`<span class="text-cyan-300">${s.form}</span> 倒下了，將於 30 秒後自動歸隊。`, 'magic', 'summon');
-}
+}finally{__P.x(__pi)}}
 
 // ---------- 隊伍面板 HP 卡（比照召喚物·由 renderSquadPanel 併入） ----------
 let _guardPanelSig = '', _guardPanelAt = 0;
-function guardTeamSignature() {
+function guardTeamSignature() {var __pi=__P.e(3019);try{
     try {
         let list = guardV2List();
         // ⚡ 11-29：血量不再進簽章（每 5% 就整個隊伍面板重建，次元每秒約 2 次）；血條與復活倒數改由 _squadLiveBars 就地更新
         return list.map(s => [s.uid, s.form, s.lv || 1, s._downed ? -1 : 1].join(':')).join('|');
     } catch (e) { return ''; }
-}
-function renderGuardTeamHTML() {
+}finally{__P.x(__pi)}}
+function renderGuardTeamHTML() {var __pi=__P.e(3021);try{
     try {
         let list = guardV2List();
         if (!list.length) return '';
         let now = Date.now();
-        let rows = list.map(s => {
+        let rows = list.map(s => {var __pi=__P.e(3020);try{
             let hpPct = Math.max(0, Math.min(100, Math.floor((s.hp || 0) / Math.max(1, s.mhp || 1) * 100)));
             let reviveSec = s._downed && s._reviveAt ? Math.max(0, Math.ceil((s._reviveAt - now) / 1000)) : 0;
             return `<div class="bg-slate-800/80 border border-cyan-800 rounded px-2 py-1 text-xs flex items-center gap-2">
@@ -352,13 +352,13 @@ function renderGuardTeamHTML() {
                     <div class="bar-text text-white" data-live-hptxt="${s.uid}" style="font-size:10px;line-height:12px;">${s._downed ? '復活 ' + reviveSec + 's' : (s.hp || 0) + '/' + (s.mhp || 0)}</div>
                 </div>
             </div>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         return `<div class="flex items-center justify-between gap-2 pt-1 border-t border-cyan-900/70">
                 <span class="text-cyan-300 font-bold text-xs">城堡護衛（${list.length}）</span>
             </div>${rows}`;
     } catch (e) { return ''; }
-}
-function renderGuardPanel(force) {
+}finally{__P.x(__pi)}}
+function renderGuardPanel(force) {var __pi=__P.e(3022);try{
     if (!force && typeof catchupActive === 'function' && catchupActive()) return;   // 🩹 v3.8.0 補跑期間不重繪隊伍面板（renderSquadPanel 無補跑閘·會每 tick 全量重建 DOM）；補跑結束後下一個 tick 自動刷新
     try {
         let sig = guardTeamSignature();
@@ -371,11 +371,11 @@ function renderGuardPanel(force) {
         if (typeof _squadSigTeam !== 'undefined') _squadSigTeam = '';
         if (typeof renderSquadPanel === 'function') renderSquadPanel();
     } catch (e) {}
-}
-setInterval(() => { try { renderGuardPanel(); } catch (e) {} }, 500);
+}finally{__P.x(__pi)}}
+setInterval(() => {var __pi=__P.e(3023);try{ try { renderGuardPanel(); } catch (e) {} }finally{__P.x(__pi)}}, 500);
 
 // ---------- 招募視窗（三城堡 NPC 分派） ----------
-function renderCastleGuard(div, city) {
+function renderCastleGuard(div, city) {var __pi=__P.e(3024);try{
     if (typeof _activePanel !== 'undefined') _activePanel = null;
     let spec = _guardSpecForCity(city); if (!spec || !div) return;
     let owned = (typeof clanGetCastleCity === 'function') ? clanGetCastleCity(player) : null;
@@ -417,4 +417,4 @@ function renderCastleGuard(div, city) {
         ${statLine}
         <div class="mt-1">${statusHtml}</div>
     </div>`;
-}
+}finally{__P.x(__pi)}}

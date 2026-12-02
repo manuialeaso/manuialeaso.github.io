@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-banner.js — 「非官方轉載橫幅」讓位（基礎設施層，無開關、不可被玩家關掉）
  *
  * 上游在非官方網域會蓋一條 position:fixed;top:0 的橫幅（js/00-data.js 的 _origEnforce，
@@ -16,14 +16,14 @@
  * 官方網域沒有橫幅 → 量到 0px、不掛 body.afk-bar → 所有規則等同不存在。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(3215);try{
 
     // 上游全螢幕彈窗/浮動窗清單：afk-mobile 的手機規則也吃這兩份（經 AFK_BANNER 取得，單一來源）。
     var MODAL_HOSTS = '#autosell-rule-modal, #autosell-preview-modal, #poly-modal, #osiris-box-modal, #summon-select-overlay, #pet-evo-overlay, #pet-gear-overlay, #card-book, #equip-book, #misc-book, #relic-book, #collection-panel, #offline-reward-modal, #afk-poly-book, #afk-arts-modal, #afk-cardpick, #afk-hotbar-pick, #m-diag-modal';
     var MODAL_BOXES = '#autosell-rule-modal .as-box, #autosell-preview-modal > div, #poly-modal > div, #osiris-box-modal > div, #summon-select-overlay > div, #pet-evo-overlay > div, #pet-gear-overlay > div, #card-book > div, #equip-book > div, #misc-book > div, #relic-book > div, #collection-panel > div, #offline-reward-modal > div, #afk-poly-book > *, #afk-arts-modal > *, #afk-cardpick > div, #afk-hotbar-pick > *, #m-diag-modal > *';   // 2026-10-27：外掛自己的全螢幕視窗也要讓開橫幅（變身收集冊的關閉鈕被蓋住）
 
     // 橫幅特徵：position:fixed、top:0、z-index 極大、內含官方站字樣。官方網域無此元素→高度 0。
-    function findBanner() {
+    function findBanner() {var __pi=__P.e(3208);try{
         var els = document.body ? document.body.children : [];
         for (var i = 0; i < els.length; i++) {
             var e = els[i], s;
@@ -34,10 +34,10 @@
             }
         }
         return null;
-    }
+    }finally{__P.x(__pi)}}
 
     var _styleInjected = false;
-    function ensureStyle() {
+    function ensureStyle() {var __pi=__P.e(3209);try{
         if (_styleInjected) return; _styleInjected = true;
         var st = document.createElement('style');
         st.id = 'afk-banner-offset';
@@ -70,17 +70,17 @@
             + '  body.afk-bar #equipment-window:not(.equipment-window-embedded) .equipment-window-frame{ top: calc(50% + var(--orig-bar-h, 0px) / 2) !important; max-height: calc(100dvh - 16px - var(--orig-bar-h, 0px)) !important; }\n'
             + '}\n';
         (document.head || document.documentElement).appendChild(st);
-    }
+    }finally{__P.x(__pi)}}
 
     var _barRO = null, _barEl = null;
-    function applyBarH() {
+    function applyBarH() {var __pi=__P.e(3210);try{
         var h = _barEl ? Math.ceil(_barEl.getBoundingClientRect().height) : 0;
         if (h > 0) h += 6;   // 安全邊距：橫幅換行/字重/邊距量測誤差，多讓一點確保完全不被蓋
         document.documentElement.style.setProperty('--orig-bar-h', h + 'px');
         // 有橫幅才掛：讓位規則全掛在 body.afk-bar 之下，官方站(無橫幅)整組不生效。
         if (document.body) document.body.classList.toggle('afk-bar', h > 0);
-    }
-    function measureBar() {
+    }finally{__P.x(__pi)}}
+    function measureBar() {var __pi=__P.e(3211);try{
         var bar = findBanner();
         if (bar !== _barEl) {
             _barEl = bar;
@@ -91,30 +91,30 @@
             }
         }
         applyBarH();
-    }
+    }finally{__P.x(__pi)}}
 
     window.AFK_BANNER = {
         el: function () { return _barEl; },
         // 橫幅底端 y 座標(含安全邊距)；無橫幅回 0。要「自己算讓位」的外掛用這個，不必各自掃 DOM。
-        bottom: function () {
+        bottom: function () {var __pi=__P.e(3212);try{
             var h = 0;
             try { h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--orig-bar-h')) || 0; } catch (e) {}
             return h;
-        },
+        }finally{__P.x(__pi)}},
         remeasure: measureBar,
         MODAL_HOSTS: MODAL_HOSTS,
         MODAL_BOXES: MODAL_BOXES
     };
 
-    function run() {
+    function run() {var __pi=__P.e(3213);try{
         ensureStyle();
         measureBar();
         console.log('[AFK-banner] hooks OK — 橫幅讓位已就緒（' + (_barEl ? '偵測到橫幅' : '無橫幅') + '）。');
-    }
+    }finally{__P.x(__pi)}}
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
     else run();
 
     // 橫幅可能晚出現（gameLoop 會重掛）、換行高度隨寬度變 → 量測數次 + resize 時重量。
     window.addEventListener('resize', measureBar);
-    var _n = 0, _iv = setInterval(function () { measureBar(); if (++_n >= 12) clearInterval(_iv); }, 1000);
-})();
+    var _n = 0, _iv = setInterval(function () {var __pi=__P.e(3214);try{ measureBar(); if (++_n >= 12) clearInterval(_iv); }finally{__P.x(__pi)}}, 1000);
+}finally{__P.x(__pi)}})();

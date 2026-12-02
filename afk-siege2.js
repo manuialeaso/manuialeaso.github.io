@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-siege2.js — 攻城、守城戰第二版（設計稿 docs/castle-defense-design.md，玩家 2026-11-03 確認；外掛開關 siege2，預設開）
  *
  * 一、時間：固定每週五 台灣時間 20:00～21:00（玩家 11-04 03:58）。只有持有城堡的帳號（一般模式）會遇到；血盟頁可以關掉守城戰。
@@ -34,7 +34,7 @@
  * 測試：window.__afkSiege2（now 可覆寫、各步驟可強制觸發）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14071);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'siege2', name: '每週守城戰（攻城守城第二版）', group: '遊戲內容', seal: true, def: true,
     desc: '每週五 20:00～21:00 有血盟來攻你的城：回防進守城戰副本（30 分鐘 25 波），不回防就可能失去 1～2 座城；失去的城 3 天後可以打回來' });
@@ -42,12 +42,12 @@
   if (typeof DB === 'undefined' || !DB.mobs || typeof SIEGE_CITY === 'undefined' || !W.__afkCastleWar) { console.warn('[AFK-siege2] 找不到攻城／七城系統，略過'); return; }
 
   var CW = W.__afkCastleWar;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var clog = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var cityName = function (c) { return (SIEGE_CITY[c] && SIEGE_CITY[c].name) || c; };
+  var P = function () {var __pi=__P.e(13871);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(13872);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(13873);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var clog = function (h) {var __pi=__P.e(13874);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(13876);try{ return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(13875);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var cityName = function (c) {var __pi=__P.e(13877);try{ return (SIEGE_CITY[c] && SIEGE_CITY[c].name) || c; }finally{__P.x(__pi)}};
 
   // ── 設定（煙霧測試調整用的旋鈕都在這裡）──
   var CFG = {
@@ -65,8 +65,8 @@
     //   roundAtk[r]：這一輪的傷害（不含 HP、命中）再 × roundAtk[r]——後兩輪 HP 照表升高、傷害壓低，打得慢的隊伍靠「越拖越強」被拖垮
     def: { rounds: 5, perRound: 5, size: 8, roundStart: [0.6, 1, 1.4, 4.5, 7.5], waveSteps: [0.1, 0.1, 0.15, 0.7, 0.7], roundAtk: [1, 1, 1, 0.5, 0.4],
       limitTicks: 18000, pause: 30, flipPause: 30,
-      mult: function (w) { var D = CFG.def, r = Math.min(D.rounds - 1, Math.floor((w - 1) / D.perRound)), k = (w - 1) % D.perRound; return D.roundStart[r] + D.waveSteps[r] * k; },
-      atkMult: function (w) { var D = CFG.def, r = Math.min(D.rounds - 1, Math.floor((w - 1) / D.perRound)); return (D.roundAtk && D.roundAtk[r] != null) ? D.roundAtk[r] : 1; } },
+      mult: function (w) {var __pi=__P.e(13878);try{ var D = CFG.def, r = Math.min(D.rounds - 1, Math.floor((w - 1) / D.perRound)), k = (w - 1) % D.perRound; return D.roundStart[r] + D.waveSteps[r] * k; }finally{__P.x(__pi)}},
+      atkMult: function (w) {var __pi=__P.e(13879);try{ var D = CFG.def, r = Math.min(D.rounds - 1, Math.floor((w - 1) / D.perRound)); return (D.roundAtk && D.roundAtk[r] != null) ? D.roundAtk[r] : 1; }finally{__P.x(__pi)}} },
     retake: { waves: 5, size: 8, from: 0.7, to: 1.5, limitTicks: 18000, pause: 30, dia: 5000 },
     // 全隊（你＋傭兵）合計能倒下的次數；超過＝失守／奪回戰失敗（玩家 11-03 11:19）
     downs: 5,
@@ -107,51 +107,51 @@
   var api = {};
   api.now = function () { return Date.now(); };
   var now = function () { return api.now(); };
-  var dayNum = function (t) { return Math.floor((t + CFG.tz) / 86400000); };
+  var dayNum = function (t) {var __pi=__P.e(13880);try{ return Math.floor((t + CFG.tz) / 86400000); }finally{__P.x(__pi)}};
   var dayStart = function (dn) { return dn * 86400000 - CFG.tz; };
   var dow = function (t) { return (dayNum(t) + 4) % 7; };   // 0＝週日（1970-01-01 是週四）
   var weekOf = function (t) { return dayNum(t) - dow(t); };   // 這一週週日的日序號＝週次
 
   // ── 存檔（帳號共用、只有一般模式；localStorage）──
   var KEY = 'afk_siege2_v1';
-  var read = function () { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
-  var store = function () {
+  var read = function () {var __pi=__P.e(13881);try{ try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }finally{__P.x(__pi)}};
+  var store = function () {var __pi=__P.e(13883);try{
     var o = read();
     o.lost = (o.lost && typeof o.lost === 'object') ? o.lost : {};
     o.shameUntil = Number(o.shameUntil) || 0;
     // 舊存檔的 7 天鎖縮成「失守時間＋3 天」
-    Object.keys(o.lost).forEach(function (c) { var li = o.lost[c]; if (li && li.at && li.lockUntil > li.at + CFG.lockMs) li.lockUntil = li.at + CFG.lockMs; });
+    Object.keys(o.lost).forEach(function (c) {var __pi=__P.e(13882);try{ var li = o.lost[c]; if (li && li.at && li.lockUntil > li.at + CFG.lockMs) li.lockUntil = li.at + CFG.lockMs; }finally{__P.x(__pi)}});
     return o;
-  };
-  var write = function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
-  var unifiedAll = function () { try { var d = CW.data(); return !!(d && d.allWarDone); } catch (e) { return false; } };
-  var lvMax = function () { return unifiedAll() ? CFG.uMax : CFG.lvMax; };
-  var lvOf = function (o) { return Math.max(0, Math.min(lvMax(), Math.floor(Number((o || store()).level) || 0))); };
-  var lvText = function (n) { return '守城難度 Lv ' + n + '／' + lvMax() + (unifiedAll() ? '（統一天下：守城難度起點降低、每級升得慢）' : ''); };
-  var lvK = function (n) { n = Math.max(0, n || 0); return unifiedAll() ? CFG.uHp0 + CFG.uHpStep * n : 1 + CFG.lvStep * n; };
-  var lvA = function (n) { n = Math.max(0, n || 0); return unifiedAll() ? CFG.uAtk0 + CFG.uAtkStep * n : 1 + (CFG.lvAtkStep || 0) * n; };
+  }finally{__P.x(__pi)}};
+  var write = function (o) {var __pi=__P.e(13884);try{ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }finally{__P.x(__pi)}};
+  var unifiedAll = function () {var __pi=__P.e(13885);try{ try { var d = CW.data(); return !!(d && d.allWarDone); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var lvMax = function () {var __pi=__P.e(13886);try{ return unifiedAll() ? CFG.uMax : CFG.lvMax; }finally{__P.x(__pi)}};
+  var lvOf = function (o) {var __pi=__P.e(13887);try{ return Math.max(0, Math.min(lvMax(), Math.floor(Number((o || store()).level) || 0))); }finally{__P.x(__pi)}};
+  var lvText = function (n) {var __pi=__P.e(13888);try{ return '守城難度 Lv ' + n + '／' + lvMax() + (unifiedAll() ? '（統一天下：守城難度起點降低、每級升得慢）' : ''); }finally{__P.x(__pi)}};
+  var lvK = function (n) {var __pi=__P.e(13889);try{ n = Math.max(0, n || 0); return unifiedAll() ? CFG.uHp0 + CFG.uHpStep * n : 1 + CFG.lvStep * n; }finally{__P.x(__pi)}};
+  var lvA = function (n) {var __pi=__P.e(13890);try{ n = Math.max(0, n || 0); return unifiedAll() ? CFG.uAtk0 + CFG.uAtkStep * n : 1 + (CFG.lvAtkStep || 0) * n; }finally{__P.x(__pi)}};
 
-  var on = function () { return !(T && !T.enabled('siege2')); };
+  var on = function () {var __pi=__P.e(13891);try{ return !(T && !T.enabled('siege2')); }finally{__P.x(__pi)}};
   W.__afkSiege2On = function () { return on(); };   // afk-castlewar：開著時不判定「離線跨午夜 5% 失城」
-  var classic = function () { var p = P(); return !!(p && p.classicMode); };
-  var held = function () { try { return CW.held() || []; } catch (e) { return []; } };
-  var homeCity = function () { try { return CW.homeCity(); } catch (e) { return null; } };
-  var exempt = function (p) {
+  var classic = function () {var __pi=__P.e(13892);try{ var p = P(); return !!(p && p.classicMode); }finally{__P.x(__pi)}};
+  var held = function () {var __pi=__P.e(13893);try{ try { return CW.held() || []; } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var homeCity = function () {var __pi=__P.e(13894);try{ try { return CW.homeCity(); } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var exempt = function (p) {var __pi=__P.e(13896);try{
     p = p || P(); if (!p) return false;
     try { var RP = W.__afkRelicPlus; if (RP && RP.equippedEvo) return RP.equippedEvo(p).length >= 6; } catch (e) {}
-    var n = 0; try { Object.keys(p.eq || {}).forEach(function (k) { var it = p.eq[k], d = it && DB.items[it.id]; if (d && d.relicEvo != null) n++; }); } catch (e) {}
+    var n = 0; try { Object.keys(p.eq || {}).forEach(function (k) {var __pi=__P.e(13895);try{ var it = p.eq[k], d = it && DB.items[it.id]; if (d && d.relicEvo != null) n++; }finally{__P.x(__pi)}}); } catch (e) {}
     return n >= 6;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 週排程 ──
-  var newWeek = function (wk, t, first) {
+  var newWeek = function (wk, t, first) {var __pi=__P.e(13897);try{
     var base = dayStart(wk + CFG.day), at = base + CFG.startH * 3600000;
     var c = { week: wk, day: CFG.day, assembleAt: at, askAt: at + CFG.askDelay, deadline: at + CFG.askDelay + CFG.answerWindow, endAt: at + CFG.entryMin * 60000, status: 'none' };
     if (first && t >= c.deadline) c.status = 'skip';   // 第一次開啟（或剛打開守城戰）時這週五已經過了：這週不算
     if (read().off) c.status = 'off';
     return c;
-  };
-  var ensureWeek = function (o) {
+  }finally{__P.x(__pi)}};
+  var ensureWeek = function (o) {var __pi=__P.e(13898);try{
     var t = now(), wk = weekOf(t);
     if (!o.cur) { o.cur = newWeek(wk, t, true); return true; }
     if (o.cur.week !== wk) {
@@ -160,24 +160,24 @@
       return true;
     }
     return false;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 失城 ──
-  var rollCount = function () {
+  var rollCount = function () {var __pi=__P.e(13899);try{
     var r = Math.random(), acc = 0;
     for (var i = 0; i < CFG.loss.length; i++) { acc += CFG.loss[i][0]; if (r < acc) return CFG.loss[i][1]; }
     return 0;
-  };
-  var pickTargets = function (n, first) {
+  }finally{__P.x(__pi)}};
+  var pickTargets = function (n, first) {var __pi=__P.e(13901);try{
     var h = held(), home = homeCity(), out = [];
     if (first && h.indexOf(first) >= 0) out.push(first);
-    var rest = h.filter(function (c) { return c !== home && out.indexOf(c) < 0; });
+    var rest = h.filter(function (c) {var __pi=__P.e(13900);try{ return c !== home && out.indexOf(c) < 0; }finally{__P.x(__pi)}});
     for (var i = rest.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = rest[i]; rest[i] = rest[j]; rest[j] = x; }
     rest.forEach(function (c) { if (out.length < n) out.push(c); });
     if (out.length < n && home && h.indexOf(home) >= 0 && out.indexOf(home) < 0) out.push(home);
     return out.slice(0, n);
-  };
-  var loseCastle = function (city, o, why) {
+  }finally{__P.x(__pi)}};
+  var loseCastle = function (city, o, why) {var __pi=__P.e(13903);try{
     var p = P(), d = CW.data();
     if (d.castles.indexOf(city) < 0) {
       var main0 = null; try { main0 = clanGetCastleCity(p); } catch (e) {}
@@ -189,7 +189,7 @@
     var main = null; try { main = clanGetCastleCity(p); } catch (e) {}
     if (main === city) {
       var next = d.castles.length ? d.castles[d.castles.length - 1] : null;
-      try { var mk = (typeof clanModeKey === 'function') ? clanModeKey(p) : 'normal'; _clanWithLock(function (st) { var info = st.modes[mk]; if (!info) return { commit: false }; info.castle = next; return {}; }); } catch (e) {}
+      try { var mk = (typeof clanModeKey === 'function') ? clanModeKey(p) : 'normal'; _clanWithLock(function (st) {var __pi=__P.e(13902);try{ var info = st.modes[mk]; if (!info) return { commit: false }; info.castle = next; return {}; }finally{__P.x(__pi)}}); } catch (e) {}
       try { rememberCastleOwnerCity(next); } catch (e) {}
     }
     if (d.home === city) d.home = null;
@@ -201,21 +201,21 @@
     o.shameUntil = Math.max(o.shameUntil || 0, t + CFG.shameMs);
     sys('<span class="text-red-400 font-bold">🏴 ' + esc(why || '敵軍') + '攻破了' + esc(cityName(city)) + '——你的血盟失去了這座城。</span><span class="text-slate-300">3 天內不能對它宣戰；你身上多了「城陷之恥」（1 天：在狩獵區面板 −50）。</span>');
     return true;
-  };
-  var afterLoss = function () { try { CW.syncWar(true); } catch (e) {} try { calcStats(); updateUI(); saveGame(); } catch (e) {} };
+  }finally{__P.x(__pi)}};
+  var afterLoss = function () {var __pi=__P.e(13904);try{ try { CW.syncWar(true); } catch (e) {} try { calcStats(); updateUI(); saveGame(); } catch (e) {} }finally{__P.x(__pi)}};
   // 不回防／沒回應：擲骰
-  var noDefense = function (o, why) {
+  var noDefense = function (o, why) {var __pi=__P.e(13906);try{
     var c = o.cur; if (!c) return 0;
     var n = rollCount(), lost = [];
-    if (n > 0 && held().length) pickTargets(n, c.target).forEach(function (city) { if (loseCastle(city, o, c.clan ? '「' + c.clan + '」' : '')) lost.push(city); });
+    if (n > 0 && held().length) pickTargets(n, c.target).forEach(function (city) {var __pi=__P.e(13905);try{ if (loseCastle(city, o, c.clan ? '「' + c.clan + '」' : '')) lost.push(city); }finally{__P.x(__pi)}});
     c.status = 'resolved'; c.result = lost.length ? 'lost' : 'spared'; c.lostCities = lost; c.why = why || 'no';
     if (lost.length && lvOf(o)) { o.level = 0; sys('<span class="text-slate-300">城被攻破，守城難度歸零。</span>'); }
     if (!lost.length) sys('<span class="text-amber-200">' + (c.clan ? '「' + esc(c.clan) + '」' : '敵軍') + '在城下僵持了一陣，最後收兵離去——這次沒有失去任何城。</span>');
     write(o); if (lost.length) afterLoss();
     return lost.length;
-  };
+  }finally{__P.x(__pi)}};
   // 上一週沒處理完的（離線、關掉遊戲）：補結算
-  var settlePast = function (o, weekOver) {
+  var settlePast = function (o, weekOver) {var __pi=__P.e(13907);try{
     var c = o.cur; if (!c || c.status === 'resolved' || c.status === 'skip' || c.status === 'exempt' || c.status === 'off') return;
     if (o.off && c.status === 'none') { c.status = 'off'; return; }
     var t = now();
@@ -227,20 +227,20 @@
     }
     if (c.status === 'assembled' || c.status === 'asked') { if (t >= c.deadline || weekOver) noDefense(o, 'noanswer'); return; }
     if (c.status === 'defending' && !run && (defExpired(c, t) || weekOver)) { if (defExpired(c, t)) timeUpOff(o, '時間到'); else defenseFail(o, '時間到'); }
-  };
-  var eligible = function () { var p = P(); return !!(p && !p.classicMode && held().length && !exempt(p)); };
-  var clanName = function () {
+  }finally{__P.x(__pi)}};
+  var eligible = function () {var __pi=__P.e(13908);try{ var p = P(); return !!(p && !p.classicMode && held().length && !exempt(p)); }finally{__P.x(__pi)}};
+  var clanName = function () {var __pi=__P.e(13909);try{
     try { var w = npcClanGetWorld(P()); var cl = (w && w.clans || []).filter(Boolean); if (cl.length) return cl[Math.floor(Math.random() * cl.length)].name; } catch (e) {}
     return '黑旗';
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 每秒檢查 ──
   // 守城戰（不在戰場上時）：進過場＝30 分鐘照走（離開的時間也算）；還沒進過場＝21:00
-  var defExpired = function (c, t) {
+  var defExpired = function (c, t) {var __pi=__P.e(13910);try{
     if (c.prog) return (c.prog.used || 0) + Math.max(0, t - (c.prog.at || t)) / 100 >= CFG.def.limitTicks;
     return t >= c.endAt;
-  };
-  var step = function () {
+  }finally{__P.x(__pi)}};
+  var step = function () {var __pi=__P.e(13911);try{
     var p = P();
     if (run && p && p.dead && onMap()) onDeath();
     else if (run && (!p || !onMap())) finish(p && p.dead ? 'lose' : 'leave', p && p.dead ? '倒下' : '離開戰場');
@@ -264,8 +264,8 @@
     if (changed) write(o);
     shameWatch();
     ui();
-  };
-  var assemble = function (o, force) {
+  }finally{__P.x(__pi)}};
+  var assemble = function (o, force) {var __pi=__P.e(13912);try{
     var c = o.cur; if (!c) return false;
     if (!force && !eligible()) return false;
     c.clan = c.clan || clanName(); c.target = c.target || pickTargets(1)[0] || null;
@@ -274,8 +274,8 @@
     sys('<span class="text-red-400 font-bold">⚔ 「' + esc(c.clan) + '」血盟正在集結，目標是你的城堡……</span><span class="text-slate-300">（3 分鐘後宣戰）</span>');
     try { if (typeof showToast === 'function') showToast('⚔ 「' + c.clan + '」血盟正在集結，目標是你的城堡……'); } catch (e) {}
     return true;
-  };
-  var answer = function (yes) {
+  }finally{__P.x(__pi)}};
+  var answer = function (yes) {var __pi=__P.e(13913);try{
     var o = store(), c = o.cur; if (!c || (c.status !== 'asked' && c.status !== 'assembled')) return false;
     closePop();
     if (!yes) { noDefense(o, 'refuse'); ui(); return true; }
@@ -283,8 +283,8 @@
     sys('<span class="text-amber-200 font-bold">🏰 你決定回防' + esc(cityName(c.target)) + '！</span><span class="text-slate-300">守城戰：30 分鐘內擋下 25 波敵軍。全隊合計只能倒下 5 次——你倒下會原地復活、改成攻城把那一波奪回來；第 6 次倒下、30 分鐘到還沒守完、或放棄，就會失去這座城。</span>');
     if (!busy()) enterDefense();
     ui(); return true;
-  };
-  var defenseFail = function (o, why) {
+  }finally{__P.x(__pi)}};
+  var defenseFail = function (o, why) {var __pi=__P.e(13914);try{
     var c = o.cur; if (!c) return;
     var city = c.target && held().indexOf(c.target) >= 0 ? c.target : pickTargets(1)[0];
     var ok = city ? loseCastle(city, o, c.clan ? '「' + c.clan + '」' : '') : false;
@@ -292,23 +292,23 @@
     var was = lvOf(o); o.level = 0;
     sys('<span class="text-red-300 font-bold">守城失敗' + (was ? '，' + lvText(0).replace('守城難度 ', '守城難度歸零（') + '）' : '') + '。</span>');
     write(o); if (ok) afterLoss();
-  };
+  }finally{__P.x(__pi)}};
   // 不在戰場上時 30 分鐘到：進度已經在第 5 輪＝撐住了（守城成功），否則失守
-  var timeUpOff = function (o, why) {
+  var timeUpOff = function (o, why) {var __pi=__P.e(13917);try{
     var c = o.cur; if (!c) return;
     if (c.prog && Math.floor((c.prog.wave | 0) / CFG.def.perRound) + 1 >= CFG.holdRound) {
       if (W.LineageClanRewards) {
         var expected = [c.week,c.assembleAt,c.target].join('|');
-        return W.LineageClanRewards.settle('守城逾時獎勵', function () {
+        return W.LineageClanRewards.settle('守城逾時獎勵', function () {var __pi=__P.e(13916);try{
           var live = store(), next = live.cur;
           if (!next || next.status !== 'defending' || [next.week,next.assembleAt,next.target].join('|') !== expected) return null;
-          return function () {
+          return function () {var __pi=__P.e(13915);try{
             next.status='resolved';next.result='defended';delete next.prog;live.level=Math.min(lvMax(),(next.lvl||0)+1);
             next.rewardClaim={role:clanRoleId(P()),at:now()};write(live);
             if (store().cur.status !== 'resolved' || !store().cur.rewardClaim) throw Error('守城結算保存失敗');
             rewardActive=true;try{grantDefense();}finally{rewardActive=false;}
-          };
-        });
+          }finally{__P.x(__pi)}};
+        }finally{__P.x(__pi)}});
       }
       var nl = Math.min(lvMax(), (c.lvl || 0) + 1);
       c.status = 'resolved'; c.result = 'defended'; c.why = '第 ' + CFG.holdRound + ' 輪撐到時間到'; delete c.prog; o.level = nl; write(o);
@@ -316,9 +316,9 @@
       grantDefense(); return;
     }
     defenseFail(o, why);
-  };
+  }finally{__P.x(__pi)}};
   // ── 守城戰開關（血盟頁；帳號共用）：關掉＝不會被集結、沒有守城戰、不會因守城戰失城。守城難度保留。──
-  var setOff = function (v) {
+  var setOff = function (v) {var __pi=__P.e(13918);try{
     var o = store(); ensureWeek(o); var c = o.cur;
     if (c && (c.status === 'assembled' || c.status === 'asked' || c.status === 'defending')) return '守城戰進行中，現在不能切換。';
     o.off = !!v;
@@ -330,52 +330,52 @@
     sys(v ? '<span class="text-slate-300">🏰 你關掉了守城戰：之後不會有血盟來攻你的城（守城難度 Lv ' + lvOf(o) + ' 保留）。</span>'
           : '<span class="text-amber-200">🏰 你打開了守城戰：每週五 20:00～21:00 會有血盟來攻你的城。</span>');
     return null;
-  };
+  }finally{__P.x(__pi)}};
   // ── 和平期（放棄城堡後）：NPC 血盟不結仇、不宣戰，七城宣戰與強制宣戰停止；自己宣戰就結束 ──
-  var peaceLeft = function () { return Math.max(0, (Number(store().peaceUntil) || 0) - now()); };
-  W.__afkClanPeace = function () { try { return on() && !classic() && peaceLeft() > 0; } catch (e) { return false; } };
-  var endPeace = function (why) { var o = store(); if ((o.peaceUntil || 0) > now()) { o.peaceUntil = 0; write(o); sys('<span class="text-slate-300">和平期結束了（' + esc(why) + '）。</span>'); } };
+  var peaceLeft = function () {var __pi=__P.e(13919);try{ return Math.max(0, (Number(store().peaceUntil) || 0) - now()); }finally{__P.x(__pi)}};
+  W.__afkClanPeace = function () {var __pi=__P.e(13920);try{ try { return on() && !classic() && peaceLeft() > 0; } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var endPeace = function (why) {var __pi=__P.e(13921);try{ var o = store(); if ((o.peaceUntil || 0) > now()) { o.peaceUntil = 0; write(o); sys('<span class="text-slate-300">和平期結束了（' + esc(why) + '）。</span>'); } }finally{__P.x(__pi)}};
   if (typeof W._npcClanApplyHatredLocked === 'function') {
     var oHate = W._npcClanApplyHatredLocked;
-    W._npcClanApplyHatredLocked = function (clan, delta) { if (delta > 0 && W.__afkClanPeace()) return; return oHate.apply(this, arguments); };
+    W._npcClanApplyHatredLocked = function (clan, delta) {var __pi=__P.e(13922);try{ if (delta > 0 && W.__afkClanPeace()) return; return oHate.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('_npcClanApplyHatredLocked = window._npcClanApplyHatredLocked'); } catch (e) {}
   }
   if (typeof W.npcClanSetWar === 'function') {
     var oSetWar = W.npcClanSetWar;
-    W.npcClanSetWar = function (clanId, onWar) { var r = oSetWar.apply(this, arguments); try { if (onWar && W.__afkClanPeace()) endPeace('你對其他血盟宣戰'); } catch (e) {} return r; };
+    W.npcClanSetWar = function (clanId, onWar) {var __pi=__P.e(13923);try{ var r = oSetWar.apply(this, arguments); try { if (onWar && W.__afkClanPeace()) endPeace('你對其他血盟宣戰'); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('npcClanSetWar = window.npcClanSetWar'); } catch (e) {}
   }
   if (typeof W.pvpMarkForChase === 'function') {
     var oChase = W.pvpMarkForChase;
-    W.pvpMarkForChase = function () { if (W.__afkClanPeace()) return; return oChase.apply(this, arguments); };
+    W.pvpMarkForChase = function () {var __pi=__P.e(13924);try{ if (W.__afkClanPeace()) return; return oChase.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('pvpMarkForChase = window.pvpMarkForChase'); } catch (e) {}
   }
-  var makePeace = function () {
+  var makePeace = function () {var __pi=__P.e(13930);try{
     var p = P(), cleared = 0, gone = 0;
     try {
       var mk = (typeof clanModeKey === 'function') ? clanModeKey(p) : 'normal';
-      if (typeof _clanWithLock === 'function') _clanWithLock(function (st) {
+      if (typeof _clanWithLock === 'function') _clanWithLock(function (st) {var __pi=__P.e(13926);try{
         var w = st.npcWorlds && st.npcWorlds[mk]; if (!w || !Array.isArray(w.clans)) return { commit: false };
-        w.clans.forEach(function (c) { if (!c) return; if (c.war || c.hostile) cleared++; c.war = false; c.warStartedAt = 0; c.hostile = false; c.hatred = 0; c.counterWarChance = 0; c.mercy = null; });
+        w.clans.forEach(function (c) {var __pi=__P.e(13925);try{ if (!c) return; if (c.war || c.hostile) cleared++; c.war = false; c.warStartedAt = 0; c.hostile = false; c.hatred = 0; c.counterWarChance = 0; c.mercy = null; }finally{__P.x(__pi)}});
         return {};
-      });
+      }finally{__P.x(__pi)}});
       try { (0, eval)('typeof _npcClanWarCache !== "undefined" && delete _npcClanWarCache[' + JSON.stringify(mk) + ']'); } catch (e) {}
     } catch (e) {}
     try { var d = CW.data(); d.warIds = []; d.forced = null; CW.save(d); } catch (e) {}
     try {   // 追殺你的紅人散去，之後不再追殺（同女神嘆息信徒 京的永久解除）
       var ch = (p.trollPlayers || []).filter(Boolean); gone = ch.length;
-      ch.forEach(function (t) { try { if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(t.n); } catch (e) {} });
+      ch.forEach(function (t) {var __pi=__P.e(13927);try{ try { if (typeof pvpReleaseAlignLock === 'function') pvpReleaseAlignLock(t.n); } catch (e) {} }finally{__P.x(__pi)}});
       p.trollPlayers = [];
-      (mapState.mobs || []).forEach(function (m, i) { if (m && m.trollPlayer) mapState.mobs[i] = null; });
-      (p.pvpKillWhispers || []).forEach(function (w) { if (w) { w.awaitingRevenge = false; w.revengeCount = 99; w.expiresAt = Date.now(); w.nextCheckAt = 0; } });
+      (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(13928);try{ if (m && m.trollPlayer) mapState.mobs[i] = null; }finally{__P.x(__pi)}});
+      (p.pvpKillWhispers || []).forEach(function (w) {var __pi=__P.e(13929);try{ if (w) { w.awaitingRevenge = false; w.revengeCount = 99; w.expiresAt = Date.now(); w.nextCheckAt = 0; } }finally{__P.x(__pi)}});
       p.afkRedGuardUntil = Number.MAX_SAFE_INTEGER;
     } catch (e) {}
     var o = store(); o.peaceUntil = now() + CFG.peaceMs; write(o);
     try { CW.syncWar(true); } catch (e) {}
     return { clans: cleared, chasers: gone };
-  };
+  }finally{__P.x(__pi)}};
   // ── 放棄城堡（攻城頁）──
-  var abandon = function (city) {
+  var abandon = function (city) {var __pi=__P.e(13932);try{
     var p = P(); if (!p || classic()) return '經典模式沒有這個功能。';
     if (flowActive()) return '守城戰進行中，現在不能放棄城堡。';
     try { if (p.siege && p.siege.active) return '攻城戰進行中，現在不能放棄城堡。'; } catch (e) {}
@@ -386,7 +386,7 @@
     var main = null; try { main = clanGetCastleCity(p); } catch (e) {}
     if (main === city) {
       var next = d.castles.length ? d.castles[d.castles.length - 1] : null;
-      try { var mk = (typeof clanModeKey === 'function') ? clanModeKey(p) : 'normal'; _clanWithLock(function (st) { var info = st.modes[mk]; if (!info) return { commit: false }; info.castle = next; return {}; }); } catch (e) {}
+      try { var mk = (typeof clanModeKey === 'function') ? clanModeKey(p) : 'normal'; _clanWithLock(function (st) {var __pi=__P.e(13931);try{ var info = st.modes[mk]; if (!info) return { commit: false }; info.castle = next; return {}; }finally{__P.x(__pi)}}); } catch (e) {}
       try { rememberCastleOwnerCity(next); } catch (e) {}
     }
     if (d.home === city) d.home = null;
@@ -401,16 +401,16 @@
       + (r.chasers ? '追殺你的 ' + r.chasers + ' 名紅人散去，' : '') + '之後也不會再有紅人追殺你。' + (reset ? '城全部放掉了，守城難度歸零。' : '') + '</span>');
     afterLoss();
     return null;
-  };
-  var giveUp = function () {
+  }finally{__P.x(__pi)}};
+  var giveUp = function () {var __pi=__P.e(13933);try{
     var o = store(), c = o.cur; if (!c || c.status !== 'defending') return false;
     if (run) finish('lose', '放棄守城', true);
     o = store(); defenseFail(o, '放棄守城'); ui(); return true;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 城陷之恥：在狩獵區面板 −50（近遠魔傷害與命中、額外魔法點數、魔防、五屬性抗性；不扣六大主屬性）──
   var DUNGEON_RX = /^(afk_traitor_whisper|afk_hardin_time|afk_giltas_altar|afk_flame_depth|afk_halpas_nest|afk_final_sea|afk_soul_room|rift_battle)$/;
-  var inHunt = function () {
+  var inHunt = function () {var __pi=__P.e(13934);try{
     try {
       var c = (typeof mapState !== 'undefined' && mapState) ? mapState.current || '' : ''; if (!c || /^town_/.test(c) || MY_MAPS[c] || DUNGEON_RX.test(c)) return false;
       if (!(Array.isArray(DB.maps[c]) && DB.maps[c].length)) return false;
@@ -423,39 +423,39 @@
       var C = W.AFK_CARD_COMBAT; if (C && C.inDungeon && C.inDungeon()) return false;
       return true;
     } catch (e) { return false; }
-  };
-  var shameLeft = function () { if (!on() || classic()) return 0; return Math.max(0, store().shameUntil - now()); };
+  }finally{__P.x(__pi)}};
+  var shameLeft = function () {var __pi=__P.e(13935);try{ if (!on() || classic()) return 0; return Math.max(0, store().shameUntil - now()); }finally{__P.x(__pi)}};
   var shameOn = function () { return shameLeft() > 0 && inHunt(); };
   var shameKey = null;
-  var shameWatch = function () { var k = shameOn(); if (shameKey !== null && k !== shameKey) { try { calcStats(); } catch (e) {} } shameKey = k; };
+  var shameWatch = function () {var __pi=__P.e(13936);try{ var k = shameOn(); if (shameKey !== null && k !== shameKey) { try { calcStats(); } catch (e) {} } shameKey = k; }finally{__P.x(__pi)}};
   // 玩家 11-06：只扣面板（能力面板兩頁的戰鬥數值），不扣六大主屬性
   var PANEL = ['meleeDmg', 'meleeHit', 'rangedDmg', 'rangedHit', 'magicDmg', 'magicHit', 'extraMp', 'mr'],
       RES = ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'];
-  var hookStats = function () {   // 等所有外掛都包完再包在最外層（不然被其他外掛加回去）
+  var hookStats = function () {var __pi=__P.e(13939);try{   // 等所有外掛都包完再包在最外層（不然被其他外掛加回去）
     if (typeof W.recomputeStats === 'function') {
       var oRe = W.recomputeStats;
-      W.recomputeStats = function () {
+      W.recomputeStats = function () {var __pi=__P.e(13938);try{
         var r = oRe.apply(this, arguments);
         try {
           if (player && player.d && shameOn()) {
             var d = player.d, v = CFG.shameVal;
-            PANEL.forEach(function (k) { d[k] = Math.max(0, (Number(d[k]) || 0) - v); });
+            PANEL.forEach(function (k) {var __pi=__P.e(13937);try{ d[k] = Math.max(0, (Number(d[k]) || 0) - v); }finally{__P.x(__pi)}});
             if (d.itemSp != null) d.itemSp = Math.max(0, (Number(d.itemSp) || 0) - v);   // 魔法公式用的額外魔法點數跟著扣
             RES.forEach(function (k) { d[k] = (Number(d[k]) || 0) - v; });
           }
         } catch (e) {}
         return r;
-      };
+      }finally{__P.x(__pi)}};
       try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
     }
-  };
+  }finally{__P.x(__pi)}};
   if (document.readyState === 'complete') hookStats(); else W.addEventListener('load', hookStats);
 
   // ── 豁免：不會遇到敵對血盟（宣戰、強制宣戰）的人 ──
-  ['__afkWantHostile', '__afkForceTroll'].forEach(function (nm) {
+  ['__afkWantHostile', '__afkForceTroll'].forEach(function (nm) {var __pi=__P.e(13941);try{
     var o = W[nm]; if (typeof o !== 'function') return;
-    W[nm] = function () { try { if (on() && !classic() && exempt()) return nm === '__afkWantHostile' ? false : null; } catch (e) {} return o.apply(this, arguments); };
-  });
+    W[nm] = function () {var __pi=__P.e(13940);try{ try { if (on() && !classic() && exempt()) return nm === '__afkWantHostile' ? false : null; } catch (e) {} return o.apply(this, arguments); }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}});
 
   // ── 副本：共用 ──
   DB.maps[DEF_MAP] = []; DB.maps[RET_MAP] = [];
@@ -464,8 +464,8 @@
   try { if (typeof MAP_DESC !== 'undefined') { MAP_DESC[DEF_MAP] = '敵對血盟的軍隊正在攻城。30 分鐘內擋下 25 波敵軍就守住了；全隊合計只能倒下 5 次，你倒下會轉為攻城，把那一波奪回來。'; MAP_DESC[RET_MAP] = '奪回被攻下的城堡：擊退 5 波守軍。'; } } catch (e) {}
   var rewardActive = false;
   var run = null;   // { kind:'def'|'ret', city, t0, wave, waves, queue, pauseUntil, snap, mode:'def'|'atk', flips, flipNext }
-  var onMap = function () { return !!(typeof mapState !== 'undefined' && mapState && MY_MAPS[mapState.current]); };
-  var busy = function () {
+  var onMap = function () {var __pi=__P.e(13942);try{ return !!(typeof mapState !== 'undefined' && mapState && MY_MAPS[mapState.current]); }finally{__P.x(__pi)}};
+  var busy = function () {var __pi=__P.e(13943);try{
     var p = P(); if (!p) return '請先進入遊戲。';
     if (p.dead) return '倒下的狀態不能進場。';
     var s = S(), cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current || '' : '';
@@ -478,8 +478,8 @@
     var ps = p.statuses || {};
     if (ps.stone > 0 || ps.paralyze > 0 || ps.freeze > 0 || ps.stun > 0 || ps.sleep > 0) return '目前無法行動。';
     return null;
-  };
-  var showBattle = function () {
+  }finally{__P.x(__pi)}};
+  var showBattle = function () {var __pi=__P.e(13944);try{
     if (S().ff) return;
     try {
       var tv = document.getElementById('town-view'), mapPanel = tv.parentElement;
@@ -488,12 +488,12 @@
       tv.classList.add('hidden'); tv.classList.remove('flex');
       mapPanel.classList.remove('flex-1', 'overflow-hidden');
     } catch (e) {}
-  };
-  var slots = function () { try { return backSlotsActive() ? 5 : 3; } catch (e) { return 3; } };
+  }finally{__P.x(__pi)}};
+  var slots = function () {var __pi=__P.e(13945);try{ try { return backSlotsActive() ? 5 : 3; } catch (e) { return 3; } }finally{__P.x(__pi)}};
   var tk = function () { return S().ticks || 0; };
 
   // ── 鏡像敵人 ──
-  var snapPanel = function () {
+  var snapPanel = function () {var __pi=__P.e(13946);try{
     var p = P(); if (!p || !p.d) return null;
     var d = p.d, w = p.eq && p.eq.wpn, wd = w && DB.items[w.id];
     var die = wd ? ((Number(wd.dmgS) || 1) + 1) / 2 + (Number(w.en) || 0) : 2;
@@ -503,11 +503,11 @@
     return { lv: p.lv || 1, hp: p.mhp || 1000, atk: Math.max(1, atk), hit: Math.max(Number(d.meleeHit) || 0, Number(d.rangedHit) || 0), ac: Number(d.ac) || 0, er: Number(d.er) || 0,
       mr: Number(d.mr) || 0, dr: Number(d.dr) || 0, resFire: Number(d.resFire) || 0, resWater: Number(d.resWater) || 0, resWind: Number(d.resWind) || 0, resEarth: Number(d.resEarth) || 0,
       spd: Math.max(0.3, iv), fem: fem };
-  };
-  var effEr = function (v) { try { return effResistPct(v); } catch (e) { return v <= 50 ? Math.max(0, v) : 50 + Math.floor((v - 50) / 5); } };
-  var partyK = function (n, step) { return 1 + (step == null ? CFG.partyStep : step) * Math.max(0, (n || 1) - 1); };
-  var partySize = function () { var p = P(); return 1 + ((p && p.allies) || []).filter(Boolean).length; };
-  var buildMirror = function (cls, k, wave, pn, pk, pa, ak) {   // ak：只乘傷害的額外倍率（守城戰後段）   // pk：HP 的隊伍倍率；pa：傷害、命中的隊伍倍率（沒給＝pk）
+  }finally{__P.x(__pi)}};
+  var effEr = function (v) {var __pi=__P.e(13947);try{ try { return effResistPct(v); } catch (e) { return v <= 50 ? Math.max(0, v) : 50 + Math.floor((v - 50) / 5); } }finally{__P.x(__pi)}};
+  var partyK = function (n, step) {var __pi=__P.e(13948);try{ return 1 + (step == null ? CFG.partyStep : step) * Math.max(0, (n || 1) - 1); }finally{__P.x(__pi)}};
+  var partySize = function () {var __pi=__P.e(13949);try{ var p = P(); return 1 + ((p && p.allies) || []).filter(Boolean).length; }finally{__P.x(__pi)}};
+  var buildMirror = function (cls, k, wave, pn, pk, pa, ak) {var __pi=__P.e(13950);try{   // ak：只乘傷害的額外倍率（守城戰後段）   // pk：HP 的隊伍倍率；pa：傷害、命中的隊伍倍率（沒給＝pk）
     pn = pn || snapPanel(); if (!pn) return null;
     pk = pk || 1; pa = pa || pk;
     var base = DB.mobs['troll_' + cls] || DB.mobs.troll_warrior;
@@ -530,8 +530,8 @@
     m._s2cd = Math.floor((CFG.cd[cls] || 100) * (0.4 + Math.random() * 0.6));
     m.img = 'assets/classanim/' + av + 'F/unarmed_idle_0.png';
     return m;
-  };
-  var placeMirror = function (idx, m) {
+  }finally{__P.x(__pi)}};
+  var placeMirror = function (idx, m) {var __pi=__P.e(13951);try{
     try {
       if (typeof MOB_ANIM_NAMES !== 'undefined' && typeof MOB_ANIM_ALIAS !== 'undefined') {
         var dir = '玩家' + m._pvpAvatar;
@@ -543,55 +543,55 @@
     Object.assign(m, { uid: uid(), _born: ++_mobBornSeq, _bornMs: Date.now(), _magCd: {}, justHit: false, st: newMobStatus() });
     mapState.mobs[idx] = m;
     return m;
-  };
-  var waveMult = function (kind, w) {   // w：0 起算
+  }finally{__P.x(__pi)}};
+  var waveMult = function (kind, w) {var __pi=__P.e(13952);try{   // w：0 起算
     if (kind === 'ret') { var R = CFG.retake; return R.from + (R.to - R.from) * w / Math.max(1, R.waves - 1); }
     return CFG.def.mult(w + 1);
-  };
-  var defWaves = function () { return CFG.def.rounds * CFG.def.perRound; };
-  var waveClasses = function (kind, w) {
+  }finally{__P.x(__pi)}};
+  var defWaves = function () {var __pi=__P.e(13953);try{ return CFG.def.rounds * CFG.def.perRound; }finally{__P.x(__pi)}};
+  var waveClasses = function (kind, w) {var __pi=__P.e(13954);try{
     var size = kind === 'ret' ? CFG.retake.size : CFG.def.size, out = [];
     for (var i = 0; i < size; i++) out.push(CLASSES[(w * size + i) % CLASSES.length]);
     for (var j = out.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var x = out[j]; out[j] = out[r]; out[r] = x; }
     return out;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 職業技能（第 2 波起）──
-  var members = function () {
+  var members = function () {var __pi=__P.e(13956);try{
     var out = []; var p = P(); if (!p) return out;
     if (!p.dead) out.push(p);
-    GiranPartyView.combatAllies(p).forEach(function (a) { if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); });
+    GiranPartyView.combatAllies(p).forEach(function (a) {var __pi=__P.e(13955);try{ if (a && !a._downed && (a.curHp || 0) > 0) out.push(a); }finally{__P.x(__pi)}});
     return out;
-  };
-  var hurt = function (t, dmg) {
+  }finally{__P.x(__pi)}};
+  var hurt = function (t, dmg) {var __pi=__P.e(13957);try{
     dmg = Math.max(1, Math.floor(dmg));
     if (t === player) { player.hp -= dmg; if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); return true; } return false; }
     if (isAlly(t)) dmg = Math.floor(dmg * CFG.allyTaken);
     t.curHp -= dmg; if (t.curHp <= 0) { t.curHp = 0; t._downed = true; t._reviveCd = 150; }
     return false;
-  };
-  var magicSk = function (m, skn, k, ele) { var e = m._s2Atk * k; return { skn: skn, dmg: [1, Math.max(1, Math.round(e * 0.4))], db: Math.round(e * 0.8), ele: ele || 'none', alwaysHit: true }; };
+  }finally{__P.x(__pi)}};
+  var magicSk = function (m, skn, k, ele) {var __pi=__P.e(13958);try{ var e = m._s2Atk * k; return { skn: skn, dmg: [1, Math.max(1, Math.round(e * 0.4))], db: Math.round(e * 0.8), ele: ele || 'none', alwaysHit: true }; }finally{__P.x(__pi)}};
   try { if (typeof MOB_PARTY_AOE_SKILLS !== 'undefined') ['流星雨', '奪命之雷', '全體衝擊之暈'].forEach(function (n) { MOB_PARTY_AOE_SKILLS.add(n); }); } catch (e) {}
-  var stunAll = function (m, pct, skn) {
-    members().forEach(function (t) {
+  var stunAll = function (m, pct, skn) {var __pi=__P.e(13960);try{
+    members().forEach(function (t) {var __pi=__P.e(13959);try{
       if (m.curHp <= 0 || player.dead) return;
       var mr = (t.d && Number(t.d.mr)) || 0, sk = { type: 'stun', skn: skn, pbase: pct * 200 + mr };
       try { if (t === player) applyMobMagic(m, sk); else applyMobMagicToAlly(m, sk, t); } catch (e) {}
-    });
-  };
-  var tag = function (m, t) { return '<span class="font-bold text-red-300">【' + t + '】</span>' + esc(m.n) + ' '; };
-  var castSkill = function (m, idx) {
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var tag = function (m, t) {var __pi=__P.e(13961);try{ return '<span class="font-bold text-red-300">【' + t + '】</span>' + esc(m.n) + ' '; }finally{__P.x(__pi)}};
+  var castSkill = function (m, idx) {var __pi=__P.e(13962);try{
     var prev = casting; casting = m;
     try { castSkill0(m, idx); } finally { casting = prev; }
-  };
-  var castSkill0 = function (m, idx) {
+  }finally{__P.x(__pi)}};
+  var castSkill0 = function (m, idx) {var __pi=__P.e(13964);try{
     var cls = m._s2Cls;
     if (typeof api.onCast === 'function') { try { api.onCast(m); } catch (e) {} }
     if (cls === 'knight') { clog(tag(m, SKILL_N.knight) + '一記重擊震盪整個戰場！'); stunAll(m, CFG.knightStun, SKILL_N.knight); }
     else if (cls === 'mage') { clog(tag(m, SKILL_N.mage) + '召來 ' + CFG.meteorN + ' 道流星！'); for (var i = 0; i < CFG.meteorN; i++) { if (player.dead || m.curHp <= 0) break; try { castMobMagic(m, magicSk(m, '流星雨', CFG.meteorK, 'fire')); } catch (e) {} } }
     else if (cls === 'elf') {
       clog(tag(m, SKILL_N.elf) + '連射 ' + CFG.elfShots + ' 次，箭雨落向全隊！');
-      for (var s = 0; s < CFG.elfShots; s++) members().forEach(function (t) { if (player.dead || m.curHp <= 0) return; try { if (t === player) enemyPhysicalAttack(m, idx); else enemyAttackAlly(m, t); } catch (e) {} });
+      for (var s = 0; s < CFG.elfShots; s++) members().forEach(function (t) {var __pi=__P.e(13963);try{ if (player.dead || m.curHp <= 0) return; try { if (t === player) enemyPhysicalAttack(m, idx); else enemyAttackAlly(m, t); } catch (e) {} }finally{__P.x(__pi)}});
     }
     else if (cls === 'dark') {
       var d0 = m.dmg, b0 = m.db; m.dmg = [d0[0], Math.round(d0[1] * CFG.critK)]; m.db = Math.round(b0 * CFG.critK);
@@ -604,21 +604,21 @@
       try { castMobMagic(m, magicSk(m, '奪命之雷', CFG.thunderK, 'wind')); } catch (e) {}
       if (!player.dead && m.curHp > 0) stunAll(m, CFG.dragonStun, SKILL_N.dragon);
     }
-  };
+  }finally{__P.x(__pi)}};
   // 戰士：一般攻擊濺射全隊 30%
   if (typeof W.enemyAttackChooseVictim === 'function') {
     var oEACV = W.enemyAttackChooseVictim;
-    W.enemyAttackChooseVictim = function (mob, idx) {
+    W.enemyAttackChooseVictim = function (mob, idx) {var __pi=__P.e(13968);try{
       if (!(mob && mob._s2Mirror && mob._s2Cls === 'warrior' && mob._s2Wave >= CFG.skillFrom - 1 && onMap())) return oEACV.apply(this, arguments);
-      var ms = members(), before = ms.map(function (t) { return t === player ? player.hp : t.curHp; });
+      var ms = members(), before = ms.map(function (t) {var __pi=__P.e(13965);try{ return t === player ? player.hp : t.curHp; }finally{__P.x(__pi)}});
       var r = oEACV.apply(this, arguments);
       try {
         var hitAmt = 0, victim = null;
-        ms.forEach(function (t, i) { var now1 = t === player ? player.hp : t.curHp; var dd = before[i] - now1; if (dd > hitAmt) { hitAmt = dd; victim = t; } });
-        if (hitAmt > 0) ms.forEach(function (t) { if (t !== victim && !player.dead) { if (t !== player && (t._downed || t.curHp <= 0)) return; var sp = hitAmt * CFG.splash; if (W.__afkPetTank) sp = W.__afkPetTank.split(t, Math.max(1, Math.floor(sp))); if (sp > 0) hurt(t, sp); } });   // 寵物頑強抵抗：濺射由出戰寵物分擔（afk-pettank.js）
+        ms.forEach(function (t, i) {var __pi=__P.e(13966);try{ var now1 = t === player ? player.hp : t.curHp; var dd = before[i] - now1; if (dd > hitAmt) { hitAmt = dd; victim = t; } }finally{__P.x(__pi)}});
+        if (hitAmt > 0) ms.forEach(function (t) {var __pi=__P.e(13967);try{ if (t !== victim && !player.dead) { if (t !== player && (t._downed || t.curHp <= 0)) return; var sp = hitAmt * CFG.splash; if (W.__afkPetTank) sp = W.__afkPetTank.split(t, Math.max(1, Math.floor(sp))); if (sp > 0) hurt(t, sp); } }finally{__P.x(__pi)}});   // 寵物頑強抵抗：濺射由出戰寵物分擔（afk-pettank.js）
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('enemyAttackChooseVictim = window.enemyAttackChooseVictim'); } catch (e) {}
   }
   // 命中率保底（玩家 11-03 09:46）：鏡像敵人的一般攻擊（打你、打傭兵）最少 CFG.hitFloor 打中。
@@ -627,17 +627,17 @@
   var forceRoll = null;
   if (typeof W.roll === 'function') {
     var oRoll = W.roll;
-    W.roll = function (n, s) {
+    W.roll = function (n, s) {var __pi=__P.e(13969);try{
       var f = forceRoll;
       if (f && n === 1) {
         if (s === 100 && !f.ev) { f.ev = true; return 101; }
         if (s === 20) { forceRoll = null; return 2; }
       }
       return oRoll(n, s);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('roll = window.roll'); } catch (e) {}
   }
-  var natHit = function (mob, t) {
+  var natHit = function (mob, t) {var __pi=__P.e(13970);try{
     try {
       var me = t === player, d = (me ? player.d : t.d) || {}, lv = me ? player.lv : (t.lv || 1);
       var cap = W.__afkEvadeCap || 100, ev = d.noEvade ? 0 : Math.min(cap, effResistPct(Number(d.er) || 0)) / 100;
@@ -645,72 +645,72 @@
       var hv = Math.max(1, Math.min(20, stretchedHitExpectedValue(raw)));
       return Math.max(0, Math.min(1, (1 - ev) * (1 + Math.max(0, Math.min(18, hv - 1))) / 20));
     } catch (e) { return 0; }
-  };
-  var floorChance = function (mob, t) { var p = natHit(mob, t), fl = CFG.hitFloor; return p >= fl ? 0 : (fl - p) / (1 - p); };
-  var withFloor = function (nm, victim) {
+  }finally{__P.x(__pi)}};
+  var floorChance = function (mob, t) {var __pi=__P.e(13971);try{ var p = natHit(mob, t), fl = CFG.hitFloor; return p >= fl ? 0 : (fl - p) / (1 - p); }finally{__P.x(__pi)}};
+  var withFloor = function (nm, victim) {var __pi=__P.e(13973);try{
     var orig = W[nm]; if (typeof orig !== 'function') return;
-    W[nm] = function (mob) {
+    W[nm] = function (mob) {var __pi=__P.e(13972);try{
       if (!(mob && mob._s2Mirror && CFG.hitFloor > 0 && onMap())) return orig.apply(this, arguments);
       var t = victim(arguments); if (!t || !(Math.random() < floorChance(mob, t))) return orig.apply(this, arguments);
       var h0 = mob.hit; forceRoll = { ev: false }; mob.hit = Math.max(0, Number(h0) || 0) + 1000;
       if (typeof api.onForce === 'function') { try { api.onForce(mob, t); } catch (e) {} }
       try { return orig.apply(this, arguments); } finally { forceRoll = null; mob.hit = h0; }
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)(nm + ' = window.' + nm); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   withFloor('enemyPhysicalAttack', function () { return player; });
   withFloor('enemyAttackAlly', function (a) { return a[1]; });
-  var isAlly = function (a) { return !!(a && typeof player !== 'undefined' && a !== player && (player.allies || []).indexOf(a) >= 0); };
+  var isAlly = function (a) {var __pi=__P.e(13974);try{ return !!(a && typeof player !== 'undefined' && a !== player && (player.allies || []).indexOf(a) >= 0); }finally{__P.x(__pi)}};
   // 傭兵受到鏡像敵人的傷害 × allyTaken（核心打傭兵的路徑都先過遺物受傷處理；技能濺射另外在 hurt 乘）
   var hookedIn = false;
-  var hookIncoming = function () {
+  var hookIncoming = function () {var __pi=__P.e(13976);try{
     var RT = W.AFK_RELIC_RUNTIME; if (hookedIn || !RT || typeof RT.incoming !== 'function') return;
     hookedIn = true; var oI = RT.incoming;
-    RT.incoming = function (actor, amount, attacker) {
+    RT.incoming = function (actor, amount, attacker) {var __pi=__P.e(13975);try{
       var a = arguments;
       try { if (run && onMap() && attacker && attacker._s2Mirror && isAlly(actor) && amount > 0 && CFG.allyTaken !== 1) { a = Array.prototype.slice.call(arguments); a[1] = Math.floor(amount * CFG.allyTaken); } } catch (e) {}
       var r = oI.apply(this, a);
       try { var op = arguments[3] || {}; if (run && onMap() && casting && attacker && attacker._s2Mirror && attacker === casting && r > 0 && op.origin !== 'reflection') markNoHeal(actor); } catch (e) {}
       return r;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   // ── 治療減半、無法治療：把我方的 HP 欄位換成 getter／setter，回血時打折（戰鬥結束換回一般欄位）──
   var healBypass = false, healed = [], casting = null;   // casting：正在放技能的鏡像敵人（只有技能打中才「無法治療」）
-  var markNoHeal = function (t) { if (t && CFG.noHealSec > 0) t._s2NoHeal = tk() + Math.round(CFG.noHealSec * 10); };
-  var noHealOn = function (t) { return !!(t && (t._s2NoHeal || 0) > tk()); };
-  var healFilter = function (o, cur, v) {
+  var markNoHeal = function (t) {var __pi=__P.e(13977);try{ if (t && CFG.noHealSec > 0) t._s2NoHeal = tk() + Math.round(CFG.noHealSec * 10); }finally{__P.x(__pi)}};
+  var noHealOn = function (t) {var __pi=__P.e(13978);try{ return !!(t && (t._s2NoHeal || 0) > tk()); }finally{__P.x(__pi)}};
+  var healFilter = function (o, cur, v) {var __pi=__P.e(13979);try{
     if (healBypass || !run || !onMap() || typeof v !== 'number' || typeof cur !== 'number' || !(v > cur) || !(cur > 0)) return v;
     if (o === player && player.dead) return v;
     if (o._downed) return v;
     var inc = noHealOn(o) ? 0 : (o === player ? (v - cur) : (v - cur) * CFG.healK);   // 減半只算傭兵、城堡護衛；你自己不減半
     if (typeof api.onHeal === 'function') { try { api.onHeal(o, v - cur, inc); } catch (e) {} }
     return cur + inc;
-  };
-  var guardHp = function (o, key) {
+  }finally{__P.x(__pi)}};
+  var guardHp = function (o, key) {var __pi=__P.e(13980);try{
     if (!o || typeof o !== 'object' || o.__s2HealKey) return;
     var d = Object.getOwnPropertyDescriptor(o, key); if (!d || !('value' in d) || !d.configurable) return;
     var val = d.value;
     Object.defineProperty(o, key, { configurable: true, enumerable: true, get: function () { return val; }, set: function (v) { val = healFilter(o, val, v); } });
     Object.defineProperty(o, '__s2HealKey', { configurable: true, enumerable: false, writable: true, value: key });
     healed.push(o);
-  };
-  var unguardAll = function () {
-    healed.forEach(function (o) { try { var key = o.__s2HealKey, v = o[key]; delete o[key]; o[key] = v; delete o.__s2HealKey; delete o._s2NoHeal; } catch (e) {} });
+  }finally{__P.x(__pi)}};
+  var unguardAll = function () {var __pi=__P.e(13982);try{
+    healed.forEach(function (o) {var __pi=__P.e(13981);try{ try { var key = o.__s2HealKey, v = o[key]; delete o[key]; o[key] = v; delete o.__s2HealKey; delete o._s2NoHeal; } catch (e) {} }finally{__P.x(__pi)}});
     healed = [];
-  };
-  var guardParty = function () {
+  }finally{__P.x(__pi)}};
+  var guardParty = function () {var __pi=__P.e(13983);try{
     if (!(CFG.healK < 1 || CFG.noHealSec > 0)) return;
     var p = P(); if (!p) return;
     guardHp(p, 'hp');
     (p.allies || []).forEach(function (a) { guardHp(a, 'curHp'); });
     try { if (typeof guardV2List === 'function') guardV2List().forEach(function (g) { guardHp(g, 'hp'); }); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 幻術士：疼痛的歡愉（反噬：受到的傷害 30%，每下最多攻擊者最大 HP 10%）
   var hooked = false;
-  var hookDamage = function () {
+  var hookDamage = function () {var __pi=__P.e(13985);try{
     var C = W.AFK_CARD_COMBAT; if (hooked || !C || typeof C.damage !== 'function') return;
     hooked = true; var oD = C.damage;
-    C.damage = function (actor, target, amount) {
+    C.damage = function (actor, target, amount) {var __pi=__P.e(13984);try{
       var r = oD.apply(this, arguments);
       try { if (r > 0 && run && target && target._s2Mirror && isAlly(actor) && CFG.allyDealt !== 1) r = Math.max(1, Math.floor(r * CFG.allyDealt)); } catch (e) {}   // 傭兵造成的傷害 × allyDealt
       try {
@@ -720,28 +720,28 @@
         }
       } catch (e) {}
       return r;
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
 
   // 鏡像敵人：物理、魔法反射（核心的直擊掛點 reflectWallOnDamage：一般攻擊主擊、主動技能直擊；ally＝出手的傭兵）
   //   反彈傷害走核心血壁空間同一條路（遺物的受傷處理 origin:'reflection'）；反彈給你／傭兵的傷害本來就不經過這個掛點，加上 busy 旗標，不會來回反彈。
   var reflecting = false, curAlly = null;
   if (typeof W.processAllyStatusTick === 'function') {   // 傭兵回合裡有些直擊掛點沒帶 ally（同 afk-dreamcost）：記下正在行動的傭兵
     var oPAS = W.processAllyStatusTick;
-    W.processAllyStatusTick = function (ally) { curAlly = ally || null; return oPAS.apply(this, arguments); };
+    W.processAllyStatusTick = function (ally) {var __pi=__P.e(13986);try{ curAlly = ally || null; return oPAS.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('processAllyStatusTick = window.processAllyStatusTick'); } catch (e) {}
   }
-  var actingAlly = function () { try { return (curAlly && !curAlly._downed && typeof _dpsAllyTurn !== 'undefined' && _dpsAllyTurn) ? curAlly : null; } catch (e) { return null; } };
+  var actingAlly = function () {var __pi=__P.e(13987);try{ try { return (curAlly && !curAlly._downed && typeof _dpsAllyTurn !== 'undefined' && _dpsAllyTurn) ? curAlly : null; } catch (e) { return null; } }finally{__P.x(__pi)}};
   if (typeof W.reflectWallOnDamage === 'function') {
     var oRWD = W.reflectWallOnDamage;
-    W.reflectWallOnDamage = function (mob, dmg, kind, ally) {
+    W.reflectWallOnDamage = function (mob, dmg, kind, ally) {var __pi=__P.e(13988);try{
       var r = oRWD.apply(this, arguments);
       try { if (mob && mob._s2Mirror) mirrorReflect(mob, dmg, kind, ally); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('reflectWallOnDamage = window.reflectWallOnDamage'); } catch (e) {}
   }
-  var mirrorReflect = function (mob, dmg, kind, ally) {
+  var mirrorReflect = function (mob, dmg, kind, ally) {var __pi=__P.e(13989);try{
     if (reflecting || !run || !onMap() || !(CFG.reflectPct > 0) || !(dmg > 0) || mob._dead || mob.curHp <= 0) return 0;
     if (kind !== 'melee' && kind !== 'ranged' && kind !== 'magic') return 0;
     var t = tk(), cd = Math.max(0, Math.round((CFG.reflectCdMs || 0) / 100));
@@ -769,20 +769,20 @@
     } finally { reflecting = false; }
     if (typeof api.onReflect === 'function') { try { api.onReflect(mob, who, v, kind); } catch (e) {} }
     return v;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 副本流程 ──
-  var cityBg = function (city, atk) {   // 守城＝內城；攻城模式＝外門區（城門、守護塔那一帶）
+  var cityBg = function (city, atk) {var __pi=__P.e(13990);try{   // 守城＝內城；攻城模式＝外門區（城門、守護塔那一帶）
     try {
       var cfg = SIEGE_CITY[city]; if (!cfg) return null;
       return atk ? (SPECIAL_AREA_BG[cfg.outer] || SPECIAL_AREA_BG[cfg.inner]) : (SPECIAL_AREA_BG[cfg.inner] || SPECIAL_AREA_BG[cfg.outer]);
     } catch (e) { return null; }
-  };
-  var setBg = function (map, city, atk) {
+  }finally{__P.x(__pi)}};
+  var setBg = function (map, city, atk) {var __pi=__P.e(13991);try{
     try { var bg = cityBg(city, atk); if (bg) SPECIAL_AREA_BG[map] = bg; } catch (e) {}
     try { if (!S().ff && typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
-  };
-  var enterMap = function (map, city) {
+  }finally{__P.x(__pi)}};
+  var enterMap = function (map, city) {var __pi=__P.e(13992);try{
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeWarehouseWindow === 'function') closeWarehouseWindow(); } catch (e) {}
     try { if (typeof saveSiegeBossHp === 'function') saveSiegeBossHp(); } catch (e) {}
@@ -794,8 +794,8 @@
     showBattle();
     try { if (typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
     try { recomputeStats(); if (!S().ff) { renderMobs(); syncMapSelectors(); updateUI(); } } catch (e) {}
-  };
-  var startRun = function (kind, city, prog) {
+  }finally{__P.x(__pi)}};
+  var startRun = function (kind, city, prog) {var __pi=__P.e(13993);try{
     hookDamage(); hookIncoming();
     var R = kind === 'ret' ? CFG.retake : CFG.def;
     run = { kind: kind, city: city, t0: tk(), wave: -1, waves: kind === 'ret' ? R.waves : defWaves(), queue: [], pauseUntil: tk() + 20,
@@ -815,15 +815,15 @@
     // 12-01 Ping：守城戰改成單人（測試裝置先行）：傭兵這場不出戰，強度照 1 人算
     if (kind === 'def' && W.__afkSiegeSolo && W.__afkSiegeSolo.bench) { run.solo = true; W.__afkSiegeSolo.bench(); run.party = 1; run.pk = partyK(1); run.pa = partyK(1, CFG.partyAtkStep); }
     return run;
-  };
+  }finally{__P.x(__pi)}};
   // 守城戰進度（存在 o.cur.prog）：wave＝正在打的那一波（0 起算）、used＝已用掉的 tick、at＝最後記錄的現實時間
-  var saveProg = function (r) {
+  var saveProg = function (r) {var __pi=__P.e(13994);try{
     r = r || run; if (!r || r.kind !== 'def') return;
     var o = store(), c = o.cur; if (!c || c.status !== 'defending') return;
     c.prog = { wave: Math.max(0, r.waiting || r.wave < 0 ? r.wave + 1 : r.wave), used: tk() - r.t0, at: now(), flips: r.flips, downs: r.downs || 0, mode: r.waiting || r.wave < 0 ? (r.flipNext ? 'atk' : 'def') : r.mode };
     write(o);
-  };
-  var enterDefense = function () {
+  }finally{__P.x(__pi)}};
+  var enterDefense = function () {var __pi=__P.e(13995);try{
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var o = store(), c = o.cur; if (!c || c.status !== 'defending') { sys('<span class="text-slate-300">現在沒有需要回防的城。</span>'); return false; }
     var prog = null;
@@ -838,8 +838,8 @@
     saveProg();
     try { saveGame(); } catch (e) {}
     return true;
-  };
-  var nextWave = function () {
+  }finally{__P.x(__pi)}};
+  var nextWave = function () {var __pi=__P.e(13997);try{
     run.wave++;
     if (run.wave >= run.waves) { finish('win'); return; }
     var k = waveMult(run.kind, run.wave);
@@ -849,7 +849,7 @@
       if (atk !== (run.mode === 'atk')) setBg(DEF_MAP, run.city, atk);
       run.mode = atk ? 'atk' : 'def';
       var ak = CFG.def.atkMult ? CFG.def.atkMult(w + 1) : 1;
-      run.queue = waveClasses('def', w).map(function (cls, i) { return { cls: cls, k: k, ak: ak, pos: atk ? (i % 2 ? 'tower' : 'gate') : null }; });
+      run.queue = waveClasses('def', w).map(function (cls, i) {var __pi=__P.e(13996);try{ return { cls: cls, k: k, ak: ak, pos: atk ? (i % 2 ? 'tower' : 'gate') : null }; }finally{__P.x(__pi)}});
       var PR = CFG.def.perRound, L = Math.floor(w / PR) + 1, wi = w % PR + 1;
       if (atk) {
         var tx = '轉為攻城：奪回第 ' + (w + 1) + ' 波';
@@ -864,38 +864,38 @@
       run.queue = waveClasses(run.kind, w).map(function (cls) { return { cls: cls, k: k }; });
       sys('<span class="text-red-300 font-bold">奪回戰 第 ' + (w + 1) + '／' + run.waves + ' 波（強度 ×' + k.toFixed(2) + '）</span>' + (w === CFG.skillFrom - 1 ? '<span class="text-slate-300">　守軍開始施放職業技能！</span>' : ''));
     }
-  };
-  var fieldAlive = function () { return (mapState.mobs || []).filter(function (m) { return m && m._s2Mirror && !m._dead && m.curHp > 0; }).length; };
+  }finally{__P.x(__pi)}};
+  var fieldAlive = function () {var __pi=__P.e(13999);try{ return (mapState.mobs || []).filter(function (m) {var __pi=__P.e(13998);try{ return m && m._s2Mirror && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}).length; }finally{__P.x(__pi)}};
   // 守城戰倒下：原地滿血復活（傭兵一起），同一波改成攻城模式重打；計時不停
-  var revive = function () {
+  var revive = function () {var __pi=__P.e(14000);try{
     healBypass = true; try { revive0(); } finally { healBypass = false; }
-  };
-  var revive0 = function () {
+  }finally{__P.x(__pi)}};
+  var revive0 = function () {var __pi=__P.e(14002);try{
     var p = player;
     p.dead = false; p.hp = p.mhp; p.mp = p.mmp;
     var st = p.statuses || {}; Object.keys(st).forEach(function (k) { st[k] = 0; }); p.statuses = st;
-    (p.allies || []).forEach(function (a) { if (a) { a._downed = false; a.curHp = a.mhp; a.mp = a.mmp; a._reviveCd = 0; a.statuses = {}; } });
+    (p.allies || []).forEach(function (a) {var __pi=__P.e(14001);try{ if (a) { a._downed = false; a.curHp = a.mhp; a.mp = a.mmp; a._reviveCd = 0; a.statuses = {}; } }finally{__P.x(__pi)}});
     try { document.getElementById('btn-revive').classList.add('hidden'); var ip = document.getElementById('btn-revive-inplace'); if (ip) ip.classList.add('hidden'); } catch (e) {}
     try { calcStats(); p.hp = p.mhp; p.mp = p.mmp; } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 全隊倒下次數（你＋傭兵，每人每次都算）：傭兵從「站著」變成「倒下」記一次；over()＝超過 CFG.downs
-  var downsLeft = function (r) { r = r || run; return Math.max(0, CFG.downs - ((r && r.downs) || 0)); };
-  var scanDowns = function () {
+  var downsLeft = function (r) {var __pi=__P.e(14003);try{ r = r || run; return Math.max(0, CFG.downs - ((r && r.downs) || 0)); }finally{__P.x(__pi)}};
+  var scanDowns = function () {var __pi=__P.e(14005);try{
     var r = run; if (!r) return;
     var p = P(), list = (p && p.allies) || [], was = r.downed || [], now1 = [];
-    list.forEach(function (a) { if (a && !a._ssBench && (a._downed || (a.curHp != null && a.curHp <= 0))) { now1.push(a); if (was.indexOf(a) < 0) { r.downs++; downMsg(a._allyName ? '協力·' + a._allyName : '傭兵'); } } });
+    list.forEach(function (a) {var __pi=__P.e(14004);try{ if (a && !a._ssBench && (a._downed || (a.curHp != null && a.curHp <= 0))) { now1.push(a); if (was.indexOf(a) < 0) { r.downs++; downMsg(a._allyName ? '協力·' + a._allyName : '傭兵'); } } }finally{__P.x(__pi)}});
     r.downed = now1;
-  };
-  var downMsg = function (who) { var r = run; if (!r) return; var left = CFG.downs - r.downs; sys('<span class="text-red-300">' + esc(who) + ' 倒下（全隊第 ' + r.downs + ' 次）</span><span class="text-slate-300">' + (left >= 0 ? '　還能倒下 ' + left + ' 次。' : '') + '</span>'); };
-  var overDowns = function () { return !!(run && run.downs > CFG.downs); };
-  var onDeath = function () {
+  }finally{__P.x(__pi)}};
+  var downMsg = function (who) {var __pi=__P.e(14006);try{ var r = run; if (!r) return; var left = CFG.downs - r.downs; sys('<span class="text-red-300">' + esc(who) + ' 倒下（全隊第 ' + r.downs + ' 次）</span><span class="text-slate-300">' + (left >= 0 ? '　還能倒下 ' + left + ' 次。' : '') + '</span>'); }finally{__P.x(__pi)}};
+  var overDowns = function () {var __pi=__P.e(14007);try{ return !!(run && run.downs > CFG.downs); }finally{__P.x(__pi)}};
+  var onDeath = function () {var __pi=__P.e(14009);try{
     var r = run; if (!r) return;
     scanDowns(); r.downs++; downMsg('你');
     if (r.kind !== 'def') { finish('lose', '倒下'); return; }
     if (overDowns()) { finish('lose', '全隊倒下第 ' + r.downs + ' 次'); return; }
     r.flips++;
     var inWave = r.wave >= 0 && !r.waiting;   // 正在打的那一波＝重打；兩波之間倒下＝下一波改成攻城
-    (mapState.mobs || []).forEach(function (m, i) { if (m && m._s2Mirror) mapState.mobs[i] = null; });
+    (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(14008);try{ if (m && m._s2Mirror) mapState.mobs[i] = null; }finally{__P.x(__pi)}});
     if (inWave) r.wave--;
     r.queue = []; r.waiting = true; r.pauseUntil = tk() + CFG.def.flipPause; r.flipNext = true;
     revive(); r.downed = [];
@@ -903,8 +903,8 @@
     if (typeof api.onFlip === 'function') { try { api.onFlip(r); } catch (e) {} }
     saveProg();
     try { if (!S().ff) { renderMobs(); updateUI(); } } catch (e) {}
-  };
-  var timeline = function () {
+  }finally{__P.x(__pi)}};
+  var timeline = function () {var __pi=__P.e(14010);try{
     if (run && run.finishing) return;
     if (!run) return;
     var t = tk();
@@ -950,30 +950,30 @@
         if (player.dead || !run) return;
       }
     }
-  };
+  }finally{__P.x(__pi)}};
   // 鏡像越拖越強：活越久傷害越高（一般攻擊骰、加值、技能基準一起放大）
-  var rampOf = function (m) { if (!m || m._s2At == null || !(CFG.rampEvery > 0)) return 0; return Math.min(CFG.rampCap, CFG.rampStep * Math.floor((tk() - m._s2At) / (CFG.rampEvery * 10))); };
-  var rampTick = function () {
-    (mapState.mobs || []).forEach(function (m) {
+  var rampOf = function (m) {var __pi=__P.e(14011);try{ if (!m || m._s2At == null || !(CFG.rampEvery > 0)) return 0; return Math.min(CFG.rampCap, CFG.rampStep * Math.floor((tk() - m._s2At) / (CFG.rampEvery * 10))); }finally{__P.x(__pi)}};
+  var rampTick = function () {var __pi=__P.e(14013);try{
+    (mapState.mobs || []).forEach(function (m) {var __pi=__P.e(14012);try{
       if (!m || !m._s2Mirror || m._dead || m.curHp <= 0 || !m._s2Base) return;
       var r = rampOf(m); if (r === m._s2Ramp) return;
       m._s2Ramp = r; var f = 1 + r, B = m._s2Base;
       m.dmg = [B.d[0], Math.max(1, Math.round(B.d[1] * f))]; m.db = Math.round(B.db * f); m._s2Atk = Math.round(B.atk * f);
       if (r > 0 && Math.abs(r * 10 - Math.round(r * 10)) < 1e-9 && Math.round(r * 100) % 50 === 0) clog('<span class="text-orange-300">' + esc(m.n) + ' 越戰越狂（傷害 +' + Math.round(r * 100) + '%）</span>');
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // result：'win'、'lose'（守城戰＝失守；奪回戰＝攻城戰敗）、'leave'（離開戰場：守城戰保留進度、奪回戰算輸）
-  var finish = function (result, why, quiet, claimed) {
+  var finish = function (result, why, quiet, claimed) {var __pi=__P.e(14018);try{
     var r = run; if (!r || r.owner && r.owner !== P()) return;
     if (result === 'win' && W.LineageClanRewards && !claimed) {
       if (r.finishing) return r.settlement;
       r.finishing = true;
-      r.settlement = W.LineageClanRewards.settle('城戰獎勵', function () {
+      r.settlement = W.LineageClanRewards.settle('城戰獎勵', function () {var __pi=__P.e(14015);try{
         var o = store(), c = o.cur;
         if (r.kind === 'def') {
           if (!c || c.status !== 'defending' || [c.week,c.assembleAt,c.target].join('|') !== r.eventKey) return null;
         } else if (!o.lost[r.city] || o.lost[r.city].at !== r.lossAt || held().indexOf(r.city) >= 0) return null;
-        return function () {
+        return function () {var __pi=__P.e(14014);try{
           rewardActive = true;
           try {
             if (r.kind === 'def') {
@@ -984,20 +984,20 @@
               grantDefense();
             } else retakeWin(r.city);
           } finally { rewardActive = false; }
-        };
-      }).then(function (v) {
+        }finally{__P.x(__pi)}};
+      }finally{__P.x(__pi)}}).then(function (v) {var __pi=__P.e(14016);try{
         if (run !== r || P() !== r.owner) return v;
         r.finishing = false;
         if (v.ok) finish(result, why, quiet, true);
         else sys('<span class="text-red-300">城戰獎勵尚未保存，請保持此角色並重試結算。</span>');
         return v;
-      });
+      }finally{__P.x(__pi)}});
       return r.settlement;
     }
     if (result === 'leave' && r.kind === 'def') saveProg(r);
     if (r.solo && W.__afkSiegeSolo && W.__afkSiegeSolo.unbench) { try { W.__afkSiegeSolo.unbench(); } catch (e) {} }
     run = null; unguardAll();
-    try { (mapState.mobs || []).forEach(function (m, i) { if (m && m._s2Mirror) mapState.mobs[i] = null; }); } catch (e) {}
+    try { (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(14017);try{ if (m && m._s2Mirror) mapState.mobs[i] = null; }finally{__P.x(__pi)}}); } catch (e) {}
     var o = store(), c = o.cur;
     W.__afkSiege2Last = { kind: r.kind, result: result, why: why || '', wave: r.wave, cleared: result === 'win' && !why ? r.waves : Math.max(0, r.waiting ? r.wave + 1 : r.wave), waves: r.waves, ticks: tk() - r.t0, killed: r.killed,
       flips: r.flips, downs: r.downs || 0, party: r.party, pk: r.pk, pa: r.pa, lvl: r.lvl || 0, lk: r.lk || 1, mode: r.mode, hpMin: Math.round(r.hpMin * 100) };
@@ -1025,16 +1025,16 @@
       if (!player.dead && MY_MAPS[mapState.current]) { var dest = (typeof getLastTown === 'function') ? getLastTown() : 'town_talking'; setMapSelectors(dest); changeMap(true); }
     } catch (e) {}
     try { calcStats(); if (!S().ff) updateUI(); saveGame(); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 獎勵 ──
-  var give = function (id, n) { if (rewardActive && W.LineageClanRewards) { W.LineageClanRewards.give(id,n); return DB.items[id].n + ' ×' + n; } if (!DB.items[id] || !(n > 0)) return null; try { gainItem(id, n, true, true); return DB.items[id].n + ' ×' + n; } catch (e) { return null; } };
-  var addDia = function (n) { if (rewardActive && W.LineageClanRewards) { W.LineageClanRewards.diamonds(n); return '龍之鑽石 ' + n.toLocaleString(); } try { if (typeof W.pandoraAdjustSharedDiamonds === 'function') { W.pandoraAdjustSharedDiamonds(n); return '龍之鑽石 ' + n.toLocaleString(); } } catch (e) {} return null; };
-  var grantDefense = function () {
+  var give = function (id, n) {var __pi=__P.e(14019);try{ if (rewardActive && W.LineageClanRewards) { W.LineageClanRewards.give(id,n); return DB.items[id].n + ' ×' + n; } if (!DB.items[id] || !(n > 0)) return null; try { gainItem(id, n, true, true); return DB.items[id].n + ' ×' + n; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var addDia = function (n) {var __pi=__P.e(14020);try{ if (rewardActive && W.LineageClanRewards) { W.LineageClanRewards.diamonds(n); return '龍之鑽石 ' + n.toLocaleString(); } try { if (typeof W.pandoraAdjustSharedDiamonds === 'function') { W.pandoraAdjustSharedDiamonds(n); return '龍之鑽石 ' + n.toLocaleString(); } } catch (e) {} return null; }finally{__P.x(__pi)}};
+  var grantDefense = function () {var __pi=__P.e(14022);try{
     if (W.LineageClanRewards && !rewardActive) return []; 
     var R = CFG.reward, got = [];
     got.push(addDia(R.dia));
-    ['earth', 'water', 'wind', 'fire'].forEach(function (e) { got.push(give('afk_contempt_' + e, R.contempt)); });
+    ['earth', 'water', 'wind', 'fire'].forEach(function (e) {var __pi=__P.e(14021);try{ got.push(give('afk_contempt_' + e, R.contempt)); }finally{__P.x(__pi)}});
     got.push(give('afk_dark_stardust', R.stardust)); got.push(give('afk_bone_stone', R.bone)); got.push(give('afk_void_stone', R.void));
     var SS = W.__afkSoulStone;
     if (SS && SS.randomStone) { var bag = {}; for (var i = 0; i < R.soul; i++) { var id = SS.randomStone(); bag[id] = (bag[id] || 0) + 1; } Object.keys(bag).forEach(function (id) { got.push(give(id, bag[id])); }); }
@@ -1042,8 +1042,8 @@
     got = got.filter(Boolean);
     sys('<span class="text-amber-300 font-bold">守城的謝禮：</span>' + esc(got.join('、')));
     return got;
-  };
-  var retakeWin = function (city) {
+  }finally{__P.x(__pi)}};
+  var retakeWin = function (city) {var __pi=__P.e(14023);try{
     var r = null; try { r = W.clanSetCastle(city); } catch (e) {}
     if (rewardActive && (!r || !r.ok)) throw Error('城堡佔領保存失敗');
     var o = store(); delete o.lost[city]; write(o);
@@ -1053,28 +1053,28 @@
     var dia = addDia(CFG.retake.dia);
     sys('<span class="text-yellow-300 font-bold">🏆 奪回了' + esc(cityName(city)) + '！</span>' + (dia ? '<span class="text-amber-300">（' + esc(dia) + '）</span>' : '') + (r && r.ok ? '' : '<span class="text-red-300">城堡共用資料寫入失敗，請再宣戰一次。</span>'));
     try { CW.syncWar(true); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 奪回戰的鏡像敵人：照遺物掉落率掉昇華支配 +0 遺物
   var relicBases = null;
-  var ascRelic = function () {
+  var ascRelic = function () {var __pi=__P.e(14025);try{
     var RP = W.__afkRelicPlus; if (!RP) return null;
-    if (!relicBases) relicBases = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && !/~/.test(id) && typeof isRelic === 'function' && isRelic(d) && !d.relicPlus && !d.relicNoStack && !d.isArrow && !d.gmOnly && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0; });
+    if (!relicBases) relicBases = Object.keys(DB.items).filter(function (id) {var __pi=__P.e(14024);try{ var d = DB.items[id]; return d && !/~/.test(id) && typeof isRelic === 'function' && isRelic(d) && !d.relicPlus && !d.relicNoStack && !d.isArrow && !d.gmOnly && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0; }finally{__P.x(__pi)}});
     for (var i = 0; i < 20 && relicBases.length; i++) {
       var b = relicBases[Math.floor(Math.random() * relicBases.length)], cap = 15;
       try { cap = enhanceCap(DB.items[b]) <= 5 ? 10 : 15; } catch (e) { cap = DB.items[b].type === 'acc' ? 10 : 15; }
       var id = RP.makeId(b, cap, null, 0); if (RP.ensure(id)) return id;
     }
     return null;
-  };
-  var relicRate = function () {
+  }finally{__P.x(__pi)}};
+  var relicRate = function () {var __pi=__P.e(14026);try{
     var x2 = 1; try { x2 = (typeof W.__afkRelicDropMult === 'function') ? W.__afkRelicDropMult() : ((typeof mainPlayerHasEquippedEffect === 'function' && mainPlayerHasEquippedEffect('relicDropX2')) ? 2 : 1); } catch (e) {}
     var r = 0.00001 * x2; try { r *= classicDropMult(); } catch (e) {}
     try { if (typeof partyDropRate === 'function') r = partyDropRate(r); } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(14027);try{
       var m = mapState.mobs && mapState.mobs[idx], was = !!(m && m._s2Mirror && !m._dead);
       if (!was) return oKill.apply(this, arguments);
       var gI = W.gainItem, aC = W.acquireCard, r;   // 鏡像敵人沒有一般掉落（其他外掛的額外掉落也不算），只掉下面的遺物
@@ -1088,39 +1088,39 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
 
   // 鏡像敵人是玩家的影子：即死（骰子匕首、起死回生術、遺物處決等走 tryInstakill 的效果）對它無效（11-03 11:40 調整時發現 8 人隊伍靠即死秒殺整波）
   if (typeof W.tryInstakill === 'function') {
     var oIK = W.tryInstakill;
-    W.tryInstakill = function (m) { if (m && m._s2Mirror) return false; return oIK.apply(this, arguments); };
+    W.tryInstakill = function (m) {var __pi=__P.e(14028);try{ if (m && m._s2Mirror) return false; return oIK.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('tryInstakill = window.tryInstakill'); } catch (e) {}
   }
 
   // 守城戰／奪回戰裡倒下不會噴裝（紅名的死亡掉落）
   if (typeof W.pvpChaoticDeathItemLoss === 'function') {
     var oCDL = W.pvpChaoticDeathItemLoss;
-    W.pvpChaoticDeathItemLoss = function () { if (onMap()) return; return oCDL.apply(this, arguments); };
+    W.pvpChaoticDeathItemLoss = function () {var __pi=__P.e(14029);try{ if (onMap()) return; return oCDL.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('pvpChaoticDeathItemLoss = window.pvpChaoticDeathItemLoss'); } catch (e) {}
   }
 
   // ── 出怪、傳送、讀檔 ──
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) { if (onMap()) return; return oSpawn.apply(this, arguments); };
+    W.spawnMob = function (idx) {var __pi=__P.e(14030);try{ if (onMap()) return; return oSpawn.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
   if (typeof W.doTeleport === 'function') {
     var oTp = W.doTeleport;
-    W.doTeleport = function () { if (onMap()) { sys('<span class="text-amber-300">戰場上無法傳送。</span>'); return; } return oTp.apply(this, arguments); };
+    W.doTeleport = function () {var __pi=__P.e(14031);try{ if (onMap()) { sys('<span class="text-amber-300">戰場上無法傳送。</span>'); return; } return oTp.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('doTeleport = window.doTeleport'); } catch (e) {}
   }
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
     var lastT = null;
-    W.tick = function () {
+    W.tick = function () {var __pi=__P.e(14032);try{
       try { return oTick.apply(this, arguments); }
       finally {
         try {
@@ -1131,50 +1131,50 @@
           else if (!run && onMap() && P()) leaveStray();
         } catch (e) { console.warn('[AFK-siege2] tick', e); }
       }
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
-  var leaveStray = function () {   // 讀檔後還留在戰場地圖（沒有進行中的戰鬥）
-    try { (mapState.mobs || []).forEach(function (m, i) { if (m && m._s2Mirror) mapState.mobs[i] = null; }); setMapSelectors((typeof getLastTown === 'function') ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {}
-  };
+  var leaveStray = function () {var __pi=__P.e(14034);try{   // 讀檔後還留在戰場地圖（沒有進行中的戰鬥）
+    try { (mapState.mobs || []).forEach(function (m, i) {var __pi=__P.e(14033);try{ if (m && m._s2Mirror) mapState.mobs[i] = null; }finally{__P.x(__pi)}}); setMapSelectors((typeof getLastTown === 'function') ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {}
+  }finally{__P.x(__pi)}};
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () {
+    W.loadGame = function () {var __pi=__P.e(14036);try{
       var hadRun = run; if (hadRun && hadRun.kind === 'def') { try { saveProg(hadRun); } catch (e) {} }   // 守城戰：進度保留、計時不停
       if (hadRun && hadRun.solo && W.__afkSiegeSolo && W.__afkSiegeSolo.unbench) { try { W.__afkSiegeSolo.unbench(); } catch (e) {} }
       run = null; unguardAll();
       var r = oLoad.apply(this, arguments);
       try {
-        if (onMap()) setTimeout(function () { try { if (!run && onMap()) { leaveStray(); sys('<span class="text-slate-300">戰場已經散去，你回到了村莊。</span>'); } } catch (e) {} }, 0);
+        if (onMap()) setTimeout(function () {var __pi=__P.e(14035);try{ try { if (!run && onMap()) { leaveStray(); sys('<span class="text-slate-300">戰場已經散去，你回到了村莊。</span>'); } } catch (e) {} }finally{__P.x(__pi)}}, 0);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
 
   // ── 宣戰：守城戰流程中不能宣戰；失去的城 3 天內不能打，之後＝奪回戰 ──
-  var lostInfo = function (city) { var o = store(); return o.lost[city] || null; };
-  var flowActive = function () { var c = store().cur; return !!(run || (c && (c.status === 'assembled' || c.status === 'asked' || c.status === 'defending'))); };
-  var daysLeft = function (ms) { return Math.max(1, Math.ceil(ms / 86400000)); };
-  var startRetake = function (city, skipConfirm) {
+  var lostInfo = function (city) {var __pi=__P.e(14037);try{ var o = store(); return o.lost[city] || null; }finally{__P.x(__pi)}};
+  var flowActive = function () {var __pi=__P.e(14038);try{ var c = store().cur; return !!(run || (c && (c.status === 'assembled' || c.status === 'asked' || c.status === 'defending'))); }finally{__P.x(__pi)}};
+  var daysLeft = function (ms) {var __pi=__P.e(14039);try{ return Math.max(1, Math.ceil(ms / 86400000)); }finally{__P.x(__pi)}};
+  var startRetake = function (city, skipConfirm) {var __pi=__P.e(14041);try{
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
-    var go = function () {
+    var go = function () {var __pi=__P.e(14040);try{
       var loss = lostInfo(city);
       if (!loss || loss.lockUntil > now() || held().indexOf(city) >= 0) return false;
       var r = startRun('ret', city, 0);
       sys('<span class="text-red-300 font-bold">⚔ 奪回戰：' + esc(cityName(city)) + '</span><span class="text-slate-300">　守軍是照著你的樣子造出來的影子（八個職業），5 波、強度 ×0.7 → ×1.5，第 2 波起會放職業技能，受到攻擊會反彈 10% 傷害。限時 30 分鐘；你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗。</span>');
       try { saveGame(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     if (skipConfirm) return !!go();
     var msg = '奪回' + cityName(city) + '？\n守軍是你自己的影子（八個職業），5 波；限時 30 分鐘。你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗，打輸 30 分鐘內不能宣戰。';
     if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '奪回戰', message: msg, okText: '出兵', cancelText: '再準備一下', onOk: go });
     else if (W.confirm(msg)) go();
     return true;
-  };
+  }finally{__P.x(__pi)}};
   // ── 花龍鑽立即奪回（11-22 Ping）：只限守城戰丟掉、還在 3 天鎖裡的城 ──
   var BUY_DIA = 10000;
-  var buyRetake = function (city) {
+  var buyRetake = function (city) {var __pi=__P.e(14043);try{
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return; }
     if (flowActive()) { sys('<span class="text-amber-300">守城戰還沒結束，現在不能宣戰。</span>'); return; }
     try { if (W.__afkSiegeLose && W.__afkSiegeLose.left() > 0) { var lt = W.__afkSiegeLose.text(); sys('<span class="text-amber-300">' + esc(lt) + '</span>'); try { if (typeof showToast === 'function') showToast(lt); } catch (e) {} return; } } catch (e) {}
@@ -1182,7 +1182,7 @@
     if (li.lockUntil <= now()) { startRetake(city); return; }
     var have = 0; try { have = Math.floor(Number(W.pandoraGetSharedDiamonds()) || 0); } catch (e) {}
     if (have < BUY_DIA) { sys('<span class="text-amber-300">龍之鑽石不足（需要 ' + BUY_DIA.toLocaleString() + '，目前 ' + have.toLocaleString() + '）。</span>'); return; }
-    var go = function () {
+    var go = function () {var __pi=__P.e(14042);try{
       var o = store(), l2 = o.lost[city]; if (!l2 || l2.lockUntil <= now() || held().indexOf(city) >= 0) return;
       var r = null; try { r = W.pandoraAdjustSharedDiamonds(-BUY_DIA); } catch (e) {}
       if (!r || !r.ok) { sys('<span class="text-amber-300">' + esc((r && r.error) || '龍之鑽石扣除失敗') + '</span>'); return; }
@@ -1190,14 +1190,14 @@
       sys('<span class="text-sky-300 font-bold">💎 花了 ' + BUY_DIA.toLocaleString() + ' 龍之鑽石，立刻出兵奪回' + esc(cityName(city)) + '。</span>');
       try { if (typeof closeModal === 'function') closeModal(); } catch (e) {}
       startRetake(city, true);
-    };
+    }finally{__P.x(__pi)}};
     var msg = '花 ' + BUY_DIA.toLocaleString() + ' 龍之鑽石，立刻奪回' + cityName(city) + '？（目前持有 ' + have.toLocaleString() + '）\n不用等 3 天，馬上進奪回戰：守軍是你自己的影子（八個職業），5 波；限時 30 分鐘。打輸了城還是對方的，30 分鐘內不能宣戰，但之後可以直接再打，不用再花龍鑽。';
     if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '立即奪回', message: msg, okText: '花龍鑽出兵', cancelText: '取消', onOk: go });
     else if (W.confirm(msg)) go();
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.startSiege === 'function') {
     var oStart = W.startSiege;
-    W.startSiege = function (faction, city) {
+    W.startSiege = function (faction, city) {var __pi=__P.e(14044);try{
       try {
         var p = P();
         if (p && !p.classicMode) {
@@ -1213,25 +1213,25 @@
       } catch (e) {}
       try { if (W.__afkClanPeace()) endPeace('你宣戰攻城'); } catch (e) {}
       return oStart.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('startSiege = window.startSiege'); } catch (e) {}
   }
   if (typeof W.openSiegeSelect === 'function') {
     var oSel = W.openSiegeSelect;
-    W.openSiegeSelect = function (faction, targetEl) {
+    W.openSiegeSelect = function (faction, targetEl) {var __pi=__P.e(14052);try{
       var r = oSel.apply(this, arguments);
       try {
         var el = targetEl || document.getElementById('interaction-content'), grid = el && el.querySelector('.siege-castle-grid'); if (!grid || classic()) return r;
         var o = store(), t = now();
         var lockedLost = [];
-        grid.querySelectorAll('[data-castle]').forEach(function (b) {
+        grid.querySelectorAll('[data-castle]').forEach(function (b) {var __pi=__P.e(14045);try{
           var c = b.getAttribute('data-castle'), li = o.lost[c], st = b.querySelector('.siege-castle-status'); if (!li || held().indexOf(c) >= 0) return;
           if (li.lockUntil > t) {
             b.disabled = true; b.removeAttribute('onclick'); b.classList.remove('is-open'); b.classList.add('is-locked'); if (st) st.textContent = '失守・' + daysLeft(li.lockUntil - t) + ' 天後可奪回';
             lockedLost.push(c);   // 11-22：下面另列「花龍鑽立即奪回」
           }
           else if (st) st.textContent = '奪回戰';
-        });
+        }finally{__P.x(__pi)}});
         // 11-22 Ping：守城戰丟掉、還在 3 天鎖裡的城 → 花 10,000 龍鑽立即奪回（另起一塊，不塞進城堡格子）
         var oldBuy = el.querySelector('#afk-s2-buy'); if (oldBuy) oldBuy.remove();
         if (lockedLost.length) {
@@ -1239,9 +1239,9 @@
           var enough = have >= BUY_DIA, bx = document.createElement('div'); bx.id = 'afk-s2-buy';
           bx.className = 'mt-2 p-2 rounded border border-sky-700 bg-slate-900/70 text-sm text-slate-200';
           bx.innerHTML = '<div class="font-bold text-sky-200 mb-1">💎 立即奪回</div><div class="text-xs text-slate-400 mb-2">守城戰丟掉的城不用等 3 天：每座花 ' + BUY_DIA.toLocaleString() + ' 龍之鑽石，馬上進奪回戰（目前持有 ' + have.toLocaleString() + '）。</div>'
-            + '<div class="flex flex-wrap gap-2">' + lockedLost.map(function (c) { return '<button type="button" data-s2buy="' + esc(c) + '" ' + (enough ? '' : 'disabled ') + 'class="px-2 py-1 rounded border ' + (enough ? 'border-sky-500 bg-sky-950/70 text-sky-200' : 'border-slate-600 bg-slate-800 text-slate-400') + '">' + (enough ? '奪回' + esc(cityName(c)) : esc(cityName(c)) + '（龍鑽不足，還差 ' + (BUY_DIA - have).toLocaleString() + '）') + '</button>'; }).join('') + '</div>';
+            + '<div class="flex flex-wrap gap-2">' + lockedLost.map(function (c) {var __pi=__P.e(14046);try{ return '<button type="button" data-s2buy="' + esc(c) + '" ' + (enough ? '' : 'disabled ') + 'class="px-2 py-1 rounded border ' + (enough ? 'border-sky-500 bg-sky-950/70 text-sky-200' : 'border-slate-600 bg-slate-800 text-slate-400') + '">' + (enough ? '奪回' + esc(cityName(c)) : esc(cityName(c)) + '（龍鑽不足，還差 ' + (BUY_DIA - have).toLocaleString() + '）') + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div>';
           grid.insertAdjacentElement('afterend', bx);
-          bx.querySelectorAll('[data-s2buy]').forEach(function (bb) { bb.onclick = function () { buyRetake(bb.getAttribute('data-s2buy')); }; });
+          bx.querySelectorAll('[data-s2buy]').forEach(function (bb) {var __pi=__P.e(14048);try{ bb.onclick = function () {var __pi=__P.e(14047);try{ buyRetake(bb.getAttribute('data-s2buy')); }finally{__P.x(__pi)}}; }finally{__P.x(__pi)}});
         }
         var note = el.querySelector('.border-t.border-slate-700');
         if (note) note.textContent = '七座城都可以宣戰，最多持有 7 座。每週五 20:00～21:00 會有血盟來攻你的城（守城戰，可以在血盟頁關掉）；失去的城 3 天後可以打回來。持有越多城，攻城越難。3 座以上每小時有收成；持有 2 座以上會有血盟對你宣戰。';
@@ -1254,26 +1254,26 @@
           box.innerHTML = '<div class="font-bold text-amber-200 mb-1">🏳 放棄城堡</div>'
             + '<div class="text-xs text-slate-400 mb-2">放棄一座城：失去那座城，所有對你宣戰的血盟停戰，NPC 血盟的仇恨一筆勾銷，' + Math.round(CFG.peaceMs / 86400000) + ' 天內不會再跟你結仇或宣戰（你自己宣戰就結束）；追殺你的紅人散去、之後不再追殺。城全部放掉時守城難度歸零。'
             + (pl > 0 ? '<span class="text-emerald-300">（和平期還有 ' + daysLeft(pl) + ' 天）</span>' : '') + '</div>'
-            + '<div class="flex flex-wrap gap-2">' + h.map(function (c) { return '<button type="button" data-s2abandon="' + esc(c) + '" class="px-2 py-1 rounded border border-red-700 bg-red-950/60 text-red-200">放棄' + esc(cityName(c)) + '</button>'; }).join('') + '</div>';
-          box.addEventListener('click', function (ev) {
+            + '<div class="flex flex-wrap gap-2">' + h.map(function (c) {var __pi=__P.e(14049);try{ return '<button type="button" data-s2abandon="' + esc(c) + '" class="px-2 py-1 rounded border border-red-700 bg-red-950/60 text-red-200">放棄' + esc(cityName(c)) + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div>';
+          box.addEventListener('click', function (ev) {var __pi=__P.e(14051);try{
             var c = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s2abandon'); if (!c) return;
             var msg = '放棄' + cityName(c) + '？\n這座城會失去（之後可以再攻下來）；對你宣戰的血盟全部停戰，' + Math.round(CFG.peaceMs / 86400000) + ' 天內 NPC 血盟不會跟你結仇或宣戰；追殺你的紅人散去。';
-            var go = function () { var why = abandon(c); if (why) sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.openSiegeSelect(faction, targetEl); } catch (e) {} };
+            var go = function () {var __pi=__P.e(14050);try{ var why = abandon(c); if (why) sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.openSiegeSelect(faction, targetEl); } catch (e) {} }finally{__P.x(__pi)}};
             if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '放棄城堡', message: msg, okText: '放棄', cancelText: '再想想', danger: true, onOk: go });
             else if (W.confirm(msg)) go();
-          });
+          }finally{__P.x(__pi)}});
           grid.parentNode.insertBefore(box, grid.nextSibling);
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('openSiegeSelect = window.openSiegeSelect'); } catch (e) {}
   }
 
   // ── 血盟頁：守城戰開關 ──
   if (typeof W.renderClanTab === 'function') {
     var oClanTab = W.renderClanTab;
-    W.renderClanTab = function () {
+    W.renderClanTab = function () {var __pi=__P.e(14054);try{
       var r = oClanTab.apply(this, arguments);
       try {
         var div = document.getElementById('tab-clan'); if (!div || classic() || !P()) return r;
@@ -1282,11 +1282,11 @@
         row.className = 'mt-2 p-2 rounded border border-amber-700/60 bg-slate-900/70 text-sm text-slate-200 flex flex-wrap items-center gap-2';
         row.innerHTML = '<span class="text-amber-200 font-bold">🛡️ 守城戰</span><button type="button" class="px-2 py-1 rounded border ' + (off ? 'border-slate-500 bg-slate-800 text-slate-300' : 'border-amber-500 bg-amber-900/60 text-amber-100') + '">' + (off ? '已關閉（點一下打開）' : '已開啟（點一下關閉）') + '</button>'
           + '<span class="text-xs text-slate-400">' + (off ? '關閉中：不會有血盟來攻你的城，也不會因此失去城堡。' : '每週五 20:00～21:00 會有血盟來攻你的城。') + lvText(lvOf(o)) + (peaceLeft() > 0 ? '　和平期還有 ' + daysLeft(peaceLeft()) + ' 天' : '') + '</span>';
-        row.querySelector('button').onclick = function () { var why = setOff(!off); if (why) sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.renderClanTab(); } catch (e) {} };
+        row.querySelector('button').onclick = function () {var __pi=__P.e(14053);try{ var why = setOff(!off); if (why) sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.renderClanTab(); } catch (e) {} }finally{__P.x(__pi)}};
         var anchor = div.firstElementChild; if (anchor) anchor.appendChild(row); else div.appendChild(row);
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('renderClanTab = window.renderClanTab'); } catch (e) {}
   }
 
@@ -1297,16 +1297,16 @@
     + '#afk-s2-pop{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}#afk-s2-pop .s2-box{width:min(420px,calc(100vw - 32px));background:#1c0a0a;border:2px solid #dc2626;border-radius:10px;padding:16px;color:#fee2e2;text-align:center}'
     + '#afk-s2-pop .s2-t{font-size:18px;font-weight:700;color:#fca5a5;margin-bottom:8px}#afk-s2-pop .s2-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}#afk-s2-pop .s2-btns button{padding:8px 18px;font-size:15px}';
   var bar = null, pop = null;
-  var ensureDom = function () {
+  var ensureDom = function () {var __pi=__P.e(14057);try{
     if (bar || !document.body) return !!bar;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     bar = document.createElement('div'); bar.id = 'afk-s2-bar'; bar.className = 'hidden'; document.body.appendChild(bar);
-    bar.addEventListener('click', function (ev) { var a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s2'); if (a) act(a); });
+    bar.addEventListener('click', function (ev) {var __pi=__P.e(14055);try{ var a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s2'); if (a) act(a); }finally{__P.x(__pi)}});
     pop = document.createElement('div'); pop.id = 'afk-s2-pop'; pop.className = 'hidden'; document.body.appendChild(pop);
-    pop.addEventListener('click', function (ev) { var a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s2'); if (a) act(a); });
+    pop.addEventListener('click', function (ev) {var __pi=__P.e(14056);try{ var a = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s2'); if (a) act(a); }finally{__P.x(__pi)}});
     return true;
-  };
-  var act = function (a) {
+  }finally{__P.x(__pi)}};
+  var act = function (a) {var __pi=__P.e(14058);try{
     if (a === 'yes') answer(true); else if (a === 'no') answer(false);
     else if (a === 'enter') enterDefense();
     else if (a === 'giveup') {
@@ -1315,19 +1315,19 @@
       else if (W.confirm(msg)) giveUp();
     }
     ui();
-  };
-  var mmss = function (ms) { ms = Math.max(0, ms); var m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000); return m + ':' + (s < 10 ? '0' : '') + s; };
-  var popShown = function () { return !!(pop && !pop.classList.contains('hidden')); };
-  var showPop = function () {
+  }finally{__P.x(__pi)}};
+  var mmss = function (ms) {var __pi=__P.e(14059);try{ ms = Math.max(0, ms); var m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000); return m + ':' + (s < 10 ? '0' : '') + s; }finally{__P.x(__pi)}};
+  var popShown = function () {var __pi=__P.e(14060);try{ return !!(pop && !pop.classList.contains('hidden')); }finally{__P.x(__pi)}};
+  var showPop = function () {var __pi=__P.e(14061);try{
     if (S().ff || !ensureDom()) return;
     var c = store().cur; if (!c) return;
     pop.innerHTML = '<div class="s2-box"><div class="s2-t">⚔ 「' + esc(c.clan) + '」血盟向你宣戰！</div><div>目標：' + esc(cityName(c.target)) + '。是否回防？</div><div style="font-size:13px;color:#fdba74;margin-top:4px">' + lvText(lvOf()) + '</div>'
       + '<div style="font-size:12px;color:#fca5a5;margin-top:6px">不回防：可能失去 1～2 座城。3 分鐘內沒回應＝不回防。</div>'
       + '<div class="s2-btns"><button type="button" data-s2="yes">回防</button><button type="button" class="s2-no" data-s2="no">不回防</button></div></div>';
     pop.classList.remove('hidden');
-  };
-  var closePop = function () { if (pop) pop.classList.add('hidden'); };
-  var ui = function () {
+  }finally{__P.x(__pi)}};
+  var closePop = function () {var __pi=__P.e(14062);try{ if (pop) pop.classList.add('hidden'); }finally{__P.x(__pi)}};
+  var ui = function () {var __pi=__P.e(14063);try{
     if (S().ff || !ensureDom()) return;
     var p = P(), h = '';
     if (p && on() && !p.classicMode) {
@@ -1345,21 +1345,21 @@
       else { var sl = shameLeft(); if (sl > 0) h = '🏴 城陷之恥（狩獵區面板 −50）剩 ' + Math.floor(sl / 3600000) + ' 小時 ' + Math.floor(sl % 3600000 / 60000) + ' 分'; }
     }
     if (h) { if (bar.innerHTML !== h) bar.innerHTML = h; bar.classList.remove('hidden'); } else bar.classList.add('hidden');
-  };
-  setInterval(function () { try { step(); } catch (e) { console.warn('[AFK-siege2] step', e); } }, 1000);
+  }finally{__P.x(__pi)}};
+  setInterval(function () {var __pi=__P.e(14064);try{ try { step(); } catch (e) { console.warn('[AFK-siege2] step', e); } }finally{__P.x(__pi)}}, 1000);
 
   // ── 測試與除錯 ──
   api.CFG = CFG; api.CLASSES = CLASSES; api.KEY = KEY; api.DEF_MAP = DEF_MAP; api.RET_MAP = RET_MAP;
-  api.on = on; api.store = store; api.write = write; api.step = step; api.ensureWeek = function () { var o = store(); ensureWeek(o); write(o); return o.cur; };
+  api.on = on; api.store = store; api.write = write; api.step = step; api.ensureWeek = function () {var __pi=__P.e(14065);try{ var o = store(); ensureWeek(o); write(o); return o.cur; }finally{__P.x(__pi)}};
   api.weekOf = weekOf; api.dayNum = dayNum; api.dow = dow; api.dayStart = dayStart; api.newWeek = newWeek;
-  api.assemble = function () { var o = store(); ensureWeek(o); return assemble(o, true); };
-  api.ask = function () { var o = store(); if (o.cur && o.cur.status === 'assembled') { o.cur.status = 'asked'; o.cur.askAt = now(); o.cur.deadline = now() + CFG.answerWindow; write(o); } return o.cur; };
-  api.answer = answer; api.noAnswer = function () { var o = store(); closePop(); return noDefense(o, 'noanswer'); };
-  api.rollCount = rollCount; api.pickTargets = pickTargets; api.loseCastle = function (c) { var o = store(); var ok = loseCastle(c, o); write(o); afterLoss(); return ok; };
+  api.assemble = function () {var __pi=__P.e(14066);try{ var o = store(); ensureWeek(o); return assemble(o, true); }finally{__P.x(__pi)}};
+  api.ask = function () {var __pi=__P.e(14067);try{ var o = store(); if (o.cur && o.cur.status === 'assembled') { o.cur.status = 'asked'; o.cur.askAt = now(); o.cur.deadline = now() + CFG.answerWindow; write(o); } return o.cur; }finally{__P.x(__pi)}};
+  api.answer = answer; api.noAnswer = function () {var __pi=__P.e(14068);try{ var o = store(); closePop(); return noDefense(o, 'noanswer'); }finally{__P.x(__pi)}};
+  api.rollCount = rollCount; api.pickTargets = pickTargets; api.loseCastle = function (c) {var __pi=__P.e(14069);try{ var o = store(); var ok = loseCastle(c, o); write(o); afterLoss(); return ok; }finally{__P.x(__pi)}};
   api.enterDefense = enterDefense; api.startRetake = function (c) { return startRetake(c, true); }; api.giveUp = giveUp; api.finish = finish; api.timeline = timeline;
-  api.run = function () { return run; }; api.waveMult = waveMult; api.defWaves = defWaves; api.onDeath = onDeath; api.natHit = natHit; api.mirrorReflect = mirrorReflect; api.partyK = partyK; api.markNoHeal = markNoHeal; api.setOff = setOff; api.abandon = abandon; api.makePeace = makePeace; api.peaceLeft = peaceLeft; api.endPeace = endPeace; api.lvOf = lvOf; api.lvK = lvK; api.lvA = lvA; api.lvMax = lvMax; api.lvText = lvText; api.unifiedAll = unifiedAll; api.timeUpOff = timeUpOff; api.asCaster = function (m, fn) { var pv = casting; casting = m; try { return fn(); } finally { casting = pv; } }; api.noHealOn = noHealOn; api.guardParty = guardParty; api.rampOf = rampOf; api.rampTick = rampTick; api.placeMirror = placeMirror; api.partySize = partySize; api.isAlly = isAlly; api.scanDowns = scanDowns; api.downsLeft = downsLeft; api.floorChance = floorChance; api.defExpired = defExpired; api.waveClasses = waveClasses; api.buildMirror = buildMirror; api.snapPanel = snapPanel; api.castSkill = castSkill;
+  api.run = function () { return run; }; api.waveMult = waveMult; api.defWaves = defWaves; api.onDeath = onDeath; api.natHit = natHit; api.mirrorReflect = mirrorReflect; api.partyK = partyK; api.markNoHeal = markNoHeal; api.setOff = setOff; api.abandon = abandon; api.makePeace = makePeace; api.peaceLeft = peaceLeft; api.endPeace = endPeace; api.lvOf = lvOf; api.lvK = lvK; api.lvA = lvA; api.lvMax = lvMax; api.lvText = lvText; api.unifiedAll = unifiedAll; api.timeUpOff = timeUpOff; api.asCaster = function (m, fn) {var __pi=__P.e(14070);try{ var pv = casting; casting = m; try { return fn(); } finally { casting = pv; } }finally{__P.x(__pi)}}; api.noHealOn = noHealOn; api.guardParty = guardParty; api.rampOf = rampOf; api.rampTick = rampTick; api.placeMirror = placeMirror; api.partySize = partySize; api.isAlly = isAlly; api.scanDowns = scanDowns; api.downsLeft = downsLeft; api.floorChance = floorChance; api.defExpired = defExpired; api.waveClasses = waveClasses; api.buildMirror = buildMirror; api.snapPanel = snapPanel; api.castSkill = castSkill;
   api.exempt = exempt; api.inHunt = inHunt; api.shameOn = shameOn; api.shameLeft = shameLeft; api.grantDefense = grantDefense; api.relicRate = relicRate; api.ascRelic = ascRelic;
   api.flowActive = flowActive; api.ui = ui; api.lostInfo = lostInfo;
   W.__afkSiege2 = api;
   console.log('[AFK-siege2] 已啟用：每週守城戰、奪回戰');
-})();
+}finally{__P.x(__pi)}})();

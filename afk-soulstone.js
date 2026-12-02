@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-soulstone.js — 靈魂石系統（玩家 2026-11-01 18:23；外掛開關 soulstone，預設開）
  *
  *   參照《天堂：戰與和》的靈魂石：用某隻頭目的靈魂石，就能在訓練所裡單獨叫出那一隻頭目來打。
@@ -17,17 +17,17 @@
  *   經典模式：扎爾不出現、不掉落、不能使用。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12490);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'soulstone', name: '靈魂石系統（扎爾）', group: '遊戲內容', seal: true,
     desc: '席琳神殿的扎爾：每隻頭目各有一種靈魂石，使用後在訓練所單獨挑戰那隻頭目（掉落物相同）；Lv60 以上怪物、頭目會掉靈魂石與碎片，碎片 150 個或失去光芒的傳說裝備 10 件可做一顆隨機靈魂石' });
-  var on = function () { return !T || T.enabled('soulstone'); };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var on = function () {var __pi=__P.e(12420);try{ return !T || T.enabled('soulstone'); }finally{__P.x(__pi)}};
+  var P = function () {var __pi=__P.e(12421);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var S = function () {var __pi=__P.e(12422);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return Number(S().ticks) || 0; };
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var ok = function () { var p = P(); return !!(p && on() && !p.classicMode); };
+  var esc = function (x) {var __pi=__P.e(12424);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(12423);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(12425);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var ok = function () {var __pi=__P.e(12426);try{ var p = P(); return !!(p && on() && !p.classicMode); }finally{__P.x(__pi)}};
 
   var PREFIX = 'afk_soul_', SHARD = 'mat_soulstone_shard', ROOM = 'afk_soul_room', ROOM_N = '靈魂石訓練所', HOME = 'town_sherine';
   var NPC_ID = 'npc_afk_zal', NPC_N = '扎爾';
@@ -41,10 +41,10 @@
   var EXCL = { pride_stairs: 1, obli_portal: 1 };
   var DRAGON = /^(antaras|fafurion|valakas|lindvior)$|^cr_(fafurion|valakas|lindvior)_|^ant_/;
   var PLUGIN_OK = /^afk_boss_(kenrauhel|cerenis)$|^afk_traitor_|^afk_hd_/;
-  var bossLike = function (id) {
+  var bossLike = function (id) {var __pi=__P.e(12427);try{
     var m = DB.mobs[id];
     return !!(m && m.boss && (m.lv || 0) > 1 && m.n && !m.siegeEnemy && !m.noAttack && !m.pledgeEnemy && m.race !== '血盟' && !/^siege_/.test(id) && !EXCL[id]);
-  };
+  }finally{__P.x(__pi)}};
   // 玩家 2026-11-02 01:02：只剩這些（天堂原作的靈魂石名單＋謀叛者的低語＋指定的副本頭目）
   //   黑騎士隊長、死亡騎士、哈汀之影、黑魔法師、惡魔、墮落、長老（琪娜、艾迪爾、巴塔斯、巴洛斯、泰瑪斯、安迪斯、拉曼斯、巴陸德）、
   //   四軍王（海露拜、蕾雅、巴蘭卡、史雷佛）、謀叛者的低語（反王肯恩、魔女賽尼斯、冥皇丹特斯）、
@@ -56,42 +56,42 @@
     'afk_hd_orin', 'afk_hd_senis', 'afk_hd_baph', 'afk_hd_hardin', 'afk_hp_flame', 'afk_hp_halpas'];
   // 11-17（Ping：新王的靈魂石要怎麼取得）：王者系列（地圖王、副本王 afk_mb_*）也有自己的靈魂石——打倒牠時 5% 掉牠自己的那顆；隨機靈魂石的抽籤池不變
   var MB = /^afk_mb_/;
-  var eligible = function (id) { return (ALLOW.indexOf(id) >= 0 || MB.test(id)) && !!DB.mobs[id]; };
+  var eligible = function (id) {var __pi=__P.e(12428);try{ return (ALLOW.indexOf(id) >= 0 || MB.test(id)) && !!DB.mobs[id]; }finally{__P.x(__pi)}};
   var BOSSES = [];
-  var mkStone = function (id, legacy) {
+  var mkStone = function (id, legacy) {var __pi=__P.e(12429);try{
     var m = DB.mobs[id], sid = PREFIX + id; if (DB.items[sid]) return;
     DB.items[sid] = { n: '靈魂石：' + m.n, type: 'etc', eff: 'afk_soulstone', soulBoss: id, req: 'all', p: 500, gachaWeight: 0, noJunk: true,
       c: 'text-fuchsia-300', img: ICON, soulLegacy: !!legacy,
       d: legacy ? '這顆靈魂石已經停用。讀檔時扎爾會把它換成一顆隨機的靈魂石。'
         : '封著「' + m.n + '」（Lv' + m.lv + '）魂魄的石頭。使用後進入靈魂石訓練所，自己一個人（傭兵留在外面）挑戰這隻頭目；頭目的能力與掉落物跟原本相同。' };
     try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[sid].n] == null) ITEM_WEIGHTS[DB.items[sid].n] = 5; } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   var indexedMapBosses;
-  var build = function () {
+  var build = function () {var __pi=__P.e(12432);try{
     indexedMapBosses = W.__afkMapBoss;
-    Object.keys(DB.mobs).forEach(function (id) {
+    Object.keys(DB.mobs).forEach(function (id) {var __pi=__P.e(12430);try{
       if (!bossLike(id) && !eligible(id)) return;
       if (eligible(id)) { if (DB.items[PREFIX + id] && DB.items[PREFIX + id].soulLegacy) delete DB.items[PREFIX + id]; mkStone(id, false); if (BOSSES.indexOf(id) < 0) BOSSES.push(id); }
       else mkStone(id, true);   // 11-01 18:23 版本發出去的靈魂石（已停用的頭目）：保留道具資料，讀檔時換掉
-    });
-    BOSSES.sort(function (a, b) { return ((DB.mobs[a].lv || 0) - (DB.mobs[b].lv || 0)) || String(DB.mobs[a].n).localeCompare(String(DB.mobs[b].n), 'zh-Hant'); });
-  };
+    }finally{__P.x(__pi)}});
+    BOSSES.sort(function (a, b) {var __pi=__P.e(12431);try{ return ((DB.mobs[a].lv || 0) - (DB.mobs[b].lv || 0)) || String(DB.mobs[a].n).localeCompare(String(DB.mobs[b].n), 'zh-Hant'); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   build();
   W.addEventListener('load', build);
   try { if (DB.items[SHARD]) DB.items[SHARD].d = '製作材料。席琳神殿的扎爾收 150 個，換一顆隨機的靈魂石。'; } catch (e) {}
-  var isStone = function (id) { var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulBoss && !d.soulLegacy); };
-  var isLegacy = function (id) { var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulLegacy); };
+  var isStone = function (id) {var __pi=__P.e(12433);try{ var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulBoss && !d.soulLegacy); }finally{__P.x(__pi)}};
+  var isLegacy = function (id) {var __pi=__P.e(12434);try{ var d = id && DB.items[id]; return !!(d && d.eff === 'afk_soulstone' && d.soulLegacy); }finally{__P.x(__pi)}};
   // 11-25 Ping 選 B：隨機靈魂石（怪物掉落、碎片、失去光芒的傳說裝備）改成全部頭目一起平均抽，王者系列也抽得到
-  function currentPool() {
+  function currentPool() {var __pi=__P.e(12435);try{
     // 地圖王模組載入得比較晚。玩家能操作時，背景圖片可能仍在下載。
     if (W.__afkMapBoss && W.__afkMapBoss !== indexedMapBosses) build();
     return BOSSES;
-  }
-  var randomStone = function () { var pool = currentPool(); return PREFIX + pool[Math.floor(Math.random() * pool.length)]; };
+  }finally{__P.x(__pi)}}
+  var randomStone = function () {var __pi=__P.e(12436);try{ var pool = currentPool(); return PREFIX + pool[Math.floor(Math.random() * pool.length)]; }finally{__P.x(__pi)}};
 
   // ── 背包小工具 ──
-  var countOf = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (s, i) { return s + (i && i.id === id ? Math.max(1, Number(i.cnt) || 1) : 0); }, 0) : 0; };
-  var take = function (id, n) {
+  var countOf = function (id) {var __pi=__P.e(12438);try{ var p = P(); return p ? (p.inv || []).reduce(function (s, i) {var __pi=__P.e(12437);try{ return s + (i && i.id === id ? Math.max(1, Number(i.cnt) || 1) : 0); }finally{__P.x(__pi)}}, 0) : 0; }finally{__P.x(__pi)}};
+  var take = function (id, n) {var __pi=__P.e(12439);try{
     var p = P(); if (!p || countOf(id) < n) return false;
     for (var i = p.inv.length - 1; i >= 0 && n > 0; i--) {
       var it = p.inv[i]; if (!it || it.id !== id) continue;
@@ -100,9 +100,9 @@
       n -= u;
     }
     return true;
-  };
-  var give = function (id, n) { try { gainItem(id, n || 1, true, true); } catch (e) {} };
-  var stoneLine = function (id, how) { var d = DB.items[id]; return '<span class="font-bold" style="color:#e879f9">' + esc(d ? d.n : id) + '</span>' + (how ? '（' + how + '）' : ''); };
+  }finally{__P.x(__pi)}};
+  var give = function (id, n) {var __pi=__P.e(12440);try{ try { gainItem(id, n || 1, true, true); } catch (e) {} }finally{__P.x(__pi)}};
+  var stoneLine = function (id, how) {var __pi=__P.e(12441);try{ var d = DB.items[id]; return '<span class="font-bold" style="color:#e879f9">' + esc(d ? d.n : id) + '</span>' + (how ? '（' + how + '）' : ''); }finally{__P.x(__pi)}};
 
   // ── 二、訓練所 ──
   DB.maps[ROOM] = [];
@@ -111,8 +111,8 @@
   try { if (typeof MAP_DESC !== 'undefined' && !MAP_DESC[ROOM]) MAP_DESC[ROOM] = '扎爾用靈魂石叫出頭目的訓練所。只容得下你一個人。'; } catch (e) {}
   try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[ROOM] = ROOM_N; } catch (e) {}
   var run = null;   // { boss, from, uid, done }
-  var inRoom = function () { return typeof mapState !== 'undefined' && mapState && mapState.current === ROOM; };
-  var busy = function () {
+  var inRoom = function () {var __pi=__P.e(12442);try{ return typeof mapState !== 'undefined' && mapState && mapState.current === ROOM; }finally{__P.x(__pi)}};
+  var busy = function () {var __pi=__P.e(12443);try{
     var s = S(), p = P(), cur = (typeof mapState !== 'undefined' && mapState) ? mapState.current || '' : '';
     if (!p) return '請先進入遊戲。';
     if (p.classicMode) return '經典模式不能使用靈魂石。';
@@ -128,21 +128,21 @@
     var ps = p.statuses || {};
     if (ps.stone > 0 || ps.paralyze > 0 || ps.freeze > 0 || ps.stun > 0 || ps.sleep > 0) return '目前無法行動。';
     return null;
-  };
-  var bench = function () { var p = P(); if (!p || p._afkSoulBench) return; p._afkSoulBench = (p.allies || []).slice(); p.allies = []; };
-  var unbench = function (quiet) {
+  }finally{__P.x(__pi)}};
+  var bench = function () {var __pi=__P.e(12444);try{ var p = P(); if (!p || p._afkSoulBench) return; p._afkSoulBench = (p.allies || []).slice(); p.allies = []; }finally{__P.x(__pi)}};
+  var unbench = function (quiet) {var __pi=__P.e(12445);try{
     var p = P(); if (!p || !p._afkSoulBench) return false;
     var back = p._afkSoulBench; delete p._afkSoulBench;
     p.allies = back.concat((p.allies || []).filter(function (a) { return back.indexOf(a) < 0; }));
     try { recomputeStats(); } catch (e) {}
     if (!quiet && back.length) sys('<span class="text-sky-300">傭兵回到了隊伍（' + back.length + ' 人）。</span>');
     return true;
-  };
+  }finally{__P.x(__pi)}};
   // 11-29 Ping：一次可以扣 1～5 顆、同時叫出 1～5 隻（同一種王）。格子順序：中間先放，再往兩邊、後排
   var SLOTS = [1, 0, 2, 3, 4];
-  var soulN = function () { var p = P(), n = Math.floor(Number(p && p.afkSoulN) || 1); return Math.max(1, Math.min(5, n)); };
-  var placeMany = function (id, n) { var first = null; for (var i = 0; i < n; i++) { var m = place(id, SLOTS[i]); if (m && !first) first = m; } return first; };
-  var place = function (id, idx) {
+  var soulN = function () {var __pi=__P.e(12446);try{ var p = P(), n = Math.floor(Number(p && p.afkSoulN) || 1); return Math.max(1, Math.min(5, n)); }finally{__P.x(__pi)}};
+  var placeMany = function (id, n) {var __pi=__P.e(12447);try{ var first = null; for (var i = 0; i < n; i++) { var m = place(id, SLOTS[i]); if (m && !first) first = m; } return first; }finally{__P.x(__pi)}};
+  var place = function (id, idx) {var __pi=__P.e(12448);try{
     if (idx == null) idx = 1;
     var base = DB.mobs[id], B = W.__afkLore && W.__afkLore.boss;
     try { if (MB.test(id) && W.__afkMapBoss && W.__afkMapBoss.scaledFor) base = W.__afkMapBoss.scaledFor(id) || base; } catch (e) {}
@@ -155,8 +155,8 @@
       m = mapState.mobs[idx]; try { if (m.hard && typeof initHardSkin === 'function') initHardSkin(m); } catch (e) {}
     }
     return m;
-  };
-  var showBattle = function () {
+  }finally{__P.x(__pi)}};
+  var showBattle = function () {var __pi=__P.e(12449);try{
     try {
       var mapPanel = document.getElementById('town-view').parentElement;
       document.getElementById('battle-view').classList.remove('hidden');
@@ -165,10 +165,10 @@
       document.getElementById('town-view').classList.remove('flex');
       mapPanel.classList.remove('flex-1', 'overflow-hidden');
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 連續挑戰（玩家 2026-11-02 19:23）：打倒後自動用下一顆同一個王的靈魂石，直到用完；扎爾那裡可以關掉
-  var chainOn = function () { var p = P(); return !p || p.afkSoulChain !== false; };
-  var enter = function (bossId, want) {
+  var chainOn = function () {var __pi=__P.e(12450);try{ var p = P(); return !p || p.afkSoulChain !== false; }finally{__P.x(__pi)}};
+  var enter = function (bossId, want) {var __pi=__P.e(12451);try{
     var p = P(), why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var sid = PREFIX + bossId, n = Math.max(1, Math.min(5, Math.floor(Number(want) || soulN()), countOf(sid)));
     if (!DB.mobs[bossId] || !take(sid, n)) { sys('<span class="text-amber-300">背包裡沒有這顆靈魂石。</span>'); return false; }
@@ -194,15 +194,15 @@
     try { if (m && typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(m); } catch (e) {}
     try { recomputeStats(); renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     return true;
-  };
-  var leave = function (to) {
+  }finally{__P.x(__pi)}};
+  var leave = function (to) {var __pi=__P.e(12452);try{
     var p = P(); run = null; if (p) delete p._afkSoulRun;
     unbench();
     try { setMapSelectors(to && to !== ROOM ? to : HOME); changeMap(true); } catch (e) { try { setMapSelectors(HOME); changeMap(true); } catch (e2) {} }
     try { saveGame(); } catch (e) {}
-  };
-  var bossAlive = function () { return (mapState.mobs || []).some(function (m) { return m && m._afkSoul && !m._dead && m.curHp > 0; }); };
-  var step = function () {
+  }finally{__P.x(__pi)}};
+  var bossAlive = function () {var __pi=__P.e(12454);try{ return (mapState.mobs || []).some(function (m) {var __pi=__P.e(12453);try{ return m && m._afkSoul && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var step = function () {var __pi=__P.e(12457);try{
     var p = P(); if (!p) return;
     if (!inRoom()) {   // 離開訓練所（倒下回村、自己換地圖）：傭兵歸隊
       if (p._afkSoulBench || p._afkSoulRun) { run = null; delete p._afkSoulRun; unbench(); }
@@ -215,7 +215,7 @@
     var sid = PREFIX + run.boss, left = run.boss ? countOf(sid) : 0, r0 = run;
     if (chainOn() && left > 0 && DB.mobs[run.boss]) {
       sys('<span class="text-yellow-300 font-bold">🏆 ' + esc(DB.mobs[run.boss].n) + ' 的魂魄散成了紫色的煙。</span>還有 ' + left + ' 顆它的靈魂石——3 秒後再叫' + (Math.min(r0.n || 1, left) > 1 ? ' ' + Math.min(r0.n || 1, left) + ' 隻' : '') + '出來。');
-      setTimeout(function () {
+      setTimeout(function () {var __pi=__P.e(12455);try{
         try {
           if (!inRoom() || run !== r0 || P().dead) return;
           var k = Math.min(r0.n || 1, countOf(sid));
@@ -227,54 +227,54 @@
           try { if (m && typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(m); } catch (e) {}
           try { renderMobs(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
         } catch (e) { console.warn('[AFK-soulstone] chain', e); }
-      }, BACK_MS);
+      }finally{__P.x(__pi)}}, BACK_MS);
       return;
     }
     sys('<span class="text-yellow-300 font-bold">🏆 ' + esc((DB.mobs[run.boss] || {}).n || '頭目') + ' 的魂魄散成了紫色的煙。3 秒後回到原本的地方。</span>');
-    setTimeout(function () { try { if (inRoom() && run === r0) leave(r0.from); } catch (e) {} }, BACK_MS);
-  };
+    setTimeout(function () {var __pi=__P.e(12456);try{ try { if (inRoom() && run === r0) leave(r0.from); } catch (e) {} }finally{__P.x(__pi)}}, BACK_MS);
+  }finally{__P.x(__pi)}};
   // 訓練所不自己出怪
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) { if (inRoom()) { if (mapState.mobs[idx] && mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; } return oSpawn.apply(this, arguments); };
+    W.spawnMob = function (idx) {var __pi=__P.e(12458);try{ if (inRoom()) { if (mapState.mobs[idx] && mapState.mobs[idx]._dead) mapState.mobs[idx] = null; return; } return oSpawn.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
-    W.tick = function () { var r = oTick.apply(this, arguments); try { step(); } catch (e) { console.warn('[AFK-soulstone]', e); } return r; };
+    W.tick = function () {var __pi=__P.e(12459);try{ var r = oTick.apply(this, arguments); try { step(); } catch (e) { console.warn('[AFK-soulstone]', e); } return r; }finally{__P.x(__pi)}};
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
   // 讀檔：還在訓練所裡（或傭兵還沒歸隊）就結束這次挑戰
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () {
+    W.loadGame = function () {var __pi=__P.e(12461);try{
       var r = oLoad.apply(this, arguments);
       try { swapLegacy(); } catch (e) {}
       try {
         var p = P(); run = null;
         if (p && (p._afkSoulBench || p._afkSoulRun || inRoom())) {
           delete p._afkSoulRun; unbench(true);
-          if (inRoom()) setTimeout(function () { try { if (inRoom()) { setMapSelectors(HOME); changeMap(true); sys('<span class="text-slate-300">訓練所的門在你離開時關上了。傭兵都回到了隊伍。</span>'); } } catch (e) {} }, 0);
+          if (inRoom()) setTimeout(function () {var __pi=__P.e(12460);try{ try { if (inRoom()) { setMapSelectors(HOME); changeMap(true); sys('<span class="text-slate-300">訓練所的門在你離開時關上了。傭兵都回到了隊伍。</span>'); } } catch (e) {} }finally{__P.x(__pi)}}, 0);
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
 
   // 已停用頭目的靈魂石（11-01 18:23 版本發出去的）：換成一顆隨機的靈魂石
-  var swapLegacy = function () {
+  var swapLegacy = function () {var __pi=__P.e(12463);try{
     var p = P(); if (!p || !p.inv) return 0;
     var n = 0;
-    p.inv.slice().forEach(function (it) { if (it && isLegacy(it.id)) { var c = Math.max(1, Number(it.cnt) || 1); n += c; var i = p.inv.indexOf(it); if (i >= 0) p.inv.splice(i, 1); } });
+    p.inv.slice().forEach(function (it) {var __pi=__P.e(12462);try{ if (it && isLegacy(it.id)) { var c = Math.max(1, Number(it.cnt) || 1); n += c; var i = p.inv.indexOf(it); if (i >= 0) p.inv.splice(i, 1); } }finally{__P.x(__pi)}});
     if (!n) return 0;
     var got = []; for (var k = 0; k < n; k++) { var sid = randomStone(); give(sid, 1); got.push(sid); }
     sys('<span class="text-fuchsia-300">扎爾：「有些頭目的魂魄我已經不收了。」——' + n + ' 顆停用的靈魂石換成了 ' + got.map(function (x) { return stoneLine(x); }).join('、') + '。</span>');
     return n;
-  };
+  }finally{__P.x(__pi)}};
 
   // 背包使用
-  var ask = function (it) {
+  var ask = function (it) {var __pi=__P.e(12464);try{
     var d = DB.items[it.id], bid = d.soulBoss, m = DB.mobs[bid];
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return; }
     var p = P(), nAl = (p.allies || []).length;
@@ -285,22 +285,22 @@
       + (chainOn() && countOf(it.id) > n ? '\n\n你有 ' + countOf(it.id) + ' 顆：全部打倒後會自動再扣 ' + n + ' 顆再打，直到用完（在扎爾那裡可以關掉連續挑戰）。' : '');
     if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '靈魂石', message: msg, align: 'left', okText: '進入訓練所', cancelText: '取消', onOk: function () { enter(bid, n); } });
     else if (W.confirm(msg)) enter(bid, n);
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (u) {
+    W.useItem = function (u) {var __pi=__P.e(12465);try{
       var p = P(), it = p && (p.inv || []).find(function (i) { return i && i.uid === u; });
       if (!it || !isStone(it.id)) return oUse.apply(this, arguments);
       if (arguments[1]) return;   // 自動使用（silent）一律不碰靈魂石
       try { if (typeof closeModal === 'function') closeModal(); } catch (e) {}
       ask(it);
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('useItem = window.useItem'); } catch (e) {}
   }
 
   // ── 三、掉落 ──
   var BAD_CAT = { siege: 1, castle: 1, rift: 1 };
-  var roll = function (m) {
+  var roll = function (m) {var __pi=__P.e(12466);try{
     var p = P(); if (!m || !ok() || inRoom() || m._afkSoul || m._afkSoulRolled) return;
     m._afkSoulRolled = true;
     var cur = mapState.current || '', s = S();
@@ -316,45 +316,45 @@
     if ((m.lv || 0) < RATE.minLv || BAD_CAT[cat] || m.race === '血盟' || m.trollPlayer) return;
     if (Math.random() < RATE.stone) { var sid2 = randomStone(); give(sid2, 1); sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid2) + '！'); }
     if (Math.random() < RATE.shard) give(SHARD, 1);
-  };
+  }finally{__P.x(__pi)}};
   // 失去光芒的傳說裝備：每件傳說裝備（遺物除外）各有一個「失去光芒的」版本，只能拿去給扎爾做靈魂石。
   //   掉落：怪物的掉落表裡有那件傳說裝備，就另外照「傳說裝備機率 ×5（最多 20%）」掉它失去光芒的版本（各自判定）。
   var DULL = 'afk_dull_', DULL_K = 5, DULL_CAP = 20;
-  var isLegendGear = function (d) { return !!(d && d.legend && !d.relic && ['wpn', 'arm', 'acc'].indexOf(d.type) >= 0); };
-  var isDull = function (id) { var d = id && DB.items[id]; return !!(d && d.afkDullOf); };
+  var isLegendGear = function (d) {var __pi=__P.e(12467);try{ return !!(d && d.legend && !d.relic && ['wpn', 'arm', 'acc'].indexOf(d.type) >= 0); }finally{__P.x(__pi)}};
+  var isDull = function (id) {var __pi=__P.e(12468);try{ var d = id && DB.items[id]; return !!(d && d.afkDullOf); }finally{__P.x(__pi)}};
   var dullSrc = null;   // 怪物名字 → [[失去光芒的 id, 機率%]]
-  var buildDull = function () {
-    Object.keys(DB.items).forEach(function (id) {
+  var buildDull = function () {var __pi=__P.e(12472);try{
+    Object.keys(DB.items).forEach(function (id) {var __pi=__P.e(12469);try{
       var d = DB.items[id]; if (!isLegendGear(d) || DB.items[DULL + id]) return;
       var img = d.img; try { if (!img && typeof getIconUrl === 'function') img = getIconUrl(d); } catch (e) {}
       DB.items[DULL + id] = { n: '失去光芒的' + d.n, type: 'etc', req: 'all', p: 100, gachaWeight: 0, noUse: true, afkDullOf: id, c: 'text-slate-400', img: img || ICON,
         d: '光芒褪盡的「' + d.n + '」，已經不能裝備。席琳神殿的扎爾收 ' + COST.legend + ' 件（哪一種都可以），換一顆隨機的靈魂石。' };
       try { if (typeof ITEM_WEIGHTS !== 'undefined' && ITEM_WEIGHTS[DB.items[DULL + id].n] == null) ITEM_WEIGHTS[DB.items[DULL + id].n] = 1; } catch (e) {}
-    });
+    }finally{__P.x(__pi)}});
     dullSrc = {};
     try {
-      Object.keys(MOB_DROPS).forEach(function (n) {
-        (MOB_DROPS[n] || []).forEach(function (e) {
+      Object.keys(MOB_DROPS).forEach(function (n) {var __pi=__P.e(12471);try{
+        (MOB_DROPS[n] || []).forEach(function (e) {var __pi=__P.e(12470);try{
           var id = Array.isArray(e) ? e[0] : null, pct = Array.isArray(e) ? Number(e[1]) || 0 : 0;
           if (!id || !isLegendGear(DB.items[id]) || !(pct > 0) || !DB.items[DULL + id]) return;
           (dullSrc[n] = dullSrc[n] || []).push([DULL + id, Math.min(DULL_CAP, pct * DULL_K)]);
-        });
-      });
+        }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   buildDull();
   W.addEventListener('load', buildDull);
-  var rollDull = function (m) {
+  var rollDull = function (m) {var __pi=__P.e(12474);try{
     if (!m || !ok() || m._afkDullRolled) return;
     m._afkDullRolled = true;
     var list = dullSrc && dullSrc[m.n]; if (!list) return;
-    list.forEach(function (x) {
+    list.forEach(function (x) {var __pi=__P.e(12473);try{
       if (Math.random() * 100 < x[1]) { give(x[0], 1); sys(esc(m.n) + ' 的身上掉出了 <span class="text-slate-300 font-bold">' + esc(DB.items[x[0]].n) + '</span>。'); }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(12475);try{
       var m = (typeof mapState !== 'undefined' && mapState && mapState.mobs) ? mapState.mobs[idx] : null;
       var trainingBoss = m && !m._dead && m._afkSoul && inRoom() && MB.test(m.mobId)
         ? W.__afkMapBoss?.BY[m.mobId.replace(MB, '')] : null;
@@ -362,36 +362,36 @@
       if (trainingBoss && m._dead) W.__afkBossCardKill?.(trainingBoss, m);
       try { if (m && (m._dead || !(m.curHp > 0) || mapState.mobs[idx] !== m)) { roll(m); rollDull(m); } } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
 
   // ── 四、製作 ──
-  var dullList = function () { var p = P(); return p ? (p.inv || []).filter(function (it) { return it && isDull(it.id); }) : []; };
-  var dullCount = function () { return dullList().reduce(function (t, it) { return t + Math.max(1, Number(it.cnt) || 1); }, 0); };
-  var craftShard = function (n) {
+  var dullList = function () {var __pi=__P.e(12476);try{ var p = P(); return p ? (p.inv || []).filter(function (it) { return it && isDull(it.id); }) : []; }finally{__P.x(__pi)}};
+  var dullCount = function () {var __pi=__P.e(12478);try{ return dullList().reduce(function (t, it) {var __pi=__P.e(12477);try{ return t + Math.max(1, Number(it.cnt) || 1); }finally{__P.x(__pi)}}, 0); }finally{__P.x(__pi)}};
+  var craftShard = function (n) {var __pi=__P.e(12479);try{
     n = Math.max(1, Math.floor(n || 1));
     if (!ok()) return 0;
     var made = [];
     for (var i = 0; i < n; i++) { if (!take(SHARD, COST.shard)) break; var sid = randomStone(); give(sid, 1); made.push(sid); }
     if (made.length) { sys('扎爾把 ' + (COST.shard * made.length) + ' 個靈魂石碎片揉成了 ' + made.map(function (x) { return stoneLine(x); }).join('、') + '。'); try { saveGame(); } catch (e) {} }
     return made.length;
-  };
+  }finally{__P.x(__pi)}};
   // 失去光芒的傳說裝備 ×10（哪一種都可以）→ 隨機靈魂石 ×1；先用背包裡數量最多的
-  var craftDull = function (n) {
+  var craftDull = function (n) {var __pi=__P.e(12481);try{
     n = Math.max(1, Math.floor(n || 1));
     if (!ok()) return 0;
     var made = [];
     for (var i = 0; i < n; i++) {
       if (dullCount() < COST.legend) break;
       var need = COST.legend;
-      var list = dullList().sort(function (a, b) { return (Number(b.cnt) || 1) - (Number(a.cnt) || 1); });
+      var list = dullList().sort(function (a, b) {var __pi=__P.e(12480);try{ return (Number(b.cnt) || 1) - (Number(a.cnt) || 1); }finally{__P.x(__pi)}});
       for (var j = 0; j < list.length && need > 0; j++) { var c = Math.max(1, Number(list[j].cnt) || 1), u = Math.min(c, need); take(list[j].id, u); need -= u; }
       var sid = randomStone(); give(sid, 1); made.push(sid);
     }
     if (made.length) { sys('扎爾把 ' + (COST.legend * made.length) + ' 件失去光芒的傳說裝備熔成了 ' + made.map(function (x) { return stoneLine(x); }).join('、') + '。'); try { saveGame(); } catch (e) {} }
     return made.length;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 五、扎爾 ──
   try { if (typeof NPC_SPR !== 'undefined') NPC_SPR.afk_zal = { g: 'afk_zal', f: 8, w: 8 }; } catch (e) {}
@@ -399,7 +399,7 @@
     d: '把頭目的魂魄封進石頭裡的惡魔。拿靈魂石來，他就替你打開訓練所的門。' }, 'afk_zal', [76, 68]);   // Ping 11-12 席琳神殿重排
   var ui = { tab: 'mine' };
   var CSS_ID = 'afk-zal-css';
-  var css = function () {
+  var css = function () {var __pi=__P.e(12482);try{
     if (document.getElementById(CSS_ID)) return;
     var st = document.createElement('style'); st.id = CSS_ID;
     st.textContent = '#afk-zal .zs-say{color:#e9d5ff;font-size:14px;line-height:1.6;margin-bottom:10px}'
@@ -416,14 +416,14 @@
       + '#afk-zal .zs-card b{color:#f0abfc}#afk-zal .zs-note{font-size:12px;color:#94a3b8;line-height:1.6}'
       + '#afk-zal .zs-empty{color:#94a3b8;font-size:13px;padding:8px}';
     document.head.appendChild(st);
-  };
-  var mine = function () {
+  }finally{__P.x(__pi)}};
+  var mine = function () {var __pi=__P.e(12485);try{
     var p = P(), seen = {}, out = [];
-    (p.inv || []).forEach(function (it) { if (!it || !isStone(it.id) || seen[it.id]) return; seen[it.id] = 1; out.push({ id: it.id, uid: it.uid, cnt: countOf(it.id), m: DB.mobs[DB.items[it.id].soulBoss] }); });
-    out.sort(function (a, b) { return ((b.m && b.m.lv) || 0) - ((a.m && a.m.lv) || 0); });
+    (p.inv || []).forEach(function (it) {var __pi=__P.e(12483);try{ if (!it || !isStone(it.id) || seen[it.id]) return; seen[it.id] = 1; out.push({ id: it.id, uid: it.uid, cnt: countOf(it.id), m: DB.mobs[DB.items[it.id].soulBoss] }); }finally{__P.x(__pi)}});
+    out.sort(function (a, b) {var __pi=__P.e(12484);try{ return ((b.m && b.m.lv) || 0) - ((a.m && a.m.lv) || 0); }finally{__P.x(__pi)}});
     return out;
-  };
-  var render = function (div) {
+  }finally{__P.x(__pi)}};
+  var render = function (div) {var __pi=__P.e(12488);try{
     currentPool();
     var p = P(); if (!div || !p) return;
     if (!ok()) { div.innerHTML = '<div class="text-sm text-slate-300">「……今天不做生意。」</div>'; return; }
@@ -442,10 +442,10 @@
     if (ui.tab === 'mine') {
       var list = mine();
       if (!list.length) h += '<div class="zs-empty">背包裡沒有靈魂石。Lv60 以上的怪物與頭目偶爾會掉，也可以在「製作」用碎片或失去光芒的傳說裝備換。</div>';
-      list.forEach(function (r) {
+      list.forEach(function (r) {var __pi=__P.e(12486);try{
         h += '<div class="zs-row"><img src="' + esc(ICON) + '" alt=""><span class="zs-n">' + esc(r.m ? r.m.n : r.id) + ' ×' + r.cnt + '</span><span class="zs-lv">Lv' + (r.m ? r.m.lv : '?') + '</span>'
           + '<button type="button" class="btn zs-go" data-zs="use:' + esc(r.uid) + '"' + (why ? ' disabled title="' + esc(why) + '"' : '') + '>召喚</button></div>';
-      });
+      }finally{__P.x(__pi)}});
     } else if (ui.tab === 'craft') {
       var sh = countOf(SHARD), lg = dullCount();
       h += '<div class="zs-card"><b>靈魂石碎片 ×' + COST.shard + ' → 隨機靈魂石 ×1</b><div class="zs-note">你有 ' + sh.toLocaleString() + ' 個碎片。</div>'
@@ -465,7 +465,7 @@
     }
     h += '</div>';
     div.innerHTML = h;
-    div.onclick = function (ev) {
+    div.onclick = function (ev) {var __pi=__P.e(12487);try{
       var b = ev.target.closest('[data-zs]'); if (!b || b.disabled) return;
       var v = b.getAttribute('data-zs'), k = v.slice(0, v.indexOf(':')), a = v.slice(v.indexOf(':') + 1);
       if (k === 'souls') { if (W.LineageClassUI) W.LineageClassUI.open('souls'); return; }
@@ -475,18 +475,18 @@
       if (k === 'use') { var it = (P().inv || []).find(function (i) { return i && i.uid === a; }); if (it) ask(it); return; }
       if (k === 'shard') { craftShard(Number(a) || 1); try { renderTabs(true); } catch (e) {} render(div); return; }
       if (k === 'dull') { craftDull(Number(a) || 1); try { renderTabs(true); } catch (e) {} render(div); return; }
-    };
-  };
+    }finally{__P.x(__pi)}};
+  }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(12489);try{
       var r = oNpc.apply(this, arguments);
       try { if (npcId === NPC_ID) { var div = document.getElementById('interaction-content'); if (div) render(div); } } catch (e) { console.warn('[AFK-soulstone] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('interactNPC = window.interactNPC'); } catch (e) {}
   }
 
   W.__afkSoulStone = { PREFIX: PREFIX, ROOM: ROOM, NPC_ID: NPC_ID, RATE: RATE, COST: COST, bosses: function () { return currentPool().slice(); }, eligible: eligible, enter: enter, leave: leave, step: step,
     roll: roll, craftShard: craftShard, craftDull: craftDull, dullCount: dullCount, dullSrc: function () { return dullSrc; }, DULL: DULL, isLegacy: isLegacy, randomStone: randomStone, busy: busy, render: render, run: function () { return run; }, unbench: unbench, swapLegacy: swapLegacy };
-})();
+}finally{__P.x(__pi)}})();

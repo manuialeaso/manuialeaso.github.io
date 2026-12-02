@@ -1,4 +1,4 @@
-// ========== 🗡️ 裝備收集冊（概念同卡片收集冊：獲得即登錄、依部位分類）==========
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ========== 🗡️ 裝備收集冊（概念同卡片收集冊：獲得即登錄、依部位分類）==========
 // 收集冊本體道具已移除：改由「收藏」面板開啟，item_equip_book 無任何取得管道且讀檔時被 ensureEquipBook 濾除
 // →不可達定義刪除（ensureEquipBook 內的字串 id 過濾保留·舊存檔遷移仍需要）。
 
@@ -77,7 +77,7 @@ const EQUIP_CAT_BONUS = {
 };
 
 // ---- 將一件裝備分到部位 key（回傳 null＝不收錄，例如箭矢、非裝備）----
-function equipCatKey(id, d) {
+function equipCatKey(id, d) {var __pi=__P.e(2044);try{
     if (!d) return null;
     if (d.type === 'wpn') {
         if (d.isArrow) return (typeof isRelic === 'function' && isRelic(d)) ? 'quiver' : null;   // 🏺 v3.2.0 遺物箭筒歸「箭筒」分類（供遺物收集冊）；一般箭矢＝彈藥，不收錄
@@ -126,12 +126,12 @@ function equipCatKey(id, d) {
         return null;
     }
     return null;
-}
+}finally{__P.x(__pi)}}
 
 // ---- 建立索引：部位 → [itemId,...]（依價格排序）、itemId → 部位 ----
 const EQUIP_CAT_ITEMS = {};   // catKey -> [itemId,...]
 const EQUIP_ITEM_CAT = {};    // itemId -> catKey
-(function buildEquipIndex() {
+(function buildEquipIndex() {var __pi=__P.e(2045);try{
     EQUIP_CATEGORIES.forEach(c => { EQUIP_CAT_ITEMS[c.key] = []; });
     for (let id in DB.items) {
         let d = DB.items[id];
@@ -145,15 +145,15 @@ const EQUIP_ITEM_CAT = {};    // itemId -> catKey
     for (let k in EQUIP_CAT_ITEMS) {
         EQUIP_CAT_ITEMS[k].sort((a, b) => ((DB.items[a].p || 0) - (DB.items[b].p || 0)) || ((DB.items[a].n || '') < (DB.items[b].n || '') ? -1 : 1));
     }
-})();
+}finally{__P.x(__pi)}})();
 
 // ---- dex 助手（player.equipDex: itemId -> true，永久·只增不減）----
-function equipDexHas(id) { return !!(player.equipDex && player.equipDex[id]); }
-function equipCatCount(ck) { let arr = (EQUIP_CAT_ITEMS[ck] || []).filter(id => !DB.items[id]?.lmDropOptional); return { got: arr.filter(equipDexHas).length, total: arr.length }; }
-function equipCatComplete(ck) { let cc = equipCatCount(ck); return cc.total > 0 && cc.got >= cc.total; }   // 該部位全部裝備皆已收集
+function equipDexHas(id) {var __pi=__P.e(2046);try{ return !!(player.equipDex && player.equipDex[id]); }finally{__P.x(__pi)}}
+function equipCatCount(ck) {var __pi=__P.e(2047);try{ let arr = (EQUIP_CAT_ITEMS[ck] || []).filter(id => !DB.items[id]?.lmDropOptional); return { got: arr.filter(equipDexHas).length, total: arr.length }; }finally{__P.x(__pi)}}
+function equipCatComplete(ck) {var __pi=__P.e(2048);try{ let cc = equipCatCount(ck); return cc.total > 0 && cc.got >= cc.total; }finally{__P.x(__pi)}}   // 該部位全部裝備皆已收集
 
 // ---- recomputeStats 鉤子：各部位「全收集」加成（mhp/mmp→p；dr/mr/hpR/mpR/er→d；ac→d.ac-=val；weight→d._equipWeightBonus 供負重段；petHit→p._equipPetHit 供 petGearBonus）----
-function equipCollectionBonus(p, d) {
+function equipCollectionBonus(p, d) {var __pi=__P.e(2049);try{
     if (d) d._equipWeightBonus = 0;
     if (p) p._equipPetHit = 0;
     if (!p || !p.equipDex) return;
@@ -175,32 +175,32 @@ function equipCollectionBonus(p, d) {
             case 'allattr': break;                                // 🪆 六維加成改在 js/02 Phase1 套用（屬性須在換算衍生值前計入）；此處 no-op 不重複套用
         }
     }
-}
-function registerEquipObtained(id) {   // gainItem 呼叫：獲得任何裝備即登錄
+}finally{__P.x(__pi)}}
+function registerEquipObtained(id) {var __pi=__P.e(2050);try{   // gainItem 呼叫：獲得任何裝備即登錄
     if (!player) return;
     if (!player.equipDex) player.equipDex = {};
     if (EQUIP_ITEM_CAT[id] && !player.equipDex[id]) { player.equipDex[id] = true; if (typeof saveEquipDex === 'function') saveEquipDex(); }   // 🗡️ 僅「首次」登錄才回寫共用桶（避免每次拾取都寫 localStorage）
-}
+}finally{__P.x(__pi)}}
 
 // ---- 創角/讀檔保底：確保有一本收集冊，並把現有(背包+已裝備)裝備補登錄（舊存檔遷移）----
-function ensureEquipBook(warehouse) {
+function ensureEquipBook(warehouse) {var __pi=__P.e(2052);try{
     if (!player || !Array.isArray(player.inv)) return;
     let changed = false;
     if (!player.equipDex) { player.equipDex = {}; changed = true; }
     // 🗡️ 裝備收集冊改由「收藏」面板開啟→不再放在道具欄；移除舊存檔殘留的收集冊本體（資料在 player.equipDex·與本體無關）
     if (player.inv.some(i => i.id === 'item_equip_book')) { player.inv = player.inv.filter(i => i.id !== 'item_equip_book'); changed = true; }
-    let register = i => { if (i && i.id && EQUIP_ITEM_CAT[i.id] && !player.equipDex[i.id]) { player.equipDex[i.id] = true; changed = true; } };
+    let register = i => {var __pi=__P.e(2051);try{ if (i && i.id && EQUIP_ITEM_CAT[i.id] && !player.equipDex[i.id]) { player.equipDex[i.id] = true; changed = true; } }finally{__P.x(__pi)}};
     player.inv.forEach(register);
     if (player.eq) for (let s in player.eq) register(player.eq[s]);
     // 🏛️ v3.0.61 倉庫庫存也補登錄（唯讀當前模式倉庫桶）：收集冊上線前入倉的裝備從未經 gainItem 登錄→圖鑑全暗（傳統模式裝備自帶強化、常整批入倉最易踩到）；讀檔時一併點亮
     try { let _w = warehouse || (typeof loadWarehouse === 'function' ? loadWarehouse() : null); if (_w && Array.isArray(_w.items)) _w.items.forEach(register); } catch (e) {}
     if (changed && typeof saveEquipDex === 'function') saveEquipDex();   // 🗡️ 僅首次補登錄才回寫共用桶，避免每次載入重複序列化完整圖鑑
-}
+}finally{__P.x(__pi)}}
 
 // ===== 全螢幕書頁 UI =====
 let _equipBookOpen = false;
 let _equipBookCat = EQUIP_CATEGORIES[0].key;
-function openEquipBook() {
+function openEquipBook() {var __pi=__P.e(2053);try{
     if (!player.equipDex) player.equipDex = {};
     if (typeof mergeSharedIntoPlayer === 'function' && mergeSharedIntoPlayer('equip') && typeof calcStats === 'function') calcStats();   // 🔄 多開兜底：開書前先併入其他分頁的裝備進度。⚠️ 裝備冊「有」加成（EQUIP_CAT_BONUS 28 筆經 equipCollectionBonus 套 HP/MP/dr/mr/AC/負重…），合併後必須重算，否則 UI 立刻顯示「（已啟用）」但衍生值要等下次 calcStats 才生效（比照 js/15 openCardBook）
     if (typeof closeModal === 'function') closeModal();   // 先關物品操作彈窗(z-50)，避免書頁(z-45)開在後方
@@ -208,25 +208,25 @@ function openEquipBook() {
     let el = document.getElementById('equip-book'); if (!el) return;
     el.classList.remove('hidden');
     renderEquipBook();
-}
-function closeEquipBook() { _equipBookOpen = false; let el = document.getElementById('equip-book'); if (el) el.classList.add('hidden'); }
-function equipBookTab(key) { _equipBookCat = key; renderEquipBook(); }
-function equipBookBackdrop(ev) { if (ev && ev.target && ev.target.id === 'equip-book') closeEquipBook(); }
+}finally{__P.x(__pi)}}
+function closeEquipBook() {var __pi=__P.e(2054);try{ _equipBookOpen = false; let el = document.getElementById('equip-book'); if (el) el.classList.add('hidden'); }finally{__P.x(__pi)}}
+function equipBookTab(key) {var __pi=__P.e(2055);try{ _equipBookCat = key; renderEquipBook(); }finally{__P.x(__pi)}}
+function equipBookBackdrop(ev) {var __pi=__P.e(2056);try{ if (ev && ev.target && ev.target.id === 'equip-book') closeEquipBook(); }finally{__P.x(__pi)}}
 
-function renderEquipBook() {
+function renderEquipBook() {var __pi=__P.e(2059);try{
     let host = document.getElementById('equip-book-body'); if (!host) return;
     // 分頁列：只顯示「有可收集裝備」的部位；不同 group 間插入分隔標籤（武器/防具/飾品）
     let tabHost = document.getElementById('equip-book-tabs');
     if (tabHost) {
         let lastGroup = '';
-        tabHost.innerHTML = EQUIP_CATEGORIES.filter(c => (EQUIP_CAT_ITEMS[c.key] || []).length > 0).map(c => {
+        tabHost.innerHTML = EQUIP_CATEGORIES.filter(c => (EQUIP_CAT_ITEMS[c.key] || []).length > 0).map(c => {var __pi=__P.e(2057);try{
             let cc = equipCatCount(c.key);
             let active = (c.key === _equipBookCat);
             let done = cc.total > 0 && cc.got >= cc.total;
             let sep = (c.group !== lastGroup) ? `<span class="text-slate-500 text-[11px] font-bold px-1 self-center">${c.group}</span>` : '';
             lastGroup = c.group;
             return sep + `<button onclick="equipBookTab('${c.key}')" class="btn px-2.5 py-1 text-xs font-bold whitespace-nowrap ${active ? 'bg-sky-800 border-sky-500 text-sky-100' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'}">${c.name}<span class="ml-1 text-[10px] ${done ? 'text-emerald-400' : 'text-slate-400'}">${cc.got}/${cc.total}</span></button>`;
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
     }
     let cat = EQUIP_CATEGORIES.find(c => c.key === _equipBookCat) || EQUIP_CATEGORIES[0];
     let ids = EQUIP_CAT_ITEMS[cat.key] || [];
@@ -240,7 +240,7 @@ function renderEquipBook() {
         <div class="text-xl font-bold text-sky-200">${cat.group}・${cat.name}<span class="text-sm text-slate-400 font-normal ml-2">已收集 ${cc.got} / ${cc.total}</span></div>
         ${_bonusHtml}
     </div>`;
-    let cells = ids.map(id => {
+    let cells = ids.map(id => {var __pi=__P.e(2058);try{
         let d = DB.items[id]; let got = equipDexHas(id);
         let imgUrl = (typeof getIconUrl === 'function') ? getIconUrl(d) : (d.img || '');
         let silh = got ? '' : ' card-silhouette';
@@ -253,6 +253,6 @@ function renderEquipBook() {
             <div class="text-center w-full">${nameHtml}</div>
             ${d.lmDropOptional ? '<small class="text-amber-300 text-[10px]">不計入完成條件</small>' : ''}
         </div>`;
-    }).join('');
+    }finally{__P.x(__pi)}}).join('');
     host.innerHTML = head + `<div class="lm-book-grid flex flex-wrap gap-2 justify-center">${cells || '<div class="text-slate-500 p-8">此部位暫無可收集的裝備。</div>'}</div>`;
-}
+}finally{__P.x(__pi)}}

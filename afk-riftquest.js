@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-riftquest.js — 次元裂縫任務線「吞噬天空的光」（6 章）＋伊娃支線「伊娃的水」（3 章）
  *   設計：claude/story-design.md 第三節 b、claude/story-fix-1118.md 第 2～8 項（Ping 11-18 20:02 同意；獎勵依現在的裂縫材料重排；21:31「開始製作 然後上線」）
  *
@@ -18,21 +18,21 @@
  *   經典模式沒有；外掛開關 riftquest。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(16230);try{
   var W = window;
   if (W.AFK_TOGGLES && W.AFK_TOGGLES.register) W.AFK_TOGGLES.register({ id: 'riftquest', name: '劇情「吞噬天空的光」「伊娃的水」', desc: '次元裂縫任務線 6 章＋伊娃支線 3 章', group: '劇情', def: true });
   if (W.AFK_TOGGLES && W.AFK_TOGGLES.enabled && !W.AFK_TOGGLES.enabled('riftquest')) return;
   var L = W.__afkLore; if (!L) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };
+  var P = function () {var __pi=__P.e(16189);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(16190);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};
   var esc = L.esc, sys = L.sys;
   var classic = function (p) { return !!(p && p.classicMode); };
   var IMG = 'assets/icons/items/';
   var HALF_ID = 'npc_afk_halfsherine', HALF_N = '半身的席琳';
-  var riftOn = function () { try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } };
+  var riftOn = function () {var __pi=__P.e(16191);try{ try { return !!(W.__afkDimRiftOn && W.__afkDimRiftOn()); } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 11-19（Ping）：能進次元裂縫才接——要打贏終焉第三階層，而且真的踏進過一次（木人場的次元模擬不算）
-  var t3win = function (p) { return !!(p && p.afkFinalTier && p.afkFinalTier.t3 === 'win'); };
-  var opened = function (p) { var r = p && p.afkDimRift; return !!(t3win(p) && r && r.ever); };
+  var t3win = function (p) {var __pi=__P.e(16192);try{ return !!(p && p.afkFinalTier && p.afkFinalTier.t3 === 'win'); }finally{__P.x(__pi)}};
+  var opened = function (p) {var __pi=__P.e(16193);try{ var r = p && p.afkDimRift; return !!(t3win(p) && r && r.ever); }finally{__P.x(__pi)}};
   var TAIL = '（次元裂縫開著時才會掉）';
 
   var Q = {
@@ -74,7 +74,7 @@
     afk_rq_tear: { maps: ['eva_kingdom'] },
     afk_rq_word: { names: ['墮光天使 阿納金'], boss: true }
   };
-  var req = function (q, need, extra) { return Object.assign({ need: need, mobs: [] }, q, { d: q.d + (extra || '') }); };
+  var req = function (q, need, extra) {var __pi=__P.e(16194);try{ return Object.assign({ need: need, mobs: [] }, q, { d: q.d + (extra || '') }); }finally{__P.x(__pi)}};
 
   // ── 吞噬天空的光 ──
   var line = L.defineLine({
@@ -102,12 +102,12 @@
         story: '奧拉奇里亞：「我替那道光守了樹根，守到樹快死了，才知道自己守的是誰。」她撤掉了根脈上的結界。「上一次，我求母親住手。這一次，我們一起叫另一位住手。」去請四條龍點頭；龍不會把鱗交給敵人。',
         reqs: [req(Q.assent, 4, '（安塔瑞斯、法利昂、巴拉卡斯、林德拜爾各一片）')],
         first: [['afk_fate_unlock', 2], ['afk_dim_xcrystal', 200], ['afk_rd_scale', 10]],
-        onDone: function () { var t = ['<span class="afk-lore" style="color:#fcd34d">普洛凱爾：「龍騎士守了這棵樹幾百年，原來是在等今天。」</span>', '<span class="afk-lore" style="color:#cbd5e1">天空裂開了。一道光筆直地落向四龍——奧拉奇里亞張開翅膀擋在前面。光散去的時候，她已經不在了。</span>', '<span class="afk-lore" style="color:#cbd5e1">裂縫的另一邊有星星，不是你認得的任何一顆。</span>']; t.forEach(function (h, i) { setTimeout(function () { sys(h); }, 800 + i * 900); }); } },
+        onDone: function () {var __pi=__P.e(16196);try{ var t = ['<span class="afk-lore" style="color:#fcd34d">普洛凱爾：「龍騎士守了這棵樹幾百年，原來是在等今天。」</span>', '<span class="afk-lore" style="color:#cbd5e1">天空裂開了。一道光筆直地落向四龍——奧拉奇里亞張開翅膀擋在前面。光散去的時候，她已經不在了。</span>', '<span class="afk-lore" style="color:#cbd5e1">裂縫的另一邊有星星，不是你認得的任何一顆。</span>']; t.forEach(function (h, i) {var __pi=__P.e(16195);try{ setTimeout(function () { sys(h); }, 800 + i * 900); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} },
       { lv: 80, title: '說書人的笑', map: '漂流的墓船 深淵的大王烏賊＋星墜的祭壇 星蝕者 艾斯崔亞・接取：席琳神殿 無名的說書人',
         story: '說書人：「人類改寫過一次神話，我笑了。這一次改寫的是神自己，我笑不出來。」他說故事散落在兩個地方：一艘往天空另一邊划的船，和一顆從天上掉下來的星。把那兩頁帶回來，他就把結局講給你聽。',
         reqs: [req(Q.log, 1), req(Q.page, 1)],
         first: [['afk_fate_unlock', 1], ['afk_star_core', 15], ['afk_merge_dust', 10]],
-        onDone: function () { var t = ['<span class="afk-lore" style="color:#a5f3fc">半身的席琳把手伸進水裡，撈起一片燒焦的龍鱗。「妳替我擋過一次光。這一次，換我。」</span>', '<span class="afk-lore" style="color:#fcd34d">奧拉奇里亞睜開眼睛。燃柳村的天空，下了第一場雨。</span>']; t.forEach(function (h, i) { setTimeout(function () { sys(h); }, 2200 + i * 900); }); } }
+        onDone: function () {var __pi=__P.e(16198);try{ var t = ['<span class="afk-lore" style="color:#a5f3fc">半身的席琳把手伸進水裡，撈起一片燒焦的龍鱗。「妳替我擋過一次光。這一次，換我。」</span>', '<span class="afk-lore" style="color:#fcd34d">奧拉奇里亞睜開眼睛。燃柳村的天空，下了第一場雨。</span>']; t.forEach(function (h, i) {var __pi=__P.e(16197);try{ setTimeout(function () { sys(h); }, 2200 + i * 900); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} }
     ]
   });
 
@@ -129,20 +129,20 @@
         story: '伊娃：「把神諭拿來，我要親眼看。」神諭上寫著她的名字，寫在「可以捨棄」那一欄。她把權柄還給了水，轉身對著天空舉起劍——那道光比劍快。伊娃王國下了很久的雨，雨水是黑的，跟夢裡一樣。',
         reqs: [req(Q.tear, 30, TAIL), req(Q.word, 1, '（墮光天使 阿納金任一形態）')],
         first: [['afk_time_mirror', 3], ['afk_merge_dust', 10], ['afk_fate_unlock', 1]],
-        onDone: function () { var t = ['<span class="afk-lore" style="color:#a5f3fc">半身的席琳在雨裡蹲下來，捧起一掌黑色的水：「妹妹，該醒了。」</span>', '<span class="afk-lore" style="color:#cbd5e1">海音的水井裡，光沉下去了。</span>']; t.forEach(function (h, i) { setTimeout(function () { sys(h); }, 1500 + i * 900); }); } }
+        onDone: function () {var __pi=__P.e(16200);try{ var t = ['<span class="afk-lore" style="color:#a5f3fc">半身的席琳在雨裡蹲下來，捧起一掌黑色的水：「妹妹，該醒了。」</span>', '<span class="afk-lore" style="color:#cbd5e1">海音的水井裡，光沉下去了。</span>']; t.forEach(function (h, i) {var __pi=__P.e(16199);try{ setTimeout(function () { sys(h); }, 1500 + i * 900); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}} }
     ]
   });
 
-  var keyR = function (i, p) { return L.keyOf(line, i, QC(p || P() || {}) || ''); };
-  var keyE = function (i, p) { return L.keyOf(eva, i, QC(p || P() || {}) || ''); };
-  var idxOf = function (key) { var m = /^afkL_(riftq|evaq)_(\d+)_/.exec(String(key || '')); return m ? { l: m[1], i: Number(m[2]) - 1 } : null; };
-  var have = function (id) { return typeof questCountId === 'function' ? questCountId(id) : 0; };
-  var st = function (p) { p.afkRiftQ = p.afkRiftQ && typeof p.afkRiftQ === 'object' ? p.afkRiftQ : {}; return p.afkRiftQ; };
-  var halfOn = function (p) { return !!(p && (p.afkTruth || t3win(p))); };   // 11-19：打贏第三階層就算看過真相（沒帶鏡片也一樣）
-  var baseCls = function (a) { var c = a && (a._awkSw || a.cls); try { var b = W.__afkAwkMerc && W.__afkAwkMerc.baseOf(c); if (b) return b; } catch (e) {} return a === P() ? QC(a) : c; };
-  var hasDK = function (p) { if (baseCls(p) === 'dragon') return true; return (p.allies || []).some(function (a) { return a && baseCls(a) === 'dragon'; }); };
+  var keyR = function (i, p) {var __pi=__P.e(16201);try{ return L.keyOf(line, i, QC(p || P() || {}) || ''); }finally{__P.x(__pi)}};
+  var keyE = function (i, p) {var __pi=__P.e(16202);try{ return L.keyOf(eva, i, QC(p || P() || {}) || ''); }finally{__P.x(__pi)}};
+  var idxOf = function (key) {var __pi=__P.e(16203);try{ var m = /^afkL_(riftq|evaq)_(\d+)_/.exec(String(key || '')); return m ? { l: m[1], i: Number(m[2]) - 1 } : null; }finally{__P.x(__pi)}};
+  var have = function (id) {var __pi=__P.e(16204);try{ return typeof questCountId === 'function' ? questCountId(id) : 0; }finally{__P.x(__pi)}};
+  var st = function (p) {var __pi=__P.e(16205);try{ p.afkRiftQ = p.afkRiftQ && typeof p.afkRiftQ === 'object' ? p.afkRiftQ : {}; return p.afkRiftQ; }finally{__P.x(__pi)}};
+  var halfOn = function (p) {var __pi=__P.e(16206);try{ return !!(p && (p.afkTruth || t3win(p))); }finally{__P.x(__pi)}};   // 11-19：打贏第三階層就算看過真相（沒帶鏡片也一樣）
+  var baseCls = function (a) {var __pi=__P.e(16207);try{ var c = a && (a._awkSw || a.cls); try { var b = W.__afkAwkMerc && W.__afkAwkMerc.baseOf(c); if (b) return b; } catch (e) {} return a === P() ? QC(a) : c; }finally{__P.x(__pi)}};
+  var hasDK = function (p) {var __pi=__P.e(16209);try{ if (baseCls(p) === 'dragon') return true; return (p.allies || []).some(function (a) {var __pi=__P.e(16208);try{ return a && baseCls(a) === 'dragon'; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
 
-  var gate = function (x, p) {
+  var gate = function (x, p) {var __pi=__P.e(16210);try{
     if (classic(p)) return '經典模式沒有這條劇情。';
     if (Math.floor(p.rebirth || 0) < 2) return '要完成二次轉生。';
     if (!t3win(p)) return '要先打贏終焉第三階層、能踏進次元裂縫，才能接這條劇情。';
@@ -150,43 +150,43 @@
     if (x.l === 'riftq' && x.i === 3 && !halfOn(p)) return '半身的席琳還沒有醒來。（要先在終焉第三階層看過真相）';
     if (x.l === 'evaq' && x.i === 0 && trialQStateFor(p, keyR(2, p)) !== 2) return '琉米埃爾：「女神不見外人。」（要先完成「吞噬天空的光」第 3 章）';
     return '';
-  };
-  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) { var x = idxOf(key); return x && p ? gate(x, p) : ''; });   // 11-21：隊長替隊員接取也要過
+  }finally{__P.x(__pi)}};
+  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) {var __pi=__P.e(16211);try{ var x = idxOf(key); return x && p ? gate(x, p) : ''; }finally{__P.x(__pi)}});   // 11-21：隊長替隊員接取也要過
   if (typeof W.trialQAccept === 'function') {
     var oAcc = W.trialQAccept;
-    W.trialQAccept = function (key) {
+    W.trialQAccept = function (key) {var __pi=__P.e(16212);try{
       var x = idxOf(key), p = P();
       if (x && p) { var why = gate(x, p); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); try { W.alert('還不能接這個任務：' + why); } catch (e) {} return; } }   // 11-19：原本只寫在系統訊息，按了像沒反應
       // 11-19：沒帶鏡片打贏第三階層的人沒看過真相對話 → 接第 4 章時補播一次
       if (x && p && x.l === 'riftq' && x.i === 3 && !p.afkTruth && W.__afkTruthTalk) { try { setTimeout(function () { W.__afkTruthTalk(p); }, 800); } catch (e) {} }
       return oAcc.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
+    W.trialQComplete = function (key) {var __pi=__P.e(16213);try{
       var x = idxOf(key), p = P();
       if (x && p && x.l === 'riftq' && x.i === 4 && trialQState(key) === 1 && !hasDK(p)) { sys('<span class="text-amber-300">奧拉奇里亞：「這件事，要有龍騎士在場見證。」（你本人或出戰的傭兵要有龍騎士）</span>'); return; }
       return oDone.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 掉落 ──
   var NEED = {};
-  [line, eva].forEach(function (ln) { ln.chapters.forEach(function (c, i) { c.reqs.forEach(function (r) { NEED[r.id] = { need: r.need, i: i, ln: ln }; }); }); });
+  [line, eva].forEach(function (ln) {var __pi=__P.e(16216);try{ ln.chapters.forEach(function (c, i) {var __pi=__P.e(16215);try{ c.reqs.forEach(function (r) {var __pi=__P.e(16214);try{ NEED[r.id] = { need: r.need, i: i, ln: ln }; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   var needOf = function (id) { return (NEED[id] || {}).need || 0; };
-  var activeFor = function (id, p) { var x = NEED[id]; if (!x) return false; return trialQStateFor(p, L.keyOf(x.ln, x.i, QC(p))) === 1 && have(id) < x.need; };
-  var giveOne = function (p, id, why) {
+  var activeFor = function (id, p) {var __pi=__P.e(16217);try{ var x = NEED[id]; if (!x) return false; return trialQStateFor(p, L.keyOf(x.ln, x.i, QC(p))) === 1 && have(id) < x.need; }finally{__P.x(__pi)}};
+  var giveOne = function (p, id, why) {var __pi=__P.e(16218);try{
     try { gainItem(id, 1, true, true); } catch (e) { return; }
     var d = DB.items[id] || {}, ln = NEED[id].ln;
     sys('<span style="color:#67e8f9">✦ ' + esc(ln.name) + '：取得 ' + esc(d.n || id) + '（' + Math.min(have(id), needOf(id)) + '／' + needOf(id) + '）' + (why ? '・' + esc(why) : '') + '</span>');
-  };
-  var inTown = function () { var id = (typeof mapState !== 'undefined' && mapState) ? mapState.current : ''; return !!(id && ((DB.towns && DB.towns[id]) || /^town_/.test(id))); };
-  var dragonOf = function (n) { n = String(n || ''); for (var j = 0; j < DRAGONS.length; j++) if (n.indexOf(DRAGONS[j]) >= 0) return DRAGONS[j]; return ''; };
-  function onKill(m, map) {
+  }finally{__P.x(__pi)}};
+  var inTown = function () {var __pi=__P.e(16219);try{ var id = (typeof mapState !== 'undefined' && mapState) ? mapState.current : ''; return !!(id && ((DB.towns && DB.towns[id]) || /^town_/.test(id))); }finally{__P.x(__pi)}};
+  var dragonOf = function (n) {var __pi=__P.e(16220);try{ n = String(n || ''); for (var j = 0; j < DRAGONS.length; j++) if (n.indexOf(DRAGONS[j]) >= 0) return DRAGONS[j]; return ''; }finally{__P.x(__pi)}};
+  function onKill(m, map) {var __pi=__P.e(16223);try{
     var p = P(); if (!p || !m || classic(p)) return;
     var on = riftOn(), n = m.n || '', s = st(p);
-    Object.keys(RULE).forEach(function (id) {
+    Object.keys(RULE).forEach(function (id) {var __pi=__P.e(16222);try{
       if (!activeFor(id, p)) return;
       var r = RULE[id], hit = false, why = '';
       if (r.field && on && !m.rd && !m.boss && !inTown()) hit = true;
@@ -195,29 +195,29 @@
         else hit = true;
       }
       if (r.names) {
-        var nm = r.names.filter(function (x) { return n === x || n.indexOf(x) >= 0; })[0];
+        var nm = r.names.filter(function (x) {var __pi=__P.e(16221);try{ return n === x || n.indexOf(x) >= 0; }finally{__P.x(__pi)}})[0];
         var ok = nm && (!r.boss || m.boss || m.rdBoss) && (!r.rift || on || m.rd);
         if (ok) { if (r.uniq) { s.kings = s.kings || {}; if (!s.kings[nm]) { s.kings[nm] = 1; hit = true; why = nm; } } else hit = true; }
       }
       if (r.dragon && (m.boss || m.rdBoss) && (on || m.rd)) { var dg = dragonOf(n); s.dragons = s.dragons || {}; if (dg && !s.dragons[dg]) { s.dragons[dg] = 1; hit = true; why = dg; } }
       if (hit) giveOne(p, id, why);
-    });
+    }finally{__P.x(__pi)}});
     // 種子集滿、四王、龍的計數跟手上對不起來時（掉了、交過）重算
     try { if (s.sun && Object.keys(s.sun).length > have('afk_rq_seed') && activeFor('afk_rq_seed', p)) s.sun = {}; if (s.kings && Object.keys(s.kings).length > have('afk_rq_oath') && activeFor('afk_rq_oath', p)) s.kings = {}; if (s.dragons && Object.keys(s.dragons).length > have('afk_rq_assent') && activeFor('afk_rq_assent', p)) s.dragons = {}; } catch (e) {}
-  }
+  }finally{__P.x(__pi)}}
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(16224);try{
       var m = null, map = '';
       try { m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null; map = mapState.current; } catch (e) {}
       var snap = m ? { n: m.n, boss: !!m.boss, rd: !!m._rd, rdBoss: !!m._rdBoss, dead: !!m._dead } : null;
       var r = oKill.apply(this, arguments);
       try { if (snap && !snap.dead) onKill(snap, map); } catch (e) { console.warn('[AFK-riftquest] kill', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 第 1 章：次元裂縫開著、在村莊以外連續撐過 10 分鐘（離線、木人場不算）
-  setInterval(function () {
+  setInterval(function () {var __pi=__P.e(16225);try{
     try {
       var p = P(); if (!p || !activeFor('afk_rq_stay', p)) return;
       var s = st(p), off = typeof W.__afkOfflineNow === 'function' && W.__afkOfflineNow(), trn = !!(W.__afkTrainIn && W.__afkTrainIn());
@@ -225,7 +225,7 @@
       s.stay = (s.stay || 0) + 1;
       if (s.stay >= 600) { s.stay = 0; giveOne(p, 'afk_rq_stay', '撐過 10 分鐘'); }
     } catch (e) {}
-  }, 1000);
+  }finally{__P.x(__pi)}}, 1000);
 
   // ── 半身的席琳（席琳神殿；看過第三階層的真相才會出現）──
   L.addNpc('town_sherine', { id: HALF_ID, n: HALF_N, title: '劇情', type: 'quest', classicHide: true,
@@ -233,29 +233,29 @@
   try { if (typeof NPC_FEMALE_IDS !== 'undefined') NPC_FEMALE_IDS.add(HALF_ID); } catch (e) {}   // 11-27：沒指定外型時會被配到男性外型
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(16226);try{
       var r = oNpc.apply(this, arguments);
       try {
         if (npcId === HALF_ID) { var div = document.getElementById('interaction-content'), p = P(); if (div && p && !halfOn(p)) div.innerHTML = '<div class="text-sm text-slate-400">水面晃了一下，什麼也沒有。</div>'; }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // 11-19：之前還不能進次元裂縫就接到的（例如在木人場用次元模擬時接的），退回「未接」，等能進次元裂縫再接
-  var undoEarly = function () {
+  var undoEarly = function () {var __pi=__P.e(16228);try{
     var p = P(); if (!p || !p.trialQ || opened(p)) return;
     var n = 0;
-    Object.keys(p.trialQ).forEach(function (k) { if (/^afkL_(riftq|evaq)_/.test(k) && p.trialQ[k] === 1) { delete p.trialQ[k]; n++; } });
+    Object.keys(p.trialQ).forEach(function (k) {var __pi=__P.e(16227);try{ if (/^afkL_(riftq|evaq)_/.test(k) && p.trialQ[k] === 1) { delete p.trialQ[k]; n++; } }finally{__P.x(__pi)}});
     if (n) sys('<span class="text-amber-300">「吞噬天空的光」要打贏終焉第三階層、能踏進次元裂縫後才能接，已經先退回未接；條件達成後再到次元裂隙接取。</span>');
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () { var r = oLoad.apply(this, arguments); try { undoEarly(); } catch (e) {} return r; };
+    W.loadGame = function () {var __pi=__P.e(16229);try{ var r = oLoad.apply(this, arguments); try { undoEarly(); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   setTimeout(function () { try { undoEarly(); } catch (e) {} }, 0);
 
   W.AFK_RIFTQ = { undoEarly: undoEarly, t3win: t3win, line: line, eva: eva, keyR: keyR, keyE: keyE, gate: gate, rule: RULE, onKill: onKill, hasDK: hasDK, halfOn: halfOn };
   console.log('[AFK-riftquest] 已啟用：「吞噬天空的光」6 章＋「伊娃的水」3 章');
-})();
+}finally{__P.x(__pi)}})();

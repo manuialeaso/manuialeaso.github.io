@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-bossrelic.js — 王者遺物（地圖王、副本王專屬遺物 79 件；設計稿 claude/boss-relic-design.md，Ping 11-13 19:35／20:28 定案）
  *
  *   ‧一隻王一件，掉落率跟其他遺物一樣（MOB_DROPS[王的名字] 0.01%，走核心的掉落流程，吃一樣的掉落倍率）；不跟王者卡冊連動。
@@ -13,16 +13,16 @@
  *   ‧圖示：assets/icons/relic-boss/<key>.webp（GPT 圖，11-13 交件）。經典模式沒有效果。外掛開關 bossrelic。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(14680);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'bossrelic', name: '王者遺物', group: '遊戲內容', desc: '79 隻地圖王、副本王各掉一件專屬遺物' });
   if (T && !T.enabled('bossrelic')) return;
   if (typeof DB === 'undefined' || !DB.items) return;
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var P = function () {var __pi=__P.e(14476);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
   var N = function (x) { return Number(x) || 0; };
   var X = function () { return W.__afkProc; };
-  var tk = function () { try { return Number(state.ticks) || 0; } catch (e) { return 0; } };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var tk = function () {var __pi=__P.e(14477);try{ try { return Number(state.ticks) || 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var esc = function (s) {var __pi=__P.e(14479);try{ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {var __pi=__P.e(14478);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var RATE = 0.0001;
 
   // ── 部位底子（11-13 現有遺物同部位平均，四捨五入）與職業、武器種類 ──
@@ -289,13 +289,13 @@
   ];
 
   // ── 分階 ──
-  var tier = function (n, a) { return a != null ? (a >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; };
+  var tier = function (n, a) {var __pi=__P.e(14480);try{ return a != null ? (a >= 5 ? 4 : 3) : n >= 10 ? 2 : n >= 5 ? 1 : 0; }finally{__P.x(__pi)}};
   var STAGE_N = ['本體', '+5', '+10', '昇華支配', '昇華支配 +5'];
   var MP = [1, 1.25, 1.5, 2.4, 3.5], MC = [1, 1.2, 1.4, 1.8, 2.2], MT = [1, 1.1, 1.2, 1.4, 1.6], MK = [0, 0, 1, 2, 3], MD = [1, 1.15, 1.3, 1.6, 2];
   var r1 = function (x) { return Math.round(x * 10) / 10; };
-  var val = function (o, s) {
+  var val = function (o, s) {var __pi=__P.e(14482);try{
     var v = {};
-    Object.keys(o).forEach(function (k) {
+    Object.keys(o).forEach(function (k) {var __pi=__P.e(14481);try{
       var x = o[k];
       if (Array.isArray(x)) { v[k] = x[s]; return; }   // 進階特效（afk-relicevo）：每階直接寫數字
       if (typeof x !== 'number') { v[k] = x; return; }
@@ -305,41 +305,41 @@
       else if (k === 'k') v[k] = x + MK[s];
       else if (k === 'd') v[k] = r1(x * MD[s]);
       else v[k] = x;
-    });
+    }finally{__P.x(__pi)}});
     return v;
-  };
+  }finally{__P.x(__pi)}};
   var SAVES = { invuln: 1, lastStand: 1, revive: 1, husk: 1 };
   var TXT = {
-    acid: function (v) { return '攻擊命中時讓目標 AC +' + v.p + '（最多 ' + v.k + ' 層）'; },
-    husk: function (v) { return '倒下時留下空殼：保住 1 HP 並 ' + v.d + ' 秒不受傷害（冷卻 ' + v.cd + ' 秒）'; },
-    shadow: function (v) { return '影分身斬：每 ' + v.t + ' 秒影子追加一次攻擊（你近 5 秒每秒傷害 ' + v.p + '%）'; },
-    scarab: function (v) { return '聖甲蟲群：每 ' + v.t + ' 秒咬全體敵人（你近 5 秒每秒傷害 ' + v.p + '%）並上一層弱點'; },
-    forkRush: function (v) { return '火叉連刺：對新目標的前 3 下傷害 +' + v.p + '%'; },
-    thirst: function (v) { return '血之渴望：HP 低於 30% 時吸血 +' + v.p + '%'; },
-    teamRegen: function (v) { return '清流：全隊每 ' + v.t + ' 秒恢復最大 HP ' + v.p + '%'; },
-    windBlade: function (v) { return '攻擊命中時 ' + v.c + '% 追加風刃（' + v.p + '% 傷害）'; },
-    burnHit: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標燃燒 5 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    vow: function (v) { return '黑騎士之誓：隊友 HP 低於 30% 時你替他吃下一擊（冷卻 ' + v.cd + ' 秒）'; },
-    regen: function (v) { return '每 10 秒恢復最大 HP ' + v.p + '%'; },
-    summon: function (v) { return '召喚「' + v.name + '」協戰：戰鬥中每 3 秒攻擊目標一次，造成你近 5 秒每秒傷害 ' + v.p + '%（算召喚物：寵物・召喚物・守衛的傷害加成都有效）'; },
-    share: function (v) { return '受到的傷害 −' + v.p + '%（召喚物分擔）'; },
-    entangle: function (v) { return '攻擊命中時 ' + v.c + '% 纏繞目標 5 秒：目標造成的傷害 −' + v.p + '%'; },
-    web: function (v) { return '受到攻擊時 ' + v.c + '% 用絲網纏住攻擊者 5 秒：它造成的傷害 −' + v.p + '%'; },
-    vsMarked: function (v) { return '對被纏繞、詛咒、中毒的目標傷害 +' + v.p + '%'; },
-    curse: function (v) { return '攻擊命中時 ' + v.c + '% ' + (v.name || '詛咒') + '目標 8 秒：目標受到的傷害 +' + v.p + '%'; },
-    thorn: function (v) { return '受到近距離攻擊時 ' + v.c + '% 讓攻擊者中毒 5 秒，每秒受到你近 5 秒每秒傷害 ' + v.p + '%'; },
-    poison: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標中毒一層（最多 ' + v.k + ' 層，8 秒），每層每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    block: function (v) { return '受到物理攻擊時 ' + v.c + '% 格擋（這一下不受傷害）'; },
-    blockNext: function (v) { return '格擋之後，下一次攻擊傷害 +' + v.p + '%'; },
-    stealth: function (v) { return '每 ' + v.t + ' 秒隱身一次，下一次攻擊傷害 +' + v.p + '%'; },
+    acid: function (v) {var __pi=__P.e(14483);try{ return '攻擊命中時讓目標 AC +' + v.p + '（最多 ' + v.k + ' 層）'; }finally{__P.x(__pi)}},
+    husk: function (v) {var __pi=__P.e(14484);try{ return '倒下時留下空殼：保住 1 HP 並 ' + v.d + ' 秒不受傷害（冷卻 ' + v.cd + ' 秒）'; }finally{__P.x(__pi)}},
+    shadow: function (v) {var __pi=__P.e(14485);try{ return '影分身斬：每 ' + v.t + ' 秒影子追加一次攻擊（你近 5 秒每秒傷害 ' + v.p + '%）'; }finally{__P.x(__pi)}},
+    scarab: function (v) {var __pi=__P.e(14486);try{ return '聖甲蟲群：每 ' + v.t + ' 秒咬全體敵人（你近 5 秒每秒傷害 ' + v.p + '%）並上一層弱點'; }finally{__P.x(__pi)}},
+    forkRush: function (v) {var __pi=__P.e(14487);try{ return '火叉連刺：對新目標的前 3 下傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    thirst: function (v) {var __pi=__P.e(14488);try{ return '血之渴望：HP 低於 30% 時吸血 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    teamRegen: function (v) {var __pi=__P.e(14489);try{ return '清流：全隊每 ' + v.t + ' 秒恢復最大 HP ' + v.p + '%'; }finally{__P.x(__pi)}},
+    windBlade: function (v) {var __pi=__P.e(14490);try{ return '攻擊命中時 ' + v.c + '% 追加風刃（' + v.p + '% 傷害）'; }finally{__P.x(__pi)}},
+    burnHit: function (v) {var __pi=__P.e(14491);try{ return '攻擊命中時 ' + v.c + '% 讓目標燃燒 5 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    vow: function (v) {var __pi=__P.e(14492);try{ return '黑騎士之誓：隊友 HP 低於 30% 時你替他吃下一擊（冷卻 ' + v.cd + ' 秒）'; }finally{__P.x(__pi)}},
+    regen: function (v) {var __pi=__P.e(14493);try{ return '每 10 秒恢復最大 HP ' + v.p + '%'; }finally{__P.x(__pi)}},
+    summon: function (v) {var __pi=__P.e(14494);try{ return '召喚「' + v.name + '」協戰：戰鬥中每 3 秒攻擊目標一次，造成你近 5 秒每秒傷害 ' + v.p + '%（算召喚物：寵物・召喚物・守衛的傷害加成都有效）'; }finally{__P.x(__pi)}},
+    share: function (v) {var __pi=__P.e(14495);try{ return '受到的傷害 −' + v.p + '%（召喚物分擔）'; }finally{__P.x(__pi)}},
+    entangle: function (v) {var __pi=__P.e(14496);try{ return '攻擊命中時 ' + v.c + '% 纏繞目標 5 秒：目標造成的傷害 −' + v.p + '%'; }finally{__P.x(__pi)}},
+    web: function (v) {var __pi=__P.e(14497);try{ return '受到攻擊時 ' + v.c + '% 用絲網纏住攻擊者 5 秒：它造成的傷害 −' + v.p + '%'; }finally{__P.x(__pi)}},
+    vsMarked: function (v) {var __pi=__P.e(14498);try{ return '對被纏繞、詛咒、中毒的目標傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    curse: function (v) {var __pi=__P.e(14499);try{ return '攻擊命中時 ' + v.c + '% ' + (v.name || '詛咒') + '目標 8 秒：目標受到的傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    thorn: function (v) {var __pi=__P.e(14500);try{ return '受到近距離攻擊時 ' + v.c + '% 讓攻擊者中毒 5 秒，每秒受到你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    poison: function (v) {var __pi=__P.e(14501);try{ return '攻擊命中時 ' + v.c + '% 讓目標中毒一層（最多 ' + v.k + ' 層，8 秒），每層每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    block: function (v) {var __pi=__P.e(14502);try{ return '受到物理攻擊時 ' + v.c + '% 格擋（這一下不受傷害）'; }finally{__P.x(__pi)}},
+    blockNext: function (v) {var __pi=__P.e(14503);try{ return '格擋之後，下一次攻擊傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    stealth: function (v) {var __pi=__P.e(14504);try{ return '每 ' + v.t + ' 秒隱身一次，下一次攻擊傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
     gold: function (v) { return '打倒怪物得到的金幣 +' + v.p + '%'; },
     exp: function (v) { return '得到的經驗值 +' + v.p + '%'; },
-    allyDmg: function (v) { return '傭兵、寵物、召喚物造成的傷害 +' + v.p + '%'; },
+    allyDmg: function (v) {var __pi=__P.e(14505);try{ return '傭兵、寵物、召喚物造成的傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
     petDmg: function (v) { return '寵物、召喚物造成的傷害 +' + v.p + '%'; },
-    lowHpTeam: function (v) { return '你的 HP 每少 25%，全隊受到的傷害 −' + v.p + '%（最多 3 段）'; },
-    mpSteal: function (v) { return '攻擊命中時 ' + v.c + '% 吸取 ' + Math.round(v.n) + ' 點 MP'; },
-    double: function (v) { return '近距離、遠距離攻擊命中時 ' + v.c + '% 再追加一次同樣的傷害'; },
-    splash: function (v) { return '魔法命中時 ' + v.c + '% 捲起水柱，其他敵人各受到這次傷害 ' + v.p + '%'; },
+    lowHpTeam: function (v) {var __pi=__P.e(14506);try{ return '你的 HP 每少 25%，全隊受到的傷害 −' + v.p + '%（最多 3 段）'; }finally{__P.x(__pi)}},
+    mpSteal: function (v) {var __pi=__P.e(14507);try{ return '攻擊命中時 ' + v.c + '% 吸取 ' + Math.round(v.n) + ' 點 MP'; }finally{__P.x(__pi)}},
+    double: function (v) {var __pi=__P.e(14508);try{ return '近距離、遠距離攻擊命中時 ' + v.c + '% 再追加一次同樣的傷害'; }finally{__P.x(__pi)}},
+    splash: function (v) {var __pi=__P.e(14509);try{ return '魔法命中時 ' + v.c + '% 捲起水柱，其他敵人各受到這次傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
     magicCut: function (v) { return '受到的魔法傷害 −' + v.p + '%'; },
     physCut: function (v) { return '受到的物理傷害 −' + v.p + '%'; },
     guard: function (v) { return '受到的物理、魔法傷害各 −' + v.p + '%'; },
@@ -347,84 +347,84 @@
     melee: function (v) { return '近距離攻擊傷害 +' + v.p + '%'; },
     atk: function (v) { return '近距離、遠距離攻擊傷害 +' + v.p + '%'; },
     magicDmg: function (v) { return '魔法傷害 +' + v.p + '%'; },
-    berserk: function (v) { return '狂暴：HP 低於 50% 時造成的傷害 +' + v.p + '%'; },
-    hunt: function (v) { return '對 HP 低於 50% 的目標傷害 +' + v.p + '%'; },
-    lifesteal: function (v) { return '造成傷害的 ' + v.p + '% 轉為自己的 HP'; },
-    pulse: function (v) { return '戰鬥中每 ' + v.t + ' 秒' + v.name + '一次，對全部敵人造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    reflect: function (v) { return '受到攻擊時 ' + v.c + '% 把這次傷害的 ' + v.p + '% 反彈給攻擊者'; },
-    iai: function (v) { return '居合：每 ' + v.t + ' 秒，下一次近距離攻擊傷害 +' + v.p + '%'; },
-    control: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標' + v.name + ' ' + v.d + ' 秒（期間它造成的傷害歸零；頭目無效）'; },
-    blind: function (v) { return '攻擊命中時 ' + v.c + '% 致盲目標 5 秒：它的攻擊 ' + v.p + '% 落空'; },
-    ink: function (v) { return '受到攻擊時 ' + v.c + '% 噴墨，攻擊者 5 秒內的攻擊 ' + v.p + '% 落空'; },
-    shield: function (v) { return '戰鬥中每 ' + v.t + ' 秒得到最大 HP ' + v.p + '% 的護盾（不疊加；只有你自己）'; },
+    berserk: function (v) {var __pi=__P.e(14510);try{ return '狂暴：HP 低於 50% 時造成的傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    hunt: function (v) {var __pi=__P.e(14511);try{ return '對 HP 低於 50% 的目標傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    lifesteal: function (v) {var __pi=__P.e(14512);try{ return '造成傷害的 ' + v.p + '% 轉為自己的 HP'; }finally{__P.x(__pi)}},
+    pulse: function (v) {var __pi=__P.e(14513);try{ return '戰鬥中每 ' + v.t + ' 秒' + v.name + '一次，對全部敵人造成你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    reflect: function (v) {var __pi=__P.e(14514);try{ return '受到攻擊時 ' + v.c + '% 把這次傷害的 ' + v.p + '% 反彈給攻擊者'; }finally{__P.x(__pi)}},
+    iai: function (v) {var __pi=__P.e(14515);try{ return '居合：每 ' + v.t + ' 秒，下一次近距離攻擊傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    control: function (v) {var __pi=__P.e(14516);try{ return '攻擊命中時 ' + v.c + '% 讓目標' + v.name + ' ' + v.d + ' 秒（期間它造成的傷害歸零；頭目無效）'; }finally{__P.x(__pi)}},
+    blind: function (v) {var __pi=__P.e(14517);try{ return '攻擊命中時 ' + v.c + '% 致盲目標 5 秒：它的攻擊 ' + v.p + '% 落空'; }finally{__P.x(__pi)}},
+    ink: function (v) {var __pi=__P.e(14518);try{ return '受到攻擊時 ' + v.c + '% 噴墨，攻擊者 5 秒內的攻擊 ' + v.p + '% 落空'; }finally{__P.x(__pi)}},
+    shield: function (v) {var __pi=__P.e(14519);try{ return '戰鬥中每 ' + v.t + ' 秒得到最大 HP ' + v.p + '% 的護盾（不疊加；只有你自己）'; }finally{__P.x(__pi)}},
     killHp: function (v) { return '打倒怪物時恢復最大 HP ' + v.p + '%'; },
     killMp: function (v) { return '打倒怪物時恢復最大 MP ' + v.p + '%'; },
     teamDmg: function (v) { return '全隊造成的傷害 +' + v.p + '%'; },
-    ambush: function (v) { return '伏擊：對每個目標的第一次攻擊傷害 +' + v.p + '%'; },
-    perAlly: function (v) { return '隊伍裡每有一名傭兵，造成的傷害 +' + v.p + '%'; },
+    ambush: function (v) {var __pi=__P.e(14520);try{ return '伏擊：對每個目標的第一次攻擊傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    perAlly: function (v) {var __pi=__P.e(14521);try{ return '隊伍裡每有一名傭兵，造成的傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
     bossCut: function (v) { return '受到頭目的傷害 −' + v.p + '%'; },
-    res: function (v) { return ({ resWater: '水', resFire: '火', resWind: '風', resEarth: '地' })[v.k] + '屬性抗性 +' + Math.round(v.n); },
-    res4: function (v) { return '火、水、風、地屬性抗性各 +' + Math.round(v.n); },
-    invuln: function (v) { return '保命：HP 低於 ' + v.th + '% 時無敵 ' + v.d + ' 秒（冷卻 ' + Math.round(v.cd) + ' 秒）'; },
-    lastStand: function (v) { return '保命：受到致命傷害時保住 1 HP（冷卻 ' + Math.round(v.cd) + ' 秒），之後 10 秒造成的傷害 +' + v.p + '%（傭兵穿戴時沒有效果）'; },
-    revive: function (v) { return '保命：倒下時以最大 HP ' + v.h + '% 站起來（冷卻 ' + Math.round(v.cd) + ' 秒；傭兵穿戴時沒有效果）'; },
+    res: function (v) {var __pi=__P.e(14522);try{ return ({ resWater: '水', resFire: '火', resWind: '風', resEarth: '地' })[v.k] + '屬性抗性 +' + Math.round(v.n); }finally{__P.x(__pi)}},
+    res4: function (v) {var __pi=__P.e(14523);try{ return '火、水、風、地屬性抗性各 +' + Math.round(v.n); }finally{__P.x(__pi)}},
+    invuln: function (v) {var __pi=__P.e(14524);try{ return '保命：HP 低於 ' + v.th + '% 時無敵 ' + v.d + ' 秒（冷卻 ' + Math.round(v.cd) + ' 秒）'; }finally{__P.x(__pi)}},
+    lastStand: function (v) {var __pi=__P.e(14525);try{ return '保命：受到致命傷害時保住 1 HP（冷卻 ' + Math.round(v.cd) + ' 秒），之後 10 秒造成的傷害 +' + v.p + '%（傭兵穿戴時沒有效果）'; }finally{__P.x(__pi)}},
+    revive: function (v) {var __pi=__P.e(14526);try{ return '保命：倒下時以最大 HP ' + v.h + '% 站起來（冷卻 ' + Math.round(v.cd) + ' 秒；傭兵穿戴時沒有效果）'; }finally{__P.x(__pi)}},
     // ── 進階特效（afk-relicevo）用 ──
     petOnly: function (v) { return '寵物造成的傷害 +' + v.p + '%'; },
     summonDmg: function (v) { return '召喚物造成的傷害 +' + v.p + '%'; },
-    petPanel: function (v) { return '寵物吃你的面板：寵物每次攻擊追加你近距離、遠距離、魔法傷害裡最高那一項的 ' + v.p + '%'; },
+    petPanel: function (v) {var __pi=__P.e(14527);try{ return '寵物吃你的面板：寵物每次攻擊追加你近距離、遠距離、魔法傷害裡最高那一項的 ' + v.p + '%'; }finally{__P.x(__pi)}},
     petTaken: function (v) { return '寵物受到的傷害 −' + v.p + '%'; },
     petHp: function (v) { return '寵物最大 HP +' + v.p + '%'; },
-    petHeal: function (v) { return '寵物幫忙回血：寵物在場時，每 ' + v.t + ' 秒全隊恢復最大 HP ' + v.p + '%'; },
-    petBreak: function (v) { return '寵物攻擊命中時 ' + v.c + '% 破甲破魔：目標受到的傷害 +' + v.p + '%（8 秒）'; },
-    petPoison: function (v) { return '寵物攻擊命中時 ' + v.c + '% 讓目標中毒 8 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    petCast: function (v) { return '寵物額外施法：每 ' + v.t + ' 秒對目標施放一次，造成你近 5 秒每秒傷害 ' + v.p + '%'; },
-    petAura: function (v) { return '寵物在場時，全隊造成的傷害 +' + v.p + '%'; },
-    petRevive: function (v) { return '寵物倒下 ' + v.t + ' 秒後自動站起來（每隻冷卻 ' + Math.round(v.cd) + ' 秒）'; },
+    petHeal: function (v) {var __pi=__P.e(14528);try{ return '寵物幫忙回血：寵物在場時，每 ' + v.t + ' 秒全隊恢復最大 HP ' + v.p + '%'; }finally{__P.x(__pi)}},
+    petBreak: function (v) {var __pi=__P.e(14529);try{ return '寵物攻擊命中時 ' + v.c + '% 破甲破魔：目標受到的傷害 +' + v.p + '%（8 秒）'; }finally{__P.x(__pi)}},
+    petPoison: function (v) {var __pi=__P.e(14530);try{ return '寵物攻擊命中時 ' + v.c + '% 讓目標中毒 8 秒，每秒造成你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    petCast: function (v) {var __pi=__P.e(14531);try{ return '寵物額外施法：每 ' + v.t + ' 秒對目標施放一次，造成你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    petAura: function (v) {var __pi=__P.e(14532);try{ return '寵物在場時，全隊造成的傷害 +' + v.p + '%'; }finally{__P.x(__pi)}},
+    petRevive: function (v) {var __pi=__P.e(14533);try{ return '寵物倒下 ' + v.t + ' 秒後自動站起來（每隻冷卻 ' + Math.round(v.cd) + ' 秒）'; }finally{__P.x(__pi)}},
     healRecv: function (v) { return '受到的治療 +' + v.p + '%'; },
     regenLow: function () { return 'HP 低於 50% 時，每 10 秒恢復的量 ×2'; },
-    overShield: function (v) { return '每 10 秒恢復超過最大 HP 的部分轉成護盾（最多最大 HP ' + v.p + '%；只有你自己）'; },
-    mpRegen: function (v) { return '每 10 秒恢復最大 MP ' + v.p + '%'; },
-    mpRescue: function (v) { return 'MP 低於 ' + v.th + '% 時立刻恢復最大 MP ' + v.p + '%（冷卻 ' + Math.round(v.cd) + ' 秒）'; },
-    bigHitCut: function (v) { return '單次受到超過最大 HP ' + v.th + '% 的傷害時，那一下 −' + v.p + '%'; },
-    lowHpCut: function (v) { return 'HP 低於 ' + v.th + '% 時，受到的傷害再 −' + v.p + '%'; },
-    eleCut: function (v) { return '受到' + v.en + '屬性怪物的傷害 −' + v.p + '%'; },
-    eleAbsorb: function (v) { return '受到' + v.en + '屬性怪物攻擊時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 轉成 HP'; },
+    overShield: function (v) {var __pi=__P.e(14534);try{ return '每 10 秒恢復超過最大 HP 的部分轉成護盾（最多最大 HP ' + v.p + '%；只有你自己）'; }finally{__P.x(__pi)}},
+    mpRegen: function (v) {var __pi=__P.e(14535);try{ return '每 10 秒恢復最大 MP ' + v.p + '%'; }finally{__P.x(__pi)}},
+    mpRescue: function (v) {var __pi=__P.e(14536);try{ return 'MP 低於 ' + v.th + '% 時立刻恢復最大 MP ' + v.p + '%（冷卻 ' + Math.round(v.cd) + ' 秒）'; }finally{__P.x(__pi)}},
+    bigHitCut: function (v) {var __pi=__P.e(14537);try{ return '單次受到超過最大 HP ' + v.th + '% 的傷害時，那一下 −' + v.p + '%'; }finally{__P.x(__pi)}},
+    lowHpCut: function (v) {var __pi=__P.e(14538);try{ return 'HP 低於 ' + v.th + '% 時，受到的傷害再 −' + v.p + '%'; }finally{__P.x(__pi)}},
+    eleCut: function (v) {var __pi=__P.e(14539);try{ return '受到' + v.en + '屬性怪物的傷害 −' + v.p + '%'; }finally{__P.x(__pi)}},
+    eleAbsorb: function (v) {var __pi=__P.e(14540);try{ return '受到' + v.en + '屬性怪物攻擊時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 轉成 HP'; }finally{__P.x(__pi)}},
     stat: function (v) { return v.label + ' +' + v.n; },
     // ── 補齊遺物 11-19 新機制 ──
-    weak: function (v) { return '攻擊命中時 ' + v.c + '% 讓目標陷入' + EN[v.e] + '屬性弱點 5 秒（受到' + EN[v.e] + '屬性傷害 +' + v.p + '%）'; },
-    weakAura: function (v) { return '戰鬥中每 ' + v.t + ' 秒讓全部敵人陷入' + (v.e === 'rand' ? '隨機一種' : EN[v.e]) + '屬性弱點 5 秒（受到該屬性傷害 +' + v.p + '%）'; },
+    weak: function (v) {var __pi=__P.e(14541);try{ return '攻擊命中時 ' + v.c + '% 讓目標陷入' + EN[v.e] + '屬性弱點 5 秒（受到' + EN[v.e] + '屬性傷害 +' + v.p + '%）'; }finally{__P.x(__pi)}},
+    weakAura: function (v) {var __pi=__P.e(14542);try{ return '戰鬥中每 ' + v.t + ' 秒讓全部敵人陷入' + (v.e === 'rand' ? '隨機一種' : EN[v.e]) + '屬性弱點 5 秒（受到該屬性傷害 +' + v.p + '%）'; }finally{__P.x(__pi)}},
     vsWeak: function (v) { return '對屬性弱點中的目標傷害 +' + v.p + '%'; },
-    absorb: function (v) { return '受到' + EN[v.e] + '屬性傷害時，把那一下傷害的 ' + v.p + '% 轉成 HP'; },
-    chain: function (v) { return '攻擊命中時 ' + v.c + '% 連鎖：再跳到 2 個敵人，各受到這次傷害 ' + v.p + '%'; },
-    execute: function (v) { return '攻擊命中時 ' + v.c + '% 斬首：直接打倒 HP 低於 ' + v.p + '% 的目標（頭目無效）'; },
-    bomb: function (v) { return '攻擊命中時 ' + v.c + '% 埋下' + (v.name || '印記') + '，5 秒後引爆，造成這 5 秒內你對它傷害的 ' + v.p + '%'; },
-    focus: function (v) { return '專注：連續攻擊同一個目標，每下傷害 +' + v.p + '%（最多 ' + v.k + ' 層，換目標歸零）'; },
-    killRush: function (v) { return '殺意：打倒怪物後 8 秒內傷害 +' + v.p + '%（最多疊 ' + v.k + ' 層）'; },
-    revenge: function (v) { return '復仇：受到的傷害會存起來（最多最大 HP 50%），下一次攻擊追加存量的 ' + v.p + '%'; },
-    echo: function (v) { return '迴響：每第 5 次攻擊，再追加一次這下傷害的 ' + v.p + '%'; },
-    dmgShield: function (v) { return '血盾：造成傷害的 ' + v.p + '% 轉成護盾（最多最大 HP 10%；只有你自己）'; },
-    mirror: function (v) { return '魔鏡：受到魔法時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 反彈給施法者'; },
-    phase: function (v) { return '相位：受到攻擊時 ' + v.c + '% 完全閃開（魔法也算）'; },
-    overkill: function (v) { return '溢殺：打倒怪物時多出來的傷害，' + v.p + '% 轉給下一個敵人'; },
-    starfall: function (v) { return '戰鬥中每 ' + v.t + ' 秒' + v.name + '落下，打隨機 3 個敵人，各受到你近 5 秒每秒傷害 ' + v.p + '%'; }
+    absorb: function (v) {var __pi=__P.e(14543);try{ return '受到' + EN[v.e] + '屬性傷害時，把那一下傷害的 ' + v.p + '% 轉成 HP'; }finally{__P.x(__pi)}},
+    chain: function (v) {var __pi=__P.e(14544);try{ return '攻擊命中時 ' + v.c + '% 連鎖：再跳到 2 個敵人，各受到這次傷害 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    execute: function (v) {var __pi=__P.e(14545);try{ return '攻擊命中時 ' + v.c + '% 斬首：直接打倒 HP 低於 ' + v.p + '% 的目標（頭目無效）'; }finally{__P.x(__pi)}},
+    bomb: function (v) {var __pi=__P.e(14546);try{ return '攻擊命中時 ' + v.c + '% 埋下' + (v.name || '印記') + '，5 秒後引爆，造成這 5 秒內你對它傷害的 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    focus: function (v) {var __pi=__P.e(14547);try{ return '專注：連續攻擊同一個目標，每下傷害 +' + v.p + '%（最多 ' + v.k + ' 層，換目標歸零）'; }finally{__P.x(__pi)}},
+    killRush: function (v) {var __pi=__P.e(14548);try{ return '殺意：打倒怪物後 8 秒內傷害 +' + v.p + '%（最多疊 ' + v.k + ' 層）'; }finally{__P.x(__pi)}},
+    revenge: function (v) {var __pi=__P.e(14549);try{ return '復仇：受到的傷害會存起來（最多最大 HP 50%），下一次攻擊追加存量的 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    echo: function (v) {var __pi=__P.e(14550);try{ return '迴響：每第 5 次攻擊，再追加一次這下傷害的 ' + v.p + '%'; }finally{__P.x(__pi)}},
+    dmgShield: function (v) {var __pi=__P.e(14551);try{ return '血盾：造成傷害的 ' + v.p + '% 轉成護盾（最多最大 HP 10%；只有你自己）'; }finally{__P.x(__pi)}},
+    mirror: function (v) {var __pi=__P.e(14552);try{ return '魔鏡：受到魔法時 ' + v.c + '% 把那一下傷害的 ' + v.p + '% 反彈給施法者'; }finally{__P.x(__pi)}},
+    phase: function (v) {var __pi=__P.e(14553);try{ return '相位：受到攻擊時 ' + v.c + '% 完全閃開（魔法也算）'; }finally{__P.x(__pi)}},
+    overkill: function (v) {var __pi=__P.e(14554);try{ return '溢殺：打倒怪物時多出來的傷害，' + v.p + '% 轉給下一個敵人'; }finally{__P.x(__pi)}},
+    starfall: function (v) {var __pi=__P.e(14555);try{ return '戰鬥中每 ' + v.t + ' 秒' + v.name + '落下，打隨機 3 個敵人，各受到你近 5 秒每秒傷害 ' + v.p + '%'; }finally{__P.x(__pi)}}
   };
   var EN = { fire: '火', water: '水', wind: '風', earth: '地', rand: '隨機' };
   // 武器另有「王者之威」：造成的傷害 +N%（各部位不同，11-13 木人場〔冥皇丹特斯〕對齊現有同部位遺物；×1／1.1／1.2／1.4／1.6）
   var MIGHT_BASE = { sword1: 0, dagger: 0, katana: 12, sword2: 12, spear: 10, blunt2: 30, bow: 15, wand: 15, claw: 15, dual: 15, chainsword: 15 };
   var MIGHT_K = [1, 1.1, 1.2, 1.4, 1.6];
-  var might = function (row, s) { var b = MIGHT_BASE[row[1]]; return b ? Math.round(b * MIGHT_K[s]) : 0; };
+  var might = function (row, s) {var __pi=__P.e(14556);try{ var b = MIGHT_BASE[row[1]]; return b ? Math.round(b * MIGHT_K[s]) : 0; }finally{__P.x(__pi)}};
   var isWpnRow = function (row) { return BASE[row[1]].type === 'wpn'; };
   var FILL = {}, MOBN = {};
   var tag = function (key) { return FILL[key] ? '' : '王者遺物・'; };
   var VSF = [1, 1.2, 1.4, 1.8, 2.2];
-  var varLines = function (row, s) { var vn = VARN[row[2]], l = []; if (!vn) return l; row.slice(4).forEach(function (e) { var f = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f] && vn[f] && l.indexOf(VTXT[f][vn[f]]) < 0) l.push(VTXT[f][vn[f]] + (s > 0 ? '（強度 ×' + VSF[s] + '）' : '')); }); return l; };
-  var fxText = function (row, s) { return (might(row, s) ? (FILL['relic_boss_' + row[0]] || FILL['relic_' + row[0]] ? '遺物之威' : '王者之威') + '：造成的傷害 +' + might(row, s) + '%；' : '') + row.slice(4).map(function (e) { return TXT[e[0]](val(e[1], s)); }).concat(varLines(row, s)).join('；'); };
+  var varLines = function (row, s) {var __pi=__P.e(14558);try{ var vn = VARN[row[2]], l = []; if (!vn) return l; row.slice(4).forEach(function (e) {var __pi=__P.e(14557);try{ var f = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f] && vn[f] && l.indexOf(VTXT[f][vn[f]]) < 0) l.push(VTXT[f][vn[f]] + (s > 0 ? '（強度 ×' + VSF[s] + '）' : '')); }finally{__P.x(__pi)}}); return l; }finally{__P.x(__pi)}};
+  var fxText = function (row, s) {var __pi=__P.e(14559);try{ return (might(row, s) ? (FILL['relic_boss_' + row[0]] || FILL['relic_' + row[0]] ? '遺物之威' : '王者之威') + '：造成的傷害 +' + might(row, s) + '%；' : '') + row.slice(4).map(function (e) { return TXT[e[0]](val(e[1], s)); }).concat(varLines(row, s)).join('；'); }finally{__P.x(__pi)}};
 
   // ── 物品 ──
   var BY = {}, KEYS = [];
-  var boss = function (id) { try { return W.__afkMapBoss && W.__afkMapBoss.BY[id]; } catch (e) { return null; } };
-  var imgOf = function (k) { try { return getIconUrl(DB.items[k]); } catch (e) { return ''; } };
-  LIST2.forEach(function (row) { var key = 'relic_' + row[0]; FILL[key] = 1; MOBN[key] = row[4]; row.splice(4, 1); });
+  var boss = function (id) {var __pi=__P.e(14560);try{ try { return W.__afkMapBoss && W.__afkMapBoss.BY[id]; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var imgOf = function (k) {var __pi=__P.e(14561);try{ try { return getIconUrl(DB.items[k]); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+  LIST2.forEach(function (row) {var __pi=__P.e(14562);try{ var key = 'relic_' + row[0]; FILL[key] = 1; MOBN[key] = row[4]; row.splice(4, 1); }finally{__P.x(__pi)}});
   // ── 11-20 Ping：效果組合完全相同的改掉一項；四大家族拆變化（設計稿 claude/relic-redesign-bossfill.md）──
   var REPL = {
     '工兵長的蟻酸瓶': ['summon', ['acid', { k: 5, p: 2 }]], '空殼騎士的鎧甲': ['revive', ['husk', { cd: 240, d: 3 }]], '火焰之影的魔劍': ['pulse', ['shadow', { t: 10, p: 100 }]],
@@ -433,7 +433,7 @@
     '深淵風靈的風環': ['vsWeak', ['windBlade', { c: 8, p: 40 }]], '深淵火靈的焰環': ['vsWeak', ['burnHit', { c: 8, p: 10 }]], '岩石戰士的石鎚': ['weakAura', ['acid', { k: 10, p: 1 }]],
     '黑暗范德的黑騎士盾': ['reflect', ['vow', { cd: 20 }]]
   };
-  LIST.concat(LIST2).forEach(function (row) { var r = REPL[row[2]]; if (!r) return; for (var i = 4; i < row.length; i++) if (Array.isArray(row[i]) && row[i][0] === r[0]) { row[i] = r[1]; break; } });
+  LIST.concat(LIST2).forEach(function (row) {var __pi=__P.e(14563);try{ var r = REPL[row[2]]; if (!r) return; for (var i = 4; i < row.length; i++) if (Array.isArray(row[i]) && row[i][0] === r[0]) { row[i] = r[1]; break; } }finally{__P.x(__pi)}});
   var VARL = {
     weak: { spread: '盜賊王的沙暗匕首、羽蛇祭司的羽冠、格利芬王的翼羽弓、潘恩的污染笛、千眼的凝視之眼、鷹獅的翼爪靴、特提斯的觸鬚環、深淵水靈的潮珠、炎魔分身的火影戒、巴列斯的獄炎戟、須曼的湖底鱗帶、巴洛斯的長老戒',
       boom: '潮汐女巫的珠杖、黑鱗幼龍的逆鱗、大王烏賊的墨囊、掘地將軍的礦工腰帶、守墓神官的權杖、盜賊團的咒杖、翼龍的皮靴、深淵風靈的風環、炎魔惡魔的焦爪、火焰之影的魔劍、支配眼魔的眼冠、風龍守護者的風靴',
@@ -454,7 +454,7 @@
       share: '實驗體的火核耳環、火精靈王的焰杖、巴薩斯的風之心、風泥龍的鱗脛甲、恐怖安塔瑞斯的龍鱗甲' }
   };
   var VARN = {};   // 名稱 → { weak: 'spread', ... }
-  Object.keys(VARL).forEach(function (fam) { Object.keys(VARL[fam]).forEach(function (vn) { VARL[fam][vn].split('、').forEach(function (n) { (VARN[n] = VARN[n] || {})[fam] = vn; }); }); });
+  Object.keys(VARL).forEach(function (fam) {var __pi=__P.e(14566);try{ Object.keys(VARL[fam]).forEach(function (vn) {var __pi=__P.e(14565);try{ VARL[fam][vn].split('、').forEach(function (n) {var __pi=__P.e(14564);try{ (VARN[n] = VARN[n] || {})[fam] = vn; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   var VTXT = {
     weak: { spread: '弱點傳染：目標倒下時，弱點傳給最近一隻怪', boom: '弱點引爆：同一目標被你上弱點 5 次時引爆（你近 5 秒每秒傷害 100%）', focus: '弱點集火：全隊打有弱點的目標傷害 +3%', drain: '弱點汲取：打有弱點的目標回 MP 0.3%（每秒一次）', brk: '弱點破甲：每次上弱點讓目標 AC +2（最多 10）' },
     block: { thorn: '格擋反刺：格擋時反擊一次（你近 5 秒每秒傷害 60%）', charge: '格擋蓄力：每次格擋 +1 層，滿 5 層下一擊傷害 +50%', guard: '格擋護衛：隊友被物理攻擊時 5% 由你擋下', heal: '格擋回復：格擋時回 HP 0.5%' },
@@ -463,64 +463,64 @@
   };
   var VFAM = { weak: 1, block: 1, curse: 1, absorb: 1 };
   var ALL = LIST.map(function (r) { return ['relic_boss_' + r[0], r]; }).concat(LIST2.map(function (r) { return ['relic_' + r[0], r]; }));
-  ALL.forEach(function (pair) {
+  ALL.forEach(function (pair) {var __pi=__P.e(14568);try{
     var key = pair[0], row = pair[1], B = BASE[row[1]];
     var d = { n: row[2], type: B.type, relic: true, noEnhance: true, req: B.req, p: 10000, gachaWeight: 0, bossRelicKey: key, bossRelic: 0 };
     if (FILL[key]) d.relicFill = 1;   // 補齊遺物：名稱就叫遺物、進時空裂痕結算池、不進黑市自選
     if (B.slot) d.slot = B.slot;
     ['isBow', 'ranged', 'w2h', 'chainsword', 'isWand', 'eff', 'ignHardSkin', 'weakExpose', 'pierceChance'].forEach(function (f) { if (B[f]) d[f] = B[f]; });
     Object.keys(B.s).forEach(function (f) { d[f] = B.s[f]; });
-    row.slice(4).forEach(function (e) { if (e[0] === 'res') d[e[1].k] = (d[e[1].k] || 0) + e[1].n; if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (f) { d[f] = (d[f] || 0) + e[1].n; }); });
+    row.slice(4).forEach(function (e) {var __pi=__P.e(14567);try{ if (e[0] === 'res') d[e[1].k] = (d[e[1].k] || 0) + e[1].n; if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (f) { d[f] = (d[f] || 0) + e[1].n; }); }finally{__P.x(__pi)}});
     d.d = '【遺物】' + row[3] + ' 〔' + tag(key) + STAGE_N[0] + '〕' + fxText(row, 0) + '。';
     d.img = FILL[key] ? 'assets/icons/relic-fill/' + key + '.webp' : 'assets/icons/relic-boss/' + key + '.webp';   // GPT 圖：王者遺物 79 張（11-13）、補齊遺物 150 張（11-19 19:49）
     if (!DB.items[key]) DB.items[key] = d;
     try { if (B.tags && typeof WEAPON_TAGS !== 'undefined' && !WEAPON_TAGS[key]) WEAPON_TAGS[key] = B.tags.slice(); } catch (e) {}
     BY[key] = row; KEYS.push(key);
-  });
+  }finally{__P.x(__pi)}});
   // 圖示：GPT 圖到之前借同部位遺物的圖
   try {
     if (typeof getIconUrl === 'function' && !getIconUrl.__afkBossRelic) {
       var oIcon = getIconUrl;
-      var nIcon = function (d) { if (d && d.bossRelicKey && !d.img && BASE[BY[d.bossRelicKey][1]]) { var k = BASE[BY[d.bossRelicKey][1]].img; if (DB.items[k]) return oIcon.call(this, DB.items[k]); } return oIcon.apply(this, arguments); };
+      var nIcon = function (d) {var __pi=__P.e(14569);try{ if (d && d.bossRelicKey && !d.img && BASE[BY[d.bossRelicKey][1]]) { var k = BASE[BY[d.bossRelicKey][1]].img; if (DB.items[k]) return oIcon.call(this, DB.items[k]); } return oIcon.apply(this, arguments); }finally{__P.x(__pi)}};
       nIcon.__afkBossRelic = true; W.getIconUrl = nIcon; try { (0, eval)('getIconUrl = window.getIconUrl'); } catch (e) {}
     }
   } catch (e) {}
   // 遺物收集冊：它的索引在載入時就建好了，這裡把 79 件補進去
   try {
-    if (typeof RELIC_CAT_ITEMS !== 'undefined' && typeof equipCatKey === 'function') KEYS.forEach(function (k) {
+    if (typeof RELIC_CAT_ITEMS !== 'undefined' && typeof equipCatKey === 'function') KEYS.forEach(function (k) {var __pi=__P.e(14570);try{
       var ck = equipCatKey(k, DB.items[k]); if (!ck || !RELIC_CAT_ITEMS[ck] || RELIC_CAT_ITEMS[ck].indexOf(k) >= 0) return;
       RELIC_CAT_ITEMS[ck].push(k); RELIC_ITEM_CAT[k] = ck;
-    });
+    }finally{__P.x(__pi)}});
   } catch (e) {}
   // 掉落：跟一般遺物同一條路（MOB_DROPS[王的名字]）
-  var addDrops = function () {
+  var addDrops = function () {var __pi=__P.e(14573);try{
     if (typeof MOB_DROPS === 'undefined' || !W.__afkMapBoss) return false;
-    LIST.forEach(function (row) {
+    LIST.forEach(function (row) {var __pi=__P.e(14571);try{
       var b = boss(row[0]); if (!b) return; var key = 'relic_boss_' + row[0], l = MOB_DROPS[b.n] = MOB_DROPS[b.n] || [];
       if (!l.some(function (x) { return x[0] === key; })) l.push([key, RATE]);
-    });
-    Object.keys(MOBN).forEach(function (key) { var l = MOBN[key] && (MOB_DROPS[MOBN[key]] = MOB_DROPS[MOBN[key]] || []); if (l && !l.some(function (x) { return x[0] === key; })) l.push([key, RATE]); });
+    }finally{__P.x(__pi)}});
+    Object.keys(MOBN).forEach(function (key) {var __pi=__P.e(14572);try{ var l = MOBN[key] && (MOB_DROPS[MOBN[key]] = MOB_DROPS[MOBN[key]] || []); if (l && !l.some(function (x) { return x[0] === key; })) l.push([key, RATE]); }finally{__P.x(__pi)}});
     return true;
-  };
-  addDrops(); W.addEventListener('load', function () { addDrops(); setTimeout(addDrops, 0); });   // 11-19：afk-newzones 會在之後重設佩特拉一帶的掉落表，載入完再補一次
+  }finally{__P.x(__pi)}};
+  addDrops(); W.addEventListener('load', function () {var __pi=__P.e(14574);try{ addDrops(); setTimeout(addDrops, 0); }finally{__P.x(__pi)}});   // 11-19：afk-newzones 會在之後重設佩特拉一帶的掉落表，載入完再補一次
 
   // ── 物品說明（11-19 Ping「說明與介面」）：來歷一行、特效一行一條、再附下一階預覽；合成、詞綴等附加說明照原樣接在後面 ──
-  var fxLines = function (key, row, s) {
+  var fxLines = function (key, row, s) {var __pi=__P.e(14576);try{
     var l = []; if (might(row, s)) l.push((FILL[key] ? '遺物之威' : '王者之威') + '：造成的傷害 +' + might(row, s) + '%');
-    row.slice(4).forEach(function (e) { if (e[0] === 'res' || e[0] === 'res4') return; l.push(TXT[e[0]](val(e[1], s))); });
+    row.slice(4).forEach(function (e) {var __pi=__P.e(14575);try{ if (e[0] === 'res' || e[0] === 'res4') return; l.push(TXT[e[0]](val(e[1], s))); }finally{__P.x(__pi)}});
     return l.concat(varLines(row, s));
-  };
-  var tipHtml = function (d) {
+  }finally{__P.x(__pi)}};
+  var tipHtml = function (d) {var __pi=__P.e(14578);try{
     var key = d.bossRelicKey, row = BY[key], s = Math.max(0, Math.min(4, N(d.bossRelic)));
     var head = '【遺物】' + row[3] + ' 〔' + tag(key) + STAGE_N[s] + '〕' + fxText(row, s) + '。', raw = String(d.d || ''), tail = raw.indexOf(head) === 0 ? raw.slice(head.length).trim() : '';
     var h = '<span class="text-slate-300">' + esc(row[3]) + '</span><br><span class="text-amber-300 font-bold">' + (FILL[key] ? '遺物特效' : '王者遺物特效') + '・' + STAGE_N[s] + '</span><br>'
-      + fxLines(key, row, s).map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>');
+      + fxLines(key, row, s).map(function (x) {var __pi=__P.e(14577);try{ return '<span class="text-amber-200">・' + esc(x) + '</span>'; }finally{__P.x(__pi)}}).join('<br>');
     if (s < 4) h += '<br><span class="text-slate-400" style="font-size:11px">下一階（' + STAGE_N[s + 1] + '）：' + esc(fxLines(key, row, s + 1).join('；')) + '</span>';
     if (tail) h += '<br><span class="text-slate-400">' + esc(tail) + '</span>';
     return h;
-  };
+  }finally{__P.x(__pi)}};
   // 原本的 250 件：「【遺物】來歷。特效；特效…〔遺物合成 +10〕」→ 來歷一行、特效一行一條
-  var plainRelicTip = function (r) {
+  var plainRelicTip = function (r) {var __pi=__P.e(14581);try{
     var body = r.slice(4), tail = '', m = body.match(/(\s*〔[^〕]*〕)+\s*$/); if (m) { tail = m[0].trim(); body = body.slice(0, m.index); }
     var cut = body.indexOf('。'); if (cut < 0 || cut > 80) return r;
     var lore = body.slice(0, cut + 1).trim(), fx = body.slice(cut + 1).trim().replace(/。$/, '');
@@ -528,12 +528,12 @@
     var parts = []; var depth = 0, cur = '';
     for (var i = 0; i < fx.length; i++) { var c = fx[i]; if (c === '（') depth++; else if (c === '）') depth = Math.max(0, depth - 1); if ((c === '；' || c === '／' && fx[i - 1] === ' ') && !depth) { if (cur.trim()) parts.push(cur.trim().replace(/\s*\/$/, '')); cur = ''; continue; } cur += c; }
     if (cur.trim()) parts.push(cur.trim().replace(/^\/\s*/, ''));
-    parts = parts.map(function (x) { return x.replace(/^\/\s*/, '').replace(/\s*\/$/, ''); }).filter(Boolean);
-    return '<span class="text-slate-300">' + esc(lore) + '</span><br>' + parts.map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>') + (tail ? '<br><span class="text-slate-400">' + esc(tail) + '</span>' : '');
-  };
-  var hookTip = function () {
+    parts = parts.map(function (x) {var __pi=__P.e(14579);try{ return x.replace(/^\/\s*/, '').replace(/\s*\/$/, ''); }finally{__P.x(__pi)}}).filter(Boolean);
+    return '<span class="text-slate-300">' + esc(lore) + '</span><br>' + parts.map(function (x) {var __pi=__P.e(14580);try{ return '<span class="text-amber-200">・' + esc(x) + '</span>'; }finally{__P.x(__pi)}}).join('<br>') + (tail ? '<br><span class="text-slate-400">' + esc(tail) + '</span>' : '');
+  }finally{__P.x(__pi)}};
+  var hookTip = function () {var __pi=__P.e(14584);try{
     var o = W.tooltipItemDescription; if (typeof o !== 'function' || o.__afkBR) return;
-    var f = function (d, id) {
+    var f = function (d, id) {var __pi=__P.e(14583);try{
       try { if (d && d.bossRelicKey && BY[d.bossRelicKey] && !(d.relicBase && d.relicBase !== d.bossRelicKey)) return tipHtml(d); } catch (e) {}
       var r = o.apply(this, arguments);
       // 別件遺物的詞綴抽到王者／補齊遺物（11-21）：說明照本體自己的寫，詞綴特效另列一段（本體階，不會隨強化升階）
@@ -541,7 +541,7 @@
         if (d && d.bossRelicKey && BY[d.bossRelicKey] && d.relicBase && d.relicBase !== d.bossRelicKey) {
           if (typeof r === 'string' && r.indexOf('【遺物】') === 0 && r.indexOf('<') < 0) r = plainRelicTip(r);
           var dk = d.bossRelicKey;
-          r += '<br><span class="text-amber-300 font-bold">詞綴特效・' + esc(BY[dk][2]) + '</span><br>' + fxLines(dk, BY[dk], 0).map(function (x) { return '<span class="text-amber-200">・' + esc(x) + '</span>'; }).join('<br>');
+          r += '<br><span class="text-amber-300 font-bold">詞綴特效・' + esc(BY[dk][2]) + '</span><br>' + fxLines(dk, BY[dk], 0).map(function (x) {var __pi=__P.e(14582);try{ return '<span class="text-amber-200">・' + esc(x) + '</span>'; }finally{__P.x(__pi)}}).join('<br>');
           return r;
         }
       } catch (e) {}
@@ -555,60 +555,60 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkBR = true; W.tooltipItemDescription = f; try { (0, eval)('tooltipItemDescription = window.tooltipItemDescription'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   hookTip(); W.addEventListener('load', hookTip);
 
   // ── 遺物合成／昇華：寫入階段與該階的說明 ──
-  var hookTier = function () {
+  var hookTier = function () {var __pi=__P.e(14589);try{
     var o = W.__afkRelicTier; if (typeof o !== 'function' || o.__afkBossRelic) return false;
-    var f = function (d, b, n, asc) {
+    var f = function (d, b, n, asc) {var __pi=__P.e(14588);try{
       var r = o.apply(this, arguments);
       try {
         if (d && b && b.bossRelicKey && BY[b.bossRelicKey]) {
           var s = tier(n, asc), row = BY[b.bossRelicKey];
           d.bossRelicKey = b.bossRelicKey; d.bossRelic = s;
-          row.slice(4).forEach(function (e) {
+          row.slice(4).forEach(function (e) {var __pi=__P.e(14586);try{
             if (e[0] === 'res') d[e[1].k] = N(d[e[1].k]) - e[1].n + Math.round(val(e[1], s).n);
-            if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { d[k] = N(d[k]) - e[1].n + Math.round(val(e[1], s).n); });
-          });
+            if (e[0] === 'res4') ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) {var __pi=__P.e(14585);try{ d[k] = N(d[k]) - e[1].n + Math.round(val(e[1], s).n); }finally{__P.x(__pi)}});
+          }finally{__P.x(__pi)}});
           d.d = '【遺物】' + row[3] + ' 〔' + tag(b.bossRelicKey) + STAGE_N[s] + '〕' + fxText(row, s) + '。';
         } else if (d && d.relicBase && EVO[d.relicBase]) {
           var s2 = tier(n, asc); d.relicEvoKey = d.relicBase; d.relicEvoStage = s2;
           if (s2 > 0) {
-            EVO[d.relicBase].fx.forEach(function (e) { if (e[0] !== 'stat') return; var o = val(e[1], s2); if (N(o.n)) (o.k === 'res4' ? ['resFire', 'resWater', 'resWind', 'resEarth'] : [o.k]).forEach(function (k) { d[k] = N(d[k]) + N(o.n); }); });
+            EVO[d.relicBase].fx.forEach(function (e) {var __pi=__P.e(14587);try{ if (e[0] !== 'stat') return; var o = val(e[1], s2); if (N(o.n)) (o.k === 'res4' ? ['resFire', 'resWater', 'resWind', 'resEarth'] : [o.k]).forEach(function (k) { d[k] = N(d[k]) + N(o.n); }); }finally{__P.x(__pi)}});
             d.d = (d.d || '') + '〔進階特效・' + STAGE_N[s2] + '〕' + evoText(d.relicBase, s2) + '。';
           }
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkBossRelic = true; W.__afkRelicTier = f; return true;
-  };
+  }finally{__P.x(__pi)}};
   if (!hookTier()) W.addEventListener('load', hookTier);
 
   // ════════ 效果 ════════
-  var on = function () { var p = P(); return !!(p && !p.classicMode); };
-  var party = function () { var p = P(); if (!p) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && !a.dead; })); };
+  var on = function () {var __pi=__P.e(14590);try{ var p = P(); return !!(p && !p.classicMode); }finally{__P.x(__pi)}};
+  var party = function () {var __pi=__P.e(14591);try{ var p = P(); if (!p) return []; return [p].concat(GiranPartyView.combatAllies(p).filter(function (a) { return a && !a._downed && !a.dead; })); }finally{__P.x(__pi)}};
   var isPlayer = function (x) { return x && x === P(); };
-  var isAlly = function (x) { var p = P(); return !!(x && p && x !== p && (p.allies || []).indexOf(x) >= 0); };
-  var hpOf = function (x) { return isPlayer(x) ? N(x.hp) : N(x.curHp); };
+  var isAlly = function (x) {var __pi=__P.e(14592);try{ var p = P(); return !!(x && p && x !== p && (p.allies || []).indexOf(x) >= 0); }finally{__P.x(__pi)}};
+  var hpOf = function (x) {var __pi=__P.e(14593);try{ return isPlayer(x) ? N(x.hp) : N(x.curHp); }finally{__P.x(__pi)}};
   var mhpOf = function (x) { return Math.max(1, N(x.mhp)); };
-  var heal = function (x, n) { n = Math.floor(n); if (!(n > 0)) return; if (isPlayer(x)) x.hp = Math.min(x.mhp, N(x.hp) + n); else if (N(x.curHp) > 0) x.curHp = Math.min(mhpOf(x), N(x.curHp) + n); };
+  var heal = function (x, n) {var __pi=__P.e(14594);try{ n = Math.floor(n); if (!(n > 0)) return; if (isPlayer(x)) x.hp = Math.min(x.mhp, N(x.hp) + n); else if (N(x.curHp) > 0) x.curHp = Math.min(mhpOf(x), N(x.curHp) + n); }finally{__P.x(__pi)}};
   // 近 5 秒每秒傷害（自己直接造成的傷害，不含王者遺物自己的追加傷害）：召喚、砲擊、中毒、反刺都用它算
   var DPS = new WeakMap();
-  var dpsAdd = function (x, v) { var t = Math.floor(tk() / 10), o = DPS.get(x); if (!o) { o = { b: [0, 0, 0, 0, 0, 0], t: t }; DPS.set(x, o); } if (t !== o.t) { for (var i = o.t + 1; i <= t && i - o.t <= 6; i++) o.b[i % 6] = 0; o.t = t; } o.b[t % 6] += v; };
-  var panel = function (x) { var o = DPS.get(x); if (!o) return 0; var t = Math.floor(tk() / 10); if (t - o.t >= 6) return 0; var sum = 0; for (var i = 1; i <= 5; i++) { if (t - i < o.t - 5 || t - i > o.t) continue; sum += o.b[(t - i + 6) % 6]; } return sum / 5; };
-  var alive = function (m) { return m && !m._dead && N(m.curHp) > 0; };
-  var mobs = function () { try { return (mapState.mobs || []).filter(alive); } catch (e) { return []; } };
-  var target = function () { try { var t = typeof getTarget === 'function' ? getTarget() : null; return alive(t) ? t : mobs()[0] || null; } catch (e) { return null; } };
-  var hit = function (m, n) { var x = X(); return x && n > 0 && alive(m) ? x.hitMob(m, n) : 0; };
+  var dpsAdd = function (x, v) {var __pi=__P.e(14595);try{ var t = Math.floor(tk() / 10), o = DPS.get(x); if (!o) { o = { b: [0, 0, 0, 0, 0, 0], t: t }; DPS.set(x, o); } if (t !== o.t) { for (var i = o.t + 1; i <= t && i - o.t <= 6; i++) o.b[i % 6] = 0; o.t = t; } o.b[t % 6] += v; }finally{__P.x(__pi)}};
+  var panel = function (x) {var __pi=__P.e(14596);try{ var o = DPS.get(x); if (!o) return 0; var t = Math.floor(tk() / 10); if (t - o.t >= 6) return 0; var sum = 0; for (var i = 1; i <= 5; i++) { if (t - i < o.t - 5 || t - i > o.t) continue; sum += o.b[(t - i + 6) % 6]; } return sum / 5; }finally{__P.x(__pi)}};
+  var alive = function (m) {var __pi=__P.e(14597);try{ return m && !m._dead && N(m.curHp) > 0; }finally{__P.x(__pi)}};
+  var mobs = function () {var __pi=__P.e(14598);try{ try { return (mapState.mobs || []).filter(alive); } catch (e) { return []; } }finally{__P.x(__pi)}};
+  var target = function () {var __pi=__P.e(14599);try{ try { var t = typeof getTarget === 'function' ? getTarget() : null; return alive(t) ? t : mobs()[0] || null; } catch (e) { return null; } }finally{__P.x(__pi)}};
+  var hit = function (m, n) {var __pi=__P.e(14600);try{ var x = X(); return x && n > 0 && alive(m) ? x.hitMob(m, n) : 0; }finally{__P.x(__pi)}};
   // 遺物召喚出來的協戰者（奇古獸的影子、冰狼、骷髏兵…）算召喚物：吃寵物・召喚物・守衛的加成（Ping 11-15）
   //   巔峰「寵物・召喚物・守衛 造成的傷害／追擊」、遺物的召喚物增傷都走 AFK_RELIC_RUNTIME.companionDamage；王者遺物自己的召喚物增傷、全隊增傷照 dealt 的算法
   var SUMENT = new WeakMap();
-  var sumEnt = function (a, name) { var m = SUMENT.get(a); if (!m) { m = {}; SUMENT.set(a, m); } return m[name] || (m[name] = { skId: 'relic_summon', n: name, form: name, _relicSummon: 1 }); };
-  var sumHit = function (a, m, n, name) {
+  var sumEnt = function (a, name) {var __pi=__P.e(14601);try{ var m = SUMENT.get(a); if (!m) { m = {}; SUMENT.set(a, m); } return m[name] || (m[name] = { skId: 'relic_summon', n: name, form: name, _relicSummon: 1 }); }finally{__P.x(__pi)}};
+  var sumHit = function (a, m, n, name) {var __pi=__P.e(14602);try{
     if (!(n > 0) || !alive(m)) return 0;
     var R = W.AFK_RELIC_RUNTIME, f = fx(a), mult = 1;
     try {
@@ -620,21 +620,21 @@
     var r = hit(m, n);
     try { if (R && typeof R.flushCompanionHits === 'function') R.flushCompanionHits(a); } catch (e) {}
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   // 身上的王者遺物 → 各種效果（同一種相加；保命只取階段最高的一件）
   var CACHE = new WeakMap(), GEN = 0;
   // 換裝、重算能力時清掉快取（同一刻內換裝也立刻生效）
-  var hookGen = function () {
-    ['calcStats', 'recomputeStats'].forEach(function (fn) {
+  var hookGen = function () {var __pi=__P.e(14605);try{
+    ['calcStats', 'recomputeStats'].forEach(function (fn) {var __pi=__P.e(14604);try{
       var o = W[fn]; if (typeof o !== 'function' || o.__afkBossRelicGen) return;
-      var f = function () { GEN++; return o.apply(this, arguments); }; f.__afkBossRelicGen = true; W[fn] = f;
+      var f = function () {var __pi=__P.e(14603);try{ GEN++; return o.apply(this, arguments); }finally{__P.x(__pi)}}; f.__afkBossRelicGen = true; W[fn] = f;
       try { (0, eval)(fn + ' = window.' + fn); } catch (e) {}
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   hookGen(); W.addEventListener('load', hookGen);
   // 同一種效果相加（間隔取短、層數取多）
-  var merge = function (v, k, o) {
+  var merge = function (v, k, o) {var __pi=__P.e(14606);try{
     v.has = true;
     if (LISTK[k]) { (v[k] = v[k] || []).push(o); return; }
     var cur = v[k];
@@ -647,56 +647,56 @@
     if (o.d != null) cur.d = Math.max(cur.d, o.d);
     if (o.cd != null) cur.cd = Math.min(cur.cd, o.cd);
     if (o.th != null) cur.th = Math.max(cur.th, o.th);
-  };
+  }finally{__P.x(__pi)}};
   var LISTK = { summon: 1, pulse: 1, weak: 1, weakAura: 1, absorb: 1, starfall: 1 };   // 這幾種每件各算各的
   var EVO = {};
-  var evoInto = function (v, key, s) {
-    EVO[key].fx.forEach(function (e) {
+  var evoInto = function (v, key, s) {var __pi=__P.e(14609);try{
+    EVO[key].fx.forEach(function (e) {var __pi=__P.e(14608);try{
       var k = e[0]; if (k === 'stat') return; var o = val(e[1], s);
-      if (!Object.keys(o).some(function (k2) { return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; })) return;   // 這一階還沒有
+      if (!Object.keys(o).some(function (k2) {var __pi=__P.e(14607);try{ return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; }finally{__P.x(__pi)}})) return;   // 這一階還沒有
       if (k === 'eleCut' || k === 'eleAbsorb') { var l = v[k] = v[k] || []; l.push(o); v.has = true; return; }
       merge(v, k, o);
-    });
-  };
-  var evoText = function (key, s) {
-    return EVO[key].fx.map(function (e) { var o = val(e[1], s); if (!Object.keys(o).some(function (k2) { return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; })) return ''; return TXT[e[0]] ? TXT[e[0]](o) : ''; }).filter(Boolean).join('；');
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var evoText = function (key, s) {var __pi=__P.e(14612);try{
+    return EVO[key].fx.map(function (e) {var __pi=__P.e(14611);try{ var o = val(e[1], s); if (!Object.keys(o).some(function (k2) {var __pi=__P.e(14610);try{ return k2 !== 'th' && typeof o[k2] === 'number' && o[k2] > 0; }finally{__P.x(__pi)}})) return ''; return TXT[e[0]] ? TXT[e[0]](o) : ''; }finally{__P.x(__pi)}}).filter(Boolean).join('；');
+  }finally{__P.x(__pi)}};
   // 已經建好的合成物品定義（存檔載入時就建了）重建一次，才帶得到進階特效
-  var rebuildEvo = function () {
+  var rebuildEvo = function () {var __pi=__P.e(14614);try{
     var D = W.__afkRelicData; if (!D || !D.parseId || !D.ensure) return;
-    Object.getOwnPropertyNames(DB.items).forEach(function (id) { var q = D.parseId(id); if (!q || !EVO[q.base]) return; var d = DB.items[id]; if (d && d.relicEvoKey) return; try { delete DB.items[id]; D.ensure(id); } catch (e) {} });
+    Object.getOwnPropertyNames(DB.items).forEach(function (id) {var __pi=__P.e(14613);try{ var q = D.parseId(id); if (!q || !EVO[q.base]) return; var d = DB.items[id]; if (d && d.relicEvoKey) return; try { delete DB.items[id]; D.ensure(id); } catch (e) {} }finally{__P.x(__pi)}});
     GEN++;
-  };
-  var addEvo = function (map) { Object.keys(map).forEach(function (k) { if (DB.items[k]) EVO[k] = map[k]; }); rebuildEvo(); };
+  }finally{__P.x(__pi)}};
+  var addEvo = function (map) {var __pi=__P.e(14615);try{ Object.keys(map).forEach(function (k) { if (DB.items[k]) EVO[k] = map[k]; }); rebuildEvo(); }finally{__P.x(__pi)}};
   W.addEventListener('load', function () { setTimeout(rebuildEvo, 0); });
   // 同一種效果疊很多件時的上限
   var CAPS = { vsWeak: 80, focus: 10, killRush: 15, revenge: 150, echo: 300, dmgShield: 15, overkill: 100, execute: 50, petOnly: 150, petPanel: 100, petHp: 200, petHeal: 8, petCast: 120, petPoison: 6, summonDmg: 150, healRecv: 100, mpRegen: 15, regen: 10, guard: 30, magicCut: 40, physCut: 40, lowHpCut: 40, double: 60, atk: 80, magicDmg: 80, hunt: 80, ambush: 300, gold: 50 };
   var CCAPS = { phase: 25, execute: 30, chain: 60, mirror: 60 };   // 機率上限
   var paC = { t: -1, v: false };
-  var petAuraOn = function () { var t = tk(); if (paC.t === t) return paC.v; paC.t = t; try { paC.v = (typeof petsOutList === 'function' ? petsOutList() : []).some(function (pt) { return pt && !pt._downed && N(pt.hp) > 0; }); } catch (e) { paC.v = false; } return paC.v; };
+  var petAuraOn = function () {var __pi=__P.e(14617);try{ var t = tk(); if (paC.t === t) return paC.v; paC.t = t; try { paC.v = (typeof petsOutList === 'function' ? petsOutList() : []).some(function (pt) {var __pi=__P.e(14616);try{ return pt && !pt._downed && N(pt.hp) > 0; }finally{__P.x(__pi)}}); } catch (e) { paC.v = false; } return paC.v; }finally{__P.x(__pi)}};
   // 寵物受到的傷害、寵物最大 HP（核心函式包一層）
-  var hookPet = function () {
+  var hookPet = function () {var __pi=__P.e(14621);try{
     var o1 = W.petArmorDmgReduceMult;
-    if (typeof o1 === 'function' && !o1.__afkEvo) { var f1 = function (pt) { var m = o1.apply(this, arguments); try { if (on()) { var f = fx(P()); if (f && f.petTaken) m *= 1 - Math.min(60, f.petTaken.p) / 100; } } catch (e) {} return m; }; f1.__afkEvo = true; W.petArmorDmgReduceMult = f1; try { (0, eval)('petArmorDmgReduceMult = window.petArmorDmgReduceMult'); } catch (e) {} }
+    if (typeof o1 === 'function' && !o1.__afkEvo) { var f1 = function (pt) {var __pi=__P.e(14618);try{ var m = o1.apply(this, arguments); try { if (on()) { var f = fx(P()); if (f && f.petTaken) m *= 1 - Math.min(60, f.petTaken.p) / 100; } } catch (e) {} return m; }finally{__P.x(__pi)}}; f1.__afkEvo = true; W.petArmorDmgReduceMult = f1; try { (0, eval)('petArmorDmgReduceMult = window.petArmorDmgReduceMult'); } catch (e) {} }
     var o2 = W.petMhpEff;
-    if (typeof o2 === 'function' && !o2.__afkEvo) { var f2 = function (pt) { var m = o2.apply(this, arguments); try { if (on()) { var f = fx(P()); if (f && f.petHp) m = Math.floor(m * (1 + f.petHp.p / 100)); } } catch (e) {} return m; }; f2.__afkEvo = true; W.petMhpEff = f2; try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {} }
+    if (typeof o2 === 'function' && !o2.__afkEvo) { var f2 = function (pt) {var __pi=__P.e(14619);try{ var m = o2.apply(this, arguments); try { if (on()) { var f = fx(P()); if (f && f.petHp) m = Math.floor(m * (1 + f.petHp.p / 100)); } } catch (e) {} return m; }finally{__P.x(__pi)}}; f2.__afkEvo = true; W.petMhpEff = f2; try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {} }
     var o3 = W.foulWaterHealMult;   // 受到的治療
-    if (typeof o3 === 'function' && !o3.__afkEvo) { var f3 = function (tg) { var m = o3.apply(this, arguments); try { if (on() && tg && (isPlayer(tg) || isAlly(tg))) { var f = fx(tg); if (f && f.healRecv) m *= 1 + f.healRecv.p / 100; } } catch (e) {} return m; }; f3.__afkEvo = true; W.foulWaterHealMult = f3; try { (0, eval)('foulWaterHealMult = window.foulWaterHealMult'); } catch (e) {} }
-  };
+    if (typeof o3 === 'function' && !o3.__afkEvo) { var f3 = function (tg) {var __pi=__P.e(14620);try{ var m = o3.apply(this, arguments); try { if (on() && tg && (isPlayer(tg) || isAlly(tg))) { var f = fx(tg); if (f && f.healRecv) m *= 1 + f.healRecv.p / 100; } } catch (e) {} return m; }finally{__P.x(__pi)}}; f3.__afkEvo = true; W.foulWaterHealMult = f3; try { (0, eval)('foulWaterHealMult = window.foulWaterHealMult'); } catch (e) {} }
+  }finally{__P.x(__pi)}};
   hookPet(); W.addEventListener('load', hookPet);
-  var fx = function (x) {
+  var fx = function (x) {var __pi=__P.e(14629);try{
     if (!x || !x.eq) return null;
     var t = tk() + ':' + GEN, c = CACHE.get(x); if (c && c.t === t) return c.v;
     var v = { has: false }, save = null;
-    Object.keys(x.eq).forEach(function (slot) {
+    Object.keys(x.eq).forEach(function (slot) {var __pi=__P.e(14624);try{
       var it = x.eq[slot], d = it && DB.items[it.id]; if (!d) return;
       if (slot === 'wpn2' || /^rem_|^doll|^mio/.test(slot)) return;
       if (d.relicEvoKey && EVO[d.relicEvoKey] && N(d.relicEvoStage) > 0) { evoInto(v, d.relicEvoKey, N(d.relicEvoStage)); return; }
       if (!d.bossRelicKey || !BY[d.bossRelicKey]) return;
       var s = Math.max(0, Math.min(4, N(d.bossRelic))), row = BY[d.bossRelicKey];
       if (slot === 'wpn' && might(row, s)) { v.has = true; v.might = N(v.might) + might(row, s); }
-      var vn = VARN[row[2]]; if (vn) row.slice(4).forEach(function (e) { var f0 = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f0] && vn[f0]) { var kk = 'vr_' + f0 + '_' + vn[f0]; v[kk] = Math.max(N(v[kk]), VSF[s]); v.has = true; } });
-      row.slice(4).forEach(function (e) {
+      var vn = VARN[row[2]]; if (vn) row.slice(4).forEach(function (e) {var __pi=__P.e(14622);try{ var f0 = e[0] === 'weakAura' || e[0] === 'vsWeak' ? 'weak' : e[0]; if (VFAM[f0] && vn[f0]) { var kk = 'vr_' + f0 + '_' + vn[f0]; v[kk] = Math.max(N(v[kk]), VSF[s]); v.has = true; } }finally{__P.x(__pi)}});
+      row.slice(4).forEach(function (e) {var __pi=__P.e(14623);try{
         var k = e[0], o = val(e[1], s); v.has = true;
         if (SAVES[k]) { if (!save || s > save.s) save = { k: k, s: s, o: o, key: d.bossRelicKey }; return; }
         if (LISTK[k]) { (v[k] = v[k] || []).push(o); return; }
@@ -708,41 +708,41 @@
         if (o.k != null) cur.k = Math.max(cur.k, o.k);
         if (o.t != null) cur.t = Math.min(cur.t, o.t);
         if (o.d != null) cur.d = Math.max(cur.d, o.d);
-      });
-    });
+      }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
     // 寵物身上的寵物裝備（寵物專用遺物）算在你身上
-    if (x === P()) { try { (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) { if (!pt || !pt.eq) return; Object.keys(pt.eq).forEach(function (k) { var e = pt.eq[k], d = e && DB.items[e.id]; if (d && d.relicEvoKey && EVO[d.relicEvoKey] && N(d.relicEvoStage) > 0) evoInto(v, d.relicEvoKey, N(d.relicEvoStage)); }); }); } catch (e) {} }
+    if (x === P()) { try { (typeof petsOutList === 'function' ? petsOutList() : []).forEach(function (pt) {var __pi=__P.e(14626);try{ if (!pt || !pt.eq) return; Object.keys(pt.eq).forEach(function (k) {var __pi=__P.e(14625);try{ var e = pt.eq[k], d = e && DB.items[e.id]; if (d && d.relicEvoKey && EVO[d.relicEvoKey] && N(d.relicEvoStage) > 0) evoInto(v, d.relicEvoKey, N(d.relicEvoStage)); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}); } catch (e) {} }
     if (save) v.save = save;
-    Object.keys(CAPS).forEach(function (k) { if (v[k] && v[k].p > CAPS[k]) v[k].p = CAPS[k]; if (v[k] && k === 'double' && v[k].c > CAPS[k]) v[k].c = CAPS[k]; });
-    Object.keys(CCAPS).forEach(function (k) { if (v[k] && v[k].c > CCAPS[k]) v[k].c = CCAPS[k]; });
+    Object.keys(CAPS).forEach(function (k) {var __pi=__P.e(14627);try{ if (v[k] && v[k].p > CAPS[k]) v[k].p = CAPS[k]; if (v[k] && k === 'double' && v[k].c > CAPS[k]) v[k].c = CAPS[k]; }finally{__P.x(__pi)}});
+    Object.keys(CCAPS).forEach(function (k) {var __pi=__P.e(14628);try{ if (v[k] && v[k].c > CCAPS[k]) v[k].c = CCAPS[k]; }finally{__P.x(__pi)}});
     CACHE.set(x, { t: t, v: v.has ? v : null }); return v.has ? v : null;
-  };
+  }finally{__P.x(__pi)}};
   // 每人的計時器、冷卻
   var ST = new WeakMap();
-  var st = function (x) { var s = ST.get(x); if (!s) { s = { icd: {}, stealthAt: -1e9, iaiAt: -1e9, saveCd: -1e9, invUntil: 0, lsUntil: 0, blockReady: false, shieldAt: -1e9, regenAt: 0, sumAt: 0, pulseAt: {} }; ST.set(x, s); } return s; };
-  var proc = function (x, key, c) { var s = st(x), t = tk(); if ((s.icd[key] || -1e9) > t - 5) return false; if (Math.random() * 100 >= c) return false; s.icd[key] = t; return true; };
+  var st = function (x) {var __pi=__P.e(14630);try{ var s = ST.get(x); if (!s) { s = { icd: {}, stealthAt: -1e9, iaiAt: -1e9, saveCd: -1e9, invUntil: 0, lsUntil: 0, blockReady: false, shieldAt: -1e9, regenAt: 0, sumAt: 0, pulseAt: {} }; ST.set(x, s); } return s; }finally{__P.x(__pi)}};
+  var proc = function (x, key, c) {var __pi=__P.e(14631);try{ var s = st(x), t = tk(); if ((s.icd[key] || -1e9) > t - 5) return false; if (Math.random() * 100 >= c) return false; s.icd[key] = t; return true; }finally{__P.x(__pi)}};
   // 怪物身上的標記
   var MK_ = new WeakMap();
-  var mk = function (m) { var o = MK_.get(m); if (!o) { o = { dots: [] }; MK_.set(m, o); } return o; };
-  var marked = function (m) { var o = MK_.get(m), t = tk(); return !!(o && ((o.ent || 0) > t || (o.curse || 0) > t || o.dots.some(function (d) { return d.until > t; }))); };
-  var note = function (key, h) { try { var x = X(); if (x) x.note('br_' + key, h); } catch (e) {} };
-  var popFx = function (key, txt) { try { var x = X(); if (x) x.pop('br_' + key, '', txt, '#fcd34d'); } catch (e) {} };
+  var mk = function (m) {var __pi=__P.e(14632);try{ var o = MK_.get(m); if (!o) { o = { dots: [] }; MK_.set(m, o); } return o; }finally{__P.x(__pi)}};
+  var marked = function (m) {var __pi=__P.e(14633);try{ var o = MK_.get(m), t = tk(); return !!(o && ((o.ent || 0) > t || (o.curse || 0) > t || o.dots.some(function (d) { return d.until > t; }))); }finally{__P.x(__pi)}};
+  var note = function (key, h) {var __pi=__P.e(14634);try{ try { var x = X(); if (x) x.note('br_' + key, h); } catch (e) {} }finally{__P.x(__pi)}};
+  var popFx = function (key, txt) {var __pi=__P.e(14635);try{ try { var x = X(); if (x) x.pop('br_' + key, '', txt, '#fcd34d'); } catch (e) {} }finally{__P.x(__pi)}};
 
   // 全隊加總（寵物光環、全隊增傷…）：每次傷害都會問，改成同一拍只算一次（11-15 效能）
   var TS = { t: -1, g: -1, v: {} };
-  var teamSum = function (k) { var t = tk(); if (TS.t !== t || TS.g !== GEN) { TS.t = t; TS.g = GEN; TS.v = {}; } var c = TS.v[k]; if (c !== undefined) return c; var n = 0; party().forEach(function (a) { var f = fx(a); if (f && f[k]) n += N(f[k].p); }); TS.v[k] = n; return n; };
+  var teamSum = function (k) {var __pi=__P.e(14637);try{ var t = tk(); if (TS.t !== t || TS.g !== GEN) { TS.t = t; TS.g = GEN; TS.v = {}; } var c = TS.v[k]; if (c !== undefined) return c; var n = 0; party().forEach(function (a) {var __pi=__P.e(14636);try{ var f = fx(a); if (f && f[k]) n += N(f[k].p); }finally{__P.x(__pi)}}); TS.v[k] = n; return n; }finally{__P.x(__pi)}};
 
   var TV = { t: -1, g: -1, v: {} };
-  var teamVar = function (k) { var t = tk(); if (TV.t !== t || TV.g !== GEN) { TV.t = t; TV.g = GEN; TV.v = {}; } if (TV.v[k] !== undefined) return TV.v[k]; var n = 0; party().forEach(function (a) { var f = fx(a); if (f && f[k]) n = Math.max(n, N(f[k])); }); TV.v[k] = n; return n; };
+  var teamVar = function (k) {var __pi=__P.e(14639);try{ var t = tk(); if (TV.t !== t || TV.g !== GEN) { TV.t = t; TV.g = GEN; TV.v = {}; } if (TV.v[k] !== undefined) return TV.v[k]; var n = 0; party().forEach(function (a) {var __pi=__P.e(14638);try{ var f = fx(a); if (f && f[k]) n = Math.max(n, N(f[k])); }finally{__P.x(__pi)}}); TV.v[k] = n; return n; }finally{__P.x(__pi)}};
   // ── 屬性弱點（遺物執行層的狀態：fireVulnerability…，跟覺醒技、血脈同一套）──
-  var RAPI = function () { var R = W.AFK_RELIC_RUNTIME; return R && R.api; };
+  var RAPI = function () {var __pi=__P.e(14640);try{ var R = W.AFK_RELIC_RUNTIME; return R && R.api; }finally{__P.x(__pi)}};
   var ELES = ['fire', 'water', 'wind', 'earth'];
-  var setWeak = function (m, e, p) { try { var a = RAPI(); if (a && a.status && alive(m)) a.status(m, (e === 'rand' ? ELES[Math.floor(Math.random() * 4)] : e) + 'Vulnerability', 5, p / 100); } catch (e2) {} };
-  var hasWeak = function (m) { try { var a = RAPI(); return !!(a && a.hasStatus && m && ELES.some(function (e) { return a.hasStatus(m, e + 'Vulnerability'); })); } catch (e) { return false; } };
-  var others = function (m, n) { var l = mobs().filter(function (x) { return x !== m; }); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = l[i]; l[i] = l[j]; l[j] = q; } return l.slice(0, n); };
+  var setWeak = function (m, e, p) {var __pi=__P.e(14641);try{ try { var a = RAPI(); if (a && a.status && alive(m)) a.status(m, (e === 'rand' ? ELES[Math.floor(Math.random() * 4)] : e) + 'Vulnerability', 5, p / 100); } catch (e2) {} }finally{__P.x(__pi)}};
+  var hasWeak = function (m) {var __pi=__P.e(14643);try{ try { var a = RAPI(); return !!(a && a.hasStatus && m && ELES.some(function (e) {var __pi=__P.e(14642);try{ return a.hasStatus(m, e + 'Vulnerability'); }finally{__P.x(__pi)}})); } catch (e) { return false; } }finally{__P.x(__pi)}};
+  var others = function (m, n) {var __pi=__P.e(14644);try{ var l = mobs().filter(function (x) { return x !== m; }); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = l[i]; l[i] = l[j]; l[j] = q; } return l.slice(0, n); }finally{__P.x(__pi)}};
 
   // ── 造成傷害 ──
-  var dealt = function (actor, tgt, v, opt) {
+  var dealt = function (actor, tgt, v, opt) {var __pi=__P.e(14651);try{
     if (!on() || !(v > 0) || !tgt || !actor || typeof actor !== 'object') return v;
     var p = P(), kind = opt && opt.kind, main = kind === 'melee' || kind === 'ranged' || kind === 'magic', t = tk();
     var src = null; try { src = typeof _combatSrc !== 'undefined' ? _combatSrc : null; } catch (e) {}
@@ -766,7 +766,7 @@
         var o3 = mk(tgt);
         if (pf.petBreak && proc(p, 'pbk', pf.petBreak.c)) { o3.curse = t + 80; o3.curseP = Math.max(N(o3.curseP), pf.petBreak.p); }
         if (pf.petPoison && proc(p, 'ppo', pf.petPoison.c)) {   // 寵物的毒最多 3 層，滿了只刷新時間
-          var pl = o3.dots.filter(function (d) { return d.k === 'ppo' && d.until > t; });
+          var pl = o3.dots.filter(function (d) {var __pi=__P.e(14645);try{ return d.k === 'ppo' && d.until > t; }finally{__P.x(__pi)}});
           if (pl.length < 3) o3.dots.push({ src: p, k: 'ppo', until: t + 80, per: panel(p) * pf.petPoison.p / 100 }); else { pl.sort(function (a, b) { return a.until - b.until; }); pl[0].until = t + 80; pl[0].per = panel(p) * pf.petPoison.p / 100; }
         }
       }
@@ -809,7 +809,7 @@
     if (f.blind && proc(actor, 'bli', f.blind.c)) { o2.blind = t + 50; o2.blindP = Math.max(N(o2.blindP), f.blind.p); }
     if (f.control && !tgt.boss && proc(actor, 'ctl', f.control.c)) { o2.ctl = t + Math.round(f.control.d * 10); }
     if (f.poison && proc(actor, 'poi', f.poison.c)) {
-      var mine2 = o2.dots.filter(function (d) { return d.src === actor && d.k === 'poi' && d.until > t; });
+      var mine2 = o2.dots.filter(function (d) {var __pi=__P.e(14646);try{ return d.src === actor && d.k === 'poi' && d.until > t; }finally{__P.x(__pi)}});
       if (mine2.length < f.poison.k) o2.dots.push({ src: actor, k: 'poi', until: t + 80, per: panel(actor) * f.poison.p / 100 });
       else { mine2.sort(function (a, b) { return a.until - b.until; }); mine2[0].until = t + 80; }
     }
@@ -820,24 +820,24 @@
     if (f.burnHit && proc(actor, 'brn', f.burnHit.c)) o2.dots.push({ src: actor, k: 'brn', until: t + 50, per: panel(actor) * f.burnHit.p / 100 });
     if (f.vr_weak_drain && hasWeak(tgt) && isPlayer(actor) && t - N(s.wdAt) >= 10) { s.wdAt = t; actor.mp = Math.min(N(actor.mmp), N(actor.mp) + Math.floor(N(actor.mmp) * 0.003 * f.vr_weak_drain)); }
     if (f.double && (kind === 'melee' || kind === 'ranged') && proc(actor, 'dbl', f.double.c)) { var dv = Math.floor(v); setTimeout(function () { hit(tgt, dv); }, 0); }
-    if (f.splash && kind === 'magic' && proc(actor, 'spl', f.splash.c)) { var sv = v * f.splash.p / 100; setTimeout(function () { mobs().forEach(function (m) { if (m !== tgt) hit(m, sv); }); }, 0); }
+    if (f.splash && kind === 'magic' && proc(actor, 'spl', f.splash.c)) { var sv = v * f.splash.p / 100; setTimeout(function () {var __pi=__P.e(14647);try{ mobs().forEach(function (m) { if (m !== tgt) hit(m, sv); }); }finally{__P.x(__pi)}}, 0); }
     // ── 補齊遺物 11-19 新機制 ──
     if (f.revenge && s.rev > 0) { v += s.rev * f.revenge.p / 100; s.rev = 0; popFx('rev', '復仇'); }
-    if (f.weak) f.weak.forEach(function (o) { if (proc(actor, 'wk' + o.e, o.c)) { setWeak(tgt, o.e, o.p);
+    if (f.weak) f.weak.forEach(function (o) {var __pi=__P.e(14648);try{ if (proc(actor, 'wk' + o.e, o.c)) { setWeak(tgt, o.e, o.p);
       if (f.vr_weak_boom) { o2.wkN = N(o2.wkN) + 1; if (o2.wkN >= 5) { o2.wkN = 0; var bv = panel(actor) * f.vr_weak_boom; setTimeout(function () { hit(tgt, bv); }, 0); popFx('wkb', '弱點引爆'); } }
-      if (f.vr_weak_brk) { var cap = Math.round(10 * f.vr_weak_brk), cur = N(o2.wkAc); if (cur < cap) { var addAc = Math.min(cap - cur, Math.round(2 * f.vr_weak_brk)); o2.wkAc = cur + addAc; tgt.ac = N(tgt.ac) + addAc; } } } });
+      if (f.vr_weak_brk) { var cap = Math.round(10 * f.vr_weak_brk), cur = N(o2.wkAc); if (cur < cap) { var addAc = Math.min(cap - cur, Math.round(2 * f.vr_weak_brk)); o2.wkAc = cur + addAc; tgt.ac = N(tgt.ac) + addAc; } } } }finally{__P.x(__pi)}});
     if (f.execute && !tgt.boss && N(tgt.curHp) - v <= N(tgt.hp) * f.execute.p / 100 && N(tgt.curHp) > v && proc(actor, 'exe', f.execute.c)) { v = N(tgt.curHp); popFx('exe', '斬首'); }
     var bl = o2.bomb; if (bl) for (var bi = 0; bi < bl.length; bi++) if (bl[bi].src === actor) bl[bi].acc += v;
     if (f.bomb && proc(actor, 'bmb', f.bomb.c) && !(bl && bl.some(function (b) { return b.src === actor; }))) { (o2.bomb = o2.bomb || []).push({ src: actor, until: t + 50, acc: 0, p: f.bomb.p, name: f.bomb.name }); BOMB_MOBS.add(tgt); }
-    if (f.chain && proc(actor, 'chn', f.chain.c)) { var cv = v * f.chain.p / 100; setTimeout(function () { others(tgt, 2).forEach(function (m) { hit(m, cv); }); }, 0); }
+    if (f.chain && proc(actor, 'chn', f.chain.c)) { var cv = v * f.chain.p / 100; setTimeout(function () {var __pi=__P.e(14649);try{ others(tgt, 2).forEach(function (m) { hit(m, cv); }); }finally{__P.x(__pi)}}, 0); }
     if (f.echo) { s.echoN = N(s.echoN) + 1; if (s.echoN >= 5) { s.echoN = 0; var ev = v * f.echo.p / 100; setTimeout(function () { hit(tgt, ev); }, 0); } }
     if (f.dmgShield && isPlayer(actor)) { try { X().shield.add(v * f.dmgShield.p / 100, Math.floor(mhpOf(actor) * 0.1)); } catch (e) {} }
-    if (f.overkill && v > N(tgt.curHp)) { var ov = (v - N(tgt.curHp)) * f.overkill.p / 100; setTimeout(function () { var nx = others(tgt, 1)[0]; if (nx) hit(nx, ov); }, 0); }
+    if (f.overkill && v > N(tgt.curHp)) { var ov = (v - N(tgt.curHp)) * f.overkill.p / 100; setTimeout(function () {var __pi=__P.e(14650);try{ var nx = others(tgt, 1)[0]; if (nx) hit(nx, ov); }finally{__P.x(__pi)}}, 0); }
     return v;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 受到傷害 ──
-  var taken = function (ent, dmg, mob, kind) {
+  var taken = function (ent, dmg, mob, kind) {var __pi=__P.e(14657);try{
     if (!on() || !(dmg > 0) || !ent) return dmg;
     if (!isPlayer(ent) && !isAlly(ent)) return dmg;
     var t = tk(), s = st(ent), p = P();
@@ -878,16 +878,16 @@
     if (f.magicCut && kind === 'magic') cut += f.magicCut.p;
     if (f.bossCut && mob && mob.boss) cut += f.bossCut.p;
     var me = mob && (mob.ele || mob.e);
-    if (f.eleCut && me) f.eleCut.forEach(function (o) { if (o.e === me || o.e === 'all') cut += o.p; });
+    if (f.eleCut && me) f.eleCut.forEach(function (o) {var __pi=__P.e(14652);try{ if (o.e === me || o.e === 'all') cut += o.p; }finally{__P.x(__pi)}});
     if (f.lowHpCut && hpOf(ent) < mhpOf(ent) * f.lowHpCut.th / 100) cut += f.lowHpCut.p;
     if (cut) dmg *= 1 - Math.min(50, cut) / 100;
     if (f.bigHitCut && dmg > mhpOf(ent) * f.bigHitCut.th / 100) dmg *= 1 - Math.min(60, f.bigHitCut.p) / 100;
-    if (f.eleAbsorb && me) f.eleAbsorb.forEach(function (o) { if ((o.e === me || o.e === 'all') && proc(ent, 'eab' + o.e, o.c)) { var hv = dmg * o.p / 100; setTimeout(function () { heal(ent, hv); }, 0); } });
-    if (f.absorb) { var ae = kind === 'magic' ? (W.__afkTakenEle && W.__afkTakenEle !== 'none' ? W.__afkTakenEle : me) : me; if (ae) f.absorb.forEach(function (o) { if (o.e === ae) { var av = dmg * o.p / 100; setTimeout(function () { heal(ent, av); }, 0);
+    if (f.eleAbsorb && me) f.eleAbsorb.forEach(function (o) {var __pi=__P.e(14653);try{ if ((o.e === me || o.e === 'all') && proc(ent, 'eab' + o.e, o.c)) { var hv = dmg * o.p / 100; setTimeout(function () { heal(ent, hv); }, 0); } }finally{__P.x(__pi)}});
+    if (f.absorb) { var ae = kind === 'magic' ? (W.__afkTakenEle && W.__afkTakenEle !== 'none' ? W.__afkTakenEle : me) : me; if (ae) f.absorb.forEach(function (o) {var __pi=__P.e(14656);try{ if (o.e === ae) { var av = dmg * o.p / 100; setTimeout(function () { heal(ent, av); }, 0);
       if (f.vr_absorb_shield && isPlayer(ent)) { try { X().shield.add(av * 0.3 * f.vr_absorb_shield, Math.floor(mhpOf(ent) * 0.2)); } catch (e) {} }
       if (f.vr_absorb_mp && isPlayer(ent)) ent.mp = Math.min(N(ent.mmp), N(ent.mp) + Math.floor(av * 0.2 * f.vr_absorb_mp));
-      if (f.vr_absorb_charge) { s.absAcc = N(s.absAcc) + av * f.vr_absorb_charge; if (s.absAcc >= mhpOf(ent) * 0.3) { var aav = s.absAcc; s.absAcc = 0; setTimeout(function () { mobs().forEach(function (m) { hit(m, aav); }); }, 0); popFx('abc', '元素爆發'); } }
-      if (f.vr_absorb_share) { var lw = party().filter(function (x) { return x !== ent; }).sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (lw) { var shv = av * 0.5 * f.vr_absorb_share; setTimeout(function () { heal(lw, shv); }, 0); } } } }); }
+      if (f.vr_absorb_charge) { s.absAcc = N(s.absAcc) + av * f.vr_absorb_charge; if (s.absAcc >= mhpOf(ent) * 0.3) { var aav = s.absAcc; s.absAcc = 0; setTimeout(function () {var __pi=__P.e(14654);try{ mobs().forEach(function (m) { hit(m, aav); }); }finally{__P.x(__pi)}}, 0); popFx('abc', '元素爆發'); } }
+      if (f.vr_absorb_share) { var lw = party().filter(function (x) { return x !== ent; }).sort(function (x, y) {var __pi=__P.e(14655);try{ return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); }finally{__P.x(__pi)}})[0]; if (lw) { var shv = av * 0.5 * f.vr_absorb_share; setTimeout(function () { heal(lw, shv); }, 0); } } } }finally{__P.x(__pi)}}); }
     if (f.revenge) s.rev = Math.min(mhpOf(ent) * 0.5, N(s.rev) + dmg);
     if (mob && alive(mob)) {
       var om = mk(mob);
@@ -898,14 +898,14 @@
       if (f.web && proc(ent, 'web', f.web.c)) { om.web = t + 50; om.webP = Math.max(N(om.webP), f.web.p); }
     }
     return dmg;
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 每一刻 ──
   var DOT_MOBS = new Set(), BOMB_MOBS = new Set();
-  var tick = function () {
+  var tick = function () {var __pi=__P.e(14673);try{
     if (!on()) return;
     var t = tk(), fight = false; try { fight = X().inCombat(); } catch (e) {}
-    party().forEach(function (a) {
+    party().forEach(function (a) {var __pi=__P.e(14663);try{
       var f = fx(a); if (!f) return; var s = st(a);
       if ((f.regen || f.mpRegen) && t - s.regenAt >= 100) {
         s.regenAt = t;
@@ -924,66 +924,66 @@
       if (!fight) return;
       if (f.summon && t - s.sumAt >= 30) {
         s.sumAt = t; var tg = target(), pv = panel(a);
-        if (tg && pv > 0) f.summon.forEach(function (o) { sumHit(a, tg, pv * o.p / 100, o.name); });
+        if (tg && pv > 0) f.summon.forEach(function (o) {var __pi=__P.e(14658);try{ sumHit(a, tg, pv * o.p / 100, o.name); }finally{__P.x(__pi)}});
       }
-      if (f.pulse) f.pulse.forEach(function (o, i) {
+      if (f.pulse) f.pulse.forEach(function (o, i) {var __pi=__P.e(14659);try{
         var at = s.pulseAt[i] || 0; if (t - at < o.t * 10) return; s.pulseAt[i] = t;
         var pv = panel(a); if (pv > 0) { mobs().forEach(function (m) { hit(m, pv * o.p / 100); }); popFx('pl' + i, o.name); }
-      });
-      if (f.weakAura) f.weakAura.forEach(function (o, i) {
+      }finally{__P.x(__pi)}});
+      if (f.weakAura) f.weakAura.forEach(function (o, i) {var __pi=__P.e(14660);try{
         s.waAt = s.waAt || {}; if (t - (s.waAt[i] || 0) < o.t * 10) return; s.waAt[i] = t;
         mobs().forEach(function (m) { setWeak(m, o.e, o.p); }); popFx('wa' + i, '弱點領域');
-      });
-      if (f.starfall) f.starfall.forEach(function (o, i) {
+      }finally{__P.x(__pi)}});
+      if (f.starfall) f.starfall.forEach(function (o, i) {var __pi=__P.e(14661);try{
         s.sfAt = s.sfAt || {}; if (t - (s.sfAt[i] || 0) < o.t * 10) return; s.sfAt[i] = t;
         var pv = panel(a); if (pv > 0) { var l = mobs(); for (var j = l.length - 1; j > 0; j--) { var q = Math.floor(Math.random() * (j + 1)), w = l[j]; l[j] = l[q]; l[q] = w; } l.slice(0, 3).forEach(function (m) { hit(m, pv * o.p / 100); }); popFx('sf' + i, o.name); }
-      });
+      }finally{__P.x(__pi)}});
       if (f.shadow && t - N(s.shdAt) >= f.shadow.t * 10) { s.shdAt = t; var tgS = target(), pvS = panel(a); if (tgS && pvS > 0) { hit(tgS, pvS * f.shadow.p / 100); popFx('shd', '影分身斬'); } }
-      if (f.scarab && t - N(s.scrAt) >= f.scarab.t * 10) { s.scrAt = t; var pvC = panel(a); if (pvC > 0) { mobs().forEach(function (m) { hit(m, pvC * f.scarab.p / 100); setWeak(m, 'rand', 10); }); popFx('scr', '聖甲蟲群'); } }
+      if (f.scarab && t - N(s.scrAt) >= f.scarab.t * 10) { s.scrAt = t; var pvC = panel(a); if (pvC > 0) { mobs().forEach(function (m) {var __pi=__P.e(14662);try{ hit(m, pvC * f.scarab.p / 100); setWeak(m, 'rand', 10); }finally{__P.x(__pi)}}); popFx('scr', '聖甲蟲群'); } }
       if (f.shield && isPlayer(a) && t - s.shieldAt >= f.shield.t * 10) {
         s.shieldAt = t; try { var cap = Math.floor(mhpOf(a) * f.shield.p / 100); X().shield.add(cap, cap); } catch (e) {}
       }
-    });
-    party().forEach(function (a) { var f = fx(a); if (!f || !f.teamRegen) return; var s = st(a); if (t - N(s.trAt) < f.teamRegen.t * 10) return; s.trAt = t; party().forEach(function (b) { heal(b, mhpOf(b) * f.teamRegen.p / 100); }); });
+    }finally{__P.x(__pi)}});
+    party().forEach(function (a) {var __pi=__P.e(14665);try{ var f = fx(a); if (!f || !f.teamRegen) return; var s = st(a); if (t - N(s.trAt) < f.teamRegen.t * 10) return; s.trAt = t; party().forEach(function (b) {var __pi=__P.e(14664);try{ heal(b, mhpOf(b) * f.teamRegen.p / 100); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
     // 寵物：幫忙回血、額外施法、自動站起來
     var pf2 = fx(P());
     if (pf2 && (pf2.petHeal || pf2.petCast || pf2.petRevive)) {
       var pets = []; try { pets = typeof petsOutList === 'function' ? petsOutList() : []; } catch (e) {}
-      var up = pets.filter(function (pt) { return pt && !pt._downed && N(pt.hp) > 0; }), sP = st(P());
-      if (pf2.petHeal && up.length && t - (sP.petHealAt || 0) >= pf2.petHeal.t * 10) { sP.petHealAt = t; party().forEach(function (a) { heal(a, mhpOf(a) * pf2.petHeal.p / 100); }); }
+      var up = pets.filter(function (pt) {var __pi=__P.e(14666);try{ return pt && !pt._downed && N(pt.hp) > 0; }finally{__P.x(__pi)}}), sP = st(P());
+      if (pf2.petHeal && up.length && t - (sP.petHealAt || 0) >= pf2.petHeal.t * 10) { sP.petHealAt = t; party().forEach(function (a) {var __pi=__P.e(14667);try{ heal(a, mhpOf(a) * pf2.petHeal.p / 100); }finally{__P.x(__pi)}}); }
       if (pf2.petCast && up.length && fight && t - (sP.petCastAt || 0) >= pf2.petCast.t * 10) { sP.petCastAt = t; var tg2 = target(), pv2 = panel(P()); if (tg2 && pv2 > 0) { hit(tg2, pv2 * pf2.petCast.p / 100); popFx('pcast', '寵物施法'); } }
-      if (pf2.petRevive) pets.forEach(function (pt) {
+      if (pf2.petRevive) pets.forEach(function (pt) {var __pi=__P.e(14668);try{
         if (!pt || !pt._downed) return; var ps = st(pt);
         if (!ps.downAt) ps.downAt = t;
         if (t - ps.downAt >= pf2.petRevive.t * 10 && t - (ps.revAt || -1e9) >= pf2.petRevive.cd * 10) { ps.revAt = t; ps.downAt = 0; try { _petReviveDone(pt, '遺物的力量'); } catch (e) {} }
-      });
-      pets.forEach(function (pt) { if (pt && !pt._downed) { var ps2 = ST.get(pt); if (ps2) ps2.downAt = 0; } });
+      }finally{__P.x(__pi)}});
+      pets.forEach(function (pt) {var __pi=__P.e(14669);try{ if (pt && !pt._downed) { var ps2 = ST.get(pt); if (ps2) ps2.downAt = 0; } }finally{__P.x(__pi)}});
     }
     // 印記引爆（5 秒後）
-    if (BOMB_MOBS.size && t % 2 === 0) BOMB_MOBS.forEach(function (m) {
+    if (BOMB_MOBS.size && t % 2 === 0) BOMB_MOBS.forEach(function (m) {var __pi=__P.e(14671);try{
       var o = MK_.get(m); if (!o || !o.bomb || !o.bomb.length || !alive(m)) { BOMB_MOBS.delete(m); return; }
-      o.bomb = o.bomb.filter(function (b) { if (b.until > t) return true; if (b.acc > 0) { hit(m, b.acc * b.p / 100); popFx('bomb', (b.name || '印記') + '引爆'); } return false; });
+      o.bomb = o.bomb.filter(function (b) {var __pi=__P.e(14670);try{ if (b.until > t) return true; if (b.acc > 0) { hit(m, b.acc * b.p / 100); popFx('bomb', (b.name || '印記') + '引爆'); } return false; }finally{__P.x(__pi)}});
       if (!o.bomb.length) BOMB_MOBS.delete(m);
-    });
+    }finally{__P.x(__pi)}});
     // 中毒每秒
-    if (t % 10 === 0) mobs().forEach(function (m) {
+    if (t % 10 === 0) mobs().forEach(function (m) {var __pi=__P.e(14672);try{
       var o = MK_.get(m); if (!o || !o.dots.length) return;
       o.dots = o.dots.filter(function (d) { return d.until > t; });
       var sum = 0; o.dots.forEach(function (d) { sum += d.per; });
       if (sum > 0) hit(m, sum);
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 打倒怪物、保命 ──
-  var kill = function (m0) {
+  var kill = function (m0) {var __pi=__P.e(14674);try{
     if (!on()) return; var p = P();
     try { if (m0) { var sp = teamVar('vr_weak_spread'); if (sp && hasWeak(m0)) { var nx = others(m0, 1)[0]; if (nx) setWeak(nx, 'rand', 20 * sp); } var csp = teamVar('vr_curse_spread'), oc = MK_.get(m0), t0 = tk(); if (csp && oc && (oc.curse || 0) > t0) { var nc = others(m0, 1)[0]; if (nc) { var ocn = mk(nc); ocn.curse = t0 + 80; ocn.curseP = Math.max(N(ocn.curseP), N(oc.curseP)); ocn.curseAt = t0; } } } } catch (e) {}
     var f = fx(p); if (!f) return;
     if (f.killHp) heal(p, mhpOf(p) * f.killHp.p / 100);
     if (f.killRush) { var s = st(p), t = tk(); s.krN = s.krUntil > t ? Math.min(f.killRush.k, N(s.krN) + 1) : 1; s.krUntil = t + 80; }
     if (f.killMp && N(p.mmp) > 0) p.mp = Math.min(N(p.mmp), N(p.mp) + Math.floor(N(p.mmp) * f.killMp.p / 100));
-  };
-  var death = function () {
+  }finally{__P.x(__pi)}};
+  var death = function () {var __pi=__P.e(14675);try{
     if (!on()) return false; var p = P(), f = fx(p); if (!f || !f.save) return false;
     var s = st(p), t = tk(), sv = f.save;
     if (sv.k === 'invuln' || t - s.saveCd < sv.o.cd * 10) return false;
@@ -992,27 +992,27 @@
     if (sv.k === 'husk') { p.hp = 1; s.invUntil = t + Math.round(N(sv.o.d) * 10); popFx('hk', '空殼替身'); note('hk', '<span class="text-amber-300 font-bold">【王者遺物】空殼替你擋住了這一下！</span>'); return true; }
     if (sv.k === 'revive') { p.hp = Math.max(1, Math.floor(mhpOf(p) * sv.o.h / 100)); s.invUntil = t + 5; popFx('rv', '再起'); note('rv', '<span class="text-amber-300 font-bold">【王者遺物】你重新站了起來！</span>'); return true; }
     return false;
-  };
-  var bind = function () {
+  }finally{__P.x(__pi)}};
+  var bind = function () {var __pi=__P.e(14676);try{
     var x = X(); if (!x || bind.done) return; bind.done = true;
     x.on('dealt', dealt); x.on('taken', taken); x.on('tick', tick); x.on('kill', kill); x.on('death', death);
-  };
+  }finally{__P.x(__pi)}};
   bind(); W.addEventListener('load', bind);
 
   // ── 金幣、經驗 ──
-  var hookEco = function () {
+  var hookEco = function () {var __pi=__P.e(14679);try{
     if (typeof W.dollFieldVal === 'function' && !W.dollFieldVal.__afkBossRelic) {
       var oD = W.dollFieldVal;
-      var nD = function (field) { var r = oD.apply(this, arguments); try { if (field === 'goldBonus' && on()) { var f = fx(P()); if (f && f.gold) r = N(r) + f.gold.p; } } catch (e) {} return r; };
+      var nD = function (field) {var __pi=__P.e(14677);try{ var r = oD.apply(this, arguments); try { if (field === 'goldBonus' && on()) { var f = fx(P()); if (f && f.gold) r = N(r) + f.gold.p; } } catch (e) {} return r; }finally{__P.x(__pi)}};
       nD.__afkBossRelic = true; W.dollFieldVal = nD; try { (0, eval)('dollFieldVal = window.dollFieldVal'); } catch (e) {}
     }
     var oE = W.__afkTtmiExpMult;
     if (!(oE && oE.__afkBossRelic)) {
-      var nE = function (a) { var r = typeof oE === 'function' ? N(oE.apply(this, arguments)) || 1 : 1; try { if (on()) { var f = fx(P()); if (f && f.exp) r *= 1 + f.exp.p / 100; } } catch (e) {} return r; };
+      var nE = function (a) {var __pi=__P.e(14678);try{ var r = typeof oE === 'function' ? N(oE.apply(this, arguments)) || 1 : 1; try { if (on()) { var f = fx(P()); if (f && f.exp) r *= 1 + f.exp.p / 100; } } catch (e) {} return r; }finally{__P.x(__pi)}};
       nE.__afkBossRelic = true; W.__afkTtmiExpMult = nE;
     }
-  };
+  }finally{__P.x(__pi)}};
   hookEco(); W.addEventListener('load', hookEco);
 
   W.__afkBossRelic = { LIST2: LIST2, MOBN: MOBN, FILL: FILL, _tick: tick, _kill: kill, _panel: panel, addEvo: addEvo, EVO: EVO, evoText: evoText, _death: death, _taken: taken, _dealt: dealt, LIST: LIST, BASE: BASE, BY: BY, KEYS: KEYS, tier: tier, val: val, fx: fx, text: fxText, STAGE_N: STAGE_N, TXT: TXT, RATE: RATE };
-})();
+}finally{__P.x(__pi)}})();

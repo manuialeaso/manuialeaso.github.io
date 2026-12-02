@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-class-saga.js — 八職業專屬劇情任務（55～80 級，第二部）（玩家 2026-10-27 指定）
  *
  * 每個職業各有一條六章的專屬故事線（55／60／65／70／75／80 級），由該職業原本的試煉導師發派：
@@ -14,14 +14,14 @@
  * 世界觀分頁的「八職業的現況」與「主要人物的現況」讀這裡的資料（window.AFK_CLASS_SAGA）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(9344);try{
   var W = window;
   if (typeof DB === 'undefined' || !DB.items || typeof TRIAL_Q === 'undefined' || typeof W.trialQAccept !== 'function') { console.warn('[AFK-class-saga] 缺少試煉系統，略過'); return; }
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var QC = function (p) { return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); };   // 11-16：覺醒職業照本職的任務線走
-  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var sys = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
-  var IC = function (n) { return 'assets/icons/items/' + n + '.png'; };
+  var P = function () {var __pi=__P.e(9306);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var QC = function (p) {var __pi=__P.e(9307);try{ return (typeof questCls === 'function') ? questCls(p) : (p && p.cls); }finally{__P.x(__pi)}};   // 11-16：覺醒職業照本職的任務線走
+  var esc = function (x) {var __pi=__P.e(9309);try{ return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {var __pi=__P.e(9308);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
+  var sys = function (h) {var __pi=__P.e(9310);try{ try { if (typeof logSys === 'function') logSys(h); } catch (e) {} }finally{__P.x(__pi)}};
+  var IC = function (n) {var __pi=__P.e(9311);try{ return 'assets/icons/items/' + n + '.png'; }finally{__P.x(__pi)}};
 
   // ── 八條故事線 ──
   // ch：[等級, 章名, 道具 id, 道具名, 圖示, 數量, 地點, [怪物…], 故事, 道具說明]
@@ -173,7 +173,7 @@
   };
   var ORDER = ['royal', 'knight', 'mage', 'elf', 'dark', 'illusion', 'warrior', 'dragon'];
   // ── 傳承武器（第六章，Lv80）：照同類武器複製型態欄位（雙手、雙刀、弓…），再改數值。強過亞丁近衛武器（Lv70），低於傳說武器 ──
-  var WI = function (n) { return 'assets/icons/weapons/' + n + '.png'; };
+  var WI = function (n) {var __pi=__P.e(9312);try{ return 'assets/icons/weapons/' + n + '.png'; }finally{__P.x(__pi)}};
   var SAGA_WPN = {
     royal: { id: 'wpn_saga_royal', src: 'wpn_longsword', n: '王者的傳承之劍', img: WI('榮耀之劍'), st: { dmgS: 17, dmgL: 19, hit: 5, dmgBonus: 5, cha: 1 }, txt: '單手劍，小／大傷 17／19、命中 +5、額外傷害 +5、魅力 +1' },
     knight: { id: 'wpn_saga_knight', src: 'wpn_2hsword', n: '騎士的傳承大劍', img: WI('古老的巨劍'), st: { dmgS: 25, dmgL: 29, hit: 4, dmgBonus: 5, str: 1 }, txt: '雙手劍，小／大傷 25／29、命中 +4、額外傷害 +5、力量 +1' },
@@ -184,7 +184,7 @@
     warrior: { id: 'wpn_saga_warrior', src: 'wpn_warrior_trial_axe', n: '狂戰的傳承戰斧', img: WI('狂戰士斧'), st: { dmgS: 20, dmgL: 20, hit: 4, dmgBonus: 5, con: 1 }, txt: '單手斧（可雙持），小／大傷 20／20、命中 +4、額外傷害 +5、體質 +1' },
     dragon: { id: 'wpn_saga_dragon', src: 'wpn_dragon_2h', n: '龍血的傳承巨劍', img: WI('大地碎裂劍'), st: { dmgS: 24, dmgL: 22, hit: 5, dmgBonus: 5, str: 1 }, txt: '雙手劍，小／大傷 24／22、命中 +5、額外傷害 +5、力量 +1' }
   };
-  var mkSagaWpn = function (cls, arc) {
+  var mkSagaWpn = function (cls, arc) {var __pi=__P.e(9313);try{
     var w = SAGA_WPN[cls], s = w && DB.items[w.src]; if (!w || !s || DB.items[w.id]) return;
     var d = JSON.parse(JSON.stringify(s));
     ['legend', 'relic', 'procSkill', 'procRate', 'procRateBase', 'procRatePerEn', 'spellProc', 'p', 'd', 'mpR', 'mpROverSafe', 'mdmg', 'int', 'str', 'dex', 'con', 'wis', 'cha', 'gachaWeight', 'dmgBonus'].forEach(function (k) { delete d[k]; });
@@ -192,7 +192,7 @@
       d: CLS_N[cls] + '專屬劇情「' + arc + '」的最終獎勵。' + w.txt + '。' }, w.st);
     DB.items[w.id] = d;
     try { if (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[w.src] && !WEAPON_TAGS[w.id]) WEAPON_TAGS[w.id] = WEAPON_TAGS[w.src].slice ? WEAPON_TAGS[w.src].slice() : WEAPON_TAGS[w.src]; } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   var CLS_N = { royal: '王族', knight: '騎士', mage: '法師', elf: '妖精', dark: '黑暗妖精', illusion: '幻術士', warrior: '戰士', dragon: '龍騎士' };
 
   // ── 主要人物的現況（世界觀分頁用）──
@@ -213,9 +213,9 @@
 
   // ── 道具、腰帶、試煉登錄 ──
   var CH = [];   // 平面清單：{cls, i, lv, title, item, need, map, mobs, story, key}
-  ORDER.forEach(function (cls) {
+  ORDER.forEach(function (cls) {var __pi=__P.e(9316);try{
     var s = SAGA[cls];
-    s.ch.forEach(function (c, i) {
+    s.ch.forEach(function (c, i) {var __pi=__P.e(9315);try{
       var q = { cls: cls, i: i, lv: c[0], title: c[1], item: c[2], itemN: c[3], icon: c[4], need: c[5], map: c[6], mobs: c[7], story: c[8], key: 'saga' + c[0] + '_' + cls };
       CH.push(q);
       if (!DB.items[q.item]) DB.items[q.item] = { n: q.itemN, type: 'etc', p: 0, c: 'text-amber-300', img: IC(q.icon), noUse: true, noSell: true, gachaWeight: 0, questItem: true, d: c[9] + '（' + CLS_N[cls] + '專屬劇情「' + s.arc + '」第 ' + (i + 1) + ' 章任務道具）' };
@@ -225,49 +225,49 @@
       try { var L = (TRIAL_ITEM_Q[q.item] = TRIAL_ITEM_Q[q.item] || []); if (L.indexOf(q.key) < 0) L.push(q.key); } catch (e) {}
       try { if (typeof TRIAL_ITEM_CLASS !== 'undefined') TRIAL_ITEM_CLASS[q.item] = [cls]; } catch (e) {}
       try { if (typeof WH_NO_STORE !== 'undefined' && WH_NO_STORE.indexOf(q.item) < 0) WH_NO_STORE.push(q.item); } catch (e) {}
-      try { if (typeof MOB_DROPS !== 'undefined') q.mobs.forEach(function (mn) { MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.item; })) MOB_DROPS[mn].push([q.item, 1]); }); } catch (e) {}
-    });
+      try { if (typeof MOB_DROPS !== 'undefined') q.mobs.forEach(function (mn) {var __pi=__P.e(9314);try{ MOB_DROPS[mn] = MOB_DROPS[mn] || []; if (!MOB_DROPS[mn].some(function (x) { return x[0] === q.item; })) MOB_DROPS[mn].push([q.item, 1]); }finally{__P.x(__pi)}}); } catch (e) {}
+    }finally{__P.x(__pi)}});
     var b = s.belt;
     if (!DB.items[b.id]) DB.items[b.id] = Object.assign({ n: b.n, type: 'acc', slot: 'belt', req: cls, safe: 0, p: 100000, gachaWeight: 0, legend: true, ac: 0, img: b.img, noTrade: true,
       d: CLS_N[cls] + '專屬劇情「' + s.arc + '」的最終獎勵。' + b.txt + '。' }, b.st);
-  });
+  }finally{__P.x(__pi)}});
   var byKey = {}; CH.forEach(function (q) { byKey[q.key] = q; });
-  var sagaOf = function (key) { return byKey[String(key || '')] || null; };
-  var chOf = function (cls) { return CH.filter(function (q) { return q.cls === cls; }); };
-  var stOf = function (p, q) { return (typeof trialQStateFor === 'function' ? trialQStateFor(p, q.key) : ((p.trialQ || {})[q.key] || 0)); };
-  var prevDone = function (p, q) { return q.i === 0 || stOf(p, chOf(q.cls)[q.i - 1]) === 2; };
-  var expOf = function (q) { try { var r = getExpReq(q.lv); return isFinite(r) ? Math.floor(r * 0.15) : 0; } catch (e) { return 0; } };
-  var scrollsOf = function (q) { return q.i === 5 ? [['scroll_weapon_b', 2], ['scroll_armor_b', 2]] : (q.i % 2 === 0 ? [['scroll_armor_b', 1]] : [['scroll_weapon_b', 1]]); };
+  var sagaOf = function (key) {var __pi=__P.e(9317);try{ return byKey[String(key || '')] || null; }finally{__P.x(__pi)}};
+  var chOf = function (cls) {var __pi=__P.e(9318);try{ return CH.filter(function (q) { return q.cls === cls; }); }finally{__P.x(__pi)}};
+  var stOf = function (p, q) {var __pi=__P.e(9319);try{ return (typeof trialQStateFor === 'function' ? trialQStateFor(p, q.key) : ((p.trialQ || {})[q.key] || 0)); }finally{__P.x(__pi)}};
+  var prevDone = function (p, q) {var __pi=__P.e(9320);try{ return q.i === 0 || stOf(p, chOf(q.cls)[q.i - 1]) === 2; }finally{__P.x(__pi)}};
+  var expOf = function (q) {var __pi=__P.e(9321);try{ try { var r = getExpReq(q.lv); return isFinite(r) ? Math.floor(r * 0.15) : 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var scrollsOf = function (q) {var __pi=__P.e(9322);try{ return q.i === 5 ? [['scroll_weapon_b', 2], ['scroll_armor_b', 2]] : (q.i % 2 === 0 ? [['scroll_armor_b', 1]] : [['scroll_weapon_b', 1]]); }finally{__P.x(__pi)}};
 
   // 掉落閘：只有接取中、未集滿才掉（不吃試煉批次兌換的「持續掉落」；本線每章只做一次）
   // （試煉批次兌換 afk-retrial 在 DOMContentLoaded 才包 trialItemActive，這裡排在它之後包，才會是最外層）
-  var installGate = function () {
+  var installGate = function () {var __pi=__P.e(9325);try{
     if (typeof W.trialItemActive !== 'function' || W.trialItemActive.__afkSaga) return;
     var oAct = W.trialItemActive;
-    W.trialItemActive = function (id) {
+    W.trialItemActive = function (id) {var __pi=__P.e(9324);try{
       var ks = (typeof TRIAL_ITEM_Q !== 'undefined' && TRIAL_ITEM_Q[id]) || [];
       var mine = ks.filter(function (k) { return byKey[k]; });
       if (mine.length && mine.length === ks.length) {
         var p = P(); if (!p) return false;
-        return mine.some(function (k) { var q = byKey[k]; return QC(p) === q.cls && stOf(p, q) === 1 && (typeof questCountId === 'function' ? questCountId(id) : 0) < q.need; });
+        return mine.some(function (k) {var __pi=__P.e(9323);try{ var q = byKey[k]; return QC(p) === q.cls && stOf(p, q) === 1 && (typeof questCountId === 'function' ? questCountId(id) : 0) < q.need; }finally{__P.x(__pi)}});
       }
       return oAct.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     W.trialItemActive.__afkSaga = true;
-  };
+  }finally{__P.x(__pi)}};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installGate); else installGate();
   // 接取：要先完成前一章（11-21：隊長替隊員接取也照這條）
-  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) { var q = sagaOf(key); return q && p && !prevDone(p, q) ? SAGA[q.cls].hostN + '：先把「' + chOf(q.cls)[q.i - 1].title + '」的事辦完。' : ''; });
+  (W.__afkQGates = W.__afkQGates || []).push(function (key, p) {var __pi=__P.e(9326);try{ var q = sagaOf(key); return q && p && !prevDone(p, q) ? SAGA[q.cls].hostN + '：先把「' + chOf(q.cls)[q.i - 1].title + '」的事辦完。' : ''; }finally{__P.x(__pi)}});
   var oAcc = W.trialQAccept;
-  W.trialQAccept = function (key) {
+  W.trialQAccept = function (key) {var __pi=__P.e(9327);try{
     var q = sagaOf(key), p = P();
     if (q && p && !prevDone(p, q)) { sys('<span class="text-amber-300">' + esc(SAGA[q.cls].hostN) + '：先把「' + esc(chOf(q.cls)[q.i - 1].title) + '」的事辦完。</span>'); return; }
     return oAcc.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
   // 交付：第一次完成另給經驗與祝福卷軸
   if (typeof W.trialQComplete === 'function') {
     var oDone = W.trialQComplete;
-    W.trialQComplete = function (key) {
+    W.trialQComplete = function (key) {var __pi=__P.e(9329);try{
       var q = sagaOf(key), p = P(), before = q && p ? stOf(p, q) : 0;
       var r = oDone.apply(this, arguments);
       try {
@@ -275,20 +275,20 @@
           var xp = expOf(q), sc = scrollsOf(q);
           if (xp > 0) { p.exp = (p.exp || 0) + xp; if (typeof checkLvUp === 'function') checkLvUp(); }
           sc.forEach(function (x) { gainItem(x[0], x[1], true, true); });
-          sys('<span class="text-amber-200">' + esc(SAGA[q.cls].hostN) + '：「' + esc(q.title) + '」完成。另外獲得 ' + (xp > 0 ? '經驗 ' + xp.toLocaleString() + '、' : '') + sc.map(function (x) { return DB.items[x[0]].n + ' ×' + x[1]; }).join('、') + '。</span>');
+          sys('<span class="text-amber-200">' + esc(SAGA[q.cls].hostN) + '：「' + esc(q.title) + '」完成。另外獲得 ' + (xp > 0 ? '經驗 ' + xp.toLocaleString() + '、' : '') + sc.map(function (x) {var __pi=__P.e(9328);try{ return DB.items[x[0]].n + ' ×' + x[1]; }finally{__P.x(__pi)}}).join('、') + '。</span>');
           if (q.i === 5) sys('<span class="c-legend font-bold">「' + esc(SAGA[q.cls].arc) + '」完結。</span><span class="text-amber-200">' + esc(SAGA[q.cls].end) + '</span>');
           if (typeof updateUI === 'function') updateUI();
           saveGame();
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 導師對話：在原本的試煉畫面下面接上第二部 ──
   //   介面（玩家 2026-11-01；05:20 字型改回遊戲原本的、字級跟其他面板一致：標題 15、內文 14、說明 13、小字 12）：貼近原本製作／試煉面板（深色卡片、圖示框、需求數量綠／紅）；只改呈現，判斷與按鈕不變。
   var lastArgs = null;
-  var ensureCss = function () {
+  var ensureCss = function () {var __pi=__P.e(9330);try{
     if (document.getElementById('afk-saga-css')) return;
     var st = document.createElement('style'); st.id = 'afk-saga-css';
     st.textContent = [
@@ -341,27 +341,27 @@
       '@media (max-width:640px){.asg{padding:10px 8px 2px}.asg-ch{padding:10px 10px}.asg-ic{width:36px;height:36px;flex-basis:36px}.asg-ic img{width:30px;height:30px}.asg-lab{line-height:36px}.asg-items{gap:6px 12px}.asg-badge{margin-left:0}}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(st);
-  };
-  var iconOf = function (id, d) { d = d || DB.items[id]; if (!d) return ''; try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return d.img || ''; } };
-  var colorOf = function (id) { try { return typeof getItemColor === 'function' ? getItemColor({ id: id }) : 'text-sky-300'; } catch (e) { return 'text-sky-300'; } };
-  var chip = function (id, name, cls, cnt, sub) {
+  }finally{__P.x(__pi)}};
+  var iconOf = function (id, d) {var __pi=__P.e(9331);try{ d = d || DB.items[id]; if (!d) return ''; try { return typeof getIconUrl === 'function' ? getIconUrl(d) : (d.img || ''); } catch (e) { return d.img || ''; } }finally{__P.x(__pi)}};
+  var colorOf = function (id) {var __pi=__P.e(9332);try{ try { return typeof getItemColor === 'function' ? getItemColor({ id: id }) : 'text-sky-300'; } catch (e) { return 'text-sky-300'; } }finally{__P.x(__pi)}};
+  var chip = function (id, name, cls, cnt, sub) {var __pi=__P.e(9333);try{
     var known = !!DB.items[id];
     return '<div class="asg-it"><div class="asg-ic' + (id === 'exp' ? ' exp">EXP' : (known ? ' tip-host" data-tip-id="' + esc(id) + '">' : '">') + (iconOf(id) ? '<img src="' + esc(iconOf(id)) + '" onerror="this.style.display=\'none\'" alt="">' : '')) + '</div>'
       + '<div class="asg-itx"><span class="asg-in ' + cls + '">' + esc(name) + '</span>' + (cnt ? '<span class="asg-cnt">' + cnt + '</span>' : '') + (sub ? '<span class="asg-sub">' + esc(sub) + '</span>' : '') + '</div></div>';
-  };
-  var row = function (lab, inner) { return inner ? '<div class="asg-row"><span class="asg-lab">' + lab + '</span><div class="asg-items">' + inner + '</div></div>' : ''; };
+  }finally{__P.x(__pi)}};
+  var row = function (lab, inner) {var __pi=__P.e(9334);try{ return inner ? '<div class="asg-row"><span class="asg-lab">' + lab + '</span><div class="asg-items">' + inner + '</div></div>' : ''; }finally{__P.x(__pi)}};
   var STN = { done: '已完成', ready: '可交付', active: '進行中', 'new': '未接取', lock: '未解鎖', lv: '等級不足' };
-  function sectionHTML(p) {
+  function sectionHTML(p) {var __pi=__P.e(9337);try{
     var s = SAGA[QC(p)]; if (!s) return '';
     ensureCss();
     var chs = chOf(QC(p)), done = chs.filter(function (q) { return stOf(p, q) === 2; }).length;
     var h = '<div class="asg"><div class="asg-head"><span class="asg-title">📜 第二部・' + esc(s.arc) + '</span><span class="asg-tsub">（55～80 級專屬劇情）</span><span class="asg-sum">已完成 ' + done + '／' + chs.length + ' 章</span></div>'
       + '<div class="asg-intro">' + esc(s.now) + '</div>';
-    chs.forEach(function (q) {
+    chs.forEach(function (q) {var __pi=__P.e(9336);try{
       var st = stOf(p, q), have = typeof questCountId === 'function' ? questCountId(q.item) : 0;
       var k = st === 2 ? 'done' : !prevDone(p, q) ? 'lock' : (p.lv || 1) < q.lv ? 'lv' : st === 0 ? 'new' : have >= q.need ? 'ready' : 'active';
       var rw = chip('exp', '經驗', 'text-yellow-300', expOf(q).toLocaleString())
-        + scrollsOf(q).map(function (x) { return chip(x[0], (DB.items[x[0]] || {}).n, colorOf(x[0]), '×' + x[1]); }).join('')
+        + scrollsOf(q).map(function (x) {var __pi=__P.e(9335);try{ return chip(x[0], (DB.items[x[0]] || {}).n, colorOf(x[0]), '×' + x[1]); }finally{__P.x(__pi)}}).join('')
         + (q.i === 5 ? chip(s.belt.id, s.belt.n, colorOf(s.belt.id), '', s.belt.txt) + (SAGA_WPN[q.cls] && DB.items[SAGA_WPN[q.cls].id] ? chip(SAGA_WPN[q.cls].id, SAGA_WPN[q.cls].n, colorOf(SAGA_WPN[q.cls].id), '', SAGA_WPN[q.cls].txt) : '') : '');
       var body = '<div class="asg-story">' + esc(q.story) + '</div>'
         + '<div class="asg-meta">地點：<b>' + esc(q.map) + '</b>（' + q.mobs.map(esc).join('、') + '）</div>'
@@ -375,45 +375,45 @@
       else if (k === 'new') h += '<button class="btn bg-amber-800 hover:bg-amber-700 py-2 px-4 font-bold" onclick="trialQAccept(\'' + q.key + '\',\'afkSagaRedraw\')">接取</button>';
       else h += '<button class="btn bg-emerald-800 hover:bg-emerald-700 py-2 px-4 font-bold" onclick="trialQComplete(\'' + q.key + '\',\'afkSagaRedraw\')"' + (have >= q.need ? '' : ' disabled') + '>交付</button>' + (have >= q.need ? '' : '<span class="asg-note">（擊殺指定怪物必定掉落，集滿為止）</span>');
       h += '</div></div>';
-    });
+    }finally{__P.x(__pi)}});
     if (done === chs.length) h += '<div class="asg-outro">' + esc(s.end) + '</div>';
     return h + '</div>';
-  }
-  function appendSection() {
+  }finally{__P.x(__pi)}}
+  function appendSection() {var __pi=__P.e(9338);try{
     var p = P(), div = document.getElementById('interaction-content'); if (!p || !div) return;
     var old = div.querySelector('.afk-saga-sec'); if (old) old.remove();
     var box = document.createElement('div'); box.className = 'afk-saga-sec'; box.innerHTML = sectionHTML(p); div.appendChild(box);
-  }
-  W.afkSagaRedraw = function () { if (lastArgs && typeof W.interactNPC === 'function') W.interactNPC.apply(null, lastArgs); else appendSection(); };
+  }finally{__P.x(__pi)}}
+  W.afkSagaRedraw = function () {var __pi=__P.e(9339);try{ if (lastArgs && typeof W.interactNPC === 'function') W.interactNPC.apply(null, lastArgs); else appendSection(); }finally{__P.x(__pi)}};
   if (typeof W.interactNPC === 'function') {
     var oNpc = W.interactNPC;
-    W.interactNPC = function (npcId) {
+    W.interactNPC = function (npcId) {var __pi=__P.e(9340);try{
       var r = oNpc.apply(this, arguments);
       try { var p = P(), s = p && SAGA[QC(p)]; if (s && npcId === s.host && (p.lv || 1) >= 50) { lastArgs = Array.prototype.slice.call(arguments); appendSection(); } } catch (e) { console.warn('[AFK-class-saga] ui', e); }
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 補發傳承武器：2026-11-01 05:20 以前就完成第六章的角色，讀檔時補一把（每個角色一次）──
-  var backfillWpn = function () {
+  var backfillWpn = function () {var __pi=__P.e(9341);try{
     var p = P(); if (!p || (p.afkSagaWpnGiven && p.afkSagaWpnGiven[QC(p)])) return;
     var w = SAGA_WPN[QC(p)], q = chOf(QC(p))[5]; if (!w || !q || !DB.items[w.id]) return;
     if (stOf(p, q) !== 2) return;
     (p.afkSagaWpnGiven = p.afkSagaWpnGiven || {})[QC(p)] = 1;
     try { gainItem(w.id, 1, true); sys('<span class="text-amber-300">📜 職業劇情「' + esc(SAGA[QC(p)].arc) + '」新增最終獎勵：補發「' + esc(w.n) + '」。</span>'); } catch (e) { console.warn('[AFK-class-saga] backfill', e); }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.trialQComplete === 'function') {   // 交付第六章時也記號，之後讀檔不會再補
     var oDone2 = W.trialQComplete;
-    W.trialQComplete = function (key) { var r = oDone2.apply(this, arguments); try { var p = P(), q = sagaOf(key); if (p && q && q.i === 5 && stOf(p, q) === 2) (p.afkSagaWpnGiven = p.afkSagaWpnGiven || {})[QC(p)] = 1; } catch (e) {} return r; };
+    W.trialQComplete = function (key) {var __pi=__P.e(9342);try{ var r = oDone2.apply(this, arguments); try { var p = P(), q = sagaOf(key); if (p && q && q.i === 5 && stOf(p, q) === 2) (p.afkSagaWpnGiven = p.afkSagaWpnGiven || {})[QC(p)] = 1; } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('trialQComplete = window.trialQComplete'); } catch (e) {}
   }
   if (typeof W.loadGame === 'function') {
     var oLoadW = W.loadGame;
-    W.loadGame = function () { var r = oLoadW.apply(this, arguments); try { setTimeout(backfillWpn, 0); } catch (e) {} return r; };
+    W.loadGame = function () {var __pi=__P.e(9343);try{ var r = oLoadW.apply(this, arguments); try { setTimeout(backfillWpn, 0); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   if (P()) setTimeout(backfillWpn, 0);
 
   W.AFK_CLASS_SAGA = { saga: SAGA, order: ORDER, clsName: CLS_N, chapters: CH, figures: FIGURES, weapons: SAGA_WPN, backfillWpn: backfillWpn, keyOf: function (lv, cls) { return 'saga' + lv + '_' + cls; }, section: sectionHTML };
   console.log('[AFK-class-saga] 已啟用：八職業 55～80 級專屬劇情（共 ' + CH.length + ' 章）');
-})();
+}finally{__P.x(__pi)}})();

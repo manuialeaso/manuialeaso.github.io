@@ -1,4 +1,4 @@
-// ===== 嵌入式雙頁角色裝備面板 =====
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());// ===== 嵌入式雙頁角色裝備面板 =====
 // 🗑️ v3.5.87 整區刪除浮動視窗殘骸（用戶拍板）：本面板自 v3.5.x 起恆為嵌入模式（init 無條件加
 //    equipment-window-embedded、全專案無 remove/toggle），原「可拖曳浮動視窗」的拖曳三件套、關閉鈕、
 //    側欄清單（renderSidePanel/openEquipmentSidePanel/closeEquipmentSidePanel/plainItemName）、
@@ -9,7 +9,7 @@
 //    素材 assets/morphanim/ 仍供戰鬥區變身動畫（js/09 MORPH_ANIM_3DIR）使用，未動；
 //    日後若新底圖恢復立繪區，從 git 前版或 v3.5.86 的 js/19 找回 _startMorphPortrait 整組即可。
 // 本面板保留：雙頁裝備格(renderSlots·第 2 頁＝席琳遺骸欄) ＋ 負重%(renderStats)。
-(function () {
+(function () {var __pi=__P.e(2163);try{
     const PAGE_SLOTS = [
         [
             { k: 'helm',    x: 50.0, y: 15.81, w: 19.67, h: 8.82 },
@@ -62,25 +62,25 @@
         royal: '王族', knight: '騎士', mage: '法師', elf: '妖精',
         dark: '黑妖', illusion: '幻術', dragon: '龍騎', warrior: '戰士'
     };
-    function equipmentTemplateUrl() {
+    function equipmentTemplateUrl() {var __pi=__P.e(2151);try{
         const cls = typeof player !== 'undefined' && player ? EQUIPMENT_TEMPLATE_CLASS[player.cls] : '';
         if (!cls) return 'public/assets/login/EQ%20UI/' + encodeURIComponent('原圖.webp') + '?v=20260713';
         const avatar = String(player.avatar || '');
         const female = avatar.startsWith('女') || avatar === '公主';   // 👑 v3.6.01 王族性別直接看 avatar：舊制以 bloodPledge 推斷，血盟改版後創角不再自動入盟、陣營又隨盟主而非自己 → 公主未入盟/入王子盟會誤判為男
         return 'public/assets/login/EQ%20UI/' + encodeURIComponent((female ? '女' : '男') + cls + '.webp') + '?v=20260713';
-    }
-    function syncEquipmentBackground() {
+    }finally{__P.x(__pi)}}
+    function syncEquipmentBackground() {var __pi=__P.e(2152);try{
         const background = el('equipment-window-frame')?.querySelector('.equipment-window-bg');
         if (!background) return;
         const src = equipmentTemplateUrl();
         if (background.getAttribute('src') !== src) background.src = src;
-    }
+    }finally{__P.x(__pi)}}
 
     // 🗑️ v3.5.84 移除 18 欄數值（等級/經驗/HP/MP/AC/萬能藥/PK/六維/四屬性抗/ER）：
     //    那批座標是「上一版角色卡版型」留下的百分比，現行底圖（public/assets/login/EQ UI/<性別><職業>.png）
     //    已改成純裝備格版型、上面沒有任何欄位標籤。這些數值在「能力」分頁本來就有完整顯示；
     //    PVP 的真實指標是性向值 alignmentValue，單一顯示點在 js/10 的 PVP 面板，勿在此重複。
-    function renderStats() {
+    function renderStats() {var __pi=__P.e(2153);try{
         if (typeof player === 'undefined' || !player || !player.d) return;
         const d = player.d;
         const weight = el('equipment-window-weight');
@@ -91,13 +91,13 @@
             weight.dataset.loadTier = String(loadTier);
             weight.setAttribute('aria-label', `目前負重 ${weightPct}%`);
         }
-    }
+    }finally{__P.x(__pi)}}
 
-    function renderSlots() {
+    function renderSlots() {var __pi=__P.e(2157);try{
         if (typeof player === 'undefined' || !player || !player.eq) return;
         const host = el('equipment-window-slots');
         host.innerHTML = '';
-        PAGE_SLOTS[page].forEach(pos => { if (pos.gate && !(typeof window[pos.gate] === 'function' && window[pos.gate](player))) return;   /* 🔌 加掛版補丁:密奧聖紋 */ if (pos.reb && !(typeof window.__afkRebirthSlotOn === 'function' && window.__afkRebirthSlotOn(player))) return;   /* 🔌 加掛版補丁:轉生欄位 */
+        PAGE_SLOTS[page].forEach(pos => {var __pi=__P.e(2156);try{ if (pos.gate && !(typeof window[pos.gate] === 'function' && window[pos.gate](player))) return;   /* 🔌 加掛版補丁:密奧聖紋 */ if (pos.reb && !(typeof window.__afkRebirthSlotOn === 'function' && window.__afkRebirthSlotOn(player))) return;   /* 🔌 加掛版補丁:轉生欄位 */
             const actualKey = pos.alt && player.eq[pos.alt] ? pos.alt : pos.k;
             const item = player.eq[actualKey];
             const data = item && typeof DB !== 'undefined' && DB.items[item.id];
@@ -139,26 +139,26 @@
                 }
                 slot.classList.add('tip-host');
                 slot.setAttribute('data-tip-uid', item.uid); slot.setAttribute('data-tip-src', 'eq');   // 🖱️ hover 即時顯示已裝備物品完整資訊 tooltip
-                slot.onclick = function () {   // 嵌入模式：單擊開物品視窗（原浮動模式的側欄延遲單擊已隨側欄移除）
+                slot.onclick = function () {var __pi=__P.e(2154);try{   // 嵌入模式：單擊開物品視窗（原浮動模式的側欄延遲單擊已隨側欄移除）
                     if (typeof openModal !== 'function') return;
                     // 📥 上游 v3.9.28（lostshin 7cb08ef5a，Ping 11-12 移植）：手機上單擊會立刻蓋上物品頁、第二下點不到 → 延 230ms 再開，雙擊才卸得下來
                     //   只有「手指點的」才延遲（剛剛 0.6 秒內有 touchstart）；滑鼠、程式呼叫照舊立刻開
                     if (!(window._eqLastTouch && Date.now() - window._eqLastTouch < 600)) return openModal(item, true, actualKey);
                     clearTimeout(window._eqSlotClickTimer);
                     window._eqSlotClickTimer = setTimeout(() => openModal(item, true, actualKey), 230);
-                };
-                slot.ondblclick = function (event) {
+                }finally{__P.x(__pi)}};
+                slot.ondblclick = function (event) {var __pi=__P.e(2155);try{
                     clearTimeout(window._eqSlotClickTimer);
                     event.preventDefault();
                     event.stopPropagation();
                     unequipItem(actualKey);
-                };
+                }finally{__P.x(__pi)}};
             } else {
                 slot.title = pos.lbl ? (pos.lbl + '：尚未裝備') : '尚未裝備'; if (pos.lbl) { const _l = document.createElement('span'); _l.className = 'equipment-slot-lbl'; _l.textContent = pos.lbl; slot.appendChild(_l); }   /* 🔌 加掛版補丁:轉生欄位 */
             }
             if (pos.click && typeof window[pos.click] === 'function') { slot.onclick = function () { window[pos.click](player); }; slot.ondblclick = null; slot.classList.remove('tip-host'); slot.removeAttribute('data-tip-uid'); slot.removeAttribute('data-tip-src'); slot.title = pos.lbl || ''; }   /* 🔌 加掛版補丁:守護者格 */
             host.appendChild(slot);
-        });
+        }finally{__P.x(__pi)}});
         const pageOne = el('equipment-window-prev');
         const pageTwo = el('equipment-window-next');
         pageOne.disabled = false;
@@ -167,9 +167,9 @@
         pageTwo.classList.toggle('active', page === 1);
         pageOne.setAttribute('aria-pressed', page === 0 ? 'true' : 'false');
         pageTwo.setAttribute('aria-pressed', page === 1 ? 'true' : 'false');
-    }
+    }finally{__P.x(__pi)}}
 
-    function fitEquipmentWindowToViewport() {   // 嵌入模式唯一版型：貼齊 #tab-content-panel、寬度以 183×408 底圖比例夾擠
+    function fitEquipmentWindowToViewport() {var __pi=__P.e(2158);try{   // 嵌入模式唯一版型：貼齊 #tab-content-panel、寬度以 183×408 底圖比例夾擠
         const frame = el('equipment-window-frame');
         const win = el('equipment-window');
         if (!frame || !win || win.classList.contains('hidden') || win.closest('#giran-console')) return;
@@ -204,17 +204,17 @@
         frame.style.top = '0';
         frame.style.setProperty('width', frameWidth + 'px', 'important');
         frame.style.transform = 'translateX(-50%)';
-    }
+    }finally{__P.x(__pi)}}
 
-    window.refreshEquipmentWindow = function () {
+    window.refreshEquipmentWindow = function () {var __pi=__P.e(2159);try{
         const win = el('equipment-window');
         if (!win || win.classList.contains('hidden')) return;
         syncEquipmentBackground();
         renderStats();
         renderSlots();
-    };
+    }finally{__P.x(__pi)}};
 
-    window.setEquipmentPanelEmbedded = function (visible) {
+    window.setEquipmentPanelEmbedded = function (visible) {var __pi=__P.e(2160);try{
         const win = el('equipment-window');
         if (!win) return;
         const host = el('tab-content-panel');
@@ -238,23 +238,23 @@
         }
         refreshEquipmentWindow();
         requestAnimationFrame(fitEquipmentWindowToViewport);
-    };
+    }finally{__P.x(__pi)}};
 
     // 🗑️ 移除 window.openEquipmentWindow／window.toggleEquipmentWindow：
     //   v3.5.87 砍掉整組浮動視窗開關流程後兩者已零呼叫點（js/*.js、index.html/test.html 的 inline onclick、css/ 全域 Grep 皆無）。
     //   目前唯一活著的入口＝js/10-ui-tabs.js 直接呼叫 window.setEquipmentPanelEmbedded(布林)。
 
-    function init() {
+    function init() {var __pi=__P.e(2162);try{
         const frame = el('equipment-window-frame');
         if (!frame) return;
         const win = el('equipment-window');
         if (win) win.classList.add('equipment-window-embedded');
         const background = frame.querySelector('.equipment-window-bg');
         if (background) {
-            background.onerror = function () {
+            background.onerror = function () {var __pi=__P.e(2161);try{
                 this.onerror = null;
                 this.src = 'public/assets/login/EQ%20UI/' + encodeURIComponent('原圖.webp') + '?v=20260713';
-            };
+            }finally{__P.x(__pi)}};
             syncEquipmentBackground();
         }
         el('equipment-window-prev').setAttribute('aria-label', '裝備第 1 頁');
@@ -264,10 +264,10 @@
         window.addEventListener('resize', fitEquipmentWindowToViewport);
         const gameScroller = el('game-screen');
         if (gameScroller) gameScroller.addEventListener('scroll', fitEquipmentWindowToViewport, { passive: true });
-    }
+    }finally{__P.x(__pi)}}
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
-})();
+}finally{__P.x(__pi)}})();
 // 📥 手機裝備欄單擊延遲用：記下最後一次手指觸碰的時間
 try { document.addEventListener('touchstart', function () { window._eqLastTouch = Date.now(); }, { passive: true, capture: true }); } catch (e) {}

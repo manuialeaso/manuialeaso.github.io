@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-goddess3.js — 女神與四龍的新機制（玩家 2026-11-03：「先設計這樣 用看看 再來討論怎修改」）
  *   外掛開關 goddess3（預設開；經典模式不套用），底下四個子選項各自可關：
  *
@@ -34,7 +34,7 @@
  * 須排在 afk-finalboss、afk-rebirth2、afk-finaltiers、afk-corrupt、afk-debuff-rules、afk-illufix、afk-hidden 之後。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(12144);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) {
     T.register({ id: 'goddess3', name: '女神與四龍新機制（免疫、斬殺、幽影）', group: '遊戲玩法', seal: true,
@@ -62,129 +62,129 @@
     armor: { every: 40, sec: 10, val: 5000 }
   };
   var STAGE_N = { r1: '一轉女神', r2a: '二轉一階段', r2b: '二轉二階段', r2c: '二轉三階段', solo: '單人試煉' };
-  var S = function () { return (typeof state !== 'undefined' && state) ? state : {}; };
+  var S = function () {var __pi=__P.e(12072);try{ return (typeof state !== 'undefined' && state) ? state : {}; }finally{__P.x(__pi)}};
   var tk = function () { return S().ticks || 0; };
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var classic = function () { var p = P(); return !!(p && p.classicMode); };
-  var log = function (h) { try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} };
-  var tag = function (t, c) { return '<span class="font-bold" style="color:' + (c || '#e879f9') + ';">【' + t + '】</span>'; };
-  var nameOf = function (x) { return x === player ? '你' : '協力·' + (x._allyName || '傭兵'); };
+  var P = function () {var __pi=__P.e(12073);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var classic = function () {var __pi=__P.e(12074);try{ var p = P(); return !!(p && p.classicMode); }finally{__P.x(__pi)}};
+  var log = function (h) {var __pi=__P.e(12075);try{ try { if (!S().ff && typeof logCombat === 'function') logCombat(h, 'enemy'); } catch (e) {} }finally{__P.x(__pi)}};
+  var tag = function (t, c) {var __pi=__P.e(12076);try{ return '<span class="font-bold" style="color:' + (c || '#e879f9') + ';">【' + t + '】</span>'; }finally{__P.x(__pi)}};
+  var nameOf = function (x) {var __pi=__P.e(12077);try{ return x === player ? '你' : '協力·' + (x._allyName || '傭兵'); }finally{__P.x(__pi)}};
 
   // ── 現在是哪一場 ──
   // 一轉女神＝'first' 且還沒轉生（初次輪迴）；二轉一階段＝'second'（二轉決戰）與 'first' 已轉生（終焉第一階層）；
   // 二轉二／三階段＝終焉第二／三階層（'tier2'／'tier3'）；'solo'＝次元突破者單人試煉
-  var stage = function () {
+  var stage = function () {var __pi=__P.e(12078);try{
     try {
       if (!FB.on() || classic() || !S()._afkFinalSpawned) return null;
       var md = FB.mode();
       if (md === 'first') return S()._afkFinalNovice ? 'r1' : 'r2a';
       return { second: 'r2a', tier2: 'r2b', tier3: 'r2c', solo: 'solo' }[md] || null;
     } catch (e) { return null; }
-  };
-  var dragonDungeon = function () {
+  }finally{__P.x(__pi)}};
+  var dragonDungeon = function () {var __pi=__P.e(12079);try{
     try {
       if (classic()) return false;
       var s = S(); if (!s.antharas || typeof ANTHARAS_AREA_BOSS === 'undefined' || !ANTHARAS_AREA_BOSS[mapState.current]) return false;
       return !!(player && player.sherineDream && player.sherineMad);
     } catch (e) { return false; }
-  };
-  var bossOf = function () { return (mapState.mobs || []).filter(function (m) { return m && m._afkFinal && !m._dead && m.curHp > 0; })[0] || null; };
-  var members = function () { var out = [], p = P(); if (!p) return out; if (!p.dead) out.push(p); GiranPartyView.combatAllies(p).forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }); return out; };
-  var pctOf = function (x) { return x === player ? (player.hp || 0) / (player.mhp || 1) : (x.curHp || 0) / (x.mhp || 1); };
+  }finally{__P.x(__pi)}};
+  var bossOf = function () {var __pi=__P.e(12081);try{ return (mapState.mobs || []).filter(function (m) {var __pi=__P.e(12080);try{ return m && m._afkFinal && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}})[0] || null; }finally{__P.x(__pi)}};
+  var members = function () {var __pi=__P.e(12083);try{ var out = [], p = P(); if (!p) return out; if (!p.dead) out.push(p); GiranPartyView.combatAllies(p).forEach(function (x) {var __pi=__P.e(12082);try{ if (x && !x._downed && (x.curHp || 0) > 0) out.push(x); }finally{__P.x(__pi)}}); return out; }finally{__P.x(__pi)}};
+  var pctOf = function (x) {var __pi=__P.e(12084);try{ return x === player ? (player.hp || 0) / (player.mhp || 1) : (x.curHp || 0) / (x.mhp || 1); }finally{__P.x(__pi)}};
 
   // ── 量測用統計（不存檔）──
   var ST = { blocked: { phys: 0, magic: 0, shadow: 0 }, breaks: { phys: 0, magic: 0 }, breakAt: { phys: [], magic: [] }, exec: [], marked: 0, saved: 0,
     shadows: [], berserkAt: null, drainHits: 0, athenaSkip: 0, dragonsKilled: 0, armorCasts: 0, armorAbsorbed: 0 };
-  var resetStats = function () { var f = JSON.parse(JSON.stringify(ST)); Object.keys(ST).forEach(function (k) { ST[k] = f[k]; }); ST.blocked = { phys: 0, magic: 0, shadow: 0 }; ST.breaks = { phys: 0, magic: 0 }; ST.breakAt = { phys: [], magic: [] }; ST.exec = []; ST.shadows = []; ST.berserkAt = null; ST.drainHits = 0; ST.athenaSkip = 0; ST.dragonsKilled = 0; ST.armorCasts = 0; ST.armorAbsorbed = 0; ST.marked = 0; ST.saved = 0; };
-  var fightAge = function () { var m = bossOf(); return m && m._fbBorn != null ? Math.round((tk() - m._fbBorn) / 10) : Math.round(tk() / 10); };
+  var resetStats = function () {var __pi=__P.e(12085);try{ var f = JSON.parse(JSON.stringify(ST)); Object.keys(ST).forEach(function (k) { ST[k] = f[k]; }); ST.blocked = { phys: 0, magic: 0, shadow: 0 }; ST.breaks = { phys: 0, magic: 0 }; ST.breakAt = { phys: [], magic: [] }; ST.exec = []; ST.shadows = []; ST.berserkAt = null; ST.drainHits = 0; ST.athenaSkip = 0; ST.dragonsKilled = 0; ST.armorCasts = 0; ST.armorAbsorbed = 0; ST.marked = 0; ST.saved = 0; }finally{__P.x(__pi)}};
+  var fightAge = function () {var __pi=__P.e(12086);try{ var m = bossOf(); return m && m._fbBorn != null ? Math.round((tk() - m._fbBorn) / 10) : Math.round(tk() / 10); }finally{__P.x(__pi)}};
 
   // ── 一、免疫 ──
   var off = { map: null, phys: 0, magic: 0, was: { phys: true, magic: true } };   // 解除到第幾 tick
-  var syncOff = function () { var mp = (typeof mapState !== 'undefined' && mapState.current) || null; if (off.map !== mp) { off.map = mp; off.phys = 0; off.magic = 0; off.was = { phys: true, magic: true }; } };
-  var immCtx = function () {
+  var syncOff = function () {var __pi=__P.e(12087);try{ var mp = (typeof mapState !== 'undefined' && mapState.current) || null; if (off.map !== mp) { off.map = mp; off.phys = 0; off.magic = 0; off.was = { phys: true, magic: true }; } }finally{__P.x(__pi)}};
+  var immCtx = function () {var __pi=__P.e(12088);try{
     if (!on('g3immune')) return false;
     var st = stage(); if (st) return st !== 'solo' || !!CFG.soloImmune;
     return dragonDungeon();
-  };
-  var immTarget = function (m) {
+  }finally{__P.x(__pi)}};
+  var immTarget = function (m) {var __pi=__P.e(12089);try{
     if (!m || !immCtx()) return false;
     if (m._afkFinal) return !!stage();
     if (m._afkDragonStage) return dragonDungeon();
     if (m._g3Dragon) return !!CFG.shadow.dragonImmune;
     return false;
-  };
-  var immOn = function (kind) { syncOff(); return tk() >= (off[kind] || 0); };
+  }finally{__P.x(__pi)}};
+  var immOn = function (kind) {var __pi=__P.e(12090);try{ syncOff(); return tk() >= (off[kind] || 0); }finally{__P.x(__pi)}};
   var KIND = { melee: 'phys', ranged: 'phys', phys: 'phys', magic: 'magic' };
-  var breakImm = function (kind, who) {
+  var breakImm = function (kind, who) {var __pi=__P.e(12091);try{
     if (!immCtx()) return;
     syncOff();
     var was = immOn(kind);
     off[kind] = tk() + CFG.offSec * 10; off.was[kind] = false;
     ST.breaks[kind]++; if (ST.breakAt[kind].length < 200) ST.breakAt[kind].push(fightAge());
     if (was) log(tag(kind === 'phys' ? '汙濁之水' : '粉碎能量', kind === 'phys' ? '#7dd3fc' : '#e879f9') + who + '打破了' + (kind === 'phys' ? '物理' : '魔法') + '免疫（' + CFG.offSec + ' 秒）。');
-  };
-  var restoreLog = function () {
+  }finally{__P.x(__pi)}};
+  var restoreLog = function () {var __pi=__P.e(12093);try{
     if (!immCtx()) return;
-    ['phys', 'magic'].forEach(function (k) {
+    ['phys', 'magic'].forEach(function (k) {var __pi=__P.e(12092);try{
       var now = immOn(k);
       if (now && !off.was[k]) log(tag('免疫', '#a78bfa') + (k === 'phys' ? '物理' : '魔法') + '免疫恢復了。');
       off.was[k] = now;
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // 施放偵測：汙濁之水看冷卻有沒有開始（afk-debuff-rules 冷卻中會改放三重矢，那次不算）；粉碎能量看施放成功
   var FOUL = 'sk_elf_muddywater', CRUSH = 'sk_illu_crush';
-  var isFoul = function (s) { return s === FOUL || (s && typeof DB !== 'undefined' && DB.skills && s === DB.skills[FOUL]); };
-  var isCrush = function (s) { return s === CRUSH || (s && typeof DB !== 'undefined' && DB.skills && (s === DB.skills[CRUSH] || s.n === '粉碎能量')); };
-  var foulCast = function (who, before, r) { return r !== false && r != null && r !== 0 && (who._afkFoulCdUntil !== before || typeof W.__afkFoulCd !== 'function'); };
+  var isFoul = function (s) {var __pi=__P.e(12094);try{ return s === FOUL || (s && typeof DB !== 'undefined' && DB.skills && s === DB.skills[FOUL]); }finally{__P.x(__pi)}};
+  var isCrush = function (s) {var __pi=__P.e(12095);try{ return s === CRUSH || (s && typeof DB !== 'undefined' && DB.skills && (s === DB.skills[CRUSH] || s.n === '粉碎能量')); }finally{__P.x(__pi)}};
+  var foulCast = function (who, before, r) {var __pi=__P.e(12096);try{ return r !== false && r != null && r !== 0 && (who._afkFoulCdUntil !== before || typeof W.__afkFoulCd !== 'function'); }finally{__P.x(__pi)}};
   if (typeof W.castSkill === 'function') {
     var oCast = W.castSkill;
-    W.castSkill = function (skId) {
+    W.castSkill = function (skId) {var __pi=__P.e(12097);try{
       if (!(isFoul(skId) || isCrush(skId)) || !P()) return oCast.apply(this, arguments);
       var b = player._afkFoulCdUntil, r = oCast.apply(this, arguments);
       try { if (isFoul(skId) ? foulCast(player, b, r) : r) breakImm(isFoul(skId) ? 'phys' : 'magic', '你'); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.allyCastMagic === 'function') {
     var oAM = W.allyCastMagic;
-    W.allyCastMagic = function (ally, s) {
+    W.allyCastMagic = function (ally, s) {var __pi=__P.e(12098);try{
       if (!ally || !(isFoul(s) || isCrush(s))) return oAM.apply(this, arguments);
       var b = ally._afkFoulCdUntil, r = oAM.apply(this, arguments);
       try { if (isFoul(s) ? foulCast(ally, b, r) : (r !== false && r != null)) breakImm(isFoul(s) ? 'phys' : 'magic', nameOf(ally)); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 傭兵的汙濁之水走 allyCastNonDamage（純狀態技；目標身上已經有汙濁才不重放），不經 allyCastMagic
   if (typeof W.allyCastNonDamage === 'function') {
     var oND = W.allyCastNonDamage;
-    W.allyCastNonDamage = function (ally, sk) {
+    W.allyCastNonDamage = function (ally, sk) {var __pi=__P.e(12099);try{
       var r = oND.apply(this, arguments);
       try { if (r === true && ally && isFoul(sk)) breakImm('phys', nameOf(ally)); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   if (typeof W.allyCastCrush === 'function') {
     var oAC = W.allyCastCrush;
-    W.allyCastCrush = function (ally, s) {
+    W.allyCastCrush = function (ally, s) {var __pi=__P.e(12100);try{
       var r = oAC.apply(this, arguments);
       try { if (r && isCrush(s)) breakImm('magic', nameOf(ally)); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 傷害掛點：免疫、幽影無敵、龍之護甲（包在最外層；別人後來再包也只算一次）──
   var busy = 0;
-  var mark0 = function (w) { try { if (W.__afkZeroMark) W.__afkZeroMark(w); } catch (e) {} };
-  var immWhy = function (k) { return k === 'phys' ? '物理免疫，放汙濁之水解除' : '魔法免疫，放粉碎能量解除'; };
-  var shadowOn = function (m) { return !!(m && m._afkFinal && F.sh && F.sh.on && on('g3shadow') && (stage() === 'r2a' || stage() === 'r2c')); };
-  var armorOn = function (m) { return !!(m && m._afkDragonStage && (!!W.__afkG3Rift && on('goddess3')) && dragonDungeon() && tk() < (A.until || 0)); };
-  (W.LineageAbsoluteDamageGates=W.LineageAbsoluteDamageGates||[]).push(function(actor,target,amount,kind){
+  var mark0 = function (w) {var __pi=__P.e(12101);try{ try { if (W.__afkZeroMark) W.__afkZeroMark(w); } catch (e) {} }finally{__P.x(__pi)}};
+  var immWhy = function (k) {var __pi=__P.e(12102);try{ return k === 'phys' ? '物理免疫，放汙濁之水解除' : '魔法免疫，放粉碎能量解除'; }finally{__P.x(__pi)}};
+  var shadowOn = function (m) {var __pi=__P.e(12103);try{ return !!(m && m._afkFinal && F.sh && F.sh.on && on('g3shadow') && (stage() === 'r2a' || stage() === 'r2c')); }finally{__P.x(__pi)}};
+  var armorOn = function (m) {var __pi=__P.e(12104);try{ return !!(m && m._afkDragonStage && (!!W.__afkG3Rift && on('goddess3')) && dragonDungeon() && tk() < (A.until || 0)); }finally{__P.x(__pi)}};
+  (W.LineageAbsoluteDamageGates=W.LineageAbsoluteDamageGates||[]).push(function(actor,target,amount,kind){var __pi=__P.e(12105);try{
     var k=KIND[kind];if(shadowOn(target)){mark0('幽影中，席琳不受傷害');return 0;}if(k&&immTarget(target)&&immOn(k)&&!(W.LineageClassCombat&&W.LineageClassCombat.broken(target,k))){mark0(immWhy(k));return 0;}return amount;
-  });
-  var hookDamage = function () {
+  }finally{__P.x(__pi)}});
+  var hookDamage = function () {var __pi=__P.e(12107);try{
     var C = W.AFK_CARD_COMBAT; if (!C || typeof C.damage !== 'function' || C.damage.__g3) return;
     var o = C.damage;
-    var f = function (actor, target, amount, opt) {
+    var f = function (actor, target, amount, opt) {var __pi=__P.e(12106);try{
       if (busy) return o.apply(this, arguments);
       busy++;
       try {
@@ -197,22 +197,22 @@
         if (r > 0 && armorOn(target)) { var cut = Math.min(r, CFG.armor.val); ST.armorAbsorbed += cut; r -= cut; }
         return r;
       } finally { busy--; }
-    };
+    }finally{__P.x(__pi)}};
     f.__g3 = true; C.damage = f;
-  };
+  }finally{__P.x(__pi)}};
   hookDamage();
   try { W.addEventListener('load', hookDamage); } catch (e) {}
 
   // ── 二、斬殺 ──
   var F = { born: null, nextExec: 0, marks: null, sh: null };   // 每場重置
-  var newFight = function (m) { F.born = m ? m._fbBorn : null; F.nextExec = 0; F.marks = new Map(); F.sh = null; };
-  var execute = function (x, why) {
+  var newFight = function (m) {var __pi=__P.e(12108);try{ F.born = m ? m._fbBorn : null; F.nextExec = 0; F.marks = new Map(); F.sh = null; }finally{__P.x(__pi)}};
+  var execute = function (x, why) {var __pi=__P.e(12109);try{
     ST.exec.push([fightAge(), x === player ? 'leader' : (x.cls || 'ally'), why]);
     log(tag('斬殺', '#ef4444') + '死亡女神的鐮刃落下——' + nameOf(x) + '被斬殺了（' + why + '）。');
     if (x === player) { player.hp = 0; if (typeof killPlayer === 'function') killPlayer(); }
     else { x.curHp = 0; x._downed = true; x._reviveCd = 150; }
-  };
-  var execStep = function (st) {
+  }finally{__P.x(__pi)}};
+  var execStep = function (st) {var __pi=__P.e(12112);try{
     if (!on('g3execute')) return;
     var t = tk();
     if (st === 'r1') {
@@ -223,8 +223,8 @@
     }
     var th = CFG.exec2[st]; if (!th) return;
     var ms = members();
-    F.marks.forEach(function (v, x) { if (ms.indexOf(x) < 0) F.marks.delete(x); });
-    ms.forEach(function (x) {
+    F.marks.forEach(function (v, x) {var __pi=__P.e(12110);try{ if (ms.indexOf(x) < 0) F.marks.delete(x); }finally{__P.x(__pi)}});
+    ms.forEach(function (x) {var __pi=__P.e(12111);try{
       var p = pctOf(x), mk = F.marks.get(x);
       if (mk != null) {
         if (p >= th[1]) { F.marks.delete(x); ST.saved++; log(tag('斬殺', '#22c55e') + nameOf(x) + '及時被救回，躲過了鐮刃。'); }
@@ -236,76 +236,76 @@
         F.marks.set(x, t + CFG.execWin * 10); ST.marked++;
         log(tag('斬殺預告', '#f97316') + nameOf(x) + '的生命被壓到 1——' + CFG.execWin + ' 秒內補到 ' + Math.round(th[1] * 100) + '% 以上，否則斬殺。');
       }
-    });
-  };
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
 
   // ── 三、幽影與狂暴 ──
   var RES = ['resFire', 'resWater', 'resWind', 'resEarth', 'resNone'], HITS = ['meleeHit', 'rangedHit', 'magicHit'];
   var ATHENA = 'ttmi_5413';
-  var holdsAthena = function (x) {
+  var holdsAthena = function (x) {var __pi=__P.e(12113);try{
     if (x === player) { try { return !!(W.__afkHidden && W.__afkHidden.carryAthena && W.__afkHidden.carryAthena()); } catch (e) { return false; } }
     var eq = x && x.eq || {}; for (var k in eq) { var e = eq[k]; if (e && e.id === ATHENA) return true; }
     return (x && x.inv || []).some(function (i) { return i && i.id === ATHENA; });
-  };
-  var applyDeb = function (x) {
+  }finally{__P.x(__pi)}};
+  var applyDeb = function (x) {var __pi=__P.e(12116);try{
     if (x === player) { try { recomputeStats(); } catch (e) {} return; }
     var d = x.d; if (!d) return;
     var k = x._g3Stk || 0, ap = x._g3Ap; if (ap && ap.d !== d) ap = null;   // 面板重建過＝舊的扣減已經不在了
     var dk = k - (ap ? ap.k : 0); if (!dk) return;
     var sh = CFG.shadow;
-    RES.forEach(function (q) { d[q] = (Number(d[q]) || 0) - sh.res * dk; });
+    RES.forEach(function (q) {var __pi=__P.e(12114);try{ d[q] = (Number(d[q]) || 0) - sh.res * dk; }finally{__P.x(__pi)}});
     d.mr = (Number(d.mr) || 0) - sh.mr * dk; d.ac = (Number(d.ac) || 0) + sh.ac * dk;
-    HITS.forEach(function (q) { d[q] = (Number(d[q]) || 0) - sh.hit * dk; });
+    HITS.forEach(function (q) {var __pi=__P.e(12115);try{ d[q] = (Number(d[q]) || 0) - sh.hit * dk; }finally{__P.x(__pi)}});
     x._g3Ap = k ? { d: d, k: k } : null;
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
-    W.recomputeStats = function () {
+    W.recomputeStats = function () {var __pi=__P.e(12119);try{
       var r = oRe.apply(this, arguments);
       try {
         var k = player && player._g3Stk;
         if (k > 0 && player.d) {
           var d = player.d, sh = CFG.shadow;
-          RES.forEach(function (q) { d[q] = (Number(d[q]) || 0) - sh.res * k; });
+          RES.forEach(function (q) {var __pi=__P.e(12117);try{ d[q] = (Number(d[q]) || 0) - sh.res * k; }finally{__P.x(__pi)}});
           d.mr = (Number(d.mr) || 0) - sh.mr * k; d.ac = (Number(d.ac) || 0) + sh.ac * k;
-          HITS.forEach(function (q) { d[q] = (Number(d[q]) || 0) - sh.hit * k; });
+          HITS.forEach(function (q) {var __pi=__P.e(12118);try{ d[q] = (Number(d[q]) || 0) - sh.hit * k; }finally{__P.x(__pi)}});
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
-  var clearDeb = function () {
+  var clearDeb = function () {var __pi=__P.e(12121);try{
     var p = P(); if (!p) return;
-    [p].concat(GiranPartyView.combatAllies(p)).forEach(function (x) { if (!x || !x._g3Stk) return; x._g3Stk = 0; applyDeb(x); });
-  };
-  var drain = function (forced) {
+    [p].concat(GiranPartyView.combatAllies(p)).forEach(function (x) {var __pi=__P.e(12120);try{ if (!x || !x._g3Stk) return; x._g3Stk = 0; applyDeb(x); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
+  var drain = function (forced) {var __pi=__P.e(12123);try{
     var dead = false;
-    members().forEach(function (x) {
+    members().forEach(function (x) {var __pi=__P.e(12122);try{
       if (dead) return;
       if (!forced && holdsAthena(x)) { ST.athenaSkip++; return; }
       var dmg = Math.max(1, Math.floor((x.mhp || 1) * CFG.shadow.drain)); ST.drainHits++;
       x._g3Stk = (x._g3Stk || 0) + 1; applyDeb(x);
       if (x === player) { player.hp -= dmg; if (player.hp <= 0 && typeof killPlayer === 'function') { killPlayer(); dead = true; } }
       else { x.curHp -= dmg; if (x.curHp <= 0) { x.curHp = 0; x._downed = true; x._reviveCd = 150; } }
-    });
+    }finally{__P.x(__pi)}});
     return dead;
-  };
+  }finally{__P.x(__pi)}};
   var DRAGONS = [['被侵蝕的時空安塔瑞斯', 'earth'], ['破滅的時空法利昂', 'water'], ['深淵的時空巴拉卡斯', 'fire'], ['災厄的時空林德拜爾', 'wind']];
-  var dName = function (i) { return '時空四龍・' + DRAGONS[i][0].replace(/^.*的時空/, ''); };
+  var dName = function (i) {var __pi=__P.e(12124);try{ return '時空四龍・' + DRAGONS[i][0].replace(/^.*的時空/, ''); }finally{__P.x(__pi)}};
   // 外觀：借四龍最終型態的動畫（名字不同，才不會掉四龍的寶）
   try {
-    var get = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    var get = function (n) {var __pi=__P.e(12125);try{ try { return (0, eval)(n); } catch (e) { return null; } }finally{__P.x(__pi)}};
     var SETS = ['MOB_ANIM_NAMES', 'MOB_ANIM_BAKED_SHADOW', 'MOB_SHADOW_TINT', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_8DIR'].map(get);
     var OBJS = ['MOB_ANIM_SKILL_FX', 'MOB_YLIFT', 'MOB_ANIM_DEATH_FX', 'MOB_HURT_SFX', 'MOB_KILL_SFX', 'MOB_ATTACK_SFX'].map(get);
-    DRAGONS.forEach(function (d, i) {
+    DRAGONS.forEach(function (d, i) {var __pi=__P.e(12128);try{
       var src = d[0], dst = dName(i);
       if (typeof MOB_ANIM_ALIAS === 'undefined') return;
       MOB_ANIM_ALIAS[dst] = MOB_ANIM_ALIAS[src] || src;
-      SETS.forEach(function (s) { if (s && s.has && s.has(src)) s.add(dst); });
-      OBJS.forEach(function (o) { if (o && o[src] != null && o[dst] == null) o[dst] = o[src]; });
-    });
+      SETS.forEach(function (s) {var __pi=__P.e(12126);try{ if (s && s.has && s.has(src)) s.add(dst); }finally{__P.x(__pi)}});
+      OBJS.forEach(function (o) {var __pi=__P.e(12127);try{ if (o && o[src] != null && o[dst] == null) o[dst] = o[src]; }finally{__P.x(__pi)}});
+    }finally{__P.x(__pi)}});
   } catch (e) {}
-  var spawnDragon = function (sh) {
+  var spawnDragon = function (sh) {var __pi=__P.e(12129);try{
     var base = DB.mobs.afk_final_apostle; if (!base) return false;
     for (var i = 0; i < mapState.mobs.length; i++) {
       var x = mapState.mobs[i]; if (x && !x._dead && x.curHp > 0) continue;
@@ -321,9 +321,9 @@
       return true;
     }
     return false;
-  };
-  var dragonDead = function (m) { return !m || m._dead || !(m.curHp > 0) || mapState.mobs.indexOf(m) < 0; };
-  var shadowStep = function (m) {
+  }finally{__P.x(__pi)}};
+  var dragonDead = function (m) {var __pi=__P.e(12130);try{ return !m || m._dead || !(m.curHp > 0) || mapState.mobs.indexOf(m) < 0; }finally{__P.x(__pi)}};
+  var shadowStep = function (m) {var __pi=__P.e(12133);try{
     if (!on('g3shadow')) return;
     var sh = F.sh || (F.sh = { i: 0, on: false, n: 0, list: [], killed: 0, floor: 0, rage: false, enterAt: 0 });
     var t = tk(), age = t - (m._fbBorn || t), pct = m.curHp / (m.hp || 1), at = CFG.shadow.at;
@@ -335,11 +335,11 @@
     }
     if (sh.on) {
       m.curHp = Math.max(m.curHp, sh.floor);
-      sh.list.forEach(function (d) { if (!d._g3Counted && dragonDead(d)) { d._g3Counted = true; sh.killed++; ST.dragonsKilled++; } });
+      sh.list.forEach(function (d) {var __pi=__P.e(12131);try{ if (!d._g3Counted && dragonDead(d)) { d._g3Counted = true; sh.killed++; ST.dragonsKilled++; } }finally{__P.x(__pi)}});
       var alive = sh.list.filter(function (d) { return !dragonDead(d); }).length;
       while (sh.n < CFG.shadow.dragons && alive < CFG.shadow.field && spawnDragon(sh)) alive++;
       // 目標：席琳隱沒在影子裡 → 換到時空四龍
-      try { var cur = mapState.mobs[mapState.targetIdx]; if (!cur || cur === m || cur._dead) { var j = mapState.mobs.findIndex(function (d) { return d && d._g3Dragon && !dragonDead(d); }); if (j >= 0 && j !== mapState.targetIdx) mapState.targetIdx = j; } } catch (e) {}
+      try { var cur = mapState.mobs[mapState.targetIdx]; if (!cur || cur === m || cur._dead) { var j = mapState.mobs.findIndex(function (d) {var __pi=__P.e(12132);try{ return d && d._g3Dragon && !dragonDead(d); }finally{__P.x(__pi)}}); if (j >= 0 && j !== mapState.targetIdx) mapState.targetIdx = j; } } catch (e) {}
       if ((t - sh.enterAt) % 10 === 0 && t > sh.enterAt) {
         m.curHp = Math.min(m.hp, m.curHp + Math.floor(m.hp * CFG.shadow.regen)); sh.floor = m.curHp;
         if (drain(false)) return;
@@ -357,57 +357,57 @@
       log(tag('狂暴', '#ef4444') + '席琳不再躲藏——每秒吸走全隊 5% 生命並削弱能力，直到戰鬥結束。');
     }
     if (sh.rage && (t - sh.rageAt) % 10 === 0 && t > sh.rageAt) drain(true);
-  };
+  }finally{__P.x(__pi)}};
   // 第三階層：使徒倒下 → 全隊暈眩 3 秒（Ping 11-15：只有免疫擋得住；抵抗機率不擲骰，持續時間縮短照算）
   var APO_STUN = 30;
-  var apostleStun = function () {
+  var apostleStun = function () {var __pi=__P.e(12137);try{
     var B = W.AFK_RELIC_DEFENSE_BRIDGE, hit = 0, list = [];
     if (!player.dead) list.push(player);
-    GiranPartyView.combatAllies().forEach(function (x) { if (x && !x._downed && (x.curHp || 0) > 0) list.push(x); });
-    list.forEach(function (x) {
+    GiranPartyView.combatAllies().forEach(function (x) {var __pi=__P.e(12134);try{ if (x && !x._downed && (x.curHp || 0) > 0) list.push(x); }finally{__P.x(__pi)}});
+    list.forEach(function (x) {var __pi=__P.e(12136);try{
       var st = x.statuses || (x.statuses = {}), before = Number(st.stun) || 0, v;
       if (B && typeof B.setStatus === 'function') v = B.setStatus(x, 'stun', APO_STUN, null);
-      else { var dd = x.d || {}, imm = !!dd.immStun; try { (x.eq ? Object.keys(x.eq) : []).forEach(function (k) { var e = x.eq[k], d = e && DB.items[e.id]; if (d && d.immStun) imm = true; }); } catch (e) {} if (!imm) st.stun = Math.max(before, APO_STUN); v = st.stun; }
+      else { var dd = x.d || {}, imm = !!dd.immStun; try { (x.eq ? Object.keys(x.eq) : []).forEach(function (k) {var __pi=__P.e(12135);try{ var e = x.eq[k], d = e && DB.items[e.id]; if (d && d.immStun) imm = true; }finally{__P.x(__pi)}}); } catch (e) {} if (!imm) st.stun = Math.max(before, APO_STUN); v = st.stun; }
       if ((Number(st.stun) || 0) > before || (v > 0 && v !== before)) hit++;
-    });
+    }finally{__P.x(__pi)}});
     log(tag('冥界的震懾', '#f43f5e') + '使徒倒下的瞬間，冥界的震波掃過全隊——' + (hit ? hit + ' 人暈眩 3 秒。' : '全隊都擋住了。'));
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKM0 = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(12138);try{
       var ap = mapState.mobs && mapState.mobs[idx], was = !!(ap && ap._afkApostle && !ap._dead);
       var r = oKM0.apply(this, arguments);
       try { if (was && ap._dead && on('g3shadow') && stage() === 'r2c') apostleStun(); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
   }
   // 幽影中任何路徑打到 0 都不算倒下
   if (typeof W.killMob === 'function') {
     var oKM = W.killMob;
-    W.killMob = function (idx) {
+    W.killMob = function (idx) {var __pi=__P.e(12139);try{
       try { var m = mapState.mobs && mapState.mobs[idx]; if (shadowOn(m)) { m.curHp = Math.max(1, F.sh.floor); m._dead = false; return; } } catch (e) {}
       return oKM.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
   }
 
   // ── 四、龍之護甲 ──
   var A = { map: null, next: 0, until: 0 };
-  var armorStep = function () {
+  var armorStep = function () {var __pi=__P.e(12141);try{
     if (!(!!W.__afkG3Rift && on('goddess3'))) return;
     var t = tk();
     if (A.map !== mapState.current) { A.map = mapState.current; A.next = 0; A.until = 0; }
-    var d = (mapState.mobs || []).filter(function (m) { return m && m._afkDragonStage && !m._dead && m.curHp > 0; })[0];
+    var d = (mapState.mobs || []).filter(function (m) {var __pi=__P.e(12140);try{ return m && m._afkDragonStage && !m._dead && m.curHp > 0; }finally{__P.x(__pi)}})[0];
     if (!d) return;
     if (!A.next) A.next = t + CFG.armor.every * 10;   // 龍登場後第一次在 40 秒
     if (t >= A.next) {
       A.next = t + CFG.armor.every * 10; A.until = t + CFG.armor.sec * 10; ST.armorCasts++;
       log(tag('龍之護甲', '#fbbf24') + d.n + '的龍鱗硬化成護甲——' + CFG.armor.sec + ' 秒內每一下傷害 −' + CFG.armor.val + '。');
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 主迴圈 ──
   var wasCtx = false;
-  var step = function () {
+  var step = function () {var __pi=__P.e(12142);try{
     hookDamage();
     var st = stage(), dd = !st && dragonDungeon();
     if (!(st || dd)) { if (wasCtx) { clearDeb(); F.sh = null; wasCtx = false; } return; }
@@ -420,15 +420,15 @@
       if (m && (st === 'r2a' || st === 'r2c')) shadowStep(m);   // Ping 11-15：第三階層「席琳伴身」也有幽影與狂暴
     }
     if (dd) armorStep();
-  };
+  }finally{__P.x(__pi)}};
   var oTick = W.tick;
-  W.tick = function () {
+  W.tick = function () {var __pi=__P.e(12143);try{
     var t0 = tk(), r = oTick.apply(this, arguments);
     if (tk() !== t0) { try { step(); } catch (e) { console.warn('[AFK-goddess3] tick', e); } }
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
   W.__afkGoddess3 = { cfg: CFG, stage: stage, stageName: function () { return STAGE_N[stage()] || ''; }, dragonDungeon: dragonDungeon, immOn: immOn, immTarget: immTarget,
     breakImm: breakImm, stats: ST, resetStats: resetStats, fight: F, armor: A, holdsAthena: holdsAthena, step: step };
   console.log('[AFK-goddess3] 已啟用：女神與四龍新機制');
-})();
+}finally{__P.x(__pi)}})();

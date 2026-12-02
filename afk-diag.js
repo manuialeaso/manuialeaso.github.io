@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-diag.js — 快取/儲存診斷(首頁「⚙ 設定」選單)
  *
  * 用途:玩家回報「圖一直重載 / 只剩無痕能開」這類問題時,拿得到現場數字,不必再靠猜。
@@ -9,20 +9,20 @@
  * 快照可「📋 複製」成純文字回報。手機沒有 console,這是唯一拿得到這些數字的管道。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4478);try{
   if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('diag')) return;   // 🎚️ 外掛開關:關掉就透明放行原版行為
 
   // 這支自己的版本:從自己的 <script src="afk-diag.js?v=…"> 取。
   //   為什麼要:玩家回傳截圖時,得認得出「這是哪一版診斷產生的」——否則修好了也分不出他手上是新是舊
   //   (踩過:改完推上去,玩家看到一樣的錯,雙方都無從判斷是沒生效還是沒重載)。
   //   放標題是刻意的:內容整個失敗時,只有標題還會留在畫面上。
-  var DIAG_VER = (function () {
+  var DIAG_VER = (function () {var __pi=__P.e(4389);try{
     try {
       var s = document.querySelector('script[src*="afk-diag.js"]');
       var m = s && s.getAttribute('src').match(/[?&]v=([^&]+)/);
       return m ? m[1] : '?';
     } catch (e) { return '?'; }
-  })();
+  }finally{__P.x(__pi)}})();
 
   var IMG_CACHE = 'img-v3';           // ← 與 sw.js 同名(那邊是固定桶名,不隨版本換)
   var CODE_CACHE = 'code-v1';
@@ -38,8 +38,8 @@
   var CLICK_KEY = 'afk_diag_clicks', HB_KEY = 'afk_diag_hb', CLICKS = [], LAST_RUN = null;
   try { CLICKS = JSON.parse(localStorage.getItem(CLICK_KEY) || '[]') || []; if (!Array.isArray(CLICKS)) CLICKS = []; } catch (e) { CLICKS = []; }
   try { var hb0 = Number(localStorage.getItem(HB_KEY)) || 0; if (hb0 && CLICKS.length) { var lc = CLICKS[CLICKS.length - 1]; LAST_RUN = { hb: hb0, lastClick: lc.at || 0 }; } } catch (e) {}
-  var hhmmss = function (t) { try { return new Date(t).toLocaleTimeString('zh-TW', { hour12: false }); } catch (e) { return String(t); } };
-  function noteClick(e) {
+  var hhmmss = function (t) {var __pi=__P.e(4390);try{ try { return new Date(t).toLocaleTimeString('zh-TW', { hour12: false }); } catch (e) { return String(t); } }finally{__P.x(__pi)}};
+  function noteClick(e) {var __pi=__P.e(4391);try{
     try {
       var el = e.target && e.target.closest ? e.target.closest('button, a, [onclick], select, input[type=checkbox], summary') : null; if (!el) return;
       var txt = (el.id ? '#' + el.id + ' ' : '') + String(el.textContent || el.value || '').replace(/\s+/g, ' ').trim().slice(0, 24);
@@ -48,22 +48,22 @@
       CLICKS.push({ at: Date.now(), t: txt, m: map }); if (CLICKS.length > 30) CLICKS.splice(0, CLICKS.length - 30);
       localStorage.setItem(CLICK_KEY, JSON.stringify(CLICKS));
     } catch (x) {}
-  }
+  }finally{__P.x(__pi)}}
   try { document.addEventListener('click', noteClick, true); } catch (e) {}
-  setInterval(function () { try { localStorage.setItem(HB_KEY, String(Date.now())); } catch (e) {} }, 2000);
-  function clicksText() {
+  setInterval(function () {var __pi=__P.e(4392);try{ try { localStorage.setItem(HB_KEY, String(Date.now())); } catch (e) {} }finally{__P.x(__pi)}}, 2000);
+  function clicksText() {var __pi=__P.e(4394);try{
     var lines = [];
     if (LAST_RUN && LAST_RUN.lastClick && LAST_RUN.hb - LAST_RUN.lastClick < 15000) lines.push('⚠️ 上一次執行：最後一次點擊 ' + hhmmss(LAST_RUN.lastClick) + '，心跳停在 ' + hhmmss(LAST_RUN.hb) + '（點完 ' + Math.round((LAST_RUN.hb - LAST_RUN.lastClick) / 1000) + ' 秒內就沒有心跳了——可能是卡住或被關掉）');
     else if (LAST_RUN) lines.push('上一次執行的心跳停在 ' + hhmmss(LAST_RUN.hb));
-    CLICKS.slice(-15).forEach(function (c) { lines.push('· [' + hhmmss(c.at) + '] ' + c.t + (c.m ? '  @' + c.m : '')); });
+    CLICKS.slice(-15).forEach(function (c) {var __pi=__P.e(4393);try{ lines.push('· [' + hhmmss(c.at) + '] ' + c.t + (c.m ? '  @' + c.m : '')); }finally{__P.x(__pi)}});
     return lines.length ? '\n          ' + lines.join('\n          ') : '(沒有)';
-  }
+  }finally{__P.x(__pi)}}
   window.__afkDiagClicks = function () { return CLICKS.slice(); };
-  function pushErr(kind, msg, src) {
+  function pushErr(kind, msg, src) {var __pi=__P.e(4395);try{
     if (ERRS.length >= 12) ERRS.shift();
     ERRS.push({ t: new Date().toLocaleTimeString('zh-TW'), kind: kind, msg: String(msg || '').slice(0, 200), src: String(src || '').split('/').pop().slice(0, 40) });
-  }
-  window.addEventListener('error', function (e) {
+  }finally{__P.x(__pi)}}
+  window.addEventListener('error', function (e) {var __pi=__P.e(4396);try{
     // 資源(img/script/link/audio…)載入失敗時,錯誤物件「沒有 message」——只印 e.message 會得到一行空白的
     //   「錯誤:」,等於白抓(玩家實機回傳的就是這樣,看得到有事、卻不知道是誰)。這種要改抓元素與網址。
     var el = e.target;
@@ -73,61 +73,61 @@
       return pushErr(kind, url || '(沒有網址)', '');
     }
     pushErr('錯誤', e.message || '(沒有訊息)', e.filename);
-  }, true);
+  }finally{__P.x(__pi)}}, true);
 
   // 逐怪對帳的實際結果:SW 做完會回報。⚠️ 這也是唯一能認出「修正版 SW 有沒有在跑」的方法——
   //   CODE_VERSION 的雜湊不含 sw.js 自己,所以改了 sw.js 版本號不會變,「版本」那行看不出來。
   //   只有修正版會回報 skipped 欄位,舊版沒有。
   var ANIM_RECON = null;
   if (navigator.serviceWorker) {
-    navigator.serviceWorker.addEventListener('message', function (e) {
+    navigator.serviceWorker.addEventListener('message', function (e) {var __pi=__P.e(4397);try{
       var d = e.data || {};
       if (d.type === 'reconcile-anim-done') ANIM_RECON = d;
-    });
+    }finally{__P.x(__pi)}});
   }
-  window.addEventListener('unhandledrejection', function (e) { pushErr('未處理的拒絕', e.reason && (e.reason.message || e.reason), ''); });
+  window.addEventListener('unhandledrejection', function (e) {var __pi=__P.e(4398);try{ pushErr('未處理的拒絕', e.reason && (e.reason.message || e.reason), ''); }finally{__P.x(__pi)}});
 
-  function mb(n) { return (n / 1048576).toFixed(1) + ' MB'; }
-  function kb(n) { return n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : mb(n); }   // 存檔多在幾百 KB~數 MB,用 MB 顯示會變 0.0
+  function mb(n) {var __pi=__P.e(4399);try{ return (n / 1048576).toFixed(1) + ' MB'; }finally{__P.x(__pi)}}
+  function kb(n) {var __pi=__P.e(4400);try{ return n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : mb(n); }finally{__P.x(__pi)}}   // 存檔多在幾百 KB~數 MB,用 MB 顯示會變 0.0
 
   // 逐桶統計:總筆數、怪物動畫幀數、圖片數。
   //   ⚠️ cache.keys() 在「筆數過多」的桶上會直接拋 Operation too large(玩家實機遇到,圖桶塞太多幀)。
   //      這正是我們最想知道的狀態,所以不能讓它把整份診斷帶走——單桶失敗就記下失敗,其餘照常。
-  function bucketStats() {
+  function bucketStats() {var __pi=__P.e(4407);try{
     if (!window.caches) return Promise.resolve(null);
-    return caches.keys().then(function (names) {
-      return Promise.all(names.map(function (n) {
-        return caches.open(n).then(function (c) { return c.keys(); }).then(function (ks) {
+    return caches.keys().then(function (names) {var __pi=__P.e(4405);try{
+      return Promise.all(names.map(function (n) {var __pi=__P.e(4404);try{
+        return caches.open(n).then(function (c) { return c.keys(); }).then(function (ks) {var __pi=__P.e(4402);try{
           var anim = 0, img = 0;
-          ks.forEach(function (k) {
+          ks.forEach(function (k) {var __pi=__P.e(4401);try{
             if (/\/assets\/(anim|classanim)\//.test(k.url)) anim++;
             else if (/\/assets\/.*\.(png|jpg|jpeg|webp|gif)$/i.test(k.url)) img++;
-          });
+          }finally{__P.x(__pi)}});
           return { name: n, total: ks.length, anim: anim, img: img };
-        }).catch(function (e) { return { name: n, err: String(e.message || e) }; });
-      }));
-    }).catch(function (e) { return [{ name: '(列舉快取桶失敗)', err: String(e.message || e) }]; });
-  }
+        }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4403);try{ return { name: n, err: String(e.message || e) }; }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}}));
+    }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4406);try{ return [{ name: '(列舉快取桶失敗)', err: String(e.message || e) }]; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 對帳記錄:記了幾筆。0 筆 = SW 下次載入會把「所有怪」判定成沒對過而整包清掉重抓
-  function hashRecords() {
+  function hashRecords() {var __pi=__P.e(4412);try{
     if (!window.caches) return Promise.resolve({});
-    return caches.open(IMG_CACHE).then(function (c) {
+    return caches.open(IMG_CACHE).then(function (c) {var __pi=__P.e(4408);try{
       return Promise.all([c.match(ANIM_HASH_KEY), c.match(IMG_HASH_KEY)]);
-    }).then(function (rs) {
-      return Promise.all(rs.map(function (r) { return r ? r.json().catch(function () { return null; }) : null; }));
-    }).then(function (js) {
+    }finally{__P.x(__pi)}}).then(function (rs) {var __pi=__P.e(4410);try{
+      return Promise.all(rs.map(function (r) {var __pi=__P.e(4409);try{ return r ? r.json().catch(function () { return null; }) : null; }finally{__P.x(__pi)}}));
+    }finally{__P.x(__pi)}}).then(function (js) {var __pi=__P.e(4411);try{
       return {
         anim: js[0] ? Object.keys(js[0]).length : null,
         img: js[1] ? Object.keys(js[1]).length : null
       };
-    }).catch(function () { return { anim: null, img: null }; });
-  }
+    }finally{__P.x(__pi)}}).catch(function () { return { anim: null, img: null }; });
+  }finally{__P.x(__pi)}}
 
   // localStorage 有 ~5MB 的硬上限(與 Cache 配額是兩回事)。逼近上限時 saveGame 會寫不進去,
   //   所以這裡要看得到「用了幾 %」與「誰在吃空間」,不能只給一個總數。
   var LS_LIMIT = 5 * 1024 * 1024;
-  function localStorageStats() {
+  function localStorageStats() {var __pi=__P.e(4413);try{
     var total = 0, saves = 0, items = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
@@ -140,24 +140,24 @@
     } catch (e) { return null; }
     items.sort(function (a, b) { return b[1] - a[1]; });
     return { total: total, saves: saves, top: items.slice(0, 5) };
-  }
+  }finally{__P.x(__pi)}}
 
   // UA 原始字串太長沒人讀得下去,解析成人看得懂的;原始字串仍保留在最後一行(型號細節只有它有)
   // 開機耗時（index.html 開頭的小程式記錄，最近 3 次）：秒數都是從開網頁算起
-  function bootTimes() {
+  function bootTimes() {var __pi=__P.e(4417);try{
     var arr = []; try { arr = JSON.parse(localStorage.getItem('afk_diag_boot') || '[]') || []; } catch (e) {}
     if (!arr.length) return '(還沒有紀錄：重新整理一次再看)';
-    var sec = function (ms) { return ms == null ? '?' : (ms / 1000).toFixed(1) + ' 秒'; };
+    var sec = function (ms) {var __pi=__P.e(4414);try{ return ms == null ? '?' : (ms / 1000).toFixed(1) + ' 秒'; }finally{__P.x(__pi)}};
     var NM = { js: '程式', css: '樣式', img: '圖片', audio: '音效音樂', other: '其他' };
-    return '\n          ' + arr.map(function (r, i) {
+    return '\n          ' + arr.map(function (r, i) {var __pi=__P.e(4416);try{
       var m = r.mark || {}, ag = r.agg || {};
-      var parts = Object.keys(NM).filter(function (k) { return ag[k] && ag[k][0]; }).map(function (k) { var a = ag[k]; return NM[k] + ' ' + a[0] + ' 個（' + kb(a[1]) + '，快取 ' + a[2] + '，最後完成 ' + sec(a[3]) + '）'; });
+      var parts = Object.keys(NM).filter(function (k) { return ag[k] && ag[k][0]; }).map(function (k) {var __pi=__P.e(4415);try{ var a = ag[k]; return NM[k] + ' ' + a[0] + ' 個（' + kb(a[1]) + '，快取 ' + a[2] + '，最後完成 ' + sec(a[3]) + '）'; }finally{__P.x(__pi)}});
       return '第 ' + (i + 1) + ' 次（' + hhmmss(r.at) + '）：主選單 ' + sec(m.menu) + '｜頁面骨架 ' + sec(m.dom) + '｜全部載完 ' + sec(m.load) + '｜首頁回應 ' + sec(r.nav && r.nav.ttfb) + '｜程式最後一個下載完 ' + sec(r.lastJs) + '｜卡住 ' + ((r.long || {}).n || 0) + ' 次共 ' + sec((r.long || {}).ms) + '｜離線快取 ' + (r.sw ? '有' : '沒有') + (r.mem ? '｜記憶體 ' + r.mem + 'GB' : '') + (r.cpu ? '｜核心 ' + r.cpu : '')
         + '\n            ' + parts.join('；')
         + '\n            最慢：' + (r.slow || []).map(function (x) { return x[1] + ' ' + sec(x[0]); }).join('、');
-    }).join('\n          ');
-  }
-  function uaSummary() {
+    }finally{__P.x(__pi)}}).join('\n          ');
+  }finally{__P.x(__pi)}}
+  function uaSummary() {var __pi=__P.e(4418);try{
     var ua = navigator.userAgent, m;
     var browser = (m = ua.match(/(Edg|OPR|SamsungBrowser|Firefox|Chrome)\/([\d.]+)/)) ?
       ({ Edg: 'Edge', OPR: 'Opera', SamsungBrowser: 'Samsung 瀏覽器' }[m[1]] || m[1]) + ' ' + m[2].split('.')[0] :
@@ -167,25 +167,25 @@
       /Windows NT 10/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : '未知系統';
     var dev = (m = ua.match(/Android [\d.]+; ([^;)]+)/)) ? ' / ' + m[1].trim() : '';
     return browser + ' / ' + os + dev;
-  }
+  }finally{__P.x(__pi)}}
 
   // 卡頓類問題:背包/倉庫件數是已知的 O(n) 成本來源,先看這兩個數字比什麼都快。
   //   ⚠️ 一律「讀存檔」而不是讀全域 player——診斷入口在主選單,那裡根本沒載入角色(實測過,
   //      讀 player 只會得到「未載入」的廢資訊)。讀存檔則八格都看得到,且純唯讀。
   //   名稱/職業/等級重用遊戲自己的 slotSummary()(職業已翻中文、也處理得了舊明文存檔),
   //   只有它沒提供的「背包/傭兵件數」才自己讀。格數走 SAVE_SLOT_MAX,別自己寫死。
-  function slotMax() { return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : 16; }
+  function slotMax() {var __pi=__P.e(4419);try{ return (typeof SAVE_SLOT_MAX !== 'undefined') ? SAVE_SLOT_MAX : 16; }finally{__P.x(__pi)}}
   // 好幾個欄位都要讀同一份存檔,而解壓一格可能上百 KB × 16 格(手機上很有感)→ 解一次共用。
   //   collect() 開頭清空,重開診斷一定拿到當下的值。
   var _saveCache = {};
-  function savePlayer(s) {
+  function savePlayer(s) {var __pi=__P.e(4420);try{
     if (!(s in _saveCache)) {
       try { _saveCache[s] = JSON.parse(_saveUnwrap(_lzGet('lineage_idle_save_' + s)).payload).p; }   // 存檔結構 {v,p,ms,ticks},玩家在 p
       catch (e) { _saveCache[s] = null; }
     }
     return _saveCache[s];
-  }
-  function charSummary() {
+  }finally{__P.x(__pi)}}
+  function charSummary() {var __pi=__P.e(4421);try{
     var out = [];
     for (var s = 1; s <= slotMax(); s++) {
       try {
@@ -202,25 +202,25 @@
       } catch (e) { out.push('第' + s + '格: ⚠️ 讀取失敗(' + String(e.message).slice(0, 40) + ')'); }
     }
     return out.length ? '\n          ' + out.join('\n          ') : '(沒有任何存檔)';
-  }
+  }finally{__P.x(__pi)}}
 
   // 倉庫是「依模式共用桶」、不綁存檔位,故獨立列。
   //   後綴對照 js/12 的 modeSuffix():''=一般 / _classic=經典 / _tradonly=傳統 / _trad=經典+傳統
   var WH_BUCKETS = [['', '一般'], ['_classic', '經典'], ['_tradonly', '傳統'], ['_trad', '經典+傳統']];
-  function warehouseSummary() {
+  function warehouseSummary() {var __pi=__P.e(4423);try{
     var out = [];
-    WH_BUCKETS.forEach(function (b) {
+    WH_BUCKETS.forEach(function (b) {var __pi=__P.e(4422);try{
       try {
         var raw = _lzGet('lineage_idle_warehouse' + b[0]);
         if (!raw) return;
         out.push(b[1] + ': ' + (JSON.parse(raw).items || []).length + ' 件');
       } catch (e) { out.push(b[1] + ': 讀取失敗'); }
-    });
+    }finally{__P.x(__pi)}});
     return out.length ? out.join(' / ') : '(無)';
-  }
+  }finally{__P.x(__pi)}}
 
   // 離線收益類問題:先看關掉時停在哪張圖、隔多久,比對玩家說法
-  function offlineAnchors() {
+  function offlineAnchors() {var __pi=__P.e(4424);try{
     var out = [];
     for (var s = 1; s <= slotMax(); s++) {
       var ts = localStorage.getItem('afk_ts_' + s);
@@ -232,32 +232,32 @@
       out.push('第' + s + '格: ' + name + '(' + (mins >= 60 ? Math.floor(mins / 60) + ' 小時前' : mins + ' 分鐘前') + ')');
     }
     return out.length ? out.join('\n          ') : '(無)';
-  }
+  }finally{__P.x(__pi)}}
 
   // 「同樣掛一晚,有的跑 30 分鐘、有的 2 分鐘」這類回報的第一現場:結算實際花多久、其中多少是
   //   逐格完整模擬(慢)、多少被快轉掉(快),以及這次為什麼是這樣。資料來自外掛自己的
   //   afk_hist_<格>(純 JSON,不是玩家存檔),只讀不寫。
   //   ⚠ 每格印「全部保留的紀錄」而不是只印最新一筆:玩家不小心多登入一次,那筆想看的就被擠掉了
   //     (紀錄是 unshift + 只留最近 5 筆)。要回報問題的人通常不會注意到這件事。
-  function fmtDur(ms) {
+  function fmtDur(ms) {var __pi=__P.e(4425);try{
     var m = Math.floor(ms / 60000);
     if (m < 1) return Math.max(0, Math.round(ms / 1000)) + ' 秒';
     if (m < 60) return m + ' 分';
     return Math.floor(m / 60) + ' 時' + (m % 60 ? ' ' + (m % 60) + ' 分' : '');
-  }
+  }finally{__P.x(__pi)}}
   // 結算統計快取(存檔裡的 _offStats):命中就跳過取樣與 BOSS 首打 → 同一隻角色快慢差最多的一項
-  function offStatsNote(s) {
+  function offStatsNote(s) {var __pi=__P.e(4426);try{
     var p = savePlayer(s), c = p && p._offStats;
     if (!c || !c.savedAt) return '統計快取 無';
     return '統計快取 有(' + fmtDur(Math.max(0, Date.now() - c.savedAt)) + '前 · BOSS ' + Object.keys(c.boss || {}).length + ' 種)';
-  }
-  function clock(ms) {
+  }finally{__P.x(__pi)}}
+  function clock(ms) {var __pi=__P.e(4427);try{
     var d = new Date(ms);
     if (isNaN(d.getTime())) return '?';
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-  }
+  }finally{__P.x(__pi)}}
   // 一筆紀錄 → 2~3 行。欄位新舊都有,舊紀錄沒有的就不印(不要印出空白或 undefined 誤導判讀)。
-  function settleRec(r) {
+  function settleRec(r) {var __pi=__P.e(4429);try{
     var L = [];
     var head = clock(r.loginTs) + ' ' + (r.map || '?') + ' 掛' + fmtDur(r.realMs || 0);
     if (r.settleMs != null) head += ' → 結算 ' + (r.settleMs / 1000).toFixed(1) + ' 秒';
@@ -305,7 +305,7 @@
     //   (iOS 上每次存取都不便宜,而它跟角色狀態有關 → 兩隻角色差幾十倍時第一個要看的就是這行)。
     var p = r.perf;
     if (p) {
-      var pct = function (ms) { return Math.round(ms / Math.max(1, r.settleMs) * 100) + '%'; };
+      var pct = function (ms) {var __pi=__P.e(4428);try{ return Math.round(ms / Math.max(1, r.settleMs) * 100) + '%'; }finally{__P.x(__pi)}};
       var c = [];
       if (p.kill != null) c.push('擊殺 ' + (p.kill / 1000).toFixed(1) + 's(' + pct(p.kill) + ')');
       if (p.spawn != null) c.push('出怪 ' + (p.spawn / 1000).toFixed(1) + 's(' + pct(p.spawn) + ')');
@@ -315,14 +315,14 @@
       if (c.length) L.push('· 分段 ' + c.join(' · '));
     }
     return L;
-  }
+  }finally{__P.x(__pi)}}
   // 🏴 血盟戰況:離線結算會不會被 NPC 血盟「團戰」拖垮,取決於有沒有 NPC 血盟處於「宣戰中且仇恨>80」
   //   (那是 npcClanMaybeStartGroupBattle 的候選條件)。團戰一開打,場上就持續補滿敵盟的玩家型 NPC
   //   ＝完整職業對戰,實測會讓結算慢兩位數倍。
   //   ⚠ 一定要用讀的、不要問玩家「你有沒有宣戰過」——宣戰有兩條路(王族按宣戰、對求和回應「嗆聲」),
   //     而且血盟世界是**同模式所有角色共用**,可能是別隻角色很久以前做的,本人不會記得。
   //   讀法比照遊戲自己的路徑;讀不到就說讀不到,不要靜靜顯示 0 讓人誤判成「沒事」。
-  function clanWarState() {
+  function clanWarState() {var __pi=__P.e(4432);try{
     if (typeof _clanReadState !== 'function' || typeof clanModeKey !== 'function') return '(這版核心沒有血盟系統)';
     var st = null;
     try { st = _clanReadState(); } catch (e) {}
@@ -332,7 +332,7 @@
       var mine = (typeof clanGetModeInfo === 'function') ? clanGetModeInfo(player) : null;
       out.push('目前角色的血盟: ' + (mine && mine.name ? mine.name : '(未加入或未載入角色)'));
     } catch (e) { out.push('目前角色的血盟: (讀取失敗)'); }
-    ['normal', 'classic'].forEach(function (mode) {
+    ['normal', 'classic'].forEach(function (mode) {var __pi=__P.e(4431);try{
       var w = st.npcWorlds && st.npcWorlds[mode];
       if (!w || !Array.isArray(w.clans)) return;
       var war = w.clans.filter(function (c) { return c && c.war; });
@@ -341,11 +341,11 @@
       out.push((mode === 'normal' ? '一般' : '經典') + '世界: NPC 血盟 ' + w.clans.length
         + ' 個 / 宣戰中 ' + war.length + ' / 其中仇恨>80(會開團戰) ' + hot.length + ' / 敵對 ' + hostile.length
         + (hot.length ? '  ⚠️ 離線會被開團戰(除非關掉「掛機期間遭遇玩家對戰」)' : ''));
-      if (war.length) out.push('  宣戰中: ' + war.map(function (c) { return (c.name || '?') + '(仇恨' + Math.round(c.hatred || 0) + ')'; }).join('、'));
-    });
+      if (war.length) out.push('  宣戰中: ' + war.map(function (c) {var __pi=__P.e(4430);try{ return (c.name || '?') + '(仇恨' + Math.round(c.hatred || 0) + ')'; }finally{__P.x(__pi)}}).join('、'));
+    }finally{__P.x(__pi)}});
     return out.length ? '\n          ' + out.join('\n          ') : '(無資料)';
-  }
-  function offlineSettle() {
+  }finally{__P.x(__pi)}}
+  function offlineSettle() {var __pi=__P.e(4435);try{
     var out = [];
     for (var s = 1; s <= slotMax(); s++) {
       var arr = null;
@@ -354,20 +354,20 @@
       var sum = null;
       try { sum = (typeof slotSummary === 'function') ? slotSummary(s) : null; } catch (e) {}
       out.push('第' + s + '格' + (sum ? ' ' + sum.cls + ' Lv' + sum.lv : '') + '（' + arr.length + ' 筆）/ ' + offStatsNote(s));
-      arr.forEach(function (r) {
+      arr.forEach(function (r) {var __pi=__P.e(4434);try{
         if (!r) return;
-        settleRec(r).forEach(function (ln, i) { out.push((i === 0 ? '  ' : '    ') + ln); });
-      });
+        settleRec(r).forEach(function (ln, i) {var __pi=__P.e(4433);try{ out.push((i === 0 ? '  ' : '    ') + ln); }finally{__P.x(__pi)}});
+      }finally{__P.x(__pi)}});
     }
     return out.length ? '\n          ' + out.join('\n          ') : '(還沒有任何離線結算紀錄)';
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 存檔健康:玩家回報「創血盟失敗 / 寵物不給放生 / 進度不見」時的第一現場 ──────────
   //   共同根因是核心的 _roleSaveAllowed() 為 false → saveGame() 一律回 false(js/13:1301)。
   //   血盟建立與寵物放生都會檢查存檔結果並整筆回滾,所以症狀看起來是「功能壞掉」,
   //   實際上是「這個分頁的所有進度都沒在存」——嚴重度差很多,要一眼看得出來。
   var GUARD_KEY = (typeof ROLE_DELETED_GUARD_KEY !== 'undefined') ? ROLE_DELETED_GUARD_KEY : 'fb5_deleted_role_guards_v1';
-  function saveHealth() {
+  function saveHealth() {var __pi=__P.e(4436);try{
     if (typeof player === 'undefined' || !player || !player.cls) return '(未載入角色,無法判斷)';
     if (typeof _roleFingerprint !== 'function' || typeof _roleSaveAllowed !== 'function') return '(這版核心沒有存檔世代機制)';
     var fp = _roleFingerprint(player);
@@ -386,12 +386,12 @@
       '\n          原因: ' + why +
       '\n          影響: 創血盟會失敗、寵物不給放生、經驗金幣掉落全部不會存下來' +
       '\n          先做: 關掉這個分頁重開一個(若仍相同,把這份診斷回報)';
-  }
+  }finally{__P.x(__pi)}}
 
   // 匯入時「相同角色已存在」被誤擋:舊存檔沒有身分碼(enSeed)時,核心用「名字|職業」推導一組。
   //   沒取過名字的同職業角色會推導出一模一樣的碼 → 明明是不同角色卻被判成同一個。
   //   這裡把每格的碼列出來並標明是「隨機」還是「推導」,撞號時一眼看得出是不是誤判。
-  function identitySeeds() {
+  function identitySeeds() {var __pi=__P.e(4438);try{
     if (typeof _seedHash !== 'function') return '(這版核心沒有身分碼機制)';
     var rows = [], seen = {}, dup = {};
     for (var s = 1; s <= slotMax(); s++) {
@@ -405,10 +405,10 @@
       rows.push({ s: s, seed: seed, isDerived: isDerived, name: p.name || '(未命名)', cls: p.cls });
     }
     if (!rows.length) return '(沒有任何存檔)';
-    var out = rows.map(function (r) {
+    var out = rows.map(function (r) {var __pi=__P.e(4437);try{
       return '第' + r.s + '格: ' + r.seed + (r.isDerived ? ' (舊檔推導)' : ' (隨機)') +
         (dup[r.seed] ? '  ⚠️ 與其他格撞號' : '');
-    });
+    }finally{__P.x(__pi)}});
     var dupSeeds = Object.keys(dup);
     if (dupSeeds.length) {
       var allDerived = rows.filter(function (r) { return dup[r.seed]; }).every(function (r) { return r.isDerived; });
@@ -417,11 +417,11 @@
         : '→ 撞號的含「隨機」碼 = 很可能真的是同一個角色的複本');
     }
     return '\n          ' + out.join('\n          ');
-  }
+  }finally{__P.x(__pi)}}
 
   // 寵物「不給放生 / 不見了」:出戰歸屬記的是 char:<身分碼>(js/22:209)。
   //   若那組碼已經沒有任何角色持有(換過身分碼),牠會被判成「其他角色出戰中」→ 放生鈕根本不顯示。
-  function petOwnership() {
+  function petOwnership() {var __pi=__P.e(4440);try{
     if (typeof _petRosterRead !== 'function' || typeof _petBucketKey !== 'function') return '(這版核心沒有寵物名冊)';
     var roster = _petRosterRead(_petBucketKey());   // ⚠ 不可用 petRoster():它會設 _petRosterDirty(有副作用),診斷必須全程唯讀
     if (roster === null) return '⚠️ 寵物名冊讀取失敗(簽章不符)';
@@ -432,24 +432,24 @@
       if (p && p.enSeed) owners['char:' + p.enSeed] = s;
     }
     var orphan = [], locked = 0, out = 0;
-    roster.forEach(function (p) {
+    roster.forEach(function (p) {var __pi=__P.e(4439);try{
       if (p.locked) locked++;
       var k = p.outOwner ? String(p.outOwner) : '';
       if (!k) return;
       out++;
       if (!owners[k]) orphan.push((typeof petDisplayName === 'function' ? petDisplayName(p) : p.form) + ' → ' + k);
-    });
+    }finally{__P.x(__pi)}});
     var s1 = '共 ' + roster.length + ' 隻 / 出戰中 ' + out + ' / 鎖定 ' + locked + '(鎖定的不顯示放生鈕,這是正常的)';
     if (!orphan.length) return s1;
     return s1 + '\n          ❌ 下列寵物的主人碼沒有對應到任何角色 → 誰都不能操作/放生:' +
       '\n          ' + orphan.join('\n          ');
-  }
+  }finally{__P.x(__pi)}}
 
   // ── 當下的記憶體／畫面量測(自己算,不依賴 afk-blackbox) ──────────────
   //   黑盒子 2026-07-27 暫停載入後，這段若還掛在它身上，玩家手動交出來的診斷就剛好少了
   //   最關鍵的欄位。這裡是純唯讀的一次性計算：不寫 IndexedDB、沒有心跳、不上傳，
   //   只在玩家按下「快取診斷」那一刻跑一次。
-  function liveStats() {
+  function liveStats() {var __pi=__P.e(4443);try{
     var o = {};
     try {
       var m = performance.memory;
@@ -462,7 +462,7 @@
       o.img = n; o.imgmb = Math.round(px * 4 / 1048576);   // iOS 沒有 performance.memory,這是那邊唯一的記憶體量化指標
     } catch (e) {}
     try {
-      var el = function (id) { var e2 = document.getElementById(id); return e2 ? e2.childElementCount : -1; };
+      var el = function (id) {var __pi=__P.e(4441);try{ var e2 = document.getElementById(id); return e2 ? e2.childElementCount : -1; }finally{__P.x(__pi)}};
       o.vfx = el('vfx-layer'); o.mob = el('mob-list'); o.log = el('combat-log') + el('sys-log');
     } catch (e) {}
     try { if (typeof state !== 'undefined' && state) { o.tk = state.ticks; o.run = state.running ? 1 : 0; } } catch (e) {}
@@ -471,47 +471,47 @@
     // 白畫面的直接證據:主容器被壓成 0 或整個推出視窗
     try {
       var bad = [];
-      ['app-stage', 'game-screen'].forEach(function (id) {
+      ['app-stage', 'game-screen'].forEach(function (id) {var __pi=__P.e(4442);try{
         var e3 = document.getElementById(id);
         if (!e3 || e3.classList.contains('hidden')) return;
         if (e3.clientWidth < 50 || e3.clientHeight < 50) { bad.push(id + '=' + e3.clientWidth + 'x' + e3.clientHeight); return; }
         var r = e3.getBoundingClientRect();
         if (r.bottom < 20 || r.right < 20 || r.top > innerHeight - 20 || r.left > innerWidth - 20) bad.push(id + '離屏');
-      });
+      }finally{__P.x(__pi)}});
       o.view = bad.length ? bad.join(' ') : 'ok';
     } catch (e) { o.view = '?'; }
     return o;
-  }
+  }finally{__P.x(__pi)}}
 
-  function collect() {
+  function collect() {var __pi=__P.e(4462);try{
     var out = {};
     _saveCache = {};   // 每次重開診斷都重讀存檔,不吃上一次的舊值
     var _jobs = [];
     // 診斷的意義就是「出事時還讀得到」——任一欄位拋錯都不可以把整份帶走(實機踩過:
     //   cache.keys() 拋 Operation too large,整個診斷只印一行「診斷失敗」,其他全沒了)。
-    var jobs = { push: function (p) { _jobs.push(Promise.resolve(p).catch(function () {})); } };
+    var jobs = { push: function (p) {var __pi=__P.e(4444);try{ _jobs.push(Promise.resolve(p).catch(function () {})); }finally{__P.x(__pi)}} };
 
-    function put(k, fn) { try { out[k] = fn(); } catch (e) { out[k] = '⚠️ 讀取失敗: ' + String(e.message || e).slice(0, 80); } }
+    function put(k, fn) {var __pi=__P.e(4445);try{ try { out[k] = fn(); } catch (e) { out[k] = '⚠️ 讀取失敗: ' + String(e.message || e).slice(0, 80); } }finally{__P.x(__pi)}}
 
     put('診斷版本', function () { return DIAG_VER; });   // 複製成文字回報時也要認得出是哪一版產生的
-    put('時間', function () { return new Date().toLocaleString('zh-TW'); });
-    put('開啟方式', function () {
+    put('時間', function () {var __pi=__P.e(4446);try{ return new Date().toLocaleString('zh-TW'); }finally{__P.x(__pi)}});
+    put('開啟方式', function () {var __pi=__P.e(4447);try{
       return ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone)
         ? 'PWA(已安裝的 App)' : '瀏覽器分頁';
-    });
-    put('網址', function () { return location.origin + location.pathname; });
+    }finally{__P.x(__pi)}});
+    put('網址', function () {var __pi=__P.e(4448);try{ return location.origin + location.pathname; }finally{__P.x(__pi)}});
     put('瀏覽器', uaSummary);
-    put('螢幕', function () {
+    put('螢幕', function () {var __pi=__P.e(4449);try{
       return innerWidth + '×' + innerHeight + ' / 像素密度 ' + (devicePixelRatio || 1) +
         (document.body.classList.contains('m-mobile') ? ' / 手機版面' : ' / 桌機版面') +
         ' / 上方橫幅 ' + (getComputedStyle(document.documentElement).getPropertyValue('--orig-bar-h').trim() || '0');
-    });
-    if (navigator.connection) put('網路', function () {
+    }finally{__P.x(__pi)}});
+    if (navigator.connection) put('網路', function () {var __pi=__P.e(4450);try{
       return (navigator.connection.effectiveType || '?') +
         (navigator.connection.saveData ? ' / ⚠️ 省流量模式(圖可能抓不下來)' : '');
-    });
+    }finally{__P.x(__pi)}});
     // 這段擺最前面:玩家是為了「當掉/白畫面」來開這個視窗的,證據要第一眼就看到
-    put('目前狀態', function () {
+    put('目前狀態', function () {var __pi=__P.e(4451);try{
       var n = liveStats();
       var mem = (n.mu != null && n.ml) ? n.mu + '/' + n.ml + ' MB(' + Math.round(n.mu / n.ml * 100) + '%)'
         : '此瀏覽器不提供(iPhone 都是這樣→改看下面的圖片量)';
@@ -520,7 +520,7 @@
         ' / DOM ' + n.dom + ' 節點 / 特效 ' + n.vfx + ' / 怪卡 ' + n.mob + ' / 日誌 ' + n.log +
         '\n          畫面 ' + n.view + ' / 地圖 ' + (n.map || '?') + ' / tick ' + (n.tk != null ? n.tk : '?') +
         (n.run ? ' / 戰鬥中' : '') + ' / 背包 ' + (n.inv != null ? n.inv + ' 件' : '?');
-    });
+    }finally{__P.x(__pi)}});
     put('開機耗時', bootTimes);   // 11-12：手機開網頁到主選單很久 → 看卡在哪一段
     put('存檔健康', saveHealth);   // 擺在角色前面:它是「進度到底有沒有在存」,比其他欄位都急
     put('角色', charSummary);
@@ -538,48 +538,48 @@
       out.localStorage = kb(ls.total) + ' / 上限約 ' + mb(LS_LIMIT) + '(用了 ' + pct + '%)' +
         (ls.total > LS_LIMIT * 0.9 ? '  ⚠️ 快滿了,存檔可能寫不進去!' : '') +
         '\n          存檔 ' + ls.saves + ' 格。吃最多的:\n          ' +
-        ls.top.map(function (t) { return '· ' + t[0] + '  ' + kb(t[1]); }).join('\n          ');
+        ls.top.map(function (t) {var __pi=__P.e(4452);try{ return '· ' + t[0] + '  ' + kb(t[1]); }finally{__P.x(__pi)}}).join('\n          ');
     }
 
     // Service Worker 狀態:沒被控制 = 圖不會走快取,全部走網路
     if (navigator.serviceWorker) {
       out.SW控制中 = navigator.serviceWorker.controller ? '是' : '❌ 否(圖不會走快取!)';
-      jobs.push(navigator.serviceWorker.getRegistration().then(function (r) {
+      jobs.push(navigator.serviceWorker.getRegistration().then(function (r) {var __pi=__P.e(4453);try{
         if (!r) { out.SW註冊 = '❌ 無'; return; }
         out.SW註冊 = '有' + (r.waiting ? ' ⚠️ 有新版在等待接手' : '') + (r.installing ? ' ⏳ 安裝中' : '');
-      }).catch(function () { out.SW註冊 = '讀取失敗'; }));
+      }finally{__P.x(__pi)}}).catch(function () { out.SW註冊 = '讀取失敗'; }));
     } else out.SW控制中 = '瀏覽器不支援';
 
     // 這份 index.html 目前引用的 sw 版本(認得出「程式有沒有真的換版」)
     jobs.push(fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (v) { out.版本 = '加掛版 ' + v.app + ' / ' + v.code + ' / ' + v.build; })
+      .then(function (v) {var __pi=__P.e(4454);try{ out.版本 = '加掛版 ' + v.app + ' / ' + v.code + ' / ' + v.build; }finally{__P.x(__pi)}})
       .catch(function () { out.版本 = '讀不到 version.json'; }));
 
     // 配額:用量逼近配額時瀏覽器會開始丟東西
     if (navigator.storage && navigator.storage.estimate) {
-      jobs.push(navigator.storage.estimate().then(function (e) {
+      jobs.push(navigator.storage.estimate().then(function (e) {var __pi=__P.e(4455);try{
         var pct = e.quota ? (e.usage / e.quota * 100).toFixed(1) : '?';
         out.儲存用量 = mb(e.usage) + ' / 配額 ' + mb(e.quota) + '(用了 ' + pct + '%)';
-      }).catch(function () { out.儲存用量 = '讀取失敗'; }));
+      }finally{__P.x(__pi)}}).catch(function () { out.儲存用量 = '讀取失敗'; }));
     }
     if (navigator.storage && navigator.storage.persisted) {
-      jobs.push(navigator.storage.persisted().then(function (p) {
+      jobs.push(navigator.storage.persisted().then(function (p) {var __pi=__P.e(4456);try{
         out.持久化儲存 = p ? '是(不會被系統回收)' : '否(空間不足時可能被回收)';
-      }).catch(function () {}));
+      }finally{__P.x(__pi)}}).catch(function () {}));
     }
 
-    jobs.push(bucketStats().then(function (bs) {
+    jobs.push(bucketStats().then(function (bs) {var __pi=__P.e(4458);try{
       if (!bs) { out.快取桶 = '瀏覽器不支援 Cache'; return; }
       if (!bs.length) { out.快取桶 = '❌ 一個都沒有(完全沒快取)'; return; }
-      out.快取桶 = '\n          ' + bs.map(function (b) {
+      out.快取桶 = '\n          ' + bs.map(function (b) {var __pi=__P.e(4457);try{
         if (b.err) return b.name + ': ⚠️ 數不出來 —— ' + b.err +
           (/too large/i.test(b.err) ? '\n            ↑ 這桶大到瀏覽器列舉不動。sw.js 的逐怪對帳用的是同一個呼叫,代表它在這台機器上每次載入都會拋錯掛掉。' : '');
         var extra = [];
         if (b.anim) extra.push('怪物幀 ' + b.anim);
         if (b.img) extra.push('圖 ' + b.img);
         return b.name + ': ' + b.total + ' 筆' + (extra.length ? '(' + extra.join(' / ') + ')' : '');
-      }).join('\n          ');
-    }));
+      }finally{__P.x(__pi)}}).join('\n          ');
+    }finally{__P.x(__pi)}}));
 
     // 「怪物無記錄」有兩種完全不同的成因,講錯會嚇到人:
     //   (a) 真的沒對過 → 下次載入每隻怪都對不上 → 整包清掉重抓(要示警)
@@ -591,34 +591,34 @@
     out.對帳記錄 = '(計算中)';
     jobs.push(hashRecords().then(function (h) { HASH = h; }));
 
-    return Promise.all(_jobs).then(function () {
+    return Promise.all(_jobs).then(function () {var __pi=__P.e(4461);try{
       out.對帳記錄 = !HASH ? '❌ 讀取失敗' :
         ('怪物 ' + (HASH.anim !== null ? HASH.anim + ' 隻'
           : (ANIM_RECON && ANIM_RECON.skipped)
             ? '⏭️ 尚未建立(逐怪對帳被跳過,見下方;沒清任何圖、不會重抓)'
             : '❌ 無記錄(下次載入會整包重抓!)') +
          ' / 圖片 ' + (HASH.img === null ? '❌ 無記錄' : HASH.img + ' 張'));
-      put('逐怪對帳', function () {
+      put('逐怪對帳', function () {var __pi=__P.e(4459);try{
         if (!ANIM_RECON) return '(這次載入沒收到回報)';
         if (ANIM_RECON.skipped) return '⏭️ 跳過 —— ' + ANIM_RECON.skipped + '(✅ 修正版 SW 生效中:沒清任何圖)';
         return '清掉 ' + ANIM_RECON.evicted + ' 張';
-      });
+      }finally{__P.x(__pi)}});
       put('最近操作', clicksText);
       out.最近錯誤 = ERRS.length ?
-        '\n          ' + ERRS.map(function (e) { return '· [' + e.t + '] ' + e.kind + ': ' + e.msg + (e.src ? '  (' + e.src + ')' : ''); }).join('\n          ') :
+        '\n          ' + ERRS.map(function (e) {var __pi=__P.e(4460);try{ return '· [' + e.t + '] ' + e.kind + ': ' + e.msg + (e.src ? '  (' + e.src + ')' : ''); }finally{__P.x(__pi)}}).join('\n          ') :
         '(這次開啟後沒抓到;更早的或被 try/catch 吞掉的抓不到)';
       out.UA原始 = navigator.userAgent;
       return out;
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
-  function fmt(o) {
-    return Object.keys(o).map(function (k) {
+  function fmt(o) {var __pi=__P.e(4464);try{
+    return Object.keys(o).map(function (k) {var __pi=__P.e(4463);try{
       return k.padEnd ? (k + ':').padEnd(10, '　') + ' ' + o[k] : k + ': ' + o[k];
-    }).join('\n');
-  }
+    }finally{__P.x(__pi)}}).join('\n');
+  }finally{__P.x(__pi)}}
 
-  function openModal() {
+  function openModal() {var __pi=__P.e(4472);try{
     if (_layer) return;   // 已開著就別再壓一層歷史(舊 _layer 會被覆寫成孤兒、永遠關不掉)
     buildModal();
     var body = document.getElementById('m-diag-body');
@@ -626,22 +626,22 @@
     var modal = document.getElementById('m-diag-modal');
     modal.classList.add('open');
     if (window.AFK_UI && AFK_UI.openLayer) _layer = AFK_UI.openLayer(hideModal);
-    collect().then(function (o) {
+    collect().then(function (o) {var __pi=__P.e(4470);try{
       var txt = fmt(o);
       body.textContent = txt;
       var btn = document.getElementById('m-diag-copy');
-      btn.onclick = function () {
-        var done = function () { btn.textContent = '✅ 已複製'; setTimeout(function () { btn.textContent = '📋 複製全部'; }, 1500); };
+      btn.onclick = function () {var __pi=__P.e(4467);try{
+        var done = function () {var __pi=__P.e(4465);try{ btn.textContent = '✅ 已複製'; setTimeout(function () { btn.textContent = '📋 複製全部'; }, 1500); }finally{__P.x(__pi)}};
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
         else fallback();
-        function fallback() {   // 手機/非安全環境的備援:選取讓使用者自己複製
+        function fallback() {var __pi=__P.e(4466);try{   // 手機/非安全環境的備援:選取讓使用者自己複製
           var r = document.createRange(); r.selectNodeContents(body);
           var s = getSelection(); s.removeAllRanges(); s.addRange(r);
           btn.textContent = '請長按選取複製';
-        }
-      };
+        }finally{__P.x(__pi)}}
+      }finally{__P.x(__pi)}};
       var sbtn = document.getElementById('m-diag-save');
-      sbtn.onclick = function () {
+      sbtn.onclick = function () {var __pi=__P.e(4469);try{
         try {
           var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
           var name = 'afk-diag-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) +
@@ -651,21 +651,21 @@
           var a = document.createElement('a');
           a.href = url; a.download = name; a.style.display = 'none';
           document.body.appendChild(a); a.click();
-          setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 2000);
+          setTimeout(function () {var __pi=__P.e(4468);try{ try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }finally{__P.x(__pi)}}, 2000);
           sbtn.textContent = '✅ 已下載';
           setTimeout(function () { sbtn.textContent = '💾 下載檔案'; }, 1500);
         } catch (e) {
           sbtn.textContent = '下載失敗,請用複製';
         }
-      };
-    }).catch(function (e) { body.textContent = '診斷失敗:' + e.message; });
-  }
+      }finally{__P.x(__pi)}};
+    }finally{__P.x(__pi)}}).catch(function (e) {var __pi=__P.e(4471);try{ body.textContent = '診斷失敗:' + e.message; }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   var _layer = null;
-  function hideModal() { var m = document.getElementById('m-diag-modal'); if (m) m.classList.remove('open'); _layer = null; }
-  function closeModal() { if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }
+  function hideModal() {var __pi=__P.e(4473);try{ var m = document.getElementById('m-diag-modal'); if (m) m.classList.remove('open'); _layer = null; }finally{__P.x(__pi)}}
+  function closeModal() {var __pi=__P.e(4474);try{ if (_layer && window.AFK_UI) AFK_UI.closeLayer(_layer); else hideModal(); }finally{__P.x(__pi)}}
 
-  function buildModal() {
+  function buildModal() {var __pi=__P.e(4475);try{
     if (document.getElementById('m-diag-modal')) return;
     var m = document.createElement('div');
     m.id = 'm-diag-modal';
@@ -685,9 +685,9 @@
     document.body.appendChild(m);
     document.getElementById('m-diag-close').addEventListener('click', closeModal);
     m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
-  }
+  }finally{__P.x(__pi)}}
 
-  function injectCSS() {
+  function injectCSS() {var __pi=__P.e(4476);try{
     if (document.getElementById('m-diag-style')) return;
     var s = document.createElement('style');
     s.id = 'm-diag-style';
@@ -706,16 +706,16 @@
       '#m-diag-note{color:#6b7280;font-size:11px}' +
       '@media(max-width:420px){#m-diag-foot{flex-wrap:wrap}#m-diag-note{width:100%;order:3}}';
     document.head.appendChild(s);
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4477);try{
     if (!document.getElementById('main-menu')) { console.warn('[AFK-diag] 找不到 #main-menu,診斷停用。'); return; }
     injectCSS();
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '🩺 快取診斷', onClick: openModal });
     console.log('[AFK-diag] hooks OK');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

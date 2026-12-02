@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-timeroom.js — 時光屋（Ping 11-11 01:14／01:16）
  *
  *   席琳神殿地區的新地圖「時光屋」：
@@ -13,26 +13,26 @@
  *   經典模式沒有（席琳神殿地區本來就不開放經典模式）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(15629);try{
   var W = window, T = W.AFK_TOGGLES;
   if (T && T.register) T.register({ id: 'timeroom', name: '時光屋', group: '遊戲內容', desc: '席琳神殿地區的練功地圖：Lv75 以上的一般怪、經驗加成；只掉次元材料、夢域鏡材料與席琳結晶，其他不掉。' });
   if (T && !T.enabled('timeroom')) return;
   if (typeof DB === 'undefined' || !DB.maps || typeof MAP_CATEGORIES === 'undefined' || typeof MAP_REGIONS === 'undefined') return;
   var MAP = 'time_room', SRC = ['sunrise_east', 'sunrise_west', 'sunrise_north'];
   var ids = [];
-  SRC.forEach(function (m) { (DB.maps[m] || []).forEach(function (id) { var d = DB.mobs[id]; if (d && !d.boss && ids.indexOf(id) < 0) ids.push(id); }); });
+  SRC.forEach(function (m) {var __pi=__P.e(15608);try{ (DB.maps[m] || []).forEach(function (id) {var __pi=__P.e(15607);try{ var d = DB.mobs[id]; if (d && !d.boss && ids.indexOf(id) < 0) ids.push(id); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
   if (!ids.length) { console.warn('[AFK-timeroom] 找不到日出之國的怪物，略過'); return; }
   DB.maps[MAP] = ids;
   // Ping 11-15 22:44：改成全遊戲 Lv75 以上的一般怪（22:32 先改 Lv60）
   var MIN_LV = 75, CATS = ['wild', 'dungeon', 'rift', 'tower'];
-  var buildAll = function () {
+  var buildAll = function () {var __pi=__P.e(15613);try{
     try {
-      var ok = {}; CATS.forEach(function (c) { (MAP_CATEGORIES[c] || []).forEach(function (o) { if (o && o.v && o.v !== MAP && !o.requiresDimRift) ok[o.v] = 1; }); });
+      var ok = {}; CATS.forEach(function (c) {var __pi=__P.e(15610);try{ (MAP_CATEGORIES[c] || []).forEach(function (o) {var __pi=__P.e(15609);try{ if (o && o.v && o.v !== MAP && !o.requiresDimRift) ok[o.v] = 1; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
       var out = [];
-      Object.keys(ok).forEach(function (m) { (DB.maps[m] || []).forEach(function (id) { var d = DB.mobs[id]; if (d && !d.boss && (d.lv || 0) >= MIN_LV && (Number(d.exp) || 0) > 0 && out.indexOf(id) < 0) out.push(id); }); });
+      Object.keys(ok).forEach(function (m) {var __pi=__P.e(15612);try{ (DB.maps[m] || []).forEach(function (id) {var __pi=__P.e(15611);try{ var d = DB.mobs[id]; if (d && !d.boss && (d.lv || 0) >= MIN_LV && (Number(d.exp) || 0) > 0 && out.indexOf(id) < 0) out.push(id); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
       if (out.length) { ids = out; DB.maps[MAP] = out; if (W.__afkTimeRoom) W.__afkTimeRoom.mobs = out; }
     } catch (e) { console.warn('[AFK-timeroom] buildAll', e); }
-  };
+  }finally{__P.x(__pi)}};
   buildAll();
   W.addEventListener('load', buildAll);
   (MAP_CATEGORIES.wild = MAP_CATEGORIES.wild || []).push({ v: MAP, t: '時光屋', c: '#fde68a', classicHide: true });
@@ -40,25 +40,25 @@
   if (reg) reg.maps.push({ v: MAP, t: '時光屋' });
   try { if (typeof SPECIAL_AREA_BG !== 'undefined') SPECIAL_AREA_BG[MAP] = 'assets/area/1920x1080/time_room.jpg'; /* 11-12：GPT 畫的時光屋 */ } catch (e) {}
 
-  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var here = function () { return typeof mapState !== 'undefined' && mapState && mapState.current === MAP; };
-  var riftOK = function () { try { var p = P(), R = W.__afkDimRift; return !!(p && R && typeof R.canOpen === 'function' && !R.canOpen(p)); } catch (e) { return false; } };
+  var P = function () {var __pi=__P.e(15614);try{ return (typeof player !== 'undefined' && player && player.cls) ? player : null; }finally{__P.x(__pi)}};
+  var here = function () {var __pi=__P.e(15615);try{ return typeof mapState !== 'undefined' && mapState && mapState.current === MAP; }finally{__P.x(__pi)}};
+  var riftOK = function () {var __pi=__P.e(15616);try{ try { var p = P(), R = W.__afkDimRift; return !!(p && R && typeof R.canOpen === 'function' && !R.canOpen(p)); } catch (e) { return false; } }finally{__P.x(__pi)}};
   var mult = function () { return riftOK() ? 2.2 : 2; };
 
   // ── 經驗蘑菇 ──
   var SHROOM = { n: '經驗蘑菇', exp: 17000000, rate: 0.01, again: 0.01, base: 'growth_mushroom_1000' };
   var shroomNext = false;
-  var toShroom = function (m) {
+  var toShroom = function (m) {var __pi=__P.e(15617);try{
     var b = DB.mobs[SHROOM.base];
     m.n = SHROOM.n; m.exp = SHROOM.exp; m._afkShroom = true;
     if (b) { if (b.img) m.img = b.img; m.race = b.race || m.race; }
     try { var al = (0, eval)('MOB_ANIM_ALIAS'), nm = (0, eval)('MOB_ANIM_NAMES'); if (b && b.n && al && nm && !nm.has(SHROOM.n)) { al[SHROOM.n] = al[b.n] || b.n; if (nm.has(b.n) || al[b.n]) nm.add(SHROOM.n); } } catch (e) {}
     try { if (typeof logSys === 'function' && !(typeof state !== 'undefined' && state.ff)) logSys('<span class="text-amber-300 font-bold">🍄 時光屋裡冒出了一顆經驗蘑菇！</span>'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   // 經驗：生出來的怪直接乘（地區霸主、世界事件的怪不另外乘）
   if (typeof W.spawnMob === 'function') {
     var oSpawn = W.spawnMob;
-    W.spawnMob = function (idx) {
+    W.spawnMob = function (idx) {var __pi=__P.e(15618);try{
       var r = oSpawn.apply(this, arguments);
       try {
         var m = here() && mapState.mobs && mapState.mobs[idx];
@@ -70,7 +70,7 @@
         }
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
 
@@ -85,53 +85,53 @@
     afk_asc_stone_wpn: 1, afk_asc_stone_arm: 1, afk_asc_stone_acc: 1, afk_asc_shard: 1              //        昇華支配強化石、昇華支配碎片（白金卡全滿）
     ,dimensional_hunt_proof: 1                                                                       // 次元獵殺證明（12-02：11-30 改到時光屋掉，卻一直被這裡擋掉）
   };
-  var blocked = function () {
+  var blocked = function () {var __pi=__P.e(15619);try{
     if (!here()) return false;
     if (killing > 0) return true;
     try { return typeof W.__afkOfflineNow === 'function' && !!W.__afkOfflineNow(); } catch (e) { return false; }
-  };
+  }finally{__P.x(__pi)}};
   if (typeof W.killMob === 'function') {
     var oKill = W.killMob;
-    W.killMob = function (idx) { var m = here() && mapState.mobs ? mapState.mobs[idx] : null, was = m && !m._dead; killing++; try { return oKill.apply(this, arguments); } finally { killing--; if (killing <= 0 && typeof blockedNames !== 'undefined') blockedNames = []; try { if (was && m._dead && m._afkShroom && Math.random() < SHROOM.again) shroomNext = true; } catch (e) {} } };
+    W.killMob = function (idx) {var __pi=__P.e(15620);try{ var m = here() && mapState.mobs ? mapState.mobs[idx] : null, was = m && !m._dead; killing++; try { return oKill.apply(this, arguments); } finally { killing--; if (killing <= 0 && typeof blockedNames !== 'undefined') blockedNames = []; try { if (was && m._dead && m._afkShroom && Math.random() < SHROOM.again) shroomNext = true; } catch (e) {} } }finally{__P.x(__pi)}};
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
   }
   // 外層再包一次（load 時）：之後才載入的外掛（次元裂縫、夢域鏡…）在擊殺後補發的掉落也算在擊殺結算裡
-  W.addEventListener('load', function () {
+  W.addEventListener('load', function () {var __pi=__P.e(15622);try{
     if (typeof W.killMob !== 'function' || W.killMob.__afkTrOuter) return;
-    var o2 = W.killMob, w2 = function () { if (!here()) return o2.apply(this, arguments); killing++; try { return o2.apply(this, arguments); } finally { killing--; if (killing <= 0 && typeof blockedNames !== 'undefined') blockedNames = []; } };
+    var o2 = W.killMob, w2 = function () {var __pi=__P.e(15621);try{ if (!here()) return o2.apply(this, arguments); killing++; try { return o2.apply(this, arguments); } finally { killing--; if (killing <= 0 && typeof blockedNames !== 'undefined') blockedNames = []; } }finally{__P.x(__pi)}};
     w2.__afkTrOuter = true; W.killMob = w2;
     try { (0, eval)('killMob = window.killMob'); } catch (e) {}
-  });
+  }finally{__P.x(__pi)}});
   if (typeof W.gainItem === 'function') {
     var oGain = W.gainItem;
     // ⚠ 11-12 修：補跑／離線結算時「自動買藥水、卷軸」也走 gainItem(id, n, true, true)——以前一律擋掉，
     //   錢扣了卻拿不到東西（每一拍重買一次，4 分鐘扣掉 200 多億金幣），核心隨後讀不到那瓶藥水而丟例外、補跑中止。
     //   第 4 個參數 forceNormal=true 的是購買／補給，不算掉落 → 放行；擊殺結算中（killing>0）照擋。
-    var buying = function (a) { return a && a[3] === true && killing <= 0; };
+    var buying = function (a) {var __pi=__P.e(15623);try{ return a && a[3] === true && killing <= 0; }finally{__P.x(__pi)}};
     // 11-22 Ping：被擋下的掉落，核心還是會印「罕見掉落！你獲得了 ○○」→ 記下這次擊殺被擋的道具名，同一次擊殺裡提到它的系統訊息不印
     var blockedNames = [];
-    W.gainItem = function () { if (!KEEP[arguments[0]] && !buying(arguments) && blocked()) { try { var bn = DB.items[arguments[0]] && DB.items[arguments[0]].n; if (bn && blockedNames.indexOf(bn) < 0) blockedNames.push(bn); } catch (e) {} return undefined; } return oGain.apply(this, arguments); };
+    W.gainItem = function () {var __pi=__P.e(15624);try{ if (!KEEP[arguments[0]] && !buying(arguments) && blocked()) { try { var bn = DB.items[arguments[0]] && DB.items[arguments[0]].n; if (bn && blockedNames.indexOf(bn) < 0) blockedNames.push(bn); } catch (e) {} return undefined; } return oGain.apply(this, arguments); }finally{__P.x(__pi)}};
     try { (0, eval)('gainItem = window.gainItem'); } catch (e) {}
-    var hookLog = function () {
+    var hookLog = function () {var __pi=__P.e(15626);try{
       if (typeof W.logSys !== 'function' || W.logSys.__afkTrLog) return;
       var oLog = W.logSys;
-      var f = function (msg) {
+      var f = function (msg) {var __pi=__P.e(15625);try{
         if (blockedNames.length && !here()) blockedNames = [];
         if (blockedNames.length && killing > 0 && here()) { var t = String(msg || ''); for (var i = 0; i < blockedNames.length; i++) if (t.indexOf(blockedNames[i]) >= 0) return; }
         return oLog.apply(this, arguments);
-      };
+      }finally{__P.x(__pi)}};
       f.__afkTrLog = true; W.logSys = f; try { (0, eval)('logSys = window.logSys'); } catch (e) {}
-    };
+    }finally{__P.x(__pi)}};
     hookLog(); W.addEventListener('load', hookLog);
   }
   if (typeof W.pandoraAdjustSharedDiamonds === 'function') {
     var oDia = W.pandoraAdjustSharedDiamonds;
-    W.pandoraAdjustSharedDiamonds = function (n) { if (Number(n) > 0 && blocked()) return 0; return oDia.apply(this, arguments); };
+    W.pandoraAdjustSharedDiamonds = function (n) {var __pi=__P.e(15627);try{ if (Number(n) > 0 && blocked()) return 0; return oDia.apply(this, arguments); }finally{__P.x(__pi)}};
   }
 
   // 地區霸主、世界事件：出現率 ×2；地區霸主從各地區隨機挑
   W.__afkEventRateMult = function (mapId) { return mapId === MAP ? 2 : 1; };
-  W.__afkRbRegionOf = function (mapId, keys) { return mapId === MAP && keys && keys.length ? keys[Math.floor(Math.random() * keys.length)] : null; };
+  W.__afkRbRegionOf = function (mapId, keys) {var __pi=__P.e(15628);try{ return mapId === MAP && keys && keys.length ? keys[Math.floor(Math.random() * keys.length)] : null; }finally{__P.x(__pi)}};
 
   W.__afkTimeRoom = { MAP: MAP, KEEP: KEEP, mobs: ids, rebuild: buildAll, MIN_LV: MIN_LV, mult: mult, blocked: blocked, SHROOM: SHROOM, forceShroom: function () { shroomNext = true; } };
-})();
+}finally{__P.x(__pi)}})();

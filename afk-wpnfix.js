@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-wpnfix.js — 補上游漏掉的武器設定（說明有寫、資料沒實作的那種）
  *
  * 新武器的說明文字會列出特效（「切割；貫穿；弱點曝光…」），但真正讓特效生效的是
@@ -29,7 +29,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-wpnfix.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6524);try{
 
   // 分類表（js/10 WEAPON_TAGS）漏登記的
   var MISSING_TAGS = {
@@ -51,7 +51,7 @@
       desc: '幾把武器的說明有寫、原版卻沒生效的特效（切割、弱點曝光、鈍擊、出血精通、內建魔法沒吃到幻覺套裝…）補回來'
     });
   }
-  function on() { try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('wpnfix'); } catch (e) { return true; } }
+  function on() {var __pi=__P.e(6522);try{ try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('wpnfix'); } catch (e) { return true; } }finally{__P.x(__pi)}}
 
   // 核心補丁 12 在四個扣血點問這支：回 true 才讓那筆傷害走幻覺套裝的鉤子。
   // 每次觸發才問一次（奇古獸 1%+強化、巴風特杖 25%），成本可忽略；不快取才能即時反映開關。
@@ -60,12 +60,12 @@
   // ⚠ getWeaponTags 只有下面的分類補丁需要，缺了不能讓整支停掉——幻覺那條（上面的鉤子）跟它無關。
   if (typeof window.getWeaponTags === 'function') {
     var _orig = window.getWeaponTags;
-    window.getWeaponTags = function (id) {
+    window.getWeaponTags = function (id) {var __pi=__P.e(6523);try{
       var tags = _orig.apply(this, arguments);
       if (tags && tags.length) return tags;   // 上游有登記（含日後補上）→ 一律以上游為準
       var fix = on() ? MISSING_TAGS[id] : null;
       return fix || tags;                     // 回同一個陣列實例，與上游一致（呼叫端只讀不改）
-    };
+    }finally{__P.x(__pi)}};
   } else {
     console.warn('[AFK-wpnfix] 找不到 getWeaponTags，武器分類補丁停用（其餘照常）。');
   }
@@ -89,4 +89,4 @@
   } catch (e) {}
 
   console.log('[AFK-wpnfix] hooks OK — 補了 ' + Object.keys(MISSING_TAGS).length + ' 件武器的分類、' + patched + ' 個漏填欄位，幻覺套裝鉤子已就位。');
-})();
+}finally{__P.x(__pi)}})();

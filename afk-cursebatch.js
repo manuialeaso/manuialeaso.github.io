@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-cursebatch.js — 詛咒卷軸（紅武／紅防）一鍵弱化 ＋ 補回滿強化裝備的入口
  *
  * 解兩件事：
@@ -21,7 +21,7 @@
  * 掛接：在 index.html 的 </body> 前 <script src="afk-cursebatch.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(6641);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -29,27 +29,27 @@
       desc: '詛咒卷軸可一次降到指定強化值；已強化到上限的裝備也點得到'
     });
   }
-  function on() { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('cursebatch'); }
+  function on() {var __pi=__P.e(6627);try{ return !window.AFK_TOGGLES || AFK_TOGGLES.enabled('cursebatch'); }finally{__P.x(__pi)}}
 
   var MUTE = ['logSys', 'calcStats', 'renderTabs', 'saveGame', 'closeModal'];
   var MIN_EN = -1;   // 核心 executeCurseDeEnhance 的下限（沿用；此處只用於畫下拉選項）
 
-  function plain(html) { return String(html == null ? '' : html).replace(/<[^>]*>/g, '').trim(); }
-  function scrollIdOf(d) { return d.type === 'wpn' ? 'scroll_weapon_c' : (d.type === 'arm' ? 'scroll_armor_c' : ''); }
-  function scrollCnt(id) { var it = player.inv.find(function (i) { return i.id === id; }); return it ? (it.cnt || 0) : 0; }
-  function findItem(uid, isEq) {
+  function plain(html) {var __pi=__P.e(6628);try{ return String(html == null ? '' : html).replace(/<[^>]*>/g, '').trim(); }finally{__P.x(__pi)}}
+  function scrollIdOf(d) {var __pi=__P.e(6629);try{ return d.type === 'wpn' ? 'scroll_weapon_c' : (d.type === 'arm' ? 'scroll_armor_c' : ''); }finally{__P.x(__pi)}}
+  function scrollCnt(id) {var __pi=__P.e(6630);try{ var it = player.inv.find(function (i) { return i.id === id; }); return it ? (it.cnt || 0) : 0; }finally{__P.x(__pi)}}
+  function findItem(uid, isEq) {var __pi=__P.e(6631);try{
     return isEq ? Object.values(player.eq).find(function (e) { return e && e.uid === uid; })
                 : player.inv.find(function (i) { return i.uid === uid; });
-  }
+  }finally{__P.x(__pi)}}
   // 這件裝備可不可以用詛咒卷軸（箭矢／無法強化／遺物排除；已在 -1 就沒得降）
-  function eligible(item, d) {
+  function eligible(item, d) {var __pi=__P.e(6632);try{
     if (!d || !item) return false;
     if (d.type !== 'wpn' && d.type !== 'arm') return false;
     if (d.isArrow || d.noEnhance || isRelic(d)) return false;
     return (Number(item.en) || 0) > MIN_EN;
-  }
+  }finally{__P.x(__pi)}}
 
-  function panelHTML(item, d, goal) {
+  function panelHTML(item, d, goal) {var __pi=__P.e(6633);try{
     var en = Number(item.en) || 0;
     var sid = scrollIdOf(d), have = scrollCnt(sid), need = en - goal;
     var opts = '';
@@ -63,12 +63,12 @@
       + '<button class="col-span-2 w-full btn border-red-800 bg-red-950 hover:bg-red-900 py-3 text-base font-bold c-cursed shadow"'
       + (have > 0 ? ' onclick="AFK_CURSEBATCH.run()"' : ' disabled') + '>'
       + (have > 0 ? '一鍵降到 ' + stopAt + '（消耗 ' + Math.min(need, have) + ' 張）' : '沒有詛咒卷軸') + '</button>';
-  }
+  }finally{__P.x(__pi)}}
 
   var CUR = null;   // 目前面板鎖定的 {uid,isEq,goal}
 
   // 批次本體：反覆呼叫核心 executeCurseDeEnhance，副作用先靜音，跑完統一收尾
-  function doRun(startUid, isEq, goal) {
+  function doRun(startUid, isEq, goal) {var __pi=__P.e(6634);try{
     var item = findItem(startUid, isEq);
     if (!item) return;
     var d = DB.items[item.id], sid = scrollIdOf(d);
@@ -113,11 +113,11 @@
       var slot = isEq ? Object.keys(player.eq).find(function (k) { return player.eq[k] === itN; }) : undefined;
       openModal(itN, isEq, slot);
     } else if (typeof closeModal === 'function') closeModal();
-  }
+  }finally{__P.x(__pi)}}
 
   window.AFK_CURSEBATCH = {
     // 把物品視窗換成弱化面板（沿用原版「強化 → 選卷軸」那種換頁式）
-    open: function (uid, isEq, goal) {
+    open: function (uid, isEq, goal) {var __pi=__P.e(6635);try{
       if (!on()) return;
       var item = findItem(uid, isEq);
       if (!item) return;
@@ -134,9 +134,9 @@
         '使用「' + DB.items[scrollIdOf(d)].n + '」降低強化值：<b>100% 成功、不會爆裝</b>，最低到 ' + MIN_EN + '。<br>目標強化值：';
       document.getElementById('modal-actions').innerHTML = panelHTML(item, d, goal)
         + '<button class="col-span-2 w-full btn py-3 bg-slate-700 text-lg font-bold mt-2" onclick="returnToItemModal(\'' + uid + '\', ' + isEq + ')">返回</button>';
-    },
-    reopen: function (goal) { if (CUR) window.AFK_CURSEBATCH.open(CUR.uid, CUR.isEq, goal); },
-    run: function () {
+    }finally{__P.x(__pi)}},
+    reopen: function (goal) {var __pi=__P.e(6636);try{ if (CUR) window.AFK_CURSEBATCH.open(CUR.uid, CUR.isEq, goal); }finally{__P.x(__pi)}},
+    run: function () {var __pi=__P.e(6637);try{
       if (!on() || !CUR) return;
       var item = findItem(CUR.uid, CUR.isEq);
       if (!item) return;
@@ -151,18 +151,18 @@
       var go = function () { doRun(CUR.uid, CUR.isEq, goal); };
       if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '一鍵弱化', message: msg, okText: '開始', danger: true, onOk: go });
       else if (confirm(msg)) go();
-    }
+    }finally{__P.x(__pi)}}
   };
 
-  function init() {
+  function init() {var __pi=__P.e(6640);try{
     var missing = ['openModal', 'executeCurseDeEnhance', 'returnToItemModal', 'getItemFullName', 'isRelic', 'logSys', 'saveGame', 'calcStats', 'renderTabs', 'closeModal']
-      .filter(function (n) { return typeof window[n] !== 'function'; });
+      .filter(function (n) {var __pi=__P.e(6638);try{ return typeof window[n] !== 'function'; }finally{__P.x(__pi)}});
     if (missing.length) {
       console.warn('[AFK-cursebatch] 缺少核心函式（' + missing.join(',') + '），一鍵弱化停用。');
       return;
     }
     var orig = window.openModal;
-    window.openModal = function (item, isEq, slot) {
+    window.openModal = function (item, isEq, slot) {var __pi=__P.e(6639);try{
       var r = orig.apply(this, arguments);
       try {
         if (!on() || !item) return r;
@@ -177,10 +177,10 @@
           + ' onclick="AFK_CURSEBATCH.open(\'' + item.uid + '\', ' + !!isEq + ')">🔻 弱化（詛咒卷軸 ×' + have + '）</button>');
       } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     console.log('[AFK-cursebatch] hooks OK — 詛咒卷軸一鍵弱化就緒。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

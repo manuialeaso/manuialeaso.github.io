@@ -1,4 +1,4 @@
-/**
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/**
  * afk-powersave.js — 省電模式（補回我方原本核心的省電選項＋光暈濾鏡開關）
  *
  * 上游首頁原生已有「✨戰鬥特效」「🔢傷害數字」兩顆開關（__vfxOff / __vfxNumOff）。本檔再加兩個：
@@ -13,90 +13,90 @@
  * 入口：首頁「⚙ 其他功能 → 🔋 省電模式」面板勾選。關掉本外掛(開關) → 完全回原版。
  */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(4531);try{
     if (window.AFK_TOGGLES && !AFK_TOGGLES.enabled('powersave')) return;   // 🎚️ 外掛開關
 
     // on() 掛在 sprite ticker 與怪物卡渲染的熱路徑上（每秒數十次），不能每次同步讀 localStorage。
     // 唯一寫入者是本檔 set()（面板勾選），快取不會過期。
     var _ps = {};
-    function on(k) {
+    function on(k) {var __pi=__P.e(4479);try{
         if (k in _ps) return _ps[k];
         try { return (_ps[k] = localStorage.getItem('afk_ps_' + k) === '1'); } catch (e) { return false; }
-    }
-    function set(k, v) { if (k !== 'noanim' && k !== 'nofx' && k !== 'norage') return; try { localStorage.setItem('afk_ps_' + k, v ? '1' : '0'); } catch (e) {} _ps[k] = !!v; applyVisualState(); }
+    }finally{__P.x(__pi)}}
+    function set(k, v) {var __pi=__P.e(4480);try{ if (k !== 'noanim' && k !== 'nofx' && k !== 'norage') return; try { localStorage.setItem('afk_ps_' + k, v ? '1' : '0'); } catch (e) {} _ps[k] = !!v; applyVisualState(); }finally{__P.x(__pi)}}
 
     // Static mode still creates/removes sprites when a form, companion or life
     // state changes. A blanket no-op made characters invisible on a fresh load.
     var staticKeys = Object.create(null);
-    function actorState(actor, group) {
+    function actorState(actor, group) {var __pi=__P.e(4481);try{
         if (!actor || !actor.cls || typeof _actorBattleForm !== 'function') return null;
         var form = _actorBattleForm(actor, group), cache = form && typeof _morphBattleCache !== 'undefined' && _morphBattleCache[form.key];
         return { actor: actor, form: form, cache: cache, down: !!(actor.dead || actor._downed || (actor.curHp == null ? actor.hp : actor.curHp) <= 0) };
-    }
-    function cacheKey(a) { return a === 'probing' ? 'probing' : a ? ((a.idle && a.idle.length) || 0) + ':' + ((a.death && a.death.length) || 0) : 'empty'; }
-    function petStates() {
+    }finally{__P.x(__pi)}}
+    function cacheKey(a) {var __pi=__P.e(4482);try{ return a === 'probing' ? 'probing' : a ? ((a.idle && a.idle.length) || 0) + ':' + ((a.death && a.death.length) || 0) : 'empty'; }finally{__P.x(__pi)}}
+    function petStates() {var __pi=__P.e(4483);try{
         var out = typeof player !== 'undefined' && player && player.cls && typeof petsOutList === 'function' ? petsOutList() : [];
         if (typeof summonRenderList === 'function') out = out.concat(summonRenderList());
         if (typeof guardRenderList === 'function') out = out.concat(guardRenderList());
         return out;
-    }
-    function snapshotKey(fn) {
+    }finally{__P.x(__pi)}}
+    function snapshotKey(fn) {var __pi=__P.e(4486);try{
         var bv = document.getElementById('battle-view'), base = (bv && !bv.classList.contains('hidden') && bv.classList.contains('area-fit') ? 'visible' : 'hidden') + '|' + (typeof mapState !== 'undefined' ? mapState.current : '');
         if (fn === '_playerMorphApply') {
             var a = actorState(typeof player !== 'undefined' ? player : null, false), el = typeof _pmState !== 'undefined' && _pmState.el;
             return base + '|' + (a && a.form ? a.form.key + ':' + cacheKey(a.cache) + ':' + a.down : 'none') + ':' + !!(el && el.isConnected);
         }
-        if (fn === '_allySpritesApply') return base + '|' + GiranPartyView.visibleAllies().map(function (actor, i) {
+        if (fn === '_allySpritesApply') return base + '|' + GiranPartyView.visibleAllies().map(function (actor, i) {var __pi=__P.e(4484);try{
             var a = actorState(actor, i > 0), st = typeof _allySpriteStates !== 'undefined' && _allySpriteStates[String(actor._slot)];
             return actor._slot + ':' + (a && a.form ? a.form.key + ':' + cacheKey(a.cache) + ':' + a.down : 'none') + ':' + !!(st && st.el && st.el.isConnected);
-        }).join('|');
-        if (fn === '_petAnimApply') return base + '|' + petStates().map(function (p) {
+        }finally{__P.x(__pi)}}).join('|');
+        if (fn === '_petAnimApply') return base + '|' + petStates().map(function (p) {var __pi=__P.e(4485);try{
             var key = (p.formGfx || p.form) + '#' + (p._dir == null ? 6 : p._dir), a = typeof _pet8Cache !== 'undefined' && _pet8Cache[key];
             return p.uid + ':' + key + ':' + cacheKey(a) + ':' + !!p._downed;
-        }).join('|');
+        }finally{__P.x(__pi)}}).join('|');
         return null;
-    }
-    function fixedImage(img, seq, last) {
+    }finally{__P.x(__pi)}}
+    function fixedImage(img, seq, last) {var __pi=__P.e(4487);try{
         if (!img) return;
         var f = seq && seq.length ? seq[last ? seq.length - 1 : 0] : null;
         if (!f) { img.style.visibility = 'hidden'; return; }
         img.style.visibility = ''; if (img.src !== f.src) img.src = f.src;
-    }
-    function freezeActor(a, st) {
+    }finally{__P.x(__pi)}}
+    function freezeActor(a, st) {var __pi=__P.e(4488);try{
         if (!a || !st || !st.imgs || !a.cache || a.cache === 'probing') return;
         var act = a.down && a.cache.death ? 'death' : 'idle', cache = a.cache;
         fixedImage(st.imgs.bd, cache[act], a.down); fixedImage(st.imgs.sh, cache.shadow && cache.shadow[act], a.down); fixedImage(st.imgs.wp, cache.weapon && cache.weapon[act], a.down);
-    }
-    function freezeSnapshot(fn) {
+    }finally{__P.x(__pi)}}
+    function freezeSnapshot(fn) {var __pi=__P.e(4492);try{
         if (fn === '_playerMorphApply' && typeof _pmState !== 'undefined') freezeActor(actorState(player, false), _pmState);
-        if (fn === '_allySpritesApply' && typeof _allySpriteStates !== 'undefined') GiranPartyView.visibleAllies().forEach(function (a, i) { freezeActor(actorState(a, i > 0), _allySpriteStates[String(a._slot)]); });
+        if (fn === '_allySpritesApply' && typeof _allySpriteStates !== 'undefined') GiranPartyView.visibleAllies().forEach(function (a, i) {var __pi=__P.e(4489);try{ freezeActor(actorState(a, i > 0), _allySpriteStates[String(a._slot)]); }finally{__P.x(__pi)}});
         if (fn === '_petAnimApply' && typeof _petLayerEl === 'function' && typeof _pet8Cache !== 'undefined') {
             var layer = _petLayerEl(); if (!layer) return;
             var els = Array.from(layer.querySelectorAll('[data-pet]'));
-            petStates().forEach(function (p) {
-                var key = (p.formGfx || p.form) + '#' + (p._dirLoaded == null ? 6 : p._dirLoaded), a = _pet8Cache[key], el = els.find(function (e) { return e.getAttribute('data-pet') === String(p.uid); });
+            petStates().forEach(function (p) {var __pi=__P.e(4491);try{
+                var key = (p.formGfx || p.form) + '#' + (p._dirLoaded == null ? 6 : p._dirLoaded), a = _pet8Cache[key], el = els.find(function (e) {var __pi=__P.e(4490);try{ return e.getAttribute('data-pet') === String(p.uid); }finally{__P.x(__pi)}});
                 if (!a || a === 'probing' || !el) return;
                 var act = p._downed && a.death ? 'death' : 'idle';
                 fixedImage(el.querySelector('.pet-body'), a[act], p._downed); fixedImage(el.querySelector('.pet-shadow'), a.shadow && a.shadow[act], p._downed);
-            });
+            }finally{__P.x(__pi)}});
         }
-    }
+    }finally{__P.x(__pi)}}
     window.addEventListener('resize', function () { staticKeys = Object.create(null); });
 
     // ① 關戰鬥動畫：8fps ticker only rebuilds a static snapshot when necessary.
     //   _petAnimApply=寵物/召喚物 sprite(js/22 自己的 ticker,已改間接呼叫讓 wrapper 生效);漏包它=關動畫後召喚物照樣跑(踩過)。
-    ['_mobAnimApply', '_allySpritesApply', '_playerMorphApply', '_petAnimApply'].forEach(function (fn) {
+    ['_mobAnimApply', '_allySpritesApply', '_playerMorphApply', '_petAnimApply'].forEach(function (fn) {var __pi=__P.e(4494);try{
         if (typeof window[fn] === 'function' && !window[fn].__afkPs) {
             var o = window[fn];
-            window[fn] = function () {
+            window[fn] = function () {var __pi=__P.e(4493);try{
                 if (!on('noanim')) { delete staticKeys[fn]; return o.apply(this, arguments); }
                 if (fn === '_mobAnimApply') return;
                 var key = snapshotKey(fn); if (staticKeys[fn] === key) return;
                 var value = o.apply(this, arguments); freezeSnapshot(fn); staticKeys[fn] = key; return value;
-            };
+            }finally{__P.x(__pi)}};
             window[fn].__afkPs = true;
         }
-    });
+    }finally{__P.x(__pi)}});
 
     // ①-b 關動畫時,怪物卡的初始圖要改要「待機首幀」而不是「登場動畫首幀」。
     //   核心戰鬥渲染呼叫 mobStillImg(name, img, preferSpawn=true) → 初始 src = spawn_0.png,
@@ -107,9 +107,9 @@
     //   每次重繪都固定要一次 spawn_0.png(404)。
     if (typeof window.mobStillImg === 'function' && !window.mobStillImg.__afkPs) {
         var _origStill = window.mobStillImg;
-        window.mobStillImg = function (name, staticUrl, preferSpawn) {
+        window.mobStillImg = function (name, staticUrl, preferSpawn) {var __pi=__P.e(4495);try{
             return _origStill.call(this, name, staticUrl, on('noanim') ? false : preferSpawn);
-        };
+        }finally{__P.x(__pi)}};
         window.mobStillImg.__afkPs = true;
     }
 
@@ -152,7 +152,7 @@
         'body.afk-no-glow .afk-trans-aura { display: none; }',
         'body.afk-no-glow [data-card-aura] { filter: none; }'
     ].join('\n');
-    function applyNofx() {
+    function applyNofx() {var __pi=__P.e(4496);try{
         var el = document.getElementById('afk-ps-nofx');
         if (on('nofx')) {
             if (!el) {
@@ -160,8 +160,8 @@
                 (document.head || document.documentElement).appendChild(el);
             }
         } else if (el && el.parentNode) el.parentNode.removeChild(el);
-    }
-    function applyVisualState() {
+    }finally{__P.x(__pi)}}
+    function applyVisualState() {var __pi=__P.e(4497);try{
         if (document.body) {
             document.body.classList.toggle('afk-no-animation', on('noanim'));
             document.body.classList.toggle('afk-no-glow', on('nofx'));
@@ -169,25 +169,25 @@
         }
         applyNofx();
         applyNorage();
-    }
+    }finally{__P.x(__pi)}}
     // 11-20 Ping：頭目狂暴的持續紅光（本體呼吸光、氣焰、地面紅環）會卡頓——預設照常顯示，省電模式可以關。
     //   進入狂暴當下的一次性閃光與【頭目狂暴】戰鬥訊息不受影響。夢域鏡的怪隨時狂暴，整場都是這幾層在跑。
     var NORAGE_CSS = '#battle-view .mob-target.mob-raging .mob-img-wrap { animation: none; filter: none; }\n'
         + '#battle-view .mob-target.mob-raging .mob-img-inner { isolation: auto; }\n'
         + '#battle-view .mob-target.mob-raging .mob-img-inner::before, #battle-view .mob-target.mob-raging .mob-img-inner::after { display: none; animation: none; }';
-    function applyNorage() {
+    function applyNorage() {var __pi=__P.e(4498);try{
         var el = document.getElementById('afk-ps-norage');
         if (on('norage')) {
             if (!el) { el = document.createElement('style'); el.id = 'afk-ps-norage'; el.textContent = NORAGE_CSS; (document.head || document.documentElement).appendChild(el); }
         } else if (el && el.parentNode) el.parentNode.removeChild(el);
-    }
+    }finally{__P.x(__pi)}}
     applyVisualState();
     document.addEventListener('visibilitychange', applyVisualState);
 
     // ── 首頁設定面板 ──
     window.AFK_SETTINGS = window.AFK_SETTINGS || { _items: [], add: function (it) { this._items.push(it); } };
     AFK_SETTINGS.add({ label: '🔋 省電模式', onClick: openPanel });
-    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function esc(s) {var __pi=__P.e(4500);try{ return String(s).replace(/[&<>"]/g, function (c) {var __pi=__P.e(4499);try{ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}}
 
     // ── 原版本來就有的四個開關,收進同一個面板 ─────────────────────
     // 音樂/音效在遊戲中的音量列、戰鬥特效/傷害數字在標題畫面,分散在三個地方,而玩家想省電時
@@ -196,16 +196,16 @@
     // 勾選＝省電(該效果關閉),與上面兩項語意一致。
     var CORE = {
         vfx:    { get: function () { return !window.__vfxOff; },
-                  set: function (want) { if (!!window.__vfxOff === !want) return; toggleVfxPref(); } },
+                  set: function (want) {var __pi=__P.e(4501);try{ if (!!window.__vfxOff === !want) return; toggleVfxPref(); }finally{__P.x(__pi)}} },
         vfxnum: { get: function () { return !window.__vfxNumOff; },
-                  set: function (want) { if (!!window.__vfxNumOff === !want) return; toggleVfxNumPref(); } },
-        bgm:    { get: function () { return !!(window._bgmCfg && _bgmCfg.on); },
-                  set: function (want) { setBgmOn(want); try { _bgmSyncUI(); } catch (e) {} } },
-        sfx:    { get: function () { return !!(window._sfxCfg && _sfxCfg.on); },
-                  set: function (want) { setSfxOn(want); try { _sfxSyncUI(); } catch (e) {} } }
+                  set: function (want) {var __pi=__P.e(4502);try{ if (!!window.__vfxNumOff === !want) return; toggleVfxNumPref(); }finally{__P.x(__pi)}} },
+        bgm:    { get: function () {var __pi=__P.e(4503);try{ return !!(window._bgmCfg && _bgmCfg.on); }finally{__P.x(__pi)}},
+                  set: function (want) {var __pi=__P.e(4504);try{ setBgmOn(want); try { _bgmSyncUI(); } catch (e) {} }finally{__P.x(__pi)}} },
+        sfx:    { get: function () {var __pi=__P.e(4505);try{ return !!(window._sfxCfg && _sfxCfg.on); }finally{__P.x(__pi)}},
+                  set: function (want) {var __pi=__P.e(4506);try{ setSfxOn(want); try { _sfxSyncUI(); } catch (e) {} }finally{__P.x(__pi)}} }
     };
     // 核心少了哪一支就不列那一列(上游改版時安靜少一項,不會整個面板壞掉)
-    function coreReady(k) {
+    function coreReady(k) {var __pi=__P.e(4507);try{
         try {
             if (k === 'vfx') return typeof toggleVfxPref === 'function';
             if (k === 'vfxnum') return typeof toggleVfxNumPref === 'function';
@@ -213,28 +213,28 @@
             if (k === 'sfx') return typeof setSfxOn === 'function' && typeof _sfxCfg === 'object';
         } catch (e) {}
         return false;
-    }
+    }finally{__P.x(__pi)}}
     var PRESETS = {
         full: { label: '完整效果', noanim: false, nofx: false, norage: false, vfx: true, vfxnum: true, fps: 0 },
         smooth: { label: '流暢顯示', noanim: false, nofx: true, norage: true, vfx: false, vfxnum: true, fps: 60 },   // 60：60Hz 螢幕上不動，90／120Hz 螢幕少畫一半（afk-fpscap，2026-10-29 23:44）
         low: { label: '極省電', noanim: true, nofx: true, norage: true, vfx: false, vfxnum: false, fps: 15 }
     };
-    function preset(key) {
+    function preset(key) {var __pi=__P.e(4509);try{
         var p = PRESETS[key]; if (!p) return false;
         set('noanim', p.noanim); set('nofx', p.nofx); set('norage', !!p.norage);
-        ['vfx', 'vfxnum'].forEach(function (k) { if (coreReady(k)) CORE[k].set(p[k]); });
+        ['vfx', 'vfxnum'].forEach(function (k) {var __pi=__P.e(4508);try{ if (coreReady(k)) CORE[k].set(p[k]); }finally{__P.x(__pi)}});
         if (window.AFK_FPS) AFK_FPS.set(p.fps || 0);
         return true;
-    }
-    function snapshot() {
+    }finally{__P.x(__pi)}}
+    function snapshot() {var __pi=__P.e(4511);try{
         var r = { noanim: on('noanim'), nofx: on('nofx'), norage: on('norage') };
         if (window.AFK_FPS) r.fps = AFK_FPS.get();
-        Object.keys(CORE).forEach(function (k) { if (coreReady(k)) r[k] = CORE[k].get(); });
+        Object.keys(CORE).forEach(function (k) {var __pi=__P.e(4510);try{ if (coreReady(k)) r[k] = CORE[k].get(); }finally{__P.x(__pi)}});
         return r;
-    }
+    }finally{__P.x(__pi)}}
     window.AFK_POWERSAVE = { on: on, set: set, preset: preset, snapshot: snapshot, open: openPanel };
 
-    function openPanel() {
+    function openPanel() {var __pi=__P.e(4530);try{
         if (document.getElementById('afk-ps-overlay')) return;
         var ov = document.createElement('div');
         ov.id = 'afk-ps-overlay';
@@ -253,14 +253,14 @@
             { core: 'vfxnum', name: '關閉傷害數字', desc: '不再跳出傷害/治療的浮動數字' },
             { core: 'bgm', name: '關閉背景音樂', desc: '同遊戲中音量列的音樂開關' },
             { core: 'sfx', name: '關閉音效', desc: '同遊戲中音量列的音效開關' }
-        ].filter(function (o) { return !o.core || coreReady(o.core); });
-        var rows = opts.map(function (o) {
+        ].filter(function (o) {var __pi=__P.e(4512);try{ return !o.core || coreReady(o.core); }finally{__P.x(__pi)}});
+        var rows = opts.map(function (o) {var __pi=__P.e(4513);try{
             var checked = o.core ? !CORE[o.core].get() : on(o.k);   // 核心那四項:勾選＝該效果關閉
             var attr = o.core ? ('data-pscore="' + o.core + '"') : ('data-ps="' + o.k + '"');
             return '<label style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #1e293b;border-radius:10px;margin-bottom:8px;cursor:pointer;background:#0b1222;">'
                 + '<input type="checkbox" ' + attr + ' ' + (checked ? 'checked' : '') + ' style="width:18px;height:18px;flex:none;accent-color:#22c55e;">'
                 + '<span><span style="font-weight:600;">' + esc(o.name) + '</span><span style="display:block;font-size:13px;line-height:1.6;color:#94a3b8;margin-top:2px;">' + esc(o.desc) + '</span></span></label>';
-        }).join('');
+        }finally{__P.x(__pi)}}).join('');
         var fpsRow = '';
         if (window.AFK_FPS) {
             var curF = AFK_FPS.get(), hzN = AFK_FPS.hz ? AFK_FPS.hz() : 60;
@@ -268,10 +268,10 @@
                 + '<div style="font-weight:600;">畫面幀率上限（FPS）</div>'
                 + '<div style="font-size:13px;line-height:1.6;color:#94a3b8;margin:2px 0 8px;">動畫與特效每秒只更新這麼多次，越低越省電、動作越不連貫；戰鬥計算、掛機速度不受影響。'
                 + '這台裝置的螢幕約 ' + hzN + 'Hz' + (hzN <= 66 ? '，選 60 不會有差別' : '') + '。</div>'
-                + '<div style="display:flex;gap:6px;">' + AFK_FPS.CAPS.map(function (c) {
+                + '<div style="display:flex;gap:6px;">' + AFK_FPS.CAPS.map(function (c) {var __pi=__P.e(4514);try{
                     var sel = c === curF;
                     return '<button type="button" data-psfps="' + c + '" class="btn" style="flex:1;min-height:38px;white-space:nowrap;padding:4px 6px;' + (sel ? 'background:#166534;border-color:#22c55e;color:#dcfce7;font-weight:700;' : '') + '">' + (c ? String(c) : '不限制') + '</button>';
-                }).join('') + '</div></div>';
+                }finally{__P.x(__pi)}}).join('') + '</div></div>';
         }
         var card = document.createElement('div');
         // max-height:100% 是相對「遮罩扣掉 padding 後」的高度 —— 橫幅讓位(applyBannerPad 改的是同一個 padding)
@@ -281,43 +281,43 @@
         card.innerHTML = '<div style="padding:16px 18px;border-bottom:1px solid #1e293b;flex:0 0 auto;"><div id="afk-ps-title" style="font-size:18px;font-weight:700;">🔋 省電模式</div>'
             + '<div style="font-size:13px;line-height:1.6;color:#94a3b8;margin-top:5px;">卡頓時先選「流暢顯示」，仍不順再選「極省電」；戰鬥數值照常計算。</div></div>'
             + '<div style="padding:12px 14px;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">'
-            + Object.keys(PRESETS).map(function (k) { return '<button class="btn" type="button" data-preset="' + k + '" style="flex:1;min-height:40px;">' + PRESETS[k].label + '</button>'; }).join('') + '</div>' + fpsRow + rows + '</div>'
+            + Object.keys(PRESETS).map(function (k) {var __pi=__P.e(4515);try{ return '<button class="btn" type="button" data-preset="' + k + '" style="flex:1;min-height:40px;">' + PRESETS[k].label + '</button>'; }finally{__P.x(__pi)}}).join('') + '</div>' + fpsRow + rows + '</div>'
             + '<div style="padding:12px 16px;border-top:1px solid #1e293b;text-align:right;flex:0 0 auto;"><button id="afk-ps-close" style="background:#0ea5e9;border:none;color:#04263a;font-weight:700;border-radius:8px;padding:8px 16px;cursor:pointer;">完成</button></div>';
         ov.appendChild(card); document.body.appendChild(ov);
         var previousFocus = document.activeElement, layer = null;
-        function dismiss() { layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus(); }
-        function close() { if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }
+        function dismiss() {var __pi=__P.e(4516);try{ layer = null; if (ov.parentNode) ov.parentNode.removeChild(ov); if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus(); }finally{__P.x(__pi)}}
+        function close() {var __pi=__P.e(4517);try{ if (layer && window.AFK_UI) AFK_UI.closeLayer(layer); else dismiss(); }finally{__P.x(__pi)}}
         if (window.AFK_UI && AFK_UI.openLayer) layer = AFK_UI.openLayer(dismiss);
         ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
         card.querySelector('#afk-ps-close').addEventListener('click', close);
-        card.querySelectorAll('input[data-ps]').forEach(function (cb) {
-            cb.addEventListener('change', function () { set(cb.getAttribute('data-ps'), cb.checked); });
-        });
-        card.querySelectorAll('input[data-pscore]').forEach(function (cb) {
+        card.querySelectorAll('input[data-ps]').forEach(function (cb) {var __pi=__P.e(4519);try{
+            cb.addEventListener('change', function () {var __pi=__P.e(4518);try{ set(cb.getAttribute('data-ps'), cb.checked); }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+        card.querySelectorAll('input[data-pscore]').forEach(function (cb) {var __pi=__P.e(4521);try{
             // 勾選＝省電＝把該效果關掉 → 傳給核心的是「要不要開啟」,所以取反
-            cb.addEventListener('change', function () {
+            cb.addEventListener('change', function () {var __pi=__P.e(4520);try{
                 try { CORE[cb.getAttribute('data-pscore')].set(!cb.checked); } catch (e) {}
-            });
-        });
-        var paintFps = function () {
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+        var paintFps = function () {var __pi=__P.e(4523);try{
             if (!window.AFK_FPS) return; var c = AFK_FPS.get();
-            card.querySelectorAll('[data-psfps]').forEach(function (b) {
+            card.querySelectorAll('[data-psfps]').forEach(function (b) {var __pi=__P.e(4522);try{
                 var sel = Number(b.getAttribute('data-psfps')) === c;
                 b.style.background = sel ? '#166534' : ''; b.style.borderColor = sel ? '#22c55e' : ''; b.style.color = sel ? '#dcfce7' : ''; b.style.fontWeight = sel ? '700' : '';
-            });
-        };
-        card.querySelectorAll('[data-psfps]').forEach(function (b) {
-            b.addEventListener('click', function () { try { AFK_FPS.set(Number(b.getAttribute('data-psfps'))); } catch (e) {} paintFps(); });
-        });
-        card.querySelectorAll('[data-preset]').forEach(function (button) {
-            button.addEventListener('click', function () {
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}};
+        card.querySelectorAll('[data-psfps]').forEach(function (b) {var __pi=__P.e(4525);try{
+            b.addEventListener('click', function () {var __pi=__P.e(4524);try{ try { AFK_FPS.set(Number(b.getAttribute('data-psfps'))); } catch (e) {} paintFps(); }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
+        card.querySelectorAll('[data-preset]').forEach(function (button) {var __pi=__P.e(4529);try{
+            button.addEventListener('click', function () {var __pi=__P.e(4528);try{
                 preset(button.getAttribute('data-preset')); paintFps();
-                card.querySelectorAll('input[data-ps]').forEach(function (cb) { cb.checked = on(cb.getAttribute('data-ps')); });
-                card.querySelectorAll('input[data-pscore]').forEach(function (cb) { cb.checked = !CORE[cb.getAttribute('data-pscore')].get(); });
-            });
-        });
+                card.querySelectorAll('input[data-ps]').forEach(function (cb) {var __pi=__P.e(4526);try{ cb.checked = on(cb.getAttribute('data-ps')); }finally{__P.x(__pi)}});
+                card.querySelectorAll('input[data-pscore]').forEach(function (cb) {var __pi=__P.e(4527);try{ cb.checked = !CORE[cb.getAttribute('data-pscore')].get(); }finally{__P.x(__pi)}});
+            }finally{__P.x(__pi)}});
+        }finally{__P.x(__pi)}});
         card.querySelector('#afk-ps-close').focus();
-    }
+    }finally{__P.x(__pi)}}
 
     try { console.log('[AFK-powersave] hooks OK — 省電模式（關動畫/關光暈濾鏡）已就緒。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

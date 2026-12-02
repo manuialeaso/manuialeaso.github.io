@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-synccompress.js — 存檔即時壓縮（11-17 起預設開，可在 🎚️ 介面 取消）
  *
  * 為什麼需要:上游 commit d8e583539(2026-07-11)把 _lzSet 從「同步壓縮」改成
@@ -19,7 +19,7 @@
  * 掛接:在 index.html </body> 前、afk-toggles 之後、任何會存檔的外掛之前載入(緊接 afk-lzcache)。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3586);try{
 
   if (window.AFK_TOGGLES) AFK_TOGGLES.register({
     id: 'synccompress', name: '存檔即時壓縮', group: '系統與其他', def: true,
@@ -43,10 +43,10 @@
   //   代價（Ping 已接受）：剛存完零點幾秒內頁面當掉，這一次不算；正常關頁、切背景、登出都會當場重存。
   var CSRC = LZString._compress.toString(), USRC = LZString.compressToUTF16.toString();   // 在 afk-fastlz 換掉之前記下原版（Worker 用，輸出逐位元相同）
   var bgW = null, bgBad = false, bgSeq = 0, pend = {};
-  var slotKey = function () { return typeof currentSlot !== 'undefined' ? 'lineage_idle_save_' + currentSlot : ''; };
-  var revOf = function (k) { try { return (_lzWorkerRev && _lzWorkerRev[k]) || 0; } catch (e) { return 0; } };
-  var bump = function (k) { try { _lzWorkerRev[k] = (_lzWorkerRev[k] || 0) + 1; return _lzWorkerRev[k]; } catch (e) { return 0; } };
-  var writePacked = function (k, job, packed) {
+  var slotKey = function () {var __pi=__P.e(3573);try{ return typeof currentSlot !== 'undefined' ? 'lineage_idle_save_' + currentSlot : ''; }finally{__P.x(__pi)}};
+  var revOf = function (k) {var __pi=__P.e(3574);try{ try { return (_lzWorkerRev && _lzWorkerRev[k]) || 0; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var bump = function (k) {var __pi=__P.e(3575);try{ try { _lzWorkerRev[k] = (_lzWorkerRev[k] || 0) + 1; return _lzWorkerRev[k]; } catch (e) { return 0; } }finally{__P.x(__pi)}};
+  var writePacked = function (k, job, packed) {var __pi=__P.e(3576);try{
     if (pend[k] !== job) return false;
     delete pend[k];
     if (revOf(k) !== job.rev || rawGet(k) !== job.disk) return false;   // 期間有別的寫入 → 放棄（不能蓋掉比較新的資料）
@@ -54,45 +54,45 @@
     if (!ok) ok = _lsSet(k, job.json);
     try { if (ok && job.fp && window.__afkSaveLite && __afkSaveLite.adopt) __afkSaveLite.adopt(k, rawGet(k), job.fp); } catch (e) {}
     return ok;
-  };
-  var syncFinish = function (k) {   // Worker 壞掉或要關頁：當場壓完寫入
+  }finally{__P.x(__pi)}};
+  var syncFinish = function (k) {var __pi=__P.e(3577);try{   // Worker 壞掉或要關頁：當場壓完寫入
     var job = pend[k]; if (!job) return;
     var packed = null; try { packed = 'LZ1:' + LZString.compressToUTF16(job.json); } catch (e) { packed = null; }
     if (packed == null) packed = job.json;
     writePacked(k, job, packed);
-  };
-  var worker = function () {
+  }finally{__P.x(__pi)}};
+  var worker = function () {var __pi=__P.e(3580);try{
     if (bgW || bgBad) return bgW;
     try {
       var src = 'var f=String.fromCharCode,LZString={};\nLZString._compress=' + CSRC + ';\nLZString.compressToUTF16=' + USRC + ';\n'
         + 'self.onmessage=function(e){var d=e.data;try{self.postMessage({id:d.id,packed:"LZ1:"+LZString.compressToUTF16(d.value)});}catch(err){self.postMessage({id:d.id,error:true});}};';
       bgW = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
-      bgW.onmessage = function (e) {
+      bgW.onmessage = function (e) {var __pi=__P.e(3578);try{
         var d = e.data || {}; var k = null; for (var x in pend) if (pend[x].id === d.id) k = x;
         if (k == null) return;
         if (d.error || typeof d.packed !== 'string') { syncFinish(k); return; }
         writePacked(k, pend[k], d.packed);
-      };
-      bgW.onerror = function () { bgBad = true; try { bgW.terminate(); } catch (e) {} bgW = null; Object.keys(pend).forEach(syncFinish); };
+      }finally{__P.x(__pi)}};
+      bgW.onerror = function () {var __pi=__P.e(3579);try{ bgBad = true; try { bgW.terminate(); } catch (e) {} bgW = null; Object.keys(pend).forEach(syncFinish); }finally{__P.x(__pi)}};
     } catch (e) { bgBad = true; bgW = null; }
     return bgW;
-  };
-  var flushAll = function () { Object.keys(pend).forEach(function (k) { if (pend[k] && revOf(k) === pend[k].rev) syncFinish(k); else delete pend[k]; }); };
+  }finally{__P.x(__pi)}};
+  var flushAll = function () {var __pi=__P.e(3582);try{ Object.keys(pend).forEach(function (k) {var __pi=__P.e(3581);try{ if (pend[k] && revOf(k) === pend[k].rev) syncFinish(k); else delete pend[k]; }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   window.addEventListener('pagehide', flushAll); window.addEventListener('beforeunload', flushAll);
   document.addEventListener('visibilitychange', function () { if (document.hidden) flushAll(); });
-  var bgOk = function (key, jsonStr) {
+  var bgOk = function (key, jsonStr) {var __pi=__P.e(3583);try{
     if (!window.AFK_TOGGLES || !AFK_TOGGLES.enabled('synccompress') || window.fableStore) return false;
     if (key !== slotKey() || window.__fb5CloseFlush || document.hidden || typeof jsonStr !== 'string' || jsonStr.length < 100000) return false;
     var disk = rawGet(key); if (disk == null || disk.slice(0, 4) !== 'LZ1:') return false;   // 第一次存、或磁碟上不是壓縮版：照舊當場存
     return worker() ? disk : false;
-  };
+  }finally{__P.x(__pi)}};
   // 讀到排隊中的那一格（例如存完馬上讀回檢查）：先當場壓完寫入再讀，讀到的一定是剛存的
   var rawGet = _lsGet;
-  _lsGet = function (k) { if (pend[k]) syncFinish(k); return rawGet.apply(this, arguments); };
+  _lsGet = function (k) {var __pi=__P.e(3584);try{ if (pend[k]) syncFinish(k); return rawGet.apply(this, arguments); }finally{__P.x(__pi)}};
   try { window._lsGet = _lsGet; } catch (e) {}
   window.__afkBgSave = { pending: function () { return Object.keys(pend).length; }, flush: flushAll, broken: function () { return bgBad; } };
 
-  var _syncLzSet = function (key, jsonStr) {
+  var _syncLzSet = function (key, jsonStr) {var __pi=__P.e(3585);try{
     // 開關關 / 讀不到開關中樞 / 打包版 → 完全用回上游原版(非同步)行為,不改任何 byte
     if (!window.AFK_TOGGLES || !AFK_TOGGLES.enabled('synccompress') || window.fableStore) return _orig(key, jsonStr);
     var disk = bgOk(key, jsonStr);
@@ -111,9 +111,9 @@
     if (_lsSet(key, jsonStr)) return true;   // 壓縮或寫入失敗 → 退原文(與作者原版 fallback 一致)
     if (typeof logSys === 'function') logSys('<span class="text-red-400 font-bold">⚠ 儲存空間不足，存檔可能未完整寫入。</span>');
     return false;
-  };
+  }finally{__P.x(__pi)}};
   _syncLzSet.__afkSync = true;
   _lzSet = _syncLzSet;   // 覆寫全域:核心 saveGame/saveWarehouse/血盟… 呼叫的 _lzSet 都會指到這裡
 
   console.log('[AFK-synccompress] hooks OK');
-})();
+}finally{__P.x(__pi)}})();

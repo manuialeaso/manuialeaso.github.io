@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-cardregions.js — 怪物卡冊補上新地圖、新地區、新副本（Ping 11-17 04:19「用地區分就好」）
  *
  *   新地區自成一頁：佩特拉（8 張圖）。時光屋的怪都是各地原本就有卡的怪，不另開一頁。
@@ -10,7 +10,7 @@
  *   保底：併進新怪之前已經達成的地區完成階，讀檔時記下來，不會因為多了新怪而掉（要升到更高階才需要新怪的卡）。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(19627);try{
   var W = window;
   var ADD = {
     oren: ['snow_sanctum', 'snow_lava', 'snow_collapse', 'afk_hardin_time', 'afk_solo_ice'],
@@ -38,84 +38,84 @@
     petra_baobab: '猴麵包樹森林', petra_oasis: '佩特拉綠洲', petra_canyon: '砂之沙漠峽谷', petra_dry: '乾枯的沙漠地帶', petra_bandit: '盜賊團營地',
     petra_nemesis: '古代兵器涅默西斯駐紮地', petra_ruins: '廢墟都市入口', petra_sandhell: '沙地獄', time_room: '時光屋'
   };
-  var ok = function () { try { return typeof CARD_REGIONS !== 'undefined' && typeof CARD_REGION_MOBS !== 'undefined' && typeof DB !== 'undefined'; } catch (e) { return false; } };
+  var ok = function () {var __pi=__P.e(19608);try{ try { return typeof CARD_REGIONS !== 'undefined' && typeof CARD_REGION_MOBS !== 'undefined' && typeof DB !== 'undefined'; } catch (e) { return false; } }finally{__P.x(__pi)}};
   // 併進新怪之前的名單（保底用）
   var OLD = null;
-  var snapOld = function () { if (OLD || !ok()) return; OLD = {}; CARD_REGIONS.forEach(function (r) { OLD[r.key] = (CARD_REGION_MOBS[r.key] || []).slice(); }); };
+  var snapOld = function () {var __pi=__P.e(19610);try{ if (OLD || !ok()) return; OLD = {}; CARD_REGIONS.forEach(function (r) {var __pi=__P.e(19609);try{ OLD[r.key] = (CARD_REGION_MOBS[r.key] || []).slice(); }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}};
   var done = {};
-  var reg = function (rk, mk) {
+  var reg = function (rk, mk) {var __pi=__P.e(19615);try{
     var tag = rk + '|' + mk; if (done[tag]) return false;
     var pool = DB.maps[mk]; if (!pool || !pool.length) return false;
     done[tag] = 1;
     var names = CARD_REGION_MOBS[rk] = CARD_REGION_MOBS[rk] || [], added = false;
-    var one = function (mid, mob) {
+    var one = function (mid, mob) {var __pi=__P.e(19612);try{
       var nm = mob.n; if (!nm) return;
       if (names.indexOf(nm) < 0) { names.push(nm); added = true; }
       if (!CARD_MOB_INFO[nm]) {
         CARD_MOB_INFO[nm] = { id: mid, mob: mob };
-        CARD_TIERS.forEach(function (ct) {
+        CARD_TIERS.forEach(function (ct) {var __pi=__P.e(19611);try{
           DB.items[cardId(nm, ct.t)] = { n: nm + ' 的' + ct.sfx, type: 'misc', eff: 'card', cardTier: ct.t, cardMob: nm, c: ct.col, img: ct.img, p: ct.price, gachaWeight: ct.weight,
             d: '怪物卡片。使用以在卡片收集冊中登錄「' + nm + '」（' + ct.sfx + '效果）。' };
-        });
+        }finally{__P.x(__pi)}});
       }
       (CARD_MOB_REGIONS[nm] = CARD_MOB_REGIONS[nm] || []); if (CARD_MOB_REGIONS[nm].indexOf(rk) < 0) CARD_MOB_REGIONS[nm].push(rk);
       (CARD_MOB_MAPS[nm] = CARD_MOB_MAPS[nm] || []); if (CARD_MOB_MAPS[nm].indexOf(mk) < 0) CARD_MOB_MAPS[nm].push(mk);
-    };
-    pool.forEach(function (mid) {
+    }finally{__P.x(__pi)}};
+    pool.forEach(function (mid) {var __pi=__P.e(19613);try{
       var mob = DB.mobs[mid]; if (!mob || !mob.n || mob.race === '血盟' || mob.race === '建築') return;
       if (mob.boss) return;   // 頭目收在王者卡冊
       one(mid, mob);
       var seen = {}; seen[mid] = 1; var t = mob.transformTo;
       while (t && DB.mobs[t] && DB.mobs[t].n && !seen[t]) { seen[t] = 1; one(t, DB.mobs[t]); t = DB.mobs[t].transformTo; }
-    });
+    }finally{__P.x(__pi)}});
     if (NAMES[mk] && typeof _CARD_MAP_NAMES !== 'undefined' && !_CARD_MAP_NAMES[mk]) _CARD_MAP_NAMES[mk] = NAMES[mk];
-    if (added) names.sort(function (a, b) { return ((CARD_MOB_INFO[a].mob.lv) || 0) - ((CARD_MOB_INFO[b].mob.lv) || 0); });
+    if (added) names.sort(function (a, b) {var __pi=__P.e(19614);try{ return ((CARD_MOB_INFO[a].mob.lv) || 0) - ((CARD_MOB_INFO[b].mob.lv) || 0); }finally{__P.x(__pi)}});
     return added;
-  };
-  var ensure = function () {
+  }finally{__P.x(__pi)}};
+  var ensure = function () {var __pi=__P.e(19620);try{
     if (!ok()) return;
     snapOld();
-    NEW.forEach(function (r) { if (!CARD_REGIONS.some(function (x) { return x.key === r.key; })) { CARD_REGIONS.push({ key: r.key, name: r.name, stat: r.stat, vals: r.vals, maps: r.maps.slice() }); } });
-    Object.keys(ADD).forEach(function (rk) { ADD[rk].forEach(function (mk) { if (reg(rk, mk)) { var R = CARD_REGIONS.find(function (x) { return x.key === rk; }); if (R && Array.isArray(R.maps) && R.maps.indexOf(mk) < 0) R.maps.push(mk); } }); });
-    NEW.forEach(function (r) { r.maps.forEach(function (mk) { reg(r.key, mk); }); });
-  };
+    NEW.forEach(function (r) {var __pi=__P.e(19616);try{ if (!CARD_REGIONS.some(function (x) { return x.key === r.key; })) { CARD_REGIONS.push({ key: r.key, name: r.name, stat: r.stat, vals: r.vals, maps: r.maps.slice() }); } }finally{__P.x(__pi)}});
+    Object.keys(ADD).forEach(function (rk) {var __pi=__P.e(19618);try{ ADD[rk].forEach(function (mk) {var __pi=__P.e(19617);try{ if (reg(rk, mk)) { var R = CARD_REGIONS.find(function (x) { return x.key === rk; }); if (R && Array.isArray(R.maps) && R.maps.indexOf(mk) < 0) R.maps.push(mk); } }finally{__P.x(__pi)}}); }finally{__P.x(__pi)}});
+    NEW.forEach(function (r) {var __pi=__P.e(19619);try{ r.maps.forEach(function (mk) { reg(r.key, mk); }); }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}};
   // ── 保底：併進新怪前已經達成的完成階 ──
   // 用原本的完成階算法（含其他外掛加的更高階），只是把名單暫時換回併進新怪前的
-  var keepFor = function (p, base) {
+  var keepFor = function (p, base) {var __pi=__P.e(19622);try{
     if (!p || !OLD || !base) return null;
     var k = p.cardRegionKeep;
     if (!k || k.v !== 1 || k.who !== p) {
       if (!k || k.v !== 1) {
         k = { v: 1, t: {} };
-        Object.keys(ADD).forEach(function (rk) {
+        Object.keys(ADD).forEach(function (rk) {var __pi=__P.e(19621);try{
           var cur = CARD_REGION_MOBS[rk]; if (!OLD[rk]) return;
           CARD_REGION_MOBS[rk] = OLD[rk];
           try { var t = Number(base(rk)) || 0; if (t > 0) k.t[rk] = t; } catch (e) {}
           CARD_REGION_MOBS[rk] = cur;
-        });
+        }finally{__P.x(__pi)}});
         p.cardRegionKeep = k;
       }
       try { Object.defineProperty(k, 'who', { value: p, enumerable: false, configurable: true, writable: true }); } catch (e) {}
     }
     return k.t;
-  };
-  var wrapTier = function () {
+  }finally{__P.x(__pi)}};
+  var wrapTier = function () {var __pi=__P.e(19624);try{
     var o = W.cardRegionTier; if (typeof o !== 'function' || o.__afkCR) return;
-    var f = function (key) {
+    var f = function (key) {var __pi=__P.e(19623);try{
       var v = o.apply(this, arguments);
       try { var p = typeof player !== 'undefined' ? player : null, t = keepFor(p, o); if (t && t[key] > v) v = t[key]; } catch (e) {}
       return v;
-    };
+    }finally{__P.x(__pi)}};
     f.__afkCR = true; W.cardRegionTier = f;
     try { (0, eval)('cardRegionTier = window.cardRegionTier'); } catch (e) {}
-  };
+  }finally{__P.x(__pi)}};
   ensure(); wrapTier();
-  W.addEventListener('load', function () { ensure(); wrapTier(); setTimeout(ensure, 3000); });
+  W.addEventListener('load', function () {var __pi=__P.e(19625);try{ ensure(); wrapTier(); setTimeout(ensure, 3000); }finally{__P.x(__pi)}});
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
-    W.loadGame = function () { try { ensure(); } catch (e) {} var r = oLoad.apply(this, arguments); try { if (typeof cardRegionTier === 'function') cardRegionTier('oren'); } catch (e) {} return r; };
+    W.loadGame = function () {var __pi=__P.e(19626);try{ try { ensure(); } catch (e) {} var r = oLoad.apply(this, arguments); try { if (typeof cardRegionTier === 'function') cardRegionTier('oren'); } catch (e) {} return r; }finally{__P.x(__pi)}};
     try { (0, eval)('loadGame = window.loadGame'); } catch (e) {}
   }
   W.__afkCardRegions = { ensure: ensure, ADD: ADD, NEW: NEW };
   try { console.log('[AFK-cardregions] 已啟用：怪物卡冊補上新地區與副本'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();

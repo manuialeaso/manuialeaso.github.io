@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-statlist.js — 「能力」分頁條列式：拿掉經典背景圖，改成放大好點的卡片版面
  *
  * 上游的「能力」分頁是一張 400×825 的經典資訊欄底圖(assets/ui/能力.webp),
@@ -19,7 +19,7 @@
  * 掛接:在 index.html 的 </body> 前 <script src="afk-statlist.js">。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(4560);try{
 
   if (window.AFK_TOGGLES) {
     AFK_TOGGLES.register({
@@ -113,18 +113,18 @@
   var lastSig = null;
 
   function n0(o, s) { return (o && Number(o[s])) || 0; }
-  function naturalOf(s) {
+  function naturalOf(s) {var __pi=__P.e(4542);try{
     if (typeof naturalStat === 'function') return naturalStat(s);
     return n0(player.base, s) + n0(player.alloc, s) + n0(player.panacea, s);
-  }
-  function allocCap() { try { if (typeof window.__afkAllocCap === 'function') return window.__afkAllocCap(); } catch (e) {} return 60; }
-  function attrCap() { try { if (typeof window.__afkAttrCap === 'function') return window.__afkAttrCap(); } catch (e) {} return 100; }
-  function totalOf(s) {   // 面板上的總值(含超過上限、被夾掉的部分);沒有轉生外掛就是 d[s]
+  }finally{__P.x(__pi)}}
+  function allocCap() {var __pi=__P.e(4543);try{ try { if (typeof window.__afkAllocCap === 'function') return window.__afkAllocCap(); } catch (e) {} return 60; }finally{__P.x(__pi)}}
+  function attrCap() {var __pi=__P.e(4544);try{ try { if (typeof window.__afkAttrCap === 'function') return window.__afkAttrCap(); } catch (e) {} return 100; }finally{__P.x(__pi)}}
+  function totalOf(s) {var __pi=__P.e(4545);try{   // 面板上的總值(含超過上限、被夾掉的部分);沒有轉生外掛就是 d[s]
     try { if (typeof window.__afkStatTotal === 'function') return window.__afkStatTotal(s); } catch (e) {}
     return n0(player.d, s);
-  }
-  function capText(s, cap, respecOn) { return NAME[s] + (respecOn ? '已達上限 ' : '的基本值（出生＋配點＋萬能藥）已達上限 ') + cap; }
-  function valueText(s, nat, tot, aCap) {
+  }finally{__P.x(__pi)}}
+  function capText(s, cap, respecOn) {var __pi=__P.e(4546);try{ return NAME[s] + (respecOn ? '已達上限 ' : '的基本值（出生＋配點＋萬能藥）已達上限 ') + cap; }finally{__P.x(__pi)}}
+  function valueText(s, nat, tot, aCap) {var __pi=__P.e(4547);try{
     var add = tot - nat, t = '基本值 ' + nat + (add >= 0 ? '＋其他加成 ' + add : '－' + (-add)) + '＝' + tot;
     if (tot > aCap) {
       // 夾上限之後才加的(套裝、席琳夢域的魅力)照樣有效 → 沒效果的只有被夾掉的那段
@@ -134,14 +134,14 @@
     }
     if (s === 'int') { var nx = intNext(tot, aCap); if (nx) t += '。' + nx; }
     return t;
-  }
+  }finally{__P.x(__pi)}}
   // 智力的魔法傷害／額外魔法點數是階梯表(js/01 getIntMagicDmg/getIntExtraMp):不是每 1 點都加,
   //   轉生後 100 以上照 80→100 那段延伸＝每 2 點 +1(afk-rebirth)。玩家回報「智力 +1 魔法傷害沒增加」→ 說還差幾點。
   //   查表用「戰鬥實際拿去查的值」:沒轉生夾在 100、轉生夾在 200,超過 200 的部分轉生後照算(夾上限前的總值)。
   var INT_FX = [['getIntMagicDmg', '魔法傷害'], ['getIntExtraMp', '額外魔法點數']];
-  function intNext(tot, aCap) {
+  function intNext(tot, aCap) {var __pi=__P.e(4550);try{
     var reb = !!(player.rebirth > 0), cur = reb ? tot : Math.min(tot, aCap), parts = [], same = null;
-    INT_FX.forEach(function (f) {
+    INT_FX.forEach(function (f) {var __pi=__P.e(4548);try{
       var fn = window[f[0]]; if (typeof fn !== 'function') return;
       var v0 = fn(cur);
       for (var n = 1; n <= 30; n++) {
@@ -149,14 +149,14 @@
         var dv = fn(cur + n) - v0;
         if (dv > 0) { parts.push([n, f[1] + ' +' + dv]); return; }
       }
-    });
+    }finally{__P.x(__pi)}});
     if (!parts.length) return '';
     if (parts.length === 2 && parts[0][0] === parts[1][0]) return '再 ' + parts[0][0] + ' 點智力：' + parts[0][1] + '、' + parts[1][1];
-    return parts.map(function (x) { return '再 ' + x[0] + ' 點智力：' + x[1]; }).join('；');
-  }
+    return parts.map(function (x) {var __pi=__P.e(4549);try{ return '再 ' + x[0] + ' 點智力：' + x[1]; }finally{__P.x(__pi)}}).join('；');
+  }finally{__P.x(__pi)}}
 
   // updateUI 戰鬥中每秒被叫上百次 → 用簽章短路,值沒變就零 DOM 返回
-  function syncCaps(tab) {
+  function syncCaps(tab) {var __pi=__P.e(4553);try{
     if (typeof player === 'undefined' || !player || !player.base || !player.d) return;
     var respecOn = tab.classList.contains('is-respec');
     // 重置中的下限＝該職業起始值;讀不到 createBase 就不灰化 −(維持原樣,不亂猜)
@@ -174,12 +174,12 @@
     lastSig = sig;
     if (!btns) {
       btns = {};
-      STATS.forEach(function (s) {
+      STATS.forEach(function (s) {var __pi=__P.e(4551);try{
         var ctl = tab.querySelector('.ability-primary-' + s);
         btns[s] = { ctl: ctl, plus: ctl && ctl.querySelector('.alloc-plus'), minus: ctl && ctl.querySelector('.alloc-minus') };
-      });
+      }finally{__P.x(__pi)}});
     }
-    STATS.forEach(function (s, i) {
+    STATS.forEach(function (s, i) {var __pi=__P.e(4552);try{
       var b = btns[s], capped = vals[i] >= cap;
       if (b.plus) {
         b.plus.classList.toggle('afk-sl-cap', capped);
@@ -191,13 +191,13 @@
         var vt = (respecOn || player.classicMode) ? '' : valueText(s, nats[i], tots[i], aCap);   // 經典模式能力值只有角色本身（其他加成全封印），不用說明
         if (vt) b.ctl.title = vt; else b.ctl.removeAttribute('title');
       }
-    });
-  }
+    }finally{__P.x(__pi)}});
+  }finally{__P.x(__pi)}}
 
   // 11-17：手機版的能力面板沒有灰化按鈕 → 直接包 adjAlloc：配點已達上限時一定說一次原因
   if (typeof window.adjAlloc === 'function' && !window.adjAlloc.__afkCapMsg) {
     var oAdj = window.adjAlloc;
-    var fAdj = function (s, dir) {
+    var fAdj = function (s, dir) {var __pi=__P.e(4554);try{
       try {
         var resp = false; try { resp = !!_respec; } catch (e) {}
         if (!resp && dir > 0 && (player.bonus || 0) > 0 && !player.classicMode && naturalOf(s) >= allocCap() && typeof logSys === 'function') {
@@ -206,31 +206,31 @@
         }
       } catch (e) {}
       return oAdj.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
     fAdj.__afkCapMsg = true; window.adjAlloc = fAdj;
   }
   // 按到已滿的＋:核心什麼都不做,這裡在系統訊息說一次為什麼(不攔點擊,核心照樣自己擋)
-  function onCapClick(e) {
+  function onCapClick(e) {var __pi=__P.e(4555);try{
     var b = e.target && e.target.closest && e.target.closest('.alloc-plus.afk-sl-cap');
     if (!b || !b.title || typeof logSys !== 'function' || (window.adjAlloc && window.adjAlloc.__afkCapMsg)) return;   // adjAlloc 已經說過
     try { logSys('<span class="text-amber-300">' + b.title + '。</span>'); } catch (err) {}
-  }
+  }finally{__P.x(__pi)}}
 
-  function hookUpdateUI(tab) {
+  function hookUpdateUI(tab) {var __pi=__P.e(4557);try{
     if (typeof window.updateUI !== 'function') return false;
     if (window.updateUI.__afkStatlist) return true;
     var orig = window.updateUI;
-    window.updateUI = function () {
+    window.updateUI = function () {var __pi=__P.e(4556);try{
       var r = orig.apply(this, arguments);
       if (typeof catchupActive === 'function' && catchupActive()) return r;   // 離線補跑期間畫面沒人看
       try { syncCaps(tab); } catch (e) {}
       return r;
-    };
+    }finally{__P.x(__pi)}};
     window.updateUI.__afkStatlist = true;
     return true;
-  }
+  }finally{__P.x(__pi)}}
 
-  function init() {
+  function init() {var __pi=__P.e(4559);try{
     var tab = document.getElementById('tab-stats');
     if (!tab || !tab.querySelector('.ability-window-shell')) {
       console.warn('[AFK-statlist] 找不到能力分頁的 DOM(#tab-stats/.ability-window-shell),條列式停用。');
@@ -244,15 +244,15 @@
     tab.addEventListener('click', onCapClick, true);
 
     var tries = 0;
-    (function tryHook() {
+    (function tryHook() {var __pi=__P.e(4558);try{
       if (hookUpdateUI(tab)) { try { syncCaps(tab); } catch (e) {} return; }
       if (++tries < 40) setTimeout(tryHook, 250);
       else console.warn('[AFK-statlist] 找不到 updateUI,配點上限灰化停用(版面照常)。');
-    })();
+    }finally{__P.x(__pi)}})();
 
     console.log('[AFK-statlist] hooks OK — 能力分頁已改為條列式版面。');
-  }
+  }finally{__P.x(__pi)}}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
+}finally{__P.x(__pi)}})();

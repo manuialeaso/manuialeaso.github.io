@@ -1,4 +1,4 @@
-/* ============================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ============================================================================
  * afk-droplog.js — 補跑期間的擊殺／掉落記錄與背包同步（只改顯示）
  *
  * 問題（原作者核心 js/03 gameLoop 的規則，原版與 pp771007 外掛版都一樣）：
@@ -19,7 +19,7 @@
  *   暫存有上限（最近 150 隻），背景掛幾小時也不會一直長。
  * ========================================================================== */
 (function () {
-  'use strict';
+  'use strict';var __pi=__P.e(3491);try{
   var T = window.AFK_TOGGLES;
   if (T && !T.enabled('droplog')) return;
   if (typeof window.killMob !== 'function' || typeof window._ffFinishCatchup !== 'function' ||
@@ -38,12 +38,12 @@
   var swapping = false;    // 核心收尾時，替換它的「背包相減」彙整行
   var st = { bursts: 0, replayedKills: 0, replayedMsgs: 0, longBursts: 0 };
 
-  var inFF = function () { return typeof state !== 'undefined' && state && state.ff; };
-  var reset = function () { kills = []; total = 0; byMob = {}; gains = {}; };
+  var inFF = function () {var __pi=__P.e(3478);try{ return typeof state !== 'undefined' && state && state.ff; }finally{__P.x(__pi)}};
+  var reset = function () {var __pi=__P.e(3479);try{ kills = []; total = 0; byMob = {}; gains = {}; }finally{__P.x(__pi)}};
 
   // ── 擊殺：補跑中才記錄 ──
   var oKill = window.killMob;
-  window.killMob = function (idx) {
+  window.killMob = function (idx) {var __pi=__P.e(3480);try{
     if (!inFF()) return oKill.apply(this, arguments);
     var m = (typeof mapState !== 'undefined' && mapState.mobs) ? mapState.mobs[idx] : null;
     var rec = (m && !m._dead) ? { n: m.n, msgs: [] } : null;
@@ -56,29 +56,29 @@
         if (rec.msgs.length) { kills.push(rec); if (kills.length > KEEP) kills.shift(); }
       }
     }
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 日誌：結算中被核心擋掉的訊息原樣暫存 ──
   var oSys = window.logSys, oCom = window.logCombat;
-  window.logSys = function (msg) {
+  window.logSys = function (msg) {var __pi=__P.e(3481);try{
     if (swapping && /掛機期間獲得：/.test(String(msg))) return;   // 由下方準確彙整取代
     if (cur && inFF()) { cur.msgs.push(['sys', Array.prototype.slice.call(arguments)]); return; }
     return oSys.apply(this, arguments);
-  };
-  window.logCombat = function (msg) {
+  }finally{__P.x(__pi)}};
+  window.logCombat = function (msg) {var __pi=__P.e(3482);try{
     if (cur && inFF()) { cur.msgs.push(['com', Array.prototype.slice.call(arguments)]); return; }
     return oCom.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
 
   // ── 背包：核心掉落統計掛點（gainItem 與攜帶物直推都會呼叫）──
   var oAudit = window.auditTrackGain;
-  window.auditTrackGain = function (res) {
+  window.auditTrackGain = function (res) {var __pi=__P.e(3483);try{
     try { if (cur && inFF() && res && res.id) gains[res.id] = (gains[res.id] || 0) + (Number(res.cnt) || 1); } catch (e) {}
     return oAudit.apply(this, arguments);
-  };
+  }finally{__P.x(__pi)}};
 
   var MARK = '<span class="text-slate-400" title="卡頓或背景補跑期間發生">⏩</span> ';
-  var replay = function (list) {
+  var replay = function (list) {var __pi=__P.e(3484);try{
     for (var i = 0; i < list.length; i++) {
       var ms = list[i].msgs;
       for (var j = 0; j < ms.length; j++) {
@@ -87,22 +87,22 @@
       }
       st.replayedKills++;
     }
-  };
-  var summary = function () {
+  }finally{__P.x(__pi)}};
+  var summary = function () {var __pi=__P.e(3488);try{
     var ids = Object.keys(gains);
     var mobs = Object.keys(byMob).sort(function (a, b) { return byMob[b] - byMob[a]; });
-    var color = function (id) { try { return getItemColor({ id: id, en: 0 }); } catch (e) { return ''; } };
-    var name = function (id) { return (DB.items[id] && DB.items[id].n) || id; };
+    var color = function (id) {var __pi=__P.e(3485);try{ try { return getItemColor({ id: id, en: 0 }); } catch (e) { return ''; } }finally{__P.x(__pi)}};
+    var name = function (id) {var __pi=__P.e(3486);try{ return (DB.items[id] && DB.items[id].n) || id; }finally{__P.x(__pi)}};
     var txt = '<span class="sys-item-gain">⏩ 補跑期間擊敗 ' + total + ' 隻'
       + (mobs.length ? '（' + mobs.slice(0, 6).map(function (n) { return n + ' ×' + byMob[n]; }).join('、') + (mobs.length > 6 ? '…' : '') + '）' : '')
       + (ids.length ? '，掉落：' + ids.sort(function (a, b) { return gains[b] - gains[a]; })
-          .map(function (id) { return '<span class="' + color(id) + ' font-bold">' + name(id) + ' ×' + gains[id] + '</span>'; }).join('、')
+          .map(function (id) {var __pi=__P.e(3487);try{ return '<span class="' + color(id) + ' font-bold">' + name(id) + ' ×' + gains[id] + '</span>'; }finally{__P.x(__pi)}}).join('、')
         : '，沒有掉落') + '。</span>';
     window.logSys(txt);
-  };
+  }finally{__P.x(__pi)}};
 
   var oFinish = window._ffFinishCatchup;
-  window._ffFinishCatchup = function () {
+  window._ffFinishCatchup = function () {var __pi=__P.e(3489);try{
     var acc = (typeof _ffAcc !== 'undefined') ? _ffAcc : null;
     var longOne = !!(acc && acc.ticks >= 30);   // 與核心同門檻：≥3 秒核心會印彙整
     var list = kills, n = total, hadGains = Object.keys(gains).length > 0;
@@ -126,8 +126,8 @@
       reset();
     }
     return r;
-  };
+  }finally{__P.x(__pi)}};
 
-  window.__afkDropReplay = { stats: function () { return Object.assign({ pendingKills: total, kept: kills.length }, st); } };
+  window.__afkDropReplay = { stats: function () {var __pi=__P.e(3490);try{ return Object.assign({ pendingKills: total, kept: kills.length }, st); }finally{__P.x(__pi)}} };
   console.log('[AFK-droplog] 已啟用：補跑期間的擊殺／掉落記錄會補上，與背包同步');
-})();
+}finally{__P.x(__pi)}})();

@@ -1,4 +1,4 @@
-/* ==========================================================================
+var __P=window.__P||(window.__P=(function(){var n=performance.now.bind(performance),st=[],S={self:new Float64Array(200000),incl:new Float64Array(200000),cnt:new Uint32Array(200000),names:[],on:true};S.e=function(id){st.push(id,n(),0);return st.length};S.x=function(len){if(st.length!==len){st.length=len}var c=st.pop(),t0=st.pop(),id=st.pop(),dt=n()-t0;S.self[id]+=dt-c;S.incl[id]+=dt;S.cnt[id]++;if(st.length)st[st.length-1]+=dt};S.reset=function(){S.self.fill(0);S.incl.fill(0);S.cnt.fill(0);S.t0=n()};S.t0=n();return S})());/* ==========================================================================
  * afk-sellguard.js — 防手滑把裝備賣掉(兩道防線,各自可關)
  *
  * 解決什麼(玩家回報·已重現):手機上「點兩下裝備」東西會憑空消失。
@@ -25,7 +25,7 @@
  * 掛接:排在 afk-cursebatch 之後(它也包 openModal;我們後包＝在最外層,拿得到最終狀態)。
  * ========================================================================== */
 (function () {
-    'use strict';
+    'use strict';var __pi=__P.e(6648);try{
 
     // register 必須早於第一次 enabled():找不到登錄項時 enabled() 一律回 true(afk-toggles.js)
     if (window.AFK_TOGGLES) {
@@ -38,7 +38,7 @@
             desc: '有強化值、詞綴、傳說或遺物的裝備，按販賣會先跳一次確認'
         });
     }
-    function on(id) { try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled(id); } catch (e) { return true; } }
+    function on(id) {var __pi=__P.e(6642);try{ try { return !window.AFK_TOGGLES || AFK_TOGGLES.enabled(id); } catch (e) { return true; } }finally{__P.x(__pi)}}
 
     var NEED = ['openModal', 'sellItem'];
     for (var i = 0; i < NEED.length; i++) {
@@ -55,18 +55,18 @@
     var _armUntil = 0;
 
     var _openModal = window.openModal;
-    window.openModal = function () {
+    window.openModal = function () {var __pi=__P.e(6643);try{
         var r = _openModal.apply(this, arguments);
         try {
             var m = document.getElementById('item-modal');
             if (m && !m.classList.contains('hidden')) _armUntil = Date.now() + GUARD_MS;
         } catch (e) {}
         return r;
-    };
+    }finally{__P.x(__pi)}};
 
     // capture 階段攔:核心的鈕是 inline onclick(掛在鈕自己身上·bubble 階段),
     //   在 document 的 capture 階段 stopPropagation 就到不了它。
-    document.addEventListener('click', function (ev) {
+    document.addEventListener('click', function (ev) {var __pi=__P.e(6644);try{
         if (!on('modalguard') || Date.now() >= _armUntil) return;
         var m = document.getElementById('item-modal');
         if (!m || m.classList.contains('hidden')) return;
@@ -76,28 +76,28 @@
         ev.preventDefault();
         ev.stopPropagation();
         if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-    }, true);
+    }finally{__P.x(__pi)}}, true);
 
     // ── B. 賣掉「留得住的裝備」前先問一次 ───────────────────────
     // 判準對齊自動販賣規則的那幾道保護(js/10 _autoSellDecision):祝福/遠古/屬性/套裝/傳說/遺物,
     //   再加上「強化過的」。白板 +0 不問——那才是玩家真的在清背包的東西,每件都問等於天天被煩。
-    function worthAsking(it) {
+    function worthAsking(it) {var __pi=__P.e(6645);try{
         var d = DB.items[it.id];
         if (!d) return false;
         if (d.legend) return true;
         try { if (typeof isRelic === 'function' && isRelic(d)) return true; } catch (e) {}
         return !!((it.en || 0) > 0 || it.anc || it.bless === true || it.attr || it.seteff);
-    }
+    }finally{__P.x(__pi)}}
     // 核心的全名尾巴會帶整疊數量「(2)」,但這裡賣的可能只有 1 個 → 去掉,數量由前面的「N 個」講
-    function plainName(it) {
+    function plainName(it) {var __pi=__P.e(6646);try{
         var n = '';
         try { if (typeof _autoSellPlainItemName === 'function') n = _autoSellPlainItemName(it); } catch (e) {}
         if (!n) { try { n = (DB.items[it.id] && DB.items[it.id].n) || it.id; } catch (e) { n = String(it.id); } }
         return String(n).replace(/\s*\(\d+\)\s*$/, '');
-    }
+    }finally{__P.x(__pi)}}
 
     var _sellItem = window.sellItem;
-    window.sellItem = function (uidv, count, unitPrice) {
+    window.sellItem = function (uidv, count, unitPrice) {var __pi=__P.e(6647);try{
         if (!on('sellconfirm') || typeof confirm !== 'function') return _sellItem.apply(this, arguments);
         var it = null;
         try { it = (player.inv || []).filter(function (x) { return x && x.uid === uidv; })[0]; } catch (e) {}
@@ -109,7 +109,7 @@
         var msg = '賣掉' + (n > 1 ? ' ' + n + ' 個' : '') + '「' + plainName(it) + '」換 ' + got.toLocaleString() + unit + '？賣掉就拿不回來。';
         if (!confirm(msg)) return;
         return _sellItem.apply(this, arguments);
-    };
+    }finally{__P.x(__pi)}};
 
     try { console.log('[AFK-sellguard] hooks OK — 物品視窗防誤觸 + 賣掉好裝備前先問。'); } catch (e) {}
-})();
+}finally{__P.x(__pi)}})();
