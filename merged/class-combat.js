@@ -152,7 +152,7 @@
    if(o.kind==='pulse'){(a.pulses||(a.pulses=[])).push({skill:s,until:now()+o.seconds,next:now()+1,scale:o.scale*mult0,element:o.element});useful++;continue;}
    if(o.kind==='bite'){const B2=W.__afkPetBite;if(B2&&B2.fill)for(const t of ens())B2.fill(t);useful++;continue;}   // 用現有的寵物傷口撕咬（afk-petbite）
   }
-  recalcIfChanged(p);return {actual,useful};
+  R.recalc(p);return {actual,useful};
  }
  // 每一刻：印記爆發、累積反攻、持續脈衝、殿堂偷回復
  function tick3(p){const a=st(p);
@@ -213,7 +213,7 @@
   else if(useful&&!s.plan.ops.some(o=>o.kind==='hit')&&s.number===8&&live(target))mark(p,target).third={until:now()+8,used:false};
   // Support opening skills also establish the ordered fusion link for the current target.
   if(useful&&live(target)&&(!s.plan.ops.some(o=>o.kind==='hit')||actual>0)&&C.tree(p)?.requiresFusionTransfer){const m=mark(p,target);if(s.number===1)m.first=now()+8;if(s.number===5&&m.first>now())m.dual={until:now()+8,used:false};}
-  if(useful||actual>0){triggerPassives(p,'cast');if(s.type==='法術')W.LineageSherine?.signal(p,'cast',target,{id:s.id});}recalcIfChanged(p);return {actual,useful};
+  if(useful||actual>0){triggerPassives(p,'cast');if(s.type==='法術')W.LineageSherine?.signal(p,'cast',target,{id:s.id});}R.recalc(p);return {actual,useful};
  }
  function cast(id,target,selected,p=player){const s=C.skills.get(id);target=target||primaryEnemy(p);const why=reason(p,s,target);if(why)return {ok:false,reason:why};if(s.type==='光環')return {ok:false,reason:'請在光環頁啟用'};const c=cost(p,s);spendCharged(p,'cost');p.mp-=c.mp;p[hpKey(p)]-=c.hp;if(c.hp>0)W.LineageSherine?.signal(p,'blood',target,{amount:c.hp});W.LineageSherine?.consumeSilence(p);const cds=p.classPath.cooldowns||(p.classPath.cooldowns={}),key=s.type==='大絕'?'ult':s.type==='龍魔法'?'dragon:'+s.id:s.id;cds[key]=Date.now()+s.plan.cd*1000*(s.type==='大絕'?1:(st(p).spellDelay||1)*(typeof W.__afkCdrMult==='function'?W.__afkCdrMult(p,s):1));if(s.type==='龍魔法')cds.dragonGlobal=Date.now()+5000;
   if(s.plan.castTime){st(p).casting={at:now()+s.plan.castTime,s,target,selected};return {ok:true,charging:true};}const result=perform(p,s,target,selected);if(!state.ff&&typeof logCombat==='function')logCombat('<span style="color:#d8c58d">'+s.name+'</span>','magic');return {ok:true,...result};
@@ -221,10 +221,7 @@
  function debuff(t,source,key,value,seconds){if(!t)return;const m=ms(t),old=m.debuffs[source];if(old&&!VIRTUAL.has(old.key))t[old.key]-=old.value;m.debuffs[source]={key,value,until:now()+seconds};if(!VIRTUAL.has(key))t[key]=N(t[key])+value;mapRecipient(t,'mark');}
  function broken(t,kind){if(kind==='melee'||kind==='ranged')kind='phys';return N(ms(t).breaches[kind]?.until)>now();}
  function summon(p,s,seconds){if(p!==player)return false;const list=p.summonsV2||(p.summonsV2=[]);if(list.some(x=>x._classSpirit&&live(x)))return false;const form=typeof _sumDefaultForm==='function'?_sumDefaultForm(p):null;if(!form)return false;const limit=_sumCountFor(form,p),e=_sumTierOf(form);if(!e||limit<=0||list.filter(live).length>=limit)return false;list.push({uid:uid(),skId:'sk_summon',form,lv:e.mob.lv,hp:e.mob.hp,mhp:e.mob.hp,_atkCd:5,_classSpirit:true,_classExpires:now()+seconds});return true;}
- // 12-03 效能：施放後只有在「職業會改到的能力值」真的變了才整份重算（原本每次施放都重算）
- function statSig(p){let s='';try{s=[value(p,'maxHp'),value(p,'hit',null,{kind:'melee'}),value(p,'hit',null,{kind:'ranged'}),value(p,'hit',null,{kind:'magic'}),value(p,'critDamage'),value(p,'critDamage2'),value(p,'mr'),value(p,'ac'),value(p,'res_fire'),value(p,'res_water'),value(p,'res_wind'),value(p,'res_earth'),value(p,'resist'),value(p,'move'),value(p,'haste'),activeAuras(p).length,st(p).stance?.family||'',st(p).stance?.element||''].join('|');}catch(e){return null;}return s;}
- function recalcIfChanged(p){if(W.__classRecalcAlways){R.recalc(p);return;}const a=st(p),sig=statSig(p);if(sig===null||a.statSig!==sig||now()-N(a.statAt)>1){W.__classRecalcN=(W.__classRecalcN||0)+1;R.recalc(p);}else W.__classRecalcSkip=(W.__classRecalcSkip||0)+1;}
- function stats(p){if(!p?.d||!C.valid(p))return;const a=st(p);a.statSig=statSig(p);a.statAt=now();if(!a.baseStats||!enemies().length)a.baseStats={...p.d};if(!C.tree(p)&&!members().some(owner=>activeAuras(owner).length))return;const d=p.d;p.mhp=Math.max(1,Math.floor(p.mhp*(1+value(p,'maxHp'))));
+ function stats(p){if(!p?.d||!C.valid(p))return;const a=st(p);if(!a.baseStats||!enemies().length)a.baseStats={...p.d};if(!C.tree(p)&&!members().some(owner=>activeAuras(owner).length))return;const d=p.d;p.mhp=Math.max(1,Math.floor(p.mhp*(1+value(p,'maxHp'))));
   const trade=C.tree(p)?.tradeoff||'';const atkCut=trade.match(/攻速[−-](\d+)/);if(atkCut){d.aspd/=Math.max(.2,1-Number(atkCut[1])/100);if(d.aspdOff)d.aspdOff/=Math.max(.2,1-Number(atkCut[1])/100);}if(/施法間隔\+10%/.test(trade))st(p).spellDelay=1.1;const cut=(trade.match(/最大MP[−-](\d+)%/)||[])[1];if(tIs(p,'knight','mage')&&!cut)p.mmp=Math.max(1,Math.floor(p.mmp*.2));if(cut)p.mmp=Math.max(0,Math.floor(p.mmp*(1-Number(cut)/100)));
   if(/最大HP[−-]10%/.test(trade))p.mhp=Math.max(1,Math.floor(p.mhp*.9));
   for(const kind of ['melee','ranged','magic'])d[kind+'Hit']=N(d[kind+'Hit'])+value(p,'hit',null,{kind});for(const k of ['meleeCritDmg','rangedCritDmg','magicCritDmg'])d[k]=N(d[k])+value(p,'critDamage');d.mr=N(d.mr)+value(p,'mr');d.ac=N(d.ac)+value(p,'ac');for(const [e,k] of [['fire','resFire'],['water','resWater'],['wind','resWind'],['earth','resEarth']])d[k]=N(d[k])+value(p,'res_'+e);for(const k of ['meleeCritDmg','rangedCritDmg','magicCritDmg'])d[k]=N(d[k])+value(p,'critDamage2');for(const k of ['resFire','resWater','resWind','resEarth'])d[k]=N(d[k])+value(p,'resist');d.moveSpeedPct=N(d.moveSpeedPct)+value(p,'move');const speed=1+Math.min(1,value(p,'haste'));d.aspd=Math.max(.1,N(d.aspd)/speed);if(d.aspdOff>0)d.aspdOff=Math.max(.1,d.aspdOff/speed);p.hp=Math.min(p.hp,p.mhp);p.mp=Math.min(p.mp,p.mmp);
