@@ -121,6 +121,7 @@
     if (p.classicMode) return '經典模式沒有世界王';
     if (p.dead) return '倒下的時候不能挑戰';
     if (run()) return '這一場還沒結束';
+    try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能挑戰，先解散傭兵契約'; } catch (e) {}
     if (!tierOf(p)) return '只有瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰';
     if (mode === 'solo' ? s.solo : s.normal) return '今天已經打過了，明天再來';
     return '';
