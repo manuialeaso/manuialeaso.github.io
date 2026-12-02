@@ -17,6 +17,7 @@
   var R = function (sid) { var a = A(); try { return a && a.resolve ? a.resolve(sid) : null; } catch (e) { return null; } };
   var icon = function (id) { var d = id && DB.items[id]; try { return d && typeof getIconUrl === 'function' ? getIconUrl(d) : ''; } catch (e) { return ''; } };
   var fmt = function (s) { s = Math.max(0, Math.ceil(s)); if (s >= 3600) return Math.floor(s / 3600) + 'h'; if (s >= 600) return Math.floor(s / 60) + 'm'; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  var clock = function (s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   var fmtLong = function (s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' 分 ' : '') + x + ' 秒'; };
   var plain = function (h) { return String(h || '').replace(/<[^>]*>/g, ''); };
   var h3Item = function () {
@@ -107,7 +108,7 @@
     cur.forEach(function (r, i) {
       var el = box.querySelector('[data-afk-bi="' + i + '"]'); if (!el) return;
       var title = r.name + '｜' + (r.desc || '') + (r.sec == null ? '' : '｜剩餘 ' + fmtLong(r.sec)); if (el.title !== title) el.title = title;
-      if (r.show || r.tag) { var lb = el.querySelector('.afk-bi-t'), tx = r.tag || fmt(r.sec); if (lb && lb.textContent !== tx) lb.textContent = tx; }
+      if (r.show || r.tag) { var lb = el.querySelector('.afk-bi-t'), tx = r.tag || clock(r.sec); if (lb && lb.textContent !== tx) lb.textContent = tx; }
       if (tipKey === r.key) { var tip = document.getElementById('afk-bi-tip'), tt = tip && tip.querySelector('.t'); if (tt) tt.textContent = '剩餘 ' + fmtLong(r.sec); }
     });
     if (tipKey && !cur.some(function (r) { return r.key === tipKey; })) hideTip();
