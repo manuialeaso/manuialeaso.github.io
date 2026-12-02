@@ -666,7 +666,7 @@
   //   比例結算時，10 分鐘樣本裡掉得少的東西（遺物、龍鑽這類）改用這份長期紀錄的「每殺一隻掉幾個」×推算的殺怪數，
   //   再照機率擲骰（不是 10 分鐘掉 0 就 0、掉 1 就 ×48）。掉得多的東西（金幣以外的一般材料）照樣本比例。
   var DRATE_PREFIX = 'afk_drate_', DRATE_MAX_K = 300000, DRATE_SAMPLE_OK = 30;
-  var _scaling = false;
+  var _scaling = false, _gainDepth = 0;
   var _drate = null, _drateSlot = null, _drateDirty = false, _killDepth = 0;
   function drateKey() { var m = (typeof mapState !== 'undefined' && mapState && mapState.current) || ''; var r = false; try { r = !!(window.__afkDimRiftOn && window.__afkDimRiftOn()); } catch (e) {} return m + (r ? '#r' : ''); }
   function drateLoad() {
@@ -2070,9 +2070,10 @@
     if (typeof gainItem === 'function') {
       var _gi = gainItem;
       window.gainItem = function (id, cnt) {
-        if (_killDepth > 0 && !_scaling && id) { try { drateGain(id, cnt == null ? 1 : cnt); } catch (e) {} }
+        if (_killDepth > 0 && _gainDepth === 0 && !_scaling && id) { try { drateGain(id, cnt == null ? 1 : cnt); } catch (e) {} }   // 只記掉落本身；拿到東西時順便合成出來的（巢狀 gainItem）不算，免得跟樣本重複
         if (window.__afkGainTally && id) { try { window.__afkGainTally[id] = (window.__afkGainTally[id] || 0) + (cnt == null ? 1 : cnt); } catch (e) {} }
-        return _gi.apply(this, arguments);
+        _gainDepth++;
+        try { return _gi.apply(this, arguments); } finally { _gainDepth--; }
       };
     }
     // ── 背景分頁回前景:交回核心逐 tick 補跑(遊戲照跑),不走上游的一次結算 ──
