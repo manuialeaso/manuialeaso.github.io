@@ -298,8 +298,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-bufficons.js?v=07aeb7a74e64",
-      "sha256": "07aeb7a74e6489a83beb9b5a5015f0d32c8776a4927272180fc0975584a6cf46",
+      "url": "afk-bufficons.js?v=253a61236975",
+      "sha256": "253a61236975e4c1209a509587269e22643fa640d957fb08ce639a26d52e0408",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -323,13 +323,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-card-ascension.js?v=4ca7726dd45b",
-      "sha256": "4ca7726dd45b495fd5de91f2ad88100f87cddc049b0786aedaf8afadbbf63621",
+      "url": "afk-card-ascension.js?v=b13d30df3b9a",
+      "sha256": "b13d30df3b9ab31ff3ac93fc6dfd06f918dee63d2a53d27186896a7eb460131e",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-card-codex.js?v=b193adc9e013",
-      "sha256": "b193adc9e013812b3e6c4b9dac63010636494a20ff57223fd89d7f43f0e85d9a",
+      "url": "afk-card-codex.js?v=fa9ca9f2962f",
+      "sha256": "fa9ca9f2962f9ed3e25bd5774abf19729316fd91762f1355625ba096e1bb89fe",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2788,8 +2788,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/party-effects.js?v=55d5b5900b8d",
-      "sha256": "55d5b5900b8dfe3dc176fb644b209688549370fc63b9559297c8f4d59e3557cb",
+      "url": "world/party-effects.js?v=f636d9b99891",
+      "sha256": "f636d9b99891988645109c898aa17b9acd47100eb09eafb0e5d693de08124b9c",
       "type": "text/javascript; charset=utf-8"
     },
     {

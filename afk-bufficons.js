@@ -17,6 +17,7 @@
   var R = function (sid) { var a = A(); try { return a && a.resolve ? a.resolve(sid) : null; } catch (e) { return null; } };
   var icon = function (id) { var d = id && DB.items[id]; try { return d && typeof getIconUrl === 'function' ? getIconUrl(d) : ''; } catch (e) { return ''; } };
   var fmt = function (s) { s = Math.max(0, Math.ceil(s)); if (s >= 3600) return Math.floor(s / 3600) + 'h'; if (s >= 600) return Math.floor(s / 60) + 'm'; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+  var clock = function (s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   var fmtLong = function (s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m ? m + ' 分 ' : '') + x + ' 秒'; };
   var plain = function (h) { return String(h || '').replace(/<[^>]*>/g, ''); };
   var h3Item = function () {
@@ -52,14 +53,27 @@
       });
       if (S.BUFF.bone && b[S.BUFF.bone] > 0) { var bid = S.ids().bone, bd = DB.items[bid]; out.push({ key: S.BUFF.bone, id: bid, name: S.NAMES[S.BUFF.bone], desc: plain(bd && bd.d), sec: b[S.BUFF.bone] }); }   // 骸之護符（2026-11-03）
     }
+    try { clothRows(p, out); } catch (e) {}
     return out;
+  };
+  // 12-03（Ping）：聖衣的冷卻倒數、連續戰鬥剩餘時間與光輝次數常駐顯示在增益圖示列（圖示上直接看得到數字）
+  var CLOTH_IMG = 'assets/icons/items/鑽石卡.png', CLOTH_FIGHT = 18000;
+  var clothRows = function (p, out) {
+    var s = p.cardAscension; if (!s || p.classicMode) return;
+    var cd = Math.max(0, (Number(s.samsaraCdUntil) || 0) - Date.now());
+    if (cd > 0) out.push({ key: 'cloth_cd', img: CLOTH_IMG, name: '聖衣冷卻中', desc: '連續戰鬥三十分鐘後聖衣剝離，倒數結束才能再穿上；這段時間可以先用其他變身。修復過的聖衣不受影響。', sec: cd / 1000, show: true });
+    var f = p.poly; if (!(f && f.cardAscensionTier === 'samsara' && p.buffs && p.buffs.poly > 0)) return;
+    var id = f.cardAscensionId, c = id && s.cloth && s.cloth[id], fixed = !!(c && (c.recoveredAt || c.grade || c.ex || c.special)), SC = W.__afkSaintCloth, glow = '', tag = '';
+    try { if (id && SC && SC.usesOf && !(s.sealed || {})[id] && !(c && c.ex)) { if (SC.dim && SC.dim(id, p)) { glow = '已失去光輝，用雅典娜祝福可以恢復。'; tag = '0／' + SC.USES; } else { var left = Math.max(0, SC.USES - SC.usesOf(id, p)); glow = '光輝還剩 ' + left + '／' + SC.USES + ' 次。'; tag = left + '／' + SC.USES; } } } catch (e) {}
+    if (!fixed) out.push({ key: 'cloth_on', img: CLOTH_IMG, name: String(f.n || '聖衣'), desc: '沒有回安全區、連續戰鬥滿三十分鐘，聖衣會剝離並冷卻三十分鐘；回到安全區就重新計算。' + glow, sec: Math.max(0, CLOTH_FIGHT - (Number(s.samsaraFight) || 0)) / 10, show: true });
+    else if (tag) out.push({ key: 'cloth_glow', img: CLOTH_IMG, name: String(f.n || '聖衣'), desc: '這件聖衣沒有連續戰鬥的時間限制。' + glow, sec: null, tag: tag });
   };
 
   var css = function () {
     if (document.getElementById('afk-bufficons-css')) return;
     var s = document.createElement('style'); s.id = 'afk-bufficons-css';
     s.textContent = '#afk-buff-extra{display:contents}'
-      + '.afk-bi{cursor:pointer}'
+      + '.afk-bi{cursor:pointer;position:relative}'
       + '.afk-bi .afk-bi-t{position:absolute;left:0;right:0;bottom:0;font:700 9px/11px sans-serif;text-align:center;color:#fef9c3;background:rgba(2,6,23,.72);text-shadow:0 0 2px #000;pointer-events:none}'
       + '#afk-bi-tip{position:fixed;z-index:10050;max-width:min(280px,86vw);background:#0f172a;border:1px solid #a78bfa;border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:12px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.6)}'
       + '#afk-bi-tip b{color:#fde68a}#afk-bi-tip .t{color:#93c5fd}';
@@ -70,7 +84,7 @@
   var showTip = function (el, r) {
     hideTip(); tipKey = r.key;
     var t = document.createElement('div'); t.id = 'afk-bi-tip';
-    t.innerHTML = '<b>' + esc(r.name) + '</b><div>' + esc(r.desc || '') + '</div><div class="t">剩餘 ' + fmtLong(r.sec) + '</div>';
+    t.innerHTML = '<b>' + esc(r.name) + '</b><div>' + esc(r.desc || '') + '</div>' + (r.sec == null ? '' : '<div class="t">剩餘 ' + fmtLong(r.sec) + '</div>');
     document.body.appendChild(t);
     var rc = el.getBoundingClientRect(), w = t.offsetWidth, x = Math.min(window.innerWidth - w - 8, Math.max(8, rc.left + rc.width / 2 - w / 2));
     t.style.left = x + 'px'; t.style.top = Math.min(window.innerHeight - t.offsetHeight - 8, rc.bottom + 6) + 'px';
@@ -84,16 +98,17 @@
     if (!box || box.parentNode !== bar) { if (box) box.remove(); box = document.createElement('div'); box.id = 'afk-buff-extra'; bar.appendChild(box); box.dataset.sig = ''; }
     css();
     cur = rows(p);
-    var sig = cur.map(function (r) { return r.key + '|' + r.id; }).join(',');
+    var sig = cur.map(function (r) { return r.key + '|' + (r.id || r.img || ''); }).join(',');
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig;
       box.innerHTML = cur.map(function (r, i) {
-        return '<button type="button" class="status-icon afk-bi" data-afk-bi="' + i + '"><img src="' + esc(icon(r.id)) + '" alt="' + esc(r.name) + '"></button>';
+        return '<button type="button" class="status-icon afk-bi" data-afk-bi="' + i + '"><img src="' + esc(r.img || icon(r.id)) + '" alt="' + esc(r.name) + '">' + (r.show || r.tag ? '<span class="afk-bi-t"></span>' : '') + '</button>';
       }).join('');
     }
     cur.forEach(function (r, i) {
       var el = box.querySelector('[data-afk-bi="' + i + '"]'); if (!el) return;
-      var title = r.name + '｜' + (r.desc || '') + '｜剩餘 ' + fmtLong(r.sec); if (el.title !== title) el.title = title;
+      var title = r.name + '｜' + (r.desc || '') + (r.sec == null ? '' : '｜剩餘 ' + fmtLong(r.sec)); if (el.title !== title) el.title = title;
+      if (r.show || r.tag) { var lb = el.querySelector('.afk-bi-t'), tx = r.tag || clock(r.sec); if (lb && lb.textContent !== tx) lb.textContent = tx; }
       if (tipKey === r.key) { var tip = document.getElementById('afk-bi-tip'), tt = tip && tip.querySelector('.t'); if (tt) tt.textContent = '剩餘 ' + fmtLong(r.sec); }
     });
     if (tipKey && !cur.some(function (r) { return r.key === tipKey; })) hideTip();
@@ -114,5 +129,7 @@
     };
     try { (0, eval)('renderStatusIconBar = window.renderStatusIconBar'); } catch (e) {}
   }
+  // 聖衣倒數每秒更新一次（站在安全區沒有戰鬥時，狀態列不會自己重畫）
+  setInterval(function () { try { var p = P(), s = p && p.cardAscension; if (!s || (typeof state !== 'undefined' && state.ff)) return; if ((Number(s.samsaraCdUntil) || 0) > Date.now() || cur.some(function (r) { return r.key.indexOf('cloth_') === 0; })) render(); } catch (e) {} }, 1000);
   W.__afkBuffIcons = { rows: rows, render: render, fmt: fmt };
 })();

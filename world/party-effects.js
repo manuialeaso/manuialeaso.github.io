@@ -83,7 +83,7 @@ window.GiranPartyEffects=(()=>{
       const merchant=window.GiranMagicMerchant;
       for(const id of merchant?.allKeys||[]){const sec=merchant.seconds(p,id);if(sec>0)add(id,BUFF_NAMES[id]||DB.skills[id]?.n||id,'倫德羅強化',p,sec,'倫德羅');}
       for(const row of window.__afkBuffIcons?.rows(p)||[]){
-        if(!row.key.startsWith('ttmi_food:')&&row.sec>0)add(row.key,row.name,'個人補給',p,row.sec,p.name);
+        if(!row.key.startsWith('ttmi_food:')&&row.sec>0)add(row.key,row.name,row.key.startsWith('cloth_')?'聖衣':'個人補給',p,row.sec,p.name);
         if(row.desc&&rows.has(row.key))rows.get(row.key).description=row.desc;
       }
       for(const [id,s] of Object.entries(p.buffs||{})){
