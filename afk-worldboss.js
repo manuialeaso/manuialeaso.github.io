@@ -21,23 +21,25 @@
   var on = function () { return !T || T.enabled('worldboss'); };
   var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
-  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 1e9, dream: 3e8, mad: 1e8 }, SOLO_HP = 1e8;
+  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 1e18, dream: 3e17, mad: 1e17 }, SOLO_HP = 1e16;   // 12-03 02:10 Ping：血量 100 京、單人 1 京（夢域鏡、瘋狂席琳照原本 10：3：1 的比例）
+  var LIFE_HP = 1e9, SEC = 10;
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
   // 星期日=0 … 星期六=6（台灣時間）
+  //   parts：同時在場的王（名字、借用外觀、屬性）；fast：王與小怪出手快幾倍；slow：我方出手間隔變幾倍；adds：叫小怪；ac／mr：高物防、高魔防
   var BOSSES = [
-    { n: '殷海薩的殘影', proto: ['殷海薩', '巴風特'], mult: 1.5 },
-    { n: '次元異變巨蟻女皇', proto: ['巨蟻女皇', '巴風特'] },
-    { n: '星辰不死鳥', proto: ['不死鳥', '巴風特'] },
-    { n: '永夜冰之女王', proto: ['冰之女王', '巴風特'] },
-    { n: '至高死亡騎士', proto: ['死亡騎士', '巴風特'] },
-    { n: '地獄使者巴風特', proto: ['巴風特'] },
-    { n: '裂縫四龍', proto: ['安塔瑞斯', '巴風特'] }
+    { n: '殷海薩的殘影', proto: ['殷海薩', '巴風特'], mult: 1.5, gauntlet: true, adds: true, fast: 1.5, slow: 1.5 },
+    { n: '次元異變巨蟻女皇', proto: ['巨蟻女皇', '巴風特'], adds: true, fast: 3 },
+    { n: '星辰不死鳥', proto: ['不死鳥', '巴風特'], phoenix: true },
+    { n: '永夜冰之女王', proto: ['冰之女王', '巴風特'], adds: true, slow: 3 },
+    { n: '至高死亡騎士', proto: ['死亡騎士', '巴風特'], adds: true, ac: -160, parts: [['至高死亡騎士・炎', 'fire'], ['至高死亡騎士・潮', 'water'], ['至高死亡騎士・嵐', 'wind'], ['至高死亡騎士・岩', 'earth']] },
+    { n: '地獄使者巴風特', proto: ['巴風特'], adds: true, mr: 220, parts: [['地獄使者巴風特', 'none'], ['地獄使者巴列斯', 'none', ['巴列斯', '巴風特']]] },
+    { n: '裂縫四龍', proto: ['安塔瑞斯', '巴風特'], adds: true, parts: [['被侵蝕的地龍', 'earth', ['安塔瑞斯']], ['被侵蝕的水龍', 'water', ['法利昂', '安塔瑞斯']], ['被侵蝕的火龍', 'fire', ['巴拉卡斯', '安塔瑞斯']], ['被侵蝕的風龍', 'wind', ['林德拜爾', '安塔瑞斯']]] }
   ];
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString(); };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e8 ? (Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? (Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? (Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? (Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? (Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };   // 用 getUTC* 讀＝台灣時間
   var dayKey = function () { return tw().toISOString().slice(0, 10); };
@@ -58,13 +60,24 @@
   L.addItem(POTION, { n: '巔峰點數藥水', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '凝著世界王殘響的藥水，能讓巔峰等級提升 1 級。' });
 
   // ── 怪物與戰場 ──
-  var protoOf = function (b) { for (var i = 0; i < b.proto.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === b.proto[i]) return k; return null; };
-  var defineBoss = function () {
-    var b = today(), pk = protoOf(b), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
-    ['n', 'afkTtmi', 'hard', 'img', 'transformTo', 'regenHp', 'regenFix', 'regenEvery'].forEach(function (k) { delete base[k]; });
-    DB.mobs[BOSS] = Object.assign(base, { n: b.n, boss: true, s: 'L', e: 'none', lv: 100, hp: REAL_HP, ac: -80, mr: 100, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動', afkWorldBoss: true });
-    if (pk && DB.mobs[pk].img) DB.mobs[BOSS].img = DB.mobs[pk].img;
-    try { L.aliasAnim(b.n, DB.mobs[pk] ? DB.mobs[pk].n : b.proto[0]); } catch (e) {}
+  var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWorldBoss) return k; return null; };
+  var MINION = 'afk_worldboss_minion';
+  var mkMob = function (id, name, protoNames, over) {
+    var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
+    Object.keys(base).forEach(function (k) { if (/^(n|afkTtmi|hard|img|transformTo|regenHp|regenFix|regenEvery)$/.test(k) || /drop|loot|item/i.test(k)) delete base[k]; });
+    DB.mobs[id] = Object.assign(base, { n: name, lv: 100, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動' }, over);
+    if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
+    try { L.aliasAnim(name, pk ? DB.mobs[pk].n : protoNames[0]); } catch (e) {}
+    return DB.mobs[id];
+  };
+  //   定義這一場要用的王（多隻的話是 BOSS、BOSS_1、BOSS_2…）與小怪
+  var defineBoss = function (b) {
+    b = b || today();
+    var parts = b.parts || [[b.n, 'none']];
+    parts.forEach(function (pt, i) {
+      mkMob(i ? BOSS + '_' + i : BOSS, pt[0], pt[2] || b.proto, { boss: true, s: 'L', e: pt[1] || 'none', hp: REAL_HP, ac: b.ac || -80, mr: b.mr || 100, afkWorldBoss: true });
+    });
+    mkMob(MINION, b.n + '的眷屬', b.proto, { boss: false, hp: 5e7, ac: -40, mr: 60, afkWbMinion: true });
     return b;
   };
   (function () {
@@ -105,14 +118,23 @@
     try { if (typeof applyAreaBackground === 'function') applyAreaBackground(); } catch (e) {}
     try { renderMobs(); syncMapSelectors(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
   };
+  //   這一場現在面對的王：星期日的計時戰前六段是星期一～六的王，第七段才是殷海薩的殘影
+  var curBoss = function (r) { r = r || run(); if (!r) return today(); var b = BOSSES[r.wd]; return b.gauntlet && (r.phase || 0) < 6 ? BOSSES[(r.phase || 0) + 1] : b; };
+  var speedOf = function (r) { var day = BOSSES[r.wd], b = curBoss(r); return (b.fast || 1) * (day.gauntlet && b !== day ? 1 : 1) * (r.rage ? 1.5 : 1); };
   var placeBoss = function () {
-    var p = P(), base = JSON.parse(JSON.stringify(DB.mobs[BOSS])), lv = Math.max(80, Number(p && p.lv) || 80), k = lv / 100;
-    base.lv = lv;
-    if (Array.isArray(base.dmg)) base.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k * 1.2))];
-    base.hit = Math.round((base.hit || 60) * k * 1.2); base.db = Math.round((base.db || 0) * k);
+    var p = P(), r = run(), b = defineBoss(curBoss(r)), parts = b.parts || [[b.n]], lv = Math.max(80, Number(p && p.lv) || 80), k = lv / 100;
+    var slots = parts.length >= 4 ? [0, 1, 3, 4] : parts.length === 2 ? [1, 3] : [2];
     mapState.mobs = [null, null, null, null, null]; mapState.spawnAt = [null, null, null, null, null];
-    L.boss.place(2, base, { mobId: BOSS, afkWorldBoss: true });
-    try { mapState.targetIdx = 2; } catch (e) {}
+    parts.forEach(function (pt, i) {
+      var id = i ? BOSS + '_' + i : BOSS, base = JSON.parse(JSON.stringify(DB.mobs[id]));
+      base.lv = lv;
+      if (Array.isArray(base.dmg)) base.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k * 1.2 * (r && r.rage ? 2 : 1)))];
+      base.hit = Math.round((base.hit || 60) * k * 1.2); base.db = Math.round((base.db || 0) * k);
+      base.atkSpd = Math.max(0.2, (Number(base.atkSpd) || 1.6) / (r ? speedOf(r) : 1));
+      L.boss.place(slots[i], base, { mobId: id, afkWorldBoss: true });
+    });
+    try { mapState.targetIdx = slots[0]; } catch (e) {}
+    try { if (!state.ff) renderMobs(); } catch (e) {}
   };
   var why = function (mode) {
     var p = P(), s = store(); if (!p || !s) return '沒有角色';
@@ -128,21 +150,25 @@
   };
   var enter = function (mode) {
     var p = P(), s = store(), w = why(mode); if (w) { sys('<span class="text-rose-300">' + esc(w) + '。</span>'); return false; }
-    var b = defineBoss(), tier = tierOf(p);
+    var b = today(), tier = tierOf(p);
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     if (mode === 'solo') s.solo = 1; else s.normal = 1;   // 進場就算用掉今天這一次
-    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, boss: b.n, mult: b.mult || 1, cap: mode === 'solo' ? SOLO_HP : TIER_HP[tier], start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
+    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: tw().getUTCDay(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: mode === 'solo' ? SOLO_HP : TIER_HP[tier], start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBoss();
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王「' + esc(b.n) + '」現身！' + (mode === 'solo' ? '單人挑戰：只有你自己上場，傭兵在場邊等候。' : TIER_N[tier] + '難度。') + '5 分鐘內盡量削下牠的力量（目標 ' + big(s.run.cap) + '）。</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
+    try { calcStats(); } catch (e) {}
     showBattle(); hud();
     return true;
   };
   var give = function (id, n) { if (!(n > 0)) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-worldboss] 發獎', e); return 0; } };
   var settle = function (r) {
-    var s = store(), pct = r.dmg / r.cap * 100, out = [];
+    var s = store(), day = BOSSES[r.wd] || {}, out = [];
+    //   星期日：六隻都打倒才算世界王獎勵（百分比只看對殷海薩的殘影打出的量）；沒打完只有參加獎
+    var pct = day.gauntlet ? ((r.phase || 0) >= 6 ? (r.dmg - (r.phaseBase || 0)) / r.cap * 100 : 0) : r.dmg / r.cap * 100;
+    if (day.gauntlet && (r.phase || 0) < 6) out.push('六隻世界王只打倒 ' + (r.phase || 0) + ' 隻，沒能見到' + day.n);
     if (r.mode === 'solo') {
       var base = pct >= 100 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0, got = Math.min(base, Math.max(0, WK_POTION - s.wkPotion));
       var extra = (pct >= 250 ? 1 : 0) + (pct >= 300 ? 1 : 0);
@@ -169,6 +195,7 @@
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
+    try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
   };
 
@@ -194,8 +221,9 @@
         if (r && p) {
           if (!here()) finish('leave');
           else {
-            if (!bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = (r.banked || 0) + dealt(); placeBoss(); }
+            if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = (r.banked || 0) + dealt(); placeBoss(); }
             r.dmg = Math.max(r.dmg || 0, (r.banked || 0) + dealt());
+            try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
             else if (Date.now() >= r.until) finish('time');
           }
@@ -205,14 +233,63 @@
       return r0;
     };
   }
+  // ── 王的技能與機制（每秒跑一次）──
+  var say = function (name, color, text) { try { L.clog('<span style="color:' + color + ';font-weight:700">【' + name + '】</span>' + text); } catch (e) {} };
+  var nameOf = function (t) { return t === P() ? '你' : esc(t.name || t._allyName || t.n || '隊友'); };
+  var team = function () { var r = run(), p = P(); if (r && r.mode === 'solo') return p && !p.dead ? [p] : []; try { return L.boss.party(); } catch (e) { return p ? [p] : []; } };
+  var mhpOf = function (t) { return Number(t.mhp) || Number(t.maxHp) || Number(t.hp) || 1; };
+  var hpOf = function (t) { return t === P() ? t.hp : t.curHp; };
+  var hit = function (t, pct) { try { L.boss.hurt(t, mhpOf(t) * pct, false); } catch (e) {} };
+  var pickOne = function () { var a = team(); return a.length ? a[Math.floor(Math.random() * a.length)] : null; };
+  var stun = function (t, ticks) { try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(t, 'stun', ticks, bosses()[0]); else if (t.statuses) t.statuses.stun = ticks; } catch (e) {} };
+  var dispel = function (t) { var n = 0, b = t && t.buffs; if (!b) return 0; Object.keys(b).forEach(function (k) { if (b[k] > 0 && DB.skills && DB.skills[k] && k !== 'poly') { b[k] = 0; n++; } }); return n; };
+  var every = function (r, key, sec) { var now = Date.now(); if (!r.cd) r.cd = {}; if (!r.cd[key]) { r.cd[key] = now + sec * 1000; return false; } if (now < r.cd[key]) return false; r.cd[key] = now + sec * 1000; return true; };
+  var mech = function (r, p) {
+    var now = Date.now(); if (now - (r.mechAt || 0) < 1000) return; r.mechAt = now;
+    var b = curBoss(r), day = BOSSES[r.wd] || {}, color = '#fbbf24', bn = esc(b.n);
+    // 星期日的計時戰：這一隻打出目標血量就算打倒，換下一隻
+    if (day.gauntlet && (r.phase || 0) < 6 && r.dmg - (r.phaseBase || 0) >= r.cap) {
+      r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.dmg; r.cd = {}; r.dots = [];
+      var nb = curBoss(r); r.boss = nb.n;
+      sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 倒下了。' + (r.phase >= 6 ? '六隻世界王都被擊退，' + esc(nb.n) + ' 終於現身！' : '下一個是' + esc(nb.n) + '（' + r.phase + '／6）。') + '</span>');
+      mapState.mobs = [null, null, null, null, null]; placeBoss(); try { calcStats(); } catch (e) {}
+      return;
+    }
+    // 不死鳥：每條命 10 億，倒下 5 秒後重生，重生時吸乾全隊 MP；每 15 秒全隊失去 10% 生命
+    if (b.phoenix) {
+      if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); } return; }
+      var life = Math.floor(r.dmg / LIFE_HP);
+      if (life > (r.lives || 0)) { r.lives = life; r.banked = r.dmg; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
+      if (every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
+    }
+    // 持續傷害（中毒、流血）
+    r.dots = (r.dots || []).filter(function (d) { return d.until > now; });
+    r.dots.forEach(function (d) { team().forEach(function (t) { if (!d.who || d.who === (t === p ? 'p' : t._slot || t.name)) hit(t, d.pct); }); });
+    // 每一隻都有的八種技能
+    if (every(r, 'aoe', 20)) { team().forEach(function (t) { hit(t, 0.08); }); say('震盪', color, bn + ' 的力量橫掃全場，全隊失去最大生命的 8%。'); }
+    if (every(r, 'stun', 30)) { var t1 = pickOne(); if (t1) { stun(t1, 3 * SEC); say('暈眩', color, nameOf(t1) + ' 被震得動彈不得（3 秒）。'); } }
+    if (every(r, 'dispel', 45)) { var n = 0; team().forEach(function (t) { n += dispel(t); }); if (n) { try { calcStats(); } catch (e) {} say('相消', color, bn + ' 抹去了全隊身上的 ' + n + ' 個增益。'); } }
+    if (every(r, 'reflect', 40)) { r.reflect = dealt() + (r.banked || 0); say('反彈', color, bn + ' 張開了反彈的障壁，下一次打在牠身上的傷害會彈回來。'); }
+    else if (r.reflect != null && r.dmg > r.reflect) { r.reflect = null; var t2 = p.dead ? pickOne() : p; if (t2) { hit(t2, 0.20); say('反彈', color, '障壁把傷害彈了回來，' + nameOf(t2) + ' 失去最大生命的 20%。'); } }
+    if (every(r, 'chase', 25)) { var low = team().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (low) { hit(low, 0.15); say('追擊', color, bn + ' 盯上了最虛弱的' + nameOf(low) + '，追加最大生命 15% 的傷害。'); } }
+    if (every(r, 'poison', 35)) { r.dots.push({ until: now + 8000, pct: 0.02 }); say('中毒', color, '毒霧瀰漫，全隊每秒失去最大生命的 2%（8 秒）。'); }
+    if (every(r, 'bleed', 50)) { var t3 = pickOne(); if (t3) { r.dots.push({ until: now + 10000, pct: 0.03, who: t3 === p ? 'p' : (t3._slot || t3.name) }); say('流血', color, nameOf(t3) + ' 被撕開了傷口，每秒失去最大生命的 3%（10 秒）。'); } }
+    if (!r.rage && r.until - now <= 60000) { r.rage = 1; bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / 1.5); }); say('暴走', '#f87171', bn + ' 暴走了！最後一分鐘，牠的攻擊加倍、出手更快。'); }
+    // 叫小怪
+    if (b.adds && every(r, 'adds', 30)) { var got = 0; try { got = L.boss.summon(MINION, 2, { afkWbMinion: true }); } catch (e) {} if (got) { mapState.mobs.forEach(function (m) { if (m && m.afkWbMinion && !m._wbSped) { m._wbSped = 1; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / (b.fast || 1)); } }); say('呼喚', color, bn + ' 喚來了 ' + got + ' 名眷屬。'); } }
+  };
+  // 我方出手間隔變慢（星期三 ×3；星期日 ×1.5）
+  var slowNow = function () { var r = run(); if (!r || !here()) return 1; return curBoss(r).slow || 1; };
+  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { var f = slowNow(); if (f > 1 && p && p.d) { if (p.d.aspd > 0) p.d.aspd *= f; if (p.d.aspdOff > 0) p.d.aspdOff *= f; } });
   var hud = function () {
     hud.at = Date.now();
     var box = document.getElementById('afk-wb-hud'), r = run();
     if (!r || !here()) { if (box) box.remove(); return; }
     var bv = document.getElementById('battle-view'); if (!bv) return;
     if (!box) { box = document.createElement('div'); box.id = 'afk-wb-hud'; box.style.cssText = 'position:absolute;top:8px;right:8px;z-index:30;min-width:190px;max-width:46%;background:rgba(30,20,5,.84);border:1px solid #d97706;border-radius:10px;padding:8px 10px;color:#e2e8f0;font-size:13px;line-height:1.5;pointer-events:none'; if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box); }
-    var pct = r.dmg / r.cap * 100, next = '';
-    if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
+    var day = BOSSES[r.wd] || {}, pct = (r.dmg - (day.gauntlet ? (r.phaseBase || 0) : 0)) / r.cap * 100, next = '';
+    if (day.gauntlet && (r.phase || 0) < 6) next = '第 ' + ((r.phase || 0) + 1) + '／6 隻';
+    else if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
     else next = pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : '全部達成';
     box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - Date.now()) + '</span></div>'
       + '<div>已削下 <b style="color:#fde68a">' + big(r.dmg) + '</b>／' + big(r.cap) + '</div>'
@@ -228,6 +305,31 @@
       return r0;
     };
     Object.keys(oLoad).forEach(function (k) { if (!(k in W.loadGame)) W.loadGame[k] = oLoad[k]; });
+  }
+
+  // ── 巔峰點數藥水：喝了巔峰等級 +1（一轉 Lv100 開放巔峰之後才能喝；滿級不能喝）──
+  var drink = function () {
+    var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '現在不能使用';
+    if (p.classicMode) return '經典模式不能使用';
+    var g = null; try { g = G.read(p); } catch (e) {}
+    if (!g || !g.paragon || !(Number(p.rebirth) >= 1) || !(Number(p.lv) >= 100)) return '一轉 Lv100 開放巔峰之後才能使用';
+    if (g.paragon.level >= C.PMAX) return '巔峰等級已經到頂了';
+    if (!K.take(POTION, 1)) return '身上沒有巔峰點數藥水';
+    g.paragon.level += 1;
+    try { G.sync(); } catch (e) {} try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
+    sys('<span class="font-bold text-yellow-300">你喝下巔峰點數藥水，巔峰等級提升到 ' + g.paragon.level + '。</span>');
+    return '';
+  };
+  DB.items[POTION].noUse = false; DB.items[POTION].eff = 'afk_paragon_potion';
+  if (typeof W.useItem === 'function') {
+    var oUse = W.useItem;
+    W.useItem = function (uid) {
+      var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
+      if (d && d.eff === 'afk_paragon_potion') { var w = drink(); if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
+      return oUse.apply(this, arguments);
+    };
+    Object.keys(oUse).forEach(function (k) { if (!(k in W.useItem)) W.useItem[k] = oUse[k]; });
+    try { (0, eval)('useItem = window.useItem'); } catch (e) {}
   }
 
   // ── 諾恩的面板 ──
@@ -249,6 +351,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
-  W.__afkWorldBoss = { enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();
