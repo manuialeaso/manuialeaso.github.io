@@ -56,17 +56,19 @@
   };
   try { (0, eval)('killMob = window.killMob'); } catch (e) {}
 
-  var lastAt = 0;
+  var lastAt = 0, mem = null, memSlot = null;
   function count() {
     var p = P(); if (!p || p.classicMode || p.afkProofComp || !here() || offline()) return;
     var h = hoursOf(p); if (h.on + h.off <= 0) { p.afkProofComp = { n: 0, at: Date.now() }; return; }
-    var s = read() || { k: 0, ms: 0 }, now = Date.now();
+    if (!mem || memSlot !== currentSlot) { mem = read() || { k: 0, ms: 0 }; memSlot = currentSlot; lastAt = 0; }   // 量測進度放記憶體，每 50 隻寫一次（重新整理後接著量）
+    var s = mem, now = Date.now();
     if (lastAt && now - lastAt < 5000) s.ms += now - lastAt;   // 只算連續在打的時間（中間停超過 5 秒不算）
     lastAt = now; s.k++;
     if (s.ms < MEASURE_MS) { if (s.k % 50 === 0) write(s); return; }
     var perHour = s.k / (s.ms / 3600000);
     var n = Math.min(CAP, Math.floor((h.on + h.off) * perHour * RATE * RATIO));
     p.afkProofComp = { n: n, at: now, on: h.on, off: h.off, kph: Math.round(perHour) };
+    mem = null;
     try { localStorage.removeItem(KEY + currentSlot); } catch (e) {}
     if (n > 0) {
       try { gainItem(PROOF, n, true, true); } catch (e) {}

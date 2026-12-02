@@ -160,7 +160,7 @@
       var k = src + '|' + name, a = mAcc[k];
       if (!a) { a = mAcc[k] = { src: src, name: name, hit: 0, dmg: 0, crit: 0, miss: 0, kill: 0, heal: 0 }; mOrder.push(k); }
       a.hit += hit; a.dmg += dmg; a.heal += heal; a.miss += miss; a.kill += kill;
-      if (hit && /爆|會心|重擊/.test(t)) a.crit++;
+      if (hit && /\(爆\)|爆擊!|會心一擊|重擊!/.test(t)) a.crit++;
       if (!mTimer) mTimer = setTimeout(mergeFlush, MERGE_MS);
       return true;
     };
