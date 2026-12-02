@@ -445,7 +445,7 @@
       + shopHtml(s)
       + relicHtml()
       + '</div>';
-    if (!keep) { rank.rows = null; rank.err = ''; loadRank(div); }
+XX
     div.onclick = function (e) {
       if (e.target.closest && e.target.closest('[data-wbclaim]')) { claimRank(div); return; }
       var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
