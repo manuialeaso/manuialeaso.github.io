@@ -564,6 +564,7 @@
   });
   function elementalDamage(a,t,amount,ele,d) {
     if(!enabled()||!equipped(d))return false;
+    if(a===owner()&&typeof W.__afkFixedMagic==='function')amount=W.__afkFixedMagic(a,amount);   // 12-02 魔力公式：玩家的固定數值魔法觸發 × 魔法傷害面板
     runDamage(t,amount,d,'element',{actor:a,type:'magic',element:ele,settle:false});return true;
   }
   wrap('procLightArrow', function (native) { return function (t) {
@@ -606,7 +607,7 @@
       if(a===owner()&&!d.ranged&&typeof applyPlayerWeakExpose==='function')applyPlayerWeakExpose(t);
       else if(d.weakExpose&&!d.ranged&&Math.random()*100<(d.relicExposeChance||12))t.weakExpose=Math.min(mastery('k_chainblade',a)?5:3,number(t.weakExpose)+number(d.relicExposeLayers,1));
       if(!d.relicOwnsBleed&&!a.classicMode&&typeof weaponHasBleed==='function'&&weaponHasBleed(ref.id)&&Math.random()<(d.relicPlus>=10?1:number(a.d.str)/60))r.api.dot(t,'bleed',{owner:a,source:key(d),ascended:d.relicAsc!=null,layers:1,damage:(res.relicSnapshot||res.dmg)*(.2+number(d.relicBleedBonus)/100),duration:8,cap:50});
-      if(d.onHitEleDmg&&(!d.onHitEleDmg.rate||Math.random()*100<d.onHitEleDmg.rate))runDamage(t,d.onHitEleDmg.dmg,d,'element',{actor:a,type:'magic',element:d.onHitEleDmg.ele,react:true});
+      if(d.onHitEleDmg&&(!d.onHitEleDmg.rate||Math.random()*100<d.onHitEleDmg.rate))runDamage(t,a===owner()&&typeof W.__afkFixedMagic==='function'?W.__afkFixedMagic(a,d.onHitEleDmg.dmg):d.onHitEleDmg.dmg,d,'element',{actor:a,type:'magic',element:d.onHitEleDmg.ele,react:true});
       if(d.procBurn&&Math.random()*100<d.procBurn.rate)r.api.dot(t,'burn',{owner:a,source:key(d),ascended:d.relicAsc!=null,layers:1,damage:d.procBurn.dmg||10,duration:d.procBurn.dur||5,element:'fire'});
       if(d.procPoisonPct&&Math.random()*100<d.procPoisonPct.rate)r.api.dot(t,'poison',{owner:a,source:key(d),ascended:d.relicAsc!=null,layers:1,damage:(res.relicSnapshot||res.dmg)*(d.procPoisonPct.pct||.2),duration:d.procPoisonPct.dur||10,cap:50});
       if(d.onHitCastSkill&&r.api.cooldown(a,key(d),'nativeOnHitCast',d.onHitCastSkill.cdSec||5)){

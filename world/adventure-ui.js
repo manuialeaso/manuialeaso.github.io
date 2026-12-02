@@ -420,6 +420,9 @@
   events.setAttribute('aria-label','世界事件');
   events.append(make('span','ga-event-label','世界事件'),badges,make('span','ga-no-events','目前沒有事件'));
   place.append(events);
+  // 12-02 Ping：經典模式沒有世界事件，這一列不顯示
+  const eventsForMode=()=>{try{const hide=!!(typeof player!=='undefined'&&player&&player.classicMode);if(events.hidden!==hide){events.hidden=hide;events.style.display=hide?'none':'';}}catch{}};
+  eventsForMode();setInterval(eventsForMode,2000);
   function arrangeStatuses(){
     if(GiranPartyView.mobile()){
       if(phoneStatus.isConnected)return;
