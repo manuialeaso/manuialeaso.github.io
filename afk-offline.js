@@ -396,7 +396,7 @@
   // 📝 快轉狀態代碼 → 給玩家看的中文。紀錄裡只存代碼,顯示端(離線掛機紀錄／診斷檔)才轉字——
   //   舊紀錄沒有這欄、或代碼是新版才有的,一律回空字串不顯示,不會露出生代碼。
   var FAST_WHY_TEXT = {
-    scaled:         '比例結算：前 10 分鐘實際模擬，其餘時間照這 10 分鐘的收益比例入帳',
+    scaled:         '快速結算：先實際打 10 分鐘，其餘時間照這 10 分鐘的收益推算；遺物等稀有掉落依這張地圖平常的掉落率另外擲骰',
     cache:          '快轉：沿用上次量到的統計，連取樣都免了',
     sampled:        '快轉：取樣通過後啟用',
     sampling:       '完整模擬：取樣還沒通過就結算完了',
@@ -661,7 +661,35 @@
   //   經驗（隊長、傭兵、寵物、成長經驗）、金幣、掉落物、消耗品用量都照比例；擊殺紀錄也照比例。
   //   10 分鐘內撞死、中途放棄、隊長命令回村 → 不放大，只算真的跑完的那段。
   //   攀登、軍王之室、遺忘之島、扭亂時空有「推進／收費」的流程，照舊整段模擬。
-  var SCALE_ON = false;   // 12-01 關閉（見 runCatchup 開頭的說明）
+  var SCALE_ON = true;   // 12-02 重新開啟（Ping）：稀有掉落改用「掉落率紀錄」推算，見 scaleItemCount
+  // ── 🎲 掉落率紀錄（12-02）：平常打怪（線上＋補跑）每殺一隻，記下這隻當場掉了哪些東西，按「地圖＋是否在次元裂縫」分開累計。
+  //   比例結算時，10 分鐘樣本裡掉得少的東西（遺物、龍鑽這類）改用這份長期紀錄的「每殺一隻掉幾個」×推算的殺怪數，
+  //   再照機率擲骰（不是 10 分鐘掉 0 就 0、掉 1 就 ×48）。掉得多的東西（金幣以外的一般材料）照樣本比例。
+  // 12-02 Ping：用掉落率推算的稀有物品打 7 折（實測整段快轉對照偏多 30～60%，部分是結算後才會被圖鑑收走的東西）；遺物不打折
+  var SCALE_RARE_MULT = 0.7;
+  var DRATE_PREFIX = 'afk_drate_', DRATE_MAX_K = 300000, DRATE_SAMPLE_OK = 30;
+  var _scaling = false, _gainDepth = 0;
+  var _drate = null, _drateSlot = null, _drateDirty = false, _killDepth = 0;
+  function drateKey() { var m = (typeof mapState !== 'undefined' && mapState && mapState.current) || ''; var r = false; try { r = !!(window.__afkDimRiftOn && window.__afkDimRiftOn()); } catch (e) {} return m + (r ? '#r' : ''); }
+  function drateLoad() {
+    if (_drate && _drateSlot === currentSlot) return _drate;
+    drateSave(); _drateSlot = currentSlot; _drate = {};
+    try { var t = localStorage.getItem(DRATE_PREFIX + currentSlot); if (t) _drate = JSON.parse(t) || {}; } catch (e) { _drate = {}; }
+    return _drate;
+  }
+  function drateSave() { if (!_drateDirty || !_drate || _drateSlot == null) return; _drateDirty = false; try { localStorage.setItem(DRATE_PREFIX + _drateSlot, JSON.stringify(_drate)); } catch (e) {} }
+  function drateBucket() {
+    if (!validSlot()) return null;
+    var d = drateLoad(), k = drateKey(); if (!k || k.indexOf('town_') === 0) return null;
+    var b = d[k]; if (!b) b = d[k] = { k: 0, i: {} };
+    if (b.k >= DRATE_MAX_K) { b.k = Math.floor(b.k / 2); for (var id in b.i) { b.i[id] = b.i[id] / 2; if (b.i[id] < 0.01) delete b.i[id]; } }
+    return b;
+  }
+  function drateKill() { var b = drateBucket(); if (b) { b.k++; _drateDirty = true; } }
+  function drateGain(id, cnt) { if (id === 'afk_blood_dia' || !(cnt > 0)) return; var b = drateBucket(); if (b) { b.i[id] = (b.i[id] || 0) + cnt; _drateDirty = true; } }
+  function poisson(l) { if (l <= 0) return 0; if (l > 30) return scaleRound(l); var L = Math.exp(-l), k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
+  setInterval(drateSave, 60000);
+  window.addEventListener('pagehide', drateSave);
   var SCALE_REAL_TICKS = Math.round(10 * 60 * 1000 / TICK_MS);
   function scaleExpTot(lv, exp) { var t = exp || 0; for (var i = 1; i < (lv || 1); i++) { var r = getExpReq(i); if (!isFinite(r)) break; t += r; } return t; }
   function scaleAllies() { try { return (window.GiranPartyView && GiranPartyView.combatAllies && GiranPartyView.combatAllies()) || []; } catch (e) { return []; } }
@@ -678,11 +706,23 @@
     }
     return sc;
   }
+  // 推算出來的東西是一次補進背包的，自動賣出規則的「等待秒數」還沒過 → 收尾那次自動賣出會漏掉它們（整段快轉時這些早就照規則賣掉換成金幣）。
+  //   這裡先套一次規則，把已標成廢品的時間往前調，讓收尾的自動賣出照規則賣掉。玩家關掉自動賣出就不動。
+  function scaleSellReady() {
+    try {
+      if (!player || player.autoSellOn === false || typeof applyAutoSellRules !== 'function') return;
+      applyAutoSellRules();
+      (player.inv || []).forEach(function (i) { if (i && i.junk) i.junkSince = 1; });
+    } catch (e) {}
+  }
   function scaleStop(sc) { if (!sc) return; sc.undo.forEach(function (f) { try { f(); } catch (e) {} }); sc.undo = []; }
   function scaleRound(x) { var f = Math.floor(x); return f + (Math.random() < x - f ? 1 : 0); }
   function scaleApply(sc, before, r) {
     if (!(r > 0)) return;
     var now = snapshot();
+    var K = 0; if (killTally) for (var kk in killTally) K += killTally[kk] || 0;   // 樣本 10 分鐘殺了幾隻
+    var hb = null; try { hb = drateLoad()[drateKey()] || null; } catch (e) {}
+    sc.rare = {};
     // 金幣
     var dg = (now.gold || 0) - (before.gold || 0); if (dg > 0) player.gold = (player.gold || 0) + Math.floor(dg * r);
     // 隊長經驗
@@ -704,10 +744,22 @@
     // 物品：多出來的照比例再拿；用掉的消耗品照比例再扣（不夠就扣到 0）
     var ids = {}, k;
     for (k in before.inv) ids[k] = 1; for (k in now.inv) ids[k] = 1;
+    if (hb && hb.k > K && K > 0) for (k in hb.i) ids[k] = 1;   // 樣本裡沒掉、但這張圖平常會掉的東西也要算
     for (var id in ids) {
       if (id === 'afk_blood_dia') continue;   // 12-01：血龍鑽是帳號共用的鏡像，絕不照比例補（之前因此暴增）
-      var d = (now.inv[id] || 0) - (before.inv[id] || 0); if (!d) continue;
-      var n = scaleRound(Math.abs(d) * r); if (n <= 0) continue;
+      if (!DB.items[id]) continue;
+      var d = (now.inv[id] || 0) - (before.inv[id] || 0), n;
+      if (d < DRATE_SAMPLE_OK && hb && hb.k > K && K > 0 && hb.i[id] > 0) {
+        // 樣本掉得少：用長期紀錄的每殺掉落率 × 推算的殺怪數，照機率擲骰（樣本本身已計入紀錄）
+        var _rf = (typeof isRelic === 'function' && isRelic(DB.items[id])) ? 1 : SCALE_RARE_MULT;
+        n = poisson(hb.i[id] / hb.k * K * r * _rf); if (n > 0) sc.rare[id] = n;
+        if (d < 0) d = 0;   // 紀錄只管掉落；這個東西同時有消耗的話，消耗不再另外扣
+        if (n <= 0) continue;
+        try { gainItem(id, n, true); } catch (e) {}
+        continue;
+      }
+      if (!d) continue;
+      n = scaleRound(Math.abs(d) * r); if (n <= 0) continue;
       if (d > 0) { try { gainItem(id, n, true); } catch (e) {} }
       else {
         for (var i = player.inv.length - 1; i >= 0 && n > 0; i--) {
@@ -845,9 +897,10 @@
 
     var before = snapshot();
     var _scaleFull = totalTicks, _scale = null;
+    // 12-02 重新開啟比例結算（Ping）：遺物等稀有掉落改由掉落率紀錄推算（scaleApply）。
     // 12-01 20:42 玩家回報「之前掛 8 小時有 5～6 個遺物，今天掛 12 小時 1 個都沒有」：比例結算只真跑 10 分鐘，
     //   遺物這類稀有掉落 10 分鐘內幾乎掉不到，乘多少倍都是 0 → 先關掉比例結算，回到原本的整段快轉。
-    if (SCALE_ON && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
       _scale = scaleBegin(); totalTicks = SCALE_REAL_TICKS;   // ⏩ 只真跑前 10 分鐘，剩下照比例（見 scaleApply）
     }
     if (withOverlay) showOverlay(totalTicks);
@@ -1537,7 +1590,7 @@
 
     scaleStop(_scale);
     if (_scale && !died && !player.dead && !_runErr && !_abortCatchup && !orderTown && done >= SCALE_REAL_TICKS && _scaleFull > done) {
-      try { scaleApply(_scale, before, (_scaleFull - done) / done); done = _scaleFull; totalTicks = _scaleFull; fastWhy = 'scaled'; } catch (e) { console.warn('[AFK] scale', e); }
+      try { _scaling = true; try { scaleApply(_scale, before, (_scaleFull - done) / done); scaleSellReady(); } finally { _scaling = false; } done = _scaleFull; totalTicks = _scaleFull; fastWhy = 'scaled'; } catch (e) { console.warn('[AFK] scale', e); }
     }
     var after = snapshot();
     var oblEndMap = isObl ? (mapState && mapState.current) : null;   // 落點前先記下旅程實際結束地圖(死亡會被改成村莊,先存起來給摘要用)
@@ -1809,7 +1862,8 @@
       if (!m || m.indexOf('town_') === 0 || m === 'rift_battle' || m === 'afk_dummy') return '';
       if (typeof DB === 'undefined' || !DB.maps || !DB.maps[m]) return '';
       if (typeof isSiegeArea === 'function' && isSiegeArea(m)) return '';
-      if (window.__afkDimRiftOn && window.__afkDimRiftOn()) return '';
+      // 12-02（Ping：手機發燙、回來只補一小段）：次元裂縫原本不交接 → 回到畫面時由核心逐拍重跑整段（手機要跑幾十分鐘、全程滿載），
+      //   而且前景重跑會吃侵蝕、撞死就停。改成跟一般圖一樣交給離線結算快轉；時間照背景欠的全額補（不套關閉遊戲的 ×0.5），與原本背景照跑的收益一致。
       if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) return '';
       return m;
     } catch (e) { return ''; }
@@ -2016,15 +2070,22 @@
     if (typeof killMob === 'function') {
       var _km = killMob;
       window.killMob = function (idx) {
-        if (window.__afkKillTally) { try { var m = mapState.mobs[idx]; if (m && !m._dead && m.n) window.__afkKillTally[m.n] = (window.__afkKillTally[m.n] || 0) + 1; } catch (e) {} }
-        return _km.apply(this, arguments);
+        var m0 = null; try { m0 = mapState.mobs[idx]; } catch (e) {}
+        var live = !!(m0 && !m0._dead && m0.n);
+        if (live && window.__afkKillTally) { try { window.__afkKillTally[m0.n] = (window.__afkKillTally[m0.n] || 0) + 1; } catch (e) {} }
+        _killDepth++;
+        try { var r = _km.apply(this, arguments); } finally { _killDepth--; }
+        try { if (live && m0._dead && !_scaling) drateKill(); } catch (e) {}
+        return r;
       };
     }
     if (typeof gainItem === 'function') {
       var _gi = gainItem;
       window.gainItem = function (id, cnt) {
+        if (_killDepth > 0 && _gainDepth === 0 && !_scaling && id) { try { drateGain(id, cnt == null ? 1 : cnt); } catch (e) {} }   // 只記掉落本身；拿到東西時順便合成出來的（巢狀 gainItem）不算，免得跟樣本重複
         if (window.__afkGainTally && id) { try { window.__afkGainTally[id] = (window.__afkGainTally[id] || 0) + (cnt == null ? 1 : cnt); } catch (e) {} }
-        return _gi.apply(this, arguments);
+        _gainDepth++;
+        try { return _gi.apply(this, arguments); } finally { _gainDepth--; }
       };
     }
     // ── 背景分頁回前景:交回核心逐 tick 補跑(遊戲照跑),不走上游的一次結算 ──

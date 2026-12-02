@@ -1138,8 +1138,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-offline.js?v=8ce9668afc26",
-      "sha256": "8ce9668afc2610365f8e964d30400f8d71f870b00e2b0f9a74e1f37824e95491",
+      "url": "afk-offline.js?v=edfae6e0f32b",
+      "sha256": "edfae6e0f32b5178b329bb230a4b16747abaea05788e6e953e35327a0b4c4059",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2383,8 +2383,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/integrity-core.js?v=9d69d26e157a",
-      "sha256": "9d69d26e157a3207dd6261d034ef6fc683c8f13458679695d08e9de7c411cb0d",
+      "url": "merged/integrity-core.js?v=ef733b8a57cc",
+      "sha256": "ef733b8a57cc90415a1e05ef12208a107bd3b6e2fc353c1022cf839c7593e2a4",
       "type": "text/javascript; charset=utf-8"
     },
     {

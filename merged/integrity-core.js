@@ -54,7 +54,9 @@
   for(const [id,{p}] of Object.entries(ra)){const a=p&&p._acct;if(!dict(a))continue;
    if(dict(a.seq))for(const [k,v] of Object.entries(a.seq)){if(own(ra,k))continue;const n=Number(v);if(Number.isSafeInteger(n)&&n>0){if(!dict(base.seq))base.seq=Object.create(null);if(!(Number(base.seq[k])>=n))base.seq[k]=n;}}
    if(Array.isArray(a.retired))for(const x of a.retired)if(typeof x==='string'&&x&&!seeds.has(x))base.retired[x]=true;}
-  const next=absorb(base,after,{advance:kind==='class',allowDup:prevDup});next.revision=l.revision+1;return next;
+  // 12-02（玩家：手機上完成職業進階，搬到電腦還原被擋「職業進階與大絕必須由導師完成」）：還原、匯入、轉移碼帶來的是另一台裝置上已經做完的進度，
+  //   存檔序號上面已經保證只能往前，所以往前的段數、新增的大絕放行；換路線、段數倒退、改已選的大絕照樣擋。
+  const next=absorb(base,after,{advance:kind==='class'||kind==='restore'||kind==='import',allowDup:prevDup});next.revision=l.revision+1;return next;
  }
  return Object.freeze({fresh,valid,seed,identity,roles,vault,absorb,plan,path,saveSeq});
 });
