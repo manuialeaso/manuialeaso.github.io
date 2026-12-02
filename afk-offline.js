@@ -1802,7 +1802,7 @@
 
     var ms = Math.min(gap, CAP_MS);
     var ticks = Math.floor(ms / TICK_MS);
-    try { if (window.__afkDimRiftOn && window.__afkDimRiftOn()) ticks = Math.floor(ticks * 0.5); } catch (e) {}   // 次元裂縫：離線不算侵蝕、收益 ×0.5（Ping 11-07）
+    // 次元裂縫：離線不算侵蝕；12-02 Ping 改成全額（原 11-07 規則只算一半時間）
     if (ticks <= 0 && !isClimb && !isObl) return;   // 一般圖 gap≈0 直接 no-op;攀登/遺忘之島 gap≈0 仍要回到原地(ticks=0 補跑空轉,落點會 enterPrideFloor/enterOblivionMap)
     runCatchup(Math.max(0, ticks), ticks > OVERLAY_MIN_TICK, savedMap, prePride, preObl, { closeTs: last, loginTs: now });   // timing → 供寫離線歷史紀錄(done>0 才會真的記)
   }
@@ -1863,7 +1863,7 @@
       if (typeof DB === 'undefined' || !DB.maps || !DB.maps[m]) return '';
       if (typeof isSiegeArea === 'function' && isSiegeArea(m)) return '';
       // 12-02（Ping：手機發燙、回來只補一小段）：次元裂縫原本不交接 → 回到畫面時由核心逐拍重跑整段（手機要跑幾十分鐘、全程滿載），
-      //   而且前景重跑會吃侵蝕、撞死就停。改成跟一般圖一樣交給離線結算快轉；時間照背景欠的全額補（不套關閉遊戲的 ×0.5），與原本背景照跑的收益一致。
+      //   而且前景重跑會吃侵蝕、撞死就停。改成跟一般圖一樣交給離線結算快轉；時間照背景欠的全額補，與原本背景照跑的收益一致。
       if (typeof currentRoleIsMercenary === 'function' && currentRoleIsMercenary()) return '';
       return m;
     } catch (e) { return ''; }
