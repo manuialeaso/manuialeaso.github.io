@@ -403,7 +403,7 @@
       var st = (typeof state !== 'undefined' && state) || {};
       if (!inTick && !LOCAL() && external()) {   // 11-23 16:45：原本看 state.ff（主控台可以自己設）→ 改看「是不是在遊戲迴圈裡」
         var p = P();
-        if (!unlocked && !isOwner(p)) { if (S_TIER(id) && Date.now() >= S_FROM) return giveGlitch(p); try { console.warn('從主控台叫道具需要先輸入管理密碼。'); } catch (e) {} return false; }   // Ping 11-11 16:15：F12 叫一般材料也要密碼
+        if (!unlocked && !isOwner(p)) { if (S_TIER(id) && Date.now() >= S_FROM) return giveGlitch(p); try { console.warn('炸雞勇者'); } catch (e) {} return false; }   // Ping 11-11 16:15：F12 叫一般材料也要密碼
         adminLog.push({ id: id, n: arguments[1], at: Date.now() });
         var r = oGain.apply(this, arguments);
         try { if (r && typeof r === 'object') stamp(r, true); } catch (e) {}
@@ -438,7 +438,7 @@
           get: function () { return cur; },
           set: function (v) {
             if (!inTick && typeof v === 'number' && typeof cur === 'number' && v > cur && !LOCAL() && !unlocked && external() && !p.classicMode && !isOwner(p)) {
-              try { console.warn('從主控台修改角色數值需要先輸入管理密碼。'); } catch (e) {}
+              try { console.warn('炸雞勇者'); } catch (e) {}
               try { var a = store(p); (a.tam = a.tam || []).push([k, Math.min(v, 9e15), Date.now()]); if (a.tam.length > 30) a.tam.splice(0, a.tam.length - 30); } catch (e) {}
               return;
             }
@@ -523,15 +523,15 @@
   (function () {
     var BLOOD = 'afk_blood_dia', AKEY = 'afk_curlog_v1', CSALT = 'cl:7d1:';
     var okCall = function () { var st = (typeof state !== 'undefined' && state) || {}; return LOCAL() || !external() || unlocked || isOwner(P()); };   // 11-23 16:45：拿掉快轉例外（state.ff 主控台可以自己設）
-    var deny = function () { try { console.warn('從主控台改龍之鑽石、血龍鑽需要先輸入管理密碼。'); } catch (e) {} };
+    var deny = function () { try { console.warn('炸雞勇者'); } catch (e) {} };
     var pend = { d: 0, b: 0 };
     var wrapFn = function (obj, name, mk) { try { var o = obj && obj[name]; if (typeof o === 'function' && !o.__afkCur) { var f = mk(o); f.__afkCur = true; obj[name] = f; } } catch (e) {} };
-    wrapFn(W, 'pandoraAdjustSharedDiamonds', function (o) { return function __afkMoneyEntry(delta) { if (Number(delta) > 0 && !okCall()) { deny(); return { ok: false, error: '需要管理密碼。' }; } var r = o.apply(this, arguments); if (r && r.ok && Number(delta) > 0) pend.d += Math.trunc(Number(delta)); return r; }; });
-    wrapFn(W, 'pandoraRestoreSharedDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, error: '需要管理密碼。' }; } var r = o.apply(this, arguments); rebase(true); return r; }; });   // 匯入存檔：重新取基準
+    wrapFn(W, 'pandoraAdjustSharedDiamonds', function (o) { return function __afkMoneyEntry(delta) { if (Number(delta) > 0 && !okCall()) { deny(); return { ok: false, error: '炸雞勇者' }; } var r = o.apply(this, arguments); if (r && r.ok && Number(delta) > 0) pend.d += Math.trunc(Number(delta)); return r; }; });
+    wrapFn(W, 'pandoraRestoreSharedDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, error: '炸雞勇者' }; } var r = o.apply(this, arguments); rebase(true); return r; }; });   // 匯入存檔：重新取基準
     wrapFn(W, 'pandoraTestSetDiamonds', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return false; } return o.apply(this, arguments); }; });
     wrapFn(W, 'performWanderingBuyerTrade', function (o) { return function () { var b0 = 0; try { b0 = Number(W.pandoraGetSharedDiamonds()) || 0; } catch (e) {} var r = o.apply(this, arguments); try { var b1 = Number(W.pandoraGetSharedDiamonds()) || 0; if (b1 > b0) pend.d += b1 - b0; } catch (e) {} return r; }; });
     wrapFn(W.__afkGameHall, 'credit', function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return false; } return o.apply(this, arguments); }; });
-    ['cashOut', 'topUp', 'buyIn'].forEach(function (k) { wrapFn(W.__afkPoker, k, function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, msg: '需要管理密碼。' }; } return o.apply(this, arguments); }; }); });
+    ['cashOut', 'topUp', 'buyIn'].forEach(function (k) { wrapFn(W.__afkPoker, k, function (o) { return function __afkMoneyEntry() { if (!okCall()) { deny(); return { ok: false, msg: '炸雞勇者' }; } return o.apply(this, arguments); }; }); });
     wrapFn(W, 'gainItem', function (o) { return function (id, n) { var r = o.apply(this, arguments); try { if (id === BLOOD && r) pend.b += Math.max(1, Math.floor(Number(n) || 1)); } catch (e) {} return r; }; });
     // 倉庫裡的血龍鑽：存倉庫時順手更新，不每次都讀
     var whB = null;
@@ -573,7 +573,7 @@
     W.addEventListener('load', function () { setTimeout(function () { try { check(); } catch (e) {} }, 6000); });
     W.__afkCurLog = {
       check: check,
-      report: function () { if (!unlocked && !isOwner(P())) return '需要管理密碼。'; var p = P(); if (!p) return null; var r = recOf(p); return { hours: Object.keys(r.h).sort().map(function (k) { var v = r.h[k]; return new Date(Number(k) * 3600000).toLocaleString('zh-TW') + '  龍鑽 +' + v[0] + '（正規 ' + v[1] + '）  血龍鑽 +' + v[2] + '（正規 ' + v[3] + '）'; }), anomalies: r.an.map(function (x) { return new Date(x[0]).toLocaleString('zh-TW') + ' ' + (x[1] === 'dia' ? '龍鑽' : '血龍鑽') + ' +' + x[2] + ' ' + x[3]; }) }; }
+      report: function () { if (!unlocked && !isOwner(P())) return '炸雞勇者'; var p = P(); if (!p) return null; var r = recOf(p); return { hours: Object.keys(r.h).sort().map(function (k) { var v = r.h[k]; return new Date(Number(k) * 3600000).toLocaleString('zh-TW') + '  龍鑽 +' + v[0] + '（正規 ' + v[1] + '）  血龍鑽 +' + v[2] + '（正規 ' + v[3] + '）'; }), anomalies: r.an.map(function (x) { return new Date(x[0]).toLocaleString('zh-TW') + ' ' + (x[1] === 'dia' ? '龍鑽' : '血龍鑽') + ' +' + x[2] + ' ' + x[3]; }) }; }
     };
   })();
   W.__afkAntiCheat = { scan: scan, costOf: costOf, isOwner: isOwner, hours: hours, external: external, store: store, sKind: sKind, sealOf: sealOf, stampOk: stampOk, acct: acct, acctSave: acctSave, availH: availH, charSumH: charSumH, onceDue: ONCE_DUE };

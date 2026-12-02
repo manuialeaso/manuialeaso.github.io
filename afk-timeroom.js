@@ -83,6 +83,7 @@
     sherine_crystal: 1,                                                                             // 席琳結晶（Ping 11-20 00:55：原本被擋，訊息卻照跳「浮現」）
     afk_contempt_earth: 1, afk_contempt_water: 1, afk_contempt_wind: 1, afk_contempt_fire: 1,       //        四屬性滅魔蔑視水晶
     afk_asc_stone_wpn: 1, afk_asc_stone_arm: 1, afk_asc_stone_acc: 1, afk_asc_shard: 1              //        昇華支配強化石、昇華支配碎片（白金卡全滿）
+    ,dimensional_hunt_proof: 1                                                                       // 次元獵殺證明（12-02：11-30 改到時光屋掉，卻一直被這裡擋掉）
   };
   var blocked = function () {
     if (!here()) return false;
