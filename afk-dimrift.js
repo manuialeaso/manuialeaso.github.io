@@ -235,7 +235,8 @@
     if (!on() || p !== P()) return;
     var f = panelF(p), light = (rec(p).light || 0) * R.lightHp / 100 * (1 - lightCut(p));
     rec(p).hp50 = Math.max(1, Math.floor((Number(p.mhp) || 1) * BASE));   // 侵蝕照「壓縮後（沒取回力量）的最大 HP」算（Ping 11-07 18:13）
-    p.mhp = Math.max(1, Math.floor((Number(p.mhp) || 1) * f * (1 - light)));
+    var fh = f; try { var BD = W.__afkBraceDim, hf = BD && BD.hpFloor ? BD.hpFloor(p) : 0; if (hf > fh) fh = hf; } catch (e) {}   // 12-03：力量之手環・次元參（最大 HP 至少保留 60%）
+    p.mhp = Math.max(1, Math.floor((Number(p.mhp) || 1) * fh * (1 - light)));
     p.mmp = Math.max(0, Math.floor((Number(p.mmp) || 0) * f));
   });
   if (typeof W.recomputeStats === 'function') {

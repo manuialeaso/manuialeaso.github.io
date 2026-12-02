@@ -214,7 +214,7 @@
   };
   var finish = function (reason) {
     var r = run(); if (!r) return;
-    if (here()) r.dmg = Math.max(r.dmg || 0, dealt());
+    if (here()) { r.raw = Math.max(r.raw || 0, (r.banked || 0) + dealt()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
     r.done = true; r.why = reason;
     var p = P(), out = [];
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
@@ -256,8 +256,9 @@
           else {
             // 戰場上只留這一場放出來的王與牠叫的眷屬（其他途徑補進來的一律清掉，不然會多出好幾隻王一起被打）
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
-            if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.dmg || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
-            r.dmg = Math.max(r.dmg || 0, (r.banked || 0) + dealt());
+            if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
+            r.raw = Math.max(r.raw || 0, (r.banked || 0) + dealt());   // raw＝實際打掉的量；dmg＝加上「對世界王傷害」加成後的計分
+            r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
             else if (Date.now() >= r.until) finish('time');
@@ -284,7 +285,7 @@
     var b = curBoss(r), day = BOSSES[r.wd] || {}, color = '#fbbf24', bn = esc(b.n);
     // 星期日的計時戰：這一隻打出目標血量就算打倒，換下一隻
     if (day.gauntlet && (r.phase || 0) < 6 && r.dmg - (r.phaseBase || 0) >= r.cap) {
-      r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.dmg; r.cd = {}; r.dots = [];
+      r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.raw || 0; r.cd = {}; r.dots = [];
       var nb = curBoss(r); r.boss = nb.n;
       sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 倒下了。' + (r.phase >= 6 ? '六隻世界王都被擊退，' + esc(nb.n) + ' 終於現身！' : '下一個是' + esc(nb.n) + '（' + r.phase + '／6）。') + '</span>');
       mapState.mobs = [null, null, null, null, null]; placeBoss(); try { calcStats(); } catch (e) {}
@@ -294,7 +295,7 @@
     if (b.phoenix) {
       if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); } return; }
       if (r.lifeBase == null || r.lifeBoss !== (r.phase || 0)) { r.lifeBase = r.dmg; r.lifeBoss = r.phase || 0; }
-      if (r.dmg - r.lifeBase >= LIFE_HP) { var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.dmg; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
+      if (r.dmg - r.lifeBase >= LIFE_HP) { var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
       if (every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
     }
     // 持續傷害（中毒、流血）
@@ -305,7 +306,7 @@
     if (every(r, 'stun', 30)) { var t1 = pickOne(); if (t1) { stun(t1, 3 * SEC); say('暈眩', color, nameOf(t1) + ' 被震得動彈不得（3 秒）。'); } }
     if (every(r, 'dispel', 45)) { var n = 0; team().forEach(function (t) { n += dispel(t); }); if (n) { try { calcStats(); } catch (e) {} say('相消', color, bn + ' 抹去了全隊身上的 ' + n + ' 個增益。'); } }
     if (every(r, 'reflect', 40)) { r.reflect = dealt() + (r.banked || 0); say('反彈', color, bn + ' 張開了反彈的障壁，下一次打在牠身上的傷害會彈回來。'); }
-    else if (r.reflect != null && r.dmg > r.reflect) { r.reflect = null; var t2 = p.dead ? pickOne() : p; if (t2) { hit(t2, 0.20); say('反彈', color, '障壁把傷害彈了回來，' + nameOf(t2) + ' 失去最大生命的 20%。'); } }
+    else if (r.reflect != null && (r.raw || 0) > r.reflect) { r.reflect = null; var t2 = p.dead ? pickOne() : p; if (t2) { hit(t2, 0.20); say('反彈', color, '障壁把傷害彈了回來，' + nameOf(t2) + ' 失去最大生命的 20%。'); } }
     if (every(r, 'chase', 25)) { var low = team().sort(function (x, y) { return hpOf(x) / mhpOf(x) - hpOf(y) / mhpOf(y); })[0]; if (low) { hit(low, 0.15); say('追擊', color, bn + ' 盯上了最虛弱的' + nameOf(low) + '，追加最大生命 15% 的傷害。'); } }
     if (every(r, 'poison', 35)) { r.dots.push({ until: now + 8000, pct: 0.02 }); say('中毒', color, '毒霧瀰漫，全隊每秒失去最大生命的 2%（8 秒）。'); }
     if (every(r, 'bleed', 50)) { var t3 = pickOne(); if (t3) { r.dots.push({ until: now + 10000, pct: 0.03, who: t3 === p ? 'p' : (t3._slot || t3.name) }); say('流血', color, nameOf(t3) + ' 被撕開了傷口，每秒失去最大生命的 3%（10 秒）。'); } }
@@ -321,6 +322,7 @@
     Object.keys(o).forEach(function (x) { if (!(x in f)) f[x] = o[x]; });
     W[name] = f; try { (0, eval)(name + ' = window.' + name); } catch (e) {}
   });
+  var wbBonus = function (p) { var v = 0; try { if (W.__afkBraceDim && W.__afkBraceDim.worldBoss) v += W.__afkBraceDim.worldBoss(p); } catch (e) {} return v; };
   var hud = function () {
     hud.at = Date.now();
     var box = document.getElementById('afk-wb-hud'), r = run();
