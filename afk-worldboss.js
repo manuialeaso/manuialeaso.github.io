@@ -218,6 +218,7 @@
     r.done = true; r.why = reason;
     var p = P(), out = [];
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
+    try { report(r); } catch (e) {}
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
@@ -339,6 +340,46 @@
     Object.keys(oLoad).forEach(function (k) { if (!(k in W.loadGame)) W.loadGame[k] = oLoad[k]; });
   }
 
+  // ── 全服排行（一個難度一個榜，每天結算，前 3 名給世界王遺物袋子）──
+  //   伺服器：旅人那一台（lineage-heartbeat）的 /wb/report、/wb/top、/wb/claim；伺服器還沒更新時這一區只顯示「尚未開通」，不影響挑戰。
+  var HB = function () { return W.AFK_HEARTBEAT && W.AFK_HEARTBEAT.api && W.AFK_HEARTBEAT.api() ? W.AFK_HEARTBEAT : null; };
+  var req = function (path, extra) {
+    var H = HB(); if (!H) return Promise.reject(new Error('排行尚未開通'));
+    return H.ensureId().then(function (id) {
+      return fetch(H.api() + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: id.uid, token: id.token }, extra || {})) });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.status === 404 && !d.error) throw new Error('排行尚未開通');
+        if (!r.ok) { var e = new Error(d.error || ('連線失敗（' + r.status + '）')); e.status = r.status; throw e; }
+        return d;
+      });
+    });
+  };
+  var report = function (r) {
+    if (!r || r.reported || r.mode !== 'normal' || !(r.dmg > 0)) return;
+    var p = P(); r.day = r.day || dayKey();
+    req('/wb/report', { day: r.day, tier: r.tier, dmg: Math.floor(r.dmg), name: String(p && p.name || '').slice(0, 24), cls: p && p.cls, lv: p && p.lv }).then(function () { r.reported = true; try { saveGame(); } catch (e) {} }).catch(function (e) { if (e.status === 409 || e.status === 410) r.reported = true; });
+  };
+  setInterval(function () { try { var p = P(), s = p && p.afkWb; if (s && s.run && s.run.done && !s.run.reported && s.run.mode === 'normal' && Date.now() - s.run.start < 6 * 3600000) report(s.run); } catch (e) {} }, 120000);
+  var rank = { tier: '', rows: null, mine: null, claim: null, err: '', busy: false };
+  var loadRank = function (div) {
+    var p = P(), tier = tierOf(p); if (!tier || rank.busy) return; rank.busy = true; rank.tier = tier;
+    req('/wb/top', { day: dayKey(), tier: tier }).then(function (d) { rank.rows = d.top || []; rank.mine = d.mine || null; rank.claim = d.claim || null; rank.err = ''; }).catch(function (e) { rank.rows = null; rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
+  };
+  var claimRank = function (div) {
+    if (!rank.claim || rank.busy) return; rank.busy = true;
+    req('/wb/claim', { day: rank.claim.day, tier: rank.claim.tier }).then(function (d) { var n = Math.max(0, Math.min(3, Math.floor(Number(d.bags) || 0))); if (n) { give('afk_wb_bag', n); sys('<span class="font-bold text-fuchsia-300">' + esc(rank.claim.day) + ' 的排行第 ' + esc(d.rank) + ' 名，獲得世界王遺物袋子 ×' + n + '。</span>'); try { saveGame(); } catch (e) {} } rank.claim = null; }).catch(function (e) { rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
+  };
+  var rankHtml = function () {
+    var body;
+    if (rank.err) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">' + esc(rank.err) + '。</div>';
+    else if (!rank.rows) body = '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">讀取中……</div>';
+    else body = (rank.rows.length ? rank.rows.slice(0, 10).map(function (x, i) { return '<div style="display:flex;gap:8px;margin-top:3px"><b style="width:26px;color:' + (i < 3 ? '#fde68a' : '#94a3b8') + '">' + (i + 1) + '</b><span style="flex:1">' + esc(x.name) + '</span><span>' + big(x.dmg) + '</span></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">今天還沒有人上榜。</div>')
+      + (rank.mine ? '<div style="margin-top:4px;color:#93c5fd">你今天：第 ' + esc(rank.mine.rank) + ' 名，' + big(rank.mine.dmg) + '</div>' : '')
+      + (rank.claim ? '<div style="margin-top:6px"><button type="button" class="btn" data-wbclaim="1">領取 ' + esc(rank.claim.day) + ' 的排行獎勵</button></div>' : '');
+    return '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">今日排行' + (rank.tier ? '・' + TIER_N[rank.tier] : '') + '</b>　每天結算，前 3 名各得世界王遺物袋子' + body + '</div>';
+  };
+
   // ── 巔峰點數藥水：喝了巔峰等級 +1（一轉 Lv100 開放巔峰之後才能喝；滿級不能喝）──
   var drink = function () {
     var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '現在不能使用';
@@ -387,7 +428,7 @@
           + (lv >= 5 ? '<span style="color:#fde68a">已滿</span>' : '<button type="button" class="btn" data-wbup="' + esc(it.uid) + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>升 +' + (lv + 1) + '（魄魂 ' + R.COST_SOUL[lv] + '）</button>') + '</div>';
       }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">你還沒有世界王遺物。</div>') + '</div>';
   };
-  var paint = function (div) {
+  var paint = function (div, keep) {
     if (!div) return; K.css();
     var p = P(), s = store();
     if (!on() || !W.__giranTester || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「裂口還沒完全張開。等牠探出頭來，我會第一個告訴你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 世界王準備中，敬請期待。</p></div>'; return; }
@@ -400,14 +441,17 @@
       + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
+      + rankHtml()
       + shopHtml(s)
       + relicHtml()
       + '</div>';
+    if (!keep) { rank.rows = null; rank.err = ''; loadRank(div); }
     div.onclick = function (e) {
+      if (e.target.closest && e.target.closest('[data-wbclaim]')) { claimRank(div); return; }
       var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
-      if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div); return; }
+      if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div, true); return; }
       var b3 = e.target.closest && e.target.closest('[data-wbup]');
-      if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '。</span>'); paint(div); return; }
+      if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '。</span>'); paint(div, true); return; }
       var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb'));
     };
   };
