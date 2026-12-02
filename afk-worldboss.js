@@ -258,8 +258,8 @@
     // 不死鳥：每條命 10 億，倒下 5 秒後重生，重生時吸乾全隊 MP；每 15 秒全隊失去 10% 生命
     if (b.phoenix) {
       if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); } return; }
-      var life = Math.floor(r.dmg / LIFE_HP);
-      if (life > (r.lives || 0)) { r.lives = life; r.banked = r.dmg; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
+      if (r.lifeBase == null || r.lifeBoss !== (r.phase || 0)) { r.lifeBase = r.dmg; r.lifeBoss = r.phase || 0; }
+      if (r.dmg - r.lifeBase >= LIFE_HP) { var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.dmg; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
       if (every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
     }
     // 持續傷害（中毒、流血）
@@ -280,7 +280,12 @@
   };
   // 我方出手間隔變慢（星期三 ×3；星期日 ×1.5）
   var slowNow = function () { var r = run(); if (!r || !here()) return 1; return curBoss(r).slow || 1; };
-  if (W.__afkMaxAdd && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) { var f = slowNow(); if (f > 1 && p && p.d) { if (p.d.aspd > 0) p.d.aspd *= f; if (p.d.aspdOff > 0) p.d.aspdOff *= f; } });
+  ['playerAttackIntervalTicks', 'playerOffhandIntervalTicks', 'allyAttackIntervalTicks', 'allyOffhandIntervalTicks'].forEach(function (name) {
+    var o = W[name]; if (typeof o !== 'function') return;
+    var f = function () { var v = o.apply(this, arguments), k = slowNow(); return k > 1 && Number(v) > 0 ? Math.max(1, Math.round(Number(v) * k)) : v; };
+    Object.keys(o).forEach(function (x) { if (!(x in f)) f[x] = o[x]; });
+    W[name] = f; try { (0, eval)(name + ' = window.' + name); } catch (e) {}
+  });
   var hud = function () {
     hud.at = Date.now();
     var box = document.getElementById('afk-wb-hud'), r = run();
