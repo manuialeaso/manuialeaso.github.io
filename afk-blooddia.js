@@ -379,7 +379,7 @@
     f.__afkBloodHide = true; Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
     W[name] = f; try { (0, eval)(name + ' = window.' + name); } catch (e) {}
   };
-  var HIDE_IN = ['renderTabs', 'renderWarehouseNPC', 'renderTownShop', 'renderShopItems', 'renderAllyEquipmentManager', 'renderUniversalCraft', 'renderIsmaelExchange', 'renderArkataBuyback', 'renderLachesisSplit', 'renderIoExchange', 'renderShimizheExchange'];
+  var HIDE_IN = ['renderTabs', 'renderWarehouseNPC', 'renderTownShop', 'renderShopItems', 'renderAllyEquipmentManager', 'renderIsmaelExchange', 'renderArkataBuyback', 'renderLachesisSplit', 'renderIoExchange', 'renderShimizheExchange'];
   HIDE_IN.forEach(hideIn);
   W.addEventListener('load', function () { setTimeout(function () { HIDE_IN.forEach(hideIn); }, 4000); });
   // 不能存進倉庫（存進去會變成倉庫裡的道具、帳號餘額跟著變少）
