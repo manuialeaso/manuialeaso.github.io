@@ -169,12 +169,14 @@
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
   //   不在場上的夥伴不出手；守衛不出手
-  if (typeof W.allyActWithSkillGate === 'function') {
-    var oAct = W.allyActWithSkillGate;
-    W.allyActWithSkillGate = function (ally) { if (active() && ally && !onField(ally)) return; return oAct.apply(this, arguments); };
-    Object.keys(oAct).forEach(function (k) { if (!(k in W.allyActWithSkillGate)) W.allyActWithSkillGate[k] = oAct[k]; });
-    try { (0, eval)('allyActWithSkillGate = window.allyActWithSkillGate'); } catch (e) {}
-  }
+  (function hookParty(n) {
+    var G = W.GiranPartyView;
+    if (!G || typeof G.combatAllies !== 'function') { if ((n || 0) < 60) setTimeout(function () { hookParty((n || 0) + 1); }, 500); return; }
+    if (G.combatAllies.__wr) return;
+    var o = G.combatAllies;
+    var f = function () { var l = o.apply(this, arguments); return active() && Array.isArray(l) ? l.filter(function (a) { return !a || onField(a); }) : l; };
+    f.__wr = 1; try { G.combatAllies = f; } catch (e) {}
+  })(0);
   if (typeof W.castleGuardTick === 'function') {
     var oGuard = W.castleGuardTick;
     W.castleGuardTick = function () { if (active()) return; return oGuard.apply(this, arguments); };
