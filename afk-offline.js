@@ -888,7 +888,7 @@
     // 12-02 重新開啟比例結算（Ping）：遺物等稀有掉落改由掉落率紀錄推算（scaleApply）。
     // 12-01 20:42 玩家回報「之前掛 8 小時有 5～6 個遺物，今天掛 12 小時 1 個都沒有」：比例結算只真跑 10 分鐘，
     //   遺物這類稀有掉落 10 分鐘內幾乎掉不到，乘多少倍都是 0 → 先關掉比例結算，回到原本的整段快轉。
-    if (SCALE_ON && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
       _scale = scaleBegin(); totalTicks = SCALE_REAL_TICKS;   // ⏩ 只真跑前 10 分鐘，剩下照比例（見 scaleApply）
     }
     if (withOverlay) showOverlay(totalTicks);
