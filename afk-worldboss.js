@@ -102,7 +102,7 @@
   };
   var run = function () { var p = P(), s = p && p.afkWb; return s && s.run && !s.run.done ? s.run : null; };
   var soloNow = function () { var r = run(); return !!(r && r.mode === 'solo' && here()); };
-  var bosses = function () { return (mapState.mobs || []).filter(function (m) { return m && m.afkWorldBoss; }); };
+  var bosses = function () { return (mapState.mobs || []).filter(function (m) { return m && m.afkWorldBoss && m._wb; }); };
   var dealt = function () { return bosses().reduce(function (s, m) { return s + Math.max(0, (Number(m.hp) || 0) - Math.max(0, Number(m.curHp) || 0)); }, 0); };
   var holding = function (id) { var p = P(); return p ? (p.inv || []).reduce(function (n, i) { return n + (i && i.id === id ? (Number(i.cnt) || 1) : 0); }, 0) : 0; };
 
@@ -131,7 +131,7 @@
       if (Array.isArray(base.dmg)) base.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k * 1.2 * (r && r.rage ? 2 : 1)))];
       base.hit = Math.round((base.hit || 60) * k * 1.2); base.db = Math.round((base.db || 0) * k);
       base.atkSpd = Math.max(0.2, (Number(base.atkSpd) || 1.6) / (r ? speedOf(r) : 1));
-      L.boss.place(slots[i], base, { mobId: id, afkWorldBoss: true });
+      L.boss.place(slots[i], base, { mobId: id, afkWorldBoss: true, _wb: 1 });
     });
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
@@ -221,6 +221,8 @@
         if (r && p) {
           if (!here()) finish('leave');
           else {
+            // 戰場上只留這一場放出來的王與牠叫的眷屬（其他途徑補進來的一律清掉，不然會多出好幾隻王一起被打）
+            for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
             if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = (r.banked || 0) + dealt(); placeBoss(); }
             r.dmg = Math.max(r.dmg || 0, (r.banked || 0) + dealt());
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
