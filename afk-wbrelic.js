@@ -129,7 +129,7 @@
   var upgrade = function (uid) {
     var p = P(), o = owned().filter(function (x) { return x.it.uid === uid; })[0], it = o && o.it, w = upWhy(it); if (w) return w;
     var lv = Math.floor(N(it.wbLv)), K = W.__afkNpcKit;
-    if (lv === 4) { var f = fodder(it); p.inv.splice(p.inv.indexOf(f), 1); }
+    if (lv === 4) { var f = fodder(it); if ((Number(f.cnt) || 1) > 1) f.cnt = Number(f.cnt) - 1; else p.inv.splice(p.inv.indexOf(f), 1); }
     if (!K.take(SOUL, COST_SOUL[lv])) return '魄魂不夠';
     try { W.__afkBloodAcct.adjust(-COST_BLOOD); if (W.__afkBloodSync) W.__afkBloodSync(); } catch (e) {}
     it.wbLv = lv + 1;
