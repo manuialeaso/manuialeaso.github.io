@@ -720,7 +720,7 @@
   function scaleRound(x) { var f = Math.floor(x); return f + (Math.random() < x - f ? 1 : 0); }
   // ── 12-02 取樣快取：同一張圖、同一身裝備，12 小時內量過完整 10 分鐘 → 這次只實打 1 分鐘（確認還打得動、沒有倒下），
   //   其餘時間用上次量到的每拍收益推算。手機每次回到畫面不用再滿載跑完整 10 分鐘。
-  //   裝備、等級、地圖、世界模式、傭兵人數任何一項變了，或實打 1 分鐘的金幣收益不到快取的一半，就不用快取（下次重量 10 分鐘）。
+  //   裝備、等級、地圖、世界模式、傭兵人數任何一項變了，或實打 1 分鐘的殺怪速度不到快取的一半，就不用快取（下次重量 10 分鐘）。
   var SCALE_QUICK_TICKS = Math.round(60 * 1000 / TICK_MS), SCALE_CACHE_MS = 12 * 3600 * 1000;
   function scaleSig(map) {
     try {
@@ -796,12 +796,19 @@
     // 擊殺紀錄（離線掛機紀錄用）
     if (killTally && doneNow > 0) { var kr = 1 + R / doneNow; if (rt.K > 0) { var Kn = 0; for (var kn0 in killTally) Kn += killTally[kn0] || 0; if (Kn > 0) kr = (Kn + Kest) / Kn; } for (var kn in killTally) killTally[kn] = Math.round(killTally[kn] * kr); }
   }
+  function scaleRatesMul(rt, m) {
+    var o = { gold: rt.gold * m, exp: rt.exp * m, al: {}, pet: rt.pet * m, growth: rt.growth * m, inv: {}, K: rt.K * m }, k;
+    for (k in rt.al) o.al[k] = rt.al[k] * m; for (k in rt.inv) o.inv[k] = rt.inv[k] * m;
+    return o;
+  }
   // 結算收尾：sample＝這次實打的樣本；cache＝有的話用快取的每拍收益（實打只跑了 1 分鐘）
   function scaleFinish(sc, before, done, full, cache, map) {
     var mine = scaleRates(sc, before, done), use = mine, how = 'scaled';
     if (cache) {
-      if (mine.gold >= cache.rates.gold * 0.5 || !(cache.rates.gold > 0)) { use = cache.rates; how = 'scaled-cache'; }
-      else { try { delete player._scaleStats; } catch (e) {} }   // 這一分鐘打得比上次差很多（少了藥水、傭兵倒了…）→ 用這次的樣本保守算，快取作廢
+      // 用「殺怪速度」比：金幣在 1 分鐘內很不平均（靠賣裝備賺錢的角色，這 1 分鐘可能剛好沒賣到），殺怪數穩定得多
+      var ratio = mine.K / cache.rates.K;
+      if (ratio >= 0.5) { use = cache.rates; how = 'scaled-cache'; }
+      else { use = scaleRatesMul(cache.rates, Math.max(0, ratio)); try { delete player._scaleStats; } catch (e) {} }   // 這一分鐘打得比上次差很多（少了藥水、傭兵倒了…）→ 上次的收益照殺怪速度打折，快取作廢（下次重量 10 分鐘）
     }
     scaleApplyRates(sc, use, full - done, done);
     if (!cache && done >= SCALE_REAL_TICKS) { try { player._scaleStats = { v: 1, sig: scaleSig(map), at: Date.now(), rates: mine }; } catch (e) {} }
