@@ -168,6 +168,12 @@
     W.spawnMob = function () { if (here()) return; return oSpawn.apply(this, arguments); };
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
+  if (typeof W.tryInstakill === 'function' && !W.tryInstakill.__wb) {
+    var oIK = W.tryInstakill;
+    W.tryInstakill = function (m) { if (m && (m.afkWorldBoss || m.afkWbRaid)) return false; return oIK.apply(this, arguments); };
+    W.tryInstakill.__wb = 1; Object.keys(oIK).forEach(function (k) { if (!(k in W.tryInstakill)) W.tryInstakill[k] = oIK[k]; });
+    try { (0, eval)('tryInstakill = window.tryInstakill'); } catch (e) {}
+  }
   //   不在場上的夥伴不出手；守衛不出手
   (function hookParty(n) {
     var G = W.GiranPartyView;
@@ -186,7 +192,7 @@
     var now = Date.now(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
-    bs.forEach(function (m) { var i = m._wrI || 0, l = lost(m), d = Math.max(0, l - (r.last[i] || 0)); r.last[i] = l; add[i] += d; });
+    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.max(0, l - (r.last[i] || 0)); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }

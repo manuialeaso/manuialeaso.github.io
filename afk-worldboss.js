@@ -231,6 +231,13 @@
     W.spawnMob = function () { if (here()) return; return oSpawn.apply(this, arguments); };
     try { (0, eval)('spawnMob = window.spawnMob'); } catch (e) {}
   }
+  // 世界王與多人副本的王不吃即死
+  if (typeof W.tryInstakill === 'function' && !W.tryInstakill.__wb) {
+    var oIK = W.tryInstakill;
+    W.tryInstakill = function (m) { if (m && (m.afkWorldBoss || m.afkWbRaid)) return false; return oIK.apply(this, arguments); };
+    W.tryInstakill.__wb = 1; Object.keys(oIK).forEach(function (k) { if (!(k in W.tryInstakill)) W.tryInstakill[k] = oIK[k]; });
+    try { (0, eval)('tryInstakill = window.tryInstakill'); } catch (e) {}
+  }
   // 單人模式：傭兵、守衛不出手（不解散、不離隊，離開戰場就恢復）
   ['alliesTick', 'castleGuardTick'].forEach(function (name) {
     var o = W[name]; if (typeof o !== 'function') return;
@@ -249,7 +256,7 @@
           else {
             // 戰場上只留這一場放出來的王與牠叫的眷屬（其他途徑補進來的一律清掉，不然會多出好幾隻王一起被打）
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
-            if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = (r.banked || 0) + dealt(); placeBoss(); }
+            if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.dmg || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
             r.dmg = Math.max(r.dmg || 0, (r.banked || 0) + dealt());
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
