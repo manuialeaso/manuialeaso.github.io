@@ -48,8 +48,15 @@
     if (/^town_|^afk_|^rift|training/.test(mapId)) return null;
     try { var k = typeof mapRegionOf === 'function' ? mapRegionOf(mapId) : null; return KEYS.indexOf(k) >= 0 ? k : null; } catch (e) { return null; }
   };
+  // 12-02 效能：每一下傷害都會問一次所在地區（每秒上百次，每次要掃過全部地圖清單）→ 同一張圖 5 秒內記住答案
+  var prMap = null, prVal = null, prAt = -1e9;
   var placeRegion = function (mapId) {   // 商店與出怪看的「你在哪個地區」（城鎮也算）
-    try { var k = typeof mapRegionOf === 'function' ? mapRegionOf(mapId) : null; return KEYS.indexOf(k) >= 0 ? k : null; } catch (e) { return null; }
+    try {
+      var tk = (typeof state !== 'undefined' && state && Number(state.ticks)) || 0;
+      if (mapId === prMap && tk >= prAt && tk - prAt < 50) return prVal;
+      var k = typeof mapRegionOf === 'function' ? mapRegionOf(mapId) : null; k = KEYS.indexOf(k) >= 0 ? k : null;
+      prMap = mapId; prVal = k; prAt = tk; return k;
+    } catch (e) { return null; }
   };
   var curMap = function () { return (typeof mapState !== 'undefined' && mapState) ? mapState.current : null; };
 
