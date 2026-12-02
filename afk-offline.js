@@ -704,6 +704,15 @@
     }
     return sc;
   }
+  // 推算出來的東西是一次補進背包的，自動賣出規則的「等待秒數」還沒過 → 收尾那次自動賣出會漏掉它們（整段快轉時這些早就照規則賣掉換成金幣）。
+  //   這裡先套一次規則，把已標成廢品的時間往前調，讓收尾的自動賣出照規則賣掉。玩家關掉自動賣出就不動。
+  function scaleSellReady() {
+    try {
+      if (!player || player.autoSellOn === false || typeof applyAutoSellRules !== 'function') return;
+      applyAutoSellRules();
+      (player.inv || []).forEach(function (i) { if (i && i.junk) i.junkSince = 1; });
+    } catch (e) {}
+  }
   function scaleStop(sc) { if (!sc) return; sc.undo.forEach(function (f) { try { f(); } catch (e) {} }); sc.undo = []; }
   function scaleRound(x) { var f = Math.floor(x); return f + (Math.random() < x - f ? 1 : 0); }
   function scaleApply(sc, before, r) {
@@ -1578,7 +1587,7 @@
 
     scaleStop(_scale);
     if (_scale && !died && !player.dead && !_runErr && !_abortCatchup && !orderTown && done >= SCALE_REAL_TICKS && _scaleFull > done) {
-      try { _scaling = true; try { scaleApply(_scale, before, (_scaleFull - done) / done); } finally { _scaling = false; } done = _scaleFull; totalTicks = _scaleFull; fastWhy = 'scaled'; } catch (e) { console.warn('[AFK] scale', e); }
+      try { _scaling = true; try { scaleApply(_scale, before, (_scaleFull - done) / done); scaleSellReady(); } finally { _scaling = false; } done = _scaleFull; totalTicks = _scaleFull; fastWhy = 'scaled'; } catch (e) { console.warn('[AFK] scale', e); }
     }
     var after = snapshot();
     var oblEndMap = isObl ? (mapState && mapState.current) : null;   // 落點前先記下旅程實際結束地圖(死亡會被改成村莊,先存起來給摘要用)
