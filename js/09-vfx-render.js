@@ -444,7 +444,7 @@ function _partyMemberRect(who) {
         if (!who) return null;
         if (who === player) return (typeof _pmCasterRect === 'function') ? _pmCasterRect() : null;
         let st = _allySpriteStates[String(who._slot)];
-        if (st && st.el && st.el.isConnected) { let r = st.el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) return r; }
+        if (st && st.el && st.el.isConnected) { let r = _elRectCached(st.el); if (r && r.width > 0 && r.height > 0) return Object.assign({}, r); }
     } catch (e) {}
     return null;
 }
@@ -1048,6 +1048,16 @@ function vfxLevelUp() {
 // 取得某怪物格的螢幕矩形（不存在/未布局回 null）
 // ⚡ 12-02 效能：同一隻怪 60 毫秒內重複取位置直接用上次的（一擊好幾個特效都要量一次，每次量都會逼瀏覽器重排版面）
 let _vfxRectCache = new Map(), _vfxRectAt = 0;
+// ⚡ 12-02 效能（第二輪）：角色、傭兵圖片的位置也一樣，60 毫秒內重複量就用上次的（面向判定、治癒特效定位每秒各量十幾次）
+let _elRectCache = new WeakMap();
+function _elRectCached(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    let _now = performance.now(), c = _elRectCache.get(el);
+    if (c && _now - c.at <= 60 && _now >= c.at) return c.r;
+    let b = el.getBoundingClientRect(), r = { left: b.left, top: b.top, width: b.width, height: b.height, right: b.right, bottom: b.bottom, x: b.x, y: b.y };
+    _elRectCache.set(el, { at: _now, r: r });
+    return r;
+}
 function _vfxSlotRect(uid) {
     let _now = performance.now();
     if (_now - _vfxRectAt > 60) { _vfxRectCache.clear(); _vfxRectAt = _now; }
@@ -2314,7 +2324,7 @@ function _classFacing8(who, el) {
         }
         let tr = (typeof _vfxSlotRect === 'function') ? _vfxSlotRect(tgtUid) : null;   // 目標怪格 rect（怪已死/離場→null）
         if (!tr || !tr.width) return cur;
-        let er = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null;
+        let er = _elRectCached(el);
         if (!er || !er.width) return cur;
         let dx = (tr.left + tr.width / 2) - (er.left + er.width / 2);
         let dy = (tr.top + tr.height / 2) - (er.top + er.height / 2);
@@ -2418,8 +2428,8 @@ function _pmCasterRect() {
     try {
         let I = _pmState && _pmState.imgs;
         if (!I || !I.bd || !_pmState.el || !_pmState.el.isConnected) return null;
-        let r = I.bd.getBoundingClientRect();
-        return (r.width > 0 && r.height > 0) ? r : null;
+        let r = _elRectCached(I.bd);
+        return (r && r.width > 0 && r.height > 0) ? Object.assign({}, r) : null;
     } catch (e) { return null; }
 }
 // 🎬 v3.0.106 動作播放權重（用戶指定）：death > hurt > skill > attack > idle。高權重可打斷低權重·低權重不打斷高權重(attack 被蓋→排隊到當前播完再補)。

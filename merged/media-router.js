@@ -41,9 +41,19 @@
     if (url.origin!==dir.origin||!url.pathname.startsWith(dir.pathname)) return null;
     try {return decodeURIComponent(url.pathname.slice(dir.pathname.length));} catch {return null;}
   }
+  // 12-02 效能：同一個網址每次寫進畫面都重新解析、查表一次（戰鬥中每秒上百次）。結果只跟網址有關，記下來重複用。
+  const routeMemo=new Map();
   function route(value,relativeTo=site) {
     if (value instanceof URL)value=value.href;
     if (typeof value!=='string'||!value||/^(?:data:|blob:|#)/i.test(value)) return null;
+    const mk=(relativeTo===site?'':String(relativeTo)+'\n')+value;
+    if(routeMemo.has(mk)){const r=routeMemo.get(mk);return r?{url:r.url,key:r.key,crossOrigin:r.crossOrigin}:null;}
+    const res=route0(value,relativeTo);
+    if(routeMemo.size>6000)routeMemo.clear();
+    routeMemo.set(mk,res);
+    return res?{url:res.url,key:res.key,crossOrigin:res.crossOrigin}:null;
+  }
+  function route0(value,relativeTo) {
     let u;
     try {u=new URL(value,relativeTo);} catch {return null;}
     const input=underneath(u,site) ?? (u.origin===site.origin?underneath(u,new URL('/',site)):null);

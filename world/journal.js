@@ -71,8 +71,19 @@ window.GiranJournal=(()=>{
     let saved=[];try{saved=read();}catch{}
     listener=fn;return saved.concat(queue);
   }
+  // 12-02 效能：戰鬥中每秒約 100 行紀錄，原本每滿 96 行就把整份紀錄（約 350KB）讀出、解析、排序、重寫一次（約每秒一次）。
+  //   改成最多每 15 秒寫一次（關閉頁面、開紀錄視窗時照樣立刻寫）；排隊中的戰鬥紀錄超過保留上限時，先丟掉最舊的再處理。
+  let lastFlush=0;const FLUSH_GAP=15000;
+  function trimQueue(){
+    const cap=limits['戰鬥'];let n=0;
+    for(const e of queue)if(e.kind==='戰鬥')n++;
+    if(n<=cap)return;
+    let drop=n-cap;const kept=queue.filter(e=>!(e.kind==='戰鬥'&&drop-->0));
+    queue.length=0;queue.push(...kept);
+  }
   function scheduleFlush(){
-    if(queue.length<96||flushScheduled)return;
+    if(queue.length>=2400)trimQueue();
+    if(queue.length<96||flushScheduled||Date.now()-lastFlush<FLUSH_GAP)return;
     flushScheduled=true;Promise.resolve().then(()=>locked(flush)).catch(()=>{}).finally(()=>{flushScheduled=false;});
   }
   function category(row){
@@ -172,7 +183,7 @@ window.GiranJournal=(()=>{
   function flush(){
     collect(observer.takeRecords());
     if(!queue.length)return;
-    let raw;
+    let raw;lastFlush=Date.now();trimQueue();
     try{
       const list=read();
       for(const entry of queue){
@@ -187,7 +198,7 @@ window.GiranJournal=(()=>{
   }
   function current(){const raw=flush();return raw?JSON.parse(raw):read();}
   if(document.getElementById('combat-log')){
-    setInterval(()=>{if(queue.length)locked(flush).catch(()=>{});},4000);window.addEventListener('pagehide',flush);
+    setInterval(()=>{if(queue.length&&Date.now()-lastFlush>=FLUSH_GAP)locked(flush).catch(()=>{});},4000);window.addEventListener('pagehide',flush);
   }
   return {key,read,current,retain,parseFile,compare,merge,flush,markup,category,tone,subscribe,normalize,paint,get writeError(){return writeError;}};
 })();

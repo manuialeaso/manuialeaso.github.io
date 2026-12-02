@@ -142,14 +142,14 @@
   };
 
   // ── 全身效果 ──
-  var cache = { key: null, v: null };
+  var cache = { key: null, v: null }, pcache = new WeakMap(), pgen = 0;
   var NONE = { cnt: { you: 0, kun: 0, mi: 0 }, kind: {}, er: 0, res: 0, dragon: 0, curse: 0, venom: 0, mp: 0, heal: 0, pot: 0, cast: 0, dmg: 0, critDmg: 0, crit: 0,
     cut: 0, abn: 0, hp: 0, reg: 0, sk: 0, etch: 0, etchMult: ETCH.mult, fury: false, armor: false, dur: 0, aoe: 0,
     pcnt: { you: 0, kun: 0, mi: 0 }, poOff: 0, poBoss: 0, poEro: 0, poLight: 0, poCast: 0, poMr: 0 };
   var fx = function (p) {
     p = p || P(); if (!on(p) || !p.eq) return NONE;
     var key = SLOTS.map(function (s) { var it = p.eq[s[0]], c = cv(it); return c ? s[0] + c.k + c.lv + (c.dir || '') + (c.s || 0) + 'p' + poOf(c) : ''; }).join('|');
-    if (cache.key === key && cache.p === p) return cache.v;
+    var _pc = pcache.get(p); if (_pc && _pc.key === key && _pc.gen === pgen) return _pc.v;   // 12-02 效能：每個人各記一份（原本只記最後一個人，你和傭兵輪流查就每次重算）
     var o = JSON.parse(JSON.stringify(NONE)), lists = {};
     SLOTS.forEach(function (s) {
       var c = cv(p.eq[s[0]]); if (!c) return;
@@ -184,10 +184,10 @@
     if (o.cnt.mi >= 6) { o.etchMult = ETCH.mult6; o.aoe = AOE_CUT; }
     o.mp = Math.min(90, o.mp);
     o.poLight = Math.min(PO_CAP.light, o.poLight); o.poCast = Math.min(PO_CAP.cast, o.poCast); o.poMr = Math.min(PO_CAP.mr, o.poMr);
-    cache = { key: key, p: p, v: o };
+    cache = { key: key, p: p, v: o }; pcache.set(p, { key: key, v: o, gen: pgen });
     return o;
   };
-  var bump = function () { cache.key = null; };
+  var bump = function () { cache.key = null; pgen++; };
 
   // ── 能力值 ──
   if (typeof W.recomputeStats === 'function') {
