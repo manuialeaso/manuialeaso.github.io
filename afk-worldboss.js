@@ -460,7 +460,8 @@
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
         set: function (x) {
           x = Number(x); var d = v - x;
-          if (d < 0) { if (m._wbAllow) v = x; return; }   // 世界王不回血（回血再被別的系統退回去，會被誤算成傷害）
+          if (m._wbAllow) { v = x; return; }   // 剛放出來的第一拍、或自己把血補回去：只改血量，不算傷害
+          if (d < 0) return;   // 世界王不回血（回血再被別的系統退回去，會被誤算成傷害）
           v = x;
           if (!(d > 0) || !isFinite(d)) return;
           try {

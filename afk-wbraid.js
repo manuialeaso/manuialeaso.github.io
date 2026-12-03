@@ -198,7 +198,7 @@
     if (m._wrD != null) return; m._wrD = 0; m._wrND = 0; m._wrAllow = 1; var v = Number(m.curHp);
     try {
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
-        set: function (x) { x = Number(x); var d = v - x; if (d < 0) { if (m._wrAllow) v = x; return; } v = x; if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
+        set: function (x) { x = Number(x); var d = v - x; if (m._wrAllow) { v = x; return; } if (d < 0) return; v = x; if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
     } catch (e) {}
   };
   var mech = function (r, p) {
