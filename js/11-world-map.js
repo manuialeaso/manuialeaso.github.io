@@ -283,7 +283,11 @@ function rebuildMapCategoryOptions() {
     let opts = [];
     if (player.siege && player.siege.active) opts.push(['siege','攻城']);   // ⚔️ 攻城進行中（攻城獲勝城堡不再獨立成「城堡」分類，已注入肯特/風木/海音地區）
     MAP_REGIONS.forEach(r => { if (r.key === 'giran_floors' && (document.documentElement.dataset.playMode === 'dimension' || !window.__giranTester) && !r.maps.some(m => m.v === mapState.current)) return;   /* 11-30 Ping：地界只留給測試裝置，其他人看不到 */   /* 11-27 Ping：地界要走到過才能選，固定站位走不到→整區不列 */ if (regionHasVisible(r.key)) opts.push([r.key, r.label]); });   // 🗺️ 17 地區（依 map_categories.md 順序；經典模式空地區自動隱藏）
+    let prevCat = catSel.value;
     catSel.innerHTML = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+    // 重建後保留原本選的地區（否則會跳回第一個「銀騎士村」，跟右邊的地圖對不上）
+    let keepCat = opts.some(o => o[0] === prevCat) ? prevCat : (typeof mapState !== 'undefined' && mapState.current ? mapRegionOf(mapState.current) : '');
+    if (keepCat && opts.some(o => o[0] === keepCat)) catSel.value = keepCat;
 }
 // 🗼 是否持有指定樓層區間(N)的 傳送符 / 支配符 / 移動卷軸（任一即可進入；支配符可在塔內手動傳送）
 //    封印傳送符(prideKind:'sealed')不算數——必須先使用解封成傳送符才生效

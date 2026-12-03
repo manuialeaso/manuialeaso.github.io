@@ -304,6 +304,12 @@
     return dmg;
   };
   var log = function (h) { try { if (!S().ff) logCombat(h, 'player-special'); } catch (e) {} };
+  // 12-02 Ping（魔力公式）：遺物「固定數值」的魔法觸發（例：火焰 50、100）原本不吃任何能力，數字太小沒有感覺。
+  //   玩家自己觸發時改成「固定數值 × 魔法傷害面板」；傭兵不吃、經典模式不吃。
+  var fixedMagic = window.__afkFixedMagic = function (actor, base) {
+    try { if (isPlayer(actor) && !actor.classicMode) { var md = Math.floor(Number(actor.d && actor.d.magicDmg) || 0); if (md > 1) return base * md; } } catch (e) {}
+    return base;
+  };
   var post = function (actor, t, dmg, wpn) {
     var r = wpn && wpn.rfx; if (!r || !t) return;
     var who = isPlayer(actor) ? '' : (actor._allyName ? '協力·' + actor._allyName + '·' : '');
@@ -318,7 +324,7 @@
         else if (h.t === 'poison') { if (typeof window.__afkDebuffResist === 'function' && !window.__afkDebuffResist(t, actor)) return; if (!t.st) t.st = newMobStatus(); t.st.poison = h.dur; t.st.poisonTick = 10; t.st.poisonStacks = 1; t.st.poisonUnit = t.st.poisonDmg = Math.max(1, Math.floor(dmg * h.pct)); }
         else if (h.t === 'poisonStack') { if (typeof window.__afkDebuffResist === 'function' && !window.__afkDebuffResist(t, actor)) return; if (!t.st) t.st = newMobStatus(); var unit = Math.max(1, t.st.poisonUnit || Math.floor(dmg * 0.2)); var st = Math.min(Math.max(h.max, 50), Math.min(h.max, (t.st.poisonStacks || 0) + (h.add || 1))); t.st.poisonStacks = st; t.st.poisonCap = Math.max(t.st.poisonCap || 0, h.max); t.st.poisonUnit = unit; t.st.poisonDmg = unit * st; t.st.poison = Math.max(t.st.poison || 0, 100); t.st.poisonTick = t.st.poisonTick || 10; }
         else if (h.t === 'extra') targets.forEach(function (m) { if (m.curHp > 0) { var x = Math.max(1, Math.floor(dmg * h.mult)); m.curHp -= x; try { mobWake(m); } catch (e) {} } });
-        else if (h.t === 'flat') { var fd = Math.max(1, Math.floor(h.dmg * (typeof elementCounterMult === 'function' ? elementCounterMult(h.ele, t.e) : 1))); t.curHp -= fd; t.justHit = h.ele; }
+        else if (h.t === 'flat') { var fd = Math.max(1, Math.floor(fixedMagic(actor, h.dmg) * (typeof elementCounterMult === 'function' ? elementCounterMult(h.ele, t.e) : 1))); t.curHp -= fd; t.justHit = h.ele; }
         else if (h.t === 'burn') t._burnDot = { left: h.forever ? 1e9 : 60, dmg: h.dmg, tick: 10 };
         else if (h.t === 'status') { if (!t.st) t.st = newMobStatus(); if (typeof window.__afkDebuffResist !== 'function' || window.__afkDebuffResist(t, actor)) t.st[h.kind] = Math.max(t.st[h.kind] || 0, (h.dur || 3) * 10); }
         else if (h.t === 'trueRand') t.curHp -= roll(1, h.max);

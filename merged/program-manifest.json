@@ -713,8 +713,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-fpscap.js?v=4307a6e458d0",
-      "sha256": "4307a6e458d037d4b9e667641fea963cc15870e7ebb624d25bee1ea25f86e798",
+      "url": "afk-fpscap.js?v=99495dbaa6a0",
+      "sha256": "99495dbaa6a06161f209a4f4a3643aba68a15bcf202a277768740cbcd30d0f26",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1208,8 +1208,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-powersave.js?v=fae33a985888",
-      "sha256": "fae33a9858888036189922394f95b284516b84b2d6e845ed0cd3b32aacd50887",
+      "url": "afk-powersave.js?v=bde8502664bf",
+      "sha256": "bde8502664bf99b881e645dc0f48c0f548c89678b5f4811adfcb3730c9266a2f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1338,8 +1338,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic-weapon-bridge.js?v=8a6fe27a3a0b",
-      "sha256": "8a6fe27a3a0b575bce0e779ac957da5e26d492edc7a6f3523f2f5e19ee22c426",
+      "url": "afk-relic-weapon-bridge.js?v=e1f7ee92b046",
+      "sha256": "e1f7ee92b0460fbfccf0389901887121b2dbeac682ade22a7f853974a86c9e87",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1368,8 +1368,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relicfx.js?v=11b85f767f04",
-      "sha256": "11b85f767f044a3ed5ff71ce1bca9fb1e4540d982f1b1abf842e22ef211c3618",
+      "url": "afk-relicfx.js?v=b2b4245376f8",
+      "sha256": "b2b4245376f8607143f53fe2499c5b334f02b0dd83ab035b8ef1aee56171961f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2073,8 +2073,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/11-world-map.js?v=5f0072bc9fc7",
-      "sha256": "5f0072bc9fc7c26b55a44d77c6c230edee91b4b103b14a0f4f8b4937f1f4780b",
+      "url": "js/11-world-map.js?v=18df16238f17",
+      "sha256": "18df16238f17a0346c5a5cb5322e3deb1cc28e51b27dd0c8f183d572e0a4cf42",
       "type": "text/javascript; charset=utf-8"
     },
     {
