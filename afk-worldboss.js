@@ -133,6 +133,14 @@
       DB.mobs[id].img = 'assets/anim/' + artName + '/d5/idle_0.png';
     } catch (e) {}
   };
+  // 借原型的設定時，登場／狂暴的名條要寫自己的名字；有自己外觀的，原型專用的影子、武器特效、位移設定都不沿用
+  var ownLook = function (name, hasArt) {
+    var G = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    try { var fx = G('BOSS_ENTRANCE_FX'); if (fx && fx[name]) fx[name] = Object.assign({}, fx[name], { label: name }); } catch (e) {}
+    if (!hasArt) return;
+    ['MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_BAKED_SHADOW'].map(G).forEach(function (s) { try { if (s && s.delete) s.delete(name); } catch (e) {} });
+    ['MOB_YLIFT', 'MOB_ANIM_SKILL_FX', 'MOB_ANIM_DEATH_FX'].map(G).forEach(function (o) { try { if (o) delete o[name]; } catch (e) {} });
+  };
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -141,6 +149,7 @@
     if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
     try { L.aliasAnim(name, pk ? DB.mobs[pk].n : protoNames[0]); } catch (e) {}
     if (ART[name]) useArt(id, name, name); else if (over && over.afkWbMinion) useArt(id, name, '世界王的眷屬');
+    ownLook(name, !!ART[name] || !!(over && over.afkWbMinion));
     return DB.mobs[id];
   };
   //   定義這一場要用的王（多隻的話是 BOSS、BOSS_1、BOSS_2…）與小怪

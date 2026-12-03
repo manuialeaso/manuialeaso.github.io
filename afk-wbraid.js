@@ -45,6 +45,14 @@
 
   // ── 戰場與王 ──
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWbRaid && !DB.mobs[k].afkWorldBoss) return k; return null; };
+  // 借原型的設定時，登場／狂暴的名條要寫自己的名字；有自己外觀的，原型專用的影子、武器特效、位移設定都不沿用
+  var ownLook = function (name, hasArt) {
+    var G = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    try { var fx = G('BOSS_ENTRANCE_FX'); if (fx && fx[name]) fx[name] = Object.assign({}, fx[name], { label: name }); } catch (e) {}
+    if (!hasArt) return;
+    ['MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_BAKED_SHADOW'].map(G).forEach(function (s) { try { if (s && s.delete) s.delete(name); } catch (e) {} });
+    ['MOB_YLIFT', 'MOB_ANIM_SKILL_FX', 'MOB_ANIM_DEATH_FX'].map(G).forEach(function (o) { try { if (o) delete o[name]; } catch (e) {} });
+  };
   var RAID_ART = { '遺跡的巨人王': 1, '白之王': 1, '黑之王': 1, '裂口的守望者': 1 };
   var defineBosses = function (cfg) {
     cfg.bosses.forEach(function (b, i) {
@@ -55,6 +63,7 @@
       try { L.aliasAnim(b[0], pk ? DB.mobs[pk].n : b[1][0]); } catch (e) {}
       // GPT 12-03 交付的八方向外觀
       if (RAID_ART[b[0]]) { try { if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(b[0]); try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(b[0]); } catch (e1) {} if (typeof MOB_ANIM_ALIAS !== 'undefined') delete MOB_ANIM_ALIAS[b[0]]; DB.mobs[id].img = 'assets/anim/' + b[0] + '/d5/idle_0.png'; } catch (e) {} }
+      ownLook(b[0], !!RAID_ART[b[0]]);
     });
   };
   (function () {
