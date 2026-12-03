@@ -365,7 +365,7 @@
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
             if (!(r.reviveAt > TN()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
             r.raw = (r.raw || 0) + gained(r, p);   // raw＝實際算進去的量（含屬性規則）；dmg＝加上「對世界王傷害」加成後的計分
-            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !(BOSSES[r.wd] || {}).gauntlet && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，目標提高到 ' + big(r.cap) + '。</span>'); } }
+            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !(BOSSES[r.wd] || {}).gauntlet && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，變得更難對付了。</span>'); } }
             r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
