@@ -132,6 +132,7 @@
       if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (name === artName) delete MOB_ANIM_ALIAS[name]; else MOB_ANIM_ALIAS[name] = artName; }
       DB.mobs[id].img = 'assets/anim/' + artName + '/d5/idle_0.png';
       regArt(artName);
+      try { if (name === artName) W.__afkArtBig.set(name, /^被侵蝕的/.test(name) ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
     } catch (e) {}
   };
   // 借原型的設定時，登場／狂暴的名條要寫自己的名字；有自己外觀的，原型專用的影子、武器特效、位移設定都不沿用
@@ -152,10 +153,10 @@
     try { var w = ['0']; for (var i = 1; i < F.walk; i++) w.push(i + 'w'); (W.GiranLocalArt = W.GiranLocalArt || {})[name] = { origin: origin, walk: [w, [], []] }; } catch (er2) {}
   };
   regArt.done = {};
-  // 裂縫四龍要比其他王大一號：高度上限 185px → 278px（腳的位置不動，只往上、往兩邊長）
+  // 世界王／遠征王畫大一號，不然會被自己的隊伍擋住：一般的王高度上限 185px → 240px，裂縫四龍 → 278px（腳的位置不動，只往上、往兩邊長）
   try {
-    W.__afkArtBig = W.__afkArtBig || new Set(); ['被侵蝕的地龍', '被侵蝕的水龍', '被侵蝕的火龍', '被侵蝕的風龍'].forEach(function (n) { W.__afkArtBig.add(n); });
-    var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:278px!important}'; document.head.appendChild(bigCss);
+    W.__afkArtBig = W.__afkArtBig || new Map();
+    var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:240px!important}#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-huge img{max-height:278px!important}'; document.head.appendChild(bigCss);
   } catch (e) {}
   var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
   var MINION = 'afk_worldboss_minion';
