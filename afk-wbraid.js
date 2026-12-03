@@ -246,7 +246,7 @@
       if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box);
       box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-wrnext]')) { if (!nextTeam('manual')) sys('<span class="text-rose-300">已經是最後一隊了。</span>'); } });
     }
-    var nar = bv.clientWidth < 420; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
+    var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
     var cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, extra = '';
     if (r.id === 'giant') extra = '<div style="color:' + (r.weak === r.team ? '#86efac' : '#fca5a5') + '">弱點對到第 ' + (r.weak + 1) + ' 隊（' + (r.weak === r.team ? '傷害 ×2' : '傷害 ×0.5') + '）　' + mmss(120000 - (Date.now() - r.weakAt)) + ' 後移動</div>';
     if (r.id === 'twin') extra = '<div>白 ' + big(r.part[0]) + '　黑 ' + big(r.part[1]) + (r.rage ? '　<b style="color:#f87171">狂暴中</b>' : '') + '</div>';
