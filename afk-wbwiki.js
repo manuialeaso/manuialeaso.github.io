@@ -5,9 +5,9 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var card = function (t, body) { return '<div class="m-wiki-card"><div class="m-wiki-name">' + esc(t) + '</div>' + body + '</div>'; };
   var li = function (x) { return '<div class="m-wiki-desc" style="margin-top:4px;">・' + x + '</div>'; };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (n / 1e16) + ' 京' : n >= 1e12 ? (n / 1e12) + ' 兆' : n >= 1e8 ? (n / 1e8) + ' 億' : n.toLocaleString(); };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (n / 1e16).toLocaleString('en-US') + ' 京' : n >= 1e12 ? (n / 1e12).toLocaleString('en-US') + ' 兆' : n >= 1e8 ? (n / 1e8).toLocaleString('en-US') + ' 億' : n.toLocaleString(); };
   var WD = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  var NOTE = ['六王計時戰：依序打倒星期一到星期六的王，六隻都倒下才見得到牠；獎勵 ×1.5', '會呼喚眷屬；牠和眷屬出手快 3 倍', '每條命 10 億，倒下 5 秒後重生並吸乾全隊的 MP；每 15 秒全隊失去 10% 生命', '我方出手的間隔變成 3 倍；會呼喚眷屬', '四隻一起上，物理防禦很高；隊長武器的屬性跟哪一隻相同，那一隻就免疫', '兩隻一起上，魔法防禦很高；會呼喚眷屬', '四隻一起上；隊長武器的屬性剋牠傷害 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）'];
+  var NOTE = ['六王計時戰：依序打倒星期一到星期六的王，六隻都倒下才見得到牠；獎勵 ×1.5', '會呼喚眷屬；牠和眷屬出手快 3 倍', '每條命 10 億，倒下 5 秒後重生並吸乾全隊的 MP；每 15 秒全隊失去 10% 生命', '我方出手的間隔變成 3 倍；會呼喚眷屬', '四隻一起上，物理防禦很高；你武器的屬性跟哪一隻相同，那一隻就免疫', '兩隻一起上，魔法防禦很高；會呼喚眷屬', '四隻一起上；你武器的屬性剋牠傷害 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）'];
   W.__afkWbWiki = function (H) {
     var A = W.__afkWorldBoss; if (!A) return '<div class="m-wiki-note">還沒開放。</div>';
     var tbl = (H && H.tbl) || function (head, rows) { return '<table class="m-wiki-tbl"><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
@@ -22,7 +22,7 @@
       li('每一隻王都會：暈眩、相消（抹掉增益）、反彈一次傷害、全體傷害、追擊最虛弱的人、中毒、流血；最後一分鐘暴走。王不吃即死。'));
     var SKILLS = ['創世之光、時間倒流、萬象模仿、終焉審判、殘影', '產卵、急行軍、甲殼硬化（眷屬在場時削下的力量只算一半）、酸液噴吐、地道突襲', '涅槃重生、重生吸魔、星辰燃燒、烈焰俯衝、灰燼護盾', '永夜、呼喚眷屬、冰封、暴風雪、冰鏡', '屬性免疫、鋼鐵意志、四騎連斬、死亡宣告、黑焰', '魔力壁障、呼喚眷屬、業火、獄雷、吸魂', '屬性剋制、呼喚眷屬、龍息輪轉、龍威、龍鱗硬化'];
     var row = function (i) { return [WD[i], esc(A.BOSSES[i].n), NOTE[i], SKILLS[i], esc(A.counterText ? A.counterText(A.BOSSES[i]) : '') || '—']; };
-    h += card('七隻世界王', tbl(['日子', '世界王', '特色', '專屬技能', '相剋'], [1, 2, 3, 4, 5, 6, 0].map(row)) + li('相剋照<b>隊長手上的武器</b>算：每隻王各有怕的和不怕的武器種類，也看武器的屬性（火剋地、地剋風、風剋水、水剋火）。七天輪下來，每一種武器都有吃香和吃虧的日子。') + li('王的防禦和魔防很高，靠易傷、破甲、削魔防的效果可以打得更痛。'));
+    h += card('七隻世界王', tbl(['日子', '世界王', '特色', '專屬技能', '相剋'], [1, 2, 3, 4, 5, 6, 0].map(row)) + li('相剋照<b>你手上的武器</b>算：每隻王各有怕的和不怕的武器種類，也看武器的屬性（火剋地、地剋風、風剋水、水剋火）。七天輪下來，每一種武器都有吃香和吃虧的日子。') + li('王的防禦和魔防很高，靠易傷、破甲、削魔防的效果可以打得更痛。'));
     h += card('徽章兌換', tbl(['徽章', '可以換'], ['rift', 'dream', 'mad'].map(function (t) { return [esc(DB.items[A.BADGE[t]].n), (A.SHOP[t] || []).filter(function (e) { return DB.items[e.id]; }).map(function (e) { return esc(DB.items[e.id].n) + ' ×' + e.n + '（' + e.cost + ' 個' + (e.wk ? '，每週 ' + e.wk + ' 次' : '') + '）'; }).join('、') || '—']; })) + li('巔峰點數藥水：喝了巔峰等級 +1（要先開放巔峰；滿級不能喝）。') + li('另外，瘋狂席琳徽章 20 個可以換<b>守城戰免戰符</b>（這一週不會被攻城，每週 1 次）；夢域鏡徽章 60 個可以換<b>聖衣點亮</b>（替一件封印型態的聖衣解除封印，每週 1 次）。'));
     var R = W.__afkWbRelic;
     if (R) h += card('世界王遺物',
@@ -35,7 +35,7 @@
     if (RD) h += card('多人副本（接力遠征）',
       li('奇岩村找「<b>遠征隊長 蕾娜</b>」。每週三、週六開放，三個副本各自每週 2 場。') +
       li('你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。一次只有一隊上場；那一隊的夥伴都倒下、時間到，或你按「換下一隊」就換隊。守衛不能上場。') +
-      tbl(['副本', '條件', '時間', '目標', '機制'], Object.keys(RD.RAIDS).map(function (k) { var c = RD.RAIDS[k]; return [esc(c.n), '隊長' + c.need + '以上', Math.round(c.ms / 60000) + ' 分鐘', big(c.cap), k === 'giant' ? '每 2 分鐘換弱點，對到的那一隊傷害 ×2、其他 ×0.5' : k === 'twin' ? '兩隻王被削下的量差太多會狂暴' : '每一隊最多 3 分鐘']; })) +
+      tbl(['副本', '條件', '時間', '目標', '機制'], Object.keys(RD.RAIDS).map(function (k) { var c = RD.RAIDS[k]; return [esc(c.n), c.need, Math.round(c.ms / 60000) + ' 分鐘', big(c.cap), k === 'giant' ? '每 2 分鐘換弱點，對到的那一隊傷害 ×2、其他 ×0.5' : k === 'twin' ? '兩隻王被削下的量差太多會狂暴' : '每一隊最多 3 分鐘']; })) +
       li('討伐點數：達到目標 25 點、150% 給 38 點、200% 給 50 點，每週最多 300 點；另外給各副本的材料。') +
       li('遺物自選卷：10／50／150 張可以指定換一件小怪掉的遺物（來源怪 40 級以下／40～64 級／65 級以上）。') +
       li('討伐點數還可以換：<b>黃道十二宮再打一次</b>（100 點，每週 1 次）、<b>聖衣自選</b>（600 點，指定一件還沒有的聖衣）、天上卡自選（150 點）。'));

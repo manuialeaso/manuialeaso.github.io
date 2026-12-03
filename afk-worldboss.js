@@ -39,7 +39,8 @@
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString(); };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? (Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? (Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? (Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
+  var cm = function (x) { try { return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(x); } };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };   // 用 getUTC* 讀＝台灣時間
   var dayKey = function () { return tw().toISOString().slice(0, 10); };
@@ -389,11 +390,11 @@
     Object.keys(o).forEach(function (x) { if (!(x in f)) f[x] = o[x]; });
     W[name] = f; try { (0, eval)(name + ' = window.' + name); } catch (e) {}
   });
-  //   這一拍各隻王被削下多少。星期四：隊長武器的屬性跟哪一隻騎士相同，那一隻就免疫（不算）；
-  //   星期六：隊長武器的屬性剋那一隻龍 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）。
+  //   這一拍各隻王被削下多少。星期四：你武器的屬性跟哪一隻騎士相同，那一隻就免疫（不算）；
+  //   星期六：你武器的屬性剋那一隻龍 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）。
   var BEAT = { fire: 'earth', earth: 'wind', wind: 'water', water: 'fire' };
   var wpnEle = function (p) { try { var w = p.eq && p.eq.wpn && DB.items[p.eq.wpn.id]; return (w && w.ele) || 'none'; } catch (e) { return 'none'; } };
-  //   相剋（12-03 12:39 Ping：不要讓人只拿固定那幾樣）——照隊長手上的武器算在計分上：
+  //   相剋（12-03 12:39 Ping：不要讓人只拿固定那幾樣）——照你手上的武器算在計分上：
   //     武器種類：每隻王各有 3 種怕的（×1.3）、2 種不怕的（×0.7）；七天輪下來每一種武器都有吃香和吃虧的日子。
   //     屬性：武器屬性剋王 ×1.3、被王剋 ×0.7（火剋地、地剋風、風剋水、水剋火）；
   //           死亡騎士：跟哪一隻同屬性，那一隻免疫；四龍：剋 ×1.5、被剋 ×0.5。
@@ -440,6 +441,7 @@
     if (!r || !here()) { if (box) box.remove(); return; }
     var bv = document.getElementById('battle-view'); if (!bv) return;
     if (!box) { box = document.createElement('div'); box.id = 'afk-wb-hud'; box.style.cssText = 'position:absolute;top:8px;right:8px;z-index:30;min-width:190px;max-width:46%;background:rgba(30,20,5,.84);border:1px solid #d97706;border-radius:10px;padding:8px 10px;color:#e2e8f0;font-size:13px;line-height:1.5;pointer-events:none'; if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box); }
+    var nar = bv.clientWidth < 420; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '148px' : '190px';
     var day = BOSSES[r.wd] || {}, pct = (r.dmg - (day.gauntlet ? (r.phaseBase || 0) : 0)) / r.cap * 100, next = '';
     if (day.gauntlet && (r.phase || 0) < 6) next = '第 ' + ((r.phase || 0) + 1) + '／6 隻';
     else if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
@@ -591,7 +593,7 @@
     div.innerHTML = '<div class="afk-ax">'
       + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
       + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
-      + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（照隊長手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
+      + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（照你手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘' + (tier ? '、目標 ' + big(TIER_HP[tier]) : '') + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'

@@ -24,14 +24,15 @@
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '一轉', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 2e12, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '二轉', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 5e12, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 1e13, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 2e12, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 5e12, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 1e13, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString(); };
-  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? (Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? (Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? (Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
+  var cm = function (x) { try { return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(x); } };
+  var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
@@ -118,7 +119,7 @@
     if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
     try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能出發，先解散傭兵契約'; } catch (e) {}
     if (!openDay()) return '只在每週三、週六開放';
-    if (!cfg.ok(p)) return '隊長要' + cfg.need + '以上';
+    if (!cfg.ok(p)) return '需要' + cfg.need;
     if (mates().length < 2) return '至少要有 2 名夥伴才能組成一隊';
     if ((Number(s.runs[id]) || 0) >= WK_RUNS) return '這週已經打過 ' + WK_RUNS + ' 場了';
     return '';
@@ -240,6 +241,7 @@
       if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box);
       box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-wrnext]')) { if (!nextTeam('manual')) sys('<span class="text-rose-300">已經是最後一隊了。</span>'); } });
     }
+    var nar = bv.clientWidth < 420; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
     var cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, extra = '';
     if (r.id === 'giant') extra = '<div style="color:' + (r.weak === r.team ? '#86efac' : '#fca5a5') + '">弱點對到第 ' + (r.weak + 1) + ' 隊（' + (r.weak === r.team ? '傷害 ×2' : '傷害 ×0.5') + '）　' + mmss(120000 - (Date.now() - r.weakAt)) + ' 後移動</div>';
     if (r.id === 'twin') extra = '<div>白 ' + big(r.part[0]) + '　黑 ' + big(r.part[1]) + (r.rage ? '　<b style="color:#f87171">狂暴中</b>' : '') + '</div>';
@@ -320,7 +322,7 @@
       + '<p style="color:#94a3b8;font-size:12.5px">隊伍：你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。目前可以組 ' + tm.length + ' 隊' + (tm.length ? '：' + tm.map(function (t, i) { return '第 ' + (i + 1) + ' 隊 ' + t.map(function (a) { return esc(a.name || a._allyName || '夥伴'); }).join('、'); }).join('；') : '') + '。守衛不能上場，寵物和召喚物可以。</p>';
     Object.keys(RAIDS).forEach(function (id) {
       var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '每一隊最多 3 分鐘，時間到自動換隊。';
-      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　隊長' + c.need + '以上、' + Math.round(c.ms / 60000) + ' 分鐘、目標 ' + big(c.cap) + '　這週 ' + (Number(s.runs[id]) || 0) + '／' + WK_RUNS + ' 場<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '達到目標給 25 點、150% 給 38 點、200% 給 50 點，另外給' + c.lootN + '。</span>'
+      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘、目標 ' + big(c.cap) + '　這週 ' + (Number(s.runs[id]) || 0) + '／' + WK_RUNS + ' 場<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '達到目標給 25 點、150% 給 38 點、200% 給 50 點，另外給' + c.lootN + '。</span>'
         + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
