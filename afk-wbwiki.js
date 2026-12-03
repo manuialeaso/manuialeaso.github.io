@@ -15,13 +15,13 @@
     h += card('世界王',
       li('從<b>多人會所</b>進場（自由走動按「多人」；固定站位在角色的「天賦・巔峰」旁邊；奇岩村的薇拉也可以）。瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰；受僱當傭兵的時候不能去。') +
       li('<b>一般挑戰</b>：每天一次、5 分鐘。王打不倒，看你在時間內削下多少。') +
-      li('難度：二轉以上一律是次元難度；還沒二轉的角色照所在的世界，夢域鏡是次元目標的 30%、瘋狂席琳是 10%，開場 10 秒後會照你的輸出往上調整。每隻王的目標不同，列在下面。') +
+      li('難度：二轉以上一律是次元難度；還沒二轉的角色照所在的世界，夢域鏡是次元目標的 30%、瘋狂席琳是 10%，開場 10 秒後會照你的輸出往上調整。目標不公開，場上會顯示你打出的傷害和達成率。') +
       li('徽章：進場 1 個、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。每週最多 60 個，身上最多放 240 個。三種難度的徽章分開。') +
       li('<b>單人挑戰</b>：每天另外一次、5 分鐘。只有你自己上場，場邊夥伴的技藝和光環打出來的不算；寵物和召喚物可以帶。') +
       li('單人獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（每週最多 15 瓶）；打滿之後累計 250%、300% 各再 1 瓶，不算在每週上限內。') +
       li('每一隻王都會：暈眩、相消（抹掉增益）、反彈一次傷害、全體傷害、追擊最虛弱的人、中毒、流血；最後一分鐘暴走。王不吃即死；照血量比例扣血的效果（例如背神者）一場只生效一次，最多算目標的 10%。'));
     var SKILLS = ['創世之光、時間倒流、萬象模仿、終焉審判、殘影', '產卵、急行軍、甲殼硬化（眷屬在場時削下的力量只算一半）、酸液噴吐、地道突襲', '涅槃重生、重生吸魔、星辰燃燒、烈焰俯衝、灰燼護盾', '永夜、呼喚眷屬、冰封、暴風雪、冰鏡', '屬性免疫、鋼鐵意志、四騎連斬、死亡宣告、黑焰', '魔力壁障、呼喚眷屬、業火、獄雷、吸魂', '屬性剋制、呼喚眷屬、龍息輪轉、龍威、龍鱗硬化'];
-    var row = function (i) { var ct = esc(A.counterText ? A.counterText(A.BOSSES[i]) : ''); return '<div style="border-top:1px solid rgba(148,163,184,.25);padding:8px 0"><b style="color:#fcd34d">' + WD[i] + '　' + esc(A.BOSSES[i].n) + '</b><div>目標：一般 ' + big(A.capOf(i, 'normal', 'rift')) + '、單人 ' + big(A.capOf(i, 'solo', 'rift')) + '</div><div>' + NOTE[i] + '。</div><div style="color:#cbd5e1">技能：' + SKILLS[i] + '。</div>' + (ct ? '<div style="color:#fde68a">相剋：' + ct + '。</div>' : '') + '</div>'; };
+    var row = function (i) { var ct = esc(A.counterText ? A.counterText(A.BOSSES[i]) : ''); return '<div style="border-top:1px solid rgba(148,163,184,.25);padding:8px 0"><b style="color:#fcd34d">' + WD[i] + '　' + esc(A.BOSSES[i].n) + '</b><div>' + NOTE[i] + '。</div><div style="color:#cbd5e1">技能：' + SKILLS[i] + '。</div>' + (ct ? '<div style="color:#fde68a">相剋：' + ct + '。</div>' : '') + '</div>'; };
     h += card('七隻世界王', [1, 2, 3, 4, 5, 6, 0].map(row).join('') + li('相剋每一下各自判定，照<b>出手的人手上的武器</b>算（寵物和召喚物照你的武器）：每隻王各有有利和不利的武器種類，也看武器的屬性（火剋地、地剋風、風剋水、水剋火）。七天輪下來，每一種武器都有吃香和吃虧的日子。') + li('王的防禦和魔防很高，靠易傷、破甲、削魔防的效果可以打得更痛。'));
     try { if (A.fillShop) A.fillShop(); } catch (e) {}
     var boxTxt = function (id) { var bx = (A.BOX || {})[id]; if (!bx) return ''; var pool = bx.pool.map(function (e) { var k = DB.items[e[0]] ? e[0] : (A.byName ? A.byName(e[0]) : null); return k ? [DB.items[k].n, e[1], e[2]] : null; }).filter(Boolean); var tot = pool.reduce(function (n, e) { return n + e[2]; }, 0) || 1; return '<b>' + esc(bx.n) + '</b>：' + pool.map(function (e) { return esc(e[0]) + ' ×' + e[1] + '（' + Math.round(e[2] / tot * 1000) / 10 + '%）'; }).join('、'); };
@@ -38,7 +38,7 @@
     if (RD) h += card('多人副本（接力遠征）',
       li('從<b>多人會所</b>的「多人討伐」分頁出發。每週三、週六開放，三個副本各自每週 2 場。') +
       li('你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。一次只有一隊上場；那一隊的夥伴都倒下、時間到、巨人的弱點移到下一隊，或你按「換下一隊」就換隊。守衛不能上場。') +
-      tbl(['副本', '條件', '時間', '目標', '機制'], Object.keys(RD.RAIDS).map(function (k) { var c = RD.RAIDS[k]; return [esc(c.n), c.need, Math.round(c.ms / 60000) + ' 分鐘', big(c.cap), k === 'giant' ? '每 2 分鐘換弱點，對到的那一隊傷害 ×2、其他 ×0.5；弱點移到下一隊會自動換隊' : k === 'twin' ? '兩隻王被削下的量差太多會狂暴' : '每一隊最多 3 分鐘']; })) +
+      tbl(['副本', '條件', '時間', '機制'], Object.keys(RD.RAIDS).map(function (k) { var c = RD.RAIDS[k]; return [esc(c.n), c.need, Math.round(c.ms / 60000) + ' 分鐘', k === 'giant' ? '每 2 分鐘換弱點，對到的那一隊傷害 ×2、其他 ×0.5；弱點移到下一隊會自動換隊' : k === 'twin' ? '兩隻王被削下的量差太多會狂暴' : '每一隊最多 3 分鐘']; })) +
       li('討伐點數：達到目標 25 點、150% 給 38 點、200% 給 50 點，每週最多 300 點；另外給各副本的材料。') +
       li('遺物自選卷：10／50／150 張可以指定換一件小怪掉的遺物（來源怪 40 級以下／40～64 級／65 級以上）。') +
       li('討伐點數可以換：' + (RD.SHOP || []).filter(function (e) { return DB.items[e.id]; }).map(function (e) { return esc(DB.items[e.id].n) + ' ×' + e.n + '（' + e.cost + ' 點）'; }).join('、') + '。') +

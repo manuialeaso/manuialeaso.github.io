@@ -159,7 +159,7 @@
     s.run = { id: id, start: Date.now(), until: Date.now() + cfg.ms, team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBosses();
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。第 1 隊上場（你、' + esc(s.run.teamNames[0].join('、')) + '），共 ' + tm.length + ' 隊。目標 ' + big(cfg.cap) + '。</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。第 1 隊上場（你、' + esc(s.run.teamNames[0].join('、')) + '），共 ' + tm.length + ' 隊。</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { calcStats(); } catch (e) {}
     showBattle(); hud();
@@ -298,7 +298,7 @@
     if (cfg.teamMs) extra = '<div>這一隊還剩 ' + mmss(cfg.teamMs - (TN() - r.teamAt)) + '</div>';
     box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
       + '<div>第 ' + (r.team + 1) + '／' + r.teamKeys.length + ' 隊：你、' + esc((r.teamNames[r.team] || []).join('、')) + '</div>' + extra
-      + '<div>戰功 <b style="color:#fde68a">' + big(r.score) + '</b>／' + big(cfg.cap) + '（' + (Math.floor(pct * 10) / 10) + '%）</div>'
+      + '<div>戰功 <b style="color:#fde68a">' + big(r.score) + '</b>（' + (Math.floor(pct * 10) / 10) + '%）</div>'
       + (r.team + 1 < r.teamKeys.length ? '<button type="button" class="btn" data-wrnext="1" style="margin-top:4px;padding:7px 14px;font-size:13px;min-height:36px">換下一隊</button>' : '');
   };
   if (typeof W.loadGame === 'function') {
@@ -372,7 +372,7 @@
       + '<p style="color:#94a3b8;font-size:12.5px">隊伍：你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。目前可以組 ' + tm.length + ' 隊' + (tm.length ? '：' + tm.map(function (t, i) { return '第 ' + (i + 1) + ' 隊 ' + t.map(function (a) { return esc(a.name || a._allyName || '夥伴'); }).join('、'); }).join('；') : '') + '。守衛不能上場，寵物和召喚物可以。</p>';
     Object.keys(RAIDS).forEach(function (id) {
       var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '每一隊最多 3 分鐘，時間到自動換隊。';
-      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘、目標 ' + big(c.cap) + '　這週 ' + (Number(s.runs[id]) || 0) + '／' + WK_RUNS + ' 場<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '達到目標給 25 點、150% 給 38 點、200% 給 50 點，另外給' + c.lootN + '。</span>'
+      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘　這週 ' + (Number(s.runs[id]) || 0) + '／' + WK_RUNS + ' 場<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '達到目標給 25 點、150% 給 38 點、200% 給 50 點，另外給' + c.lootN + '。</span>'
         + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
