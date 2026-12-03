@@ -317,28 +317,46 @@
       tv.classList.add('hidden'); tv.classList.remove('flex'); mp.classList.remove('flex-1', 'overflow-hidden');
     } catch (e) {}
   };
-  var busy = function () {
+  var busy = function (opts) {
     var p = P(); if (!p) return '請先進入遊戲。';
     if (p.dead) return '倒下的狀態不能進場。';
     var s = S(); if (run) return '你已經在戰場上了。';
     if (s.riftRun || s.dreamStar || s.prideClimb || s.oblivion || s.antharas || s._afkFinal || s.pvpDuel) return '正在進行副本或挑戰，先結束再說。';
-    if (p.siege && p.siege.active) return '攻城戰進行中。';
+    if (p.siege && p.siege.active && !(opts && opts.kind === 'siege')) return '攻城戰進行中。';
     try { if (W.__afkSiege2 && W.__afkSiege2.run && W.__afkSiege2.run()) return '守城戰進行中。'; } catch (e) {}
     return '';
   };
-  var start = function (mode) {
+  // ── 12-03 Ping：攻城＝選城宣戰就進士氣攻城；每週守城選回防就進士氣守城（opts.kind：'siege' 宣戰攻城、's2' 每週守城）──
+  //   轉生分級：一轉內保底 1 座、一轉後保底 3 座、二轉後保底 5 座，超過保底才加難度；守城一轉內較輕鬆、二轉後一開始就有難度。
+  var heldN = function () { try { return W.__afkSiege2 && W.__afkSiege2.heldCount ? W.__afkSiege2.heldCount() : 0; } catch (e) { return 0; } };
+  var tierAdd = function (mode) {
+    var p = P(), r = Math.floor(Number(p && p.rebirth) || 0), n = heldN(), base = r >= 2 ? 5 : r >= 1 ? 3 : 1;
+    if (mode === 'atk') { var over = Math.max(0, n + 1 - base); return r < 1 ? over * 3 : over; }
+    return r < 1 ? -2 : r < 2 ? Math.max(0, n - 3) : 2 + Math.max(0, n - 5);
+  };
+  var PEND = 'afk_ss_pending', PREF = 'giran.playMode.v2';
+  var pending = function () { try { var o = JSON.parse(localStorage.getItem(PEND) || 'null'); return o && Date.now() - o.at < 40 * 60000 ? o : null; } catch (e) { return null; } };
+  var toFusion = function (kind) {   // 固定站位模式：存檔後換到自由走動頁，重新選角色進來就自動開打
+    if (toFusion.going) return; toFusion.going = 1;
+    try { localStorage.setItem(PEND, JSON.stringify({ kind: kind, at: Date.now(), back: 'dimension' })); localStorage.setItem(PREF, 'fusion'); } catch (e) {}
+    try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
+    try { alert((kind === 's2' ? '守城戰' : '攻城戰') + '在自由走動模式進行。接下來會換到自由走動，請重新選這個角色進入遊戲，戰鬥會自動開始；打完之後，下次開遊戲會回到固定站位。'); } catch (e) {}
+    setTimeout(function () { try { var u = new URL('index.html', location.href); u.searchParams.set('selectCharacter', '1'); location.href = u.href; } catch (e) {} }, 1500);
+  };
+  var start = function (mode, _legacy, opts) {
     var mor = true;   // 12-01 Ping：一律士氣戰（舊版四關已移除）
     mode = mode === 'def' ? 'def' : 'atk';
-    var why = busy(); if (why) { try { alert(why); } catch (e) {} return false; }
+    var why = busy(opts); if (why) { if (opts && opts.silent) return false; try { alert(why); } catch (e) {} return false; }
     // 士氣戰要在自由模式（看得到戰場、能走動衝箭陣）
-    if (mor && document.documentElement.dataset.playMode !== 'fusion') { try { alert('士氣戰要在「自由走動」模式玩：回首頁把遊戲模式切成自由走動，再進來選士氣戰。'); } catch (e) {} return false; }
+    if (mor && document.documentElement.dataset.playMode !== 'fusion') { if (opts && opts.kind) { toFusion(opts.kind); return false; } try { alert('士氣戰要在「自由走動」模式玩：回首頁把遊戲模式切成自由走動，再進來選士氣戰。'); } catch (e) {} return false; }
     var p = P();
     run = { mode: mode, t0: tk(), stage: 0, stageT0: tk(), gHp: Math.max(100, (p.mhp || 1000) * 0.5), eAdj: 1, lastKillT: tk(), kills: 0, wheel: 0,
       nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery, nextSpawn: 0, nextTower: tk() + CFG.towerEvery, nextRam: 0, gateHp: CFG.gateMax, gateWarn: 4,
       pm: 1, dm: 1, ema: 1, hot: 0, hotStep: 0, hpSum: 0, hpN: 0, taken: 0, healCut: 0, pots: 0, potSealUntil: 0,
       volleys: 0, heavies: 0, staggers: 0, immunes: 0, cancels: 0, blocked: 0, pn: panel(), done: false,
       mor: !!mor, morale: mor ? (mode === 'def' ? CFG.mDef0 : CFG.mAtk0) : 0, morT: 0, openKills: 0, openUntil: 0, opens: 0, downUntil: 0, deaths: 0, archKills: 0, endAt: tk() + CFG.mCap };
-    if (mor) { var LV = lvGet(mode), LM = lvMul(LV); run.lv = LV; run.lvD = LM.d; run.gHp *= LM.h; run.gHp0 = run.gHp; }
+    run.opts = opts || null;
+    if (mor) { var LV = lvGet(mode) + ((opts && Number(opts.lvAdd)) || 0), LM = lvMul(LV); run.lv = LV; run.lvD = LM.d; run.gHp *= LM.h; run.gHp0 = run.gHp; }
     if (mor) stow();
     poise.v = 0; poise.until = 0;
     bench();
@@ -393,7 +411,31 @@
     if (mapState.current === MAP) { try { setMapSelectors(typeof getLastTown === 'function' ? getLastTown() : 'town_talking'); changeMap(true); } catch (e) {} }
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
     W.__afkSiegeSolo.last = res;
+    try { var pd = pending(); if (pd && r.opts && r.opts.kind) { localStorage.removeItem(PEND); if (pd.back) { localStorage.setItem(PREF, pd.back); log('這一場在自由走動模式進行；下次開遊戲會回到固定站位。'); } } } catch (e) {}
+    try { if (r.opts && typeof r.opts.onEnd === 'function') r.opts.onEnd(res); } catch (e) { console.warn('[siege-solo] onEnd', e); }
   };
+  // 宣戰攻城（原本的宣戰流程照走）：一進入攻城狀態就改打士氣攻城，打完照原本的攻城結算（贏＝佔領那座城）
+  setInterval(function () {
+    try {
+      var p = P(); if (!p || !p.siege) return;
+      if (run && run.opts && run.opts.kind === 'siege' && !p.siege.active) { var r0 = run; r0.opts.onEnd = null; finish('leave'); return; }   // 攻城時間到，原本的流程已經判負
+      if (!p.siege.active || run || p.siege._morEnd || p.dead || S().ff) return;
+      try { if (W.__afk && W.__afk.busy && W.__afk.busy()) return; } catch (e) {}
+      var add = tierAdd('atk');
+      var ok = start('atk', null, { kind: 'siege', silent: true, lvAdd: add, onEnd: function (res) {
+        var s = P() && P().siege; if (!s || !s.active) return;
+        s._morEnd = 1; try { if (typeof W.endSiege === 'function') W.endSiege(res.win ? 'win' : 'lose'); } finally { delete s._morEnd; }
+      } });
+      if (ok && add) log('⚔ 你已經有 ' + heldN() + ' 座城：這一場攻城難度 ' + (add > 0 ? '+' : '') + add + ' 級。');
+    } catch (e) { console.warn('[siege-solo] siege watch', e); }
+  }, 700);
+  // 換到自由走動頁之後：回防中的守城戰自動進場
+  setInterval(function () {
+    try {
+      var pd = pending(); if (!pd || pd.kind !== 's2' || run || !P() || document.documentElement.dataset.playMode !== 'fusion') return;
+      var A = W.__afkSiege2, c = A && A.store && A.store().cur; if (c && c.status === 'defending' && A.enterDefense) A.enterDefense();
+    } catch (e) {}
+  }, 2000);
   var leave = function () { if (run) finish('leave'); };
 
   if (typeof W.killMob === 'function') {
@@ -664,16 +706,17 @@
     try { A.assemble(); return A.answer(true); } catch (e) { console.warn('[siege-solo] forceDef', e); return false; }
   };
   // 12-01 23:28 Ping：舊版四關移除，一律用士氣戰；「新版守城攻城戰」開關也拿掉（血盟頁只留原本的守城戰開關）
+  var tierLine = function () {
+    var p = P(), r = Math.floor(Number(p && p.rebirth) || 0), base = r >= 2 ? 5 : r >= 1 ? 3 : 1, a = tierAdd('atk'), d = tierAdd('def');
+    return '<br>' + (r >= 2 ? '二轉後' : r >= 1 ? '一轉後' : '一轉內') + '保底 ' + base + ' 座城，你現在有 ' + heldN() + ' 座：下一場攻城難度 ' + (a > 0 ? '+' + a : a) + ' 級、守城難度 ' + (d > 0 ? '+' + d : d) + ' 級。';
+  };
   var block = function () {
     var div = document.createElement('div');
     div.className = 'mt-3 w-full afk-ss-box';
-    div.innerHTML = '<div class="grid grid-cols-2 gap-2"><button class="btn py-3 text-base font-bold bg-red-950 hover:bg-red-900 border border-red-500 text-white" data-ss="matk">⚔ 單人攻城・一夫萬敵</button>'
-      + '<button class="btn py-3 text-base font-bold bg-sky-950 hover:bg-sky-900 border border-sky-500 text-white" data-ss="mdef">🏰 單人守城・一夫當關</button></div>'
-      + '<div class="text-xs text-slate-400 mt-1 text-left">士氣戰：限時 30 分鐘，要在自由走動模式。攻城把守方士氣打到 0；守城撐到我方士氣 80。<br>' + lvName('atk') + '、' + lvName('def') + '：贏了下次 +1 級、輸了 −1 級，每級守軍 HP 與傷害跟著變；場內也會依你的狀況即時調整。</div>'
+    div.innerHTML = '<div class="text-xs text-slate-400 mt-1 text-left">選一座城宣戰就進入士氣攻城（一個人上場，傭兵不出戰，限時 30 分鐘）：把守方士氣打到 0 就佔領那座城。每週五的守城戰選「回防」會進入士氣守城：撐到我方士氣 80 就守住。<br>' + lvName('atk') + '、' + lvName('def') + '：贏了下次 +1 級、輸了 −1 級。' + tierLine() + '</div>'
       + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100" data-ss="emblem">🎨 更改我方盟徽</button>'
-      + '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>'
-      + '<div class="text-xs text-slate-400 mt-1 text-left">測試版：一個人上場（傭兵不出戰）。受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。'
-      + '攻城成功每週一次可領守城戰一半的獎勵。' + recLine() + '</div>';
+      + (W.__giranTester ? '<button class="btn mt-2 w-full py-2 text-sm font-bold bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-100" data-ss="force">🛡 強制開啟守城戰（敵軍立刻來襲）</button>' : '')
+      + '<div class="text-xs text-slate-400 mt-1 text-left">受到的治療 −50%，敵方的箭陣與重擊會把你的 HP 壓在三成上下；相消術可以用魔法屏障擋下。' + recLine() + '</div>';
     div.querySelectorAll('button[data-ss]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-ss'); if (k === 'force') forceDef(); else if (k === 'emblem') { try { W.__afkSiegeCrowd.editEmblem(div); } catch (e) {} } else if (k === 'matk' || k === 'mdef') start(k === 'mdef' ? 'def' : 'atk', true); else start(k); }; });
     return div;
   };
@@ -686,8 +729,7 @@
         if (tester() && el && !el.querySelector('.afk-ss-box')) {
           var host = el.querySelector('.flex.flex-col') || el;
           // 12-02 Ping：之後正式版一律一個人上場 → 原本帶隊的攻城選項收起來，只留單人攻城／守城
-          Array.prototype.slice.call(host.children).forEach(function (c) { if (c && c.style && !c.classList.contains('afk-ss-box')) c.style.display = 'none'; });
-          var ttl = document.createElement('div'); ttl.className = 'text-amber-200 font-bold text-lg'; ttl.textContent = '⚔ 攻城戰・一個人上場'; host.appendChild(ttl);
+          // 12-03 Ping：選城宣戰＝士氣攻城，原本的宣戰選項要看得到
           host.appendChild(block());
         }
       } catch (e) {}
@@ -699,9 +741,9 @@
     var oEnt = W.renderRiftEntrance;
     W.renderRiftEntrance = function (container) {
       var r = oEnt.apply(this, arguments);
-      try { if (tester() && container && !container.querySelector('.afk-ss-box')) container.appendChild(block()); } catch (e) {}
+      /* 12-03：裂縫入口不再掛攻守城的方塊 */
       return r;
     };
   }
-  W.__afkSiegeSolo = { start: start, onArch: onArch, forceDef: forceDef, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
+  W.__afkSiegeSolo = { tierAdd: tierAdd, start: start, onArch: onArch, forceDef: forceDef, leave: leave, finish: finish, CFG: CFG, get run() { return run; }, stagger: stagger, poise: poise, bench: bench, unbench: unbench, MAP: MAP, REC: REC };
 })();
