@@ -460,8 +460,8 @@
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
         set: function (x) {
           x = Number(x); var d = v - x, was = v; v = x;
-          if (d < 0) { if (m._wbPre == null) m._wbPre = was; return; }   // 回血：記下回血前的血量
-          if (m._wbPre != null && x === m._wbPre) { m._wbPre = null; return; }   // 剛好退回回血前的血量＝別的系統把回血取消，不是傷害
+          if (d < 0) { m._wbPre = (m._wbPre || 0) - d; return; }   // 回血：記下這一拍回了多少
+          if (m._wbPre > 0) { var c0 = Math.min(d, m._wbPre); m._wbPre -= c0; d -= c0; }   // 同一拍裡先抵掉回血（王停擺時別的系統會把回血退回去，那不是傷害）
           if (!(d > 0) || !isFinite(d)) return;
           try {
             var r = run(), p = P(); if (!r || !p || ffBusy()) return;
@@ -480,7 +480,7 @@
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
     bosses().forEach(function (m) {
       watch(m);
-      var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbPre = null; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
+      var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbPre = 0; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
       if (nd > 0) {
         if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用：量平時輸出時不算 */ } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
         else {
