@@ -64,6 +64,7 @@
       // GPT 12-03 交付的八方向外觀
       if (RAID_ART[b[0]]) { try { if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(b[0]); try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(b[0]); } catch (e1) {} if (typeof MOB_ANIM_ALIAS !== 'undefined') delete MOB_ANIM_ALIAS[b[0]]; DB.mobs[id].img = 'assets/anim/' + b[0] + '/d5/idle_0.png'; } catch (e) {} }
       ownLook(b[0], !!RAID_ART[b[0]]);
+      try { if (RAID_ART[b[0]] && W.__afkWorldBoss && W.__afkWorldBoss.regArt) W.__afkWorldBoss.regArt(b[0]); } catch (e2) {}
     });
   };
   (function () {
@@ -88,6 +89,7 @@
   var run = function () { var p = P(), s = p && p.afkWbRaid; return s && s.run && !s.run.done ? s.run : null; };
   var active = function () { return !!run() && here(); };
   var bosses = function () { return (mapState.mobs || []).filter(function (m) { return m && m.afkWbRaid && m._wr; }); };
+  var castAnim = function () { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m) { _mobAnimTrigger(m, 'skill'); }); } catch (e) {} };
   var lost = function (m) { return Math.max(0, (Number(m.hp) || 0) - Math.max(0, Number(m.curHp) || 0)); };
   //   隊伍：隊伍裡的夥伴照順序兩人一組，最多三組
   var mates = function () { var p = P(); return ((p && p.allies) || []).filter(function (a) { return a && a.cls; }); };
@@ -231,14 +233,14 @@
     });
     var mult = 1;
     if (r.id === 'giant') {
-      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
+      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; castAnim(); sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
       if (r.weak === r.team + 1 && r.team + 1 < r.teamKeys.length) nextTeam('weak');   // 12-03 Ping：弱點移到下一隊就自動換上去（掛機不用自己按）
       mult = r.weak === r.team ? 2 : 0.5;
     }
     r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult;
     if (r.id === 'twin') {
       var gap = Math.abs(r.part[0] - r.part[1]) > cfg.cap * 0.10;
-      if (gap && !r.rage) { r.rage = 1; bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; }); sys('<span class="text-rose-300 font-bold">兩隻王的差距太大，牠們狂暴了！把落後的那一隻追上來。</span>'); }
+      if (gap && !r.rage) { r.rage = 1; castAnim(); bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; }); sys('<span class="text-rose-300 font-bold">兩隻王的差距太大，牠們狂暴了！把落後的那一隻追上來。</span>'); }
       else if (!gap && r.rage) { r.rage = 0; bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] / 2))]; }); sys('<span style="color:#93c5fd">兩隻王的差距拉平了，狂暴平息。</span>'); }
     }
     // 換隊：這一隊的夥伴都倒下，或（天空的裂口）這一隊的時間到

@@ -149,6 +149,9 @@ function townFigureRatio(reference,terrain) {
 const WALK_OFF=new Set([]);   // 11-30 Ping：五隻怪換上 GPT 重畫的八方向走路圖（第 77 卷），全部解除停用
 function monsterSpec(name,dir) {
   if(WALK_OFF.has(name))return null;
+  // 12-03：放在網站本身（不在素材站）的八方向新圖：走路圖直接讀網站的檔案
+  const local=window.GiranLocalArt?.[name];
+  if(local&&local.walk)return {folder:'assets/anim/'+name+'/d'+dir,prefix:'walk_',local:true,frames:local.walk,anchor:()=>local.origin};
   const anchor=window.GiranBossArt?.anchors[name];
   if(anchor)return {folder:'assets/anim/'+name+'/d'+dir,prefix:'walk_',anchor:()=>anchor};
   const tab=meta?.ANIM?.[name]?.[dir], directory='assets/anim/'+name;
@@ -229,9 +232,10 @@ function setFor(spec) {
   if (sets.size>=256) sets.delete(sets.keys().next().value);
   sets.set(key,set);
   async function load() {
-    const frames = (await loadStrideData())[key];
+    const frames = spec.frames || (await loadStrideData())[key];
     if (!frames?.[0]?.length) { set.missing=true; return; }
-    const base = new URL('../'+spec.folder.split('/').map(encodeURIComponent).join('/')+'/'+spec.prefix,mediaBase).href;
+    const path = spec.folder.split('/').map(encodeURIComponent).join('/')+'/'+spec.prefix;
+    const base = spec.local ? new URL(path,document.baseURI).href : new URL('../'+path,mediaBase).href;
     const body = frames[0].map(frame=>parseInt(frame,10));
     // Older foot offsets describe four poses. Extended sequences use the
     // visible foot of each original frame, including its in-between poses.

@@ -131,6 +131,7 @@
       try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(artName); } catch (e) {}
       if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (name === artName) delete MOB_ANIM_ALIAS[name]; else MOB_ANIM_ALIAS[name] = artName; }
       DB.mobs[id].img = 'assets/anim/' + artName + '/d5/idle_0.png';
+      regArt(artName);
     } catch (e) {}
   };
   // 借原型的設定時，登場／狂暴的名條要寫自己的名字；有自己外觀的，原型專用的影子、武器特效、位移設定都不沿用
@@ -141,6 +142,17 @@
     ['MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_BAKED_SHADOW'].map(G).forEach(function (s) { try { if (s && s.delete) s.delete(name); } catch (e) {} });
     ['MOB_YLIFT', 'MOB_ANIM_SKILL_FX', 'MOB_ANIM_DEATH_FX'].map(G).forEach(function (o) { try { if (o) delete o[name]; } catch (e) {} });
   };
+  // 八方向新圖的登記：幀數（免得一張張試）、腳的位置、走路／技能動作。四龍的畫布比較大（448×400），其他 320×288，眷屬 192×176
+  var regArt = function (name) {
+    if (regArt.done[name]) return; regArt.done[name] = 1;
+    var G = function (n) { try { return (0, eval)(n); } catch (e) { return null; } };
+    var origin = /^被侵蝕的/.test(name) ? [224, 368] : name === '世界王的眷屬' ? [96, 151] : [160, 251];
+    var F = { idle: 4, attack: 4, hurt: 2, death: 4, skill: 8, walk: 8 }; if (name === '星辰不死鳥') F.rebirth = 12;
+    try { var man = G('ANIM_MANIFEST'); if (man) { var e = {}; for (var d = 0; d < 8; d++) for (var a in F) e['d' + d + '/' + a + '_'] = F[a]; man['assets/anim/' + name] = e; } } catch (er) {}
+    try { var w = ['0']; for (var i = 1; i < F.walk; i++) w.push(i + 'w'); (W.GiranLocalArt = W.GiranLocalArt || {})[name] = { origin: origin, walk: [w, [], []] }; } catch (er2) {}
+  };
+  regArt.done = {};
+  var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -332,7 +344,7 @@
     };
   }
   // ── 王的技能與機制（每秒跑一次）──
-  var say = function (name, color, text) { try { L.clog('<span style="color:' + color + ';font-weight:700">【' + name + '】</span>' + text); } catch (e) {} };
+  var say = function (name, color, text, idx) { castAnim('skill', idx); try { L.clog('<span style="color:' + color + ';font-weight:700">【' + name + '】</span>' + text); } catch (e) {} };
   var nameOf = function (t) { return t === P() ? '你' : esc(t.name || t._allyName || t.n || '隊友'); };
   var team = function () { var r = run(), p = P(); if (r && r.mode === 'solo') return p && !p.dead ? [p] : []; try { return L.boss.party(); } catch (e) { return p ? [p] : []; } };
   var mhpOf = function (t) { return Number(t.mhp) || Number(t.maxHp) || Number(t.hp) || 1; };
@@ -356,7 +368,7 @@
     }
     // 不死鳥：每條命 10 億，倒下 5 秒後重生，重生時吸乾全隊 MP；每 15 秒全隊失去 10% 生命
     if (b.phoenix) {
-      if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); } return; }
+      if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); castAnim('rebirth'); } return; }
       if (r.lifeBase == null || r.lifeBoss !== (r.phase || 0)) { r.lifeBase = r.dmg; r.lifeBoss = r.phase || 0; }
       if (r.dmg - r.lifeBase >= r.cap * 0.10) {   /* 每條命＝目標的 10%（原本固定 10 億，目標一大就永遠打不滿） */ var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 3000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），3 秒後重生。'); return; }
       if (every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
@@ -401,7 +413,7 @@
       if (every(r, 'thunder', 29)) { for (var q5 = 0; q5 < 2; q5++) { t9 = pickOne(); if (t9) { stun(t9, 2 * SEC); hit(t9, 0.10); } } say('獄雷', color, '巴列斯降下獄雷，兩個目標暈眩 2 秒並失去最大生命的 10%。'); }
       if (every(r, 'soul', 41)) { drain(0.30); say('吸魂', color, '兩名地獄使者一起吸走了全隊 30% 的 MP。'); }
     } else if (idx === 6) {   // 四龍：屬性剋制、呼叫眷屬＋
-      if (every(r, 'breath', 15)) { r.breathI = ((r.breathI || 0) + 1) % 4; all(0.08); dot(4, 0.02); say('龍息輪轉', color, ['地', '水', '火', '風'][r.breathI] + '龍吐息：全隊失去最大生命的 8%，並持續灼傷 4 秒。'); }
+      if (every(r, 'breath', 15)) { r.breathI = ((r.breathI || 0) + 1) % 4; all(0.08); dot(4, 0.02); say('龍息輪轉', color, ['地', '水', '火', '風'][r.breathI] + '龍吐息：全隊失去最大生命的 8%，並持續灼傷 4 秒。', r.breathI); }
       if (every(r, 'awe', 36)) { team().forEach(function (t) { stun(t, 1 * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say('龍威', color, '四龍齊聲咆哮，全隊暈眩 1 秒，身上的增益被震散。'); }
       if (every(r, 'scale', 40)) { guard(10, 0.5); say('龍鱗硬化', color, '龍鱗閉合，10 秒內削下的力量只算一半。'); }
     } else if (idx === 0) {   // 殷海薩的殘影（六王都倒下之後）：
@@ -717,6 +729,6 @@
       if (typeof NPC_SPR_FIXED !== 'undefined') { NPC_SPR_FIXED[NPC_ID] = 'wb_norn'; NPC_SPR_FIXED.afk_npc_wbraid = 'wb_rena'; }
     } catch (e) {}
   })();
-  W.__afkWorldBoss = { capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();

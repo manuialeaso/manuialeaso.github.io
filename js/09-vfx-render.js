@@ -1770,6 +1770,7 @@ function _mob8Probe(name, dir) {
     let folder = 'assets/anim/' + encodeURIComponent(_animDir(name)) + '/d' + dir + '/';   // 🔗 v3.2.17 八方向亦吃共用 alias（老虎→虎男）
     let out = { shadow: {} };
     let acts = ['idle', 'attack', 'hurt', 'death'];
+    ['skill', 'rebirth'].forEach(a => { if (_manifestCount(folder + a + '_0.png') > 0) acts.push(a); });   // 12-03：幀數表上有技能／重生動作的八方向怪才讀（沒有的不多發請求）
     let pending = acts.length * 2;
     let finish = () => { if (--pending > 0) return; _mob8Cache[key] = out.idle ? out : null; };
     let probeSeq = (target, k, pfx, minF) => {   // 🚀 平行探測（滑動窗口·見 _probeFramesWin）
