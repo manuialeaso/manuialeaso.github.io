@@ -168,6 +168,7 @@
     } catch (e) {}
   };
   try { regPlate(); W.addEventListener('load', regPlate); setTimeout(regPlate, 3000); } catch (e) {}
+  var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // 本機測試版：不限次數、不看開放日（正式站不受影響）
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -258,7 +259,7 @@
     if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
     try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能挑戰，先解散傭兵契約'; } catch (e) {}
     if (!tierOf(p)) return '只有瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰';
-    if (mode === 'solo' ? s.solo : s.normal) return '今天已經打過了，明天再來';
+    if (!FREE && (mode === 'solo' ? s.solo : s.normal)) return '今天已經打過了，明天再來';
     return '';
   };
   var enter = function (mode) {

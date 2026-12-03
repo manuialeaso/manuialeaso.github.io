@@ -37,8 +37,9 @@
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   var TN = function () { try { var s0 = P() && P().afkWbRaid, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
+  var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // 本機測試版：不限次數、不看開放日（正式站不受影響）
   var DAYS = { giant: [3, 6], twin: [1, 4], sky: [2, 5] }, DAY_N = { giant: '週三、週六', twin: '週一、週四', sky: '週二、週五' };   // 12-03 Ping：三個副本各開兩天；週日的王之後再做
-  var openDay = function (id) { if (W.__giranTester && W.__wbRaidAnyDay) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
+  var openDay = function (id) { if (FREE || (W.__giranTester && W.__wbRaidAnyDay)) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
   L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '接力遠征的戰功。可以在多人會所換取獎勵。' });
   L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以在多人會所指定換一件小怪掉的遺物。' });
@@ -147,7 +148,7 @@
     if (!openDay(id)) return '只在每' + (DAY_N[id] || '') + '開放';
     if (!cfg.ok(p)) return '需要' + cfg.need;
     if (mates().length < 2) return '至少要有 2 名夥伴才能組成一隊';
-    if ((Number(s.runs[id]) || 0) >= WK_RUNS) return '這週已經打過 ' + WK_RUNS + ' 場了';
+    if (!FREE && (Number(s.runs[id]) || 0) >= WK_RUNS) return '這週已經打過 ' + WK_RUNS + ' 場了';
     return '';
   };
   var enter = function (id) {
