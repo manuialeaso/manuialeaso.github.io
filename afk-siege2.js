@@ -1182,13 +1182,26 @@
     var go = function () {
       var loss = lostInfo(city);
       if (!loss || loss.lockUntil > now() || held().indexOf(city) >= 0) return false;
+      // 12-03 Ping：奪回戰也改成士氣攻城（士氣戰模組沒載入時才退回舊打法）
+      var SS = W.__afkSiegeSolo;
+      if (SS && typeof SS.start === 'function') {
+        var lossAt = loss.at, add = SS.tierAdd ? SS.tierAdd('atk') : 0;
+        var ok = SS.start('atk', null, { kind: 'ret', lvAdd: add, onEnd: function (res) {
+          if (res && res.why === 'leave') { sys('<span class="text-amber-300 font-bold">你離開了奪回戰的戰場，這一場不算。</span>'); return; }
+          run = { kind: 'ret', city: city, lossAt: lossAt, owner: P(), morale: true, wave: 0, waves: 0, t0: tk(), killed: 0, hpMin: 1, downs: 0, flips: 0, party: 1, pk: 1, pa: 1, lvl: 0 };
+          finish(res && res.win ? 'win' : 'lose', res && res.win ? '士氣攻城' : (res && res.why === 'time' ? '時間到' : '沒能把守方士氣打到 0'));
+          ui();
+        } });
+        if (ok) sys('<span class="text-red-300 font-bold">⚔ 奪回戰：' + esc(cityName(city)) + '</span><span class="text-slate-300">　士氣攻城：一個人上場，把守方士氣打到 0 就拿回這座城；限時 30 分鐘，打輸 30 分鐘內不能宣戰。</span>');
+        return ok;
+      }
       var r = startRun('ret', city, 0);
       sys('<span class="text-red-300 font-bold">⚔ 奪回戰：' + esc(cityName(city)) + '</span><span class="text-slate-300">　守軍是照著你的樣子造出來的影子（八個職業），5 波、強度 ×0.7 → ×1.5，第 2 波起會放職業技能，受到攻擊會反彈 10% 傷害。限時 30 分鐘；你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗。</span>');
       try { saveGame(); } catch (e) {}
       return r;
     };
     if (skipConfirm) return !!go();
-    var msg = '奪回' + cityName(city) + '？\n守軍是你自己的影子（八個職業），5 波；限時 30 分鐘。你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗，打輸 30 分鐘內不能宣戰。';
+    var msg = '奪回' + cityName(city) + '？\n士氣攻城：一個人上場，把守方士氣打到 0 就拿回這座城；限時 30 分鐘，打輸 30 分鐘內不能宣戰。';
     if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '奪回戰', message: msg, okText: '出兵', cancelText: '再準備一下', onOk: go });
     else if (W.confirm(msg)) go();
     return true;
