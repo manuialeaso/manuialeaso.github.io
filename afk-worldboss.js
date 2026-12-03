@@ -123,6 +123,16 @@
 
   // ── 怪物與戰場 ──
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWorldBoss) return k; return null; };
+  // GPT 12-03 交付的八方向外觀（assets/anim/<名字>/d0～d7）：有圖的直接用自己的，沒有的才借原型的動畫
+  var ART = { '次元異變巨蟻女皇': 1, '星辰不死鳥': 1, '永夜冰之女王': 1, '至高死亡騎士・炎': 1, '至高死亡騎士・潮': 1, '至高死亡騎士・嵐': 1, '至高死亡騎士・岩': 1, '地獄使者巴風特': 1, '地獄使者巴列斯': 1, '殷海薩的殘影': 1 };
+  var useArt = function (id, name, artName) {
+    try {
+      if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(artName);
+      try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(artName); } catch (e) {}
+      if (typeof MOB_ANIM_ALIAS !== 'undefined') { if (name === artName) delete MOB_ANIM_ALIAS[name]; else MOB_ANIM_ALIAS[name] = artName; }
+      DB.mobs[id].img = 'assets/anim/' + artName + '/d5/idle_0.png';
+    } catch (e) {}
+  };
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -130,6 +140,7 @@
     DB.mobs[id] = Object.assign(base, { n: name, lv: 100, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動' }, over);
     if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
     try { L.aliasAnim(name, pk ? DB.mobs[pk].n : protoNames[0]); } catch (e) {}
+    if (ART[name]) useArt(id, name, name); else if (over && over.afkWbMinion) useArt(id, name, '世界王的眷屬');
     return DB.mobs[id];
   };
   //   定義這一場要用的王（多隻的話是 BOSS、BOSS_1、BOSS_2…）與小怪
@@ -146,7 +157,7 @@
     defineBoss();
     DB.maps[MAP] = [BOSS];
     try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]); } catch (e) {}
-    try { SPECIAL_AREA_BG[MAP] = 'assets/area/1920x1080/rift_endless.jpg'; } catch (e) {}
+    try { SPECIAL_AREA_BG[MAP] = 'world/art/wb/scene/world_boss_rift.jpg'; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = MAP_N; } catch (e) {}
     try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '世界王從這道裂口探出身來。牠打不倒，只能在時間內盡量削下牠的力量。'; } catch (e) {}
   })();
@@ -684,6 +695,19 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
+  // ── GPT 12-03 交付的圖示與立繪 ──
+  (function () {
+    var ICO = 'world/art/wb/icons/', map = { afk_wb_box_rift: 'mat_box_rift', afk_wb_box_dream: 'mat_box_dream', afk_wb_box_mad: 'mat_box_mad', afk_brace_weave_4: 'afk_brace_weave_4' };
+    ['afk_paragon_potion', 'afk_raid_point', 'afk_relic_ticket', 'afk_soul_shard', 'afk_wb_badge_dream', 'afk_wb_badge_mad', 'afk_wb_badge_rift', 'afk_wb_bag', 'afk_wb_soul'].forEach(function (k) { map[k] = k; });
+    for (var i = 1; i <= 16; i++) { var k = 'relic_wb_' + (i < 10 ? '0' : '') + i; map[k] = k; }
+    ['combo', 'element', 'panel', 'pet', 'resist', 'weight'].forEach(function (t) { for (var lv = 4; lv <= 6; lv++) map['afk_brace_' + t + '_' + lv] = 'afk_brace_' + t + '_dim'; });
+    var apply = function () { Object.keys(map).forEach(function (id) { var d = DB.items[id]; if (d) { d.img = ICO + map[id] + '.png'; delete d.icon; } }); };
+    apply(); [500, 2000, 6000].forEach(function (ms) { setTimeout(apply, ms); });
+    try {
+      if (typeof NPC_SPR !== 'undefined') { NPC_SPR.wb_norn = { g: 'wb_norn', f: 1, shadow: false }; NPC_SPR.wb_rena = { g: 'wb_rena', f: 1, shadow: false }; }
+      if (typeof NPC_SPR_FIXED !== 'undefined') { NPC_SPR_FIXED[NPC_ID] = 'wb_norn'; NPC_SPR_FIXED.afk_npc_wbraid = 'wb_rena'; }
+    } catch (e) {}
+  })();
   W.__afkWorldBoss = { capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();

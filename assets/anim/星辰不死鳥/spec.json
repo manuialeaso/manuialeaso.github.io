@@ -1,0 +1,1 @@
+{"canvas": [320, 288], "origin": [160, 251], "frames": {"idle": 4, "walk": 8, "attack": 4, "skill": 8, "hurt": 2, "death": 4, "rebirth": 12}, "ms": {"idle": 145, "walk": 90, "attack": 105, "skill": 135, "hurt": 110, "death": 145, "rebirth": 95}}

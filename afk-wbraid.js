@@ -45,6 +45,7 @@
 
   // ── 戰場與王 ──
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWbRaid && !DB.mobs[k].afkWorldBoss) return k; return null; };
+  var RAID_ART = { '遺跡的巨人王': 1, '白之王': 1, '黑之王': 1, '裂口的守望者': 1 };
   var defineBosses = function (cfg) {
     cfg.bosses.forEach(function (b, i) {
       var id = i ? BOSS + '_' + i : BOSS, pk = protoByNames(b[1]), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -52,13 +53,15 @@
       DB.mobs[id] = Object.assign(base, { n: b[0], boss: true, s: 'L', e: 'none', lv: 100, hp: REAL_HP, ac: -90, mr: 120, exp: 0, goldMin: 0, goldMax: 0, noGold: true, beh: '主動', afkWbRaid: true });
       if (pk && DB.mobs[pk].img) DB.mobs[id].img = DB.mobs[pk].img;
       try { L.aliasAnim(b[0], pk ? DB.mobs[pk].n : b[1][0]); } catch (e) {}
+      // GPT 12-03 交付的八方向外觀
+      if (RAID_ART[b[0]]) { try { if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(b[0]); try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(b[0]); } catch (e1) {} if (typeof MOB_ANIM_ALIAS !== 'undefined') delete MOB_ANIM_ALIAS[b[0]]; DB.mobs[id].img = 'assets/anim/' + b[0] + '/d5/idle_0.png'; } catch (e) {} }
     });
   };
   (function () {
     defineBosses(RAIDS.giant);
     DB.maps[MAP] = [BOSS];
     try { W.__afkNoOfflineMaps = (W.__afkNoOfflineMaps || []).concat([MAP]); } catch (e) {}
-    try { SPECIAL_AREA_BG[MAP] = 'assets/area/1920x1080/rift_endless.jpg'; } catch (e) {}
+    try { SPECIAL_AREA_BG[MAP] = 'world/art/wb/scene/expedition_battlefield.jpg'; } catch (e) {}
     try { if (typeof SANCTUARY_MAP_NAMES !== 'undefined') SANCTUARY_MAP_NAMES[MAP] = MAP_N; } catch (e) {}
     try { if (typeof MAP_DESC !== 'undefined') MAP_DESC[MAP] = '遠征隊輪番上陣的戰場。王不會倒下，只能在時間內盡量削下牠的力量。'; } catch (e) {}
   })();
