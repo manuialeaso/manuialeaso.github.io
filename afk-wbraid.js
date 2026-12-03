@@ -198,7 +198,7 @@
     if (m._wrD != null) return; m._wrD = 0; m._wrND = 0; var v = Number(m.curHp);
     try {
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
-        set: function (x) { x = Number(x); var d = v - x; v = x; if (d < 0) { m._wrPre = (m._wrPre || 0) - d; return; } if (m._wrPre > 0) { var c0 = Math.min(d, m._wrPre); m._wrPre -= c0; d -= c0; } if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
+        set: function (x) { x = Number(x); var d = v - x; if (d < 0) { if (m._wrAllow) v = x; return; } v = x; if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
     } catch (e) {}
   };
   var mech = function (r, p) {
@@ -211,7 +211,7 @@
       if (nd > 0) {   // 照血量比例扣血的效果（或被直接打倒）：一場只算一次
         if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用 */ } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
         else {
-          if (!m._dead && m.curHp > 0) m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd);
+          if (!m._dead && m.curHp > 0) { m._wrAllow = 1; m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd); m._wrAllow = 0; }
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
         }
       }
@@ -246,7 +246,7 @@
             r.ticks = (r.ticks || 0) + 1;
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wr) mapState.mobs[qi] = null; }
             if (!bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.last = [0, 0]; placeBosses(); }
-            bosses().forEach(function (m) { watchR(m); m._wrPre = 0; });
+            bosses().forEach(watchR);
             if (TN() - (r.mechAt || 0) >= 500) { r.mechAt = TN(); mech(r, p); }
             if (!r.done) { if (p.dead) finish('dead'); else if (TN() >= r.until || Date.now() >= r.until + cfg0(r).ms) finish('time'); }
           }
