@@ -455,7 +455,7 @@
     return k;
   };
   var watch = function (m) {
-    if (m._wbD != null) return; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0; var v = Number(m.curHp);
+    if (m._wbD != null) return; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0; m._wbAllow = 1; var v = Number(m.curHp);   // 剛放出來的第一拍允許調整血量（次元裂縫會放大血量）
     try {
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
         set: function (x) {
@@ -479,7 +479,7 @@
     var ref = (BOSSES[r.wd] || {}).gauntlet && (r.phase || 0) < 6 ? r.cap / GAUNT_K : (Number(r.cap) || 0);
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
     bosses().forEach(function (m) {
-      watch(m);
+      watch(m); if (m._wbSeen) m._wbAllow = 0; m._wbSeen = (m._wbSeen || 0) + 1;
       var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
       if (nd > 0) {
         if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用：量平時輸出時不算 */ } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
