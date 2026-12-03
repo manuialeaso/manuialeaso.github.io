@@ -156,7 +156,7 @@
   // 世界王／遠征王畫大一號，不然會被自己的隊伍擋住：一般的王高度上限 185px → 240px，裂縫四龍 → 278px（腳的位置不動，只往上、往兩邊長）
   try {
     W.__afkArtBig = W.__afkArtBig || new Map();
-    var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:240px!important}#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-huge img{max-height:278px!important}'; document.head.appendChild(bigCss);
+    var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:min(240px,27vh)!important}#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-huge img{max-height:min(278px,31vh)!important}'; document.head.appendChild(bigCss);
   } catch (e) {}
   var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
   try { Object.keys(ART).concat(['世界王的眷屬', '遺跡的巨人王', '白之王', '黑之王', '裂口的守望者']).forEach(regArt); } catch (e) {}
