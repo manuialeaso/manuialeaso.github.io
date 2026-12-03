@@ -198,7 +198,7 @@
     if (m._wrD != null) return; m._wrD = 0; m._wrND = 0; var v = Number(m.curHp);
     try {
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
-        set: function (x) { x = Number(x); var d = v - x; v = x; if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
+        set: function (x) { x = Number(x); var d = v - x, was = v; v = x; if (d < 0) { if (m._wrPre == null) m._wrPre = was; return; } if (m._wrPre != null && x === m._wrPre) { m._wrPre = null; return; } if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
     } catch (e) {}
   };
   var mech = function (r, p) {
@@ -207,7 +207,7 @@
     var bs = bosses(), add = [0, 0];
     bs.forEach(function (m) {
       watchR(m);
-      var i = m._wrI || 0, d = m._wrD || 0, nd = m._wrND || 0; m._wrD = 0; m._wrND = 0;
+      var i = m._wrI || 0, d = m._wrD || 0, nd = m._wrND || 0; m._wrPre = null; m._wrD = 0; m._wrND = 0;
       if (nd > 0) {   // 照血量比例扣血的效果（或被直接打倒）：一場只算一次
         if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用 */ } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
         else {
