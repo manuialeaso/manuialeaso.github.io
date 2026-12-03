@@ -65,7 +65,12 @@
         if (m && !m._afkTr && !m.boss && !m._afkRb && !m._afkWe) {
           m._afkTr = true;
           // Ping 11-12 03:47：1% 碰到經驗蘑菇（經驗 1700 萬，再吃時光屋與其他經驗倍率）；打倒經驗蘑菇 1% 下一隻又是經驗蘑菇
-          if (shroomNext || Math.random() < SHROOM.rate) { shroomNext = false; toShroom(m); }
+          // 12-03 離線結算：只實打前 10 分鐘再照比例推算，殺得慢的角色這 10 分鐘多半碰不到 1% 的經驗蘑菇，
+          //   推算出來的經驗就整個少掉蘑菇那一份（低等角色的經驗大部分來自蘑菇）。
+          //   離線結算中不抽蘑菇，改成每隻怪都加上「蘑菇的平均值」（1700 萬 × 碰到的機率），長期總量跟線上一樣、不靠運氣。
+          var ffNow = false; try { ffNow = !!(typeof state !== 'undefined' && state && state.ff); } catch (e2) {}
+          if (ffNow) m.exp = (Number(m.exp) || 0) + SHROOM.exp * SHROOM.rate / (1 - SHROOM.again);
+          else if (shroomNext || Math.random() < SHROOM.rate) { shroomNext = false; toShroom(m); }
           m.exp = Math.round((Number(m.exp) || 0) * mult());
         }
       } catch (e) {}
