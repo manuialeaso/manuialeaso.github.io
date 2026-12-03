@@ -152,6 +152,11 @@
     try { var w = ['0']; for (var i = 1; i < F.walk; i++) w.push(i + 'w'); (W.GiranLocalArt = W.GiranLocalArt || {})[name] = { origin: origin, walk: [w, [], []] }; } catch (er2) {}
   };
   regArt.done = {};
+  // 裂縫四龍要比其他王大一號：高度上限 185px → 278px（腳的位置不動，只往上、往兩邊長）
+  try {
+    W.__afkArtBig = W.__afkArtBig || new Set(); ['被侵蝕的地龍', '被侵蝕的水龍', '被侵蝕的火龍', '被侵蝕的風龍'].forEach(function (n) { W.__afkArtBig.add(n); });
+    var bigCss = document.createElement('style'); bigCss.textContent = '#battle-view.area-fit .mob-target .mob-img-inner.mob-anim.afk-art-big img{max-height:278px!important}'; document.head.appendChild(bigCss);
+  } catch (e) {}
   var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
