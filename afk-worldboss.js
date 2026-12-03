@@ -197,7 +197,8 @@
     if (!W.__giranTester) return '世界王還在準備中';
     if (p.classicMode) return '經典模式沒有世界王';
     if (p.dead) return '倒下的時候不能挑戰';
-    if (run()) return '這一場還沒結束';
+    if (run() || (W.__afkWbRaid && W.__afkWbRaid.run && W.__afkWbRaid.run())) return '這一場還沒結束';
+    if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
     try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能挑戰，先解散傭兵契約'; } catch (e) {}
     if (!tierOf(p)) return '只有瘋狂席琳、夢域鏡、次元裂縫的角色可以挑戰';
     if (mode === 'solo' ? s.solo : s.normal) return '今天已經打過了，明天再來';
@@ -244,12 +245,12 @@
   };
   var finish = function (reason) {
     var r = run(); if (!r) return;
-    if (here()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
+    if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
     r.done = true; r.why = reason;
     var p = P(), out = [];
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
     try { report(r); } catch (e) {}
-    sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
+    sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
@@ -283,7 +284,9 @@
         var r = run(), p = P();
         if (r && p) {
           if (!here()) finish('leave');
+          else if (ffBusy()) finish('ff');
           else {
+            r.ticks = (r.ticks || 0) + 1;
             // 戰場上只留這一場放出來的王與牠叫的眷屬（其他途徑補進來的一律清掉，不然會多出好幾隻王一起被打）
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
             if (!(r.reviveAt > Date.now()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
@@ -292,7 +295,7 @@
             r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
-            else if (Date.now() >= r.until) finish('time');
+            else if (Date.now() >= r.until || r.ticks >= TICK_BUDGET) finish('time');
           }
         }
         if (Date.now() - (hud.at || 0) > 500) hud();
@@ -427,11 +430,15 @@
     else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '屬性的王：' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '屬性武器 ×1.3、' + ELE_N[BEAT[b.e]] + '屬性武器 ×0.7');
     return t.join('；');
   };
+  // 離線結算、背景補跑會把戰鬥快轉：快轉中的傷害一律不算，而且一場最多只算 5 分鐘份的遊戲時間（3,000 tick）
+  var ffBusy = function () { try { return !!(W.__afk && typeof W.__afk.busy === 'function' && W.__afk.busy()); } catch (e) { return false; } };
+  var TICK_BUDGET = Math.round(FIGHT_MS / 100);
+  var rebase = function () { bosses().forEach(function (m) { m._wbLast = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); }); };
   var gained = function (r, p) {
     var add = 0;
     var b = curBoss(r), kk = kindK(b, p), g = r.guard && r.guard.until > Date.now() ? r.guard.mult : 1;
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
-    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)), d = Math.max(0, l - (m._wbLast || 0)); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
+    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var d = Math.min(Math.max(0, l - m._wbLast), (Number(m.hp) || 0) * 0.02); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
     return add;
   };
   var wbBonus = function (p) { var v = 0; try { if (W.__afkBraceDim && W.__afkBraceDim.worldBoss) v += W.__afkBraceDim.worldBoss(p); } catch (e) {} try { if (W.__afkSoulStage && W.__afkSoulStage.worldBoss) v += W.__afkSoulStage.worldBoss(p); } catch (e) {} return v; };

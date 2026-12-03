@@ -110,6 +110,7 @@
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
   };
+  var ffBusy = function () { try { return !!(W.__afk && typeof W.__afk.busy === 'function' && W.__afk.busy()); } catch (e) { return false; } };   // 離線結算會把戰鬥快轉：快轉中不算戰功
   var why = function (id) {
     var p = P(), s = store(), cfg = RAIDS[id]; if (!p || !s || !cfg) return '沒有角色';
     if (!on()) return '多人副本目前關閉中';
@@ -118,6 +119,7 @@
     if (p.dead) return '倒下的時候不能出發';
     if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
     try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能出發，先解散傭兵契約'; } catch (e) {}
+    if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
     if (!openDay()) return '只在每週三、週六開放';
     if (!cfg.ok(p)) return '需要' + cfg.need;
     if (mates().length < 2) return '至少要有 2 名夥伴才能組成一隊';
@@ -147,6 +149,7 @@
     hud(); return true;
   };
   var give = function (id, n) { if (!(n > 0) || !DB.items[id]) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-wbraid] 發獎', e); return 0; } };
+  var cfg0 = function (r) { return RAIDS[r.id] || { ms: 5 * 60000 }; };
   var finish = function (reason) {
     var r = run(); if (!r) return;
     r.done = true; r.why = reason;
@@ -157,7 +160,7 @@
     if (pts > got) out.push('這週的討伐點數已達上限 ' + WK_POINT);
     if (pct >= 100) cfg.loot.forEach(function (l) { var n = Math.round(l[1] * (pct >= 200 ? 2 : pct >= 150 ? 1.5 : 1)); if (give(l[0], n)) out.push(DB.items[l[0]].n + ' ×' + n); });
     r.pct = Math.floor(pct * 10) / 10; r.reward = out.join('；');
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'out' ? '三隊都打完了' : '離開戰場') + '）：' + esc(cfg.n) + ' 達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到目標，這次沒有獎勵。') + '</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'out' ? '隊伍都打完了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + ' 達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到目標，這次沒有獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
@@ -193,7 +196,7 @@
     var now = Date.now(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
-    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.max(0, l - (r.last[i] || 0)); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
+    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.min(Math.max(0, l - (r.last[i] || 0)), (Number(m.hp) || 0) * 0.02 * 5); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
@@ -218,11 +221,13 @@
         var r = run(), p = P();
         if (r && p) {
           if (!here()) finish('leave');
+          else if (ffBusy()) finish('ff');
           else {
+            r.ticks = (r.ticks || 0) + 1;
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wr) mapState.mobs[qi] = null; }
             if (!bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.last = [0, 0]; placeBosses(); }
             if (Date.now() - (r.mechAt || 0) >= 500) { r.mechAt = Date.now(); mech(r, p); }
-            if (!r.done) { if (p.dead) finish('dead'); else if (Date.now() >= r.until) finish('time'); }
+            if (!r.done) { if (p.dead) finish('dead'); else if (Date.now() >= r.until || r.ticks >= Math.round(cfg0(r).ms / 100)) finish('time'); }
           }
         }
         if (Date.now() - (hud.at || 0) > 500) hud();
