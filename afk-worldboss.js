@@ -480,7 +480,7 @@
       watch(m);
       var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
       if (nd > 0) {
-        if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
+        if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用：量平時輸出時不算 */ } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
         else {
           if (!m._dead && m.curHp > 0) m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd);
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); }

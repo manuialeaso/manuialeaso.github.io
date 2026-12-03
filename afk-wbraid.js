@@ -209,7 +209,7 @@
       watchR(m);
       var i = m._wrI || 0, d = m._wrD || 0, nd = m._wrND || 0; m._wrD = 0; m._wrND = 0;
       if (nd > 0) {   // 照血量比例扣血的效果（或被直接打倒）：一場只算一次
-        if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
+        if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用 */ } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
         else {
           if (!m._dead && m.curHp > 0) m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd);
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
