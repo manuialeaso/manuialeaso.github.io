@@ -169,6 +169,7 @@
     try { L.aliasAnim(name, pk ? DB.mobs[pk].n : protoNames[0]); } catch (e) {}
     if (ART[name]) useArt(id, name, name); else if (over && over.afkWbMinion) useArt(id, name, '世界王的眷屬');
     ownLook(name, !!ART[name] || !!(over && over.afkWbMinion));
+    if (over && over.afkWbMinion) { delete DB.mobs[id].rageHpPct; try { var fx0 = (0, eval)('BOSS_ENTRANCE_FX'); if (fx0) delete fx0[name]; } catch (e) {} }   // 眷屬不是王：不跳登場／狂暴名條
     return DB.mobs[id];
   };
   //   定義這一場要用的王（多隻的話是 BOSS、BOSS_1、BOSS_2…）與小怪
