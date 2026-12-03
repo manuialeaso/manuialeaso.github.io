@@ -6,7 +6,7 @@
  *     不能帶守衛；寵物、召喚物可以帶。一次只有一隊上場，那一隊的兩名夥伴都倒下、時間到或你按「換下一隊」就換隊；王的血量不重置。
  *     你倒下或三隊都打完就結束。
  *   三個副本：
- *     巨人的遺跡（一轉）：6 分鐘。每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5。
+ *     巨人的遺跡（一轉）：6 分鐘。每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5；弱點移到下一隊時會自動換隊。
  *     雙王之間（二轉）：5 分鐘。兩隻王被削下的量相差超過目標的 10% 就會狂暴（攻擊加倍），拉平了才會平息。
  *     天空的裂口（次元裂縫）：每隊最多 3 分鐘，時間到自動換隊。
  *   討伐點數：打到目標給 25 點，150% 給 38 點，200% 給 50 點；每週最多 300 點。另外給各副本的材料。
@@ -146,7 +146,7 @@
     var r = run(); if (!r) return false;
     if (r.team + 1 >= r.teamKeys.length) return false;
     r.team++; r.teamAt = TN();
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (reason === 'down' ? '這一隊的夥伴都倒下了，' : reason === 'time' ? '這一隊的時間到了，' : '') + '換第 ' + (r.team + 1) + ' 隊上場（你、' + esc(r.teamNames[r.team].join('、')) + '）。</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (reason === 'down' ? '這一隊的夥伴都倒下了，' : reason === 'time' ? '這一隊的時間到了，' : reason === 'weak' ? '跟著弱點，' : '') + '換第 ' + (r.team + 1) + ' 隊上場（你、' + esc(r.teamNames[r.team].join('、')) + '）。</span>');
     hud(); return true;
   };
   var give = function (id, n) { if (!(n > 0) || !DB.items[id]) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-wbraid] 發獎', e); return 0; } };
@@ -220,6 +220,7 @@
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
+      if (r.weak === r.team + 1 && r.team + 1 < r.teamKeys.length) nextTeam('weak');   // 12-03 Ping：弱點移到下一隊就自動換上去（掛機不用自己按）
       mult = r.weak === r.team ? 2 : 0.5;
     }
     r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult;
