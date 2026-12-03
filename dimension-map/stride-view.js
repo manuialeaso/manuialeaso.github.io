@@ -124,8 +124,11 @@ function terrainCellWidth(terrain){
   const [x,y]=terrain.origin,world=terrain.world;
   return Math.abs(world.worldPos(x+1,y+1)[0]-world.worldPos(x,y)[0])||48;
 }
-function figureHeight(terrain,kind,standingInk){
+function figureHeight(terrain,kind,standingInk,appearance){
   const cell=terrainCellWidth(terrain);
+  // 12-03：世界王／遠征王 2.6 格、裂縫四龍 3.4 格（一般的王上限 2.0 格、角色 1.48 格）
+  const big=appearance&&window.__afkArtBig?.get?.(appearance);
+  if(big)return cell*(big==='afk-art-huge'?3.4:2.6);
   if(kind==='character')return cell*1.48;
   // 11-28 Ping：NPC 照原圖比例（人形約等於玩家 1.48 格，小惡魔這類小型 NPC 最低 0.85 格），不再一律 1.16 格
   if(kind==='npc')return cell*Math.max(.85,Math.min(1.48,standingInk/48));
@@ -349,7 +352,7 @@ function measureActors() {
     actor.footKey=temporary?null:appearance;actor.temporaryKey=temporary?appearance:null;
     if(!temporary)actor.geometryTries=0;
     actor.footView=geometryGeneration;actor.figureKind=kind;
-    actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight);
+    actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight,appearance);
   }
   pendingGeometry.clear();
 }
@@ -366,7 +369,7 @@ function alignFeet(actor,el,isMob,appearance,kind='character',terrain=null) {
     } else {
       actor.nativeAnchor=g;actor.footOffset=g.offset;actor.temporaryKey=null;actor.geometryTries=0;
       actor.footKey=appearance;actor.footView=geometryGeneration;actor.figureKind=kind;
-      actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight);
+      actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight,appearance);
     }
   }
   // During a hit the native HP card may be rebuilt. Its actor retains the measured standing pose.

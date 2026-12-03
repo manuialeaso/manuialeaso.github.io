@@ -160,6 +160,14 @@
   } catch (e) {}
   var castAnim = function (k, idx) { try { if (state.ff || typeof _mobAnimTrigger !== 'function') return; bosses().forEach(function (m, i) { if (idx != null && i !== idx) return; if (k !== 'rebirth' && m._animAct && m._animAct.k === 'rebirth') return; _mobAnimTrigger(m, k || 'skill'); }); } catch (e) {} };
   try { Object.keys(ART).concat(['世界王的眷屬', '遺跡的巨人王', '白之王', '黑之王', '裂口的守望者']).forEach(regArt); } catch (e) {}
+  // 自由走動的戰場：用自己的場景圖（沒登記的話會被排到一張不相干的野外地圖上）
+  var regPlate = function () {
+    try {
+      var pv = W.AFK_DIMENSION_VIEW && W.AFK_DIMENSION_VIEW.paintings; if (!pv || pv[MAP]) return;
+      pv[MAP] = { outline: [[12, 60], [30, 54], [70, 54], [90, 60], [96, 68], [84, 80], [60, 88], [40, 88], [20, 82], [6, 70]].map(function (q) { return [q[0] / 100, q[1] / 100]; }), start: [0.5, 0.70], front: [], holes: [] };
+    } catch (e) {}
+  };
+  try { regPlate(); W.addEventListener('load', regPlate); setTimeout(regPlate, 3000); } catch (e) {}
   var MINION = 'afk_worldboss_minion';
   var mkMob = function (id, name, protoNames, over) {
     var pk = protoByNames(protoNames), base = pk ? JSON.parse(JSON.stringify(DB.mobs[pk])) : {};
@@ -254,6 +262,7 @@
     return '';
   };
   var enter = function (mode) {
+    regPlate();
     var p = P(), s = store(), w = why(mode); if (w) { sys('<span class="text-rose-300">' + esc(w) + '。</span>'); return false; }
     var b = today(), tier = tierOf(p);
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}

@@ -53,6 +53,14 @@
     ['MOB_ANIM_SPRITE_SHADOW', 'MOB_ANIM_WEAPON_FX', 'MOB_ANIM_WEAPON_FX2', 'MOB_ANIM_BIG', 'MOB_ANIM_SMALL', 'MOB_ANIM_BAKED_SHADOW'].map(G).forEach(function (s) { try { if (s && s.delete) s.delete(name); } catch (e) {} });
     ['MOB_YLIFT', 'MOB_ANIM_SKILL_FX', 'MOB_ANIM_DEATH_FX'].map(G).forEach(function (o) { try { if (o) delete o[name]; } catch (e) {} });
   };
+  // 自由走動的戰場：用自己的場景圖（沒登記的話會被排到一張不相干的野外地圖上）
+  var regPlate = function () {
+    try {
+      var pv = W.AFK_DIMENSION_VIEW && W.AFK_DIMENSION_VIEW.paintings; if (!pv || pv[MAP]) return;
+      pv[MAP] = { outline: [[8, 58], [25, 50], [50, 48], [75, 50], [92, 58], [96, 68], [85, 80], [68, 88], [32, 88], [15, 80], [4, 68]].map(function (q) { return [q[0] / 100, q[1] / 100]; }), start: [0.5, 0.68], front: [], holes: [] };
+    } catch (e) {}
+  };
+  try { regPlate(); W.addEventListener('load', regPlate); setTimeout(regPlate, 3000); } catch (e) {}
   var RAID_ART = { '遺跡的巨人王': 1, '白之王': 1, '黑之王': 1, '裂口的守望者': 1 };
   var defineBosses = function (cfg) {
     cfg.bosses.forEach(function (b, i) {
@@ -142,6 +150,7 @@
     return '';
   };
   var enter = function (id) {
+    regPlate();
     var p = P(), s = store(), w = why(id), cfg = RAIDS[id]; if (w) { sys('<span class="text-rose-300">' + esc(w) + '。</span>'); return false; }
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
