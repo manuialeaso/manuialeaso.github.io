@@ -196,7 +196,7 @@
       base.atkSpd = Math.max(0.2, (Number(base.atkSpd) || 1.6) / (r ? speedOf(r) : 1));
       L.boss.place(slots[i], base, { mobId: id, afkWorldBoss: true, _wb: 1 });
     });
-    try { bosses().forEach(watch); } catch (e) {}
+    try { bosses().forEach(function (m) { m._rrBorn = m._rrBorn || 1; m._rrBar = 2; m._rrShield = 0; m._rrShieldMax = 0; watch(m); }); } catch (e) {}   // 世界王沒有次元裂縫的魔法屏障（不然只有穿透的傷害打得到血）
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
   };

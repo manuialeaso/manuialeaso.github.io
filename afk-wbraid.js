@@ -106,7 +106,7 @@
       base.lv = lv;
       if (Array.isArray(base.dmg)) base.dmg = [base.dmg[0], Math.max(2, Math.round(base.dmg[1] * k * 1.2 * (r.rage ? 2 : 1)))];
       base.hit = Math.round((base.hit || 60) * k * 1.2); base.db = Math.round((base.db || 0) * k);
-      L.boss.place(slots[i], base, { mobId: id, afkWbRaid: true, _wr: 1, _wrI: i });
+      L.boss.place(slots[i], base, { mobId: id, afkWbRaid: true, _wr: 1, _wrI: i, _rrBorn: 1, _rrBar: 2, _rrShield: 0, _rrShieldMax: 0 });   // 副本的王沒有次元裂縫的魔法屏障
     });
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
