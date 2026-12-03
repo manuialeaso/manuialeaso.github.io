@@ -12,7 +12,7 @@
  *   討伐點數：打到目標給 25 點，150% 給 38 點，200% 給 50 點；每週最多 300 點。另外給各副本的材料。
  *   兌換：遺物自選卷、魄魂、之魂碎片、天空的縫線；遺物自選卷 10／50／150 張換小怪掉的遺物（來源怪 40 級以下／40～64 級／65 級以上）。
  *   ※ 跟設計稿不同：設計稿是「3 個角色一隊、整隊輪替」；現有的戰鬥一定要有本尊在場，所以做成隊長每一隊都在、夥伴兩兩輪替。
- *   ※ 目標血量是暫定的數字（1 兆／2 兆／5 兆），等 Ping 訂。
+ *   目標血量（12-03 12:00 Ping）：2 兆／5 兆／10 兆。
  * ========================================================================== */
 (function () {
   'use strict';
@@ -24,9 +24,9 @@
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '一轉', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 1e12, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '二轉', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 2e12, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 5e12, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '一轉', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 2e12, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '二轉', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 5e12, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 1e13, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -66,7 +66,7 @@
     var p = P(); if (!p) return null;
     var s = p.afkWbRaid; if (!s || typeof s !== 'object') s = p.afkWbRaid = {};
     var w = weekKey();
-    if (s.week !== w) { s.week = w; s.runs = {}; s.wkPoint = 0; }
+    if (s.week !== w) { s.week = w; s.runs = {}; s.wkPoint = 0; s.wkZodiac = 0; }
     if (!s.runs || typeof s.runs !== 'object') s.runs = {};
     s.wkPoint = Math.max(0, Math.floor(Number(s.wkPoint) || 0));
     return s;
@@ -268,6 +268,31 @@
     give(e.id, e.n); sys('<span class="text-amber-200">用 ' + e.cost + ' 點討伐點數換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>'); try { saveGame(); } catch (er) {}
     return '';
   };
+  //   直接生效的兌換：黃道十二宮再打一次、聖衣自選
+  var dayNum = function () { return Math.floor((Date.now() + 8 * 3600000) / 86400000); };
+  var clothRows = function () { try { return W.AFK_CARD_ASCENSION.catalog.samsara.filter(function (r) { return !r.unique; }); } catch (e) { return []; } };
+  var missingCloth = function () { var p = P(), o = (p && p.cardAscension && p.cardAscension.owned) || {}; return clothRows().filter(function (r) { return !o[r.id]; }); };
+  var zodiacAgain = function () {
+    var p = P(), s = store(); if (!p || !s) return '沒有角色';
+    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    if (s.wkZodiac) return '這週已經換過了';
+    if (!W.__afkZodiac) return '黃道十二宮還沒開放';
+    if (!(p.afkZodiac && p.afkZodiac.day === dayNum())) return '今天還沒有挑戰過黃道十二宮，不需要重置';
+    try { if (W.__afkZodiac.run && W.__afkZodiac.run()) return '還在黃道十二宮裡'; } catch (e) {}
+    if (!K.take(POINT, 100)) return '討伐點數不夠（需要 100）';
+    s.wkZodiac = 1; p.afkZodiac.day = 0;
+    sys('<span class="font-bold text-amber-200">星鑄師重新排好了星圖：今天可以再挑戰一次黃道十二宮。</span>'); try { saveGame(); } catch (e) {}
+    return '';
+  };
+  var clothPick = function (id) {
+    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '聖衣還沒開放';
+    if (K.have(POINT) < 600) return '討伐點數不夠（需要 600）';
+    var r = A2.grantClothVoucher(id, 'pick'); if (!r.ok) return r.msg;
+    K.take(POINT, 600); sys('<span class="font-bold text-yellow-300">' + esc(r.text || '得到了一件聖衣。') + '</span>');
+    try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
+    return '';
+  };
   //   遺物自選：小怪掉的遺物，照來源怪的等級分三級（頭目掉的、王者系列、世界王遺物不能換）
   var TIERS = [{ n: '初階遺物', cost: 10, lo: 0, hi: 39 }, { n: '中階遺物', cost: 50, lo: 40, hi: 64 }, { n: '高階遺物', cost: 150, lo: 65, hi: 999 }];
   var relicLv = null;
@@ -300,6 +325,12 @@
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
       + SHOP.filter(function (e) { return DB.items[e.id]; }).map(function (e) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '</span><button type="button" class="btn" data-wrbuy="' + SHOP.indexOf(e) + '"' + (K.have(POINT) < e.cost ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 點</button></div>'; }).join('') + '</div>';
+    var mc = missingCloth(), zw = s.wkZodiac ? '這週已經換過了' : '';
+    html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">特別兌換</b>'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">黃道十二宮再打一次<span style="color:#94a3b8;font-size:12.5px">　今天已經挑戰過的話，可以再挑戰一次。每週 1 次。' + (zw ? '<span style="color:#fca5a5">' + zw + '</span>' : '') + '</span></span><button type="button" class="btn" data-wrzd="1"' + (zw || K.have(POINT) < 100 ? ' disabled style="opacity:.5"' : '') + '>100 點</button></div>'
+      + '<div style="margin-top:8px">聖衣自選<span style="color:#94a3b8;font-size:12.5px">　指定一件還沒有的聖衣（拿到的是封印型態）。</span></div>'
+      + (mc.length ? mc.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '</span><button type="button" class="btn" data-wrcloth="' + esc(r.id) + '"' + (K.have(POINT) < 600 ? ' disabled style="opacity:.5"' : '') + '>600 點</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">十二件聖衣你都有了。</div>')
+      + '</div>';
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">遺物自選</b>　身上 ' + K.have(TICKET) + ' 張自選卷<div style="margin-top:6px">'
       + TIERS.map(function (t, i) { return '<button type="button" class="btn" data-wrtier="' + i + '" style="margin-right:6px' + (ui.tier === i ? ';outline:2px solid #fde68a' : '') + '">' + t.n + '（' + t.cost + ' 張）</button>'; }).join('') + '</div>';
     if (ui.tier >= 0) {
@@ -314,6 +345,8 @@
       var c = function (a) { var t = e.target.closest && e.target.closest('[' + a + ']'); return t && !t.disabled ? t.getAttribute(a) : null; }, v, w = '';
       if ((v = c('data-wr')) != null) { enter(v); return; }
       if ((v = c('data-wrbuy')) != null) w = buy(Number(v));
+      else if ((v = c('data-wrzd')) != null) w = zodiacAgain();
+      else if ((v = c('data-wrcloth')) != null) w = clothPick(v);
       else if ((v = c('data-wrtier')) != null) { ui.tier = ui.tier === Number(v) ? -1 : Number(v); ui.q = ''; }
       else if ((v = c('data-wrpick')) != null) w = pick(ui.tier, v);
       else return;
@@ -323,6 +356,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人副本', type: 'quest', classicHide: true, d: '把冒險者編成隊伍、輪番送上戰場的遠征隊長。' });
   K.hookNpc(NPC_ID, NPC_N, '多人副本', function (div) { paint(div); });
-  W.__afkWbRaid = { enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
+  W.__afkWbRaid = { zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
   try { console.log('[AFK-wbraid] 已啟用：多人副本（奇岩 遠征隊長 蕾娜；目前只開給測試裝置）'); } catch (e) {}
 })();

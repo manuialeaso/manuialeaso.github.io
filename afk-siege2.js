@@ -138,6 +138,7 @@
   var homeCity = function () { try { return CW.homeCity(); } catch (e) { return null; } };
   var exempt = function (p) {
     p = p || P(); if (!p) return false;
+    try { if (W.__afkSiegePass && W.__afkSiegePass(p)) return true; } catch (e) {}   // 12-03：守城戰免戰符（這一週不會被攻城）
     try { var RP = W.__afkRelicPlus; if (RP && RP.equippedEvo) return RP.equippedEvo(p).length >= 6; } catch (e) {}
     var n = 0; try { Object.keys(p.eq || {}).forEach(function (k) { var it = p.eq[k], d = it && DB.items[it.id]; if (d && d.relicEvo != null) n++; }); } catch (e) {}
     return n >= 6;

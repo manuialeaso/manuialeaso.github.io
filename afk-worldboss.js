@@ -21,7 +21,7 @@
   var on = function () { return !T || T.enabled('worldboss'); };
   var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
-  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 1e14, dream: 3e13, mad: 1e13 }, SOLO_HP = 1e13;   // 12-03 04:15 Ping：100 兆、單人 10 兆（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
+  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 1e13, dream: 3e12, mad: 1e12 }, SOLO_HP = 1e11;   // 12-03 12:00 Ping：10 兆、單人 1,000 億（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
   var LIFE_HP = 1e9, SEC = 10;
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
@@ -442,6 +442,38 @@
   }
 
   // ── 諾恩的面板 ──
+  //   直接生效的兌換（不是換道具）：守城戰免戰符、聖衣點亮
+  W.__afkSiegePass = function (p) { return !!(p && p.afkSiegePass && p.afkSiegePass === weekKey()); };
+  var SPECIAL = {
+    pass: { tier: 'mad', n: '守城戰免戰符', cost: 20, tip: '這一週不會有人來攻你的城（到星期日為止）。每週 1 次。' },
+    light: { tier: 'dream', n: '聖衣點亮', cost: 60, tip: '替一件還在封印型態的聖衣解除封印。不能用來升星，也不能恢復光輝。每週 1 次。' }
+  };
+  var clothRows = function () { try { return W.AFK_CARD_ASCENSION.catalog.samsara.filter(function (r) { return !r.unique; }); } catch (e) { return []; } };
+  var sealedCloth = function () { var p = P(), s = (p && p.cardAscension) || {}; return clothRows().filter(function (r) { return (s.owned || {})[r.id] && (s.sealed || {})[r.id]; }); };
+  var special = function (key, arg) {
+    var p = P(), s = store(), e = SPECIAL[key]; if (!p || !s || !e) return '沒有這個兌換項目';
+    if (!on() || !W.__giranTester) return '世界王還在準備中';
+    if ((Number(s.wkBuy['sp_' + key]) || 0) >= 1) return '這週已經換過了';
+    if (K.have(BADGE[e.tier]) < e.cost) return DB.items[BADGE[e.tier]].n + '不夠（需要 ' + e.cost + ' 個）';
+    if (key === 'pass') { if (W.__afkSiegePass(p)) return '這一週已經免戰了'; }
+    if (key === 'light') { var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '聖衣還沒開放'; var r = A2.grantClothVoucher(arg, 'light'); if (!r.ok) return r.msg; sys('<span class="font-bold text-yellow-300">' + esc(r.text || '聖衣解除了封印。') + '</span>'); }
+    K.take(BADGE[e.tier], e.cost); s.wkBuy['sp_' + key] = 1;
+    if (key === 'pass') { p.afkSiegePass = weekKey(); sys('<span class="font-bold text-amber-200">守城戰免戰符生效：這一週不會有人來攻你的城。</span>'); }
+    try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (er) {}
+    return '';
+  };
+  var specialHtml = function (tier, s, have) {
+    return Object.keys(SPECIAL).filter(function (k) { return SPECIAL[k].tier === tier; }).map(function (k) {
+      var e = SPECIAL[k], used = Number(s.wkBuy['sp_' + k]) || 0, no = have < e.cost || used >= 1;
+      if (k === 'light') {
+        var l = sealedCloth();
+        return '<div style="margin-top:6px"><span>' + e.n + '<span style="color:#94a3b8;font-size:12.5px">　' + e.tip + '（已換 ' + used + '）</span></span>'
+          + (l.length ? l.map(function (r) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;padding-left:12px"><span style="flex:1">' + esc(r.n) + '（封印型態）</span><button type="button" class="btn" data-wbsp="light:' + esc(r.id) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>'; }).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding-left:12px">你沒有還在封印型態的聖衣。</div>') + '</div>';
+      }
+      var on2 = k === 'pass' && W.__afkSiegePass(P());
+      return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">' + e.n + '<span style="color:#94a3b8;font-size:12.5px">　' + e.tip + (on2 ? '<b style="color:#86efac">（這一週生效中）</b>' : '') + '</span></span><button type="button" class="btn" data-wbsp="' + k + ':"' + (no || on2 ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>';
+    }).join('');
+  };
   var shopHtml = function (s) {
     fillShop();
     return ['rift', 'dream', 'mad'].map(function (tier) {
@@ -451,7 +483,7 @@
         + (rows.length ? rows.map(function (e, i) {
           var used = Number(s.wkBuy[e.id]) || 0, lim = e.wk ? '（每週 ' + e.wk + ' 次，已換 ' + used + '）' : '', no = have < e.cost || (e.wk && used >= e.wk);
           return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '<span style="color:#94a3b8;font-size:12.5px"> ' + lim + '</span></span><button type="button" class="btn" data-wbbuy="' + tier + ':' + SHOP[tier].indexOf(e) + '"' + (no ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 徽章</button></div>';
-        }).join('') : '<div style="color:#94a3b8;font-size:12.5px;margin-top:4px">兌換項目準備中。</div>') + '</div>';
+        }).join('') : '') + specialHtml(tier, s, have) + '</div>';
     }).join('');
   };
   var relicHtml = function () {
@@ -487,6 +519,8 @@
       if (e.target.closest && e.target.closest('[data-wbclaim]')) { claimRank(div); return; }
       var b2 = e.target.closest && e.target.closest('[data-wbbuy]');
       if (b2 && !b2.disabled) { var a2 = b2.getAttribute('data-wbbuy').split(':'), w2 = buy(a2[0], Number(a2[1])); if (w2) sys('<span class="text-rose-300">' + esc(w2) + '。</span>'); paint(div, true); return; }
+      var b4 = e.target.closest && e.target.closest('[data-wbsp]');
+      if (b4 && !b4.disabled) { var a4 = b4.getAttribute('data-wbsp').split(':'), w4 = special(a4[0], a4[1]); if (w4) sys('<span class="text-rose-300">' + esc(w4) + '。</span>'); paint(div, true); return; }
       var b3 = e.target.closest && e.target.closest('[data-wbup]');
       if (b3 && !b3.disabled && W.__afkWbRelic) { var w3 = W.__afkWbRelic.upgrade(b3.getAttribute('data-wbup')); if (w3) sys('<span class="text-rose-300">' + esc(w3) + '。</span>'); paint(div, true); return; }
       var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb'));
@@ -494,6 +528,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
-  W.__afkWorldBoss = { buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();

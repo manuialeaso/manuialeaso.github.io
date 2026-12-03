@@ -67,8 +67,8 @@
 
   // 件數少 1：核心計件後（AFK_RELIC_GM.sherine 掛點）給每一組有件數的 +1
   var soulOn = function (p) { var e = p && p.eq && p.eq[SOUL]; return !!(e && e.seteff); };   // 裝上就有效（粹煉與否都一樣）
-  // 件數減免：之魂 1 ＋ 符文「魂」1（afk-runefx 的 W.__afkRuneSetCut，2026-10-29 晚：可以疊加），全身最多 −2
-  var setCut = function (p) { var n = soulOn(p) ? 1 : 0; try { if (typeof W.__afkRuneSetCut === 'function') n += W.__afkRuneSetCut(p) || 0; } catch (e) {} return Math.min(2, n); };
+  // 件數減免：之魂 1 ＋ 符文「魂」1（afk-runefx 的 W.__afkRuneSetCut，2026-10-29 晚：可以疊加），全身最多 −3（12-03 12:00 Ping：之魂・溯源 2 階開放到 −3）
+  var setCut = function (p) { var n = soulOn(p) ? 1 : 0; try { if (typeof W.__afkRuneSetCut === 'function') n += W.__afkRuneSetCut(p) || 0; } catch (e) {} return Math.min(3, n); };
   if (W.AFK_RELIC_GM && typeof W.AFK_RELIC_GM.sherine === 'function') {
     var oSh = W.AFK_RELIC_GM.sherine;
     W.AFK_RELIC_GM.sherine = function (p, c) {

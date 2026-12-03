@@ -5,7 +5,7 @@
  *   材料（每階）：之魂碎片 30／60／100＋席琳的水之記憶 20／40／60＋凝結的時之沙 10／20／30。
  *   效果（裝著粹煉之魂才算；記在角色身上，換之魂不會掉）：
  *     1 階：次元裂縫裡裁決之光的門檻 10% → 5%；地圖侵蝕扣血每秒少 0.1%
- *     2 階：席琳套裝的件數需求再 −1（跟之魂、魂之符文合計最多 −2）
+ *     2 階：席琳套裝的件數需求再 −1（跟之魂、魂之符文合計最多 −3）
  *     3 階：對世界王傷害 +5%
  * ========================================================================== */
 (function () {
@@ -15,7 +15,7 @@
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, SHARD = 'afk_soul_shard', WATER = 'afk_rd_water', SAND = 'afk_rd_sand', NPC = 'npc_io';
   var COST = [null, [30, 20, 10], [60, 40, 20], [100, 60, 30]];
-  var TXT = ['', '次元裂縫裡裁決之光的門檻從 10% 降到 5%；地圖侵蝕扣血每秒少 0.1%', '席琳套裝的件數需求再 −1（跟之魂、魂之符文合計最多 −2）', '對世界王傷害 +5%'];
+  var TXT = ['', '次元裂縫裡裁決之光的門檻從 10% 降到 5%；地圖侵蝕扣血每秒少 0.1%', '席琳套裝的件數需求再 −1（跟之魂、魂之符文合計最多 −3）', '對世界王傷害 +5%'];
   var refined = function (p) { try { var SD = W.__afkSherineDream; return !!(SD && SD.soulRefined && p && !p.classicMode && SD.soulRefined(p)); } catch (e) { return false; } };
   var raw = function (p) { return Math.max(0, Math.min(3, Math.floor(Number(p && p.afkSoulStage) || 0))); };
   var stage = function (p) { return refined(p) ? raw(p) : 0; };   // 沒裝粹煉之魂就不生效
