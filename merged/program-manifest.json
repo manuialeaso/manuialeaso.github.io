@@ -2613,11 +2613,6 @@
       "type": "text/html; charset=utf-8"
     },
     {
-      "url": "sw.js?v=cd18be897650",
-      "sha256": "cd18be897650743280b696823ecdc4b4497f57eb90142da66c0242d698890c8d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "world/adventure-ui.css?v=ed4358910153",
       "sha256": "ed43589101531e0a0739f51c5a48fb77e804e8f2bb5c9389bde70b26467afd87",
       "type": "text/css; charset=utf-8"
