@@ -59,6 +59,46 @@
     return lines.length ? '\n          ' + lines.join('\n          ') : '(沒有)';
   }
   window.__afkDiagClicks = function () { return CLICKS.slice(); };
+  // ── 上次異常結束（12-04 Ping：iPhone 掛時空裂痕會整個白屏、幾秒後跳回登入畫面，重現不出來）──
+  //   每分鐘在本機記一筆「現在在哪張圖、開了多久、隊伍幾人、畫面元件數」；正常關閉（pagehide）會打上記號。
+  //   下次開啟時，上一筆沒有記號＝被瀏覽器收掉或當掉 → 留在這裡給玩家複製回報。只寫本機，不進存檔、不上傳。
+  var ST_KEY = 'afk_diag_state', END_KEY = 'afk_diag_ends', ENDS = [], ST_START = Date.now();
+  try { ENDS = JSON.parse(localStorage.getItem(END_KEY) || '[]') || []; if (!Array.isArray(ENDS)) ENDS = []; } catch (e) { ENDS = []; }
+  try {
+    var st0 = JSON.parse(localStorage.getItem(ST_KEY) || 'null');
+    if (st0 && st0.at && !st0.clean) { ENDS.push(st0); if (ENDS.length > 5) ENDS.splice(0, ENDS.length - 5); localStorage.setItem(END_KEY, JSON.stringify(ENDS)); }
+    localStorage.removeItem(ST_KEY);
+  } catch (e) {}
+  function stNow(clean) {
+    var o = { start: ST_START, at: Date.now(), clean: clean ? 1 : 0 };
+    try { o.inGame = (typeof player !== 'undefined' && player && player.cls) ? 1 : 0; } catch (e) {}
+    try { o.map = (typeof mapState !== 'undefined' && mapState && mapState.current) || ''; } catch (e) {}
+    try { o.mode = document.documentElement.dataset.playMode || ''; } catch (e) {}
+    try { o.allies = (player && player.allies || []).length; } catch (e) {}
+    try { o.hidden = document.hidden ? 1 : 0; } catch (e) {}
+    try { o.busy = (window.__afk && __afk.busy && __afk.busy()) ? 1 : 0; } catch (e) {}
+    try { o.dom = document.getElementsByTagName('*').length; o.img = document.images.length; } catch (e) {}
+    try { if (performance.memory) o.heap = Math.round(performance.memory.usedJSHeapSize / 1048576); } catch (e) {}
+    try { o.fps = window.AFK_FPS ? AFK_FPS.get() : 0; } catch (e) {}
+    try { o.errs = ERRS.length; } catch (e) {}
+    return o;
+  }
+  function stSave(clean) { try { localStorage.setItem(ST_KEY, JSON.stringify(stNow(clean))); } catch (e) {} }
+  setTimeout(function () { stSave(false); }, 5000);
+  setInterval(function () { stSave(false); }, 60000);
+  try { document.addEventListener('visibilitychange', function () { stSave(false); }); } catch (e) {}
+  try { window.addEventListener('pagehide', function () { stSave(true); }); } catch (e) {}
+  function endsText() {
+    if (!ENDS.length) return '(沒有)';
+    var mapName = function (k) { try { var o = document.querySelector('#map-select option[value="' + k + '"]'); return o ? o.textContent.trim() : k; } catch (e) { return k; } };
+    return '\n          ' + ENDS.slice().reverse().map(function (s) {
+      var up = Math.max(0, Math.round((s.at - s.start) / 60000));
+      return '· ' + new Date(s.at).toLocaleString('zh-TW', { hour12: false }) + '：' + (s.inGame ? '在「' + mapName(s.map || '') + '」' : '不在遊戲中') + '，已開 ' + up + ' 分鐘'
+        + '，' + (s.hidden ? '當時在背景' : '當時畫面開著') + (s.busy ? '，正在離線結算' : '') + '，隊伍 ' + (s.allies || 0) + ' 人，元件 ' + (s.dom || 0) + '、圖片 ' + (s.img || 0)
+        + (s.heap ? '，記憶體 ' + s.heap + ' MB' : '') + (s.fps ? '，幀率上限 ' + s.fps : '') + (s.mode ? '，' + s.mode : '') + (s.errs ? '，錯誤 ' + s.errs + ' 筆' : '');
+    }).join('\n          ');
+  }
+  window.__afkDiagEnds = function () { return ENDS.slice(); };
   function pushErr(kind, msg, src) {
     if (ERRS.length >= 12) ERRS.shift();
     ERRS.push({ t: new Date().toLocaleTimeString('zh-TW'), kind: kind, msg: String(msg || '').slice(0, 200), src: String(src || '').split('/').pop().slice(0, 40) });
@@ -495,6 +535,7 @@
 
     put('診斷版本', function () { return DIAG_VER; });   // 複製成文字回報時也要認得出是哪一版產生的
     put('時間', function () { return new Date().toLocaleString('zh-TW'); });
+    put('上次異常結束（最近 5 次）', endsText);
     put('開啟方式', function () {
       return ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone)
         ? 'PWA(已安裝的 App)' : '瀏覽器分頁';
