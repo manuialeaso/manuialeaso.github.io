@@ -331,14 +331,14 @@
   // 單人模式：傭兵不上場（不解散、不離隊，離開戰場就恢復）——連站在場上都不要，隊伍畫面與戰場都不算他們
   //   做法跟木人場的單人進場一樣：把傭兵名單暫時收起來，離場、存檔時放回（存檔永遠帶著原本的傭兵）
   var soloBench = null;
-  var soloStow = function () { var p = P(); if (!p || soloBench) return; soloBench = { owner: p, list: p.allies || [] }; p.allies = []; try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
-  var soloBack = function () { if (!soloBench) return; var b = soloBench; soloBench = null; try { if (b.owner && (!b.owner.allies || !b.owner.allies.length)) b.owner.allies = b.list; } catch (e) {} try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
+  var soloStow = function () { var p = P(); if (!p || soloBench) return; soloBench = { owner: p, list: p.allies || [], guards: p.guardsV2 }; p.allies = []; if (Array.isArray(p.guardsV2)) p.guardsV2 = [];   /* 12-04：城堡護衛也不上場 */ try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
+  var soloBack = function () { if (!soloBench) return; var b = soloBench; soloBench = null; try { if (b.owner && (!b.owner.allies || !b.owner.allies.length)) b.owner.allies = b.list; if (b.owner && Array.isArray(b.guards) && (!b.owner.guardsV2 || !b.owner.guardsV2.length)) b.owner.guardsV2 = b.guards; } catch (e) {} try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
   if (typeof W.saveGame === 'function' && !W.saveGame.__wbSolo) {
     var oSaveSolo = W.saveGame;
     W.saveGame = function () {
       if (!soloBench || P() !== soloBench.owner) return oSaveSolo.apply(this, arguments);
-      var cur = soloBench.owner.allies; soloBench.owner.allies = soloBench.list;
-      try { return oSaveSolo.apply(this, arguments); } finally { soloBench.owner.allies = cur; }
+      var cur = soloBench.owner.allies, curG = soloBench.owner.guardsV2; soloBench.owner.allies = soloBench.list; if (Array.isArray(soloBench.guards)) soloBench.owner.guardsV2 = soloBench.guards;
+      try { return oSaveSolo.apply(this, arguments); } finally { soloBench.owner.allies = cur; soloBench.owner.guardsV2 = curG; }
     };
     W.saveGame.__wbSolo = 1; try { (0, eval)('saveGame = window.saveGame'); } catch (e) {}
   }
