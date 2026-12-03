@@ -72,7 +72,7 @@
       // GPT 12-03 交付的八方向外觀
       if (RAID_ART[b[0]]) { try { if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(b[0]); try { if (typeof MOB_ANIM_NAMES !== 'undefined') MOB_ANIM_NAMES.add(b[0]); } catch (e1) {} if (typeof MOB_ANIM_ALIAS !== 'undefined') delete MOB_ANIM_ALIAS[b[0]]; DB.mobs[id].img = 'assets/anim/' + b[0] + '/d5/idle_0.png'; } catch (e) {} }
       ownLook(b[0], !!RAID_ART[b[0]]);
-      try { if (RAID_ART[b[0]] && W.__afkWorldBoss && W.__afkWorldBoss.regArt) W.__afkWorldBoss.regArt(b[0]); if (RAID_ART[b[0]] && W.__afkArtBig) W.__afkArtBig.set(b[0], 'afk-art-big'); } catch (e2) {}
+      try { if (RAID_ART[b[0]] && W.__afkWorldBoss && W.__afkWorldBoss.regArt) W.__afkWorldBoss.regArt(b[0]); if (RAID_ART[b[0]] && W.__afkArtBig) W.__afkArtBig.set(b[0], b[0] === '遺跡的巨人王' ? 'afk-art-huge' : 'afk-art-big'); } catch (e2) {}
     });
   };
   (function () {
