@@ -1603,7 +1603,7 @@
         let owned = _ownedRelicIds();
         let relicPool = Object.keys(DB.items).filter(id => {
             let d = DB.items[id];
-            if (!d || !d.relic || active.has(id)) return false;
+            if (!d || !d.relic || d.wbRelic || active.has(id)) return false;
             // 🥚 未知遺物：不限類型（含武防飾＋type:'etc' 蛋——蛋在黑市只有這個管道能搜到）·必定挑「圖鑑未收錄」者
             if (category === 'unknown') {
                 if (!_relicCategoryOf(d) && d.type !== 'etc') return false;   // 排除既非裝備也非道具型的異常定義

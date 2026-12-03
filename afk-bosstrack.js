@@ -57,7 +57,7 @@
   var equipped = function (p, uid) { return Object.keys(p.eq || {}).some(function (k) { return p.eq[k] && p.eq[k].uid === uid; }); };
   var relicPool = function () {
     var p = P(); if (!p) return [];
-    return (p.inv || []).filter(function (it) { var d = it && DB.items[it.id]; return d && d.relic && !d.gmOnly && !it.lock && !equipped(p, it.uid); })
+    return (p.inv || []).filter(function (it) { var d = it && DB.items[it.id]; return d && d.relic && !d.wbRelic && !d.gmOnly && !it.lock && !equipped(p, it.uid); })
       .sort(function (a, b) { var da = DB.items[a.id], db = DB.items[b.id]; return ((da.relicPlus || 0) - (db.relicPlus || 0)) || ((Number(da.p) || 0) - (Number(db.p) || 0)); });
   };
   var relicCount = function () { return relicPool().reduce(function (n, it) { return n + (it.cnt || 1); }, 0); };
