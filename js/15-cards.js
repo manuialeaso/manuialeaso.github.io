@@ -807,6 +807,7 @@ function renderCardBook() {
             let maps = (CARD_MOB_MAPS[nm] || []).map(_cardMapName);
             let seen = {}; maps = maps.filter(x => (seen[x] ? false : (seen[x] = true)));
             let shown = maps.slice(0, 5).join('、') + (maps.length > 5 ? ' …' : '');
+            if (typeof window.__afkDgBossName === 'function' && window.__afkDgBossName(nm)) shown = '副本、扭亂時空';   // 12-04：副本的王只在副本和扭亂時空出現
             info2 += `<div class="text-[11px] text-slate-400 leading-tight mt-0.5">出沒：${shown || '—'}</div>`;
         }
         let tierBadge = tier > 0 ? `<span class="absolute top-1 right-1 text-[10px] px-1 rounded ${CARD_TIERS[tier - 1].col} bg-black/50 font-bold">${CARD_TIERS[tier - 1].sfx}</span>` : '';

@@ -31,6 +31,7 @@
     } catch (e) { return false; }
   };
   W.__afkDgBoss = dgBoss;
+  W.__afkDgBossName = function (n) { try { dgBoss('__init__'); return !!(dgNames && dgNames[n]); } catch (e) { return false; } };
 
   // ── 一、魔物追蹤 24 小時 ──
   W.obelStartTracking = function () {
