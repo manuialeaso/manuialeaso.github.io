@@ -23,6 +23,11 @@
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
   var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 5e11, dream: 1.5e11, mad: 5e10 }, SOLO_HP = 4e10;   // 12-03 13:49 Ping：照 PLM 實測約 80% 定——5,000 億、單人 400 億（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
   var LIFE_HP = 1e9, SEC = 10;
+  // 每隻王各自的目標（次元難度；12-03 下午照 PLM 實測約 80% 定）。夢域鏡＝次元的 30%、瘋狂席琳＝10%（一般挑戰），單人不分難度。
+  //   星期日：前六隻各打出牠自己目標的 10% 就算擊退，六隻都擊退後才輪到殷海薩的殘影，用牠自己的目標算達成率。
+  var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10;
+  var CAP = { 0: { solo: 4e10, team: 5e11 }, 1: { solo: 4e10, team: 5e11 }, 2: { solo: 4e10, team: 5e11 }, 3: { solo: 4e10, team: 5e11 }, 4: { solo: 4e10, team: 5e11 }, 5: { solo: 4e10, team: 5e11 }, 6: { solo: 4e10, team: 5e11 } };
+  var capOf = function (wd, mode, tier) { var c = (window.__giranTester && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
   // 星期日=0 … 星期六=6（台灣時間）
@@ -213,7 +218,7 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     if (mode === 'solo') s.solo = 1; else s.normal = 1;   // 進場就算用掉今天這一次
-    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: mode === 'solo' ? SOLO_HP : TIER_HP[tier], start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
+    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: (b.gauntlet ? capOf(1, mode, tier) * GAUNT_K : capOf(wdNow(), mode, tier)), capFinal: capOf(wdNow(), mode, tier), start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBoss();
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王「' + esc(b.n) + '」現身！' + (mode === 'solo' ? '單人挑戰：只有你自己上場，傭兵在場邊等候。' : TIER_N[tier] + '難度。') + '5 分鐘內盡量削下牠的力量（目標 ' + big(s.run.cap) + '）。</span>');
@@ -294,7 +299,7 @@
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
             if (!(r.reviveAt > TN()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
             r.raw = (r.raw || 0) + gained(r, p);   // raw＝實際算進去的量（含屬性規則）；dmg＝加上「對世界王傷害」加成後的計分
-            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，目標提高到 ' + big(r.cap) + '。</span>'); } }
+            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !(BOSSES[r.wd] || {}).gauntlet && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，目標提高到 ' + big(r.cap) + '。</span>'); } }
             r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
@@ -323,7 +328,7 @@
     // 星期日的計時戰：這一隻打出目標血量就算打倒，換下一隻
     if (day.gauntlet && (r.phase || 0) < 6 && r.dmg - (r.phaseBase || 0) >= r.cap) {
       r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.raw || 0; r.cd = {}; r.dots = [];
-      var nb = curBoss(r); r.boss = nb.n;
+      var nb = curBoss(r); r.boss = nb.n; r.cap = r.phase >= 6 ? (r.capFinal || r.cap) : capOf(r.phase + 1, r.mode, r.tier) * GAUNT_K;
       sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 倒下了。' + (r.phase >= 6 ? '六隻世界王都被擊退，' + esc(nb.n) + ' 終於現身！' : '下一個是' + esc(nb.n) + '（' + r.phase + '／6）。') + '</span>');
       mapState.mobs = [null, null, null, null, null]; placeBoss(); try { calcStats(); } catch (e) {}
       return;
@@ -332,7 +337,7 @@
     if (b.phoenix) {
       if (r.reviveAt) { if (now >= r.reviveAt) { r.reviveAt = 0; placeBoss(); team().forEach(function (t) { if (t === p) p.mp = 0; else if (t.curMp != null) t.curMp = 0; }); say('重生', color, bn + ' 自灰燼中重生，吸乾了全隊的魔力。'); } return; }
       if (r.lifeBase == null || r.lifeBoss !== (r.phase || 0)) { r.lifeBase = r.dmg; r.lifeBoss = r.phase || 0; }
-      if (r.dmg - r.lifeBase >= LIFE_HP) { var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 5000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），5 秒後重生。'); return; }
+      if (r.dmg - r.lifeBase >= r.cap * 0.10) {   /* 每條命＝目標的 10%（原本固定 10 億，目標一大就永遠打不滿） */ var life = r.lives = (r.lives || 0) + 1; r.lifeBase = r.dmg; r.banked = r.raw || 0; mapState.mobs = [null, null, null, null, null]; r.reviveAt = now + 3000; try { if (!state.ff) renderMobs(); } catch (e) {} say('涅槃', color, bn + ' 化成灰燼（第 ' + life + ' 次），3 秒後重生。'); return; }
       if (every(r, 'burn', 15)) { team().forEach(function (t) { hit(t, 0.10); }); say('星辰燃燒', color, '全隊失去最大生命的 10%。'); }
     }
     // 持續傷害（中毒、流血）
@@ -630,9 +635,9 @@
       + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
       + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
       + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（每個人照自己手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
-      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘' + (tier ? '、目標 ' + big(TIER_HP[tier]) : '') + '<br>'
+      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘' + (tier ? '、目標 ' + big(capOf(wdNow(), 'normal', tier)) : '') + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
-      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'
+      + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(capOf(wdNow(), 'solo', tier)) + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
       + rankHtml()
       + shopHtml(s)
@@ -652,6 +657,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
-  W.__afkWorldBoss = { fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();
