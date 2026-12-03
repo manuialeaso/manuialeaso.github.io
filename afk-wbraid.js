@@ -275,7 +275,7 @@
     box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
       + '<div>第 ' + (r.team + 1) + '／' + r.teamKeys.length + ' 隊：你、' + esc((r.teamNames[r.team] || []).join('、')) + '</div>' + extra
       + '<div>戰功 <b style="color:#fde68a">' + big(r.score) + '</b>／' + big(cfg.cap) + '（' + (Math.floor(pct * 10) / 10) + '%）</div>'
-      + (r.team + 1 < r.teamKeys.length ? '<button type="button" class="btn" data-wrnext="1" style="margin-top:4px;padding:2px 10px;font-size:12.5px">換下一隊</button>' : '');
+      + (r.team + 1 < r.teamKeys.length ? '<button type="button" class="btn" data-wrnext="1" style="margin-top:4px;padding:7px 14px;font-size:13px;min-height:36px">換下一隊</button>' : '');
   };
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
