@@ -444,9 +444,17 @@
   var TICK_BUDGET = Math.round(FIGHT_MS / 100);
   var rebase = function () { bosses().forEach(function (m) { m._wbLast = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); }); };
   // 相剋每一下各自判定：誰出的手，就照誰手上的武器算；寵物、召喚物照隊長的武器算
+  // 夥伴出手的那一下常常是延後落地的，落地時已經查不到是誰打的；所以自己記下「現在是哪個夥伴在出手」
+  var ACT = null;
+  ['giranAllyImpact', 'allyAttackOnce', 'allyCastMagic', 'allyProcFreeMagicSkill', 'allyProcWeaponSpell', 'allyCastPhysicalSkill', 'allyCubeTick', 'allyStormTick'].forEach(function (name) {
+    var o = W[name]; if (typeof o !== 'function' || o.__wbAct) return;
+    var f = function (ally) { var prev = ACT; if (ally && ally.cls) ACT = ally; try { return o.apply(this, arguments); } finally { ACT = prev; } };
+    f.__wbAct = 1; Object.keys(o).forEach(function (k) { if (!(k in f)) f[k] = o[k]; });
+    W[name] = f; try { (0, eval)(name + ' = window.' + name); } catch (e) {}
+  });
   var actorK = function (r, b, m, lead) {
-    var a = null, pet = false;
-    try { a = W.AFK_CARD_COMBAT && W.AFK_CARD_COMBAT.currentActor && W.AFK_CARD_COMBAT.currentActor(); } catch (e) {}
+    var a = ACT, pet = false;
+    try { if (!a) a = W.AFK_CARD_COMBAT && W.AFK_CARD_COMBAT.currentActor && W.AFK_CARD_COMBAT.currentActor(); } catch (e) {}
     if (r.mode === 'solo' && a && a !== lead && a.eq && a.cls) return 0;   // 單人挑戰：場邊夥伴的技藝、光環打出來的不算
     if (!a || !a.eq || !a.eq.wpn) { pet = !!(a && a !== lead); a = lead; }
     var k = kindK(b, a) * eleK(r, a, m);
