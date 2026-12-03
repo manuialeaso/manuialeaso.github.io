@@ -257,6 +257,30 @@
     return true;
   };
   W.__afkLobby = function (div) { return !!W.__giranTester && lobby(div); };
+  // 固定站位（次元版）沒有「多人」那一格：在角色的「天賦・巔峰」按鈕旁邊放「多人會所」
+  var openLobby = function () {
+    var old = document.getElementById('afk-lobby-win'); if (old) old.remove();
+    var w = document.createElement('div'); w.id = 'afk-lobby-win';
+    w.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px';
+    w.innerHTML = '<div style="width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;background:#1c1b22;border:1px solid #8a6d3b;border-radius:8px;color:#e5e7eb">'
+      + '<div style="display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #4b4334"><b style="flex:1;font-size:18px;color:#fde68a">多人會所</b><button type="button" class="btn" data-x style="padding:4px 12px">關閉</button></div>'
+      + '<div data-host style="padding:12px 14px;overflow:auto"></div></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click', function (e) { if (e.target === w || (e.target.closest && e.target.closest('[data-x]'))) w.remove(); });
+    if (!lobby(w.querySelector('[data-host]'))) w.querySelector('[data-host]').textContent = '多人會所還在準備中。';
+  };
+  W.__afkLobbyOpen = openLobby;
+  setInterval(function () {
+    try {
+      if (!W.__giranTester || document.documentElement.dataset.playMode !== 'dimension') return;
+      var bar = document.getElementById('growth-launch'); if (!bar || bar.querySelector('[data-afk-lobby]')) return;
+      var ref = bar.querySelector('button'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-afk-lobby', '1');
+      if (ref) b.className = ref.className; else b.className = 'btn';
+      b.textContent = '多人會所'; b.style.marginLeft = '8px';
+      b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); openLobby(); });
+      bar.appendChild(b);
+    } catch (e) {}
+  }, 1500);
   K.hookNpc(NPC_ID, NPC_N, '多人會所', function (div) {
     if (W.__giranTester && lobby(div)) return;   // 世界王、多人討伐開放前，只有測試裝置看得到會所
     if (BUILDING) { if (div) { K.css(); div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「次元討伐隊還在整編，等人手到齊再找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人討伐建設中，敬請期待。</p></div>'; } return; }
