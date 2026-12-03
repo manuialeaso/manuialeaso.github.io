@@ -96,6 +96,18 @@
     var p = P(), sl = slotOf(target); if (!p || !sl) return [];
     return (p.inv || []).filter(function (x) { return x && x !== target && !x.lock && rowOf(x) && slotOf(x) === sl && dimLv(x) === 0; });
   };
+  // 背包裡同種類、但不能當材料的：說出原因（12-03 Ping：看起來符合卻顯示 0）
+  var fodderWhy = function (target) {
+    var p = P(), sl = slotOf(target), out = []; if (!p || !sl) return out;
+    var DRo = DR(), src = DRo && DRo.srcSlot;
+    (p.inv || []).forEach(function (x) {
+      if (!x || x === target || !DB.items[x.id]) return;
+      var nm = DB.items[x.id].n || x.id;
+      if (rowOf(x)) { if (slotOf(x) !== sl) return; if (x.lock) out.push(nm + '：上鎖了'); else if (dimLv(x) > 0) out.push(nm + '：次元強化 +' + dimLv(x) + '，要 +0'); }
+      else if (x.dimLib) { var s0 = null; try { s0 = src ? src(x) : null; } catch (e) {} if (s0 === sl) out.push(nm + '：是次元支配，但還沒做成次元遺物'); }
+    });
+    return out.slice(0, 4);
+  };
   var fodderCnt = function (target) { return fodder(target).reduce(function (s, x) { return s + Math.max(1, Number(x.cnt) || 1); }, 0); };
   var takeFodder = function (target, n) {
     var p = P(), list = fodder(target);
@@ -129,7 +141,7 @@
     return L3;
   };
   var haveOf = function (it, row) { return row[0] === 'dim' ? fodderCnt(it) : cnt(row[0]); };
-  var nameOf = function (it, row) { return row[0] === 'dim' ? '同部位的次元遺物（+0）' : ((DB.items[row[0]] || {}).n || row[0]); };
+  var nameOf = function (it, row) { return row[0] === 'dim' ? '同種類的次元遺物（次元強化 +0、沒上鎖、放在背包）' : ((DB.items[row[0]] || {}).n || row[0]); };
   var missing = function (it, L) { return L.filter(function (row) { return haveOf(it, row) < row[1]; }); };
 
   var apply = function (it, which) {
@@ -177,6 +189,7 @@
     if (!L) return '<div class="ax-note">' + desc + '（已經滿了）</div>';
     var ok = !missing(it, L).length;
     return '<div class="ax-note" style="margin-top:4px">' + desc + '</div><div style="font-size:12px;line-height:1.7">' + reqLine(it, L) + '</div>'
+      + (L.some(function (row) { return row[0] === 'dim' && haveOf(it, row) < row[1]; }) && fodderWhy(it).length ? '<div style="font-size:12px;color:#fca5a5">不能當材料：' + fodderWhy(it).map(esc).join('；') + '</div>' : '')
       + '<div style="margin:4px 0 8px"><button type="button" data-dr="af:up:' + esc(it.uid) + ':' + which + '"' + (ok ? '' : ' disabled') + '>' + act + '</button></div>';
   };
   var html = function () {
