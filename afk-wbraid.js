@@ -1,5 +1,5 @@
 /* ============================================================================
- * afk-wbraid.js — 多人副本（接力遠征；Ping 12-02 定規則、12-03 動工）
+ * afk-wbraid.js — 多人討伐（三隊合計；12-04 Ping 改版。下面檔頭是 12-02 接力遠征的舊說明，規則以 claude/wbraid-3team-design-1204.md 為準）
  *
  *   奇岩村「遠征隊長 蕾娜」。目前只開給測試裝置。每週三、週六開放；三個副本各自每週 2 場。
  *   隊伍：用你隊伍裡的夥伴（自己帳號的角色）。你是隊長，每一隊是「你＋2 名夥伴」，最多 3 隊（照隊伍順序 2 人一組）。
@@ -37,7 +37,7 @@
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   var TN = function () { try { var s0 = P() && P().afkWbRaid, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
-  var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // 本機測試版：不限次數、不看開放日（正式站不受影響）
+  var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !(function () { try { return sessionStorage.getItem('wbRaidLiveTest'); } catch (e) { return null; } })();   // 測試站要驗「送出→隔天查結果」時，在主控台設這個記號再重新整理   // 本機測試版：不限次數、不看開放日（正式站不受影響）
   var DAYS = { giant: [3, 6], twin: [1, 4], sky: [2, 5] }, DAY_N = { giant: '週三、週六', twin: '週一、週四', sky: '週二、週五' };   // 12-03 Ping：三個副本各開兩天；週日的王之後再做
   var openDay = function (id) { if (FREE || (W.__giranTester && W.__wbRaidAnyDay)) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
@@ -454,6 +454,6 @@
   };
   // 12-03（Ping）：不放蕾娜這個 NPC，入口只留多人會所
   K.hookNpc(NPC_ID, NPC_N, '多人副本', function (div) { paint(div); });
-  W.__afkWbRaid = { paint: function (d) { return paint(d); }, SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
+  W.__afkWbRaid = { _t: { resolve: function () { return resolve(); }, settle: function () { return settle(); }, dayKey: function (t) { return dayKey(t); }, store: function () { return store(); } }, RAIDS: RAIDS, paint: function (d) { return paint(d); }, SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
   try { console.log('[AFK-wbraid] 已啟用：多人副本（奇岩 遠征隊長 蕾娜；目前只開給測試裝置）'); } catch (e) {}
 })();
