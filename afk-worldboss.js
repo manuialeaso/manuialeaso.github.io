@@ -196,6 +196,7 @@
       base.atkSpd = Math.max(0.2, (Number(base.atkSpd) || 1.6) / (r ? speedOf(r) : 1));
       L.boss.place(slots[i], base, { mobId: id, afkWorldBoss: true, _wb: 1 });
     });
+    try { bosses().forEach(watch); } catch (e) {}
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
   };
@@ -454,25 +455,41 @@
     return k;
   };
   var watch = function (m) {
-    if (m._wbD != null) return; m._wbD = 0; m._wbW = 0; var v = Number(m.curHp);
+    if (m._wbD != null) return; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0; var v = Number(m.curHp);
     try {
       Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
-        set: function (x) { x = Number(x); var d = v - x; v = x; if (d > 0 && isFinite(d)) { try { var r = run(), p = P(); if (r && p) { m._wbD += d; m._wbW += d * actorK(r, curBoss(r), m, p); } } catch (e) {} } } });
+        set: function (x) {
+          x = Number(x); var d = v - x; v = x;
+          if (!(d > 0) || !isFinite(d)) return;
+          try {
+            var r = run(), p = P(); if (!r || !p || ffBusy()) return;
+            var k = actorK(r, curBoss(r), m, p);
+            if (d > (Number(m.hp) || 0) * 0.01) { m._wbND += d; m._wbNW += d * k; }   // 一下就扣掉 1% 以上血量：照血量比例扣血的效果（或被直接打倒）
+            else { m._wbD += d; m._wbW += d * k; }
+          } catch (e) {}
+        } });
     } catch (e) {}
   };
+  // 計分：直接累計每一下打在王身上的量（王會自己回血，不能用前後血量差來算）。
+  //   單一瞬間每隻王最多算目標的 5%、每秒最多算 10%；照血量比例扣血的效果一場只算一次。
   var gained = function (r, p) {
-    var add = 0;   // 單一瞬間每隻王最多算目標的 5%、每秒最多算 10%：照王的血量比例扣血的效果，不能一下就把目標灌滿
-    var b = curBoss(r), g = r.guard && r.guard.until > TN() ? r.guard.mult : 1;
+    var add = 0, b = curBoss(r), g = r.guard && r.guard.until > TN() ? r.guard.mult : 1;
+    var ref = (BOSSES[r.wd] || {}).gauntlet && (r.phase || 0) < 6 ? r.cap / GAUNT_K : (Number(r.cap) || 0);
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
-    bosses().forEach(function (m) { watch(m); if (m._dead || !(m.curHp > 0)) return; var kq = m._wbD > 0 ? m._wbW / m._wbD : kindK(b, p) * eleK(r, p, m); m._wbD = 0; m._wbW = 0; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var rawD = Math.max(0, l - m._wbLast);
-      if (rawD > (Number(m.hp) || 0) * 0.01) {   // 照血量比例扣血的效果（例如背神者）：一場只算一次
-        if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) r.nukeAt = r.ticks || 0;
-        else { m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + rawD); if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); } return; }
+    bosses().forEach(function (m) {
+      watch(m);
+      var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
+      if (nd > 0) {
+        if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
+        else {
+          if (!m._dead && m.curHp > 0) m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd);
+          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); }
+        }
       }
-      var d = Math.min(rawD, (Number(r.cap) || 0) * 0.05); m._wbLast = l; add += d * kq * g; });
-    // 每秒最多算目標的 10%
+      add += Math.min(w, ref * 0.05) * g;
+    });
     var sk = Math.floor(TN() / 1000); if (r.secK !== sk) { r.secK = sk; r.secN = 0; }
-    add = Math.max(0, Math.min(add, (Number(r.cap) || 0) * 0.10 - (r.secN || 0))); r.secN = (r.secN || 0) + add;
+    add = Math.max(0, Math.min(add, ref * 0.10 - (r.secN || 0))); r.secN = (r.secN || 0) + add;
     return add;
   };
   var wbBonus = function (p) { var v = 0; try { if (W.__afkBraceDim && W.__afkBraceDim.worldBoss) v += W.__afkBraceDim.worldBoss(p); } catch (e) {} try { if (W.__afkSoulStage && W.__afkSoulStage.worldBoss) v += W.__afkSoulStage.worldBoss(p); } catch (e) {} return v; };

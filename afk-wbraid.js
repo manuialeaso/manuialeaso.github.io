@@ -193,16 +193,30 @@
     W.castleGuardTick = function () { if (active()) return; return oGuard.apply(this, arguments); };
     try { (0, eval)('castleGuardTick = window.castleGuardTick'); } catch (e) {}
   }
+  // 直接累計每一下打在王身上的量（王會自己回血，不能用前後血量差來算）
+  var watchR = function (m) {
+    if (m._wrD != null) return; m._wrD = 0; m._wrND = 0; var v = Number(m.curHp);
+    try {
+      Object.defineProperty(m, 'curHp', { enumerable: true, configurable: true, get: function () { return v; },
+        set: function (x) { x = Number(x); var d = v - x; v = x; if (!(d > 0) || !isFinite(d) || !run() || ffBusy()) return; if (d > (Number(m.hp) || 0) * 0.01) m._wrND += d; else m._wrD += d; } });
+    } catch (e) {}
+  };
   var mech = function (r, p) {
     var now = TN(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
-    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), rawD = Math.max(0, l - (r.last[i] || 0));
-      if (rawD > (Number(m.hp) || 0) * 0.01) {   // 照血量比例扣血的效果：一場只算一次
-        if (!r.nuke || r.nuke === now) r.nuke = now;
-        else { m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + rawD); if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); } return; }
+    bs.forEach(function (m) {
+      watchR(m);
+      var i = m._wrI || 0, d = m._wrD || 0, nd = m._wrND || 0; m._wrD = 0; m._wrND = 0;
+      if (nd > 0) {   // 照血量比例扣血的效果（或被直接打倒）：一場只算一次
+        if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
+        else {
+          if (!m._dead && m.curHp > 0) m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd);
+          if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
+        }
       }
-      var d = Math.min(rawD, cfg.cap * 0.05); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
+      add[i] += Math.min(d, cfg.cap * 0.05);
+    });
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
@@ -232,6 +246,7 @@
             r.ticks = (r.ticks || 0) + 1;
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wr) mapState.mobs[qi] = null; }
             if (!bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.last = [0, 0]; placeBosses(); }
+            bosses().forEach(watchR);
             if (TN() - (r.mechAt || 0) >= 500) { r.mechAt = TN(); mech(r, p); }
             if (!r.done) { if (p.dead) finish('dead'); else if (TN() >= r.until || Date.now() >= r.until + cfg0(r).ms) finish('time'); }
           }
