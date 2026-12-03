@@ -26,7 +26,7 @@
   // 每隻王各自的目標（次元難度；12-03 下午照 PLM 實測約 80% 定）。夢域鏡＝次元的 30%、瘋狂席琳＝10%（一般挑戰），單人不分難度。
   //   星期日：計時戰——前六隻各出場 35 秒，最後 90 秒是殷海薩的殘影，七隻削下的量合計（原本要一隻一隻打倒，實測 PLM 過不了）。
   var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10, GAUNT_TICKS = 350;
-  var CAP = { 0: { solo: 400e8, team: 3700e8 }, 1: { solo: 30e8, team: 4800e8 }, 2: { solo: 8.5e8, team: 6200e8 }, 3: { solo: 20e8, team: 1400e8 }, 4: { solo: 8e8, team: 5900e8 }, 5: { solo: 72e8, team: 2400e8 }, 6: { solo: 120e8, team: 11000e8 } };
+  var CAP = { 0: { solo: 400e8, team: 3600e8 }, 1: { solo: 34e8, team: 4600e8 }, 2: { solo: 6e8, team: 4400e8 }, 3: { solo: 12e8, team: 1400e8 }, 4: { solo: 95e8, team: 5800e8 }, 5: { solo: 60e8, team: 2300e8 }, 6: { solo: 230e8, team: 10500e8 } };
   var capOf = function (wd, mode, tier) { var c = (window.__giranTester && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
