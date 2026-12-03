@@ -39,8 +39,8 @@
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
   var openDay = function () { if (W.__giranTester && W.__wbRaidAnyDay) return true; var d = tw().getUTCDay(); return d === 3 || d === 6; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
-  L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '接力遠征的戰功。可以向遠征隊長 蕾娜換取獎勵。' });
-  L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以向遠征隊長 蕾娜指定換一件小怪掉的遺物。' });
+  L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '接力遠征的戰功。可以在多人會所換取獎勵。' });
+  L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以在多人會所指定換一件小怪掉的遺物。' });
   L.addItem(SHARD, { n: '之魂碎片', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '雙王之間散落的魂之碎片，之魂進階的材料。' });
 
   // ── 戰場與王 ──

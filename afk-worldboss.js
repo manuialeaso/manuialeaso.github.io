@@ -65,9 +65,9 @@
   };
 
   // ── 道具 ──
-  L.addItem(BADGE.mad, { n: '瘋狂席琳徽章', type: 'misc', c: 'text-rose-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在瘋狂席琳的世界擊退世界王的證明。可以向時空觀測者 諾恩換取獎勵。' });
-  L.addItem(BADGE.dream, { n: '夢域鏡徽章', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在夢域鏡擊退世界王的證明。可以向時空觀測者 諾恩換取獎勵。' });
-  L.addItem(BADGE.rift, { n: '次元裂縫徽章', type: 'misc', c: 'text-violet-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在次元裂縫擊退世界王的證明。可以向時空觀測者 諾恩換取獎勵。' });
+  L.addItem(BADGE.mad, { n: '瘋狂席琳徽章', type: 'misc', c: 'text-rose-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在瘋狂席琳的世界擊退世界王的證明。可以在多人會所換取獎勵。' });
+  L.addItem(BADGE.dream, { n: '夢域鏡徽章', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在夢域鏡擊退世界王的證明。可以在多人會所換取獎勵。' });
+  L.addItem(BADGE.rift, { n: '次元裂縫徽章', type: 'misc', c: 'text-violet-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '在次元裂縫擊退世界王的證明。可以在多人會所換取獎勵。' });
   L.addItem(POTION, { n: '巔峰點數藥水', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '凝著世界王殘響的藥水，能讓巔峰等級提升 1 級。' });
 
   var SOUL = 'afk_wb_soul';
@@ -89,7 +89,7 @@
     afk_wb_box_dream: { n: '夢域鏡材料箱', tier: 'dream', c: 'text-sky-300', pool: [['夢艷結晶', 10, 30], ['回夢水晶', 10, 25], ['哀石結晶', 20, 25], ['席琳結晶', 15, 15], ['afk_yin_stone', 1, 5]] },
     afk_wb_box_rift: { n: '次元材料箱', tier: 'rift', c: 'text-violet-300', pool: [['afk_dim_crystal', 10, 30], ['afk_rift_shard', 10, 30], ['afk_rd_sand', 5, 15], ['afk_rd_water', 5, 15], ['afk_rd_thread', 1, 7], ['afk_dim_xcrystal', 1, 3]] }
   };
-  Object.keys(BOX).forEach(function (id) { L.addItem(id, { n: BOX[id].n, type: 'misc', c: BOX[id].c, img: 'assets/icons/items/品質鑽石.png', d: '向時空觀測者 諾恩換來的箱子，打開後隨機得到一樣材料。' }); DB.items[id].noUse = false; DB.items[id].eff = 'afk_wb_box'; });
+  Object.keys(BOX).forEach(function (id) { L.addItem(id, { n: BOX[id].n, type: 'misc', c: BOX[id].c, img: 'assets/icons/items/品質鑽石.png', d: '在多人會所換來的箱子，打開後隨機得到一樣材料。' }); DB.items[id].noUse = false; DB.items[id].eff = 'afk_wb_box'; });
   var openBox = function (id) {
     var bx = BOX[id]; if (!bx) return '這不是材料箱';
     var pool = bx.pool.map(function (e) { return [DB.items[e[0]] ? e[0] : byName(e[0]), e[1], e[2]]; }).filter(function (e) { return e[0]; });
