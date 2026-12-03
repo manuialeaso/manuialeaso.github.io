@@ -270,7 +270,7 @@
   var openLobby = function () {
     var old = document.getElementById('afk-lobby-win'); if (old) old.remove();
     var w = document.createElement('div'); w.id = 'afk-lobby-win';
-    w.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px';
+    w.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px';
     w.innerHTML = '<div style="width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;background:#1c1b22;border:1px solid #8a6d3b;border-radius:8px;color:#e5e7eb">'
       + '<div style="display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #4b4334"><b style="flex:1;font-size:18px;color:#fde68a">多人會所</b><button type="button" class="btn" data-x style="padding:4px 12px">關閉</button></div>'
       + '<div data-host style="padding:12px 14px;overflow:auto"></div></div>';
