@@ -18,7 +18,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '多人會所：每週三、週六的接力副本。' });
+  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '多人會所的接力副本（三個副本各開兩天）。' });
   var on = function () { return !T || T.enabled('wbraid'); };
   var MAP = 'afk_wbraid', MAP_N = '遠征的戰場', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '遠征隊長 蕾娜';
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
@@ -37,7 +37,8 @@
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   var TN = function () { try { var s0 = P() && P().afkWbRaid, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
-  var openDay = function () { if (W.__giranTester && W.__wbRaidAnyDay) return true; var d = tw().getUTCDay(); return d === 3 || d === 6; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
+  var DAYS = { giant: [3, 6], twin: [1, 4], sky: [2, 5] }, DAY_N = { giant: '週三、週六', twin: '週一、週四', sky: '週二、週五' };   // 12-03 Ping：三個副本各開兩天；週日的王之後再做
+  var openDay = function (id) { if (W.__giranTester && W.__wbRaidAnyDay) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
   L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '接力遠征的戰功。可以在多人會所換取獎勵。' });
   L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以在多人會所指定換一件小怪掉的遺物。' });
@@ -143,7 +144,7 @@
     if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
     try { if (typeof currentRoleMercenaryEmployer === 'function' && currentRoleMercenaryEmployer()) return '受僱當傭兵的時候不能出發，先解散傭兵契約'; } catch (e) {}
     if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
-    if (!openDay()) return '只在每週三、週六開放';
+    if (!openDay(id)) return '只在每' + (DAY_N[id] || '') + '開放';
     if (!cfg.ok(p)) return '需要' + cfg.need;
     if (mates().length < 2) return '至少要有 2 名夥伴才能組成一隊';
     if ((Number(s.runs[id]) || 0) >= WK_RUNS) return '這週已經打過 ' + WK_RUNS + ' 場了';
@@ -368,7 +369,7 @@
     if (!on() || !W.__giranTester || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「遠征隊還在整編。等名冊排好，我會來找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人副本準備中，敬請期待。</p></div>'; return; }
     var tm = teams();
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊撐不住就換下一隊。王不會等我們，我們也不必一次把命都押上。」</p>'
-      + '<p style="margin-top:8px">每週三、週六開放' + (openDay() ? '（<b style="color:#86efac">今天有開</b>）' : '（今天沒有開）') + '　這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
+      + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
       + '<p style="color:#94a3b8;font-size:12.5px">隊伍：你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。目前可以組 ' + tm.length + ' 隊' + (tm.length ? '：' + tm.map(function (t, i) { return '第 ' + (i + 1) + ' 隊 ' + t.map(function (a) { return esc(a.name || a._allyName || '夥伴'); }).join('、'); }).join('；') : '') + '。守衛不能上場，寵物和召喚物可以。</p>';
     Object.keys(RAIDS).forEach(function (id) {
       var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '每一隊最多 3 分鐘，時間到自動換隊。';
