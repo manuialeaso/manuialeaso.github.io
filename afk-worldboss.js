@@ -26,7 +26,7 @@
   // 每隻王各自的目標（次元難度；12-03 下午照 PLM 實測約 80% 定）。夢域鏡＝次元的 30%、瘋狂席琳＝10%（一般挑戰），單人不分難度。
   //   星期日：計時戰——前六隻各出場 35 秒，最後 90 秒是殷海薩的殘影，七隻削下的量合計（原本要一隻一隻打倒，實測 PLM 過不了）。
   var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10, GAUNT_TICKS = 350;
-  var CAP = { 0: { solo: 42000e8, team: 310000e8 }, 1: { solo: 41000e8, team: 490000e8 }, 2: { solo: 26000e8, team: 390000e8 }, 3: { solo: 12000e8, team: 135000e8 }, 4: { solo: 50000e8, team: 500000e8 }, 5: { solo: 14000e8, team: 225000e8 }, 6: { solo: 120000e8, team: 900000e8 } };   // 12-03 22:13 Ping：星期四單人 5 兆、傭兵 50 兆（22:42 改），其他天照原本比例放大
+  var CAP = {0: { solo: 50000e8, team: 500000e8 }, 1: { solo: 50000e8, team: 500000e8 }, 2: { solo: 50000e8, team: 500000e8 }, 3: { solo: 50000e8, team: 500000e8 }, 4: { solo: 50000e8, team: 500000e8 }, 5: { solo: 50000e8, team: 500000e8 }, 6: { solo: 50000e8, team: 500000e8 } };   // 12-04 00:57 Ping：每天都一樣——單人 5 兆、傭兵模式 50 兆
   var capOf = function (wd, mode, tier) { var c = (window.__giranTester && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
