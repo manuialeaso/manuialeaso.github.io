@@ -18,7 +18,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '奇岩村的遠征隊長 蕾娜：每週三、週六的接力副本。' });
+  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '多人會所：每週三、週六的接力副本。' });
   var on = function () { return !T || T.enabled('wbraid'); };
   var MAP = 'afk_wbraid', MAP_N = '遠征的戰場', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '遠征隊長 蕾娜';
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
@@ -406,7 +406,7 @@
       paint(div);
     };
   };
-  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人副本', type: 'quest', classicHide: true, d: '把冒險者編成隊伍、輪番送上戰場的遠征隊長。' });
+  // 12-03（Ping）：不放蕾娜這個 NPC，入口只留多人會所
   K.hookNpc(NPC_ID, NPC_N, '多人副本', function (div) { paint(div); });
   W.__afkWbRaid = { paint: function (d) { return paint(d); }, SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
   try { console.log('[AFK-wbraid] 已啟用：多人副本（奇岩 遠征隊長 蕾娜；目前只開給測試裝置）'); } catch (e) {}

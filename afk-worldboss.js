@@ -17,7 +17,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'worldboss', name: '世界王', group: '遊戲內容', desc: '奇岩村的時空觀測者 諾恩：每天一場世界王，另有單人挑戰。' });
+  if (T && T.register) T.register({ id: 'worldboss', name: '世界王', group: '遊戲內容', desc: '多人會所：每天一場世界王，另有單人挑戰。' });
   var on = function () { return !T || T.enabled('worldboss'); };
   var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
@@ -326,7 +326,16 @@
     W.tryInstakill.__wb = 1; Object.keys(oIK).forEach(function (k) { if (!(k in W.tryInstakill)) W.tryInstakill[k] = oIK[k]; });
     try { (0, eval)('tryInstakill = window.tryInstakill'); } catch (e) {}
   }
-  // 單人模式：傭兵、守衛不出手（不解散、不離隊，離開戰場就恢復）
+  // 單人模式：傭兵不上場（不解散、不離隊，離開戰場就恢復）——連站在場上都不要，隊伍畫面與戰場都不算他們
+  (function hookSoloParty(n) {
+    var G = W.GiranPartyView;
+    if (!G || typeof G.combatAllies !== 'function') { if ((n || 0) < 60) setTimeout(function () { hookSoloParty((n || 0) + 1); }, 500); return; }
+    if (G.combatAllies.__wbSolo) return;
+    var o = G.combatAllies;
+    var f = function () { var l = o.apply(this, arguments); return soloNow() && Array.isArray(l) ? [] : l; };
+    f.__wbSolo = 1; if (o.__wr) f.__wr = 1; try { G.combatAllies = f; } catch (e) {}
+  })(0);
+  // 單人模式：傭兵、守衛不出手
   ['alliesTick', 'castleGuardTick'].forEach(function (name) {
     var o = W[name]; if (typeof o !== 'function') return;
     var f = function () { if (soloNow()) return; return o.apply(this, arguments); };
@@ -731,7 +740,7 @@
       var t = e.target.closest && e.target.closest('[data-wb]'); if (!t || t.disabled) return; enter(t.getAttribute('data-wb'));
     };
   };
-  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
+  // 12-03（Ping）：不放諾恩這個 NPC，入口只留多人會所（薇拉、「多人」那一格、次元版的「多人會所」按鈕）
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
   // ── GPT 12-03 交付的圖示與立繪 ──
   (function () {
