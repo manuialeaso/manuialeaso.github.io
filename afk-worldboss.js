@@ -441,6 +441,7 @@
   var actorK = function (r, b, m, lead) {
     var a = null, pet = false;
     try { a = W.AFK_CARD_COMBAT && W.AFK_CARD_COMBAT.currentActor && W.AFK_CARD_COMBAT.currentActor(); } catch (e) {}
+    if (r.mode === 'solo' && a && a !== lead && a.eq && a.cls) return 0;   // 單人挑戰：場邊夥伴的技藝、光環打出來的不算
     if (!a || !a.eq || !a.eq.wpn) { pet = !!(a && a !== lead); a = lead; }
     var k = kindK(b, a) * eleK(r, a, m);
     if (pet) { try { if (W.__afkBraceDim && W.__afkBraceDim.petBoss) k *= 1 + W.__afkBraceDim.petBoss(lead); } catch (e) {} }
