@@ -161,6 +161,7 @@
   };
   var canTrigger = function (mapId) {
     var p = P(); if (!p || act || p.dead || (Number(p.lv) || 0) < LV_MIN || busy()) return null;
+    if (p.classicMode) return null;   // 12-02 Ping：經典模式沒有地區霸主
     if (p.sherineWorld && !p.sherineMad && !p.classicMode) return null;   // 11-19（Ping）：一般席琳模式沒有地區霸主、世界事件（瘋狂席琳、夢域鏡、次元照舊）
     if (!okMap(mapId)) return null;
     var r = regionOf(mapId); if (!r) return null;

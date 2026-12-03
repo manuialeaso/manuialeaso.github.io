@@ -1475,10 +1475,15 @@
   var batchOn = function () { return enabled() && (!T || T.enabled('relicauto')); };
   var classicNow = function () { var p = P(); return !!(p && p.classicMode); };
   // 鏈的上限：武器／防具 +10；飾品 +5 以下那條到 +5（+5 會抽第二詞綴），+5 以上依第二詞綴分鏈、到 +10
-  var chainTop = function (base, fx) { var d = DB.items[base]; if (!d) return 0; var mx = Math.min(BATCH_MAX, maxOf(base)); return d.type === 'acc' && !fx ? Math.min(mx, fxAt(base)) : mx; };
+  // 12-02 Ping：一鍵合成的飾品不看第二詞綴——同款同強化值的都能當材料（跟 11-23 手動合成的規則一致），做出來的照選中那件的詞綴。
+  //   anyFx 只在一鍵合成（面板預覽、確認、執行）期間為 true；自動合成不受影響，照舊依第二詞綴分鏈。
+  var anyFx = false;
+  var withAnyFx = function (fn) { var o = anyFx; anyFx = true; try { return fn(); } finally { anyFx = o; } };
+  var chainTop = function (base, fx) { var d = DB.items[base]; if (!d) return 0; var mx = Math.min(BATCH_MAX, maxOf(base)); return d.type === 'acc' && !fx && !anyFx ? Math.min(mx, fxAt(base)) : mx; };
   function canMake(base, fx, lv) {
     var d = DB.items[base]; if (!d || lv < 1 || lv > chainTop(base, fx)) return false;
     if (!costOf(lv, base).merge) return false;
+    if (anyFx && d.type === 'acc') return true;
     return fx ? (d.type === 'acc' && lv > fxAt(base)) : true;
   }
   // 背包裡這條鏈各強化值有幾件（不含上鎖、穿在身上、昇華過的）
@@ -1487,7 +1492,8 @@
     (p && p.inv || []).forEach(function (it) {
       if (!it || it.lock || !it.id) return;
       var pp = parseId(it.id);
-      if ((pp ? pp.base : it.id) !== base || (pp && (pp.asc != null || pp.evo != null || pp.fx3)) || ((pp && pp.fx) || null) !== (fx || null)) return;
+      var _any = anyFx && DB.items[base] && DB.items[base].type === 'acc';
+      if ((pp ? pp.base : it.id) !== base || (pp && (pp.asc != null || pp.evo != null || pp.fx3)) || (!_any && ((pp && pp.fx) || null) !== (fx || null))) return;
       var n = pp ? pp.n : 0; out[n] = (out[n] || 0) + Math.max(1, Math.floor(Number(it.cnt) || 1));
     });
     return out;
@@ -1565,6 +1571,8 @@
   // 做一步（做出 +lv）；回傳一般合成的結果
   function stepTo(base, fx, lv, acc) {
     var g = chainGroup(base, fx, lv - 1);
+    if (!g && anyFx && DB.items[base] && DB.items[base].type === 'acc')   // 選中那件的詞綴沒有這一階 → 用同款同階的任一組（件數多的先）
+      g = groups(true).filter(function (x) { return x.base === base && x.n === lv - 1 && x.asc == null && x.evo == null && !x.fx3; }).sort(function (a, b) { return b.cnt - a.cnt; })[0] || null;
     if (!g) return { ok: false, msg: '找不到 +' + (lv - 1) + '。' };
     var r = rawUpgrade(g.key);
     if (r && r.ok) {
@@ -1573,7 +1581,8 @@
     }
     return r || { ok: false, msg: '合成中斷。' };
   }
-  function batchRun(key, T) {
+  function batchRun(key, T) { return withAnyFx(function () { return batchRun0(key, T); }); }
+  function batchRun0(key, T) {
     if (!batchOn()) return disabled();
     var p = P(); if (!p) return { ok: false, msg: '請先進入遊戲。' };
     if (classicNow()) return { ok: false, msg: '經典模式不能一鍵合成。' };
@@ -1605,11 +1614,12 @@
     out.push('最多花費 ' + feeTxt(cs.max) + (cs.risky ? '；預期花費約 ' + feeTxt(cs.exp) : '') + '。');
     if (cs.risky) out.push('+6 以上有失敗機率（一路成功約 ' + Math.max(1, Math.round(cs.reach * 100)) + '%），失敗就停在那一步，失敗規則照常。');
     if (!g.fx && pl.L >= fxAt(g.base)) out.push('合到 +' + fxAt(g.base) + ' 時會隨機繼承一種同部位遺物的特效。');
+    if (DB.items[g.base].type === 'acc' && pl.L > fxAt(g.base)) out.push('飾品不看第二詞綴：同款同強化值的都會拿來當材料，做出來的保留' + (g.fx ? '選中這件' : '本體') + '的第二詞綴。想留下的請先上鎖。');
     return out.join('\n');
   }
   function askBatch(key, T) {
     var g = groups().filter(function (x) { return x.key === key; })[0]; if (!g) return render();
-    var pl = bestPlan(g.base, g.fx, g.n, T);
+    var pl = withAnyFx(function () { return bestPlan(g.base, g.fx, g.n, T); });
     if (!pl) { try { logSys('<span class="text-red-400">材料或費用不足，合不到 +' + (g.n + 1) + '。</span>'); } catch (e) {} return render(); }
     var go = function () { var r = batchRun(key, T); render(); if (!r.ok && !r.done) { try { logSys('<span class="text-red-400">' + esc(r.msg) + '</span>'); } catch (e) {} } };
     if (window.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '一鍵合成', message: batchMsg(g, pl), okText: '開始', cancelText: '取消', onOk: go });
@@ -1736,7 +1746,8 @@
       + '<select id="rp-auto-cap" aria-label="自動合成的上限">' + opts + '</select>'
       + '<div class="rp-sub">同款同階的遺物自動往上合，費用照扣、不夠就先不合；上鎖和穿在身上的不會動。</div></div>';
   }
-  function batchHtml(g) {
+  function batchHtml(g) { return withAnyFx(function () { return batchHtml0(g); }); }
+  function batchHtml0(g) {
     if (!batchOn() || classicNow() || !g || g.asc != null || g.evo != null || g.fx3) return '';
     var c = autoCfg(), h = '', top = chainTop(g.base, g.fx);
     if (g.stacks.length && g.n < top) {
@@ -1998,7 +2009,7 @@
 
   var rawUpgrade = upgrade;
   upgrade = withEq(upgrade); ascend = withEq(ascend); evolve = withEq(evolve); rollFx3 = withEq(rollFx3);
-  var featureApi = { autoAttr: autoAttr, rollFx3: rollFx3, fx3Lock: fx3Lock, hamaAttr: hamaAttr, ascend: ascend, ascCost: ascCost, craftStardust: craftStardust, open: open, upgrade: upgrade, groups: groups, ensure: ensure, exchange: exchange, embed: embed, evolve: evolve, equippedEvo: equippedEvo, EVO: EVO, buildDef: buildDef, costOf: costOf, donorsFor: donorsFor, makeId: makeId, parseId: parseId, remember: remember, fxAt: fxAt, kindOk: KIND_OK, planBatch: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0]; return g ? bestPlan(g.base, g.fx, g.n, T) : null; }, batch: batchRun, askBatch: askBatch, batchMsg: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0], pl = g && bestPlan(g.base, g.fx, g.n, T); return pl ? batchMsg(g, pl) : ''; }, autoSet: setAuto, autoExclude: setExclude, autoNow: function () { autoDirty = true; if (autoT) { clearTimeout(autoT); autoT = 0; } return autoRun(); }, autoFlush: autoFlush, autoPending: function () { return !!autoT; }, select: function (key) { ui.sel = key; render(); }, ui: ui };
+  var featureApi = { autoAttr: autoAttr, rollFx3: rollFx3, fx3Lock: fx3Lock, hamaAttr: hamaAttr, ascend: ascend, ascCost: ascCost, craftStardust: craftStardust, open: open, upgrade: upgrade, groups: groups, ensure: ensure, exchange: exchange, embed: embed, evolve: evolve, equippedEvo: equippedEvo, EVO: EVO, buildDef: buildDef, costOf: costOf, donorsFor: donorsFor, makeId: makeId, parseId: parseId, remember: remember, fxAt: fxAt, kindOk: KIND_OK, planBatch: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0]; return g ? withAnyFx(function () { return bestPlan(g.base, g.fx, g.n, T); }) : null; }, batch: batchRun, askBatch: askBatch, batchMsg: function (key, T) { var g = groups().filter(function (x) { return x.key === key; })[0], pl = g && withAnyFx(function () { return bestPlan(g.base, g.fx, g.n, T); }); return pl ? batchMsg(g, pl) : ''; }, autoSet: setAuto, autoExclude: setExclude, autoNow: function () { autoDirty = true; if (autoT) { clearTimeout(autoT); autoT = 0; } return autoRun(); }, autoFlush: autoFlush, autoPending: function () { return !!autoT; }, select: function (key) { ui.sel = key; render(); }, ui: ui };
   Object.defineProperty(window, '__afkRelicPlus', { configurable: true, get: function () { return enabled() ? featureApi : null; } });
   // ── 遺物・司祭苦行套裝（玩家 2026-10-24）：名稱標上遺物；墮落的司祭一～五階每殺一隻判定一次 0.0001%，中了從五件裡隨機給一件 ──
   (function () {

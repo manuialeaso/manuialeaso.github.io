@@ -74,7 +74,7 @@
     [
         'readability', 'autoreload', 'droplog', 'dropcount', 'worldchat', 'buyerprice', 'marketnocard', 'relicplus', 'relicauto', 'relicfx', 'ttmi-items',
         'dreamhell', 'dreamstar', 'corrupt', 'cardplus', 'card-ascension', 'card-aura', 'rebirth', 'arts', 'uifix', 'castlewar', 'sets', 'polys',
-        'maps', 'hitstun', 'ringany', 'resist', 'stunfix', 'mapsync', 'perf', 'perf-log', 'perf-mem', 'perf-dom', 'perf-tabs', 'perf-vfx',
+        'maps', 'hitstun', 'ringany', 'resist', 'stunfix', 'mapsync', 'perf', 'perf-log', 'perf-logmerge', 'perf-mem', 'perf-dom', 'perf-tabs', 'perf-vfx',
         'perf-pot', 'perf-dex', 'perf-render', 'art-v3', 'fpscap', 'updatenotice', 'autoupdate', 'offlinenodeath', 'uiscale', 'mobile-scale', 'illufix',
         'lowend', 'hades', 'knightshock', 'batchenh', 'junkquest', 'itemguard', 'dollaffix', 'saintcloth', 'debuffresist', 'bossfoul', 'affixplus',
         'traitor', 'hiddenbonus', 'dropcap', 'giltas', 'rebirth-quest', 'matprice', 'screen', 'petinherit', 'poly-codex', 'craftinfo', 'hotbar',
@@ -320,6 +320,7 @@
         { id: 'mapsync', name: '地圖選單自我校正', desc: '回城／出發後地區與地圖下拉若與所在地不符，自動校正（不改回城規則）', group: '遊戲介面' },
         { id: 'perf', name: '卡頓修正', desc: '合併日誌與位置量測，減少重複畫面更新並限制動畫快取；可分別調整下方選項。', group: '系統與其他' },
         { id: 'perf-log', name: '日誌批次寫入', desc: '戰鬥／系統／世界日誌每一幀合併寫入一次', group: '系統與其他', parent: 'perf' },
+        { id: 'perf-logmerge', name: '傭兵戰鬥紀錄合併', desc: '傭兵與召喚物的出手、治療每 2 秒合併成一行（每人一行，列出次數與總傷害）；關掉就恢復逐筆顯示', group: '系統與其他', parent: 'perf' },
         { id: 'perf-mem', name: '動畫快取記憶體上限', desc: '不在畫面上的動畫圖片最多保留約 200MB，長時間掛機記憶體不再一直長（舊怪再出現時會重新載入）', group: '系統與其他', parent: 'perf' },
         { id: 'perf-dom', name: '內容相同就不重寫', desc: '能力分頁、狀態列等數值沒變時不重建畫面', group: '系統與其他', parent: 'perf' },
         { id: 'perf-tabs', name: '背包分頁按需重建', desc: '撿物時只重建正在看的分頁；其他分頁切過去時才更新（大背包差最多）', group: '系統與其他', parent: 'perf' },
@@ -575,4 +576,23 @@
     syncEntryVisibility();
     setInterval(function () { if (!document.hidden) syncEntryVisibility(); }, 1000);   // 背景分頁看不到畫面，量測/校正純浪費
     try { console.log('[AFK-toggles] ready'); } catch (e) {}
+})();
+
+/* 12-03（Ping）：本機測試版的分頁標題和畫面角落標上「測試用」，跟正式站分得出來。只看網址（localhost／127.0.0.1），正式站不受影響。 */
+(function () {
+  try {
+    if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    // 本機測試版一律當成測試裝置（世界王、多人會所這些只開給測試裝置的功能，不用再輸入測試口令）
+    try { Object.defineProperty(window, '__giranTester', { configurable: true, get: function () { return true; }, set: function () {} }); } catch (e0) {}
+    var TAG = '【測試用】';
+    var fix = function () { if (document.title.indexOf(TAG) !== 0) document.title = TAG + document.title; };
+    fix(); setInterval(fix, 2000);
+    var badge = function () {
+      if (!document.body || document.getElementById('afk-test-badge')) return;
+      var b = document.createElement('div'); b.id = 'afk-test-badge'; b.textContent = '測試用';
+      b.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;background:#b91c1c;color:#fff;font:700 12px/1 sans-serif;padding:4px 8px;border-bottom-right-radius:6px;pointer-events:none;opacity:.9';
+      document.body.appendChild(b);
+    };
+    if (document.body) badge(); else document.addEventListener('DOMContentLoaded', badge);
+  } catch (e) {}
 })();

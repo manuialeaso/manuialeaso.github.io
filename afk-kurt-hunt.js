@@ -173,6 +173,7 @@
   };
   var canTrigger = function () {
     var p = P(); if (!p || hunt || p.dead) return false;
+    if (p.classicMode) return false;   // 12-02 Ping：經典模式沒有世界事件
     if (p.sherineWorld && !p.sherineMad && !p.classicMode) return false;   // 11-19（Ping）：一般席琳模式沒有地區霸主、世界事件（瘋狂席琳、夢域鏡、次元照舊）
     if ((Number(p.lv) || 0) < LV_MIN) return false;
     if (!royals(false).length) return false;

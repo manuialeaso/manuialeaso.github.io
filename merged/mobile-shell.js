@@ -230,6 +230,7 @@
     $('lm-classic').hidden=!shown($('classic-badge'));
     const events=$('afk-ev-badges'),eventText=events?[...events.children].filter(shown).map(el=>el.textContent.trim()).filter(Boolean).join(' · '):'';
     if($('lm-event-text').textContent!==(eventText||'目前沒有事件'))$('lm-event-text').textContent=eventText||'目前沒有事件';
+    {const bar=document.querySelector('.lm-world-events'),hide=!!(typeof player!=='undefined'&&player&&player.classicMode);if(bar&&bar.hidden!==hide){bar.hidden=hide;bar.style.display=hide?'none':'';}}   // 12-02 Ping：經典模式沒有世界事件
     $('lm-event-text').classList.toggle('is-active',!!eventText);
     for(const kind of ['hp','mp','exp']){
       const value=parseFloat($('bar-'+kind)?.style.width);

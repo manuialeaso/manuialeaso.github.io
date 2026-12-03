@@ -129,11 +129,47 @@
     var worldLocked = function () { return typeof _worldLogLocked !== 'undefined' && _worldLogLocked; };
     var worldMax = function () { return worldLocked() ? WORLD_LOG_MAX_LOCKED : WORLD_LOG_MAX; };
 
+    // 12-02 Ping：傭兵／召喚物的例行紀錄（出手、治療、未命中）每 2 秒合併成「每人一行」。
+    //   8 人隊伍原本每秒約 50 行傭兵紀錄 → 約 5 行；認不出來的句子（破甲、嘲諷…）照原樣逐筆顯示。可在外掛面板關掉（perf-logmerge）。
+    var MERGE = on('perf-logmerge'), MERGE_MS = 2000, mAcc = {}, mOrder = [], mTimer = 0;
+    var mNum = function (s) { return Number(String(s).replace(/,/g, '')) || 0; };
+    var mergeFlush = function () {
+      mTimer = 0; var acc = mAcc, order = mOrder; mAcc = {}; mOrder = [];
+      if (state.ff) return;
+      for (var i = 0; i < order.length; i++) {
+        var a = acc[order[i]], parts = [];
+        if (a.hit) parts.push('出手 ' + a.hit + ' 次' + (a.crit ? '（爆擊 ' + a.crit + '）' : '') + '，共造成 <span class="font-bold">' + a.dmg.toLocaleString() + '</span> 點傷害');
+        if (a.kill) parts.push('秒殺 ' + a.kill + ' 隻');
+        if (a.miss) parts.push('未命中 ' + a.miss + ' 次');
+        if (a.heal) parts.push('恢復 ' + a.heal.toLocaleString() + ' 點 HP');
+        if (!parts.length) continue;
+        enqueue('combat-log', '<div class="log-entry text-blue-300 log-cat-attack" data-src="' + a.src + '" data-merged="1">【' + a.name + '】' + parts.join('；') + '。</div>', combatLocked, combatMax);
+      }
+    };
+    var mergeTake = function (msg, src) {
+      var t = msg.replace(/<[^>]+>/g, '').trim(), m, name = '';
+      var dmg = 0, heal = 0, miss = 0, kill = 0, hit = 0;
+      if ((m = /造成 ([\d,]+) 點(?:物理|魔法)?傷害/.exec(t))) { dmg = mNum(m[1]); hit = 1; }
+      else if ((m = /恢復 ([\d,]+) 點 HP/.exec(t))) heal = mNum(m[1]);
+      else if (/的攻擊未命中|成功迴避 .+ 的攻擊/.test(t)) miss = 1;
+      else if (/使 .+ 立即死亡/.test(t)) kill = 1;
+      else if ((m = /\s([\d,]+)(?:\([^)]{1,3}\))?。?$/.exec(t)) && mNum(m[1]) > 0 && !/秒|%|層|還剩/.test(t)) { dmg = mNum(m[1]); hit = 1; }
+      else return false;
+      if ((m = /^【(協力·[^·】]+)/.exec(t)) || (m = /^(協力·\S+) /.exec(t)) || (m = /成功迴避 (協力·\S+?) 的攻擊/.exec(t)) || (m = /^【([^】]+)】/.exec(t)) || (m = /^(\S+) (?:攻擊|的攻擊未命中|舉起|施放|飲用)/.exec(t)) || (m = /成功迴避 (\S+?) 的攻擊/.exec(t))) name = m[1];
+      if (!name || name.length > 24) name = src === 'summon' ? '召喚物' : '傭兵';
+      var k = src + '|' + name, a = mAcc[k];
+      if (!a) { a = mAcc[k] = { src: src, name: name, hit: 0, dmg: 0, crit: 0, miss: 0, kill: 0, heal: 0 }; mOrder.push(k); }
+      a.hit += hit; a.dmg += dmg; a.heal += heal; a.miss += miss; a.kill += kill;
+      if (hit && /\(爆\)|爆擊!|會心一擊|重擊!/.test(t)) a.crit++;
+      if (!mTimer) mTimer = setTimeout(mergeFlush, MERGE_MS);
+      return true;
+    };
     var perfLogCombat = function (msg, type, src) {
       if (type === undefined) type = 'player';
       if (state.ff) return;   // 補跑期間不洗版（同核心）
       var c = COLOR[type] || ['text-white', ''];
       var _src = src || (typeof _combatSrc !== 'undefined' && _combatSrc) || (type === 'enemy' ? 'enemy' : 'player');
+      if (MERGE && (_src === 'mercenary' || _src === 'summon') && type !== 'enemy' && mergeTake(String(msg), _src)) return;
       enqueue('combat-log', '<div class="log-entry ' + c[0] + ' ' + c[1] + '" data-src="' + _src + '">' + msg + '</div>', combatLocked, combatMax);
     };
     var perfLogSys = function (msg, rare) {
@@ -585,7 +621,7 @@
         try {   // 戰場圖層自己的位置也沿用同一份（只在挑目標這一小段蓋掉，挑完就還原）
           host = (typeof _petLayerHost === 'function') ? _petLayerHost() : null;
           if (host) {
-            if (pickRect.hEl !== host) { var h0 = host.getBoundingClientRect(); pickRect.hEl = host; pickRect.hr = { left: h0.left, top: h0.top, width: h0.width, height: h0.height }; }
+            if (pickRect.hEl !== host) { var h0 = (window.__afkRect ? window.__afkRect(host) : host.getBoundingClientRect()); pickRect.hEl = host; pickRect.hr = { left: h0.left, top: h0.top, width: h0.width, height: h0.height }; }
             host.getBoundingClientRect = function () { return pickRect.hr; };
           }
         } catch (e) { host = null; }
@@ -602,7 +638,7 @@
       var bv = document.getElementById('battle-view'); if (!bv) return null;
       var now = performance.now();
       if (bvMem.el !== bv) { bvMem.el = bv; bvMem.r = null; if (bvRo) { try { bvRo.disconnect(); bvRo.observe(bv); } catch (e) {} } }
-      if (!bvMem.r || now - bvMem.at > 1000) { var r0 = bv.getBoundingClientRect(); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
+      if (!bvMem.r || now - bvMem.at > 1000) { var r0 = (window.__afkRect ? window.__afkRect(bv) : bv.getBoundingClientRect()); bvMem.r = r0.width > 0 ? rcopy(r0) : null; bvMem.at = now; if (!bvMem.r) return rcopy(r0); }
       return rcopy(bvMem.r);
     };
     var hostSize = new WeakMap();
