@@ -24,9 +24,9 @@
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 2e12, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 5e12, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 1e13, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 1e11, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 2.5e11, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 5e11, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -196,7 +196,12 @@
     var now = Date.now(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
-    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.min(Math.max(0, l - (r.last[i] || 0)), cfg.cap * 0.05); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
+    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), rawD = Math.max(0, l - (r.last[i] || 0));
+      if (rawD > (Number(m.hp) || 0) * 0.01) {   // 照血量比例扣血的效果：一場只算一次
+        if (!r.nuke || r.nuke === now) r.nuke = now;
+        else { m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + rawD); if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); } return; }
+      }
+      var d = Math.min(rawD, cfg.cap * 0.05); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }

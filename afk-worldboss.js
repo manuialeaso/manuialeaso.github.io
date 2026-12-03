@@ -21,7 +21,7 @@
   var on = function () { return !T || T.enabled('worldboss'); };
   var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;
-  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 1e13, dream: 3e12, mad: 1e12 }, SOLO_HP = 1e11;   // 12-03 12:00 Ping：10 兆、單人 1,000 億（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
+  var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 5e11, dream: 1.5e11, mad: 5e10 }, SOLO_HP = 4e10;   // 12-03 13:49 Ping：照 PLM 實測約 80% 定——5,000 億、單人 400 億（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
   var LIFE_HP = 1e9, SEC = 10;
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
@@ -438,7 +438,12 @@
     var add = 0;   // 單一瞬間每隻王最多算目標的 5%、每秒最多算 10%：照王的血量比例扣血的效果，不能一下就把目標灌滿
     var b = curBoss(r), kk = kindK(b, p), g = r.guard && r.guard.until > Date.now() ? r.guard.mult : 1;
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
-    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var d = Math.min(Math.max(0, l - m._wbLast), (Number(r.cap) || 0) * 0.05); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
+    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var rawD = Math.max(0, l - m._wbLast);
+      if (rawD > (Number(m.hp) || 0) * 0.01) {   // 照血量比例扣血的效果（例如背神者）：一場只算一次
+        if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) r.nukeAt = r.ticks || 0;
+        else { m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + rawD); if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); } return; }
+      }
+      var d = Math.min(rawD, (Number(r.cap) || 0) * 0.05); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
     // 每秒最多算目標的 10%
     var sk = Math.floor(Date.now() / 1000); if (r.secK !== sk) { r.secK = sk; r.secN = 0; }
     add = Math.max(0, Math.min(add, (Number(r.cap) || 0) * 0.10 - (r.secN || 0))); r.secN = (r.secN || 0) + add;
