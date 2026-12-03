@@ -121,7 +121,7 @@
     if (!host) return; var old = host.querySelector('#afk-bracedim'); if (old) old.remove();
     var p = P(); if (!p || p.classicMode) return;
     var box = document.createElement('div'); box.id = 'afk-bracedim'; box.style.cssText = 'border:1px solid #155e75;border-radius:8px;padding:8px 10px;margin-top:10px;color:#e2e8f0;font-size:13.5px;line-height:1.55';
-    if (!W.__giranTester) { box.innerHTML = '<b style="color:#67e8f9">手環・次元階</b><div style="color:#94a3b8;font-size:12.5px">「縫線還不夠牢。再等等。」——次元階準備中。</div>'; host.appendChild(box); return; }
+    if (!W.__giranTester) return;   // 12-04：還沒開放的東西，一般玩家不顯示任何預告
     var sc = scaleId(), l = list(), ww = weaveWhy();
     box.innerHTML = '<b style="color:#67e8f9">手環・次元階</b>　侵蝕龍鱗 ' + have(sc).toLocaleString() + '　天空的縫線 ' + have(THREAD).toLocaleString() + '　胤魂石 ' + have(YIN).toLocaleString()
       + '<div style="color:#94a3b8;font-size:12.5px">3 階的手環可以再升三個次元階，數值是 3 階的 1.2／1.4／1.6 倍；次元參另有次元效果。每階要侵蝕龍鱗 20／40／80、天空的縫線 5／10／20、胤魂石 5／10／15。</div>'
