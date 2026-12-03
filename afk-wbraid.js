@@ -178,6 +178,29 @@
   // 12-04 Ping：三隊合計。自己這一隊打完只「送出傷害」，0:00（台灣時間）截止後才結算。
   //   伺服器配對還沒接上之前：另外兩隊一律當成 NPC 隊（各算自己傷害的 60%）。
   var TOTAL_CAP = 5e13, SUBMIT_MAX = 2e14, NPC_K = 0.6;
+  // 配對伺服器（獨立的 lineage-wbraid）。連不上時不影響遊戲：過 3 天還查不到就用補位隊結算。
+  var API = 'https://lineage-wbraid.manuialeaso.workers.dev';
+  var uidOf = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
+  var submit = function (e) {
+    if (FREE || e.sent || e.day !== dayKey() || !uidOf()) return;
+    e.sent = 2;
+    fetch(API + '/raid/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), name: (P() || {}).name || '', boss: e.id, dmg: e.dmg }) })
+      .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });
+  };
+  var asking = false;
+  var resolve = function () {
+    var s = store(); if (FREE || asking || !s || !Array.isArray(s.pend)) return;
+    var today = dayKey();
+    s.pend.forEach(function (e) { if (e.day === today && !e.sent) submit(e); });
+    var e = s.pend.filter(function (x) { return x.day !== '測試' && x.day < today && !x.ready; })[0]; if (!e) return;
+    if (!e.sent || Date.now() - e.at > 3 * 86400000 || !uidOf()) { e.ready = 1; return; }   // 沒送到伺服器、或等太久 → 補位隊
+    asking = true;
+    fetch(API + '/raid/result?uid=' + uidOf() + '&day=' + e.day).then(function (r) { return r.json(); }).then(function (j) {
+      asking = false;
+      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX, Number(t.d) || 0)) }; }); e.ready = 1; }
+      else if (j && j.none) e.ready = 1;
+    }).catch(function () { asking = false; });
+  };
   var dayKey = function (t) { return new Date((t || Date.now()) + 8 * 3600000).toISOString().slice(0, 10); };
   var finish = function (reason) {
     var r = run(); if (!r) return;
@@ -185,7 +208,8 @@
     var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX, Math.floor(r.score)));
     r.pct = 0; r.reward = '';
     s.pend = Array.isArray(s.pend) ? s.pend : [];
-    s.pend.push({ id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now() });
+    var ent = { id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now() };
+    s.pend.push(ent); submit(ent);
     sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + '，你的隊伍打出 ' + big(dmg) + '，已送出。' + (FREE ? '（測試版：馬上結算）' : '0:00 截止後到多人會所看結果、領獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
@@ -197,7 +221,7 @@
     var p = P(), s = store(); if (!p || !s || !Array.isArray(s.pend) || !s.pend.length || run()) return 0;
     var today = dayKey(), keep = [], done = 0;
     s.pend.forEach(function (e) {
-      if (e.day !== '測試' && e.day >= today) { keep.push(e); return; }
+      if (e.day !== '測試' && (e.day >= today || !e.ready)) { keep.push(e); return; }
       var cfg = RAIDS[e.id]; if (!cfg) return;
       var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }];
       var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pct = total / TOTAL_CAP * 100, out = [];
@@ -214,7 +238,7 @@
     if (done) { try { saveGame(); } catch (e) {} }
     return done;
   };
-  setInterval(function () { try { if (!ffBusy()) settle(); } catch (e) {} }, 30000);
+  setInterval(function () { try { if (!ffBusy()) { resolve(); settle(); } } catch (e) {} }, 30000);
 
   // ── 戰鬥中 ──
   if (typeof W.spawnMob === 'function') {
