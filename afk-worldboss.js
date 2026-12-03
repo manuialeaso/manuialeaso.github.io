@@ -44,7 +44,7 @@
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
   // 場內時間照遊戲的拍數走（一拍 0.1 秒）：卡頓或快轉都不會多打或少打
-  var T = function () { try { var s0 = P() && P().afkWb, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };   // 用 getUTC* 讀＝台灣時間
+  var TN = function () { try { var s0 = P() && P().afkWb, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };   // 用 getUTC* 讀＝台灣時間
   var dayKey = function () { return tw().toISOString().slice(0, 10); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };   // 週一為一週的開始
   var wdNow = function () { if (W.__giranTester && W.__wbDay != null) return Number(W.__wbDay) % 7; return tw().getUTCDay(); };   // __wbDay：測試裝置在主控台指定星期幾（測試用）
@@ -292,13 +292,13 @@
             r.ticks = (r.ticks || 0) + 1;
             // 戰場上只留這一場放出來的王與牠叫的眷屬（其他途徑補進來的一律清掉，不然會多出好幾隻王一起被打）
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wb && !qm.afkWbMinion) mapState.mobs[qi] = null; }
-            if (!(r.reviveAt > T()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
+            if (!(r.reviveAt > TN()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
             r.raw = (r.raw || 0) + gained(r, p);   // raw＝實際算進去的量（含屬性規則）；dmg＝加上「對世界王傷害」加成後的計分
-            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && T() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((T() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，目標提高到 ' + big(r.cap) + '。</span>'); } }
+            if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，目標提高到 ' + big(r.cap) + '。</span>'); } }
             r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
-            else if (T() >= r.until || Date.now() >= r.until + FIGHT_MS) finish('time');
+            else if (TN() >= r.until || Date.now() >= r.until + FIGHT_MS) finish('time');
           }
         }
         if (Date.now() - (hud.at || 0) > 500) hud();
@@ -316,9 +316,9 @@
   var pickOne = function () { var a = team(); return a.length ? a[Math.floor(Math.random() * a.length)] : null; };
   var stun = function (t, ticks) { try { var B = W.AFK_RELIC_DEFENSE_BRIDGE; if (B && B.setStatus) B.setStatus(t, 'stun', ticks, bosses()[0]); else if (t.statuses) t.statuses.stun = ticks; } catch (e) {} };
   var dispel = function (t) { var n = 0, b = t && t.buffs; if (!b) return 0; Object.keys(b).forEach(function (k) { if (b[k] > 0 && DB.skills && DB.skills[k] && k !== 'poly') { b[k] = 0; n++; } }); return n; };
-  var every = function (r, key, sec) { var now = T(); if (!r.cd) r.cd = {}; if (!r.cd[key]) { r.cd[key] = now + sec * 1000; return false; } if (now < r.cd[key]) return false; r.cd[key] = now + sec * 1000; return true; };
+  var every = function (r, key, sec) { var now = TN(); if (!r.cd) r.cd = {}; if (!r.cd[key]) { r.cd[key] = now + sec * 1000; return false; } if (now < r.cd[key]) return false; r.cd[key] = now + sec * 1000; return true; };
   var mech = function (r, p) {
-    var now = T(); if (now - (r.mechAt || 0) < 1000) return; r.mechAt = now;
+    var now = TN(); if (now - (r.mechAt || 0) < 1000) return; r.mechAt = now;
     var b = curBoss(r), day = BOSSES[r.wd] || {}, color = '#fbbf24', bn = esc(b.n);
     // 星期日的計時戰：這一隻打出目標血量就算打倒，換下一隻
     if (day.gauntlet && (r.phase || 0) < 6 && r.dmg - (r.phaseBase || 0) >= r.cap) {
@@ -456,7 +456,7 @@
   };
   var gained = function (r, p) {
     var add = 0;   // 單一瞬間每隻王最多算目標的 5%、每秒最多算 10%：照王的血量比例扣血的效果，不能一下就把目標灌滿
-    var b = curBoss(r), g = r.guard && r.guard.until > T() ? r.guard.mult : 1;
+    var b = curBoss(r), g = r.guard && r.guard.until > TN() ? r.guard.mult : 1;
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
     bosses().forEach(function (m) { watch(m); if (m._dead || !(m.curHp > 0)) return; var kq = m._wbD > 0 ? m._wbW / m._wbD : kindK(b, p) * eleK(r, p, m); m._wbD = 0; m._wbW = 0; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var rawD = Math.max(0, l - m._wbLast);
       if (rawD > (Number(m.hp) || 0) * 0.01) {   // 照血量比例扣血的效果（例如背神者）：一場只算一次
@@ -465,7 +465,7 @@
       }
       var d = Math.min(rawD, (Number(r.cap) || 0) * 0.05); m._wbLast = l; add += d * kq * g; });
     // 每秒最多算目標的 10%
-    var sk = Math.floor(T() / 1000); if (r.secK !== sk) { r.secK = sk; r.secN = 0; }
+    var sk = Math.floor(TN() / 1000); if (r.secK !== sk) { r.secK = sk; r.secN = 0; }
     add = Math.max(0, Math.min(add, (Number(r.cap) || 0) * 0.10 - (r.secN || 0))); r.secN = (r.secN || 0) + add;
     return add;
   };
@@ -481,7 +481,7 @@
     if (day.gauntlet && (r.phase || 0) < 6) next = '第 ' + ((r.phase || 0) + 1) + '／6 隻';
     else if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
     else next = pct < 30 ? '30% → 徽章 2' : pct < 60 ? '60% → 徽章 3' : pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : '全部達成';
-    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - T()) + '</span></div>'
+    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
       + '<div>已削下 <b style="color:#fde68a">' + big(r.dmg) + '</b>／' + big(r.cap) + '</div>'
       + '<div style="height:6px;background:#1e293b;border-radius:3px;overflow:hidden;margin:3px 0"><i style="display:block;height:100%;width:' + Math.min(100, pct).toFixed(1) + '%;background:#f59e0b"></i></div>'
       + '<div><b>' + (Math.floor(pct * 10) / 10) + '%</b><span style="float:right;color:#94a3b8">' + next + '</span></div>';
