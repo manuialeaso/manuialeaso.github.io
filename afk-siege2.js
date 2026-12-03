@@ -1012,6 +1012,7 @@
         if (run !== r || P() !== r.owner) return v;
         r.finishing = false;
         if (v.ok) finish(result, why, quiet, true);
+        else if (r.morale && (r.tries = (r.tries || 0) + 1) <= 6) setTimeout(function () { if (run === r) finish(result, why, quiet); }, 3000);   // 士氣戰打贏但結算沒存成：自己再試，不用玩家處理
         else sys('<span class="text-red-300">城戰獎勵尚未保存，請保持此角色並重試結算。</span>');
         return v;
       });
