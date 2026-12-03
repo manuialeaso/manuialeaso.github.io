@@ -53,7 +53,7 @@
   var CFG = {
     // 排程（玩家 11-04 03:58）：固定每週五（台灣時間）20:00 集結 → 20:03 宣戰問回防 → 20:06 前要回應 → 20:30 前要進場；
     //   守城戰 30 分鐘，最晚 21:00 打完。day：0＝週日…5＝週五
-    tz: 8 * 3600000, day: 5, startH: 20, endH: 21, entryMin: 30, askDelay: 3 * 60000, answerWindow: 3 * 60000,
+    tz: 8 * 3600000, day: 5, startH: 20, endH: 21, entryMin: 30, askDelay: 0, answerWindow: 5 * 60000,   /* 12-03 Ping：一開始就跳視窗問要不要守城，視窗維持 5 分鐘 */
     peaceMs: 7 * 86400000,   // 放棄城堡後的和平期（現實時間）
     loss: [[0.30, 1], [0.50, 2], [0.20, 0]],
     lockMs: 3 * 86400000,   // 玩家 11-06：失守的城 3 天後可以奪回（原本 7 天）
@@ -138,6 +138,7 @@
   var homeCity = function () { try { return CW.homeCity(); } catch (e) { return null; } };
   var exempt = function (p) {
     p = p || P(); if (!p) return false;
+    try { if (W.__afkSiegePass && W.__afkSiegePass(p)) return true; } catch (e) {}   // 12-03：守城戰免戰符（這一週不會被攻城）
     try { var RP = W.__afkRelicPlus; if (RP && RP.equippedEvo) return RP.equippedEvo(p).length >= 6; } catch (e) {}
     var n = 0; try { Object.keys(p.eq || {}).forEach(function (k) { var it = p.eq[k], d = it && DB.items[it.id]; if (d && d.relicEvo != null) n++; }); } catch (e) {}
     return n >= 6;
@@ -242,9 +243,9 @@
   };
   var step = function () {
     var p = P();
-    if (run && p && p.dead && onMap()) onDeath();
-    else if (run && (!p || !onMap())) finish(p && p.dead ? 'lose' : 'leave', p && p.dead ? '倒下' : '離開戰場');
-    if (run && run.kind === 'def') saveProg();
+    if (run && !run.morale && p && p.dead && onMap()) onDeath();
+    else if (run && !run.morale && (!p || !onMap())) finish(p && p.dead ? 'lose' : 'leave', p && p.dead ? '倒下' : '離開戰場');
+    if (run && run.kind === 'def' && !run.morale) saveProg();
     if (!p || classic()) { ui(); return; }
     var o = store(), changed = ensureWeek(o), c = o.cur, t = now();
     if (c && c.status === 'none' && o.off) { c.status = 'off'; changed = true; }
@@ -260,7 +261,7 @@
       if (t >= c.deadline) { closePop(); noDefense(o, 'noanswer'); changed = false; }
       else if (!busy() && !popShown()) showPop();
     }
-    if (c && c.status === 'defending' && !run && defExpired(c, t)) { if (c.prog) timeUpOff(o, '時間到'); else defenseFail(o, '21:00 前沒有進場'); changed = false; }
+    if (c && c.status === 'defending' && !run && !moraleOn() && defExpired(c, t)) { if (c.prog) timeUpOff(o, '時間到'); else defenseFail(o, '21:00 前沒有進場'); changed = false; }
     if (changed) write(o);
     shameWatch();
     ui();
@@ -271,7 +272,7 @@
     c.clan = c.clan || clanName(); c.target = c.target || pickTargets(1)[0] || null;
     if (force) { var t = now(); c.assembleAt = t; c.askAt = t + CFG.askDelay; c.deadline = c.askAt + CFG.answerWindow; c.endAt = Math.max(c.endAt || 0, t + 3600000); }
     c.status = 'assembled'; write(o);
-    sys('<span class="text-red-400 font-bold">⚔ 「' + esc(c.clan) + '」血盟正在集結，目標是你的城堡……</span><span class="text-slate-300">（3 分鐘後宣戰）</span>');
+    sys('<span class="text-red-400 font-bold">⚔ 「' + esc(c.clan) + '」血盟正在集結，目標是你的城堡……</span>');
     try { if (typeof showToast === 'function') showToast('⚔ 「' + c.clan + '」血盟正在集結，目標是你的城堡……'); } catch (e) {}
     return true;
   };
@@ -280,7 +281,7 @@
     closePop();
     if (!yes) { noDefense(o, 'refuse'); ui(); return true; }
     c.status = 'defending'; c.lvl = lvOf(o); write(o);
-    sys('<span class="text-amber-200 font-bold">🏰 你決定回防' + esc(cityName(c.target)) + '！</span><span class="text-slate-300">守城戰：30 分鐘內擋下 25 波敵軍。全隊合計只能倒下 5 次——你倒下會原地復活、改成攻城把那一波奪回來；第 6 次倒下、30 分鐘到還沒守完、或放棄，就會失去這座城。</span>');
+    sys('<span class="text-amber-200 font-bold">🏰 你決定回防' + esc(cityName(c.target)) + '！</span><span class="text-slate-300">士氣守城：一個人上場，撐到我方士氣 80 就守住；城門被攻破、30 分鐘到還沒守住、或放棄，就會失去這座城。</span>');
     if (!busy()) enterDefense();
     ui(); return true;
   };
@@ -823,9 +824,29 @@
     c.prog = { wave: Math.max(0, r.waiting || r.wave < 0 ? r.wave + 1 : r.wave), used: tk() - r.t0, at: now(), flips: r.flips, downs: r.downs || 0, mode: r.waiting || r.wave < 0 ? (r.flipNext ? 'atk' : 'def') : r.mode };
     write(o);
   };
+  var moraleOn = function () { try { var r = W.__afkSiegeSolo && W.__afkSiegeSolo.run; return !!(r && r.opts && r.opts.kind === 's2'); } catch (e) { return false; } };
+  var moraleEnd = function (res) {
+    var o = store(), c = o.cur; if (!c || c.status !== 'defending') return;
+    if (res && res.win) {
+      run = { kind: 'def', city: c.target, lvl: c.lvl || 0, eventKey: [c.week, c.assembleAt, c.target].join('|'), owner: P(), morale: true, wave: 0, waves: 0, t0: tk(), killed: 0, hpMin: 1, downs: 0, flips: 0, party: 1, pk: 1, pa: 1 };
+      finish('win', '士氣守城');
+    } else if (res && res.why === 'leave') {
+      sys('<span class="text-amber-300 font-bold">你離開了守城戰場。</span><span class="text-slate-300">21:00 前還可以再回防；到時間還沒守住就會失去這座城。</span>');
+    } else defenseFail(o, res && res.why === 'gate' ? '城門被攻破' : '時間到');
+    ui();
+  };
   var enterDefense = function () {
     var why = busy(); if (why) { sys('<span class="text-amber-300">' + esc(why) + '</span>'); return false; }
     var o = store(), c = o.cur; if (!c || c.status !== 'defending') { sys('<span class="text-slate-300">現在沒有需要回防的城。</span>'); return false; }
+    // 12-03 Ping：回防＝士氣守城（舊的 25 波打法不再使用；士氣戰模組沒載入時才退回舊打法）
+    var SS = W.__afkSiegeSolo;
+    if (SS && typeof SS.start === 'function') {
+      if (moraleOn()) return false;
+      var add = SS.tierAdd ? SS.tierAdd('def') : 0;
+      var ok = SS.start('def', null, { kind: 's2', lvAdd: add, onEnd: moraleEnd });
+      if (ok) sys('<span class="text-amber-200 font-bold">🏰 士氣守城：' + esc(cityName(c.target)) + '</span>' + (add ? '<span class="text-slate-300">　這一場守城難度 ' + (add > 0 ? '+' : '') + add + ' 級。</span>' : ''));
+      return ok;
+    }
     var prog = null;
     if (c.prog) {
       prog = { wave: c.prog.wave, used: (c.prog.used || 0) + Math.max(0, now() - (c.prog.at || now())) / 100, flips: c.prog.flips, downs: c.prog.downs || 0, mode: c.prog.mode };
@@ -908,6 +929,7 @@
     if (run && run.finishing) return;
     if (!run) return;
     var t = tk();
+    if (run.morale) return;
     if (player.dead) { onDeath(); return; }
     if (!onMap()) { finish('leave', '離開戰場'); return; }
     if (t - run.t0 >= run.limit) {
@@ -965,6 +987,7 @@
   // result：'win'、'lose'（守城戰＝失守；奪回戰＝攻城戰敗）、'leave'（離開戰場：守城戰保留進度、奪回戰算輸）
   var finish = function (result, why, quiet, claimed) {
     var r = run; if (!r || r.owner && r.owner !== P()) return;
+    if (r.morale && r.finishing && result !== 'win') return;   // 士氣戰的結算正在保存，別的檢查不要把它當成離開戰場
     if (result === 'win' && W.LineageClanRewards && !claimed) {
       if (r.finishing) return r.settlement;
       r.finishing = true;
@@ -989,6 +1012,7 @@
         if (run !== r || P() !== r.owner) return v;
         r.finishing = false;
         if (v.ok) finish(result, why, quiet, true);
+        else if (r.morale && (r.tries = (r.tries || 0) + 1) <= 6) setTimeout(function () { if (run === r) finish(result, why, quiet); }, 3000);   // 士氣戰打贏但結算沒存成：自己再試，不用玩家處理
         else sys('<span class="text-red-300">城戰獎勵尚未保存，請保持此角色並重試結算。</span>');
         return v;
       });
@@ -1126,7 +1150,7 @@
         try {
           var t = tk();
           if (run && P() && player.dead && onMap()) onDeath();   // 倒下時核心不推進 tick：不能只靠 tick 變化判定
-          else if (run && P() && !onMap()) finish(player.dead ? 'lose' : 'leave', player.dead ? '倒下' : '離開戰場');
+          else if (run && !run.morale && P() && !onMap()) finish(player.dead ? 'lose' : 'leave', player.dead ? '倒下' : '離開戰場');
           else if (run && t !== lastT) { lastT = t; timeline(); }
           else if (!run && onMap() && P()) leaveStray();
         } catch (e) { console.warn('[AFK-siege2] tick', e); }
@@ -1161,13 +1185,26 @@
     var go = function () {
       var loss = lostInfo(city);
       if (!loss || loss.lockUntil > now() || held().indexOf(city) >= 0) return false;
+      // 12-03 Ping：奪回戰也改成士氣攻城（士氣戰模組沒載入時才退回舊打法）
+      var SS = W.__afkSiegeSolo;
+      if (SS && typeof SS.start === 'function') {
+        var lossAt = loss.at, add = SS.tierAdd ? SS.tierAdd('atk') : 0;
+        var ok = SS.start('atk', null, { kind: 'ret', city: city, lvAdd: add, onEnd: function (res) {
+          if (res && res.why === 'leave') { sys('<span class="text-amber-300 font-bold">你離開了奪回戰的戰場，這一場不算。</span>'); return; }
+          run = { kind: 'ret', city: city, lossAt: lossAt, owner: P(), morale: true, wave: 0, waves: 0, t0: tk(), killed: 0, hpMin: 1, downs: 0, flips: 0, party: 1, pk: 1, pa: 1, lvl: 0 };
+          finish(res && res.win ? 'win' : 'lose', res && res.win ? '士氣攻城' : (res && res.why === 'time' ? '時間到' : '沒能把守方士氣打到 0'));
+          ui();
+        } });
+        if (ok) sys('<span class="text-red-300 font-bold">⚔ 奪回戰：' + esc(cityName(city)) + '</span><span class="text-slate-300">　士氣攻城：一個人上場，把守方士氣打到 0 就拿回這座城；限時 30 分鐘，打輸 30 分鐘內不能宣戰。</span>');
+        return ok;
+      }
       var r = startRun('ret', city, 0);
       sys('<span class="text-red-300 font-bold">⚔ 奪回戰：' + esc(cityName(city)) + '</span><span class="text-slate-300">　守軍是照著你的樣子造出來的影子（八個職業），5 波、強度 ×0.7 → ×1.5，第 2 波起會放職業技能，受到攻擊會反彈 10% 傷害。限時 30 分鐘；你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗。</span>');
       try { saveGame(); } catch (e) {}
       return r;
     };
     if (skipConfirm) return !!go();
-    var msg = '奪回' + cityName(city) + '？\n守軍是你自己的影子（八個職業），5 波；限時 30 分鐘。你倒下、或全隊合計倒下第 ' + (CFG.downs + 1) + ' 次就失敗，打輸 30 分鐘內不能宣戰。';
+    var msg = '奪回' + cityName(city) + '？\n士氣攻城：一個人上場，把守方士氣打到 0 就拿回這座城；限時 30 分鐘，打輸 30 分鐘內不能宣戰。';
     if (W.AFK_UI && AFK_UI.confirm) AFK_UI.confirm({ title: '奪回戰', message: msg, okText: '出兵', cancelText: '再準備一下', onOk: go });
     else if (W.confirm(msg)) go();
     return true;
@@ -1321,8 +1358,8 @@
   var showPop = function () {
     if (S().ff || !ensureDom()) return;
     var c = store().cur; if (!c) return;
-    pop.innerHTML = '<div class="s2-box"><div class="s2-t">⚔ 「' + esc(c.clan) + '」血盟向你宣戰！</div><div>目標：' + esc(cityName(c.target)) + '。是否回防？</div><div style="font-size:13px;color:#fdba74;margin-top:4px">' + lvText(lvOf()) + '</div>'
-      + '<div style="font-size:12px;color:#fca5a5;margin-top:6px">不回防：可能失去 1～2 座城。3 分鐘內沒回應＝不回防。</div>'
+    pop.innerHTML = '<div class="s2-box"><div class="s2-t">⚔ 「' + esc(c.clan) + '」血盟向你宣戰！</div><div>目標：' + esc(cityName(c.target)) + '。是否回防？</div><div style="font-size:13px;color:#fdba74;margin-top:4px">' + (function () { try { var SS = W.__afkSiegeSolo, ad = SS && SS.tierAdd ? SS.tierAdd('def') : 0; return '回防＝士氣守城（一個人上場）' + (ad ? '，這一場難度 ' + (ad > 0 ? '+' : '') + ad + ' 級' : ''); } catch (e) { return ''; } })() + '</div>'
+      + '<div style="font-size:12px;color:#fca5a5;margin-top:6px">不回防：可能失去 1～2 座城。5 分鐘內沒回應＝不回防。</div>'
       + '<div class="s2-btns"><button type="button" data-s2="yes">回防</button><button type="button" class="s2-no" data-s2="no">不回防</button></div></div>';
     pop.classList.remove('hidden');
   };
@@ -1359,6 +1396,7 @@
   api.enterDefense = enterDefense; api.startRetake = function (c) { return startRetake(c, true); }; api.giveUp = giveUp; api.finish = finish; api.timeline = timeline;
   api.run = function () { return run; }; api.waveMult = waveMult; api.defWaves = defWaves; api.onDeath = onDeath; api.natHit = natHit; api.mirrorReflect = mirrorReflect; api.partyK = partyK; api.markNoHeal = markNoHeal; api.setOff = setOff; api.abandon = abandon; api.makePeace = makePeace; api.peaceLeft = peaceLeft; api.endPeace = endPeace; api.lvOf = lvOf; api.lvK = lvK; api.lvA = lvA; api.lvMax = lvMax; api.lvText = lvText; api.unifiedAll = unifiedAll; api.timeUpOff = timeUpOff; api.asCaster = function (m, fn) { var pv = casting; casting = m; try { return fn(); } finally { casting = pv; } }; api.noHealOn = noHealOn; api.guardParty = guardParty; api.rampOf = rampOf; api.rampTick = rampTick; api.placeMirror = placeMirror; api.partySize = partySize; api.isAlly = isAlly; api.scanDowns = scanDowns; api.downsLeft = downsLeft; api.floorChance = floorChance; api.defExpired = defExpired; api.waveClasses = waveClasses; api.buildMirror = buildMirror; api.snapPanel = snapPanel; api.castSkill = castSkill;
   api.exempt = exempt; api.inHunt = inHunt; api.shameOn = shameOn; api.shameLeft = shameLeft; api.grantDefense = grantDefense; api.relicRate = relicRate; api.ascRelic = ascRelic;
+  api.heldCount = function () { return held().length; };
   api.flowActive = flowActive; api.ui = ui; api.lostInfo = lostInfo;
   W.__afkSiege2 = api;
   console.log('[AFK-siege2] 已啟用：每週守城戰、奪回戰');
