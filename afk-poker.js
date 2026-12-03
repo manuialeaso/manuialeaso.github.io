@@ -121,6 +121,15 @@
   var LEGEND_NPCS = [{ n: '牌王 亞爾德', p: 'legend' }, { n: '無面者 諾克斯', p: 'legend' }, { n: '女帝 瑟蕾娜', p: 'legend' }, { n: '影賭師 卡茲', p: 'legend' },
     { n: '老狐 貝爾蒙', p: 'legend' }, { n: '計算者 歐米加', p: 'legend' }, { n: '絕對零度 菲雅', p: 'legend' }];
   var LEGEND_BONUS = 0.05;
+  // 夢艷桌（Ping 12-04：要比傳奇更強）：同樣不偷看。勝率試算 ×8、記得你跨場次的打法，下注門檻另外調過（見 TUNE.dream，用自我對打挑出來的）。
+  //   你在夢艷桌攤牌贏的池子另外 +10%。
+  PERS.dream = { tag: '夢艷', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
+  var DREAM_NPCS = [{ n: '夢魘牌手 伊瑟', p: 'dream' }, { n: '艷后 莉莉絲', p: 'dream' }, { n: '織夢者 墨菲', p: 'dream' }, { n: '無眠 賽倫', p: 'dream' },
+    { n: '鏡中人 薇爾', p: 'dream' }, { n: '魘主 卡戎', p: 'dream' }, { n: '白夜 艾諾', p: 'dream' }];
+  var DREAM_BONUS = 0.10;
+  // 各難度的下注門檻（超難、傳奇用原本的數字）
+  var TUNE = { def: { it: 1, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 }, dream: { it: 8, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 } };
+  var tuneOf = function (pe) { return TUNE[pe] || TUNE.def; };
   var RAKE = 0.03;   // 抽水 3%：每個池子（有翻牌才抽；沒人跟的下注先退回、不抽）
   // 抽水用整數算：floor(amt×3/100)＝(amt 的百位以上)×3 ＋ 零頭×3/100 捨去。不寫 amt*0.03——0.03 不是精確的二進位小數，
   //   池子上億之後 floor 可能差 1；也不寫 amt*3（無上限桌的池子再大一點就會超過精確整數範圍）。
@@ -272,7 +281,7 @@
       // 平分；除不盡的零頭從莊家左手邊開始一人一枚
       var order = win.slice().sort(function (a, b) { return ((a - tb.button - 1 + n) % n) - ((b - tb.button - 1 + n) % n); });
       var share = Math.floor(net / win.length), rem = net - share * win.length;
-      order.forEach(function (i, k) { var g = share + (k < rem ? 1 : 0); if (tb.legend && seats[i].human && g > 0 && p.el.length > 1) { var bn = Math.floor(g * LEGEND_BONUS); g += bn; res.legendBonus = (res.legendBonus || 0) + bn; try { var hd = W.__afkGameHall && W.__afkGameHall.hallData(); if (hd) hd.legend = Object.assign({}, hd.legend, { poker: ((hd.legend && hd.legend.poker) || 0) + 1 }); } catch (e) {} } seats[i].stack += g; seats[i].won += g; });
+      order.forEach(function (i, k) { var g = share + (k < rem ? 1 : 0); if (tb.legend && seats[i].human && g > 0 && p.el.length > 1) { var bn = Math.floor(g * (tb.dream ? DREAM_BONUS : LEGEND_BONUS)); g += bn; res.legendBonus = (res.legendBonus || 0) + bn; try { var hd = W.__afkGameHall && W.__afkGameHall.hallData(); if (hd) hd.legend = Object.assign({}, hd.legend, { poker: ((hd.legend && hd.legend.poker) || 0) + 1 }); } catch (e) {} } seats[i].stack += g; seats[i].won += g; });
       res.pots.push({ amt: p.amt, net: net, rake: rk, el: p.el.slice(), win: order, hand: showdown && p.el.length > 1 ? handName(seats[win[0]].score) : '' });
     });
     seats.forEach(function (s) { s.bet = 0; });
@@ -399,7 +408,7 @@
   // ifCalled＝假設對手只用「會跟注的牌」繼續（用來判斷值不值得下注拿價值）
   function rangeEquity(tb, i, iters, ifCalled) {
     var H = tb.hand, me = tb.seats[i], board = H.board, rng = tb.rng, pf = pfTable();
-    if (me.pers === 'legend') iters *= 4;
+    if (me.pers === 'legend') iters *= 4; else if (me.pers === 'dream') iters *= tuneOf('dream').it;
     var ps = []; tb.seats.forEach(function (o, j) { if (j !== i && inHand(o)) { var q = oppParams(tb, j), m = modelOf(tb, o); q.fold = rate(m.ftb, m.fb, 0.4, 6); ps.push(q); } });
     if (!ps.length) return 1;
     var used = new Uint8Array(52), deck = [], c;
@@ -444,7 +453,7 @@
   }
   function allIn(tb, i) { var L = legal(tb, i); return L.canRaise ? { t: 'raise', to: L.maxTo } : (L.toCall > 0 ? { t: 'call' } : { t: 'check' }); }
   function hardDecide(tb, i) {
-    var H = tb.hand, s = tb.seats[i], L = legal(tb, i), rng = tb.rng, bb = tb.def.bb, pot = potTotal(tb), n = tb.seats.length;
+    var H = tb.hand, s = tb.seats[i], L = legal(tb, i), rng = tb.rng, bb = tb.def.bb, pot = potTotal(tb), n = tb.seats.length, Q = tuneOf(s.pers);
     var opps = []; tb.seats.forEach(function (o, j) { if (j !== i && inHand(o)) opps.push(j); });
     var maxOpp = 0; opps.forEach(function (j) { maxOpp = Math.max(maxOpp, tb.seats[j].stack + tb.seats[j].bet); });
     var effBB = Math.min(s.stack + s.bet, maxOpp) / bb;
@@ -484,33 +493,34 @@
       }
       if (effBB <= 20) return e0 > potOdds + 0.08 ? allIn(tb, i) : { t: 'fold' };
       var setMine = cRank(s.hole[0]) === cRank(s.hole[1]) && L.callAmt <= (s.stack + s.bet) / 15;
-      if ((e0 >= potOdds + 0.04 && L.callAmt <= s.stack * 0.3) || setMine) return { t: 'call' };
+      if ((e0 >= potOdds + Q.pfM && L.callAmt <= s.stack * 0.3) || setMine) return { t: 'call' };
       return { t: 'fold' };
     }
     var e = rangeEquity(tb, i, 320), st = strength(s.hole, H.board), spr = s.stack / Math.max(1, pot);
     var draw = st === 1 && H.street < 3 && e > 0.28;
     if (L.canCheck) {
       var eC = L.canRaise ? rangeEquity(tb, i, 240, true) : 0;   // 被跟注時的勝率
-      if (eC > 0.55 && L.canRaise) {
+      if (eC > Q.vb && L.canRaise) {
         if (spr < 1.2 || (shortOpp && e > 0.7)) return allIn(tb, i);
         var f = foldR < 0.35 ? 0.85 + rng() * 0.4 : (eC > 0.7 ? 0.7 : 0.5) + rng() * 0.25;
         if (!inPos && e < 0.85 && opps.length === 1 && modelOf(tb, tb.seats[opps[0]]).agg > 3 && rng() < 0.2) return { t: 'check' };   // 對愛打的人偶爾過牌設陷阱
         return sizeTo(tb, i, f);
       }
-      if (e > 0.5 && eC > 0.45 && L.canRaise && (inPos || opps.length === 1) && rng() < 0.55) return sizeTo(tb, i, 0.45);
+      if (e > 0.5 && eC > 0.45 && L.canRaise && (inPos || opps.length === 1) && rng() < Q.thin) return sizeTo(tb, i, 0.45);
       // 詐唬：對手越常棄牌越常打，尺寸做到讓他的小牌也跟不下去
       var bf = foldR > 0.5 ? 0.9 : 0.75, need = bf / (1 + 2 * bf);
       var pB = foldR > need + 0.12 ? 0.9 : foldR > need + 0.04 ? 0.6 : 0.2;
       if (draw) pB = Math.max(pB, 0.55);
       if (!inPos) pB *= 0.7;
       if (opps.length === 2) pB *= foldR > 0.55 ? 0.7 : 0.35;
+      pB *= Q.bl;
       if (L.canRaise && opps.length <= 2 && rng() < pB) return sizeTo(tb, i, bf);
       return { t: 'check' };
     }
     if (e > 0.75 && L.canRaise) { if (spr < 2.5 || shortOpp) return allIn(tb, i); return sizeTo(tb, i, 0.8 + rng() * 0.4); }
     var implied = draw ? 0.06 : 0;
-    if (e + implied >= potOdds + 0.02) {
-      if (e > 0.62 && L.canRaise && rng() < 0.3) return sizeTo(tb, i, 0.9);
+    if (e + implied >= potOdds + Q.callM) {
+      if (e > 0.62 && L.canRaise && rng() < Q.rz) return sizeTo(tb, i, 0.9);
       return { t: 'call' };
     }
     if (L.canRaise && H.street < 3 && opps.length === 1 && foldR > 0.55 && (draw || rng() < 0.08)) return sizeTo(tb, i, 1);
@@ -520,13 +530,13 @@
   //   11-23 實測（各 9,600 手，傳奇對超難）：傳奇每手多贏約 0.19 個大盲；另一版「逐一算期望值」反而輸，沒採用。
   function legendDecide(tb, i) { return hardDecide(tb, i); }
   function npcAct(tb, i) {
-    var pe = tb.seats[i].pers, d = pe === 'legend' ? legendDecide(tb, i) : pe === 'hard' ? hardDecide(tb, i) : npcDecide(tb, i), r = act(tb, i, d.t, d.to);
+    var pe = tb.seats[i].pers, d = (pe === 'legend' || pe === 'dream') ? legendDecide(tb, i) : pe === 'hard' ? hardDecide(tb, i) : npcDecide(tb, i), r = act(tb, i, d.t, d.to);
     if (!r.ok) { tb.illegal = (tb.illegal || 0) + 1; console.warn('[AFK-poker] NPC 動作不合法', d, r.err); r = act(tb, i, legal(tb, i).canCheck ? 'check' : 'fold'); }
     return d;
   }
   var npcUsed = function (tb) { return tb.seats.map(function (s) { return s.name; }); };
   function newNpc(tb) {
-    var src = tb.legend ? LEGEND_NPCS : tb.hard ? HARD_NPCS : NPCS, pool = src.filter(function (x) { return npcUsed(tb).indexOf(x.n) < 0; });
+    var src = tb.dream ? DREAM_NPCS : tb.legend ? LEGEND_NPCS : tb.hard ? HARD_NPCS : NPCS, pool = src.filter(function (x) { return npcUsed(tb).indexOf(x.n) < 0; });
     var d = pool[Math.floor(tb.rng() * pool.length)] || src[0];
     var bbs = 60 + Math.floor(tb.rng() * 91);   // 60～150 個大盲
     // 無上限桌的底：買入下限的 1.2～3 倍（下限＝50 個大盲的龍鑽／血龍鑽桌剛好就是 60～150 個大盲；
@@ -538,7 +548,7 @@
     return newSeat({ name: d.n, pers: d.p, stack: st, human: false });
   }
   function newTable(def, humanStack, nNpc, rng, hard) {
-    var tb = { def: def, seats: [], button: -1, handNo: 0, hand: null, rng: rng || Math.random, hard: !!hard, legend: hard === 2, model: {} };
+    var tb = { def: def, seats: [], button: -1, handNo: 0, hand: null, rng: rng || Math.random, hard: !!hard, legend: hard === 2 || hard === 3, dream: hard === 3, model: {} };
     tb.seats.push(newSeat({ name: '你', human: true, stack: humanStack }));
     for (var k = 0; k < nNpc; k++) tb.seats.push(newNpc(tb));
     tb.button = Math.floor(tb.rng() * tb.seats.length) - 1;
@@ -647,7 +657,7 @@
     var p = P();
     if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '扣不下來，沒有入座' };
     var nNpc = (opt && opt.nNpc) || cfg.nNpc || (3 + Math.floor(Math.random() * 3));
-    tb = newTable(def, amt, nNpc, opt && opt.rng, opt && opt.hard === 2 ? 2 : !!(opt && opt.hard));
+    tb = newTable(def, amt, nNpc, opt && opt.rng, opt && (opt.hard === 2 || opt.hard === 3) ? opt.hard : !!(opt && opt.hard));
     tb.owner = p;
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, amt, 0, 0, false); } catch (e) {}   // 換籌碼＝投入
     if (def.cur === 'dia') {
@@ -698,7 +708,7 @@
   }
   // 「補到…」的目標：一般桌補到買入上限；無上限桌補回買入下限（不會一按就把全身的錢推上桌）
   function topTarget(def) { return def.nomax ? def.min : def.max; }
-  function tblName() { return tb ? tb.def.n + (tb.legend ? '・傳奇' : tb.hard ? '・超難' : '') : ''; }
+  function tblName() { return tb ? tb.def.n + (tb.dream ? '・夢艷' : tb.legend ? '・傳奇' : tb.hard ? '・超難' : '') : ''; }
   function closeTable() { stopTimer(); heartbeat(false); tb = null; hideWin(); }
 
   // ════════════════ 牌局推進（計時） ════════════════
@@ -734,7 +744,7 @@
       else lines.push(names + (pt.win.length > 1 ? ' 以' + pt.hand + '平分' : ' 以' + pt.hand + '贏得') + (k === 0 ? '底池 ' : '邊池 ') + fmt(pt.net));
     });
     if (res.rake > 0) lines.push('抽水 ' + fmt(res.rake));
-    if (res.legendBonus > 0) lines.push('擊敗傳奇加贈 ' + fmt(res.legendBonus));
+    if (res.legendBonus > 0) lines.push((tb && tb.dream ? '擊敗夢艷加贈 ' : '擊敗傳奇加贈 ') + fmt(res.legendBonus));
     var fresh = refillNpcs(tb);
     ui.msg = lines.concat(fresh).join('；');
     persist();
@@ -1052,7 +1062,7 @@
         + '<div class="ax-desc">盲注 ' + fmt(t.sb) + '／' + fmt(t.bb) + '　買入 ' + (t.nomax ? fmt(t.min) + ' 起，無上限' : fmt(t.min) + '～' + fmt(t.max)) + '　抽水 3%</div>'
         + '<div class="ax-note">你有' + esc(amtTxt(t.cur, bal)) + '</div>'
         + (why && !tb ? '<div class="ax-req"><span class="no" style="font-size:12px">' + esc(why) + '</span></div>' : '') + '</div></div>'
-        + (tb ? '' : '<div class="ax-act"><span class="pk-lv" role="group" aria-label="對手">對手：<button type="button" data-pkn="lv:' + t.id + ':0" class="n' + (selHard[t.id] ? '' : ' on') + '">一般</button><button type="button" data-pkn="lv:' + t.id + ':1"' + (selHard[t.id] === 1 ? ' class="on"' : '') + '>超難</button><button type="button" data-pkn="lv:' + t.id + ':2"' + (selHard[t.id] === 2 ? ' class="on"' : '') + '>傳奇</button></span><input type="number" inputmode="numeric" min="' + t.min + '"' + (t.nomax ? '' : ' max="' + t.max + '"') + ' step="' + t.bb + '" value="' + v + '" data-pkin="' + t.id + '" aria-label="' + esc(t.n) + '買入金額">'
+        + (tb ? '' : '<div class="ax-act"><span class="pk-lv" role="group" aria-label="對手">對手：<button type="button" data-pkn="lv:' + t.id + ':0" class="n' + (selHard[t.id] ? '' : ' on') + '">一般</button><button type="button" data-pkn="lv:' + t.id + ':1"' + (selHard[t.id] === 1 ? ' class="on"' : '') + '>超難</button><button type="button" data-pkn="lv:' + t.id + ':2"' + (selHard[t.id] === 2 ? ' class="on"' : '') + '>傳奇</button><button type="button" data-pkn="lv:' + t.id + ':3"' + (selHard[t.id] === 3 ? ' class="on"' : '') + '>夢艷</button></span><input type="number" inputmode="numeric" min="' + t.min + '"' + (t.nomax ? '' : ' max="' + t.max + '"') + ' step="' + t.bb + '" value="' + v + '" data-pkin="' + t.id + '" aria-label="' + esc(t.n) + '買入金額">'
           + '<button type="button" data-pkn="set:' + t.id + ':min">最少</button><button type="button" data-pkn="set:' + t.id + ':max">最多</button>'
           + '<button type="button" data-pkn="sit:' + t.id + '"' + (why ? ' disabled' : '') + '>入座</button></div>') + '</div>';
     });
@@ -1067,7 +1077,7 @@
       if (a[0] === 'set') { var t = TBL[a[1]], bal = balance(t.cur); sel[a[1]] = a[2] === 'min' ? t.min : Math.max(t.min, Math.min(t.max, bal)); return panel(div); }
       if (a[0] === 'lv') { selHard[a[1]] = Number(a[2]) || 0; return panel(div); }
       if (a[0] === 'sit') {
-        var r = buyIn(a[1], sel[a[1]] != null ? sel[a[1]] : (div.querySelector('[data-pkin="' + a[1] + '"]') || {}).value, { hard: selHard[a[1]] === 2 ? 2 : !!selHard[a[1]] });
+        var r = buyIn(a[1], sel[a[1]] != null ? sel[a[1]] : (div.querySelector('[data-pkin="' + a[1] + '"]') || {}).value, { hard: selHard[a[1]] >= 2 ? selHard[a[1]] : !!selHard[a[1]] });
         if (!r.ok) { var e = div.querySelector('#pk-npc-err'); if (e) e.textContent = r.msg; return; }
         panel(div); openWin(); dealNext();
       }
@@ -1089,7 +1099,7 @@
     evaluate: evaluate, handName: handName, catOf: catOf, cardTxt: cardTxt,
     newTable: newTable, newSeat: newSeat, startHand: startHand, act: act, legal: legal, buildPots: buildPots, potTotal: potTotal,
     equity: equity, npcDecide: npcDecide, npcAct: npcAct, refillNpcs: refillNpcs,
-    hardDecide: hardDecide, rangeEquity: rangeEquity, pfPct: pfPct, strength: strength, modelOf: modelOf, RAKE: RAKE, rakeOf: rakeOf, STACK_CAP: STACK_CAP, HARD_NPCS: HARD_NPCS,
+    hardDecide: hardDecide, TUNE: TUNE, DREAM_NPCS: DREAM_NPCS, rangeEquity: rangeEquity, pfPct: pfPct, strength: strength, modelOf: modelOf, RAKE: RAKE, rakeOf: rakeOf, STACK_CAP: STACK_CAP, HARD_NPCS: HARD_NPCS,
     balance: balance, buyIn: buyIn, cashOut: cashOut, topUp: topUp, refundStale: refundStale, humanAct: humanAct, dealNext: dealNext,
     table: function () { return tb; }, openWin: openWin, toBall: toBall, panel: panel, render: render, on: on, openLobby: openLobby, closeLobby: closeLobby
   };
