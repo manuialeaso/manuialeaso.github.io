@@ -129,6 +129,24 @@
     target.maps.push(entry);
     openSet.add(key);
   }
+  // 12-03 Ping：這些新開放的怪，血量和經驗照原始資料很多只有個位數（經驗一律 1）→ 調成跟同等級的一般怪差不多。
+  //   參考值＝原本地圖怪（非地界編號）同等級 ±3 的中位數；血量不到一半的補到參考值，本來就比較硬的（頭目）不動；
+  //   經驗不到一半的補上，血量比參考值厚的照比例多給（最多 10 倍）。
+  try {
+    const ref = Object.entries(DB.mobs).filter(([k,m]) => !/^giran_mob_/.test(k) && m && m.lv > 0 && m.hp > 0 && m.exp > 1 && !m.boss && !m.isBoss);
+    const med = a => { a.sort((x,y) => x-y); return a.length ? a[a.length>>1] : 0; };
+    const memo = {};
+    const refOf = lv => memo[lv] || (memo[lv] = (() => { for (let w = 3; w <= 30; w += 3) { const g = ref.filter(([,m]) => Math.abs(m.lv-lv) <= w); if (g.length >= 5) return {hp:med(g.map(([,m]) => m.hp)), exp:med(g.map(([,m]) => m.exp))}; } return null; })());
+    const tune = new Set();
+    for (const ids of Object.values(addTo)) for (const id of ids) { const k = mobKey(String(id)); if (k) tune.add(k); }
+    for (const key of openSet) for (const k of DB.maps[key] || []) tune.add(k);
+    for (const k of tune) {
+      const m = DB.mobs[k]; if (!m || !/^giran_mob_/.test(k) || !(m.lv > 0)) continue;
+      const r = refOf(m.lv); if (!r || !r.hp) continue;
+      if (!(m.hp >= r.hp * 0.5)) m.hp = r.hp;
+      if (!(m.exp >= r.exp * 0.5)) m.exp = Math.max(1, Math.round(r.exp * Math.min(10, Math.max(1, m.hp / r.hp))));
+    }
+  } catch (e) {}
   MAP_REGIONS.push({key:'giran_floors',label:'地界',maps:entries});
   window.GiranAtlas = {mobKey, monsterName, archiveActor, isRetired, isRetiredNumber, open:key => openSet.has(key)};
 })();
