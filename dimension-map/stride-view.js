@@ -126,9 +126,9 @@ function terrainCellWidth(terrain){
 }
 function figureHeight(terrain,kind,standingInk,appearance){
   const cell=terrainCellWidth(terrain);
-  // 12-03：世界王／遠征王 2.6 格、裂縫四龍 3.4 格（一般的王上限 2.0 格、角色 1.48 格）
+  // 12-03：世界王／遠征王 2.4 格、裂縫四龍與巨人王 3.0 格（一般的王上限 2.0 格、角色 1.48 格）
   const big=appearance&&window.__afkArtBig?.get?.(appearance);
-  if(big)return cell*(big==='afk-art-huge'?3.4:2.6);
+  if(big)return cell*(big==='afk-art-huge'?3.0:2.4);
   if(kind==='character')return cell*1.48;
   // 11-28 Ping：NPC 照原圖比例（人形約等於玩家 1.48 格，小惡魔這類小型 NPC 最低 0.85 格），不再一律 1.16 格
   if(kind==='npc')return cell*Math.max(.85,Math.min(1.48,standingInk/48));
