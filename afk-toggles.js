@@ -577,3 +577,20 @@
     setInterval(function () { if (!document.hidden) syncEntryVisibility(); }, 1000);   // 背景分頁看不到畫面，量測/校正純浪費
     try { console.log('[AFK-toggles] ready'); } catch (e) {}
 })();
+
+/* 12-03（Ping）：本機測試版的分頁標題和畫面角落標上「測試用」，跟正式站分得出來。只看網址（localhost／127.0.0.1），正式站不受影響。 */
+(function () {
+  try {
+    if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    var TAG = '【測試用】';
+    var fix = function () { if (document.title.indexOf(TAG) !== 0) document.title = TAG + document.title; };
+    fix(); setInterval(fix, 2000);
+    var badge = function () {
+      if (!document.body || document.getElementById('afk-test-badge')) return;
+      var b = document.createElement('div'); b.id = 'afk-test-badge'; b.textContent = '測試用';
+      b.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;background:#b91c1c;color:#fff;font:700 12px/1 sans-serif;padding:4px 8px;border-bottom-right-radius:6px;pointer-events:none;opacity:.9';
+      document.body.appendChild(b);
+    };
+    if (document.body) badge(); else document.addEventListener('DOMContentLoaded', badge);
+  } catch (e) {}
+})();
