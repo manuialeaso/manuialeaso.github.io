@@ -52,7 +52,7 @@ window.TwistedSpace = (() => {
           m.trollPlayer || m.siegeEnemy || m.pledgeEnemy || m._train || m.isAlly ||
           id === 'afk_rd_base' || id.startsWith('afk_dummy')) continue;
       // Regional lords and world events have their own timers, parties and encounter scripts.
-      if (m.afkRb || m.afkWe) continue;
+      if (m.afkRb || m.afkWe || m.afkWorldBoss || m.afkWbRaid || m.afkWbMinion) continue;   // 12-03：世界王、多人副本的王不進扭亂時空
       if (m.boss) bosses.push(id);
       else if (m.exp > 0) ordinary.push(id);   // 11-26 Ping（次元）：全部怪都會出現，不限 Lv85
     }

@@ -28,10 +28,13 @@
   var RE_WEBP = /_[1-9]\d*\.png(?=[?#]|$)/;
   var toWebp = function (v) {
     if (!WEBP || typeof v !== 'string' || !RE_WEBP.test(v)) return v;
+    try { var mb = W.LineageMedia && W.LineageMedia.mediaBase; if (mb && v.indexOf(mb) === 0) return v; } catch (e) {}   // 12-02：已經換成素材站網址的，副檔名是查過表的，不再改成 .webp（改了會 404）
     var p = v; try { if (v.indexOf('%') >= 0) p = decodeURIComponent(v); } catch (e) {}
     if (!RE_TREE.test(p)) return v;
-    return v.replace(RE_WEBP, function (x) { return x.slice(0, -4) + '.webp'; });
+    var out = v.replace(RE_WEBP, function (x) { return x.slice(0, -4) + '.webp'; });
+    return webpMiss[out] ? v : out;   // 12-02：這張 WebP 之前載入失敗過 → 直接用 PNG，不再每次先試一次（每次都是一筆 404 連線）
   };
+  var webpMiss = Object.create(null), webpMissN = 0;
   // ── 動畫幀合成大圖（Ping 11-18 22:49；scripts/build-anim-sheets.py，公開版部署時打開）──
   //   每個動作第 1 格以後的幀合成一張 <資料夾>/<動作>.sheet.webp（無損）。要第 N 格時：大圖已切好 → 給切好的那一格（blob 網址）；
   //   還沒載完 → 先給第 0 格，並記下這張 <img>，切好後自動換上。超過最大格號的照原網址（不存在＝探測幀數時會停下來）。
@@ -239,6 +242,7 @@
     var s = t.getAttribute('src');
     if (WEBP && typeof s === 'string' && /_[1-9]\d*\.webp(?=[?#]|$)/.test(s) && !t.__afkPngBack) {
       t.__afkPngBack = true; var back = s.replace(/\.webp(?=[?#]|$)/, '.png');
+      if (!webpMiss[s]) { if (++webpMissN > 4000) { webpMiss = Object.create(null); webpMissN = 0; } webpMiss[s] = 1; }
       if (d && d.set) d.set.call(t, back); else t.setAttribute('data-afk', '1');
       return;
     }

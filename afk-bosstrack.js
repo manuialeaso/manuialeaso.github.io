@@ -22,10 +22,21 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var hm = function (ms) { var h = Math.floor(ms / H), m = Math.floor((ms % H) / 60000); return h + ' 時 ' + m + ' 分'; };
   var sel = { map: '', mob: '' };
+  // 12-04 Ping：副本的王（時空裂痕各副本的頭目）不開放追蹤。牠們只在副本和扭亂時空出現。
+  var dgNames = null;
+  var dgBoss = function (id) {
+    try {
+      if (!dgNames) { var D = W.__afkRiftDg && W.__afkRiftDg.D; if (!D) return false; dgNames = {}; D.forEach(function (d) { (d.stages || []).forEach(function (st) { if (st.boss && st.boss.n) dgNames[st.boss.n] = 1; }); }); }
+      var m = DB.mobs[id]; return !!(m && dgNames[m.n]);
+    } catch (e) { return false; }
+  };
+  W.__afkDgBoss = dgBoss;
+  W.__afkDgBossName = function (n) { try { dgBoss('__init__'); return !!(dgNames && dgNames[n]); } catch (e) { return false; } };
 
   // ── 一、魔物追蹤 24 小時 ──
   W.obelStartTracking = function () {
     if (typeof _obelSel === 'undefined' || !_obelSel.mob || !_obelSel.map) return;
+    if (dgBoss(_obelSel.mob)) { alert('副本的王不能追蹤。牠們只在副本和扭亂時空出現。'); return; }
     var COST = (typeof W.__afkTrackCost === 'function') ? W.__afkTrackCost(player) : 100000;   // afk-novice-econ：依等級收費
     if ((player.gold || 0) < COST) { alert('金幣不足，追蹤需要 ' + COST.toLocaleString() + ' 金幣。'); return; }
     player.gold -= COST;
@@ -41,12 +52,12 @@
   var rec = function () { var p = P(); var t = p && p.bossTracking; return t && t.until > Date.now() ? t : null; };
   var bossMaps = function () {
     var list = typeof W.obelMapList === 'function' ? W.obelMapList() : [];
-    return list.filter(function (x) { return (DB.maps[x.v] || []).some(function (id) { return DB.mobs[id] && DB.mobs[id].boss; }); });
+    return list.filter(function (x) { return (DB.maps[x.v] || []).some(function (id) { return DB.mobs[id] && DB.mobs[id].boss && !dgBoss(id); }); });
   };
   var equipped = function (p, uid) { return Object.keys(p.eq || {}).some(function (k) { return p.eq[k] && p.eq[k].uid === uid; }); };
   var relicPool = function () {
     var p = P(); if (!p) return [];
-    return (p.inv || []).filter(function (it) { var d = it && DB.items[it.id]; return d && d.relic && !d.gmOnly && !it.lock && !equipped(p, it.uid); })
+    return (p.inv || []).filter(function (it) { var d = it && DB.items[it.id]; return d && d.relic && !d.wbRelic && !d.gmOnly && !it.lock && !equipped(p, it.uid); })
       .sort(function (a, b) { var da = DB.items[a.id], db = DB.items[b.id]; return ((da.relicPlus || 0) - (db.relicPlus || 0)) || ((Number(da.p) || 0) - (Number(db.p) || 0)); });
   };
   var relicCount = function () { return relicPool().reduce(function (n, it) { return n + (it.cnt || 1); }, 0); };
@@ -64,6 +75,7 @@
   W.afkBossTrackPick = function (kind, v) { if (kind === 'map') { sel.map = v; sel.mob = ''; } else sel.mob = sel.mob === v ? '' : v; redraw(); };
   W.afkBossTrackStart = function () {
     var p = P(); if (!p || !sel.map || !sel.mob || rec()) return;
+    if (dgBoss(sel.mob)) { logSys('<span class="text-red-400">副本的王不能追蹤。</span>'); return; }
     if (relicCount() < 1) { logSys('<span class="text-red-400">BOSS 追蹤要消耗 1 件遺物（背包裡、未上鎖、沒有裝備著的）。</span>'); return; }
     var used = takeRelics(1);
     p.bossTracking = { map: sel.map, mob: sel.mob, until: Date.now() + BOSS_H * H, ext: 0 };
@@ -100,7 +112,7 @@
         + '<button class="btn bg-slate-700 hover:bg-slate-600 border-slate-500 py-1 px-3" onclick="afkBossTrackCancel()">取消</button></div>'
         + (canExt ? '' : '<div class="text-xs text-amber-300 mt-1">剩餘時間最多 ' + BOSS_MAX_H + ' 小時。</div>');
     } else {
-      var maps = bossMaps(), mobs = sel.map ? (DB.maps[sel.map] || []).filter(function (id) { return DB.mobs[id] && DB.mobs[id].boss; }) : [];
+      var maps = bossMaps(), mobs = sel.map ? (DB.maps[sel.map] || []).filter(function (id) { return DB.mobs[id] && DB.mobs[id].boss && !dgBoss(id); }) : [];
       var seen = {}; mobs = mobs.filter(function (id) { if (seen[id]) return false; seen[id] = 1; return true; });
       h += '<div class="text-slate-300">交出 1 件遺物（背包裡、未上鎖、沒有裝備著的，自動挑最便宜的），我替你盯住一隻頭目 ' + BOSS_H + ' 小時；每延長一次多交 1 件，最多累積 ' + BOSS_MAX_H + ' 小時。</div>'
         + '<select class="w-full mt-2 bg-slate-900 border border-slate-600 text-white px-2 py-2 rounded text-sm" onchange="afkBossTrackPick(\'map\', this.value)"><option value="">— 選擇地區 —</option>'
@@ -121,6 +133,7 @@
       var box = div.querySelector('.flex.flex-col.gap-3') || div;
       box.querySelectorAll('.text-xs.text-slate-400').forEach(function (x) { if (/50% 機率為追蹤目標/.test(x.textContent)) x.textContent = '前往該地區時，每次出怪有 50% 機率為追蹤目標（魔物追蹤一次 ' + TRACK_H + ' 小時）。'; });
       box.insertAdjacentHTML('beforeend', panel());
+      div.querySelectorAll('option').forEach(function (o) { if (o.value && dgBoss(o.value)) o.remove(); });   // 副本的王不列在可追蹤的魔物裡
     } catch (e) { console.warn('[AFK-bosstrack] panel', e); }
     return r;
   };

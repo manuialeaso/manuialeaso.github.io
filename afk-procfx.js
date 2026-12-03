@@ -51,7 +51,7 @@
       var lane = (popN++ % 3) - 1;
       el.style.left = (r.left + r.width / 2 + lane * 70) + 'px'; el.style.top = (r.top + r.height * 0.62) + 'px';
       el.innerHTML = (img ? '<img src="' + esc(img) + '">' : '') + esc(text);
-      document.body.appendChild(el);
+      if (!_vfxAdd(el,null,1)) return;
       setTimeout(function () { if (el.parentNode) el.remove(); }, 1100);
     } catch (e) {}
   };

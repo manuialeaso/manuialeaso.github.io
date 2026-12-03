@@ -124,8 +124,11 @@ function terrainCellWidth(terrain){
   const [x,y]=terrain.origin,world=terrain.world;
   return Math.abs(world.worldPos(x+1,y+1)[0]-world.worldPos(x,y)[0])||48;
 }
-function figureHeight(terrain,kind,standingInk){
+function figureHeight(terrain,kind,standingInk,appearance){
   const cell=terrainCellWidth(terrain);
+  // 12-03：世界王／遠征王 2.4 格、裂縫四龍與巨人王 3.0 格（一般的王上限 2.0 格、角色 1.48 格）
+  const big=appearance&&window.__afkArtBig?.get?.(appearance);
+  if(big)return cell*(big==='afk-art-huge'?3.0:2.4);
   if(kind==='character')return cell*1.48;
   // 11-28 Ping：NPC 照原圖比例（人形約等於玩家 1.48 格，小惡魔這類小型 NPC 最低 0.85 格），不再一律 1.16 格
   if(kind==='npc')return cell*Math.max(.85,Math.min(1.48,standingInk/48));
@@ -149,6 +152,9 @@ function townFigureRatio(reference,terrain) {
 const WALK_OFF=new Set([]);   // 11-30 Ping：五隻怪換上 GPT 重畫的八方向走路圖（第 77 卷），全部解除停用
 function monsterSpec(name,dir) {
   if(WALK_OFF.has(name))return null;
+  // 12-03：放在網站本身（不在素材站）的八方向新圖：走路圖直接讀網站的檔案
+  const local=window.GiranLocalArt?.[name];
+  if(local&&local.walk)return {folder:'assets/anim/'+name+'/d'+dir,prefix:'walk_',local:true,frames:local.walk,anchor:()=>local.origin};
   const anchor=window.GiranBossArt?.anchors[name];
   if(anchor)return {folder:'assets/anim/'+name+'/d'+dir,prefix:'walk_',anchor:()=>anchor};
   const tab=meta?.ANIM?.[name]?.[dir], directory='assets/anim/'+name;
@@ -229,9 +235,10 @@ function setFor(spec) {
   if (sets.size>=256) sets.delete(sets.keys().next().value);
   sets.set(key,set);
   async function load() {
-    const frames = (await loadStrideData())[key];
+    const frames = spec.frames || (await loadStrideData())[key];
     if (!frames?.[0]?.length) { set.missing=true; return; }
-    const base = new URL('../'+spec.folder.split('/').map(encodeURIComponent).join('/')+'/'+spec.prefix,mediaBase).href;
+    const path = spec.folder.split('/').map(encodeURIComponent).join('/')+'/'+spec.prefix;
+    const base = spec.local ? new URL(path,document.baseURI).href : new URL('../'+path,mediaBase).href;
     const body = frames[0].map(frame=>parseInt(frame,10));
     // Older foot offsets describe four poses. Extended sequences use the
     // visible foot of each original frame, including its in-between poses.
@@ -345,7 +352,7 @@ function measureActors() {
     actor.footKey=temporary?null:appearance;actor.temporaryKey=temporary?appearance:null;
     if(!temporary)actor.geometryTries=0;
     actor.footView=geometryGeneration;actor.figureKind=kind;
-    actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight);
+    actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight,appearance);
   }
   pendingGeometry.clear();
 }
@@ -362,7 +369,7 @@ function alignFeet(actor,el,isMob,appearance,kind='character',terrain=null) {
     } else {
       actor.nativeAnchor=g;actor.footOffset=g.offset;actor.temporaryKey=null;actor.geometryTries=0;
       actor.footKey=appearance;actor.footView=geometryGeneration;actor.figureKind=kind;
-      actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight);
+      actor.inkHeight=figureHeight(terrain,kind,g.sourceHeight,appearance);
     }
   }
   // During a hit the native HP card may be rebuilt. Its actor retains the measured standing pose.

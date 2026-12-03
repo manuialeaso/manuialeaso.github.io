@@ -60,7 +60,7 @@ html body.giran-chrome.giran-running #giran-dock{
 html body.giran-chrome #giran-dock button{display:grid;place-content:center;justify-items:center;gap:3px;min-height:30px;min-width:0;padding:3px 5px;border:1px solid transparent;border-radius:3px;background:transparent;color:#e7d7b4;font:600 13px/1.15 "Microsoft JhengHei",sans-serif;text-shadow:0 1px 2px #000;cursor:pointer}
 html body.giran-chrome #giran-dock button:is(:hover,[aria-expanded=true],:focus-visible){color:#fff0bc;background-color:#5a5137;border-color:#988057}
 .ga-pilot{grid-area:pilot;display:flex;align-items:center;gap:8px;min-width:0}
-html body.giran-chrome #giran-dock .ga-portrait{width:46px;height:52px;flex:none;border:1px solid #a08b63;border-radius:4px;background:#32362a url("art/interface/pc-ic-char.png") center/30px no-repeat;box-shadow:0 0 0 2px #151914,inset 0 0 0 2px #554b35;overflow:hidden;padding:0}
+html body.giran-chrome #giran-dock .ga-portrait{width:46px;height:52px;flex:none;border:1px solid #a08b63;border-radius:4px;background:#32362a var(--lm-89ac8831a115,url("art/interface/pc-ic-char.png")) center/30px no-repeat;box-shadow:0 0 0 2px #151914,inset 0 0 0 2px #554b35;overflow:hidden;padding:0}
 .ga-portrait img,.ga-character .ga-face{display:block;width:100%;height:100%;object-fit:cover;object-position:center 15%}
 .ga-nav-keys{grid-area:nav;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,30px);gap:2px 3px;padding-left:9px;border-left:1px solid #716342}
 .ga-commands,.ga-quick-actions,.ga-secondary{display:contents}
@@ -74,19 +74,19 @@ html body.giran-chrome #giran-dock :is(.ga-more,.ga-hunt-toggle){display:none}
 html body.giran-chrome.giran-guest #giran-dock .g-field-orders{visibility:hidden;pointer-events:none}
 #giran-dock .g-field-focus{grid-column:1/-1;max-width:100%;min-width:0;line-height:16px;text-align:center;font-size:11px;color:#c0c6b5;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ga-ico{display:block;flex:none;width:18px;height:18px;text-align:center;color:#d9c89a;filter:drop-shadow(0 1px 1px black);background:no-repeat center/contain;font:normal 18px/18px Georgia,serif}
-.ico-menu,.ga-character>i{background-image:url("art/interface/pc-ic-char.png")}.ico-bag{background-image:url("art/interface/pc-ic-bag.png")}.ico-skills{background-image:url("art/interface/pc-ic-skill.png")}.ico-recovery{font-size:0;background-image:url("art/interface/pc-ic-opt.png")}
+.ico-menu,.ga-character>i{background-image:var(--lm-89ac8831a115,url("art/interface/pc-ic-char.png"))}.ico-bag{background-image:var(--lm-b847928ebf76,url("art/interface/pc-ic-bag.png"))}.ico-skills{background-image:var(--lm-a3d50a4e2143,url("art/interface/pc-ic-skill.png"))}.ico-recovery{font-size:0;background-image:var(--lm-02a13660216f,url("art/interface/pc-ic-opt.png"))}
 .ga-hunt-icon::before{content:"◎"}.ga-more-icon{letter-spacing:1px;font:700 16px/16px Georgia,serif}
 html body.giran-chrome #giran-vitals{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;flex:1;min-width:0;margin:0}
 html body.giran-chrome #giran-vitals strong{grid-row:auto;color:#f2d79d;font:700 14px/1.25 var(--ga-serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body.giran-chrome #giran-vitals>div{width:100%;height:14px;min-width:0}
 html body.giran-chrome #giran-vitals span{font-size:11px;font-variant-numeric:tabular-nums}
-html body.giran-chrome #giran-vitals meter::-webkit-meter-optimum-value{background:#9e3321 url("art/interface/band-hp.png") center/100% 100%}
-html body.giran-chrome #giran-vitals>div:last-child meter::-webkit-meter-optimum-value{background:#366f80 url("art/interface/band-mp.png") center/100% 100%}
+html body.giran-chrome #giran-vitals meter::-webkit-meter-optimum-value{background:#9e3321 var(--lm-5961034f88dd,url("art/interface/band-hp.png")) center/100% 100%}
+html body.giran-chrome #giran-vitals>div:last-child meter::-webkit-meter-optimum-value{background:#366f80 var(--lm-4e834a2ae257,url("art/interface/band-mp.png")) center/100% 100%}
 html body.giran-chrome #giran-location{top:13px;left:16px;padding:5px 12px;border:1px solid #685b3e;background:#151912dc;box-shadow:0 2px 6px #0006;gap:13px}
 html body.giran-chrome #giran-location strong{font:700 18px/1.4 var(--ga-serif);letter-spacing:.04em}
 html body.giran-chrome.giran-running[data-giran-pane] #game-screen :is(#col-left,#col-right,#log-row),html body.giran-chrome.giran-running[data-giran-pane] #game-screen #map-view-panel>.panel-header{display:none!important}
-html body.giran-chrome.giran-running .ga-window{z-index:2500;position:fixed;right:16px;top:12px;bottom:calc(var(--ga-dock) + 9px);width:clamp(340px,37vw,550px);max-height:calc(100dvh - var(--ga-dock) - 22px);display:flex;flex-direction:column;min-height:180px;overflow:hidden;border:1px solid #b19565;border-radius:4px;color:var(--ga-copy);background:linear-gradient(135deg,#25271ff5,#171b16f7 68%),url("art/interface/win-stone.png") center/270px;box-shadow:inset 0 0 0 3px #544938,inset 0 0 0 4px #191a14,-7px 8px 28px #0006}
-.ga-heading{display:flex;align-items:center;flex:0 0 auto;gap:11px;padding:12px 15px 11px;margin:3px 3px 0;border-bottom:1px solid var(--ga-line);background:linear-gradient(90deg,#373628b8,#24221ed6),url("art/interface/ch-stone.png") center/auto 66px}
+html body.giran-chrome.giran-running .ga-window{z-index:2500;position:fixed;right:16px;top:12px;bottom:calc(var(--ga-dock) + 9px);width:clamp(340px,37vw,550px);max-height:calc(100dvh - var(--ga-dock) - 22px);display:flex;flex-direction:column;min-height:180px;overflow:hidden;border:1px solid #b19565;border-radius:4px;color:var(--ga-copy);background:linear-gradient(135deg,#25271ff5,#171b16f7 68%),var(--lm-6dfa34656a09,url("art/interface/win-stone.png")) center/270px;box-shadow:inset 0 0 0 3px #544938,inset 0 0 0 4px #191a14,-7px 8px 28px #0006}
+.ga-heading{display:flex;align-items:center;flex:0 0 auto;gap:11px;padding:12px 15px 11px;margin:3px 3px 0;border-bottom:1px solid var(--ga-line);background:linear-gradient(90deg,#373628b8,#24221ed6),var(--lm-ffec677ded58,url("art/interface/ch-stone.png")) center/auto 66px}
 .ga-heading h2{font:700 23px/1.25 var(--ga-serif);color:#f5db9f;letter-spacing:.12em;margin:0;flex:1}.ga-emblem{font:normal 21px/1.2 Georgia,serif;color:#c2a777;text-align:center;width:25px}
 html body.giran-chrome #giran-close{position:static!important;display:grid!important;place-items:center;inset:auto!important;width:32px;height:32px;min-height:0;padding:0;border:1px solid #756747;border-radius:3px;background:#25271de6;color:#e5d4b0;font:23px/1 Arial}
 .ga-tabs{display:flex;flex:0 0 auto;gap:2px;margin:0 4px;padding:5px 10px 0;background:#161b16b8;border-bottom:1px solid #564e3f}.ga-tabs:empty{display:none}
@@ -135,7 +135,7 @@ html body.giran-chrome.giran-running.m-unified #giran-location{display:flex!impo
 html body.giran-chrome .ga-content .ga-native-body{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100px!important;max-height:none!important;overflow:visible!important;padding:0!important;border-image:none!important}
 .ga-world-feed{min-height:150px;max-height:52dvh;overflow:auto}.ga-native-feed{display:block!important;max-height:48dvh;overflow:auto}.ga-world-input{display:flex;gap:8px}.ga-world-input input{flex:1}
 html body.giran-chrome .ga-content #giran-tools.ga-room{display:flex!important;position:static!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;box-shadow:none!important;border:0!important;background:transparent!important;padding:0!important;overflow:visible!important}.ga-room>h2{display:none}
-html body.giran-chrome.giran-running #town-interaction-container:not(.hidden){border:1px solid #a88d5c!important;border-image:none!important;border-radius:3px!important;background:linear-gradient(145deg,#292c22fa,#191c17fa),url("art/interface/win-stone.png")!important;color:#eadfc5}
+html body.giran-chrome.giran-running #town-interaction-container:not(.hidden){border:1px solid #a88d5c!important;border-image:none!important;border-radius:3px!important;background:linear-gradient(145deg,#292c22fa,#191c17fa),var(--lm-6dfa34656a09,url("art/interface/win-stone.png"))!important;color:#eadfc5}
 html body.giran-chrome.giran-running #town-npc-map .tn-label{background:#1a251cdd;border:1px solid #7d805c;border-radius:2px;color:#ebd9a2;font-family:var(--ga-serif)}
 html body.giran-chrome.giran-running.m-unified :is(#lm-header,#lm-nav,#lm-subnav,#m-nav,#m-status){display:none!important}
 html body.giran-chrome.giran-running.m-unified #game-screen #col-center{display:block!important}
@@ -294,7 +294,7 @@ html.afk-wc-muted .giran-running .ga-chat:has(.ga-chat-channel:first-of-type:not
 #giran-console #tab-equip[data-layout] .classic-slot-name {display:block!important;color:#beb1c3;font-size:12px;white-space:nowrap}
 #giran-console #tab-equip[data-layout=list] .classic-name-box>span+span {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #giran-console #tab-equip[data-layout] .classic-item-lock-badge {width:12px;height:12px;font-size:9px;position:absolute;right:2px;top:2px}
-.ico-functions{font-size:0;background-image:url("art/interface/pc-ic-opt.png")}
+.ico-functions{font-size:0;background-image:var(--lm-02a13660216f,url("art/interface/pc-ic-opt.png"))}
 html body.giran-chrome #giran-dock .ga-journey {border:1px solid #84714f;background:#342e32;color:#f0d291;min-height:37px}
 @media(min-width:1101px) and (min-height:521px),(min-width:1101px){
  html body.giran-chrome.giran-running #giran-dock {grid-template-areas:"pilot hunt hot journey nav";grid-template-columns:minmax(138px,195px) 120px 168px 45px minmax(250px,1fr);gap:6px;width:min(940px,calc(100% - 16px))}

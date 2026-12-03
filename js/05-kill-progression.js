@@ -553,7 +553,10 @@ function killMob(idx) {
     }
 
     // === 怪物專屬掉落（依「怪物掉落資料.md」）：每樣物品各自獨立判定一次 ===
-    let dropList = (_kbNoReward || !dedicatedDropName) ? [] : (MOB_DROPS[dedicatedDropName] || []);   // 🔧 魔獸軍王之室：除頭目外不掉落物品
+    let dropList = (_kbNoReward || !dedicatedDropName) ? [] : (MOB_DROPS[dedicatedDropName] || []);
+    // 12-04：地界編號的怪不走專屬掉落表（同名的一般怪掉落不能套給牠），結果掛在牠身上的 126 件新遺物也一起被擋掉、永遠掉不出來。
+    //   只放行「新遺物（relic_r126_）」這一種，其餘照舊不掉。
+    if (!_kbNoReward && mob._giranGeneralLoot) dropList = (MOB_DROPS[mob.n] || []).filter(e => typeof e[0] === 'string' && e[0].indexOf('relic_r126_') === 0);   // 🔧 魔獸軍王之室：除頭目外不掉落物品
     if (dedicatedDropName && typeof window.__afkDropListFilter === 'function') { try { dropList = window.__afkDropListFilter(mob, dropList) || dropList; } catch (e) {} }   /* 🔌 加掛版補丁:掉落表過濾 */
     let _dropBase = (mob._dream ? 8 : (mob._grace ? 10 : (mob._sherine ? (mob._sherineMad ? 5 : 3) : 1)));   /* 🔌 加掛版補丁:夢艷地獄 ×8 */   // 🔮 席琳的世界 ×3（瘋狂×5）／恩賜怪 ×10
     if (mob._dream && typeof window.__afkDreamDropBase === 'function') _dropBase = window.__afkDreamDropBase();   /* 🔌 加掛版補丁:夢域鏡掉寶倍率 */

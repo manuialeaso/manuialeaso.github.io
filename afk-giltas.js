@@ -327,7 +327,7 @@
   var donorPool = null;
   var donors = function () {
     if (donorPool) return donorPool;
-    donorPool = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && d.relic && d.type === 'wpn' && !d.gmOnly && id.indexOf('~') < 0 && /^(relic_|wpn_)[a-z0-9_]+$/.test(id); });
+    donorPool = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && d.relic && !d.wbRelic && d.type === 'wpn' && !d.gmOnly && id.indexOf('~') < 0 && /^(relic_|wpn_)[a-z0-9_]+$/.test(id); });
     return donorPool;
   };
   var ID_RE = /wpn_gt_sword(?:~(?:relic_|wpn_)[a-z0-9_]+){5}/g;

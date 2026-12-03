@@ -2637,6 +2637,13 @@ function renderSquadPanel() {
         + '||G:' + ((typeof guardTeamSignature === 'function') ? guardTeamSignature() : '');   // 🏰 城堡護衛血量/倒地/復活倒數變動才重建
     let sigSkill = _sigAllies + '||E:' + allies.map(a => a.elfEle || '').join(',');   // 🩹 v3.2.74 skill 分頁只看傭兵名單/等級→戰鬥中寵物/召喚掉血不重建·開啟的技能下拉不被關
     // 🧝 v3.8.5 追加 elfEle：來源妖精換屬性後 refreshAllyOnce 重建快照時名字/等級都沒變 → 簽章不動 → 技能下拉與自動維持勾選會停在舊屬性的清單（該隱藏的沒隱藏）
+    // 12-04 玩家回報（手機）：寵物的「HP<幾% 喝水」設不了。戰鬥中寵物／召喚物血量每變 5% 這一區就整個重建，
+    //   手機鍵盤還沒打完，輸入框就被換成新的。→ 正在這一區的輸入框打字時（最近 6 秒有動作）先不重建。
+    if (!window._squadTypeHook) {
+        window._squadTypeHook = true;
+        ['focusin', 'input', 'keydown', 'pointerdown'].forEach(ev => document.addEventListener(ev, e => { let t = e.target; if (t && t.tagName === 'INPUT' && t.closest && t.closest('#squad-tab-team')) window._squadTypingAt = Date.now(); }, true));
+    }
+    { let _ae = document.activeElement; if (_ae && _ae.tagName === 'INPUT' && _ae.closest && _ae.closest('#squad-tab-team') && Date.now() - (window._squadTypingAt || 0) < 6000) return; }
     let _squadRebuilt = false;
     if (sigTeam !== _squadSigTeam) {
         _squadSigTeam = sigTeam;

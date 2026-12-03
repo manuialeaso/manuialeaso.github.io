@@ -178,9 +178,20 @@ function _lzSet(key, jsonStr) {
   return false;
 }
 // 解壓讀取：'LZ1:' 前綴→解壓；否則原樣回傳（相容舊明文存檔）。回傳 JSON 字串或 null（key 不存在）
+// ⚡ 12-02 效能：防竄改檢查每隔幾秒會把各角色的存檔讀出來解壓一次，每次 5～10 毫秒（畫面會頓一下）。
+//    存檔內容沒變時直接用上次解壓的結果（字串不可變，沒有被改到的風險）。只記 80 萬字以內的、最多 8 份。
+var _lzMemo = new Map();
 function _lzGet(key) {
   var raw = _lsGet(key); if (raw == null) return null;
-  if (raw.slice(0, 4) === 'LZ1:') { try { return LZString.decompressFromUTF16(raw.slice(4)); } catch (e) { return null; } }
+  if (raw.slice(0, 4) === 'LZ1:') {
+    var m = _lzMemo.get(key);
+    if (m && m.raw === raw) return m.out;
+    try {
+      var out = LZString.decompressFromUTF16(raw.slice(4));
+      if (raw.length <= 800000 && typeof out === 'string') { _lzMemo.delete(key); _lzMemo.set(key, { raw: raw, out: out }); if (_lzMemo.size > 8) _lzMemo.delete(_lzMemo.keys().next().value); }
+      return out;
+    } catch (e) { return null; }
+  }
   return raw;
 }
 

@@ -75,6 +75,7 @@ function battleActions(field,resolve,available) {
     const main=(records||[]).filter(t=>t.kind===kind);
     const refs=recipients(main.length?main:records);
     if(kind==='basic'&&!refs.length)return;
+    if(skill.plan)window.GiranBattleFx.classSkill(who,skill,records||[],options.kind!=='aim',refs[0]?.who);
     const priority=kind==='basic'?0:['大絕','龍魔法'].includes(skill.type)?3:2;
     const now=performance.now();
     poseFor(source,refs,kind,now,priority);
@@ -85,7 +86,7 @@ function battleActions(field,resolve,available) {
     if(priority===2 && current && current.source.id===source.id && now-last<2600) return;
     if(priority===0 && !source.ranged && refs[0] && Math.hypot(refs[0].x-source.x,refs[0].y-source.y)>76) return;
     featured={source,refs,kind,name:skill.name,
-      time:now,until:now+(priority===0?1260:priority===3?2600:2180),priority,nativeFx:options.nativeFx};
+      time:now,until:now+(priority===0?1260:priority===3?2600:2180),priority,nativeFx:options.nativeFx || !!skill.plan};
     lastFeatured.set(source.id,now);
   }
   // Merge native spells that visit multiple victims inside the same game tick.
@@ -109,7 +110,7 @@ function battleActions(field,resolve,available) {
       for(const e of entries.sort((a,b)=>(a.kind==='basic')-(b.kind==='basic') ||
         (lastFeatured.get(resolve(a.who)?.id)??-Infinity)-(lastFeatured.get(resolve(b.who)?.id)??-Infinity))) {
         const k=e.kind==='support'?'buff':e.kind;
-        const nativeFx=k==='spell' && typeof SPELL_FX!=='undefined' && !!SPELL_FX[e.name];
+        const nativeFx=['spell','heal','buff'].includes(k);
         active(e.who,{name:e.name},e.records,{kind:k,nativeFx});
       }
     });
@@ -169,27 +170,9 @@ function battleActions(field,resolve,available) {
     return true;
   }
   function spellFx(who,name,target) {
-    if(!available())return false;
+    if (!available()) return false;
     native(who,name,target,'spell');
-    const generation=serial;
-    setTimeout(()=>{
-      if(serial!==generation)return;
-      const shown=featured?.source.who===who && featured.name===name?featured:null;
-      if(!available() || !resolve(target)?.el?.isConnected) {
-        if(shown)shown.nativeFx=false;
-        return;
-      }
-      try {window.playSpellFx(name,target,who);} catch(e) {if(shown)shown.nativeFx=false;return;}
-      if(!shown)return;
-      const owner=who===player?'player':'ally:'+String(who._slot||who.enSeed||'unknown');
-      const key=name+'|'+target.uid+'|'+owner;
-      const layers=Array.from(document.querySelectorAll('#vfx-layer .vfx-spell[data-fxkey]')).filter(el=>el.dataset.fxkey===key);
-      if(layers.length) {
-        for(const el of layers)el.classList.add('dm-featured-fx');
-      } else {
-        shown.nativeFx=false;
-      }
-    },180);
+    window.playSpellFx(name,target,who);
     return true;
   }
   function ellipse(x,y,rx,ry,color,alpha,width=1.4) {
@@ -244,9 +227,9 @@ function battleActions(field,resolve,available) {
     if(age<520)ellipse(s.x,s.y+1,rx+age/58,rx*.38+age/155,color,.52*(1-age/520),1);
     const end=event.refs.filter(t=>t.id!==s.id).map(point).find(Boolean);
     const hand={x:s.x+(end?Math.sign(end.x-s.x):1)*Math.min(12,s.h*.17),y:s.y-s.h*.57};
-    const visualDelivery=!secondary && (event.kind==='spell' || event.kind==='hit' && s.ranged) && !event.nativeFx ||
-      event.kind==='heal' || !secondary && ['guard','buff'].includes(event.kind);
-    if(age<700 && (!secondary || event.kind==='heal' || event.kind==='mana')) {
+    const visualDelivery=!event.nativeFx && (!secondary && (event.kind==='spell'||event.kind==='hit'&&s.ranged) ||
+      event.kind==='heal' || !secondary && ['guard','buff'].includes(event.kind));
+    if(!event.nativeFx && age<700 && (!secondary || event.kind==='heal' || event.kind==='mana')) {
       glint(hand.x,hand.y,3+4*Math.sin(Math.min(1,age/700)*Math.PI),color,1-age/750);
     }
     if(end && visualDelivery && age>=200 && age<725) {
@@ -257,9 +240,8 @@ function battleActions(field,resolve,available) {
       for(let i=0;i<7;i++){const [x,y]=at(Math.max(0,t-(6-i)*.026));if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
       ctx.stroke();glint(...at(t),5,color,.98);
     }
-    if(!secondary)window.GiranSpells?.draw(ctx,event.name,s,end,age,event.nativeFx);
     const impact=visualDelivery&&end?710:secondary?40:310;
-    if(event.kind!=='aim' && age>=impact && age<impact+680) {
+    if(!event.nativeFx && event.kind!=='aim' && age>=impact && age<impact+680) {
       const t=(age-impact)/680;
       for(const ref of event.refs) {
         const p=point(ref);if(!p)continue;
@@ -279,7 +261,7 @@ function battleActions(field,resolve,available) {
     const point=resolve(mob);if(!available()||!point)return;
     const now=performance.now(),prior=impacts.get(mob);
     if(prior&&now-prior.start<100)return;
-    if(impacts.size>=8)impacts.delete(impacts.keys().next().value);
+    if(impacts.size>=5)impacts.delete(impacts.keys().next().value);
     const color=({fire:'#ff9467',water:'#9bdcff',wind:'#afefc2',earth:'#e8c38c'})[element]||'#ffe0a1';
     impacts.set(mob,{start:now,x:point.x,y:point.y,h:point.h,color});
     if(point.actor)point.actor.hurtUntil=now+250;
@@ -290,6 +272,7 @@ function battleActions(field,resolve,available) {
   }
   let lastDraw=false;
   function frame(now,w,h) {
+    if(document.hidden || window.__vfxOff)return;
     if(!lastDraw&&!featured&&!passive&&!arrivals.size&&!impacts.size)return;
     lastDraw=!!(featured||passive||arrivals.size||impacts.size);
     if(fx.width!==w||fx.height!==h){fx.width=w;fx.height=h;}
@@ -300,9 +283,10 @@ function battleActions(field,resolve,available) {
       const pos=resolve(mob)||impact;
       const x=pos.x,y=pos.y-impact.h*.53;
       ctx.save();ctx.translate(x,y);ctx.rotate(-.58);ctx.globalAlpha=.96*(1-age);
-      ctx.fillStyle=impact.color;const r=8+18*age;
+      ctx.fillStyle=impact.color;const r=10+21*age;
       ctx.beginPath();ctx.moveTo(-r,3);ctx.quadraticCurveTo(2,-6,r,-3);ctx.quadraticCurveTo(0,2,-r,3);ctx.fill();
-      glint(0,0,3+5*(1-age),impact.color,1-age);ctx.restore();
+      glint(0,0,3+6*(1-age),impact.color,1-age);
+      if(age<.36)glint(0,0,3*(1-age),'#fff5df',1-age*2);ctx.restore();
     }
     for(const [mob,entry] of arrivals) {
       const t=cap((now-entry.start)/720,0,1);
@@ -375,6 +359,7 @@ function battleActions(field,resolve,available) {
       if(el.dmSwing){el.dmSwing.cancel();el.dmSwing=null;}
     }
   }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
   return {active,native,memberCast,spellFx,proc,pose,rect,screenRect,arrival,hit,frame,reset};
 }
 

@@ -23,7 +23,7 @@
   };
   // 玩家 2026-10-23：天上失敗給鑽石卡碎片；時空失敗累加成功率、給時空變身碎片與鑽石卡；碎片 30 枚指定時空變身（封印型態），10 枚解除封印
   var DSHARD = 'afk_card_diamond_shard', STSHARD = 'afk_card_spacetime_shard', ST_BONUS = .05, ST_CAP = .5, DSHARD_COST = 5, ST_PICK = 30, ST_UNSEAL = 10;
-  var CHOICE = 'afk_card_celestial_choice', FRAGMENT = 'afk_card_celestial_fragment', DIAMOND_CHOICE = 'afk_card_diamond_missing_choice';
+  var CHOICE = 'afk_card_celestial_choice', ANYCHOICE = 'afk_card_mst_choice', FRAGMENT = 'afk_card_celestial_fragment', DIAMOND_CHOICE = 'afk_card_diamond_missing_choice';
   var catalog = {mythic:[],celestial:[],spacetime:[],samsara:[]}, byId = Object.create(null), byName = Object.create(null);
   // 唯一卡（例如副本掉落的「支配者吉爾塔斯」，row.unique）：不進合成隨機池、碎片指定，也不算進「時空收集滿」
   var poolOf = function (t) { return (catalog[t] || []).filter(function (r) { return !r.unique; }); };
@@ -328,6 +328,17 @@
     return transaction(function(){var row=byId[id];if(!row)return {ok:false,msg:'找不到這張卡片。'};return {ok:true,reward:grant(row)};});
   }
   // The mail transaction commits the card, currencies and receipt together.
+  // 12-03（Ping）：世界王／多人副本的兌換——聖衣自選（拿一件還沒有的，封印型態）與聖衣點亮（替已經有的那件解除封印）
+  function grantClothVoucher(id,mode) {
+    var row=byId[id];
+    if(!window.AFK_CARD_CODEX||!window.AFK_CARD_CODEX.isOpen(player))return {ok:false,msg:'變身卡冊還沒開放'};
+    if(!row||row.tier!=='samsara'||row.unique)return {ok:false,msg:'請選擇一件聖衣'};
+    var s=data(player,true);
+    if(mode==='pick'){if(owned(id,player))return {ok:false,msg:'你已經有這件聖衣了'};}
+    else {if(!owned(id,player))return {ok:false,msg:'你還沒有這件聖衣'};if(!s.sealed||!s.sealed[id])return {ok:false,msg:'這件聖衣已經解除封印了'};}
+    var result=grant(row,false);syncUnlocks(player);
+    return {ok:true,reward:result,text:rewardText(result)};
+  }
   function grantSignInCard(tier,id) {
     var row=byId[id];
     if(!window.AFK_CARD_CODEX.isOpen(player)||!['mythic','celestial','spacetime'].includes(tier)||!row||row.tier!==tier||row.unique||row.id==='spacetime_giltas')throw Error('無法領取這張簽到卡');
@@ -374,8 +385,9 @@
   function chooseReward(uid,id) {
     var result=transaction(function(){
       var it=player.inv.find(function(x){return x.uid===uid;}),row=byId[id];
-      if(!it || it.id!==CHOICE || it.lock || count(it)<1)return {ok:false,msg:'請先準備未鎖定的天上卡自選。'};
-      if(!row || row.tier!=='celestial')return {ok:false,msg:'請選擇一張天上卡。'};
+      if(!it || (it.id!==CHOICE && it.id!==ANYCHOICE) || it.lock || count(it)<1)return {ok:false,msg:'請先準備未鎖定的自選卡。'};
+      if(it.id===ANYCHOICE){if(!row || row.unique || ['mythic','spacetime','celestial'].indexOf(row.tier)<0)return {ok:false,msg:'請選擇一張神話、時空或天上卡。'};}
+      else if(!row || row.tier!=='celestial')return {ok:false,msg:'請選擇一張天上卡。'};
       take([it],1);return {ok:true,reward:grant(row)};
     });
     say(result.ok?rewardText(result.reward):result.msg);
@@ -440,12 +452,13 @@
     if(actor&&actor.poly&&(actor.poly.cardAscensionId||actor.poly.cardMonster)){actor.poly=null;if(actor.buffs)actor.buffs.poly=0;return true;}return false;
   }
 
+  DB.items[ANYCHOICE]={n:'變身卡自選（神話／時空／天上）',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/白金卡.png',d:'映著三種光的空白卡面。可自選一張神話、時空或天上卡：沒有的永久解鎖，已有的升 1 星。'};
   DB.items[CHOICE]={n:'天上卡自選',type:'misc',eff:'afk_asc_choice',p:0,gachaWeight:0,c:'text-yellow-300',img:'assets/icons/items/白金卡.png',d:'以天界羽毛凝成的空白卡面，等待被寫上一個名字。可自選一張天上卡：沒有的永久解鎖，已有的升 1 星。'};
   DB.items[FRAGMENT]={n:'天上自選碎片',type:'misc',eff:'afk_asc_fragment',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/格利芬羽毛.png',d:'碎裂的天界卡面，邊緣仍透著微光。集滿 10 枚使用，換取 1 張天上卡自選。'};
   DB.items[DIAMOND_CHOICE]={n:'鑽石卡自選（未收藏）',type:'misc',eff:'afk_asc_diamond_choice',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/鑽石卡.png',d:'映著萬千魔物倒影的鑽石券。自選一隻尚未登錄鑽石卡的怪物（已登錄普卡至白金卡仍可選）；若已全數登錄，此券會留到有新卡可選。'};
   DB.items[DSHARD]={n:'鑽石卡碎片',type:'misc',eff:'afk_asc_dshard',p:0,gachaWeight:0,c:'c-card-diamond',img:'assets/icons/items/品質鑽石.png',d:'天上卡合成失敗時迸落的鑽石碎屑，仍殘留著魔物的魂影。集滿 5 枚使用，合成 1 張隨機的尚未收藏鑽石卡。'};
   DB.items[STSHARD]={n:'時空變身碎片',type:'misc',eff:'afk_asc_stshard',p:0,gachaWeight:0,c:'text-violet-300',img:'assets/icons/items/時空裂痕碎片.png',d:'自時空裂隙剝落的碎片，握在掌中能感覺光陰倒流。時空／聖衣卡合成失敗時取得：30 枚可指定 1 種時空變身（封印型態，效果減半），10 枚可解除 1 種時空變身的封印。'};
-  [CHOICE,FRAGMENT,DIAMOND_CHOICE,DSHARD,STSHARD].forEach(function(id){
+  [CHOICE,ANYCHOICE,FRAGMENT,DIAMOND_CHOICE,DSHARD,STSHARD].forEach(function(id){
     if(typeof miscCatKey!=='function'||typeof MISC_CAT_ITEMS==='undefined')return;
     var k=miscCatKey(id,DB.items[id]);if(k&&MISC_CAT_ITEMS[k]&&!MISC_ITEM_CAT[id]){MISC_CAT_ITEMS[k].push(id);MISC_ITEM_CAT[id]=k;if(typeof OBTAINABLE_MISC!=='undefined')OBTAINABLE_MISC[id]=true;}
   });
@@ -736,8 +749,11 @@
     host.querySelector('[data-poly]').onclick=function(){var it=player.inv.find(function(x){return x.id==='scroll_poly'&&count(x)>0;});if(!it){say('你身上沒有變形卷軸。');return;}closeCollection();useItem(it.uid);};drawCollection();
   }
   function openChoice(uid){
-    var host=createModal('天上卡自選');host.innerHTML='<p>選一張天上卡：沒有的會點亮卡冊，已有的升 1 星（最多 7 星）。</p>';
-    catalog.celestial.forEach(function(row){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.choiceCard=row.id;b.innerHTML='<strong>'+escape(row.n)+(owned(row.id,player)?' · '+(starsOf(row.id,player)>=7?'已滿 7 星':starsOf(row.id,player)+' 星'):' · 未點亮')+'</strong><span>'+escape(row.desc)+'</span>';b.onclick=function(){chooseReward(uid,row.id);};host.appendChild(b);});
+    // 12-03（Ping）：世界王／多人討伐換的自選卡，神話、時空、天上都可以選
+    var src=player&&player.inv&&player.inv.find(function(x){return x.uid===uid;}),any=!!(src&&src.id===ANYCHOICE);
+    var host=createModal(any?'變身卡自選（神話／時空／天上）':'天上卡自選');host.innerHTML=any?'<p>選一張神話、時空或天上卡：沒有的會點亮卡冊，已有的升 1 星（最多 7 星）。</p>':'<p>選一張天上卡：沒有的會點亮卡冊，已有的升 1 星（最多 7 星）。</p>';
+    var TN={mythic:'神話',spacetime:'時空',celestial:'天上'};
+    (any?poolOf('mythic').concat(poolOf('spacetime'),poolOf('celestial')):catalog.celestial).forEach(function(row){var b=document.createElement('button');b.type='button';b.className='btn afk-ca-form';b.dataset.choiceCard=row.id;b.innerHTML='<strong>'+(any?'〔'+TN[row.tier]+'〕':'')+escape(row.n)+(owned(row.id,player)?' · '+(starsOf(row.id,player)>=7?'已滿 7 星':starsOf(row.id,player)+' 星'):' · 未點亮')+'</strong><span>'+escape(row.desc)+'</span>';b.onclick=function(){chooseReward(uid,row.id);};host.appendChild(b);});
   }
   function openSpacetimePick(){
     if(!enabled()||!player||!player.cls)return;
@@ -764,6 +780,6 @@
 
   var style=document.createElement('style');style.textContent='.afk-ca-tip{font-size:12.5px;color:#94a3b8;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:6px 8px;margin:0 0 8px;line-height:1.5}.afk-ca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:4px 0 8px}.afk-ca-form.afk-ca-tile{align-items:center;text-align:center;padding:6px 4px!important;margin:0}.afk-ca-tile .afk-th{width:64px;height:68px}.afk-ca-tile strong{font-size:12.5px;line-height:1.25;margin-top:2px;word-break:keep-all}.afk-ca-tile small.afk-ca-lv{font-size:10.5px;color:#94a3b8}.afk-ca-tile .afk-ca-off{font-size:10.5px}.afk-ca-tile.afk-ca-cur{border-color:#facc15!important;box-shadow:inset 0 0 8px rgba(250,204,21,.25)}.afk-ca-viewbtn{display:block;margin:-4px 0 8px auto;padding:4px 10px!important;font-size:12.5px}.afk-ca-form.afk-ca-dim{opacity:.45;filter:grayscale(1);cursor:not-allowed}.afk-ca-off{color:#94a3b8;font-weight:700}.afk-ca-panel{padding:14px;border-top:1px solid #334155;color:#e2e8f0}.afk-ca-panel h3,.afk-ca-dialog h3{font-weight:700;margin:8px 0}.afk-ca-panel p,.afk-ca-dialog p{font-size:12px;color:#94a3b8;margin:8px 0}.afk-ca-tier{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #334155;background:#0f172a;padding:10px;border-radius:8px;margin:8px 0}.afk-ca-tier small{flex-basis:100%;color:#94a3b8;font-size:12px}.afk-ca-tier .btn{margin-left:auto}.afk-ca-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.afk-ca-overlay{position:fixed;inset:0;z-index:10001;background:#020617cf;display:flex;align-items:center;justify-content:center;padding:14px 12px 12px;box-sizing:border-box}.afk-ca-dialog{width:min(620px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #64748b;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px}#afk-card-ascension-body{min-height:0;overflow:auto;overscroll-behavior:contain}.afk-ca-dialog header{flex-shrink:0;padding-bottom:8px}.afk-ca-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px}.afk-ca-dialog header button{padding:6px 10px;color:#cbd5e1}.afk-ca-form{display:flex;flex-direction:column;text-align:left;padding:10px!important;white-space:normal;margin:3px 0;width:100%}.afk-ca-form span{font-size:11px;color:#94a3b8;margin-top:4px}.afk-ca-search{background:#020617;color:#e2e8f0;border:1px solid #475569;padding:8px;margin:0 0 10px;border-radius:6px}.afk-ca-panel button:disabled{opacity:.45;cursor:not-allowed}.afk-ca-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.afk-ca-tab{padding:4px 10px!important;font-size:12px;border:1px solid #475569;border-radius:6px;color:#cbd5e1}#afk-card-poly-tabs .afk-ca-tab.on{background:#854d0e!important;border-color:#f59e0b!important;color:#fef3c7!important}.afk-ca-tab:disabled{opacity:.35}.afk-ca-sub{font-weight:700;color:#fcd34d;margin:10px 0 4px;font-size:13px;border-bottom:1px solid #334155}.afk-ca-sub.minor{color:#94a3b8;font-size:12px;font-weight:600}.afk-ca-lv{color:#94a3b8;font-weight:400}.afk-ca-sec>summary{cursor:pointer;list-style:revert}';document.head.appendChild(style);
   var publicRules={};TIERS.forEach(function(t){publicRules[t]=Object.freeze(Object.assign({},RULES[t]));});Object.freeze(publicRules);
-  window.AFK_CARD_ASCENSION={grantSignInCard:grantSignInCard,synthesizeAll:synthesizeAll,formOk:formOk,nativeLv:nativeLv,matCount:matCount,platinumRegion:platinumRegion,copiesOf:copiesOf,starsOf:starsOf,maxCopies:MAX_COPIES,renderSynth:renderSynth,rules:publicRules,cost:5,pityFailures:10,catalog:catalog,registerCatalog:registerCatalog,status:status,owned:owned,listOwned:listOwned,diamondOwned:diamondOwned,diamondFull:diamondFull,completedRegions:completedRegions,canUseForm:canUseForm,active:active,resolve:resolve,synthesize:synthesize,acquire:acquire,chooseReward:chooseReward,chooseDiamondReward:chooseDiamondReward,exchangeFragments:exchangeFragments,exchangeDiamondShards:exchangeDiamondShards,chooseSpacetime:chooseSpacetime,unsealSpacetime:unsealSpacetime,openSpacetimePick:openSpacetimePick,sealed:sealed,rateOf:rateOf,samsaraCd:samsaraCd,samsaraTick:samsaraTick,samsaraFightMax:SAMSARA_FIGHT,openCollection:openCollection,openChoice:openChoice,close:closeCollection,renderSynth:renderSynth,items:{choice:CHOICE,fragment:FRAGMENT,diamondChoice:DIAMOND_CHOICE,diamondShard:DSHARD,spacetimeShard:STSHARD}};
+  window.AFK_CARD_ASCENSION={grantClothVoucher:grantClothVoucher,grantSignInCard:grantSignInCard,synthesizeAll:synthesizeAll,formOk:formOk,nativeLv:nativeLv,matCount:matCount,platinumRegion:platinumRegion,copiesOf:copiesOf,starsOf:starsOf,maxCopies:MAX_COPIES,renderSynth:renderSynth,rules:publicRules,cost:5,pityFailures:10,catalog:catalog,registerCatalog:registerCatalog,status:status,owned:owned,listOwned:listOwned,diamondOwned:diamondOwned,diamondFull:diamondFull,completedRegions:completedRegions,canUseForm:canUseForm,active:active,resolve:resolve,synthesize:synthesize,acquire:acquire,chooseReward:chooseReward,chooseDiamondReward:chooseDiamondReward,exchangeFragments:exchangeFragments,exchangeDiamondShards:exchangeDiamondShards,chooseSpacetime:chooseSpacetime,unsealSpacetime:unsealSpacetime,openSpacetimePick:openSpacetimePick,sealed:sealed,rateOf:rateOf,samsaraCd:samsaraCd,samsaraTick:samsaraTick,samsaraFightMax:SAMSARA_FIGHT,openCollection:openCollection,openChoice:openChoice,close:closeCollection,renderSynth:renderSynth,items:{choice:CHOICE,fragment:FRAGMENT,diamondChoice:DIAMOND_CHOICE,diamondShard:DSHARD,spacetimeShard:STSHARD}};
   if(forms()&&forms().catalog)registerCatalog(forms().catalog);
 })();

@@ -72,6 +72,13 @@ const key = () => keyP || (keyP = (async () => {
 
 // 還原出來是不是完整的 PNG（開頭簽名＋結尾 IEND）：瀏覽器快取裡存到不完整的檔（手機內建瀏覽器斷線時）會一直解不開，要重抓
 const fullPng = b => b.length > 20 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[b.length - 8] === 0x49 && b[b.length - 7] === 0x45 && b[b.length - 6] === 0x4E && b[b.length - 5] === 0x44;
+function imageType(bytes) {
+    if (fullPng(bytes)) return 'image/png';
+    if (bytes.length < 20) return null;
+    const head=new DataView(bytes.buffer,bytes.byteOffset,20);
+    return head.getUint32(0)===0x52494646 && head.getUint32(8)===0x57454250 &&
+        head.getUint32(4,true)+8===bytes.length ? 'image/webp' : null;
+}
 
 async function loadTileImage(url, firstBytes) {
     async function imageFrom(src){
@@ -88,14 +95,14 @@ async function loadTileImage(url, firstBytes) {
             if(!response.ok)throw new Error('HTTP '+response.status);
             bytes=new Uint8Array(await response.arrayBuffer());
         }
-        return fullPng(bytes)?bytes:scramble(bytes,k);
+        return imageType(bytes)?bytes:scramble(bytes,k);
     };
     const k=await key();if(!k)throw Error('沒有金鑰');
     let bytes=await get(k,false);
-    if(!fullPng(bytes))bytes=await get(k,true);
-    if(!fullPng(bytes))throw Error('圖片解不開（重抓後還是不完整）');
-    const png=new Blob([bytes],{type:'image/png'});
-    const src=URL.createObjectURL(png);
+    if(!imageType(bytes))bytes=await get(k,true);
+    const type=imageType(bytes);
+    if(!type)throw Error('圖片解不開（重抓後還是不完整）');
+    const src=URL.createObjectURL(new Blob([bytes],{type}));
     try{return await imageFrom(src);}finally{URL.revokeObjectURL(src);}
 }
 function releaseTileImage(image){

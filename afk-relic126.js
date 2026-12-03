@@ -374,7 +374,7 @@ window.__afkRelic126SpecFn = function (K) {
     var dropsOn = false;
     var setDrops = function () {
       if (dropsOn || !tester()) return; dropsOn = true;
-      ROWS.forEach(function (r) { var l = MOB_DROPS[r.mob] || (MOB_DROPS[r.mob] = []); if (!l.some(function (e) { return e[0] === r.id; })) l.push([r.id, 0.0001]); });
+      ROWS.forEach(function (r) { if (r.tag === 'WB') return; var l = MOB_DROPS[r.mob] || (MOB_DROPS[r.mob] = []); if (!l.some(function (e) { return e[0] === r.id; })) l.push([r.id, 0.0001]); });
     };
     setDrops(); setInterval(setDrops, 5000);
 

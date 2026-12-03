@@ -64,7 +64,7 @@
   function css() {
     if (el('afk-novel-css')) return;
     var s = document.createElement('style'); s.id = 'afk-novel-css';
-    s.textContent = '#afk-novel{position:fixed;inset:0;z-index:9000;background:rgba(2,6,23,.92);display:flex;flex-direction:column;color:#e2e8f0}'
+    s.textContent = '#afk-novel{position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.92);display:flex;flex-direction:column;color:#e2e8f0}'
       + '#afk-novel .nv-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #334155;background:#0f172a}'
       + '#afk-novel .nv-head b{flex:1;color:#fcd34d;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
       + '#afk-novel button{background:#334155;border:1px solid #475569;color:#e2e8f0;border-radius:8px;padding:6px 10px;font-size:14px}'

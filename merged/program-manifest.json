@@ -273,8 +273,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-bosstrack.js?v=88c384707ba0",
-      "sha256": "88c384707ba0ae7e2839149345c877889379a49758ed850f9a9fa6209a73a310",
+      "url": "afk-bosstrack.js?v=f82e885a4687",
+      "sha256": "f82e885a46872b901046290fbcc9d04fb15b5ef685d6070ac4a6df5193c5ac75",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -285,6 +285,11 @@
     {
       "url": "afk-boxkey.js?v=52f73b9c89ab",
       "sha256": "52f73b9c89ab5307a4d9a2192b669afefe2a5b173277f1ed935eb1a4c8ec1f70",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-bracedim.js?v=79f8a175edaf",
+      "sha256": "79f8a175edafaf289a74f5573074f0f5a4a94a5df98b56a9c7b3ed5454cc2cfa",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -323,13 +328,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-card-ascension.js?v=b13d30df3b9a",
-      "sha256": "b13d30df3b9ab31ff3ac93fc6dfd06f918dee63d2a53d27186896a7eb460131e",
+      "url": "afk-card-ascension.js?v=249cd78e6368",
+      "sha256": "249cd78e6368429a52ea44c0ea44f079f01d8d1c58e08a3e7aebbf35f5cec271",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-card-codex.js?v=fa9ca9f2962f",
-      "sha256": "fa9ca9f2962f9ed3e25bd5774abf19729316fd91762f1355625ba096e1bb89fe",
+      "url": "afk-card-codex.js?v=4855cd38974a",
+      "sha256": "4855cd38974a302a0b54f817f281da8ac99a06f027b140d688a383745127605b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -358,8 +363,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-carve.js?v=809f519558eb",
-      "sha256": "809f519558eb31b92e4b8cf3fa536d2ca1df49a3f922496a41705e51cfe79e98",
+      "url": "afk-carve.js?v=7709d593a444",
+      "sha256": "7709d593a444a4692599f8e44a62802d42c261d35ab3b535af17a498aa97c528",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -503,8 +508,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-dimrift.js?v=be8d32962cc9",
-      "sha256": "be8d32962cc9bbfca2d25626c7c69f8b98fbddcfce414b7911f01615e836fecd",
+      "url": "afk-dimrift.js?v=2c3cba55cd4e",
+      "sha256": "2c3cba55cd4ebf9852f9ac459a1eb6a96e7dfaa63c605619d1c1074766d49a1c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -608,8 +613,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-dup-frames.js?v=5ba22b5f1ea6",
-      "sha256": "5ba22b5f1ea6d919c2cb29985bc3033a247111fa4c0f52a6544d05ceacf79924",
+      "url": "afk-dup-frames.js?v=e00a56f83993",
+      "sha256": "e00a56f839937e16228f252aa5b9eedd0e3bfaa9f178fe4ec1089f71354c798c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -723,13 +728,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-game-guide.js?v=7ddc5b643356",
-      "sha256": "7ddc5b643356dce8439c1e01ccee4be9c89f5e61be6ebeb51185671732db427d",
+      "url": "afk-game-guide.js?v=f6b2cd6dbdd0",
+      "sha256": "f6b2cd6dbdd069c46cfea7a24a812c05f2cc28e352a5c9a987e557931df96cf2",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-gamehall.js?v=3e38040c04cb",
-      "sha256": "3e38040c04cb11bd1ab75a1c03101da52d740c2f03f0554f7739438c6442ae5d",
+      "url": "afk-gamehall.js?v=dfda132310b1",
+      "sha256": "dfda132310b122b0f83e9df9553ba5ddc9c284dec206531dc871c5fdc6c3abd6",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -748,8 +753,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-giltas.js?v=e16ae9f393a1",
-      "sha256": "e16ae9f393a1631e2ef5a795c21a7e5087c0b79048635ba9ea34b84f8891e698",
+      "url": "afk-giltas.js?v=4685e473346d",
+      "sha256": "4685e473346d4be4dc62252a40f853fe4c64f36427cf7b144c5aa15e553f5f2b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -833,8 +838,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-hotbar.js?v=eea06832fc0f",
-      "sha256": "eea06832fc0f4fd66afe2cdfdf36aedc22702a74bc83b527c00c232dd65824d4",
+      "url": "afk-hotbar.js?v=8d17e62fc7f6",
+      "sha256": "8d17e62fc7f6d72ca033cac55f76df8a6b78fb3126557e48c55401c68f725df8",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -988,8 +993,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-mapsync.js?v=3349ebbc7cc1",
-      "sha256": "3349ebbc7cc15bcaab49f4fc5ee708c08e407ff1e92550f556ea438f9aea9067",
+      "url": "afk-mapsync.js?v=8e09a12b398e",
+      "sha256": "8e09a12b398efbfbcb33abfd563d8375d0833ed849f08b980958f68d59be9ab8",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1093,8 +1098,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-novel.js?v=296e04563a99",
-      "sha256": "296e04563a99ea1a6cf6632821e8ef444fba7289cd96809ced1be7e9c098433d",
+      "url": "afk-novel.js?v=38f6fcaa118e",
+      "sha256": "38f6fcaa118ebe9aa5b1547a8bd3abb9a763d3d9397cd4c4d0593e9c5352d3a1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1188,8 +1193,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-poker.js?v=f94f306a9b40",
-      "sha256": "f94f306a9b40667756eff1fae33189a2c2ab9dd2b4a1aa194c090fd59ebd7d5b",
+      "url": "afk-poker.js?v=ae816c3fc7cb",
+      "sha256": "ae816c3fc7cb53143eb81e010e8af252ded6ee9c1a1113532308f662192a22de",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1213,8 +1218,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-procfx.js?v=ae33003f885c",
-      "sha256": "ae33003f885c19429a07e3428b4f0bb663339d2c54b74c3ef616d719f4d0bfa3",
+      "url": "afk-procfx.js?v=d3d396b83ea6",
+      "sha256": "d3d396b83ea646e14935936c25fc083a99b8dbe9818e40dd2f9b8325b878de70",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1248,8 +1253,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-raid.js?v=00bdadfb1008",
-      "sha256": "00bdadfb10088581c943fb9a0d0308064f9ede2ecc302f5bda2913b9c9650f47",
+      "url": "afk-raid.js?v=f780777a86d7",
+      "sha256": "f780777a86d79183aeb5e86033d29eb740b78df2683558529fbc4ed00edeac6a",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1348,8 +1353,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic126.js?v=28cbd4b3026e",
-      "sha256": "28cbd4b3026ecd95ae512434aa47d00114eb31280b489357de0c8edd4fa148bf",
+      "url": "afk-relic126.js?v=4a19da5d812c",
+      "sha256": "4a19da5d812ccf9ec9ffd39f786d83dda9f1b3c131b8d6bdfdb50c690769e4a0",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1388,8 +1393,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relicplus.js?v=a363598ea182",
-      "sha256": "a363598ea182547fb2cb927eedc7004d7b7eb37f27e4bc7b07dd60d968930172",
+      "url": "afk-relicplus.js?v=4be75e3f1e9e",
+      "sha256": "4be75e3f1e9edd8f137939845eea08ed8085d544e4775f2aff74a497c3dbd69e",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1403,8 +1408,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relicshop.js?v=fe9e38fdcf11",
-      "sha256": "fe9e38fdcf116e4e72106f1cdf1c6f3d547d4c474fde951e4bbaf9a3efc05202",
+      "url": "afk-relicshop.js?v=f1ee167fb204",
+      "sha256": "f1ee167fb204e748be80a084534689e676a383faf0cbf6785a4a5583ff0647ae",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1533,8 +1538,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-sherine-dream.js?v=f49760451c28",
-      "sha256": "f49760451c2886e7e2f7a9715aa85f9125c25b167cab87e4edda45342095b652",
+      "url": "afk-sherine-dream.js?v=5a7d628a97e3",
+      "sha256": "5a7d628a97e317888fe1361b58e55272e49da64e3af73b73b645592908e37593",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1558,8 +1563,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-siege2.js?v=c553e3265cc8",
-      "sha256": "c553e3265cc85d2f47b01f1f3f595c8c2db28ccab175bc61688e374ca5386921",
+      "url": "afk-siege2.js?v=eeb224f3a45c",
+      "sha256": "eeb224f3a45c8d6cb8289cafb480bc6cdeafaa484a885af4837d2c9dc53bdb39",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1590,6 +1595,11 @@
     {
       "url": "afk-slotinfo.js?v=b518493dbcc2",
       "sha256": "b518493dbcc2fbb578b1c8d139ed0241db09724bdeb410ea31bbc0a7213f15a1",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-soulstage.js?v=1244b65eb8b4",
+      "sha256": "1244b65eb8b4b49288ca10a07ba0b893b9b9f598b07c791530001d6e12a79e0f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1683,8 +1693,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-tagcard.js?v=221a2a71d1a8",
-      "sha256": "221a2a71d1a8fc2b2c757b569a23a212e56f6a820673d862e4b7fbf8128ffc93",
+      "url": "afk-tagcard.js?v=93e511c5ba26",
+      "sha256": "93e511c5ba26c3b7b9202ff0774cb2607e2e568b8675d5f683cb24ebb15cb1e2",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1813,6 +1823,21 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-wbraid.js?v=7c43c859d8ed",
+      "sha256": "7c43c859d8ed541c25fc6d2dcf19ddc0847baada593f52f4a249c0f71cac33ee",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-wbrelic.js?v=e18df5aa3d32",
+      "sha256": "e18df5aa3d32ba18adc5319a94e8970df35e6949909f373a542435767c0ddba9",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-wbwiki.js?v=4917b0874b73",
+      "sha256": "4917b0874b7323fd07e810edd9c24b305d7131f3d8e0ae553695bf1f6d0fc5bb",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-wcroster.js?v=e4ba6f3d5cbe",
       "sha256": "e4ba6f3d5cbeb6df66adf272891a4b2afa01830b82cc090fa78cfb4b4b47e025",
       "type": "text/javascript; charset=utf-8"
@@ -1838,13 +1863,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=3214669c661f",
-      "sha256": "3214669c661fa2f84d5a0ffba6fcd1a8e6c42a933fd8c2440961cbc09efe1edc",
+      "url": "afk-wiki.js?v=14c03a2a21a8",
+      "sha256": "14c03a2a21a8d025fbb834decd1ac59b19b2ed4a1b9a91b9071aea3cca986d78",
       "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "afk-world-events.js?v=52bdfff34635",
       "sha256": "52bdfff346358816b18c2585628e57d0597d664bc8ae9a1d688797b1b6a2e457",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-worldboss.js?v=a06e54c6df63",
+      "sha256": "a06e54c6df6360d22f47a69e3d21d6b76884b79cc0ca4be04bb95225c9e5aa2e",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1918,8 +1948,8 @@
       "type": "application/json; charset=utf-8"
     },
     {
-      "url": "dimension-map/battle-actions.js?v=c70b53f4364b",
-      "sha256": "c70b53f4364b773ba3a5cf99636aa48bc4317062d0b4d128b3d5639c633bf9ea",
+      "url": "dimension-map/battle-actions.js?v=cab25f541702",
+      "sha256": "cab25f54170227455b4a808dabb8968afc9d1f75f12a0700a53e36dd55f75d0c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1963,8 +1993,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "dimension-map/stride-view.js?v=0ced55cf00db",
-      "sha256": "0ced55cf00db3cafd26cd192f1d8c5235ac6f9a59db15d1cf69a8f1d6a926b22",
+      "url": "dimension-map/stride-view.js?v=c96493b609ad",
+      "sha256": "c96493b609ad8fe4d4abf9a2948808f519af57831794779edd34c0128f72b3d1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1993,8 +2023,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "dimension-map/terrain-world.js?v=e07d5811b84b",
-      "sha256": "e07d5811b84bb43473575854cc6cb63130faa38fea51bfc6c1d015e07ca57f5b",
+      "url": "dimension-map/terrain-world.js?v=32cb1d81bb03",
+      "sha256": "32cb1d81bb0303ea307be87c620fdcb03f49b1670048d540c3960a51b3cdda40",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2004,7 +2034,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "c8a1391bdd2d0f3dcb4f68a849815b9522574abee68d33d1e953612607e390ea",
+      "sha256": "cad9b21200e924c27565ee8bc62bdc03eb6fb35eb41cb76492e80ea26946990d",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2014,12 +2044,12 @@
     },
     {
       "url": "index.html",
-      "sha256": "555f74817116acc83304d4f2d83b7eb24fbea7c456f49ceea8d5b2b6c9d5ca03",
+      "sha256": "e7d7bd47ee69b871201f99405baf3eb0dbfb58db831c5a298c4abd9fbc0a328e",
       "type": "text/html; charset=utf-8"
     },
     {
-      "url": "js/00-data.js?v=53419fdcc4e2",
-      "sha256": "53419fdcc4e2f4d16a16b56a226c1e5cdd1c78faf2678d56b6c88163c4f303f4",
+      "url": "js/00-data.js?v=1f7723335ea3",
+      "sha256": "1f7723335ea369c91cbb158ce92f7095e023ec5d06b670be54c620740a56cd89",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2033,23 +2063,23 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/03-combat-core.js?v=b54e0a314804",
-      "sha256": "b54e0a314804917237667bf1283b2c81942177edc7b9f1c3115da7d1c9562585",
+      "url": "js/03-combat-core.js?v=82bca0935908",
+      "sha256": "82bca093590861482615598f2cd22340f1b224c273477ca7aa59b98a6f682b97",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/04-combat-attack.js?v=ebb971717f7c",
-      "sha256": "ebb971717f7c7bab7c89b788e10acf209c1f79aac202828275dbc868315e9c73",
+      "url": "js/04-combat-attack.js?v=70d9391dfa0c",
+      "sha256": "70d9391dfa0cc820a35e63ca70b9aa13a79cca53e0a4f04d7565edcc69535bd1",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/05-kill-progression.js?v=e31dff1e28c3",
-      "sha256": "e31dff1e28c396dcde740b7de163a4d5a0905e512020e35e57af97ffcf58e008",
+      "url": "js/05-kill-progression.js?v=1d326805b452",
+      "sha256": "1d326805b45272c35199701dd30ec9d805ed54be18a7865e761263e8ba9e0049",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/06-status-allies.js?v=caba48cd9dd8",
-      "sha256": "caba48cd9dd8ffe5138e73f59fcc703fec2962cec603563db1a232cf304450f4",
+      "url": "js/06-status-allies.js?v=c4a585a9e54c",
+      "sha256": "c4a585a9e54c47dbaecc170f7038e95187b49688e76eabc57d0a27f6d53d1449",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2063,13 +2093,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/09-vfx-render.js?v=f13bd3720bb6",
-      "sha256": "f13bd3720bb662cfb008cc3bd987a609abe15c46ef54e3b862282ad9993feb04",
+      "url": "js/09-vfx-render.js?v=c92993a33c52",
+      "sha256": "c92993a33c5271808c43e22f45e388419661ff63587a5440b1e7366d99c3ec00",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/10-ui-tabs.js?v=88c2411deae0",
-      "sha256": "88c2411deae0e51d95b5134e07607b3b9afa602ef252534fe3d2a48e8857fef8",
+      "url": "js/10-ui-tabs.js?v=b924559e701a",
+      "sha256": "b924559e701ae751a6e5ef68ab4b8f49907be9543997671a542cc596e5efdbf3",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2093,8 +2123,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/15-cards.js?v=b23b33a60b1e",
-      "sha256": "b23b33a60b1eb79af4ce130c9f094befed93fa27ab2d6a20ca244aab006d074c",
+      "url": "js/15-cards.js?v=371cffb95dc8",
+      "sha256": "371cffb95dc87f0aeb40c6c298058e727fefc79d09e75dc72fa985ceb87aa3f8",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2128,8 +2158,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/22-pets.js?v=e9bd291345df",
-      "sha256": "e9bd291345df983642847145da309edd87b1fc830798bca86a41a9a5e815291f",
+      "url": "js/22-pets.js?v=81d97dc146d1",
+      "sha256": "81d97dc146d161f865690701f099db38adee9077d6c5ef62bdb46c57ba1d4752",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2138,8 +2168,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/24-pandora-relic-market.js?v=5cd98ef37566",
-      "sha256": "5cd98ef375661560a2ad2da2a1435b3628948bbabfdfc3d5e3d5add5d99b0be4",
+      "url": "js/24-pandora-relic-market.js?v=d3dc0e6c5118",
+      "sha256": "d3dc0e6c511897d5d86ee6ac8a0ed1dac8912d0a191dd10910fea2358b18ba34",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2258,8 +2288,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-combat.js?v=ed9feb7757ea",
-      "sha256": "ed9feb7757eaa99dd7f4dad300c62269dc8dec1817cbbbfb144a2c5c2c4c3a0c",
+      "url": "merged/class-combat.js?v=a082d82b31d1",
+      "sha256": "a082d82b31d18ac4b06c2da7251646a58fda78be13bebff5ea80719dc294ce2b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2443,8 +2473,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/media-router.js?v=c2c23a16f35a",
-      "sha256": "c2c23a16f35ae4cecd63484fc7dd3de8555134c2cc6d9b66d690c4fab2aed3a9",
+      "url": "merged/media-router.js?v=ccc4e3d1d733",
+      "sha256": "ccc4e3d1d73303847fe50b9cbad295ac6a97a353cb113062dd8082b88603ddca",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2609,12 +2639,12 @@
     },
     {
       "url": "recovery.html",
-      "sha256": "40acf4b459585ae6772a7053d7cea2beba3c373dcb2206137f21915e22f54da8",
+      "sha256": "08175e9352c4a1a0a57755c912ba081c8e5398d7375f1c21299f8939326812bf",
       "type": "text/html; charset=utf-8"
     },
     {
-      "url": "world/adventure-ui.css?v=ed4358910153",
-      "sha256": "ed43589101531e0a0739f51c5a48fb77e804e8f2bb5c9389bde70b26467afd87",
+      "url": "world/adventure-ui.css?v=799623ef304e",
+      "sha256": "799623ef304e9e92f02dbb078f1c366c62fefdda25835bd3c87fa8226d6e1dff",
       "type": "text/css; charset=utf-8"
     },
     {
@@ -2630,6 +2660,21 @@
     {
       "url": "world/atlas-art.js?v=24a48834f72c",
       "sha256": "24a48834f72c8e14d652e240f49eaaecf8aa055bc29fe3def8d31c1921dec0be",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "world/battle-vfx-data.js?v=e607450eef05",
+      "sha256": "e607450eef0592118ba3815fe3f4367239b890afb6ea641fda830662747220fe",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "world/battle-vfx.css?v=5fa446cd703d",
+      "sha256": "5fa446cd703dc9980832ce4dd576719a8f6da2f406797f8fde4e41593b5231c3",
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "world/battle-vfx.js?v=347ca330de91",
+      "sha256": "347ca330de91ffdfd501723a9e0dc5ba2dc988469a0fcd03a319a61160d5989b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2663,8 +2708,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/classic-interface.css?v=953e09094c6f",
-      "sha256": "953e09094c6fde34109656690837ce151dcb64c874a470846073a7bc4a660fea",
+      "url": "world/classic-interface.css?v=858878cd2451",
+      "sha256": "858878cd2451056455e1ec4006a844ce8c44a0011e57d2ae71d347a9a5d0abaa",
       "type": "text/css; charset=utf-8"
     },
     {
@@ -2718,8 +2763,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/gates.js?v=063162ef73ca",
-      "sha256": "063162ef73ca70b116933793aea50acbd7b502c02a0d3dd5405428a5961d78ad",
+      "url": "world/gates.js?v=7a96d602e929",
+      "sha256": "7a96d602e92935c3c582114c2aed357505420fd42a74d73d64f485fb6cdcdc19",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2728,8 +2773,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/giran-atlas.js?v=90a32bd36511",
-      "sha256": "90a32bd365111d18c433bdbe33ecaf711c75edcb4c1877ea1715616584dacec8",
+      "url": "world/giran-atlas.js?v=e71c23a57230",
+      "sha256": "e71c23a57230e23297065184f5891a8f7706d3395a5890a0a88e0b283b10409e",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2758,8 +2803,8 @@
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "world/journal.js?v=7a212d00ed39",
-      "sha256": "7a212d00ed39095abe53923a1151284e6f44ea2eb76a079cfbe390809ea0a3fd",
+      "url": "world/journal.js?v=ab4b98bb1025",
+      "sha256": "ab4b98bb102558a5c78befa7edd14c244cbfd2077ddf2722fc54dbc514f63c66",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2783,8 +2828,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/multiplayer.js?v=5454dd28f774",
-      "sha256": "5454dd28f77464464522882739ca19af42d01595491571a4e7b7f873f5d19046",
+      "url": "world/multiplayer.js?v=db78e9544878",
+      "sha256": "db78e9544878cd3f5cde8ad34b49cd4549602261d483e1690f6175d96632e600",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2898,8 +2943,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/twisted-space.js?v=1c1313d3400b",
-      "sha256": "1c1313d3400b70eab9a0ff323bd5aa65141c372826ca850c4ee5b2e0b3bdfdde",
+      "url": "world/twisted-space.js?v=dbd2cd0a1a0a",
+      "sha256": "dbd2cd0a1a0a233a184f8804a177905e9bda1c9038cf0c8e8de5fba78977edaa",
       "type": "text/javascript; charset=utf-8"
     },
     {

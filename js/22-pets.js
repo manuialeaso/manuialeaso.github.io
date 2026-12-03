@@ -988,7 +988,7 @@ function _petPickTarget(p, mode = 'basic') {
         if (pr && r && r.width) {
             let host = _petLayerHost();
             if (host) {
-                let hr = _hrOnce && _hrOnce.el === host ? _hrOnce.r : (_hrOnce = { el: host, r: host.getBoundingClientRect() }).r;   /* 🔌 加掛版補丁:第二輪效能 */
+                let hr = _hrOnce && _hrOnce.el === host ? _hrOnce.r : (_hrOnce = { el: host, r: (typeof _elRectCached === 'function' ? _elRectCached(host) : host.getBoundingClientRect()) }).r;   /* 🔌 加掛版補丁:第二輪效能 */
                 let mx = (r.left + r.width / 2 - hr.left) / Math.max(1, hr.width), my = (r.top + r.height / 2 - hr.top) / Math.max(1, hr.height);
                 let dd = (mx - pr.x) * (mx - pr.x) + (my - pr.y) * (my - pr.y);
                 if (dd < bd) { bd = dd; best = m; }
@@ -1413,7 +1413,7 @@ function renderPetTeamHTML() {
             <div class="flex items-center gap-2">
                 <img src="${thumb}" alt="" style="width:26px;height:22px;object-fit:contain;image-rendering:pixelated;" onerror="this.style.display='none'">
                 <span class="flex-1 min-w-0" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span class="text-emerald-300 font-bold">🐾 ${p.form}</span> <span class="text-amber-300">Lv.${p.lv}</span> <span class="text-slate-400" style="font-size:10px;">EXP ${expPct}%</span></span>
-                <span class="text-slate-400 whitespace-nowrap" style="font-size:10px;">HP&lt;<input type="number" min="0" max="95" value="${p.potPct || 0}" onchange="petSetPotPct('${p.uid}',this.value)" class="w-11 bg-slate-900 border border-slate-600 rounded px-1 text-center" style="font-size:10px;height:16px;padding-top:0;padding-bottom:0;">%喝水</span>
+                <span class="text-slate-400 whitespace-nowrap" style="font-size:10px;">HP&lt;<input type="number" inputmode="numeric" aria-label="寵物喝水 HP 門檻" min="0" max="95" value="${p.potPct || 0}" oninput="petSetPotPct('${p.uid}',this.value)" onchange="petSetPotPct('${p.uid}',this.value)" class="w-11 bg-slate-900 border border-slate-600 rounded px-1 text-center" style="font-size:12px;height:22px;padding-top:0;padding-bottom:0;">%喝水</span>
             </div>
             <div class="compact-dual-vitals" style="margin-top:2px;">
                 <div class="bar-bg compact-team-bar" title="HP ${p.hp}/${_mhpE}"><div class="bar-fill" style="width:${hpPct}%;background:linear-gradient(90deg,#dc2626,#f87171);"></div><div class="bar-text text-white">${p.hp}/${_mhpE}</div></div>

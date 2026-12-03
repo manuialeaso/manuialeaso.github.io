@@ -491,7 +491,7 @@
     var ck = catOf(base), b = DB.items[base];
     return Object.keys(DB.items).filter(function (id) {
       var d = DB.items[id];
-      return id !== base && !!d && isRelic(d) && !d.dimRelic && d.dimDragon == null && d.type === b.type && catOf(id) === ck;   // 次元遺物不當詞綴來源（Ping 11-18 18:24）   // 同部位所有遺物都可能抽到（沒有特效的 → 四屬性抗性 +3）
+      return id !== base && !!d && isRelic(d) && !d.wbRelic && !d.dimRelic && d.dimDragon == null && d.type === b.type && catOf(id) === ck;   // 次元遺物不當詞綴來源（Ping 11-18 18:24）   // 同部位所有遺物都可能抽到（沒有特效的 → 四屬性抗性 +3）
     });
   }
 

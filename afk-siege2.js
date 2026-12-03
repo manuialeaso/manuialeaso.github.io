@@ -1082,7 +1082,7 @@
   var relicBases = null;
   var ascRelic = function () {
     var RP = W.__afkRelicPlus; if (!RP) return null;
-    if (!relicBases) relicBases = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && !/~/.test(id) && typeof isRelic === 'function' && isRelic(d) && !d.relicPlus && !d.relicNoStack && !d.isArrow && !d.gmOnly && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0; });
+    if (!relicBases) relicBases = Object.keys(DB.items).filter(function (id) { var d = DB.items[id]; return d && !/~/.test(id) && typeof isRelic === 'function' && isRelic(d) && !d.wbRelic && !d.relicPlus && !d.relicNoStack && !d.isArrow && !d.gmOnly && (d.type === 'wpn' || d.type === 'arm' || d.type === 'acc') && ['pet', 'petwpn', 'petarm', 'doll'].indexOf(d.slot) < 0; });
     for (var i = 0; i < 20 && relicBases.length; i++) {
       var b = relicBases[Math.floor(Math.random() * relicBases.length)], cap = 15;
       try { cap = enhanceCap(DB.items[b]) <= 5 ? 10 : 15; } catch (e) { cap = DB.items[b].type === 'acc' ? 10 : 15; }
@@ -1331,7 +1331,7 @@
   var css = '#afk-s2-bar{position:fixed;left:50%;top:calc(var(--orig-bar-h,0px) + 6px);transform:translateX(-50%);z-index:9000;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(40,8,8,.92);border:1px solid #b91c1c;color:#fecaca;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.5)}'
     + '#afk-s2-bar.hidden,#afk-s2-pop.hidden{display:none}#afk-s2-bar button,#afk-s2-pop button{padding:3px 10px;border-radius:6px;border:1px solid #f59e0b;background:#451a03;color:#fde68a;font-weight:700;cursor:pointer}'
     + '#afk-s2-bar button.s2-no,#afk-s2-pop button.s2-no{border-color:#64748b;background:#1e293b;color:#cbd5e1}'
-    + '#afk-s2-pop{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}#afk-s2-pop .s2-box{width:min(420px,calc(100vw - 32px));background:#1c0a0a;border:2px solid #dc2626;border-radius:10px;padding:16px;color:#fee2e2;text-align:center}'
+    + '#afk-s2-pop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}#afk-s2-pop .s2-box{width:min(420px,calc(100vw - 32px));background:#1c0a0a;border:2px solid #dc2626;border-radius:10px;padding:16px;color:#fee2e2;text-align:center}'
     + '#afk-s2-pop .s2-t{font-size:18px;font-weight:700;color:#fca5a5;margin-bottom:8px}#afk-s2-pop .s2-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}#afk-s2-pop .s2-btns button{padding:8px 18px;font-size:15px}';
   var bar = null, pop = null;
   var ensureDom = function () {

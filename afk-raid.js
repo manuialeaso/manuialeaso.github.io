@@ -243,10 +243,58 @@
       }
     };
   };
-  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人討伐', type: 'quest', classicHide: true, d: '帶著次元討伐隊的女騎士。她把每天輪流上陣的冒險者編成三人一隊。' });
+  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人會所', type: 'quest', classicHide: true, d: '帶著次元討伐隊的女騎士。她把每天輪流上陣的冒險者編成三人一隊。' });
   // 11-17（Ping）：多人討伐先暫停，NPC 只顯示建設中（規劃好再打開：BUILDING 改 false）
   var BUILDING = true;
-  K.hookNpc(NPC_ID, NPC_N, '多人討伐', function (div) {
+  // 12-03（Ping）：薇拉和「多人」那一格都是多人會所的入口——世界王（帶傭兵／單人在裡面選）和多人討伐都從這裡進
+  var lobby = function (div, tab) {
+    var WB = W.__afkWorldBoss, WR = W.__afkWbRaid; if (!div || !WB || !WR || !WB.paint || !WR.paint) return false;
+    tab = tab || lobby.tab || 'wb'; lobby.tab = tab; K.css();
+    div.innerHTML = '<div class="afk-ax"><div style="display:flex;gap:8px;margin-bottom:10px">' + [['wb', '世界王'], ['raid', '多人討伐']].map(function (t) {
+      return '<button type="button" class="btn" data-lobby="' + t[0] + '" style="flex:1;padding:8px 0;font-weight:700;' + (t[0] === tab ? 'background:#92400e;border-color:#f59e0b;color:#fff' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div data-lobby-body></div></div>';
+    // 測試用工具（只有測試裝置看得到）：指定今天是星期幾、把今天的次數歸零、多人討伐不看開放日
+    try {
+      var tb = document.createElement('div'); tb.style.cssText = 'margin-bottom:10px;padding:6px 8px;border:1px dashed #b91c1c;border-radius:6px;font-size:12.5px;color:#fca5a5';
+      tb.innerHTML = '測試用：' + ['日', '一', '二', '三', '四', '五', '六'].map(function (n, i) { return '<button type="button" class="btn" data-tday="' + i + '" style="padding:2px 8px;margin:0 2px;' + (W.__wbDay === i ? 'background:#7f1d1d;color:#fff' : '') + '">' + n + '</button>'; }).join('')
+        + '<button type="button" class="btn" data-treset style="padding:2px 8px;margin-left:8px">次數歸零</button>';
+      div.querySelector('.afk-ax').insertBefore(tb, div.querySelector('[data-lobby-body]'));
+      [].forEach.call(tb.querySelectorAll('[data-tday]'), function (bt) { bt.onclick = function () { W.__wbDay = Number(bt.getAttribute('data-tday')); W.__wbRaidAnyDay = 1; lobby(div); }; });
+      tb.querySelector('[data-treset]').onclick = function () { try { var s1 = WB.store(); s1.normal = 0; s1.solo = 0; var s2 = WR.store(); s2.runs = {}; } catch (e) {} W.__wbRaidAnyDay = 1; lobby(div); };
+    } catch (e) {}
+    try { (tab === 'wb' ? WB : WR).paint(div.querySelector('[data-lobby-body]')); } catch (e) { console.warn('[AFK-raid] 多人會所', e); }
+    [].forEach.call(div.querySelectorAll('[data-lobby]'), function (b) { b.onclick = function () { lobby(div, b.getAttribute('data-lobby')); }; });
+    return true;
+  };
+  W.__afkLobby = function (div) { return !!W.__giranTester && lobby(div); };
+  // 固定站位（次元版）沒有「多人」那一格：在角色的「天賦・巔峰」按鈕旁邊放「多人會所」
+  var openLobby = function () {
+    var old = document.getElementById('afk-lobby-win'); if (old) old.remove();
+    var w = document.createElement('div'); w.id = 'afk-lobby-win';
+    w.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px';
+    w.innerHTML = '<div style="width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;background:#1c1b22;border:1px solid #8a6d3b;border-radius:8px;color:#e5e7eb">'
+      + '<div style="display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #4b4334"><b style="flex:1;font-size:18px;color:#fde68a">多人會所</b><button type="button" class="btn" data-x style="padding:4px 12px">關閉</button></div>'
+      + '<div data-host style="padding:12px 14px;overflow:auto"></div></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click', function (e) { if (e.target === w || (e.target.closest && e.target.closest('[data-x]'))) w.remove(); });
+    if (!lobby(w.querySelector('[data-host]'))) w.querySelector('[data-host]').textContent = '多人會所還在準備中。';
+    var tm = setInterval(function () {   // 進場後自動收起來
+      try { if (!document.body.contains(w)) { clearInterval(tm); return; } var A = W.__afkWorldBoss, B = W.__afkWbRaid; if ((A && A.run && A.run()) || (B && B.run && B.run())) { w.remove(); clearInterval(tm); } } catch (e) {}
+    }, 400);
+  };
+  W.__afkLobbyOpen = openLobby;
+  setInterval(function () {
+    try {
+      if (!W.__giranTester || document.documentElement.dataset.playMode !== 'dimension') return;
+      var bar = document.getElementById('growth-launch'); if (!bar || bar.querySelector('[data-afk-lobby]')) return;
+      var ref = bar.querySelector('button'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-afk-lobby', '1');
+      if (ref) b.className = ref.className; else b.className = 'btn';
+      b.textContent = '多人會所'; b.style.marginLeft = '8px';
+      b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); openLobby(); });
+      bar.appendChild(b);
+    } catch (e) {}
+  }, 1500);
+  K.hookNpc(NPC_ID, NPC_N, '多人會所', function (div) {
+    if (W.__giranTester && lobby(div)) return;   // 世界王、多人討伐開放前，只有測試裝置看得到會所
     if (BUILDING) { if (div) { K.css(); div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「次元討伐隊還在整編，等人手到齊再找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人討伐建設中，敬請期待。</p></div>'; } return; }
     st.err = ''; paint(div); refresh(div);
   });

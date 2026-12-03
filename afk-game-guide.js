@@ -108,7 +108,7 @@
       row.id=evoBase+1;row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,'進階特效'].concat(st.map(function(x){return x[1];})).join(' ').toLowerCase();out.push(row);});
     // 11-23 Ping：原作者的回響遺物（100 件）與其他特殊遺物原本沒收進來 → 補上（各階效果讀 afk-relicmech 的說明）
     var RM=window.__afkRelicMech,seen={};(W.AFK_RELIC_CATALOG||[]).forEach(function(c){seen[c.key]=1;});out.forEach(function(r){seen[r.key]=1;});
-    var more=Object.keys(DB.items).filter(function(k){var d=DB.items[k];return d&&d.relic&&!seen[k]&&!(d.relicBase&&d.relicBase!==k)&&k.indexOf('~')<0&&['wpn','arm','acc'].indexOf(d.type)>=0&&!d.dimRelic&&d.dimDragon==null&&d.relicEvo==null&&!d.gmOnly;});
+    var more=Object.keys(DB.items).filter(function(k){var d=DB.items[k];return d&&d.relic&&!d.wbRelic&&!seen[k]&&!(d.relicBase&&d.relicBase!==k)&&k.indexOf('~')<0&&['wpn','arm','acc'].indexOf(d.type)>=0&&!d.dimRelic&&d.dimDragon==null&&d.relicEvo==null&&!d.gmOnly;});
     more.sort(function(x,y){var a=DB.items[x],b=DB.items[y];return (b.relicEcho?1:0)-(a.relicEcho?1:0)||String(x).localeCompare(String(y));});
     more.forEach(function(k){var d=DB.items[k],full=String(d.d||'').replace(/^【遺物】/,''),i=full.indexOf('〔'),lore=i>0?full.slice(0,i):full.split('。')[0]+'。',body=i>0?full.slice(i):full.slice(lore.length);
       var tx=function(s){try{return RM&&RM.textFor?RM.textFor(k,d,s)||null:null;}catch(e){return null;}};

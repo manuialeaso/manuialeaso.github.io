@@ -2714,7 +2714,7 @@ function playerNpcDropRate(mob) {
 let _relicDropPool = null;
 function allRelicIds() {
     if (_relicDropPool) return _relicDropPool;
-    _relicDropPool = Object.keys(DB.items).filter(id => isRelic(DB.items[id]));
+    _relicDropPool = Object.keys(DB.items).filter(id => isRelic(DB.items[id]) && !DB.items[id].wbRelic);   /* 12-04 世界王遺物只從排行袋子來，不進一般遺物池 */
     return _relicDropPool;
 }
 // 🏺 v3.6.11 玩家 NPC（白目玩家／PVP 玩家）專屬遺物掉落（用戶需求）：

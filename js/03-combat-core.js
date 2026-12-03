@@ -1317,8 +1317,15 @@ function pvpReleaseAlignLock(name) {
     delete all[key];
     return true;
 }
+// ⚡ 12-02 效能：這支是整份 PVP 資料的整理（重建三個清單、逐筆夾限），原本每殺一隻怪被呼叫 3 次（每秒 20 多次）。
+//    同一個角色、三個清單都還是上次整理出來的那一份時，1 秒內不重做。
+let _pvpEnsMemo = null;
 function pvpEnsureState() {
     if (!player || !player.cls) return;
+    {
+        const m = _pvpEnsMemo, tk = (typeof state !== 'undefined' && state && Number(state.ticks)) || 0;
+        if (m && m.p === player && tk >= m.t && tk - m.t < 10 && player.pvpRevengeList === m.rev && player.socialNpcContacts === m.soc && player.pvpKillWhispers === m.wh && player.pvpOn !== undefined) return;
+    }
     player.alignmentValue = pvpClampAlignment(player.alignmentValue);
     {   // 🔒 v3.6.81 性向值鎖正規化（舊存檔無此欄位／型別異常一律重建）
         let all = pvpAlignLockAll();
@@ -1397,6 +1404,7 @@ function pvpEnsureState() {
     player.pvpKillWhispers.forEach(rec => {
         rec.alignmentValue = pvpLockAlignment(rec.n, rec.alignmentValue, rec.clanId);
     });
+    _pvpEnsMemo = { p: player, t: (typeof state !== 'undefined' && state && Number(state.ticks)) || 0, rev: player.pvpRevengeList, soc: player.socialNpcContacts, wh: player.pvpKillWhispers };
 }
 function pvpAlignmentKind(v) {
     v = pvpClampAlignment(v);

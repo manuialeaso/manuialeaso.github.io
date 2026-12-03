@@ -123,7 +123,7 @@
       schedule(true); return;
     }
     var d = DB.items[id]; if (!d) { b[i] = null; render(); return; }
-    var el = document.querySelector('#afk-hotbar .hb-slot[data-i="' + i + '"]'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    var el = document.querySelector('#afk-hotbar .hb-slot[data-i="' + i + '"]'); if (el) { if (el.classList.contains('flash')) { el.classList.remove('flash'); (window.requestAnimationFrame || setTimeout)((function (x) { return function () { x.classList.add('flash'); }; })(el)); } else el.classList.add('flash'); }
     if (isEquip(d)) {
       var ws = wornSlot(id);
       if (ws) { try { unequipItem(ws); } catch (e) {} }
@@ -235,10 +235,11 @@
   // 流派自動施放 8 格（Ping 11-13 03:22）：有流派時熱鍵變四組，第三、四組是流派專用（merged/class-ui 的 hotbarPages 給內容、處理點擊與冷卻）
   var clsPages = function () { try { var U = W.LineageClassUI; return U && U.hotbarPages ? U.hotbarPages() : null; } catch (e) { return null; } };
   var nPages = function () { return clsPages() ? 4 : 2; };
-  var pageTo=function(index){
+  var pageTo=function(index,fresh){
     pageIndex=Math.max(0,Math.min(nPages()-1,index));
     var host=document.getElementById('afk-hotbar'),pages=host&&host.querySelector('.hb-pages');
-    if(pages)pages.scrollLeft=pageIndex*pages.clientWidth;
+    // 12-02 效能：快捷列剛重畫、而且停在第一頁時，捲動位置本來就是 0，不用再量寬度（每量一次就逼瀏覽器重排版面，戰鬥中約每秒一次）
+    if(pages&&!(fresh&&pageIndex===0))pages.scrollLeft=pageIndex*pages.clientWidth;
     if(host)host.querySelectorAll('[data-hb-page]').forEach(function(b){b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));});
   };
   var render = function () {
@@ -298,7 +299,7 @@
     h += '</div><div class="hb-names">' + b.slice(4,8).map(function (id) { var dd = id && (skOf(id) || DB.items[id]); return '<span>' + (dd ? esc(dd.n) : '') + '</span>'; }).join('') + '</div></div>' + (cp ? cp.pages.map(function (ph, k) { return '<div class="hb-page hb-cls-page" aria-label="流派自動施放第 ' + (k + 1) + ' 組"><div class="hb-row">' + ph + '</div><div class="hb-names">' + cp.names[k].map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div></div>'; }).join('') : '') + '</div>';
     if (h !== lastHtml) { host.innerHTML = h; lastHtml = h;
       host.querySelector('.hb-pages').addEventListener('scroll',function(){if(!this.clientWidth)return;pageIndex=Math.round(this.scrollLeft/this.clientWidth);host.querySelectorAll('[data-hb-page]').forEach(function(b){b.setAttribute('aria-selected',String(Number(b.dataset.hbPage)===pageIndex));});},{passive:true});
-      pageTo(pageIndex);
+      pageTo(pageIndex,true);
     }
     placeLock(host, lk);
   };
@@ -361,7 +362,7 @@
         try { player.cds.castLock = getAutoCastInterval(player, false, player.cds.castLock); } catch (e) { player.cds.castLock = 10; }
         var _bf = BAL(); if (magic(DB.skills[sid]) && !(_bf && _bf.freeNow && _bf.freeNow(player, sid))) cdUntil[sid] = tk() + cdLen(sid);   // 這一次免 3 秒冷卻（背神者、聖紋 E）就不記
         observed(sid);stats.lane++; stats.hot++;
-        var el = document.querySelector('#afk-hotbar .hb-slot[data-sk="' + sid + '"]'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+        var el = document.querySelector('#afk-hotbar .hb-slot[data-sk="' + sid + '"]'); if (el) { if (el.classList.contains('flash')) { el.classList.remove('flash'); (window.requestAnimationFrame || setTimeout)((function (x) { return function () { x.classList.add('flash'); }; })(el)); } else el.classList.add('flash'); }
       }
       return ok;
     };

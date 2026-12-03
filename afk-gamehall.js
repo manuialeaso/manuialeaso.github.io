@@ -572,9 +572,9 @@
   function renderHome() {
     var cl = classic(), h = head('🎰 遊戲廳', '荷官洛蒂的遊戲廳', false) + '<div class="gh-body">';
     h += '<div class="gh-cards">';
-    if (!cl && W.__afkPoker && W.__afkPoker.on && W.__afkPoker.on()) h += '<button type="button" class="gh-card" data-gh="poker"><span class="ico">♠︎</span><b>德州撲克</b><span>無限注，對 3～5 位 NPC；有超難桌</span></button>';
+    if (!cl && W.__afkPoker && W.__afkPoker.on && W.__afkPoker.on()) h += '<button type="button" class="gh-card" data-gh="poker"><span class="ico">♠︎</span><b>德州撲克</b><span>無限注，對 3～5 位 NPC；有超難、傳奇、夢艷桌</span></button>';
     if (!cl) h += '<button type="button" class="gh-card" data-gh="go:bac"><span class="ico">🃏</span><b>百家樂</b><span>押莊、閒、和、對子；8 副牌</span></button>';
-    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:duel"><span class="ico">⚔️</span><b>百家樂對賭（傳奇）</b><span>跟傳奇賭客各拿 1,000 分打 20 局，最後分數高的贏</span></button>';
+    if (!cl) h += '<button type="button" class="gh-card" data-gh="go:duel"><span class="ico">⚔️</span><b>百家樂對賭（傳奇／夢艷）</b><span>跟傳奇或夢艷賭客各拿 1,000 分打 20 局，最後分數高的贏</span></button>';
     if (!cl) h += '<button type="button" class="gh-card" data-gh="go:slot"><span class="ico">🔺</span><b>' + SLOT_NAME + '</b><span>埃及拉霸：消除連鎖、太陽倍數、免費遊戲</span></button>';
     if (!cl && SG) h += '<button type="button" class="gh-card" data-gh="go:sg"><span class="ico">⚡</span><b>' + SG.NAME + '</b><span>沙暴之神：連鎖越多倍數越高、6 連線送免費轉、倍數球最高 ×10,000</span></button>';
     if (!cl && W.__afkFish && W.__afkFish.on()) h += '<button type="button" class="gh-card" data-gh="fish"><span class="ico">🐟</span><b>' + W.__afkFish.NAME + '</b><span>捕魚機：法利昂、幽靈船長、特殊武器、JP 轉盤</span></button>';
@@ -707,7 +707,13 @@
   //   贏：拿回注金 ×1.95；平手：退回注金；輸：沒收。莉亞跟你同時下注、不偷看牌，也看不到你這一局押什麼：她會照你前幾局的習慣猜，領先時跟你押一樣保住差距，落後時押另一邊、加大注碼追分。
   //   進行中的對賭存在存檔（重新整理也能接著打）。
   var DU_N = 20, DU_PTS = 1000, DU_AMT = [50, 100, 200, 500], DU_PAY = 1.95;
-  var du = { side: 'B', amt: 100, stake: {} };
+  // 夢艷（Ping 12-04：要比傳奇更強）：對手「伊瑟」。同樣不偷看、同時下注；她會記你整場怎麼押，挑最常猜中的猜法，
+  //   領先時跟你押一樣鎖住差距（你快追不上時跟著押和），落後時押另一邊、一次押到超前。贏了拿回注金 ×2.2。
+  //   12-04 自我對打（各 4 萬場，七種打法）：傳奇平均勝率約 63%，夢艷約 76%。
+  var DU_PAY_DREAM = 2.2;
+  var duName = function (D) { return D && D.dream ? '伊瑟' : '莉亞'; };
+  var duPay = function (D) { return D && D.dream ? DU_PAY_DREAM : DU_PAY; };
+  var du = { side: 'B', amt: 100, stake: {}, lv: 0 };
   function duelData() { var d = hallData(); if (d && d.duel && d.duel.gid && W.__afkGam && W.__afkGam.isDone(d.duel.gid)) { delete d.duel; safeSave(); }   // 11-23：已經結算過的對賭（讀回舊存檔帶回來的）作廢
     return d ? d.duel : null; }
   function aiBet(D, my) {
@@ -719,34 +725,61 @@
     if (diff === 0) return { side: 'B', amt: Math.min(D.ai, 100) };
     return { side: opp, amt: Math.max(50, amt) };
   }
+  function dreamBet(D, my) {
+    var left = DU_N - D.r, diff = D.ai - D.me, h = D.hist || [], ah = D.aiHist || [];
+    var r50 = function (x) { return Math.max(50, Math.min(500, Math.ceil(x / 50) * 50)); };
+    var preds = [
+      function (k) { var rec = h.slice(Math.max(0, k - 6), k), c = { B: 0, P: 0, T: 0 }; rec.forEach(function (x) { c[x.side]++; }); return rec.length ? (c.B >= c.P && c.B >= c.T ? 'B' : c.P >= c.T ? 'P' : 'T') : 'B'; },
+      function (k) { return k ? h[k - 1].side : 'B'; },
+      function (k) { var a = k ? ah[k - 1] : null; return a ? (a.side === 'B' ? 'P' : 'B') : 'B'; },
+      function (k) { var a = k ? ah[k - 1] : null; return a && a.side !== 'T' ? a.side : 'B'; },
+      function (k) { return k > 1 ? h[k - 2].side : 'B'; }];
+    var best = 0, bs = -1; preds.forEach(function (f, pi) { var sc = 0; for (var k = Math.max(1, h.length - 8); k < h.length; k++) if (f(k) === h[k].side) sc += 1 + (k - h.length + 8) * 0.1; if (sc > bs) { bs = sc; best = pi; } });
+    var pSide = preds[best](h.length);
+    var rec = h.slice(-4), sum = 0; rec.forEach(function (x) { sum += x.amt; }); var pAmt = rec.length ? Math.round(sum / rec.length / 50) * 50 : my.amt;
+    if (diff > 0) {
+      if (left <= 2 && diff > 500 + pAmt && diff <= 4000) return { side: 'T', amt: Math.min(D.ai, r50((diff + 50) / 8)) };
+      if (diff > left * 4000) return { side: 'B', amt: 50 };
+      var guess = Math.max(pAmt, Math.min(500, r50((diff + 50) / Math.max(1, Math.min(left, 3)))));
+      return { side: pSide === 'T' ? 'B' : pSide, amt: Math.min(D.ai, Math.min(guess, Math.max(50, D.me))) };
+    }
+    if (diff === 0) return { side: 'B', amt: 50 };
+    var need = -diff + 50, opp = pSide === 'B' ? 'P' : 'B';
+    if (left <= 2 && need > (opp === 'B' ? 475 : 500) + pAmt) return { side: 'T', amt: Math.min(D.ai, r50(need / 8)) };
+    var gain = opp === 'B' ? 0.95 : 1, amt = r50((need - pAmt * 0.5) / gain);
+    if (left > 6) amt = Math.min(amt, 200);
+    return { side: opp, amt: Math.min(D.ai, amt) };
+  }
   function duelPay(bet, r) { if (!bet || !bet.amt) return 0; if (r.win === 'T') return bet.side === 'T' ? bet.amt * 8 : 0; if (bet.side === 'T') return -bet.amt; if (bet.side === r.win) return bet.side === 'B' ? Math.floor(bet.amt * 0.95) : bet.amt; return -bet.amt; }
   function renderDuel() {
-    var D = duelData(), cur = ui.cur, h = head('⚔️ 百家樂對賭（傳奇）', '對手：傳奇賭客 莉亞', true) + '<div class="gh-body">';
+    var D = duelData(), cur = ui.cur, dr = D ? !!D.dream : du.lv === 1, NM = dr ? '伊瑟' : '莉亞', h = head('⚔️ 百家樂對賭（' + (dr ? '夢艷' : '傳奇') + '）', '對手：' + (dr ? '夢艷賭客 伊瑟' : '傳奇賭客 莉亞'), true) + '<div class="gh-body">';
     if (!D) {
       h += curBar('duel');
       var st = du.stake[cur] || CHIPS[cur][1] || CHIPS[cur][0];
-      h += '<div class="gh-msg">' + esc(ui.msg || '你和莉亞各拿 ' + fmt(DU_PTS) + ' 分，同一副牌打 ' + DU_N + ' 局。每局各自押莊、閒或和（50～500 分）；20 局後分數高的贏：拿回注金 ×' + DU_PAY + '，平手退回注金。') + '</div>';
+      h += '<div class="bc-chips" role="group" aria-label="對手"><button type="button" data-gh="du:lv:0"' + (du.lv === 1 ? '' : ' class="on"') + '>傳奇 莉亞</button><button type="button" data-gh="du:lv:1"' + (du.lv === 1 ? ' class="on"' : '') + '>夢艷 伊瑟</button></div>';
+      h += '<div class="gh-msg">' + esc(ui.msg || '你和' + NM + '各拿 ' + fmt(DU_PTS) + ' 分，同一副牌打 ' + DU_N + ' 局。每局各自押莊、閒或和（50～500 分）；20 局後分數高的贏：拿回注金 ×' + (dr ? DU_PAY_DREAM : DU_PAY) + '，平手退回注金。' + (dr ? '伊瑟比莉亞難纏得多。' : '')) + '</div>';
       h += '<div class="bc-chips" role="group" aria-label="注金">' + CHIPS[cur].map(function (c) { return '<button type="button" data-gh="du:stake:' + c + '"' + (c === st ? ' class="on"' : '') + '>' + fmtS(c) + '</button>'; }).join('') + '</div>';
       h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:start">付 ' + esc(amtTxt(cur, st)) + ' 開始對賭</button></div>';
       return h + '</div>';
     }
     var last = D.log[D.log.length - 1];
-    h += '<div style="display:flex;gap:8px;justify-content:space-around;font-weight:800;margin:4px 0"><div style="color:#93c5fd">你 ' + fmt(D.me) + ' 分</div><div style="color:#fde68a">第 ' + Math.min(DU_N, D.r + 1) + '／' + DU_N + ' 局</div><div style="color:#fca5a5">莉亞 ' + fmt(D.ai) + ' 分</div></div>';
-    if (last) h += '<div class="gh-sm" style="text-align:center">上一局：閒 ' + last.pv + '・莊 ' + last.bv + '（' + ({ P: '閒贏', B: '莊贏', T: '和局' })[last.w] + '）　你押' + ({ P: '閒', B: '莊', T: '和' })[last.ms] + ' ' + last.ma + ' → ' + (last.md >= 0 ? '+' : '') + last.md + '　莉亞押' + ({ P: '閒', B: '莊', T: '和' })[last.as] + ' ' + last.aa + ' → ' + (last.ad >= 0 ? '+' : '') + last.ad + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:space-around;font-weight:800;margin:4px 0"><div style="color:#93c5fd">你 ' + fmt(D.me) + ' 分</div><div style="color:#fde68a">第 ' + Math.min(DU_N, D.r + 1) + '／' + DU_N + ' 局</div><div style="color:#fca5a5">' + NM + ' ' + fmt(D.ai) + ' 分</div></div>';
+    if (last) h += '<div class="gh-sm" style="text-align:center">上一局：閒 ' + last.pv + '・莊 ' + last.bv + '（' + ({ P: '閒贏', B: '莊贏', T: '和局' })[last.w] + '）　你押' + ({ P: '閒', B: '莊', T: '和' })[last.ms] + ' ' + last.ma + ' → ' + (last.md >= 0 ? '+' : '') + last.md + '　' + NM + '押' + ({ P: '閒', B: '莊', T: '和' })[last.as] + ' ' + last.aa + ' → ' + (last.ad >= 0 ? '+' : '') + last.ad + '</div>';
     if (D.r >= DU_N) {
       h += '<div class="gh-msg">' + esc(ui.msg || '') + '</div><div class="gh-btns"><button type="button" class="go" data-gh="du:end">結算</button></div>';
       return h + '</div>';
     }
-    h += '<div class="gh-msg">' + esc(ui.msg || '選好押哪邊和分數，按「開牌」。莉亞會同時下注，看不到你這一局押什麼。') + '</div>';
+    h += '<div class="gh-msg">' + esc(ui.msg || '選好押哪邊和分數，按「開牌」。' + NM + '會同時下注，看不到你這一局押什麼。') + '</div>';
     h += '<div class="bc-chips" role="group" aria-label="押哪邊">' + [['P', '閒 1:1'], ['B', '莊 0.95:1'], ['T', '和 8:1']].map(function (x) { return '<button type="button" data-gh="du:side:' + x[0] + '"' + (du.side === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>';
     h += '<div class="bc-chips" role="group" aria-label="分數">' + DU_AMT.map(function (a) { return '<button type="button" data-gh="du:amt:' + a + '"' + (du.amt === a ? ' class="on"' : '') + (a > D.me ? ' disabled' : '') + '>' + a + ' 分</button>'; }).join('') + '</div>';
     h += '<div class="gh-btns"><button type="button" class="go" data-gh="du:deal"' + (D.me <= 0 ? ' disabled' : '') + '>開牌</button></div>';
-    h += '<div class="gh-sm">注金：' + esc(amtTxt(D.cur, D.stake)) + '　贏了拿回 ' + esc(amtTxt(D.cur, Math.floor(D.stake * DU_PAY))) + '</div>';
+    h += '<div class="gh-sm">注金：' + esc(amtTxt(D.cur, D.stake)) + '　贏了拿回 ' + esc(amtTxt(D.cur, Math.floor(D.stake * duPay(D)))) + '</div>';
     return h + '</div>';
   }
   function duelClick(p) {
     var D = duelData(), cur = ui.cur;
     if (p[1] === 'stake') { du.stake[cur] = Number(p[2]); return render(); }
+    if (p[1] === 'lv') { if (!D) du.lv = Number(p[2]) === 1 ? 1 : 0; return render(); }
     if (p[1] === 'side') { du.side = p[2]; return render(); }
     if (p[1] === 'amt') { du.amt = Number(p[2]); return render(); }
     if (p[1] === 'start') {
@@ -754,14 +787,15 @@
       var st = du.stake[cur] || CHIPS[cur][1] || CHIPS[cur][0];
       if (balance(cur) < st) { ui.msg = CURS[cur] + '不夠。'; return render(); }
       if (!debit(cur, st)) { ui.msg = '扣款失敗。'; return render(); }
-      hallData().duel = { gid: (cur !== 'gold' && W.__afkGam) ? W.__afkGam.id() : undefined, cur: cur, stake: st, me: DU_PTS, ai: DU_PTS, r: 0, shoe: newShoe(rng), log: [] };
+      hallData().duel = { gid: (cur !== 'gold' && W.__afkGam) ? W.__afkGam.id() : undefined, cur: cur, stake: st, me: DU_PTS, ai: DU_PTS, r: 0, shoe: newShoe(rng), log: [], dream: du.lv === 1 ? 1 : undefined, hist: [], aiHist: [] };
       statAdd('bacduel', cur, st, 0, 0, false); ui.msg = ''; safeSave(); return render();
     }
     if (!D) return render();
     if (p[1] === 'deal') {
       if (D.r >= DU_N) return render();
       var my = { side: du.side, amt: Math.min(du.amt, D.me) }; if (my.amt <= 0) { ui.msg = '你已經沒有分數了，按結算。'; D.r = DU_N; return render(); }
-      var ai = aiBet(D, D.lastMy || { side: 'B', amt: 100 }); ai.amt = Math.min(ai.amt, D.ai);   // 莉亞跟你同時下注：只看得到你上一局怎麼押
+      var ai = (D.dream ? dreamBet : aiBet)(D, D.lastMy || { side: 'B', amt: 100 }); ai.amt = Math.min(ai.amt, D.ai);
+      if (D.dream) { (D.hist = D.hist || []).push({ side: my.side, amt: my.amt }); (D.aiHist = D.aiHist || []).push({ side: ai.side, amt: ai.amt }); }   // 莉亞跟你同時下注：只看得到你上一局怎麼押
       D.lastMy = my;
       if (!D.shoe || D.shoe.cards.length - D.shoe.pos < 10) D.shoe = newShoe(rng);
       var r = bacDeal(D.shoe), md = duelPay(my, r), ad = duelPay(ai, r);
@@ -772,13 +806,13 @@
     }
     if (p[1] === 'end') {
       if (D.r < DU_N) return render();
-      var win = D.me > D.ai, tie = D.me === D.ai, back = win ? Math.floor(D.stake * DU_PAY) : tie ? D.stake : 0;
+      var win = D.me > D.ai, tie = D.me === D.ai, back = win ? Math.floor(D.stake * duPay(D)) : tie ? D.stake : 0;
       delete hallData().duel;
       if (D.gid && W.__afkGam) W.__afkGam.done(D.gid);
       if (back > 0 && !credit(D.cur, back)) console.warn('[AFK-gamehall] 對賭入帳失敗');
       statAdd('bacduel', D.cur, 0, back, back / D.stake, true);
-      if (win) { var hd = hallData(); hd.legend = Object.assign({}, hd.legend, { duel: ((hd.legend && hd.legend.duel) || 0) + 1 }); }
-      ui.msg = '你 ' + fmt(D.me) + ' 分、莉亞 ' + fmt(D.ai) + ' 分：' + (win ? '你贏了！拿回 ' + amtTxt(D.cur, back) + '。' : tie ? '平手，注金退回。' : '莉亞贏了。');
+      if (win) { var hd = hallData(), dk = D.dream ? 'duelDream' : 'duel', add = {}; add[dk] = ((hd.legend && hd.legend[dk]) || 0) + 1; hd.legend = Object.assign({}, hd.legend, add); }
+      ui.msg = '你 ' + fmt(D.me) + ' 分、' + duName(D) + ' ' + fmt(D.ai) + ' 分：' + (win ? '你贏了！拿回 ' + amtTxt(D.cur, back) + '。' : tie ? '平手，注金退回。' : duName(D) + '贏了。');
       safeSave(); return render();
     }
     return render();
