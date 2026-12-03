@@ -121,14 +121,15 @@
   var LEGEND_NPCS = [{ n: '牌王 亞爾德', p: 'legend' }, { n: '無面者 諾克斯', p: 'legend' }, { n: '女帝 瑟蕾娜', p: 'legend' }, { n: '影賭師 卡茲', p: 'legend' },
     { n: '老狐 貝爾蒙', p: 'legend' }, { n: '計算者 歐米加', p: 'legend' }, { n: '絕對零度 菲雅', p: 'legend' }];
   var LEGEND_BONUS = 0.05;
-  // 夢艷桌（Ping 12-04：要比傳奇更強）：同樣不偷看。勝率試算 ×8、記得你跨場次的打法，下注門檻另外調過（見 TUNE.dream，用自我對打挑出來的）。
+  // 夢艷桌（Ping 12-04：要比傳奇更強）：同樣不偷看。勝率試算 ×6、記得你跨場次的打法，下注門檻另外調過（見 TUNE.dream，用自我對打挑出來的：
+  //   少詐唬、跟注更緊、多做薄價值下注、多加注）。
   //   你在夢艷桌攤牌贏的池子另外 +10%。
   PERS.dream = { tag: '夢艷', tight: 1, aggr: 0.6, bluff: 0.1, callMul: 1 };
   var DREAM_NPCS = [{ n: '夢魘牌手 伊瑟', p: 'dream' }, { n: '艷后 莉莉絲', p: 'dream' }, { n: '織夢者 墨菲', p: 'dream' }, { n: '無眠 賽倫', p: 'dream' },
     { n: '鏡中人 薇爾', p: 'dream' }, { n: '魘主 卡戎', p: 'dream' }, { n: '白夜 艾諾', p: 'dream' }];
   var DREAM_BONUS = 0.10;
   // 各難度的下注門檻（超難、傳奇用原本的數字）
-  var TUNE = { def: { it: 1, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 }, dream: { it: 8, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 } };
+  var TUNE = { def: { it: 1, pfM: 0.04, callM: 0.02, vb: 0.55, thin: 0.55, bl: 1, rz: 0.3 }, dream: { it: 6, pfM: 0.04, callM: 0.05, vb: 0.52, thin: 0.7, bl: 0.5, rz: 0.45 } };   // 12-04 自我對打（同一副牌換位重打）：對傳奇每手多贏約 0.3 個大盲
   var tuneOf = function (pe) { return TUNE[pe] || TUNE.def; };
   var RAKE = 0.03;   // 抽水 3%：每個池子（有翻牌才抽；沒人跟的下注先退回、不抽）
   // 抽水用整數算：floor(amt×3/100)＝(amt 的百位以上)×3 ＋ 零頭×3/100 捨去。不寫 amt*0.03——0.03 不是精確的二進位小數，
