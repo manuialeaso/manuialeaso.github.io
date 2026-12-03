@@ -124,7 +124,7 @@
   // ── 怪物與戰場 ──
   var protoByNames = function (names) { for (var i = 0; i < names.length; i++) for (var k in DB.mobs) if (DB.mobs[k] && DB.mobs[k].n === names[i] && !DB.mobs[k].afkWorldBoss) return k; return null; };
   // GPT 12-03 交付的八方向外觀（assets/anim/<名字>/d0～d7）：有圖的直接用自己的，沒有的才借原型的動畫
-  var ART = { '次元異變巨蟻女皇': 1, '星辰不死鳥': 1, '永夜冰之女王': 1, '至高死亡騎士・炎': 1, '至高死亡騎士・潮': 1, '至高死亡騎士・嵐': 1, '至高死亡騎士・岩': 1, '地獄使者巴風特': 1, '地獄使者巴列斯': 1, '殷海薩的殘影': 1 };
+  var ART = { '次元異變巨蟻女皇': 1, '星辰不死鳥': 1, '永夜冰之女王': 1, '至高死亡騎士・炎': 1, '至高死亡騎士・潮': 1, '至高死亡騎士・嵐': 1, '至高死亡騎士・岩': 1, '地獄使者巴風特': 1, '地獄使者巴列斯': 1, '殷海薩的殘影': 1, '被侵蝕的地龍': 1, '被侵蝕的水龍': 1, '被侵蝕的火龍': 1, '被侵蝕的風龍': 1 };
   var useArt = function (id, name, artName) {
     try {
       if (typeof MOB_ANIM_8DIR !== 'undefined') MOB_ANIM_8DIR.add(artName);
