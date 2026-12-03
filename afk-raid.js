@@ -268,6 +268,9 @@
     document.body.appendChild(w);
     w.addEventListener('click', function (e) { if (e.target === w || (e.target.closest && e.target.closest('[data-x]'))) w.remove(); });
     if (!lobby(w.querySelector('[data-host]'))) w.querySelector('[data-host]').textContent = '多人會所還在準備中。';
+    var tm = setInterval(function () {   // 進場後自動收起來
+      try { if (!document.body.contains(w)) { clearInterval(tm); return; } var A = W.__afkWorldBoss, B = W.__afkWbRaid; if ((A && A.run && A.run()) || (B && B.run && B.run())) { w.remove(); clearInterval(tm); } } catch (e) {}
+    }, 400);
   };
   W.__afkLobbyOpen = openLobby;
   setInterval(function () {
