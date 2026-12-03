@@ -420,11 +420,11 @@
   //   今天這隻王怕什麼、不怕什麼（面板與小百科用）
   var counterText = function (b) {
     var t = [];
-    if ((b.weakW || []).length) t.push('怕 ' + b.weakW.join('、') + '（×1.3）');
-    if ((b.resW || []).length) t.push('不怕 ' + b.resW.join('、') + '（×0.7）');
+    if ((b.weakW || []).length) t.push('有利的武器：' + b.weakW.join('、') + '（傷害 ×1.3）');
+    if ((b.resW || []).length) t.push('不利的武器：' + b.resW.join('、') + '（傷害 ×0.7）');
     if (b.eleRule === 'immune') t.push('四隻各免疫跟自己相同屬性的武器');
-    else if (b.eleRule === 'beat') t.push('武器屬性剋牠 ×1.5、被牠剋 ×0.5');
-    else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '屬性：' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '屬性武器 ×1.3、' + ELE_N[BEAT[b.e]] + '屬性武器 ×0.7');
+    else if (b.eleRule === 'beat') t.push('武器屬性剋牠的傷害 ×1.5、被牠剋的 ×0.5');
+    else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '屬性的王：' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '屬性武器 ×1.3、' + ELE_N[BEAT[b.e]] + '屬性武器 ×0.7');
     return t.join('；');
   };
   var gained = function (r, p) {
