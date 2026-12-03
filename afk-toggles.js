@@ -582,6 +582,8 @@
 (function () {
   try {
     if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    // 本機測試版一律當成測試裝置（世界王、多人會所這些只開給測試裝置的功能，不用再輸入測試口令）
+    try { Object.defineProperty(window, '__giranTester', { configurable: true, get: function () { return true; }, set: function () {} }); } catch (e0) {}
     var TAG = '【測試用】';
     var fix = function () { if (document.title.indexOf(TAG) !== 0) document.title = TAG + document.title; };
     fix(); setInterval(fix, 2000);
