@@ -243,7 +243,7 @@
   };
   var step = function () {
     var p = P();
-    if (run && p && p.dead && onMap()) onDeath();
+    if (run && !run.morale && p && p.dead && onMap()) onDeath();
     else if (run && !run.morale && (!p || !onMap())) finish(p && p.dead ? 'lose' : 'leave', p && p.dead ? '倒下' : '離開戰場');
     if (run && run.kind === 'def' && !run.morale) saveProg();
     if (!p || classic()) { ui(); return; }
@@ -929,8 +929,8 @@
     if (run && run.finishing) return;
     if (!run) return;
     var t = tk();
-    if (player.dead) { onDeath(); return; }
     if (run.morale) return;
+    if (player.dead) { onDeath(); return; }
     if (!onMap()) { finish('leave', '離開戰場'); return; }
     if (t - run.t0 >= run.limit) {
       var cw = (run.waiting || run.wave < 0) ? run.wave + 1 : run.wave;   // 正在打（或下一個要打）的那一波，0 起算
