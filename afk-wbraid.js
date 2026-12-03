@@ -345,6 +345,8 @@
     box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
       + extra + '<div>你的隊伍已打出 <b style="color:#fde68a">' + big(r.score) + '</b></div>';
   };
+  // 12-04：打到一半重新整理／被關掉，回來時那一場已經結束，但人可能還留在王的地圖上（離線結算中換不了圖）→ 每 3 秒看一次，沒有在打就送回村
+  setInterval(function () { try { var p = P(); if (!p || p.dead || !here() || run() || ffBusy()) return; setMapSelectors(TOWN); changeMap(true); } catch (e) {} }, 3000);
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
     W.loadGame = function () {

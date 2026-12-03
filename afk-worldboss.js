@@ -587,6 +587,8 @@
       + '<div><b>' + (Math.floor(pct * 10) / 10) + '%</b><span style="float:right;color:#94a3b8">' + next + '</span></div>';
   };
   // 重新整理：還在戰場上就把這一場結算掉
+  // 12-04：打到一半重新整理／被關掉，回來時那一場已經結束，但人可能還留在王的地圖上（離線結算中換不了圖）→ 每 3 秒看一次，沒有在打就送回村
+  setInterval(function () { try { var p = P(); if (!p || p.dead || !here() || run() || ffBusy()) return; setMapSelectors(TOWN); changeMap(true); } catch (e) {} }, 3000);
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
     W.loadGame = function () {
