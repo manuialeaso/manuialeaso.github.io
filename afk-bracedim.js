@@ -8,7 +8,7 @@
  *     元素：地圖侵蝕時，屬性抗性最低保留多 50
  *     負重：負重上限再 +1,000
  *     力量：在次元裂縫裡，最大 HP 至少保留 60%（原本跟著面板被壓到五成）
- *     馴獸：沒有另外的效果（設計稿的「寵物不吃光蝕的治療減少」目前沒有對應的機制）
+ *     馴獸：寵物與召喚物對世界王的傷害 +10%（12-03 14:13 Ping：設計）
  *     共鳴：抵抗、元素、負重、力量四項各拿一半
  *   織羽手環・次元：六種次元參各一個＋天空的縫線 30，在赫菲那裡合成；每個角色一個；跟織羽手環算同一種，不能一起裝。
  *     數值是織羽手環的 1.6 倍；上面四項次元效果全部生效；取回力量 10%（織羽手環是 5%）；對世界王傷害 +5%。
@@ -24,7 +24,7 @@
   var COST = [null, { scale: 20, thread: 5, yin: 5 }, { scale: 40, thread: 10, yin: 10 }, { scale: 80, thread: 20, yin: 15 }];
   var THREAD = 'afk_rd_thread', YIN = B.YIN, WEAVE_DIM = idOf('weave', 4), WEAVE_THREAD = 30;
   var scaleId = function () { for (var k in DB.items) if (DB.items[k] && DB.items[k].n === '侵蝕龍鱗') return k; return null; };
-  var EXTRA = { resist: '在次元裂縫裡，異常狀態持續時間 −15%', element: '地圖侵蝕時，屬性抗性最低保留多 50', weight: '負重上限再 +1,000', panel: '在次元裂縫裡，最大 HP 至少保留 60%', pet: '', combo: '抵抗、元素、負重、力量手環的次元效果各拿一半' };
+  var EXTRA = { pet: '寵物與召喚物對世界王的傷害 +10%', resist: '在次元裂縫裡，異常狀態持續時間 −15%', element: '地圖侵蝕時，屬性抗性最低保留多 50', weight: '負重上限再 +1,000', panel: '在次元裂縫裡，最大 HP 至少保留 60%', pet: '', combo: '抵抗、元素、負重、力量手環的次元效果各拿一半' };
   var txt = function (o) {
     var t = [];
     if (o.abnormalResist) t.push('異常狀態抵抗 +' + o.abnormalResist + '%');
@@ -54,7 +54,7 @@
   if (wBase && B.weaveStats) {
     var wst = scaled(B.weaveStats(), 1.6); wst.weightCap = (wst.weightCap || 0) + 1000;
     put(WEAVE_DIM, { n: '織羽手環・次元', type: 'acc', slot: 'bracelet', req: 'all', safe: 0, p: 0, gachaWeight: 0, noEnhance: true, noTrade: true, c: wBase.c, img: wBase.img, afkBrace: { type: 'weave', lv: 4, dim: 3, weaveDim: true },
-      d: '把六種次元手環的力量再織一次。裝在手環欄位，可以和其他任一種手環一起裝（不能跟織羽手環一起裝）。效果：' + txt(wst) + '。次元效果：在次元裂縫裡異常狀態持續時間 −15%、最大 HP 至少保留 60%、取回力量 10%；地圖侵蝕時屬性抗性最低保留多 50；對世界王傷害 +5%。每個角色只能擁有一個。' }, wst);
+      d: '把六種次元手環的力量再織一次。裝在手環欄位，可以和其他任一種手環一起裝（不能跟織羽手環一起裝）。效果：' + txt(wst) + '。次元效果：在次元裂縫裡異常狀態持續時間 −15%、最大 HP 至少保留 60%、取回力量 10%；地圖侵蝕時屬性抗性最低保留多 50；對世界王傷害 +5%，寵物與召喚物對世界王的傷害再 +10%。每個角色只能擁有一個。' }, wst);
   }
 
   // ── 次元效果 ──
@@ -65,6 +65,7 @@
   W.__afkBraceDim = {
     durCut: function (p) { return riftOn() ? 0.15 * part(p, 'resist') : 0; },                 // afk-carve 的 durParts 會來問
     hpFloor: function (p) { var v = part(p, 'panel'); return riftOn() && v ? (v >= 1 ? 0.6 : 0.55) : 0; },   // afk-dimrift 壓最大 HP 時會來問
+    petBoss: function (p) { var v = 0; worn(p).forEach(function (a) { if (a.weaveDim || a.type === 'pet') v = 0.10; }); return v; },   // afk-worldboss 逐下判定時會來問
     worldBoss: function (p) { return weaveDimOn(p) ? 0.05 : 0; },                             // afk-worldboss 計分時會來問
     weaveDimOn: weaveDimOn, WEAVE_DIM: WEAVE_DIM, COST: COST
   };

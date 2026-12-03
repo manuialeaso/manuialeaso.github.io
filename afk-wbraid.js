@@ -35,6 +35,7 @@
   var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? cm(Math.floor(n / 1e14) / 100) + ' 京' : n >= 1e12 ? cm(Math.floor(n / 1e10) / 100) + ' 兆' : n >= 1e8 ? cm(Math.floor(n / 1e6) / 100) + ' 億' : n >= 1e4 ? cm(Math.floor(n / 100) / 100) + ' 萬' : fmt(n); };
   var mmss = function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; };
   var tw = function () { return new Date(Date.now() + 8 * 3600000); };
+  var T = function () { try { var s0 = P() && P().afkWbRaid, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
   var openDay = function () { if (W.__giranTester && W.__wbRaidAnyDay) return true; var d = tw().getUTCDay(); return d === 3 || d === 6; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
@@ -144,7 +145,7 @@
   var nextTeam = function (reason) {
     var r = run(); if (!r) return false;
     if (r.team + 1 >= r.teamKeys.length) return false;
-    r.team++; r.teamAt = Date.now();
+    r.team++; r.teamAt = T();
     sys('<span class="font-bold" style="color:#93c5fd">⚔️ ' + (reason === 'down' ? '這一隊的夥伴都倒下了，' : reason === 'time' ? '這一隊的時間到了，' : '') + '換第 ' + (r.team + 1) + ' 隊上場（你、' + esc(r.teamNames[r.team].join('、')) + '）。</span>');
     hud(); return true;
   };
@@ -193,7 +194,7 @@
     try { (0, eval)('castleGuardTick = window.castleGuardTick'); } catch (e) {}
   }
   var mech = function (r, p) {
-    var now = Date.now(), cfg = RAIDS[r.id];
+    var now = T(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
     bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), rawD = Math.max(0, l - (r.last[i] || 0));
@@ -231,8 +232,8 @@
             r.ticks = (r.ticks || 0) + 1;
             for (var qi = 0; qi < (mapState.mobs || []).length; qi++) { var qm = mapState.mobs[qi]; if (qm && !qm._wr) mapState.mobs[qi] = null; }
             if (!bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.last = [0, 0]; placeBosses(); }
-            if (Date.now() - (r.mechAt || 0) >= 500) { r.mechAt = Date.now(); mech(r, p); }
-            if (!r.done) { if (p.dead) finish('dead'); else if (Date.now() >= r.until || r.ticks >= Math.round(cfg0(r).ms / 100)) finish('time'); }
+            if (T() - (r.mechAt || 0) >= 500) { r.mechAt = T(); mech(r, p); }
+            if (!r.done) { if (p.dead) finish('dead'); else if (T() >= r.until || Date.now() >= r.until + cfg0(r).ms) finish('time'); }
           }
         }
         if (Date.now() - (hud.at || 0) > 500) hud();
@@ -253,10 +254,10 @@
     }
     var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
     var cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, extra = '';
-    if (r.id === 'giant') extra = '<div style="color:' + (r.weak === r.team ? '#86efac' : '#fca5a5') + '">弱點對到第 ' + (r.weak + 1) + ' 隊（' + (r.weak === r.team ? '傷害 ×2' : '傷害 ×0.5') + '）　' + mmss(120000 - (Date.now() - r.weakAt)) + ' 後移動</div>';
+    if (r.id === 'giant') extra = '<div style="color:' + (r.weak === r.team ? '#86efac' : '#fca5a5') + '">弱點對到第 ' + (r.weak + 1) + ' 隊（' + (r.weak === r.team ? '傷害 ×2' : '傷害 ×0.5') + '）　' + mmss(120000 - (T() - r.weakAt)) + ' 後移動</div>';
     if (r.id === 'twin') extra = '<div>白 ' + big(r.part[0]) + '　黑 ' + big(r.part[1]) + (r.rage ? '　<b style="color:#f87171">狂暴中</b>' : '') + '</div>';
-    if (cfg.teamMs) extra = '<div>這一隊還剩 ' + mmss(cfg.teamMs - (Date.now() - r.teamAt)) + '</div>';
-    box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - Date.now()) + '</span></div>'
+    if (cfg.teamMs) extra = '<div>這一隊還剩 ' + mmss(cfg.teamMs - (T() - r.teamAt)) + '</div>';
+    box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - T()) + '</span></div>'
       + '<div>第 ' + (r.team + 1) + '／' + r.teamKeys.length + ' 隊：你、' + esc((r.teamNames[r.team] || []).join('、')) + '</div>' + extra
       + '<div>戰功 <b style="color:#fde68a">' + big(r.score) + '</b>／' + big(cfg.cap) + '（' + (Math.floor(pct * 10) / 10) + '%）</div>'
       + (r.team + 1 < r.teamKeys.length ? '<button type="button" class="btn" data-wrnext="1" style="margin-top:4px;padding:2px 10px;font-size:12.5px">換下一隊</button>' : '');
