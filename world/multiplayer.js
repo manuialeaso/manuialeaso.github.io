@@ -3,6 +3,9 @@
   const panel=GiranUI.tools;
   if(!LineageSite.roomsEnabled){
     panel.textContent='功能暫未啟用';
+    // 12-03：多人連線還沒開。這一格先當多人會所（世界王、多人討伐）；會所還沒開放的裝置照舊顯示「功能暫未啟用」
+    const lobby=()=>{try{if(panel.hidden||!window.__afkLobby||Date.now()-(panel.dmLobbyAt||0)<1500)return;const host=document.createElement('div');if(window.__afkLobby(host)){panel.textContent='';panel.append(host);panel.dmLobbyAt=Date.now();}}catch{}};
+    new MutationObserver(lobby).observe(panel,{attributes:true,attributeFilter:['hidden']});
     return;
   }
   panel.innerHTML='<h2>多人小隊</h2><div class="g-connect"><button id="gr-create">建立隊伍</button><input id="gr-code" aria-label="隊伍邀請碼" placeholder="隊長邀請碼" maxlength="12"><button id="gr-join">以目前隊長加入</button></div><output id="gr-status" aria-live="polite"></output><div id="gr-members"></div><div class="g-social" hidden><div id="gr-chat"></div><input id="gr-text" aria-label="隊伍訊息" maxlength="240" placeholder="隊伍訊息"><button id="gr-say">傳送</button><button id="gr-leave">離隊</button></div>';

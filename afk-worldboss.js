@@ -746,6 +746,6 @@
       if (typeof NPC_SPR_FIXED !== 'undefined') { NPC_SPR_FIXED[NPC_ID] = 'wb_norn'; NPC_SPR_FIXED.afk_npc_wbraid = 'wb_rena'; }
     } catch (e) {}
   })();
-  W.__afkWorldBoss = { regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { paint: function (d) { return paint(d); }, regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();

@@ -408,6 +408,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人副本', type: 'quest', classicHide: true, d: '把冒險者編成隊伍、輪番送上戰場的遠征隊長。' });
   K.hookNpc(NPC_ID, NPC_N, '多人副本', function (div) { paint(div); });
-  W.__afkWbRaid = { SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
+  W.__afkWbRaid = { paint: function (d) { return paint(d); }, SHOP: SHOP, zodiacAgain: zodiacAgain, clothPick: clothPick, enter: enter, finish: finish, run: run, why: why, nextTeam: nextTeam, teams: teams, store: store, buy: buy, pick: pick, relicList: relicList, RAIDS: RAIDS, MAP: MAP, POINT: POINT, TICKET: TICKET, SHARD: SHARD };
   try { console.log('[AFK-wbraid] 已啟用：多人副本（奇岩 遠征隊長 蕾娜；目前只開給測試裝置）'); } catch (e) {}
 })();

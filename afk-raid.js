@@ -243,10 +243,22 @@
       }
     };
   };
-  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人討伐', type: 'quest', classicHide: true, d: '帶著次元討伐隊的女騎士。她把每天輪流上陣的冒險者編成三人一隊。' });
+  K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '多人會所', type: 'quest', classicHide: true, d: '帶著次元討伐隊的女騎士。她把每天輪流上陣的冒險者編成三人一隊。' });
   // 11-17（Ping）：多人討伐先暫停，NPC 只顯示建設中（規劃好再打開：BUILDING 改 false）
   var BUILDING = true;
-  K.hookNpc(NPC_ID, NPC_N, '多人討伐', function (div) {
+  // 12-03（Ping）：薇拉和「多人」那一格都是多人會所的入口——世界王（帶傭兵／單人在裡面選）和多人討伐都從這裡進
+  var lobby = function (div, tab) {
+    var WB = W.__afkWorldBoss, WR = W.__afkWbRaid; if (!div || !WB || !WR || !WB.paint || !WR.paint) return false;
+    tab = tab || lobby.tab || 'wb'; lobby.tab = tab; K.css();
+    div.innerHTML = '<div class="afk-ax"><div style="display:flex;gap:8px;margin-bottom:10px">' + [['wb', '世界王'], ['raid', '多人討伐']].map(function (t) {
+      return '<button type="button" class="btn" data-lobby="' + t[0] + '" style="flex:1;padding:8px 0;font-weight:700;' + (t[0] === tab ? 'background:#92400e;border-color:#f59e0b;color:#fff' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div data-lobby-body></div></div>';
+    try { (tab === 'wb' ? WB : WR).paint(div.querySelector('[data-lobby-body]')); } catch (e) { console.warn('[AFK-raid] 多人會所', e); }
+    [].forEach.call(div.querySelectorAll('[data-lobby]'), function (b) { b.onclick = function () { lobby(div, b.getAttribute('data-lobby')); }; });
+    return true;
+  };
+  W.__afkLobby = function (div) { return !!W.__giranTester && lobby(div); };
+  K.hookNpc(NPC_ID, NPC_N, '多人會所', function (div) {
+    if (W.__giranTester && lobby(div)) return;   // 世界王、多人討伐開放前，只有測試裝置看得到會所
     if (BUILDING) { if (div) { K.css(); div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「次元討伐隊還在整編，等人手到齊再找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人討伐建設中，敬請期待。</p></div>'; } return; }
     st.err = ''; paint(div); refresh(div);
   });
