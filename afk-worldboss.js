@@ -329,14 +329,20 @@
     try { (0, eval)('tryInstakill = window.tryInstakill'); } catch (e) {}
   }
   // 單人模式：傭兵不上場（不解散、不離隊，離開戰場就恢復）——連站在場上都不要，隊伍畫面與戰場都不算他們
-  (function hookSoloParty(n) {
-    var G = W.GiranPartyView;
-    if (!G || typeof G.combatAllies !== 'function') { if ((n || 0) < 60) setTimeout(function () { hookSoloParty((n || 0) + 1); }, 500); return; }
-    if (G.combatAllies.__wbSolo) return;
-    var o = G.combatAllies;
-    var f = function () { var l = o.apply(this, arguments); return soloNow() && Array.isArray(l) ? [] : l; };
-    f.__wbSolo = 1; if (o.__wr) f.__wr = 1; try { G.combatAllies = f; } catch (e) {}
-  })(0);
+  //   做法跟木人場的單人進場一樣：把傭兵名單暫時收起來，離場、存檔時放回（存檔永遠帶著原本的傭兵）
+  var soloBench = null;
+  var soloStow = function () { var p = P(); if (!p || soloBench) return; soloBench = { owner: p, list: p.allies || [] }; p.allies = []; try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
+  var soloBack = function () { if (!soloBench) return; var b = soloBench; soloBench = null; try { if (b.owner && (!b.owner.allies || !b.owner.allies.length)) b.owner.allies = b.list; } catch (e) {} try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} };
+  if (typeof W.saveGame === 'function' && !W.saveGame.__wbSolo) {
+    var oSaveSolo = W.saveGame;
+    W.saveGame = function () {
+      if (!soloBench || P() !== soloBench.owner) return oSaveSolo.apply(this, arguments);
+      var cur = soloBench.owner.allies; soloBench.owner.allies = soloBench.list;
+      try { return oSaveSolo.apply(this, arguments); } finally { soloBench.owner.allies = cur; }
+    };
+    W.saveGame.__wbSolo = 1; try { (0, eval)('saveGame = window.saveGame'); } catch (e) {}
+  }
+  setInterval(function () { try { if (soloNow()) { if (!soloBench) soloStow(); } else if (soloBench) soloBack(); } catch (e) {} }, 300);
   // 單人模式：傭兵、守衛不出手
   ['alliesTick', 'castleGuardTick'].forEach(function (name) {
     var o = W[name]; if (typeof o !== 'function') return;
