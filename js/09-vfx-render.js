@@ -1738,6 +1738,7 @@ function _mobAnimTrigger(m, k) {
     if (!m) return;
     if (typeof state !== 'undefined' && state.ff) return;   // 🎬 v3.2.72 背景補跑期間不觸發怪物動作動畫/技能特效登記→切分頁回來不會全場怪物同步爆播攻擊/技能（比照 v3.2.65 _vfxMute 對特效的處理·此為 sprite 幀動畫路徑）
     let cur = m._animAct;
+    if (k === 'hurt' && (m.afkWorldBoss || m.afkWbRaid) && cur && cur.k !== 'hurt' && Date.now() - cur.t < 700) return;   // 12-03：世界王／遠征王一直在挨打，受擊動作不要蓋掉正在播的攻擊、技能、重生
     if (cur && cur.lock) {   // 鎖定動作播放中？（以快取序列長度判斷是否還沒播完）
         let a = _mobAnimCache[m.n];
         let seq = (a && a !== 'probing') ? a[cur.k] : null;
