@@ -18,15 +18,15 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '多人會所的接力副本（三個副本各開兩天）。' });
+  if (T && T.register) T.register({ id: 'wbraid', name: '多人討伐', group: '遊戲內容', desc: '多人會所的三隊討伐（三隻王各開兩天）。' });
   var on = function () { return !T || T.enabled('wbraid'); };
   var MAP = 'afk_wbraid', MAP_N = '遠征的戰場', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '遠征隊長 蕾娜';
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 6 * 60000, cap: 2700e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 285e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 9 * 60000, cap: 3200e8, teamMs: 3 * 60000, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 500000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 500000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 500000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -41,7 +41,7 @@
   var DAYS = { giant: [3, 6], twin: [1, 4], sky: [2, 5] }, DAY_N = { giant: '週三、週六', twin: '週一、週四', sky: '週二、週五' };   // 12-03 Ping：三個副本各開兩天；週日的王之後再做
   var openDay = function (id) { if (FREE || (W.__giranTester && W.__wbRaidAnyDay)) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
-  L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '接力遠征的戰功。可以在多人會所換取獎勵。' });
+  L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '多人討伐的戰功。可以在多人會所換取獎勵。' });
   L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以在多人會所指定換一件小怪掉的遺物。' });
   L.addItem(SHARD, { n: '之魂碎片', type: 'misc', c: 'text-sky-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '雙王之間散落的魂之碎片，之魂進階的材料。' });
 
@@ -103,7 +103,7 @@
   var lost = function (m) { return Math.max(0, (Number(m.hp) || 0) - Math.max(0, Number(m.curHp) || 0)); };
   //   隊伍：隊伍裡的夥伴照順序兩人一組，最多三組
   var mates = function () { var p = P(); return ((p && p.allies) || []).filter(function (a) { return a && a.cls; }); };
-  var teams = function () { var m = mates(), out = []; for (var i = 0; i < 3 && i * 2 < m.length; i++) out.push(m.slice(i * 2, i * 2 + 2)); return out; };
+  var teams = function () { return [mates()]; };   // 12-04 Ping：改成自己出一隊（本尊＋全部傭兵），另外兩隊是別的玩家
   var keyOf = function (a) { return String(a._slot || a.name || a._allyName || ''); };
   var onField = function (a) { var r = run(); if (!r) return true; return (r.teamKeys[r.team] || []).indexOf(keyOf(a)) >= 0; };
   var alive = function (a) { return !a._downed && (Number(a.curHp) || 0) > 0; };
@@ -147,8 +147,7 @@
     if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
     if (!openDay(id)) return '只在每' + (DAY_N[id] || '') + '開放';
     if (!cfg.ok(p)) return '需要' + cfg.need;
-    if (mates().length < 2) return '至少要有 2 名夥伴才能組成一隊';
-    if (!FREE && (Number(s.runs[id]) || 0) >= WK_RUNS) return '這週已經打過 ' + WK_RUNS + ' 場了';
+    if (!FREE && s.dayRun === dayKey()) return '今天已經出戰過了，結果在 0:00 截止後公布';
     return '';
   };
   var enter = function (id) {
@@ -157,11 +156,11 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     var tm = teams();
-    s.runs[id] = (Number(s.runs[id]) || 0) + 1;
+    s.runs[id] = (Number(s.runs[id]) || 0) + 1; s.dayRun = dayKey();
     s.run = { id: id, start: Date.now(), until: Date.now() + cfg.ms, team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBosses();
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。第 1 隊上場（你、' + esc(s.run.teamNames[0].join('、')) + '），共 ' + tm.length + ' 隊。</span>');
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。你的隊伍上場，打 5 分鐘；另外兩隊由其他玩家出戰，0:00 截止後合計。</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { calcStats(); } catch (e) {}
     showBattle(); hud();
@@ -176,21 +175,46 @@
   };
   var give = function (id, n) { if (!(n > 0) || !DB.items[id]) return 0; try { gainItem(id, n, true, true); return n; } catch (e) { console.warn('[AFK-wbraid] 發獎', e); return 0; } };
   var cfg0 = function (r) { return RAIDS[r.id] || { ms: 5 * 60000 }; };
+  // 12-04 Ping：三隊合計。自己這一隊打完只「送出傷害」，0:00（台灣時間）截止後才結算。
+  //   伺服器配對還沒接上之前：另外兩隊一律當成 NPC 隊（各算自己傷害的 60%）。
+  var TOTAL_CAP = 5e13, SUBMIT_MAX = 2e14, NPC_K = 0.6;
+  var dayKey = function (t) { return new Date((t || Date.now()) + 8 * 3600000).toISOString().slice(0, 10); };
   var finish = function (reason) {
     var r = run(); if (!r) return;
     r.done = true; r.why = reason;
-    var p = P(), s = store(), cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, out = [];
-    var pts = pct >= 200 ? 50 : pct >= 150 ? 38 : pct >= 100 ? 25 : 0, got = Math.min(pts, Math.max(0, WK_POINT - s.wkPoint));
-    s.wkPoint += got;
-    if (give(POINT, got)) out.push('討伐點數 ' + got);
-    if (pts > got) out.push('這週的討伐點數已達上限 ' + WK_POINT);
-    if (pct >= 100) cfg.loot.forEach(function (l) { var n = Math.round(l[1] * (pct >= 200 ? 2 : pct >= 150 ? 1.5 : 1)); if (give(l[0], n)) out.push(DB.items[l[0]].n + ' ×' + n); });
-    r.pct = Math.floor(pct * 10) / 10; r.reward = out.join('；');
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'out' ? '隊伍都打完了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + ' 達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到目標，這次沒有獎勵。') + '</span>');
+    var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX, Math.floor(r.score)));
+    r.pct = 0; r.reward = '';
+    s.pend = Array.isArray(s.pend) ? s.pend : [];
+    s.pend.push({ id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now() });
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + '，你的隊伍打出 ' + big(dmg) + '，已送出。' + (FREE ? '（測試版：馬上結算）' : '0:00 截止後到多人會所看結果、領獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
     hud(); try { saveGame(); } catch (e) {}
+    if (FREE) setTimeout(settle, 600);
   };
+  // 結算：截止日已過的每一筆 → 三隊合計 ÷ 目標 → 發獎
+  var settle = function () {
+    var p = P(), s = store(); if (!p || !s || !Array.isArray(s.pend) || !s.pend.length || run()) return 0;
+    var today = dayKey(), keep = [], done = 0;
+    s.pend.forEach(function (e) {
+      if (e.day !== '測試' && e.day >= today) { keep.push(e); return; }
+      var cfg = RAIDS[e.id]; if (!cfg) return;
+      var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }];
+      var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pct = total / TOTAL_CAP * 100, out = [];
+      var pts = pct >= 200 ? 50 : pct >= 150 ? 38 : pct >= 100 ? 25 : pct >= 60 ? 15 : pct >= 30 ? 8 : 0, got = Math.min(pts, Math.max(0, WK_POINT - s.wkPoint));
+      s.wkPoint += got;
+      if (give(POINT, got)) out.push('討伐點數 ' + got);
+      if (pts > got) out.push('這週的討伐點數已達上限 ' + WK_POINT);
+      if (pct >= 100) cfg.loot.forEach(function (l) { var n = Math.round(l[1] * (pct >= 200 ? 2 : pct >= 150 ? 1.5 : 1)); if (give(l[0], n)) out.push(DB.items[l[0]].n + ' ×' + n); });
+      s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('；') };
+      sys('<span class="font-bold" style="color:#93c5fd">⚔️ 多人討伐結算：' + esc(cfg.n) + '　' + teamsDmg.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計達成 ' + s.last.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到 30%，這次沒有獎勵。') + '</span>');
+      done++;
+    });
+    s.pend = keep;
+    if (done) { try { saveGame(); } catch (e) {} }
+    return done;
+  };
+  setInterval(function () { try { if (!ffBusy()) settle(); } catch (e) {} }, 30000);
 
   // ── 戰鬥中 ──
   if (typeof W.spawnMob === 'function') {
@@ -244,9 +268,8 @@
     });
     var mult = 1;
     if (r.id === 'giant') {
-      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; castAnim(); sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }
-      if (r.weak === r.team + 1 && r.team + 1 < r.teamKeys.length) nextTeam('weak');   // 12-03 Ping：弱點移到下一隊就自動換上去（掛機不用自己按）
-      mult = r.weak === r.team ? 2 : 0.5;
+      if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = r.weak ? 0 : 1; castAnim(); sys('<span style="color:#93c5fd">' + (r.weak ? '巨人把弱點藏起來了（傷害 ×0.5）。' : '巨人的弱點露出來了（傷害 ×2）。') + '</span>'); }
+      mult = r.weak ? 0.5 : 2;
     }
     r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult;
     if (r.id === 'twin') {
@@ -256,8 +279,6 @@
     }
     // 換隊：這一隊的夥伴都倒下，或（天空的裂口）這一隊的時間到
     var cur = mates().filter(onField);
-    if (cur.length && !cur.some(alive)) { if (!nextTeam('down')) return finish('out'); }
-    else if (cfg.teamMs && now - r.teamAt >= cfg.teamMs) { if (!nextTeam('time')) return finish('out'); }
   };
   if (typeof W.tick === 'function') {
     var oTick = W.tick;
@@ -295,13 +316,10 @@
     }
     var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '150px' : '200px';
     var cfg = RAIDS[r.id], pct = r.score / cfg.cap * 100, extra = '';
-    if (r.id === 'giant') extra = '<div style="color:' + (r.weak === r.team ? '#86efac' : '#fca5a5') + '">弱點對到第 ' + (r.weak + 1) + ' 隊（' + (r.weak === r.team ? '傷害 ×2' : '傷害 ×0.5') + '）　' + mmss(120000 - (TN() - r.weakAt)) + ' 後移動</div>';
+    if (r.id === 'giant') extra = '<div style="color:' + (!r.weak ? '#86efac' : '#fca5a5') + '">' + (!r.weak ? '弱點露出（傷害 ×2）' : '弱點藏起（傷害 ×0.5）') + '　' + mmss(120000 - (TN() - r.weakAt)) + ' 後變化</div>';
     if (r.id === 'twin') extra = '<div>白 ' + big(r.part[0]) + '　黑 ' + big(r.part[1]) + (r.rage ? '　<b style="color:#f87171">狂暴中</b>' : '') + '</div>';
-    if (cfg.teamMs) extra = '<div>這一隊還剩 ' + mmss(cfg.teamMs - (TN() - r.teamAt)) + '</div>';
     box.innerHTML = '<div style="color:#93c5fd;font-weight:700">⚔️ ' + esc(cfg.n) + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
-      + '<div>第 ' + (r.team + 1) + '／' + r.teamKeys.length + ' 隊：你、' + esc((r.teamNames[r.team] || []).join('、')) + '</div>' + extra
-      + '<div>戰功 <b style="color:#fde68a">' + big(r.score) + '</b>（' + (Math.floor(pct * 10) / 10) + '%）</div>'
-      + (r.team + 1 < r.teamKeys.length ? '<button type="button" class="btn" data-wrnext="1" style="margin-top:4px;padding:7px 14px;font-size:13px;min-height:36px">換下一隊</button>' : '');
+      + extra + '<div>你的隊伍已打出 <b style="color:#fde68a">' + big(r.score) + '</b></div>';
   };
   if (typeof W.loadGame === 'function') {
     var oLoad = W.loadGame;
@@ -369,12 +387,14 @@
     var p = P(), s = store();
     if (!on() || !W.__giranTester || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「遠征隊還在整編。等名冊排好，我會來找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人副本準備中，敬請期待。</p></div>'; return; }
     var tm = teams();
-    var html = '<div class="afk-ax"><p class="ax-lore">「一隊撐不住就換下一隊。王不會等我們，我們也不必一次把命都押上。」</p>'
+    var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
-      + '<p style="color:#94a3b8;font-size:12.5px">隊伍：你是隊長，每一隊是你＋2 名夥伴，照隊伍順序兩人一組，最多 3 隊。目前可以組 ' + tm.length + ' 隊' + (tm.length ? '：' + tm.map(function (t, i) { return '第 ' + (i + 1) + ' 隊 ' + t.map(function (a) { return esc(a.name || a._allyName || '夥伴'); }).join('、'); }).join('；') : '') + '。守衛不能上場，寵物和召喚物可以。</p>';
+      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：帶你的隊伍（你＋傭兵）打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣。守衛不能上場，寵物和召喚物可以。</p>'
+      + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')
+      + (s.last ? '<p style="font-size:13px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計 ' + s.last.pct + '%' + (s.last.reward ? '　獲得：' + esc(s.last.reward) : '') + '</p>' : '');
     Object.keys(RAIDS).forEach(function (id) {
-      var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '每 2 分鐘換一次弱點，對到的那一隊傷害 ×2、其他隊 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '每一隊最多 3 分鐘，時間到自動換隊。';
-      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘　這週 ' + (Number(s.runs[id]) || 0) + '／' + WK_RUNS + ' 場<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '達到目標給 25 點、150% 給 38 點、200% 給 50 點，另外給' + c.lootN + '。</span>'
+      var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '弱點每 2 分鐘露出、藏起一次：露出時傷害 ×2，藏起時 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '';
+      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '三隊合計 30% 給 8 點、60% 給 15 點、100% 給 25 點、150% 給 38 點、200% 給 50 點；100% 以上另外給' + c.lootN + '。</span>'
         + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
