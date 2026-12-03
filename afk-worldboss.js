@@ -304,6 +304,7 @@
     var r = run(); if (!r) return;
     if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
     r.done = true; r.why = reason;
+    try { if (W.__giranTester) { var secT = Math.max(1, Math.round((r.ticks || 0) / 10)); sys('<span style="color:#94a3b8">（測試用）' + esc(r.boss) + '・' + (r.mode === 'solo' ? '單人' : '一般') + '：打了 ' + secT + ' 秒，王實際掉血 ' + big(r.hpAll || 0) + '，計分 ' + big(r.dmg || 0) + '，目前目標 ' + big(r.cap) + '。照這一場的輸出打滿 5 分鐘、要剛好 80%，目標約 ' + big((r.hpAll || 0) * 300 / secT / 0.8) + '。</span>'); } } catch (eT) {}
     var p = P(), out = [];
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
     try { report(r); } catch (e) {}
@@ -532,6 +533,7 @@
           if (!(d > 0) || !isFinite(d)) return;
           try {
             var r = run(), p = P(); if (!r || !p || ffBusy()) return;
+            r.hpAll = (r.hpAll || 0) + d;   // 測試用：王實際掉的血（不套相剋、不套上限），校正目標時看這個
             var k = actorK(r, curBoss(r), m, p);
             if (d > (Number(m.hp) || 0) * 0.01) { m._wbND += d; m._wbNW += d * k; }   // 一下就扣掉 1% 以上血量：照血量比例扣血的效果（或被直接打倒）
             else { m._wbD += d; m._wbW += d * k; }
