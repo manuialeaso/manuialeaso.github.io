@@ -196,7 +196,7 @@
     var now = Date.now(), cfg = RAIDS[r.id];
     // 這一拍各隻王被削下多少 → 計分
     var bs = bosses(), add = [0, 0];
-    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.min(Math.max(0, l - (r.last[i] || 0)), (Number(m.hp) || 0) * 0.02 * 5); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
+    bs.forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var i = m._wrI || 0, l = lost(m), d = Math.min(Math.max(0, l - (r.last[i] || 0)), cfg.cap * 0.05); r.last[i] = l; add[i] += d; });   // 被直接打倒的那一下不算
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = (r.weak + 1) % 3; sys('<span style="color:#93c5fd">巨人的弱點移動了：現在對到的是第 ' + (r.weak + 1) + ' 隊。</span>'); }

@@ -435,10 +435,13 @@
   var TICK_BUDGET = Math.round(FIGHT_MS / 100);
   var rebase = function () { bosses().forEach(function (m) { m._wbLast = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); }); };
   var gained = function (r, p) {
-    var add = 0;
+    var add = 0;   // 單一瞬間每隻王最多算目標的 5%、每秒最多算 10%：照王的血量比例扣血的效果，不能一下就把目標灌滿
     var b = curBoss(r), kk = kindK(b, p), g = r.guard && r.guard.until > Date.now() ? r.guard.mult : 1;
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
-    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var d = Math.min(Math.max(0, l - m._wbLast), (Number(m.hp) || 0) * 0.02); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
+    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)); if (m._wbLast == null) { m._wbLast = l; return; } var d = Math.min(Math.max(0, l - m._wbLast), (Number(r.cap) || 0) * 0.05); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
+    // 每秒最多算目標的 10%
+    var sk = Math.floor(Date.now() / 1000); if (r.secK !== sk) { r.secK = sk; r.secN = 0; }
+    add = Math.max(0, Math.min(add, (Number(r.cap) || 0) * 0.10 - (r.secN || 0))); r.secN = (r.secN || 0) + add;
     return add;
   };
   var wbBonus = function (p) { var v = 0; try { if (W.__afkBraceDim && W.__afkBraceDim.worldBoss) v += W.__afkBraceDim.worldBoss(p); } catch (e) {} try { if (W.__afkSoulStage && W.__afkSoulStage.worldBoss) v += W.__afkSoulStage.worldBoss(p); } catch (e) {} return v; };
