@@ -35,6 +35,8 @@
     ['殷海薩的永恆之弓', '殷海薩的殘影', '弓', /弓/, ['物理傷害 +20%★', '命中時 20% 機率分裂，波及 2 個敵人', '每第 4 箭再打一次同樣的傷害', '命中時回復自己 0.5% MP', '對世界王傷害 +5%'], '分裂的機率變成 40%'],
     ['殷海薩的萬象之爪', '殷海薩的殘影', '鋼爪', /鋼爪/, ['寵物與召喚物的傷害 +20%★', '傭兵的傷害 +10%', '命中時夥伴追擊一次（每 2 秒最多一次）', '全隊受到的傷害 −10%', '對世界王傷害 +5%'], '夥伴追擊不再有間隔限制']
   ];
+  //   相剋（12-03 12:39 Ping）：每隻王留下的武器專剋「下一隻」王，對牠的傷害 +20%；殷海薩的四件對所有世界王 +5%
+  var COUNTER = { '次元異變巨蟻女皇': ['不死鳥', '星辰不死鳥'], '星辰不死鳥': ['冰之女王', '永夜冰之女王'], '永夜冰之女王': ['死亡騎士', '至高死亡騎士'], '至高死亡騎士': ['地獄使者', '地獄使者巴風特與巴列斯'], '地獄使者巴風特': ['被侵蝕的', '裂縫四龍'], '裂縫四龍': ['巨蟻女皇', '次元異變巨蟻女皇'] };
   var tags = function (id) { try { return (typeof WEAPON_TAGS !== 'undefined' && WEAPON_TAGS[id]) || []; } catch (e) { return []; } };
   var refOf = function (kind, re) {
     var best = null, score = -1;
@@ -52,7 +54,7 @@
     ['n', 'd', 'img', 'p', 'r126', 'gachaWeight'].forEach(function (k) { delete src[k]; });
     ['dmgS', 'dmgL'].forEach(function (k) { if (src[k]) src[k] = Math.round(Math.max(40, N(src[k]) * 1.6)); });
     src.hit = Math.round(Math.max(15, N(src.hit) * 1.5)); src.req = 'all'; src.wbRelic = true; src.noEnhance = true; src.noSell = true;
-    var body = x[4].map(function (t, j) { return '①②③④⑤'.charAt(j) + t; }).join('　');
+    var body = x[4].map(function (t, j) { return '①②③④⑤'.charAt(j) + t; }).join('　') + (COUNTER[x[1]] ? '　⑥相剋：對' + COUNTER[x[1]][1] + '傷害 +20%' : '');
     ROWS.push({ id: id, name: x[0], mob: '世界王遺物・' + x[0], code: 'WB', tag: 'WB', param: '', item: src, wtag: tags(ref)[0] || x[2], img: ref, _polished: 1,
       desc: '【世界王遺物】' + x[1] + '留下的武器，所有職業都能拿。' + body + '　〔+5〕' + x[5] + '。用魄魂升級：每級所有傷害 +6%，帶 ★ 的數字 +8%。另有 3 個隨機附加效果，第一次裝備時決定。',
       txt: { b: body + '　〔+5〕' + x[5], st: ['', '', '', ''], a: '', q: '' } });
@@ -103,6 +105,7 @@
     D['殷海薩的終焉之刃'] = S5('dmg', 20, 'phys').concat(S5('dmg', 25, hiHp), [E('hit', { cond: hits('h', 8), act: function (a, c, S) { A.xpanel(lvOf(a) >= 5 ? 600 : 300)(a, c, S); } }), E('hit', { act: A.ac(1, 10) }), E('dmg', { v: 5, cond: isWb })]);
     D['殷海薩的永恆之弓'] = S5('dmg', 20, 'phys').concat([E('hit', { ch: 20, cond: not5, act: A.aoe(2, 80) }), E('hit', { ch: 40, cond: L5, act: A.aoe(2, 80) }), E('hit', { cond: hits('h', 4), act: A.xdmg(100) }), E('hit', { act: A.mp(0.5) }), E('dmg', { v: 5, cond: isWb })]);
     D['殷海薩的萬象之爪'] = S5('comp', 20).concat([E('allyDmg', { v: 10 }), E('hit', { cd: 2, cond: not5, act: A.xpanel(60) }), E('hit', { cond: L5, act: A.xpanel(60) }), E('allyCut', { v: 10 }), E('cut', { v: 10 }), E('dmg', { v: 5, cond: isWb })]);
+    LIST.forEach(function (x) { var ct = COUNTER[x[1]]; if (ct && D[x[0]]) D[x[0]].push(E('dmg', { v: 20, cond: function (a, c) { var m = c && c.tgt; return !!(m && m.afkWorldBoss && String(m.n || '').indexOf(ct[0]) >= 0); } })); });
     Object.keys(D).forEach(function (n) { X['世界王遺物・' + n] = { b: D[n].concat(COMMON) }; });
     return X;
   };

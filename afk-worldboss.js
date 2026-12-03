@@ -28,13 +28,13 @@
   // 星期日=0 … 星期六=6（台灣時間）
   //   parts：同時在場的王（名字、借用外觀、屬性）；fast：王與小怪出手快幾倍；slow：我方出手間隔變幾倍；adds：叫小怪；ac／mr：高物防、高魔防
   var BOSSES = [
-    { n: '殷海薩的殘影', proto: ['殷海薩', '巴風特'], mult: 1.5, gauntlet: true, adds: true, fast: 1.5, slow: 1.5 },
-    { n: '次元異變巨蟻女皇', proto: ['巨蟻女皇', '巴風特'], adds: true, fast: 3 },
-    { n: '星辰不死鳥', proto: ['不死鳥', '巴風特'], phoenix: true },
-    { n: '永夜冰之女王', proto: ['冰之女王', '巴風特'], adds: true, slow: 3 },
-    { n: '至高死亡騎士', proto: ['死亡騎士', '巴風特'], adds: true, ac: -160, eleRule: 'immune', parts: [['至高死亡騎士・炎', 'fire'], ['至高死亡騎士・潮', 'water'], ['至高死亡騎士・嵐', 'wind'], ['至高死亡騎士・岩', 'earth']] },
-    { n: '地獄使者巴風特', proto: ['巴風特'], adds: true, mr: 220, parts: [['地獄使者巴風特', 'none'], ['地獄使者巴列斯', 'none', ['巴列斯', '巴風特']]] },
-    { n: '裂縫四龍', proto: ['安塔瑞斯', '巴風特'], adds: true, eleRule: 'beat', parts: [['被侵蝕的地龍', 'earth', ['安塔瑞斯']], ['被侵蝕的水龍', 'water', ['法利昂', '安塔瑞斯']], ['被侵蝕的火龍', 'fire', ['巴拉卡斯', '安塔瑞斯']], ['被侵蝕的風龍', 'wind', ['林德拜爾', '安塔瑞斯']]] }
+    { n: '殷海薩的殘影', proto: ['殷海薩', '巴風特'], mult: 1.5, gauntlet: true, adds: true, fast: 1.5, slow: 1.5, weakW: [], resW: [] },
+    { n: '次元異變巨蟻女皇', proto: ['巨蟻女皇', '巴風特'], adds: true, fast: 3, shell: true, e: 'earth', weakW: ['單手鈍器', '雙手鈍器', '矛'], resW: ['匕首', '弓'] },
+    { n: '星辰不死鳥', proto: ['不死鳥', '巴風特'], phoenix: true, e: 'fire', weakW: ['弓', '魔杖', '奇古獸'], resW: ['鋼爪', '雙刀'] },
+    { n: '永夜冰之女王', proto: ['冰之女王', '巴風特'], adds: true, slow: 3, e: 'water', weakW: ['雙手劍', '單手劍', '鎖鏈劍'], resW: ['魔杖', '奇古獸'] },
+    { n: '至高死亡騎士', proto: ['死亡騎士', '巴風特'], adds: true, ac: -160, eleRule: 'immune', weakW: ['魔杖', '奇古獸', '單手鈍器'], resW: ['匕首', '雙刀'], parts: [['至高死亡騎士・炎', 'fire'], ['至高死亡騎士・潮', 'water'], ['至高死亡騎士・嵐', 'wind'], ['至高死亡騎士・岩', 'earth']] },
+    { n: '地獄使者巴風特', proto: ['巴風特'], adds: true, mr: 220, e: 'wind', weakW: ['匕首', '雙刀', '鋼爪'], resW: ['魔杖', '奇古獸'], parts: [['地獄使者巴風特', 'none'], ['地獄使者巴列斯', 'none', ['巴列斯', '巴風特']]] },
+    { n: '裂縫四龍', proto: ['安塔瑞斯', '巴風特'], adds: true, eleRule: 'beat', weakW: ['矛', '弓', '鎖鏈劍'], resW: ['單手鈍器', '雙手鈍器'], parts: [['被侵蝕的地龍', 'earth', ['安塔瑞斯']], ['被侵蝕的水龍', 'water', ['法利昂', '安塔瑞斯']], ['被侵蝕的火龍', 'fire', ['巴拉卡斯', '安塔瑞斯']], ['被侵蝕的風龍', 'wind', ['林德拜爾', '安塔瑞斯']]] }
   ];
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -74,12 +74,30 @@
     dream: [], mad: []
   };
   //   夢域鏡、瘋狂席琳徽章（12-03）：草案寫的是「某某材料」，這裡先對到現有的道具；用名字找，找不到的就不列
+  //   材料箱（12-03 12:39 Ping 同意）：打開隨機給其中一樣
+  var BOX = {
+    afk_wb_box_mad: { n: '瘋狂席琳材料箱', tier: 'mad', c: 'text-rose-300', pool: [['瘴氣魔石', 20, 35], ['骸骨魔石', 10, 35], ['席琳結晶', 10, 25], ['afk_void_stone', 1, 5]] },
+    afk_wb_box_dream: { n: '夢域鏡材料箱', tier: 'dream', c: 'text-sky-300', pool: [['夢艷結晶', 10, 30], ['回夢水晶', 10, 25], ['哀石結晶', 20, 25], ['席琳結晶', 15, 15], ['afk_yin_stone', 1, 5]] },
+    afk_wb_box_rift: { n: '次元材料箱', tier: 'rift', c: 'text-violet-300', pool: [['afk_dim_crystal', 10, 30], ['afk_rift_shard', 10, 30], ['afk_rd_sand', 5, 15], ['afk_rd_water', 5, 15], ['afk_rd_thread', 1, 7], ['afk_dim_xcrystal', 1, 3]] }
+  };
+  Object.keys(BOX).forEach(function (id) { L.addItem(id, { n: BOX[id].n, type: 'misc', c: BOX[id].c, img: 'assets/icons/items/品質鑽石.png', d: '向時空觀測者 諾恩換來的箱子，打開後隨機得到一樣材料。' }); DB.items[id].noUse = false; DB.items[id].eff = 'afk_wb_box'; });
+  var openBox = function (id) {
+    var bx = BOX[id]; if (!bx) return '這不是材料箱';
+    var pool = bx.pool.map(function (e) { return [DB.items[e[0]] ? e[0] : byName(e[0]), e[1], e[2]]; }).filter(function (e) { return e[0]; });
+    if (!pool.length) return '箱子是空的';
+    if (!K.take(id, 1)) return '身上沒有' + bx.n;
+    var tot = pool.reduce(function (n, e) { return n + e[2]; }, 0), x = Math.random() * tot, pk = pool[pool.length - 1];
+    for (var i = 0; i < pool.length; i++) { x -= pool[i][2]; if (x < 0) { pk = pool[i]; break; } }
+    try { gainItem(pk[0], pk[1], true, true); } catch (e) {}
+    sys('<span class="text-amber-200">打開' + esc(bx.n) + '：' + esc(DB.items[pk[0]].n) + ' ×' + pk[1] + '。</span>');
+    return '';
+  };
   var byName = function (n) { for (var k in DB.items) if (DB.items[k] && DB.items[k].n === n && !/~/.test(k)) return k; return null; };
   var fillShop = function () {
     if (fillShop.done) return; fillShop.done = 1;
     var add = function (tier, name, n, cost, wk) { var id = DB.items[name] ? name : byName(name); if (id) SHOP[tier].push({ id: id, n: n, cost: cost, wk: wk }); };
-    add('dream', '哀石結晶', 50, 15); add('dream', '回夢水晶', 25, 15); add('dream', 'afk_yin_stone', 1, 10); add('dream', 'afk_guard_dimcrystal', 30, 10); add('dream', '夢艷結晶', 10, 5); add('dream', '席琳結晶', 10, 5);
-    add('mad', 'afk_card_celestial_choice', 1, 30); add('mad', '瘴氣魔石', 20, 5); add('mad', '骸骨魔石', 10, 5);
+    SHOP.rift.push({ id: 'afk_wb_box_rift', n: 1, cost: 5 }); SHOP.dream.push({ id: 'afk_wb_box_dream', n: 1, cost: 5 }); SHOP.mad.push({ id: 'afk_wb_box_mad', n: 1, cost: 5 });
+    add('mad', 'afk_card_celestial_choice', 1, 30);
   };
   var buy = function (tier, idx) {
     fillShop();
@@ -108,7 +126,7 @@
   //   定義這一場要用的王（多隻的話是 BOSS、BOSS_1、BOSS_2…）與小怪
   var defineBoss = function (b) {
     b = b || today();
-    var parts = b.parts || [[b.n, 'none']];
+    var parts = b.parts || [[b.n, b.e || 'none']];
     parts.forEach(function (pt, i) {
       mkMob(i ? BOSS + '_' + i : BOSS, pt[0], pt[2] || b.proto, { boss: true, s: 'L', e: pt[1] || 'none', hp: REAL_HP, ac: b.ac || -80, mr: b.mr || 100, afkWorldBoss: true });
     });
@@ -323,6 +341,43 @@
     if (every(r, 'poison', 35)) { r.dots.push({ until: now + 8000, pct: 0.02 }); say('中毒', color, '毒霧瀰漫，全隊每秒失去最大生命的 2%（8 秒）。'); }
     if (every(r, 'bleed', 50)) { var t3 = pickOne(); if (t3) { r.dots.push({ until: now + 10000, pct: 0.03, who: t3 === p ? 'p' : (t3._slot || t3.name) }); say('流血', color, nameOf(t3) + ' 被撕開了傷口，每秒失去最大生命的 3%（10 秒）。'); } }
     if (!r.rage && r.until - now <= 60000) { r.rage = 1; bosses().forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / 1.5); }); say('暴走', '#f87171', bn + ' 暴走了！最後一分鐘，牠的攻擊加倍、出手更快。'); }
+    // 每隻王自己的技能（加上原本的機制，每隻至少五種）
+    var all = function (pct) { team().forEach(function (t) { hit(t, pct); }); };
+    var dot = function (sec, pct, who) { r.dots.push({ until: now + sec * 1000, pct: pct, who: who ? (who === p ? 'p' : (who._slot || who.name)) : undefined }); };
+    var drain = function (pct) { team().forEach(function (t) { if (t === p) p.mp = Math.max(0, Math.floor(p.mp * (1 - pct))); else if (t.curMp != null) t.curMp = Math.max(0, Math.floor(t.curMp * (1 - pct))); }); };
+    var guard = function (sec, mult) { r.guard = { until: now + sec * 1000, mult: mult }; };
+    var top = function () { return team().sort(function (x, y) { return hpOf(y) / mhpOf(y) - hpOf(x) / mhpOf(x); })[0]; };
+    var idx = BOSSES.indexOf(b), t9;
+    if (idx === 1) {   // 巨蟻女皇：產卵（叫眷屬）、急行軍（出手快 3 倍）、甲殼硬化（眷屬在場時計分減半）＋
+      if (every(r, 'acid', 22)) { dot(6, 0.02); say('酸液噴吐', color, '腐蝕的酸液灑滿全場，全隊每秒失去最大生命的 2%（6 秒）。'); }
+      if (every(r, 'tunnel', 33)) { t9 = pickOne(); if (t9) { stun(t9, 3 * SEC); hit(t9, 0.15); say('地道突襲', color, bn + ' 從' + nameOf(t9) + '腳下鑽出來，暈眩 3 秒並造成最大生命 15% 的傷害。'); } }
+    } else if (idx === 2) {   // 不死鳥：涅槃重生、重生吸魔、星辰燃燒＋
+      if (every(r, 'dive', 27)) { t9 = top(); if (t9) { hit(t9, 0.20); say('烈焰俯衝', color, bn + ' 朝最有餘力的' + nameOf(t9) + '俯衝，造成最大生命 20% 的傷害。'); } }
+      if (r.lives && r.ashFor !== r.lives && !r.reviveAt) { r.ashFor = r.lives; guard(10, 0.5); say('灰燼護盾', color, '剛重生的 ' + bn + ' 被灰燼裹住，10 秒內削下的力量只算一半。'); }
+    } else if (idx === 3) {   // 冰之女王：永夜（我方出手變慢）、呼喚眷屬＋
+      if (every(r, 'freeze', 26)) { t9 = pickOne(); if (t9) { stun(t9, 4 * SEC); say('冰封', color, nameOf(t9) + ' 被凍成了冰雕（4 秒）。'); } }
+      if (every(r, 'blizzard', 38)) { all(0.10); drain(0.20); say('暴風雪', color, '暴風雪橫掃全場，全隊失去最大生命的 10% 和 20% 的 MP。'); }
+      if (every(r, 'mirror', 55)) { dot(8, 0.03, p); say('冰鏡', color, bn + ' 立起冰鏡，你打出去的力量有一部分彈了回來：8 秒內每秒失去最大生命的 3%。'); }
+    } else if (idx === 4) {   // 死亡騎士：屬性免疫、鋼鐵意志（高物防）＋
+      if (every(r, 'slash4', 20)) { for (var q4 = 0; q4 < 4; q4++) { t9 = pickOne(); if (t9) hit(t9, 0.06); } say('四騎連斬', color, '四名騎士同時出劍，隨機斬向四個目標，各造成最大生命的 6%。'); }
+      if (r.doom && now >= r.doom.at) { t9 = team().filter(function (t) { return (t === p ? 'p' : (t._slot || t.name)) === r.doom.who; })[0]; if (t9) { hit(t9, 0.40); say('死亡宣告', '#f87171', '宣告應驗，' + nameOf(t9) + ' 失去最大生命的 40%。'); } r.doom = null; }
+      if (every(r, 'doom', 45)) { t9 = pickOne(); if (t9) { r.doom = { at: now + 8000, who: t9 === p ? 'p' : (t9._slot || t9.name) }; say('死亡宣告', color, nameOf(t9) + ' 被死亡騎士點名：8 秒後失去最大生命的 40%，先把血補起來。'); } }
+      if (every(r, 'blackfire', 31)) { dot(5, 0.03); say('黑焰', color, '黑色的火焰纏上全隊，每秒失去最大生命的 3%（5 秒）。'); }
+    } else if (idx === 5) {   // 巴風特＋巴列斯：高魔防、召喚眷屬＋
+      if (every(r, 'hellfire', 24)) { all(0.12); say('業火', color, '巴風特吐出業火，全隊失去最大生命的 12%。'); }
+      if (every(r, 'thunder', 29)) { for (var q5 = 0; q5 < 2; q5++) { t9 = pickOne(); if (t9) { stun(t9, 2 * SEC); hit(t9, 0.10); } } say('獄雷', color, '巴列斯降下獄雷，兩個目標暈眩 2 秒並失去最大生命的 10%。'); }
+      if (every(r, 'soul', 41)) { drain(0.30); say('吸魂', color, '兩名地獄使者一起吸走了全隊 30% 的 MP。'); }
+    } else if (idx === 6) {   // 四龍：屬性剋制、呼叫眷屬＋
+      if (every(r, 'breath', 15)) { r.breathI = ((r.breathI || 0) + 1) % 4; all(0.08); dot(4, 0.02); say('龍息輪轉', color, ['地', '水', '火', '風'][r.breathI] + '龍吐息：全隊失去最大生命的 8%，並持續灼傷 4 秒。'); }
+      if (every(r, 'awe', 36)) { team().forEach(function (t) { stun(t, 1 * SEC); dispel(t); }); try { calcStats(); } catch (e) {} say('龍威', color, '四龍齊聲咆哮，全隊暈眩 1 秒，身上的增益被震散。'); }
+      if (every(r, 'scale', 40)) { guard(10, 0.5); say('龍鱗硬化', color, '龍鱗閉合，10 秒內削下的力量只算一半。'); }
+    } else if (idx === 0) {   // 殷海薩的殘影（六王都倒下之後）：
+      if (every(r, 'genesis', 22)) { all(0.15); say('創世之光', color, '刺眼的光灑下來，全隊失去最大生命的 15%。'); }
+      if (every(r, 'rewind', 47)) { team().forEach(function (t) { dispel(t); }); drain(1); try { calcStats(); } catch (e) {} say('時間倒流', color, '時間被撥了回去：全隊的增益消失、MP 歸零。'); }
+      if (every(r, 'mimic', 31)) { t9 = pickOne(); all(0.08); if (t9) stun(t9, 3 * SEC); say('萬象模仿', color, bn + ' 借用了六王的招式：全隊失去最大生命的 8%，' + (t9 ? nameOf(t9) + ' 暈眩 3 秒。' : '')); }
+      if (r.until - now <= 60000 && every(r, 'final', 10)) { all(0.08); say('終焉審判', '#f87171', '終焉的鐘聲每 10 秒敲一次，全隊失去最大生命的 8%。'); }
+      if (every(r, 'veil', 50)) { guard(8, 0.5); say('殘影', color, bn + ' 的身形散成殘影，8 秒內削下的力量只算一半。'); }
+    }
     // 叫小怪
     if (b.adds && every(r, 'adds', 30)) { var got = 0; try { got = L.boss.summon(MINION, 2, { afkWbMinion: true }); } catch (e) {} if (got) { mapState.mobs.forEach(function (m) { if (m && m.afkWbMinion && !m._wbSped) { m._wbSped = 1; m.atkSpd = Math.max(0.2, (Number(m.atkSpd) || 1.6) / (b.fast || 1)); } }); say('呼喚', color, bn + ' 喚來了 ' + got + ' 名眷屬。'); } }
   };
@@ -338,15 +393,44 @@
   //   星期六：隊長武器的屬性剋那一隻龍 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）。
   var BEAT = { fire: 'earth', earth: 'wind', wind: 'water', water: 'fire' };
   var wpnEle = function (p) { try { var w = p.eq && p.eq.wpn && DB.items[p.eq.wpn.id]; return (w && w.ele) || 'none'; } catch (e) { return 'none'; } };
+  //   相剋（12-03 12:39 Ping：不要讓人只拿固定那幾樣）——照隊長手上的武器算在計分上：
+  //     武器種類：每隻王各有 3 種怕的（×1.3）、2 種不怕的（×0.7）；七天輪下來每一種武器都有吃香和吃虧的日子。
+  //     屬性：武器屬性剋王 ×1.3、被王剋 ×0.7（火剋地、地剋風、風剋水、水剋火）；
+  //           死亡騎士：跟哪一隻同屬性，那一隻免疫；四龍：剋 ×1.5、被剋 ×0.5。
+  var wpnKind = function (p) {
+    try {
+      var w = p.eq && p.eq.wpn, d = w && DB.items[w.id]; if (!d) return '';
+      var base = String(w.id).split('~')[0], tg = (typeof WEAPON_TAGS !== 'undefined' && (WEAPON_TAGS[w.id] || WEAPON_TAGS[base])) || [];
+      for (var i = 0; i < tg.length; i++) if (KINDS.indexOf(tg[i]) >= 0) return tg[i];
+      if (d.isBow) return '弓';
+      if (/魔杖|法杖|之杖|權杖/.test(d.n || '')) return '魔杖';
+      return p.cls === 'mage' || p.cls === 'illusion' ? '魔杖' : '';
+    } catch (e) { return ''; }
+  };
+  var KINDS = ['單手劍', '雙手劍', '匕首', '矛', '雙刀', '鋼爪', '單手鈍器', '雙手鈍器', '弓', '鎖鏈劍', '奇古獸', '魔杖'];
+  var kindK = function (b, p) { var k = wpnKind(p); if (!k) return 1; return (b.weakW || []).indexOf(k) >= 0 ? 1.3 : (b.resW || []).indexOf(k) >= 0 ? 0.7 : 1; };
   var eleK = function (r, p, m) {
     var day = curBoss(r), we = wpnEle(p), me = m.e || 'none';
     if (day.eleRule === 'immune') return we !== 'none' && we === me ? 0 : 1;
     if (day.eleRule === 'beat') return we === 'none' || me === 'none' ? 1 : BEAT[we] === me ? 1.5 : BEAT[me] === we ? 0.5 : 1;
-    return 1;
+    return we === 'none' || me === 'none' ? 1 : BEAT[we] === me ? 1.3 : BEAT[me] === we ? 0.7 : 1;
+  };
+  var ELE_N = { fire: '火', water: '水', wind: '風', earth: '地', none: '無' };
+  //   今天這隻王怕什麼、不怕什麼（面板與小百科用）
+  var counterText = function (b) {
+    var t = [];
+    if ((b.weakW || []).length) t.push('怕 ' + b.weakW.join('、') + '（×1.3）');
+    if ((b.resW || []).length) t.push('不怕 ' + b.resW.join('、') + '（×0.7）');
+    if (b.eleRule === 'immune') t.push('四隻各免疫跟自己相同屬性的武器');
+    else if (b.eleRule === 'beat') t.push('武器屬性剋牠 ×1.5、被牠剋 ×0.5');
+    else if (b.e && b.e !== 'none') t.push(ELE_N[b.e] + '屬性：' + ELE_N[Object.keys(BEAT).filter(function (k) { return BEAT[k] === b.e; })[0]] + '屬性武器 ×1.3、' + ELE_N[BEAT[b.e]] + '屬性武器 ×0.7');
+    return t.join('；');
   };
   var gained = function (r, p) {
     var add = 0;
-    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)), d = Math.max(0, l - (m._wbLast || 0)); m._wbLast = l; add += d * eleK(r, p, m); });
+    var b = curBoss(r), kk = kindK(b, p), g = r.guard && r.guard.until > Date.now() ? r.guard.mult : 1;
+    if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
+    bosses().forEach(function (m) { if (m._dead || !(m.curHp > 0)) return; var l = Math.max(0, (Number(m.hp) || 0) - Number(m.curHp)), d = Math.max(0, l - (m._wbLast || 0)); m._wbLast = l; add += d * eleK(r, p, m) * kk * g; });
     return add;
   };
   var wbBonus = function (p) { var v = 0; try { if (W.__afkBraceDim && W.__afkBraceDim.worldBoss) v += W.__afkBraceDim.worldBoss(p); } catch (e) {} try { if (W.__afkSoulStage && W.__afkSoulStage.worldBoss) v += W.__afkSoulStage.worldBoss(p); } catch (e) {} return v; };
@@ -434,6 +518,7 @@
     var oUse = W.useItem;
     W.useItem = function (uid) {
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
+      if (d && d.eff === 'afk_wb_box') { var wbx = openBox(it.id); if (wbx) sys('<span class="text-rose-300">' + esc(wbx) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       if (d && d.eff === 'afk_paragon_potion') { var w = drink(); if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       return oUse.apply(this, arguments);
     };
@@ -506,6 +591,7 @@
     div.innerHTML = '<div class="afk-ax">'
       + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
       + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
+      + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（照隊長手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘' + (tier ? '、目標 ' + big(TIER_HP[tier]) : '') + '<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘、目標 ' + big(SOLO_HP) + '<br>'
@@ -528,6 +614,6 @@
   };
   K.addNpc(TOWN, { id: NPC_ID, n: NPC_N, title: '世界王', type: 'quest', classicHide: true, d: '守著時空裂口的觀測者。她記下每一個從裂口探出身來的世界王，也記下每一位挑戰者。' });
   K.hookNpc(NPC_ID, NPC_N, '世界王', paint);
-  W.__afkWorldBoss = { special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();
