@@ -930,6 +930,7 @@
     if (!run) return;
     var t = tk();
     if (player.dead) { onDeath(); return; }
+    if (run.morale) return;
     if (!onMap()) { finish('leave', '離開戰場'); return; }
     if (t - run.t0 >= run.limit) {
       var cw = (run.waiting || run.wave < 0) ? run.wave + 1 : run.wave;   // 正在打（或下一個要打）的那一波，0 起算
@@ -986,6 +987,7 @@
   // result：'win'、'lose'（守城戰＝失守；奪回戰＝攻城戰敗）、'leave'（離開戰場：守城戰保留進度、奪回戰算輸）
   var finish = function (result, why, quiet, claimed) {
     var r = run; if (!r || r.owner && r.owner !== P()) return;
+    if (r.morale && r.finishing && result !== 'win') return;   // 士氣戰的結算正在保存，別的檢查不要把它當成離開戰場
     if (result === 'win' && W.LineageClanRewards && !claimed) {
       if (r.finishing) return r.settlement;
       r.finishing = true;
@@ -1147,7 +1149,7 @@
         try {
           var t = tk();
           if (run && P() && player.dead && onMap()) onDeath();   // 倒下時核心不推進 tick：不能只靠 tick 變化判定
-          else if (run && P() && !onMap()) finish(player.dead ? 'lose' : 'leave', player.dead ? '倒下' : '離開戰場');
+          else if (run && !run.morale && P() && !onMap()) finish(player.dead ? 'lose' : 'leave', player.dead ? '倒下' : '離開戰場');
           else if (run && t !== lastT) { lastT = t; timeline(); }
           else if (!run && onMap() && P()) leaveStray();
         } catch (e) { console.warn('[AFK-siege2] tick', e); }
@@ -1355,7 +1357,7 @@
   var showPop = function () {
     if (S().ff || !ensureDom()) return;
     var c = store().cur; if (!c) return;
-    pop.innerHTML = '<div class="s2-box"><div class="s2-t">⚔ 「' + esc(c.clan) + '」血盟向你宣戰！</div><div>目標：' + esc(cityName(c.target)) + '。是否回防？</div><div style="font-size:13px;color:#fdba74;margin-top:4px">' + lvText(lvOf()) + '</div>'
+    pop.innerHTML = '<div class="s2-box"><div class="s2-t">⚔ 「' + esc(c.clan) + '」血盟向你宣戰！</div><div>目標：' + esc(cityName(c.target)) + '。是否回防？</div><div style="font-size:13px;color:#fdba74;margin-top:4px">' + (function () { try { var SS = W.__afkSiegeSolo, ad = SS && SS.tierAdd ? SS.tierAdd('def') : 0; return '回防＝士氣守城（一個人上場）' + (ad ? '，這一場難度 ' + (ad > 0 ? '+' : '') + ad + ' 級' : ''); } catch (e) { return ''; } })() + '</div>'
       + '<div style="font-size:12px;color:#fca5a5;margin-top:6px">不回防：可能失去 1～2 座城。5 分鐘內沒回應＝不回防。</div>'
       + '<div class="s2-btns"><button type="button" data-s2="yes">回防</button><button type="button" class="s2-no" data-s2="no">不回防</button></div></div>';
     pop.classList.remove('hidden');
