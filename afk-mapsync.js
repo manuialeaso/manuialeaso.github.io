@@ -43,6 +43,15 @@
     } catch (e) {}
   };
 
+  var lastTouch = 0;
+  var touchHook = function () {
+    ['map-category', 'map-select'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.__afkTouch) return;
+      el.__afkTouch = true;
+      try { el.setAttribute('autocomplete', 'off'); } catch (e) {}   // 重新整理時瀏覽器不要把舊的選項位置還原回來
+      ['pointerdown', 'keydown', 'change', 'input'].forEach(function (ev) { el.addEventListener(ev, function () { lastTouch = Date.now(); }, true); });
+    });
+  };
   var hiddenMode = function () {
     var c = document.getElementById('map-category'), s = document.getElementById('map-select');
     return !c || !s || c.classList.contains('hidden') || s.classList.contains('hidden');
@@ -55,7 +64,9 @@
       var gs = document.getElementById('game-screen'); if (!gs || gs.classList.contains('hidden')) return;
       if (hiddenMode()) return;
       var c = document.getElementById('map-category'), s = document.getElementById('map-select');
-      var a = document.activeElement; if (a === c || a === s) return;   // 玩家正在選，不打擾
+      // 玩家正在選，不打擾——但只算最近 8 秒內真的有操作的（12-04：選完之後焦點會一直留在下拉上，
+      //   原本這樣就永遠不校正，地區停在「銀騎士村」、地圖卻是別的村）
+      var a = document.activeElement; if ((a === c || a === s) && Date.now() - lastTouch < 8000) return;
       var cur = mapState.current, exp = mapRegionOf(cur);
       if (!exp) return;   // 不在任何地區的特殊圖：交給核心既有的顯示邏輯
       if (c.value === exp && s.value === cur) return;
@@ -65,7 +76,8 @@
   };
 
   hookCat();
-  setInterval(function () { hookCat(); check('定期檢查'); }, 1000);
+  touchHook();
+  setInterval(function () { hookCat(); touchHook(); check('定期檢查'); }, 1000);
   ['returnToTown', 'departToLastBattle', 'loadGame'].forEach(function (fn) {
     var orig = window[fn];
     if (typeof orig !== 'function') return;
