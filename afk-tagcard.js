@@ -409,7 +409,7 @@
   var css = function () {
     if (cssDone) return; cssDone = true;
     var s = document.createElement('style'); s.id = 'afk-tc-css';
-    s.textContent = '#afk-tc-ov{position:fixed;inset:0;z-index:9000;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:10px}'
+    s.textContent = '#afk-tc-ov{position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:10px}'
       + '#afk-tc{width:min(1080px,100%);max-height:96vh;display:flex;flex-direction:column;background:#0b1220;border:2px solid #8b6a2f;border-radius:12px;box-shadow:0 20px 50px #000c;color:#e2e8f0;overflow:hidden}'
       + '#afk-tc .tc-hd{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(135deg,#6e511d,#b18a38,#493311);color:#fff7d6}'
       + '#afk-tc .tc-hd b{font-size:17px}#afk-tc .tc-hd small{opacity:.85}#afk-tc .tc-x{margin-left:auto;font-size:22px;line-height:1;background:none;border:0;color:#fff;cursor:pointer;padding:2px 8px}'
