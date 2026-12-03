@@ -336,9 +336,9 @@
   };
   var PEND = 'afk_ss_pending', PREF = 'giran.playMode.v2';
   var pending = function () { try { var o = JSON.parse(localStorage.getItem(PEND) || 'null'); return o && Date.now() - o.at < 40 * 60000 ? o : null; } catch (e) { return null; } };
-  var toFusion = function (kind) {   // 固定站位模式：存檔後換到自由走動頁，重新選角色進來就自動開打
+  var toFusion = function (kind, city) {   // 固定站位模式：存檔後換到自由走動頁，重新選角色進來就自動開打
     if (toFusion.going) return; toFusion.going = 1;
-    try { localStorage.setItem(PEND, JSON.stringify({ kind: kind, at: Date.now(), back: 'dimension' })); localStorage.setItem(PREF, 'fusion'); } catch (e) {}
+    try { localStorage.setItem(PEND, JSON.stringify({ kind: kind, city: city || null, at: Date.now(), back: 'dimension' })); localStorage.setItem(PREF, 'fusion'); } catch (e) {}
     try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
     try { alert((kind === 's2' ? '守城戰' : '攻城戰') + '在自由走動模式進行。接下來會換到自由走動，請重新選這個角色進入遊戲，戰鬥會自動開始；打完之後，下次開遊戲會回到固定站位。'); } catch (e) {}
     setTimeout(function () { try { var u = new URL('index.html', location.href); u.searchParams.set('selectCharacter', '1'); location.href = u.href; } catch (e) {} }, 1500);
@@ -348,7 +348,7 @@
     mode = mode === 'def' ? 'def' : 'atk';
     var why = busy(opts); if (why) { if (opts && opts.silent) return false; try { alert(why); } catch (e) {} return false; }
     // 士氣戰要在自由模式（看得到戰場、能走動衝箭陣）
-    if (mor && document.documentElement.dataset.playMode !== 'fusion') { if (opts && opts.kind) { toFusion(opts.kind); return false; } try { alert('士氣戰要在「自由走動」模式玩：回首頁把遊戲模式切成自由走動，再進來選士氣戰。'); } catch (e) {} return false; }
+    if (mor && document.documentElement.dataset.playMode !== 'fusion') { if (opts && opts.kind) { toFusion(opts.kind, opts.city); return false; } try { alert('士氣戰要在「自由走動」模式玩：回首頁把遊戲模式切成自由走動，再進來選士氣戰。'); } catch (e) {} return false; }
     var p = P();
     run = { mode: mode, t0: tk(), stage: 0, stageT0: tk(), gHp: Math.max(100, (p.mhp || 1000) * 0.5), eAdj: 1, lastKillT: tk(), kills: 0, wheel: 0,
       nextVolley: tk() + 50, nextCancel: tk() + CFG.cancelEvery, nextSpawn: 0, nextTower: tk() + CFG.towerEvery, nextRam: 0, gateHp: CFG.gateMax, gateWarn: 4,
@@ -432,8 +432,10 @@
   // 換到自由走動頁之後：回防中的守城戰自動進場
   setInterval(function () {
     try {
-      var pd = pending(); if (!pd || pd.kind !== 's2' || run || !P() || document.documentElement.dataset.playMode !== 'fusion') return;
-      var A = W.__afkSiege2, c = A && A.store && A.store().cur; if (c && c.status === 'defending' && A.enterDefense) A.enterDefense();
+      var pd = pending(); if (!pd || (pd.kind !== 's2' && pd.kind !== 'ret') || run || !P() || document.documentElement.dataset.playMode !== 'fusion') return;
+      var A = W.__afkSiege2;
+      if (pd.kind === 'ret') { var okR = !!(pd.city && A && A.startRetake && A.lostInfo && A.lostInfo(pd.city) && A.startRetake(pd.city)); if (!okR && (toFusion.retTry = (toFusion.retTry || 0) + 1) >= 5) { localStorage.removeItem(PEND); localStorage.setItem(PREF, pd.back || 'dimension'); } return; }
+      var c = A && A.store && A.store().cur; if (c && c.status === 'defending' && A.enterDefense) A.enterDefense();
     } catch (e) {}
   }, 2000);
   var leave = function () { if (run) finish('leave'); };

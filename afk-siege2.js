@@ -1189,7 +1189,7 @@
       var SS = W.__afkSiegeSolo;
       if (SS && typeof SS.start === 'function') {
         var lossAt = loss.at, add = SS.tierAdd ? SS.tierAdd('atk') : 0;
-        var ok = SS.start('atk', null, { kind: 'ret', lvAdd: add, onEnd: function (res) {
+        var ok = SS.start('atk', null, { kind: 'ret', city: city, lvAdd: add, onEnd: function (res) {
           if (res && res.why === 'leave') { sys('<span class="text-amber-300 font-bold">你離開了奪回戰的戰場，這一場不算。</span>'); return; }
           run = { kind: 'ret', city: city, lossAt: lossAt, owner: P(), morale: true, wave: 0, waves: 0, t0: tk(), killed: 0, hpMin: 1, downs: 0, flips: 0, party: 1, pk: 1, pa: 1, lvl: 0 };
           finish(res && res.win ? 'win' : 'lose', res && res.win ? '士氣攻城' : (res && res.why === 'time' ? '時間到' : '沒能把守方士氣打到 0'));
