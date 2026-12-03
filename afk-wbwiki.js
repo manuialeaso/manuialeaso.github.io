@@ -7,7 +7,7 @@
   var li = function (x) { return '<div class="m-wiki-desc" style="margin-top:4px;">・' + x + '</div>'; };
   var big = function (n) { n = Number(n) || 0; return n >= 1e16 ? (n / 1e16).toLocaleString('en-US') + ' 京' : n >= 1e12 ? (n / 1e12).toLocaleString('en-US') + ' 兆' : n >= 1e8 ? (n / 1e8).toLocaleString('en-US') + ' 億' : n.toLocaleString(); };
   var WD = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  var NOTE = ['六王計時戰：依序打倒星期一到星期六的王，六隻都倒下才見得到牠；獎勵 ×1.5', '會呼喚眷屬；牠和眷屬出手快 3 倍', '每條命是目標的 10%，倒下 3 秒後重生並吸乾全隊的 MP；每 15 秒全隊失去 10% 生命', '我方出手的間隔變成 3 倍；會呼喚眷屬', '四隻一起上，物理防禦很高；你武器的屬性跟哪一隻相同，那一隻就免疫', '兩隻一起上，魔法防禦很高；會呼喚眷屬', '四隻一起上；你武器的屬性剋牠傷害 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）'];
+  var NOTE = ['七王計時戰：星期一到星期六的王各出場 35 秒，最後 90 秒是殷海薩的殘影，七隻削下的量合計；獎勵 ×1.5', '會呼喚眷屬；牠和眷屬出手快 3 倍', '每條命是目標的 10%，倒下 3 秒後重生並吸乾全隊的 MP；每 15 秒全隊失去 10% 生命', '我方出手的間隔變成 3 倍；會呼喚眷屬', '四隻一起上，物理防禦很高；你武器的屬性跟哪一隻相同，那一隻就免疫', '兩隻一起上，魔法防禦很高；會呼喚眷屬', '四隻一起上；你武器的屬性剋牠傷害 ×1.5、被牠剋 ×0.5（火剋地、地剋風、風剋水、水剋火）'];
   W.__afkWbWiki = function (H) {
     var A = W.__afkWorldBoss; if (!A) return '<div class="m-wiki-note">還沒開放。</div>';
     var tbl = (H && H.tbl) || function (head, rows) { return '<table class="m-wiki-tbl"><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };

@@ -24,8 +24,8 @@
   var TIER_N = { rift: '次元裂縫', dream: '夢域鏡', mad: '瘋狂席琳' }, TIER_HP = { rift: 5e11, dream: 1.5e11, mad: 5e10 }, SOLO_HP = 4e10;   // 12-03 13:49 Ping：照 PLM 實測約 80% 定——5,000 億、單人 400 億（夢域鏡、瘋狂席琳照 10：3：1 起算，再看開場輸出往上調）
   var LIFE_HP = 1e9, SEC = 10;
   // 每隻王各自的目標（次元難度；12-03 下午照 PLM 實測約 80% 定）。夢域鏡＝次元的 30%、瘋狂席琳＝10%（一般挑戰），單人不分難度。
-  //   星期日：前六隻各打出牠自己目標的 10% 就算擊退，六隻都擊退後才輪到殷海薩的殘影，用牠自己的目標算達成率。
-  var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10;
+  //   星期日：計時戰——前六隻各出場 35 秒，最後 90 秒是殷海薩的殘影，七隻削下的量合計（原本要一隻一隻打倒，實測 PLM 過不了）。
+  var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10, GAUNT_TICKS = 350;
   var CAP = { 0: { solo: 1e15, team: 1e16 }, 1: { solo: 30e8, team: 4800e8 }, 2: { solo: 8.5e8, team: 6200e8 }, 3: { solo: 20e8, team: 1400e8 }, 4: { solo: 8e8, team: 5900e8 }, 5: { solo: 72e8, team: 2400e8 }, 6: { solo: 120e8, team: 11000e8 } };
   var capOf = function (wd, mode, tier) { var c = (window.__giranTester && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
@@ -219,7 +219,7 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     if (mode === 'solo') s.solo = 1; else s.normal = 1;   // 進場就算用掉今天這一次
-    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: (b.gauntlet ? capOf(1, mode, tier) * GAUNT_K : capOf(wdNow(), mode, tier)), capFinal: capOf(wdNow(), mode, tier), start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
+    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: capOf(wdNow(), mode, tier), start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBoss();
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王「' + esc(b.n) + '」現身！' + (mode === 'solo' ? '單人挑戰：只有你自己上場，傭兵在場邊等候。' : TIER_N[tier] + '難度。') + '5 分鐘內盡量削下牠的力量（目標 ' + big(s.run.cap) + '）。</span>');
@@ -232,8 +232,7 @@
   var settle = function (r) {
     var s = store(), day = BOSSES[r.wd] || {}, out = [];
     //   星期日：六隻都打倒才算世界王獎勵（百分比只看對殷海薩的殘影打出的量）；沒打完只有參加獎
-    var pct = day.gauntlet ? ((r.phase || 0) >= 6 ? (r.dmg - (r.phaseBase || 0)) / r.cap * 100 : 0) : r.dmg / r.cap * 100;
-    if (day.gauntlet && (r.phase || 0) < 6) out.push('六隻世界王只打倒 ' + (r.phase || 0) + ' 隻，沒能見到' + day.n);
+    var pct = r.dmg / r.cap * 100;
     if (r.mode === 'solo') {
       var base = pct >= 100 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0, got = Math.min(base, Math.max(0, WK_POTION - s.wkPotion));
       var extra = (pct >= 250 ? 1 : 0) + (pct >= 300 ? 1 : 0);
@@ -327,10 +326,11 @@
     var now = TN(); if (now - (r.mechAt || 0) < 1000) return; r.mechAt = now;
     var b = curBoss(r), day = BOSSES[r.wd] || {}, color = '#fbbf24', bn = esc(b.n);
     // 星期日的計時戰：這一隻打出目標血量就算打倒，換下一隻
-    if (day.gauntlet && (r.phase || 0) < 6 && r.dmg - (r.phaseBase || 0) >= r.cap) {
-      r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.raw || 0; r.cd = {}; r.dots = [];
-      var nb = curBoss(r); r.boss = nb.n; r.cap = r.phase >= 6 ? (r.capFinal || r.cap) : capOf(r.phase + 1, r.mode, r.tier) * GAUNT_K;
-      sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 倒下了。' + (r.phase >= 6 ? '六隻世界王都被擊退，' + esc(nb.n) + ' 終於現身！' : '下一個是' + esc(nb.n) + '（' + r.phase + '／6）。') + '</span>');
+    // 星期日的計時戰：前六隻各出場 35 秒，最後 90 秒是殷海薩的殘影；七隻削下的量合計
+    if (day.gauntlet && (r.phase || 0) < 6 && (r.ticks || 0) >= ((r.phase || 0) + 1) * GAUNT_TICKS) {
+      r.phase = (r.phase || 0) + 1; r.phaseBase = r.dmg; r.banked = r.raw || 0; r.cd = {}; r.dots = []; r.reviveAt = 0; r.guard = null;
+      var nb = curBoss(r); r.boss = nb.n;
+      sys('<span class="font-bold" style="color:#fcd34d">⚔️ ' + bn + ' 退回裂口。' + (r.phase >= 6 ? esc(nb.n) + ' 現身了！' : '接著是' + esc(nb.n) + '（第 ' + (r.phase + 1) + '／7 隻）。') + '</span>');
       mapState.mobs = [null, null, null, null, null]; placeBoss(); try { calcStats(); } catch (e) {}
       return;
     }
@@ -476,7 +476,7 @@
   //   單一瞬間每隻王最多算目標的 5%、每秒最多算 10%；照血量比例扣血的效果一場只算一次。
   var gained = function (r, p) {
     var add = 0, b = curBoss(r), g = r.guard && r.guard.until > TN() ? r.guard.mult : 1;
-    var ref = (BOSSES[r.wd] || {}).gauntlet && (r.phase || 0) < 6 ? r.cap / GAUNT_K : (Number(r.cap) || 0);
+    var ref = Number(r.cap) || 0;
     if (b.shell && (mapState.mobs || []).some(function (m) { return m && m.afkWbMinion && !m._dead && m.curHp > 0; })) g *= 0.5;   // 女皇：眷屬在場時甲殼硬化
     bosses().forEach(function (m) {
       watch(m); if (m._wbSeen) m._wbAllow = 0; m._wbSeen = (m._wbSeen || 0) + 1;
@@ -502,11 +502,10 @@
     var bv = document.getElementById('battle-view'); if (!bv) return;
     if (!box) { box = document.createElement('div'); box.id = 'afk-wb-hud'; box.style.cssText = 'position:absolute;top:8px;right:8px;z-index:30;min-width:190px;max-width:46%;background:rgba(30,20,5,.84);border:1px solid #d97706;border-radius:10px;padding:8px 10px;color:#e2e8f0;font-size:13px;line-height:1.5;pointer-events:none'; if (getComputedStyle(bv).position === 'static') bv.style.position = 'relative'; bv.appendChild(box); }
     var nar = bv.clientWidth < 420; box.style.left = nar ? '8px' : 'auto'; box.style.right = nar ? 'auto' : '8px'; box.style.fontSize = nar ? '11.5px' : '13px'; box.style.padding = nar ? '5px 7px' : '8px 10px'; box.style.minWidth = nar ? '148px' : '190px';
-    var day = BOSSES[r.wd] || {}, pct = (r.dmg - (day.gauntlet ? (r.phaseBase || 0) : 0)) / r.cap * 100, next = '';
-    if (day.gauntlet && (r.phase || 0) < 6) next = '第 ' + ((r.phase || 0) + 1) + '／6 隻';
-    else if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
+    var day = BOSSES[r.wd] || {}, pct = r.dmg / r.cap * 100, next = '';
+    if (r.mode === 'solo') next = pct < 30 ? '30% → 1 瓶' : pct < 60 ? '60% → 2 瓶' : pct < 100 ? '100% → 3 瓶' : pct < 250 ? '挑戰：250% 再 1 瓶' : pct < 300 ? '挑戰：300% 再 1 瓶' : '全部達成';
     else next = pct < 30 ? '30% → 徽章 2' : pct < 60 ? '60% → 徽章 3' : pct < 100 ? '100% → 徽章 5' : pct < 150 ? '150% → 徽章 8' : pct < 200 ? '200% → 徽章 10' : '全部達成';
-    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
+    box.innerHTML = '<div style="color:#fcd34d;font-weight:700">⚔️ ' + esc(r.boss) + (day.gauntlet ? '（' + Math.min(7, (r.phase || 0) + 1) + '／7）' : '') + (r.mode === 'solo' ? '・單人' : '') + ' <span style="float:right;color:#fde68a">' + mmss(r.until - TN()) + '</span></div>'
       + '<div>已削下 <b style="color:#fde68a">' + big(r.dmg) + '</b>／' + big(r.cap) + '</div>'
       + '<div style="height:6px;background:#1e293b;border-radius:3px;overflow:hidden;margin:3px 0"><i style="display:block;height:100%;width:' + Math.min(100, pct).toFixed(1) + '%;background:#f59e0b"></i></div>'
       + '<div><b>' + (Math.floor(pct * 10) / 10) + '%</b><span style="float:right;color:#94a3b8">' + next + '</span></div>';
