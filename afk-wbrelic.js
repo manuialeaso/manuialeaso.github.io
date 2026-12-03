@@ -110,6 +110,13 @@
     return X;
   };
 
+  // 升過級或已經抽出附加效果的世界王遺物，不跟別把疊在一起（不然新拿到的 +0 會併進 +5 那一疊）
+  if (typeof W.itemSig === 'function' && !W.itemSig.__wb) {
+    var oSig = W.itemSig;
+    W.itemSig = function (it) { var s = oSig.apply(this, arguments); try { if (it && (it.wbLv || it.wbRand)) s += '|wb' + (Number(it.wbLv) || 0) + ':' + (it.wbRand || []).join('.'); } catch (e) {} return s; };
+    W.itemSig.__wb = 1;
+    try { (0, eval)('itemSig = window.itemSig'); } catch (e) {}
+  }
   // ── 升級（由 afk-worldboss 的諾恩面板呼叫）──
   var SOUL = 'afk_wb_soul', COST_SOUL = [100, 200, 300, 400, 500], COST_BLOOD = 500000;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
@@ -126,6 +133,7 @@
     var lv = Math.floor(N(it && it.wbLv)); if (!it) return '找不到這件武器'; if (lv >= 5) return '已經升到 +5';
     if (cnt(SOUL) < COST_SOUL[lv]) return '魄魂不夠（需要 ' + COST_SOUL[lv] + '）';
     if (blood() < COST_BLOOD) return '血龍鑽不夠（需要 ' + COST_BLOOD.toLocaleString() + '）';
+    if ((Number(it.cnt) || 1) > 1) return '同名的武器疊在一起了，先把要升的那一把裝備起來';
     if (lv === 4 && !fodder(it)) return '升 +5 還要一把 +0 的' + DB.items[it.id].n;
     return '';
   };

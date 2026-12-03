@@ -17,7 +17,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'worldboss', name: '世界王', group: '遊戲內容', desc: '奇岩村的時空觀測者 諾恩：每天一場世界王（另有單人模式）。目前只開給測試裝置。' });
+  if (T && T.register) T.register({ id: 'worldboss', name: '世界王', group: '遊戲內容', desc: '奇岩村的時空觀測者 諾恩：每天一場世界王，另有單人挑戰。' });
   var on = function () { return !T || T.enabled('worldboss'); };
   var MAP = 'afk_worldboss', MAP_N = '時空的裂口', TOWN = 'town_giran', NPC_ID = 'afk_npc_worldboss', NPC_N = '時空觀測者 諾恩';
   var BOSS = 'afk_worldboss_boss', FIGHT_MS = 5 * 60 * 1000, REAL_HP = 2e13;

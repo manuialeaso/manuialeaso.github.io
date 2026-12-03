@@ -18,7 +18,7 @@
   'use strict';
   var W = window, L = W.__afkLore, K = W.__afkNpcKit, T = W.AFK_TOGGLES;
   if (!L || !K || typeof DB === 'undefined') return;
-  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '奇岩村的遠征隊長 蕾娜：每週三、週六的接力副本。目前只開給測試裝置。' });
+  if (T && T.register) T.register({ id: 'wbraid', name: '多人副本（接力遠征）', group: '遊戲內容', desc: '奇岩村的遠征隊長 蕾娜：每週三、週六的接力副本。' });
   var on = function () { return !T || T.enabled('wbraid'); };
   var MAP = 'afk_wbraid', MAP_N = '遠征的戰場', TOWN = 'town_giran', NPC_ID = 'afk_npc_wbraid', NPC_N = '遠征隊長 蕾娜';
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
