@@ -106,7 +106,7 @@
     if (fillShop.done) return; fillShop.done = 1;
     var add = function (tier, name, n, cost, wk) { var id = DB.items[name] ? name : byName(name); if (id) SHOP[tier].push({ id: id, n: n, cost: cost, wk: wk }); };
     SHOP.rift.push({ id: 'afk_wb_box_rift', n: 1, cost: 5 }); SHOP.dream.push({ id: 'afk_wb_box_dream', n: 1, cost: 5 }); SHOP.mad.push({ id: 'afk_wb_box_mad', n: 1, cost: 5 });
-    add('mad', 'afk_card_celestial_choice', 1, 30);
+    add('mad', 'afk_card_mst_choice', 1, 30);
   };
   var buy = function (tier, idx) {
     fillShop();

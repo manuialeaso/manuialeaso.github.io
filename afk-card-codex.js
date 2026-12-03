@@ -134,6 +134,8 @@
     var acts = document.createElement('div'); acts.className = 'afk-ca-actions'; acts.id = 'afk-codex-actions';
     var p = P(), choice = p && (p.inv || []).find(function (i) { return i && i.id === 'afk_card_celestial_choice' && !i.lock; });
     if (choice) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn'; cb.textContent = '使用天上卡自選（點亮／升星）'; cb.onclick = function () { a.openChoice(choice.uid); }; acts.appendChild(cb); }
+    var anyC = p && (p.inv || []).find(function (i) { return i && i.id === 'afk_card_mst_choice' && !i.lock; });
+    if (anyC) { var cb2 = document.createElement('button'); cb2.type = 'button'; cb2.className = 'btn'; cb2.textContent = '使用變身卡自選（神話／時空／天上）'; cb2.onclick = function () { a.openChoice(anyC.uid); }; acts.appendChild(cb2); }
     if (acts.children.length) host.appendChild(acts);
     renderBook(host);
   }
