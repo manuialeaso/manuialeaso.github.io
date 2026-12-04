@@ -1226,7 +1226,7 @@
     TABS.forEach(function (t) {
       if (t.k === 'newzones' && !(window.__afkNewZones && window.__afkNewZones.wiki)) return;
       if (t.k === 'awaken' && !(window.__afkAwakenWiki && window.__afkAwaken)) return;
-      if (t.k === 'worldboss' && !(window.__afkWbWiki && window.__afkWorldBoss && window.__giranTester)) return;   // 世界王目前只開給測試裝置
+      if (t.k === 'worldboss' && !(window.__afkWbWiki && window.__afkWorldBoss)) return;   // 世界王目前只開給測試裝置
    // 覺醒職業沒開就不顯示   // 新地區沒開就不顯示
       var b = document.createElement('button');
       b.className = 'm-wiki-tab'; b.setAttribute('data-tab', t.k); b.textContent = t.n;
