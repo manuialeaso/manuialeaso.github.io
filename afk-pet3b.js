@@ -684,21 +684,24 @@
     W[n] = function () { sumCtx++; try { return o.apply(this, arguments); } finally { sumCtx--; } };
     try { (0, eval)(n + ' = window.' + n); } catch (e) {}
   });
-  // 抵抗類：直接加在原本的抵抗率上（Ping 12-04 17:09）
-  var resKind = null;
-  if (typeof W.playerStatusResisted === 'function' && typeof W.statusResistanceFromRoll === 'function') {
-    var oRes = W.playerStatusResisted, oRoll = W.statusResistanceFromRoll;
-    W.playerStatusResisted = function (kind) { var prev = resKind; resKind = kind || ''; try { return oRes.apply(this, arguments); } finally { resKind = prev; } };
-    W.statusResistanceFromRoll = function (kind, immune, percent, poisonImmune, roll) {
+  // 抵抗類：直接加在原本的抵抗率上（Ping 12-04 17:09）。
+  //   原本的抵抗判定被好幾支外掛接手，拿不到當下的抵抗率，所以用「原本判定的成功比例」當作原本的抵抗率（每種狀態各自統計），
+  //   原本沒抵抗成功時再補一次機率＝要加的 ÷（1 − 原本的），合起來就是原本的＋要加的。
+  if (typeof W.playerStatusResisted === 'function') {
+    var oRes = W.playerStatusResisted, resStat = {};
+    W.playerStatusResisted = function (kind) {
+      var r = oRes.apply(this, arguments);
       try {
-        if (resKind !== null && !immune && on2()) {
+        var st = resStat[kind] || (resStat[kind] = { n: 0, s: 0 }); st.n++; if (r) st.s++;
+        if (st.n > 4000) { st.n /= 2; st.s /= 2; }
+        if (!r && on2()) {
           var h = colNow().has, add = (h.c11 ? 5 : 0) + (h.c12 && kind === 'stun' ? 8 : 0) + (h.c13 && (kind === 'freeze' || kind === 'stone') ? 8 : 0);
-          if (add > 0) { var base = Math.min(100, Math.max(0, Number(percent) || 0)); return oRoll.call(this, kind, immune, base + add, poisonImmune, base > 0 ? roll : Math.random()); }
+          if (add > 0) { var base = (st.s + 1) / (st.n + 4); if (Math.random() < Math.min(1, (add / 100) / Math.max(0.05, 1 - base))) return true; }
         }
       } catch (e) {}
-      return oRoll.apply(this, arguments);
+      return r;
     };
-    try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); (0, eval)('statusResistanceFromRoll = window.statusResistanceFromRoll'); } catch (e) {}
+    try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); } catch (e) {}
   }
   if (typeof W.petTryPotion === 'function') {
     var oPot = W.petTryPotion;
