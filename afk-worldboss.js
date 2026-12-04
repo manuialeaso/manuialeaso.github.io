@@ -108,7 +108,7 @@
     SHOP.rift.push({ id: 'afk_wb_box_rift', n: 1, cost: 5 }); SHOP.dream.push({ id: 'afk_wb_box_dream', n: 1, cost: 5 }); SHOP.mad.push({ id: 'afk_wb_box_mad', n: 1, cost: 5 });
     add('mad', 'afk_card_mst_choice', 1, 30);
     // 轉生符石（寵物第三版；只能用世界王徽章換）：三種徽章都能換，30 個換 1 顆，三種合計每週 2 顆
-    try { if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_rebirth) ['rift', 'dream', 'mad'].forEach(function (tr) { SHOP[tr].push({ id: 'afk_pet_rebirth', n: 1, cost: 30, wk: 2 }); }); } catch (e) {}
+    try { if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_rebirth) ['rift', 'dream', 'mad'].forEach(function (tr) { SHOP[tr].push({ id: 'afk_pet_rebirth', n: 1, cost: 30, wk: 2 }); if (DB.items.afk_egg_rift) SHOP[tr].push({ id: 'afk_egg_rift', n: 1, cost: 40 }); }); } catch (e) {}   // 裂縫龍蛋：徽章 40 個
   };
   var buy = function (tier, idx) {
     fillShop();

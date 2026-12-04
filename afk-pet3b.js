@@ -795,7 +795,8 @@
   var BR_GLOW = { spec: '#c084fc', phys: '#f87171', mag: '#60a5fa', sup: '#4ade80', tank: '#fbbf24' };
   var lookOf = function (pet) {
     var v = VV(pet); if (!v) return { k: '', tf: '', fl: '' };
-    var st = A.starOf(pet), br = brOf(pet), reb = v.reb ? 1 : 0, k = st + '|' + br + '|' + reb;
+    var art = (pet.formGfx && /＠/.test(pet.formGfx)) ? 1 : 0;   // 已經換成成長造型的圖：只留星級放大，不再疊光暈與色調
+    var st = A.starOf(pet), br = art ? '' : brOf(pet), reb = (!art && v.reb) ? 1 : 0, k = st + '|' + br + '|' + reb + '|' + art;
     var fl = [];
     if (reb) fl.push('hue-rotate(35deg) saturate(1.35) brightness(1.12)');
     if (br) fl.push('drop-shadow(0 0 ' + (reb ? 5 : 3) + 'px ' + BR_GLOW[br] + ')'); else if (reb) fl.push('drop-shadow(0 0 4px #e9d5ff)');
