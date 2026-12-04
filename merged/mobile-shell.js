@@ -138,7 +138,7 @@
   });
   const logs = document.createElement('section'); logs.id='lm-logs';
   logs.setAttribute('aria-label','冒險日誌');
-  const combatLog=$('combat-log'),filterKeys=['enemy','player','mercenary','summon','pet'];
+  const combatLog=$('combat-log'),filterKeys=['enemy','player','mercenary','summon','pet','class'];
   document.addEventListener('click',event=>{
     const button=event.target.closest?.('[data-market-section]');
     if(!enabled||!button)return;

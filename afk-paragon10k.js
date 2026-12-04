@@ -16,7 +16,7 @@
   var hp = function (x) { return N(x === player ? x.hp : x.curHp == null ? x.hp : x.curHp); }, mhp = function (x) { return N(x.mhp || x.maxHp) || 1; };
   var live = function (x) { return !!(x && !x.dead && !x._dead && !x._downed && hp(x) > 0); };
   var isBoss = function (m) { return !!(m && (m.boss || m.isBoss || m.rank === 'boss')); };
-  var log = function (m) { TRC('p10k-log:' + String(m).split(/[：:]/)[0]); try { if (!(typeof state !== 'undefined' && state.ff) && typeof logSys === 'function') logSys('<span class="text-amber-300">' + m + '</span>'); } catch (e) {} };
+  var log = function (m) { TRC('p10k-log:' + String(m).split(/[：:]/)[0]); try { if (W.__afkClassLogOn && !W.__afkClassLogOn()) return; if (!(typeof state !== 'undefined' && state.ff) && typeof logSys === 'function') logSys('<span class="text-amber-300">' + m + '</span>'); } catch (e) {} };
   var ELS = ['fire', 'water', 'wind', 'earth'];
   var TRC = function (k, v) { var t = W.__afkCoreTrace; if (!t) return; var e = t[k] || (t[k] = { n: 0, max: -Infinity, min: Infinity }); e.n++; if (v != null) { if (v > e.max) e.max = v; if (v < e.min) e.min = v; } };
 

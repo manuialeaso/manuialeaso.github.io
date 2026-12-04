@@ -41,7 +41,7 @@
  function cells(a,b){const g=G();const p=g&&g.point(a),q=g&&g.point(b);if(!p||!q)return null;return {d:Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y)),p,q};}
  const B=()=>{try{return CC.baseline(player);}catch(e){return 100;}};
  const SK={id:'class-core',name:'核心',plan:{channel:'magic'}};
- function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
+ function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(W.__afkClassLogOn&&!W.__afkClassLogOn())return;if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
  const ORDER={4:'focus',5:'guard',6:'focus',7:'focus'};
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
  // ---------- 12-02 第四版工具 ----------
@@ -83,7 +83,7 @@
  // 王族血脈：站在王旗範圍內的人，被鮮血皇帝吸的量減半
  W.__afkFlagDrain=e=>{try{return on&&blood('royal')&&flagOn()&&inFlag(e)?.5:1;}catch(x){return 1;}};
  // ---------- 分身（12-01）----------
- function cloneAdd(){TRC('clone');const now=T();P.cl.push({until:now+10,hits:freeMode()?3:1,id:Math.random()});P.clones=P.cl.length;}
+ function cloneAdd(){TRC('clone');const now=T();P.cl.push({until:now+10,hits:(freeMode()?3:1)+N(hv('cloneHits',0)),id:Math.random()});P.clones=P.cl.length;}
  function cloneGone(x,why,att){const i=P.cl.indexOf(x);if(i<0)return;P.cl.splice(i,1);P.clones=P.cl.length;
   P.cloneGoneAt=T();P.cloneGoneBy=att||null;
   if(sch()===28&&live(P.lastT)){const ap=API();try{if(ap)ap.damage(P.lastT,P.lastDmg*.3*N(hv('cloneFinal',3)),{actor:player,type:'physical',source:'class-core'});}catch(e){}}
@@ -129,9 +129,9 @@
   if(P.scars.length){P.scars=P.scars.filter(s=>now<s.until);for(const s of P.scars){
     for(const m of ML){const q=pt(m);if(q&&Math.max(Math.abs(q.x-s.x),Math.abs(q.y-s.y))<=1)hit(m,B()*.2*.5,'physical');}
     if(s.holy)for(const x of team()){const q=pt(x);if(live(x)&&q&&Math.max(Math.abs(q.x-s.x),Math.abs(q.y-s.y))<=2)heal(x,mhp(x)*.01);}}}
-  if(n===3&&P.stack<3&&now-P.bloodAt>=3&&hp(player)>mhp(player)*.5){P.bloodAt=now;pay(.02);P.stack++;}
+  if(n===3&&P.stack<N(hv('oathCap',3))&&now-P.bloodAt>=3&&hp(player)>mhp(player)*.5){P.bloodAt=now;pay(.02);P.stack++;}
   // ── 王族 王旗 ──
-  if(c==='royal'&&now-P.orderAt>=15-N(P.flagCut)){P.orderAt=now;P.flagCut=0;const type=n<0?'haste':(ORDER[n]||'focus');let mult=1,dur=6;
+  if(c==='royal'&&now-P.orderAt>=N(hv('flagCd',15))-N(P.flagCut)){P.orderAt=now;P.flagCut=0;const type=n<0?'haste':(ORDER[n]||'focus');let mult=1,dur=N(hv('flagDur',6));
    if(n===7){pay(.05);mult=1.5;dur=9;}
    P.order={type,mult:mult*N(hv('orderMult',1)),all:!!hv('orderAll',false)};P.orderUntil=now+dur;P.flag=pt(player);P.mark=null;P.markExt=false;
    if(n===6)for(const x of team())if(live(x)&&inFlag(x))heal(x,mhp(x)*.03);
@@ -191,7 +191,7 @@
   if(a!==player||!player.classPath){c.damage*=m;if(ch>0&&!chainDepth&&Math.random()<ch)chain(a,t,c.damage);return;}
   const k=pk,n=pn,skill=!!c.skillId,free=freeMode();let flat=0,dimHolyHeal=false;const m0=m;
   // 騎士 誓約斬
-  if(k==='knight'&&n!==1&&P.stack>=3){let x=1.6;
+  if(k==='knight'&&n!==1&&P.stack>=N(hv('oathCap',3))){let x=1.6+N(hv('oathAdd',0));
    if(n===3)x+=Math.min(.6,Math.floor((1-hp(player)/mhp(player))*10)*.1);
    if(n===0){if(P.seq>=4){P.seq=0;for(const mm of mobs()){hit(mm,B()*2,'magic');addVuln(mm,'cross',.10,5);}log('元素十字斬');}else{x*=1.3;log('劍印附魔：'+['火','水','風','地'][P.seq]);P.seq++;}}
    if(blood('knight'))flat+=P.taken.reduce((s,y)=>s+y.v,0)*.3*.2;
@@ -210,9 +210,9 @@
    else{P.hits++;back=P.hits%3===0;}
    if(back){P.lastBack={t,at:now,crit:!!c.critical};const b=(n===19?.7:.4)+N(hv('backAdd',0,t));if(n===19)pay(.01);m*=(1+b)*critBoost(c,50);if(n===19&&c.critical)P.vamp=true;}
    else if(blood('dark')&&c.main===false&&P.lastBack&&P.lastBack.t===t&&P.lastBack.crit&&now-P.lastBack.at<=1)m*=1.4*critBoost(c,50);}
-  if(k==='warrior'){if(now<P.rageUntil){ch=Math.max(ch,blood('warrior')&&isFour(t)?.5:.3);if(n===20&&(c.heavy||skill))m*=1.3;}
+  if(k==='warrior'){if(now<P.rageUntil){ch=Math.max(ch,(blood('warrior')&&isFour(t)?.5:.3)+N(hv('rageChain',0)));if(n===20&&(c.heavy||skill))m*=1.3;}
    if(n===23)m*=1+Math.min(.27,Math.floor((1-hp(player)/mhp(player))*10)*.03);}
-  if(k==='dragon'&&skill&&n!==25){const s=ms(t);if(s.weak>=5){m*=1.6;s.weak=0;P.harvestAt=now;
+  if(k==='dragon'&&skill&&n!==25){const s=ms(t);if(s.weak>=5){m*=1.6+N(hv('harvestAdd',0));s.weak=0;P.harvestAt=now;
     if(n===24){P.halfNext=true;const o=others(t,1)[0];if(o){const so=ms(o);so.weak=Math.min(5,so.weak+2);}}
     if(n===27&&P.bloodPaid>0){heal(player,P.bloodPaid*.5);P.bloodPaid=0;}
     if(blood('dragon'))for(const mm of mobs())if(mm!==t){const so=ms(mm);so.weak=Math.min(5,so.weak+1);}}}
@@ -303,7 +303,7 @@
  function realHurt(c){
   const v=c.actor;if(v!==player||!player.classPath||!(N(c.actualDamage)>0)||c.origin==='reflection')return;const k=cls(),n=sch(),now=T();
   P.taken.push({at:now,v:N(c.actualDamage)});
-  if(k==='knight'&&(c.kind==='melee'||c.normalAttack||blood('knight'))&&now-P.stackAt>=1){P.stackAt=now;const cap=n===1?5:3;P.stack=Math.min(cap,P.stack+1);
+  if(k==='knight'&&(c.kind==='melee'||c.normalAttack||blood('knight'))&&now-P.stackAt>=1){P.stackAt=now;const cap=n===1?5:N(hv('oathCap',3));P.stack=Math.min(cap,P.stack+1);
    if(n===1&&P.stack>=5){P.stack=0;P.shieldUntil=now+3;try{for(const m of mobs()){if(!near(player,m,2)||isBoss(m)||typeof ironGuardTaunt!=='function')continue;ironGuardTaunt(m,player);if(m._ironGuardTaunt)m._ironGuardTaunt.until=state.ticks+30;}}catch(e){}log('不動誓約：舉盾 3 秒');}}
   if(k==='warrior')P.rage=Math.min(100,P.rage+(blood('warrior')&&isFour(c.attacker)?2:1));
  }

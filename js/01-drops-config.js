@@ -1808,7 +1808,8 @@ let quickJunk = { wpn: { active: false, sel: {}, known: {} }, arm: { active: fal
 // _combatSrc：目前正在記錄的戰鬥訊息來源，由各攻擊派發點設定；為 null 時依顏色 type 推定（'enemy'→敵人，其餘→玩家）。
 let _combatSrc = null;
 const COMBAT_FILTER_KEY = 'lineage_idle_combat_filter';
-let _combatFilter = { enemy: true, player: true, mercenary: true, summon: true, pet: true };
+let _combatFilter = { enemy: true, player: true, mercenary: true, summon: true, pet: true, class: false };   // 12-05 Ping：流派／血脈／星脈／職業技能的觸發訊息會洗版 → 預設隱藏，點「流派」打開
+window.__afkClassLogOn = function () { return !!(_combatFilter && _combatFilter.class); };
 (function(){ try { let s = localStorage.getItem(COMBAT_FILTER_KEY); if (s) { let o = JSON.parse(s); for (let k in _combatFilter) if (typeof o[k] === 'boolean') _combatFilter[k] = o[k]; } } catch(e){} })();
 function saveCombatFilter(){ try { localStorage.setItem(COMBAT_FILTER_KEY, JSON.stringify(_combatFilter)); } catch(e){} }
 function applyCombatFilter(){

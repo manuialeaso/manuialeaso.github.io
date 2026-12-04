@@ -20,7 +20,7 @@
   var C = function () { return W.AFK_CARD_COMBAT; };
   var R = function () { return W.AFK_RELIC_RUNTIME; };
   var tk = function () { return (typeof state !== 'undefined' && state) ? N(state.ticks) : 0; };
-  var log = function (h) { try { if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat(h, 'player-special'); } catch (e) {} };
+  var log = function (h) { try { if (window.__afkClassLogOn && !window.__afkClassLogOn()) return; if (typeof logCombat === 'function' && !(typeof state !== 'undefined' && state.ff)) logCombat(h, 'player-special'); } catch (e) {} };
   var tag = function (t, c) { return '<span class="font-bold" style="color:' + c + '">【' + t + '】</span>'; };
 
   // ── 點數 ──

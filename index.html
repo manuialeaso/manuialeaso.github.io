@@ -302,6 +302,7 @@
                         <button id="cf-btn-mercenary" onclick="toggleCombatFilter('mercenary')" class="cf-pill" style="color:#6ee7b7;border-color:#059669;background:rgba(6,78,59,.30)" title="點亮/點暗：傭兵的戰鬥訊息">傭兵</button>
                         <button id="cf-btn-summon" onclick="toggleCombatFilter('summon')" class="cf-pill" style="color:#d8b4fe;border-color:#7c3aed;background:rgba(76,29,149,.30)" title="點亮/點暗：召喚物的戰鬥訊息">召喚</button>
                         <button id="cf-btn-pet" onclick="toggleCombatFilter('pet')" class="cf-pill" style="color:#fdba74;border-color:#ea580c;background:rgba(124,45,18,.30)" title="點亮/點暗：夥伴的戰鬥訊息">夥伴</button>
+                        <button id="cf-btn-class" onclick="toggleCombatFilter('class')" class="cf-pill" style="color:#67e8f9;border-color:#0891b2;background:rgba(22,78,99,.30)" title="點亮/點暗：流派、血脈、星脈、職業技能觸發的訊息">流派</button>
                     </div>
                 </div>
                 <div id="combat-log" class="flex-1 p-4 overflow-y-auto log-bg rounded-b-xl shadow-inner text-base tracking-wide"></div>
@@ -610,7 +611,7 @@
     <script src="js/anim-manifest.js?v=a019551c2ef4"></script>
     <script src="world/party-lineup.js?v=8cc25a583657"></script>
     <script src="js/00-data.js?v=1f7723335ea3"></script>
-<script src="js/01-drops-config.js?v=aaa4dde475af"></script>
+<script src="js/01-drops-config.js?v=1964294229c0"></script>
 <script src="js/02-stats-recompute.js?v=eed9ca1cf2fc"></script>
     <script src="js/03-combat-core.js?v=82bca0935908"></script>
     <script src="js/04-combat-attack.js?v=70d9391dfa0c"></script>
@@ -745,7 +746,7 @@
 <script src="merged/integrity-runtime.js?v=4d440dde168c"></script>
 <script src="merged/save-gate.js?v=daac1ae5be3f"></script>
 <!-- afk-reloadguard：同一個角色讀回自己舊存檔的帳本（倉庫存入次數、讀回次數）；要在 js/12、merged/integrity-core、merged/save-gate 之後 -->
-<script src="packs/p-16b0eb817d80.js?v=16b0eb817d80"></script>
+<script src="packs/p-347654506a6b.js?v=347654506a6b"></script>
 <script src="afk-bodyflags.js?v=57110a9af344"></script>
 <link rel="stylesheet" href="merged/growth.css?v=634c76226662">
 <script src="packs/p-bcfbe24f0ca9.js?v=bcfbe24f0ca9"></script>
@@ -762,9 +763,9 @@
 <link rel="stylesheet" href="merged/growth-dark.css?v=796389004d0d">
 <script src="merged/class-catalog.js?v=a65731deed9a"></script>
 <script src="packs/p-92eb2711792a.js?v=92eb2711792a"></script>
-<script src="merged/class-combat.js?v=07db152dbfe7"></script>
+<script src="merged/class-combat.js?v=20c76ad53d82"></script>
 <script src="merged/class-mobility.js?v=d4196dedc70d"></script>
-<script src="merged/class-cores.js?v=c3fff5c52002"></script>
+<script src="merged/class-cores.js?v=04629b2d2bbb"></script>
 <script src="merged/item-text.js?v=27fb1cde3ea9"></script>
 <!-- afk-bossstagger：頭目重擊打斷（重硬直）與「不動」 -->
 <script src="afk-bossstagger.js?v=3fdfb57ab386"></script>
@@ -774,12 +775,12 @@
 <script src="afk-siege-solo.js?v=6c3c0c588502"></script>
 <script src="afk-siege-crowd.js?v=9e93a1789931"></script>
 <!-- 職業核心延伸（測試裝置）：借用強項、寵物流派、法術加速 -->
-<script src="merged/class-borrow.js?v=8578a58252bc"></script>
+<script src="merged/class-borrow.js?v=6d93be846abc"></script>
 <script src="merged/class-pets.js?v=32e2192aa400"></script>
-<script src="merged/class-v2.js?v=64713eeb3ea5"></script>
+<script src="merged/class-v2.js?v=3843076ab322"></script>
 <script src="merged/cast-pace.js?v=e52cc957b8ef"></script>
 <script src="packs/p-e3b1c9b76c36.js?v=e3b1c9b76c36"></script>
-<script src="merged/sherine-reso.js?v=d358d5fcf4de"></script>
+<script src="merged/sherine-reso.js?v=8f97f8e23709"></script>
 <script src="packs/p-09b341de94b0.js?v=09b341de94b0"></script>
 <script src="packs/p-8901569de46c.js?v=8901569de46c"></script>
 <script src="packs/p-b57a50b9b436.js?v=b57a50b9b436"></script>
@@ -793,7 +794,7 @@
     <script src="packs/p-32cbca26621e.js?v=32cbca26621e"></script>
     <!-- afk-limitbreak：限界解放（二轉後八職業各一個被動；Ping 11-13）；要在 afk-hidden、afk-arts、afk-affix-plus、afk-card-combat 之後 -->
     <!-- afk-paragon2：巔峰 1000／2000 等的新能力（Ping 11-13）；要在 afk-limitbreak 之前（提供 __afkLimitBreakBoost）也可以，之後也可以 -->
-    <script src="packs/p-9524d00ded16.js?v=9524d00ded16"></script>
+    <script src="packs/p-f04ddca86f9b.js?v=f04ddca86f9b"></script>
     <script src="afk-worldboss.js?v=ad0f5167782a"></script>
     <script src="afk-wbraid.js?v=fcf246624941"></script>
     <script src="packs/p-388e86eee5fb.js?v=388e86eee5fb"></script>

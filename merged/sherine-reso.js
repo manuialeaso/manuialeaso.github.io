@@ -47,7 +47,7 @@
   };
   var EFFECT = {
     school: '流派的兩個光環數字 ×1.25；大絕冷卻 −15%',
-    transfer: '職業底的加成 ×1.3（精靈箭每 7 箭、影步冷卻 −2 秒、狂怒 +2 秒、分身上限 +1）；雙核共振冷卻 −4 秒；龍魔法冷卻 −15%',
+    transfer: '職業底加強（騎士劍誓上限 4、誓約斬 +80%；王族王旗每 12 秒、持續 8 秒；妖精每 7 箭一發精靈箭；法師元素爆發 325%；黑暗妖精背刺 +55%、影步每 6 秒；戰士狂怒 10 秒、連打 40%；龍騎士收割 +80%；幻術士分身最多 3 個、各多擋 1 下）；借來的外職強項 ×1.2；雙核共振冷卻 −4 秒；龍魔法冷卻 −15%',
     awaken: '覺醒進化、覺醒轉職的被動增傷 ×1.3；大絕冷卻 60 秒 → 45 秒；技藝倍率 +0.5'
   };
 
@@ -138,15 +138,24 @@
     f.__shr = 1; W.__afkCdrMult = f;
   };
   var coreCls = function () { try { return W.LineageClassCombat.__cores.cls(); } catch (e) { return ''; } };
+  var T_ = function (c) { return on('transfer') && coreCls() === c; };
   var ADD = {
-    base: function (v) { return on('transfer') ? (1 + N(v)) * 1.3 - 1 : v; },
-    spiritPer: function (v) { return on('transfer') && coreCls() === 'elf' ? Math.max(4, N(v) - 3) : v; },
-    stepCd: function (v) { return on('transfer') && coreCls() === 'dark' ? Math.max(2, N(v) - 2) : v; },
-    rageAdd: function (v) { return on('transfer') && coreCls() === 'warrior' ? N(v) + 2 : v; },
-    cloneCap: function (v) { return on('transfer') && coreCls() === 'illusion' ? N(v) + 1 : v; },
-    comboCdr: function (v) { return on('transfer') ? N(v) + 4 : v; }
+    oathCap: function (v) { return T_('knight') ? N(v) + 1 : v; },          // 騎士：劍誓上限 3 → 4
+    oathAdd: function (v) { return T_('knight') ? N(v) + 0.2 : v; },        //       誓約斬 +60% → +80%
+    flagCd: function (v) { return T_('royal') ? N(v) - 3 : v; },            // 王族：王旗每 15 秒 → 12 秒
+    flagDur: function (v) { return T_('royal') ? N(v) + 2 : v; },           //       持續 6 秒 → 8 秒
+    spiritPer: function (v) { return T_('elf') ? Math.max(4, N(v) - 3) : v; },   // 妖精：每 10 箭 → 7 箭
+    burstMult: function (v) { return T_('mage') ? N(v) * 1.3 : v; },        // 法師：元素爆發 250% → 325%
+    backAdd: function (v) { return T_('dark') ? N(v) + 0.15 : v; },         // 黑暗妖精：背刺 +40% → +55%
+    stepCd: function (v) { return T_('dark') ? Math.max(2, N(v) - 2) : v; },     //           影步每 8 秒 → 6 秒
+    rageAdd: function (v) { return T_('warrior') ? N(v) + 2 : v; },         // 戰士：狂怒 8 秒 → 10 秒
+    rageChain: function (v) { return T_('warrior') ? N(v) + 0.1 : v; },     //       連打 30% → 40%
+    harvestAdd: function (v) { return T_('dragon') ? N(v) + 0.2 : v; },     // 龍騎士：收割 +60% → +80%
+    cloneCap: function (v) { return T_('illusion') ? N(v) + 1 : v; },       // 幻術士：分身最多 2 → 3
+    cloneHits: function (v) { return T_('illusion') ? N(v) + 1 : v; },      //         每個分身多擋 1 下
+    comboCdr: function (v) { return on('transfer') ? N(v) + 4 : v; }        // 雙核共振冷卻 −4 秒
   };
-  var DEF = { base: 0, spiritPer: 10, stepCd: 8, rageAdd: 0, cloneCap: 2, comboCdr: 0 };
+  var DEF = { oathCap: 3, oathAdd: 0, flagCd: 15, flagDur: 6, spiritPer: 10, burstMult: 1, backAdd: 0, stepCd: 8, rageAdd: 0, rageChain: 0, harvestAdd: 0, cloneCap: 2, cloneHits: 0, comboCdr: 0 };
   var wrapHooks = function () {
     wrapCdr();
     var H = W.__afkCoreHooks || (W.__afkCoreHooks = {});
@@ -159,6 +168,7 @@
   W.__afkShrReso = {
     HALF: HALF, KIND: KIND, EFFECT: EFFECT, get: get, on: on,
     auraMul: function () { return on('school') ? 1.25 : 1; },
+    borrowMul: function () { return on('transfer') ? 1.2 : 1; },
     ultMul: function (p) { return on('school', p) ? 0.85 : 1; },
     awkUlt: function (p) { return on('awaken', p) ? 45 : 60; },
     awkArt: function (p) { return on('awaken', p) ? 0.5 : 0; },
