@@ -269,12 +269,15 @@
   }
 
   /* ---------- 面板：快攻型、回 MP 的攻擊間隔、繼承主人血防 ---------- */
+  var PHYS_K = 2.5;
   if (typeof W.petDerive === 'function') {
     var oD = W.petDerive;
     W.petDerive = function (pet) {
       var d = oD.apply(this, arguments);
       try {
         var f = d && on() && info(pet); if (!f) return d;
+        // 12-04 18:53 物理強化：物理型實測每秒傷害只有屬性型、魔法型的三分之一左右，整體拉高
+        if (f.type === 'phys') d.damageMult = (d.damageMult || 1) * PHYS_K;
         if (f.type === 'fast') {
           d.atkItv = Math.max(3, Math.round(d.atkItv * 0.7));
           d.dice = Math.max(1, Math.round(d.dice * 0.7)); d.flat = Math.floor(d.flat * 0.7);
