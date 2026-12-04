@@ -1511,8 +1511,16 @@
     W.dollFieldVal = function (field) { var v = oDoll.apply(this, arguments); try { if (field === 'goldBonus' && on2() && colHas('c3')) v = (Number(v) || 0) + 5; } catch (e) {} return v; };
     try { (0, eval)('dollFieldVal = window.dollFieldVal'); } catch (e) {}
   }
+  // 離線補跑時寵物不上場，項圈效果跟著停；但掉寶率 +3% 要照算（Ping 12-04 20:21）：補跑中直接看原本出戰名單上的項圈
+  var rawColHas = function (id) {
+    try {
+      var list = (typeof oOut === 'function') ? oOut.call(W) : [];
+      for (var i = 0; i < list.length; i++) { var c = list[i] && list[i].v3 && list[i].v3.col; if (c && Array.isArray(c.ab) && c.ab.indexOf(id) >= 0) return true; }
+    } catch (e) {}
+    return false;
+  };
   var oDropM = W.__afkDropRateMult;
-  W.__afkDropRateMult = function () { var k = 1; try { if (typeof oDropM === 'function') k = Number(oDropM.apply(this, arguments)) || 1; } catch (e) {} try { if (on2() && colHas('c4')) k *= 1.03; } catch (e) {} return k; };
+  W.__afkDropRateMult = function () { var k = 1; try { if (typeof oDropM === 'function') k = Number(oDropM.apply(this, arguments)) || 1; } catch (e) {} try { if (on2() && (colHas('c4') || (catching() && rawColHas('c4')))) k *= 1.03; } catch (e) {} return k; };
   // 屬性傷害 +4%、相剋倍率 +5%：包屬性相剋倍率（怪打穿著屬性化身遺物的主人那幾處不算）
   if (typeof W.elementCounterMult === 'function') {
     var oEle = W.elementCounterMult, ELE_C = { fire: 'c23', water: 'c24', wind: 'c25', earth: 'c26' };
@@ -1692,7 +1700,7 @@
     return h;
   };
 
-  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, healPct: healPct, chaCutSum: chaCutSum, AURA_FORM: AURA_FORM, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, BR_DESC: BR_DESC, COL_COST: COL_COST, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, healPct: healPct, chaCutSum: chaCutSum, AURA_FORM: AURA_FORM, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
 })();
 
 }catch(e){try{console.error("[pack] afk-pet3b.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
@@ -1855,7 +1863,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     if (/^town_/.test(cur) || cur === 'training' || cur === 'afk_dummy') return null;
     if (mob.boss) return 'boss';
     if (/^giran_floor_/.test(cur)) return 'under';
-    if (/twisted|spacetime|timehouse|time_house/.test(cur)) return 'time';
+    if (/twisted|spacetime|timehouse|time_house|time_room/.test(cur)) return 'time';
     return 'wild';
   };
   var wildEggId = function () {

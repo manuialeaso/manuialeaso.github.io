@@ -140,7 +140,7 @@
     if (/^town_/.test(cur) || cur === 'training' || cur === 'afk_dummy') return null;
     if (mob.boss) return 'boss';
     if (/^giran_floor_/.test(cur)) return 'under';
-    if (/twisted|spacetime|timehouse|time_house/.test(cur)) return 'time';
+    if (/twisted|spacetime|timehouse|time_house|time_room/.test(cur)) return 'time';
     return 'wild';
   };
   var wildEggId = function () {

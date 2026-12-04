@@ -659,7 +659,7 @@
     if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '扣不下來，沒有入座' };
     var nNpc = (opt && opt.nNpc) || cfg.nNpc || (3 + Math.floor(Math.random() * 3));
     tb = newTable(def, amt, nNpc, opt && opt.rng, opt && (opt.hard === 2 || opt.hard === 3) ? opt.hard : !!(opt && opt.hard));
-    tb.owner = p;
+    tb.owner = p; tb.p3In = amt;   // 這一桌總共換了多少籌碼（夢艷蝶：離座時看淨贏）
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, amt, 0, 0, false); } catch (e) {}   // 換籌碼＝投入
     if (def.cur === 'dia') {
       if (!writeDia({ t: def.id, stack: amt, hb: Date.now(), tab: TAB_ID })) { diaAdjust(amt); tb = null; return { ok: false, msg: '籌碼紀錄寫不進去，龍之鑽石已退回' }; }
@@ -678,7 +678,7 @@
     if (!(amt > 0) || s.stack + amt > def.max) return { ok: false, msg: '桌上最多 ' + fmt(def.max) };
     if (balance(def.cur) < amt) return { ok: false, msg: CURS[def.cur] + '不夠' };
     if (!debit(def.cur, amt)) return { ok: false, msg: CURS[def.cur] + '扣不下來' };
-    s.stack += amt;
+    s.stack += amt; if (tb.p3In > 0) tb.p3In += amt;
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, amt, 0, 0, false); } catch (e) {}
     if (def.cur === 'dia' && !writeDia({ t: def.id, stack: s.stack, hb: Date.now(), tab: TAB_ID })) { s.stack -= amt; diaAdjust(amt); return { ok: false, msg: '籌碼紀錄寫不進去，龍之鑽石已退回' }; }
     persist();
@@ -702,6 +702,7 @@
       delete p.afkPoker; safeSave();
     }
     try { if (W.__afkGameHall) W.__afkGameHall.statAdd('poker', def.cur, 0, n, 0, false); } catch (e) {}   // 換回來＝贏回
+    try { if (def.cur === 'dia' && tb.p3In > 0 && n - tb.p3In > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin('poker', n - tb.p3In); } catch (e) {}   /* 夢艷蝶：這一桌淨贏超過 1,000 萬 */
     sys('<span class="text-emerald-300">🃏 離開' + esc(def.n) + '，籌碼換回' + esc(amtTxt(def.cur, n)) + '。</span>');
     try { if (typeof updateUI === 'function') updateUI(); if (typeof renderTabs === 'function' && def.cur === 'blood') renderTabs(); } catch (e) {}
     closeTable();

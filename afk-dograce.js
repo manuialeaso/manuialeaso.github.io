@@ -363,6 +363,7 @@
             if (got.ok) {
                 for (i = 0; i < hits[CUR_DIA].length; i++) hits[CUR_DIA][i].claimed = true;
                 paid[CUR_DIA] = sum[CUR_DIA];
+                try { var _st = 0; for (i = 0; i < hits[CUR_DIA].length; i++) _st += Number(ticketStake(hits[CUR_DIA][i])) || 0; if (sum[CUR_DIA] - _st > 10000000 && typeof window.__afkPet3DreamWin === 'function') window.__afkPet3DreamWin('dograce', sum[CUR_DIA] - _st); } catch (e) {}   /* 夢艷蝶 */
             } else logMsg(got.error + '　中獎的龍之鑽石稍後會自動補入。', true);
         }
         if (hits[CUR_GOLD].length) {

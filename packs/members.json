@@ -564,7 +564,7 @@
    "afk-whbatch.js",
    "afk-whall.js"
   ],
-  "packs/p-360bc49fae54.js": [
+  "packs/p-066a8e070f5a.js": [
    "afk-whfilter.js",
    "afk-dograce.js"
   ],
@@ -730,14 +730,14 @@
    "afk-blooddia.js",
    "afk-trade.js"
   ],
-  "packs/p-dd47992664de.js": [
+  "packs/p-c9cff08a43b7.js": [
    "afk-poker.js",
    "afk-slot-sg.js",
    "afk-gamehall.js",
-   "afk-fishing.js",
-   "afk-dmgfont.js"
+   "afk-fishing.js"
   ],
-  "packs/p-c13b65a59a54.js": [
+  "packs/p-98a83e0ff31f.js": [
+   "afk-dmgfont.js",
    "afk-matwh.js",
    "afk-hadesinfo.js",
    "afk-riftchain.js",
@@ -751,7 +751,7 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-a4fe870668ca.js": [
+  "packs/p-850b6f7b4d17.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
    "afk-pet3.js",
