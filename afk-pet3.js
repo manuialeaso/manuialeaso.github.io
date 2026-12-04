@@ -18,7 +18,14 @@
  *   混傷型：普攻一半照物理算、一半改照魔法算（不吃傷害減免、吃魔防）。
  *   屬性型：普攻帶自己的屬性——吃相剋倍率與目標對應的屬性抗性（每 1 點 −0.5%，最多 −85%；抗性是負的就加傷，最多 +50%）。
  *   寵物保管面板顯示類型與攻擊附加。
- * 還沒做：星級／親密／項圈、分支、轉生、能力、技能、蛋與新寵物。
+ * 第三批（同上，只在測試裝置）：
+ *   星級 0～5：每星普攻、技能傷害、最大 HP 各 +8%；升星用寵物魂晶 10／20／40／80／160。
+ *   親密度 0～100：出戰且在狩獵區每分鐘 +1（每天最多 +30），倒下 −2；每 20 點多繼承主人面板 2%（最多 +10%）。離線補跑期間不算。
+ *   道具：寵物魂晶、寵物材料包（打開得魂晶 2～5 顆 70%、8 顆 25%、20 顆 5%）、分支之證、轉生符石。
+ *     材料包：世界王單人模式結算給（afk-worldboss）；轉生符石：世界王徽章 30 個換、每週 2 顆（afk-worldboss）；
+ *     分支之證：討伐點數 80 點換（afk-wbraid）。
+ *   資料存在寵物身上的 v3（跟著寵物入共用桶，v3V 版本戳較新者勝；js/22 _petPersist／_petMergeFromBucket）。
+ * 還沒做：項圈、分支、轉生、能力、技能、蛋與新寵物。
  *
  * 開放範圍：全部玩家（Ping 12-04 14:41「先上線」）；經典模式不套用。
  * ========================================================================== */
@@ -206,7 +213,7 @@
       try {
         var ms = (typeof mapState !== 'undefined' && mapState.mobs) || [];
         for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (!m) continue; if (m._afkP3) expire(m, !on()); if (m._afkP3Weak) expireWeak(m, !on2()); }
-        if (on2()) tauntTick(ms);
+        if (on2()) { tauntTick(ms); bondTick(); }
       } catch (e) {}
       return r;
     };
@@ -260,6 +267,16 @@
           var s = d._afkInherit, k = 20 / 30;
           d.ac += Math.floor(num(s.ac) * k); d.dr += Math.floor(num(s.dr) * k); d.mr += Math.floor(num(s.mr) * k);
         }
+        if (on2()) {
+          var st = starOf(pet); if (st > 0) d.damageMult = (d.damageMult || 1) * (1 + STAR_PCT * st / 100);
+          var steps = Math.floor(bondOf(pet) / 20), sb = d._afkInherit;
+          if (steps > 0 && sb) {
+            var kb = steps * 0.02 / 0.30;
+            d.hit += Math.floor(num(sb.hit) * kb); d.flat += Math.floor(num(sb.dmg) * kb); d.skillFlat += Math.floor(num(sb.mdmg) * kb);
+            d.ac += Math.floor(num(sb.ac) * kb); d.dr += Math.floor(num(sb.dr) * kb); d.er += Math.floor(num(sb.er) * kb); d.mr += Math.floor(num(sb.mr) * kb);
+            d.mmpBonus = num(d.mmpBonus) + Math.floor(num(sb.mp) * kb);
+          }
+        }
         d._afkPet3 = f;
       } catch (e) {}
       return d;
@@ -271,6 +288,13 @@
     W.petMhpEff = function (pet) {
       var v = oM.apply(this, arguments);
       try { if (has(pet, 'inh') && W.__afkPetInherit) { var s = W.__afkPetInherit.share(); if (s) v += Math.floor(num(s.hp) * 20 / 30); } } catch (e) {}
+      try {
+        if (on2()) {
+          var steps = Math.floor(bondOf(pet) / 20);
+          if (steps > 0 && W.__afkPetInherit) { var s2 = W.__afkPetInherit.share(); if (s2) v += Math.floor(num(s2.hp) * steps * 0.02 / 0.30); }
+          var st = starOf(pet); if (st > 0) v = Math.floor(v * (1 + STAR_PCT * st / 100));
+        }
+      } catch (e) {}
       return v;
     };
     try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {}
@@ -296,11 +320,103 @@
   reflectWrap('enemyAttackPet', 0, 1);
   reflectWrap('applyMobMagicToPet', 0, 2);
 
+  /* ---------- 第三批：道具 ---------- */
+  var ITEM = { soul: 'afk_pet_soul', pack: 'afk_pet_pack', branch: 'afk_pet_branch', rebirth: 'afk_pet_rebirth' };
+  (function () {
+    var L = W.__afkLore; if (!L || !L.addItem || typeof DB === 'undefined') return;
+    var img = 'assets/icons/items/品質鑽石.png';
+    L.addItem(ITEM.soul, { n: '寵物魂晶', type: 'misc', c: 'text-emerald-300', img: img, noUse: true, d: '凝著獸魂的結晶。在寵物保管處替寵物升星時使用。' });
+    L.addItem(ITEM.pack, { n: '寵物材料包', type: 'misc', c: 'text-emerald-300', img: img, d: '世界王單人挑戰的戰利品，打開後得到寵物魂晶。' });
+    L.addItem(ITEM.branch, { n: '分支之證', type: 'misc', c: 'text-amber-300', img: img, noUse: true, d: '多人討伐的證明。Lv60 以上的寵物可以用它選擇分支。' });
+    L.addItem(ITEM.rebirth, { n: '轉生符石', type: 'misc', c: 'text-violet-300', img: img, noUse: true, d: '刻著世界王殘響的符石。Lv100 的寵物可以用它轉生。' });
+    DB.items[ITEM.pack].noUse = false; DB.items[ITEM.pack].eff = 'afk_pet_pack';
+  })();
+  var rollPack = function () { var r = Math.random(); return r < 0.05 ? 20 : r < 0.30 ? 8 : 2 + Math.floor(Math.random() * 4); };
+  var take = function (id, n) { try { return !!(W.__afkNpcKit && W.__afkNpcKit.take(id, n)); } catch (e) { return false; } };
+  var haveN = function (id) { var p = P(), n = 0; if (p) (p.inv || []).forEach(function (x) { if (x && x.id === id) n += num(x.cnt) || 1; }); return n; };
+  var say = function (h) { try { if (typeof logSys === 'function') logSys(h); } catch (e) {} };
+  W.__afkBatchMsg = W.__afkBatchMsg || {};
+  var packSum = 0;
+  W.__afkBatchMsg.afk_pet_pack = function (n) { var g = packSum; packSum = 0; return '<span class="text-emerald-300 font-bold">打開寵物材料包 ×' + Number(n).toLocaleString() + '，得到寵物魂晶 ×' + g.toLocaleString() + '。</span>'; };
+  if (typeof W.useItem === 'function') {
+    var oUse = W.useItem;
+    W.useItem = function (uid, _a, batch) {
+      var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
+      if (d && d.eff === 'afk_pet_pack') {
+        if (!take(ITEM.pack, 1)) return;
+        var g = rollPack(); try { gainItem(ITEM.soul, g, true, true); } catch (e) {}
+        if (batch) { packSum += g; return; }
+        say('<span class="text-emerald-300">打開寵物材料包：寵物魂晶 ×' + g + '。</span>');
+        try { saveGame(); if (typeof closeModal === 'function') closeModal(); } catch (e) {}
+        return;
+      }
+      return oUse.apply(this, arguments);
+    };
+    Object.keys(oUse).forEach(function (k) { if (!(k in W.useItem)) W.useItem[k] = oUse[k]; });
+    try { (0, eval)('useItem = window.useItem'); } catch (e) {}
+  }
+
+  /* ---------- 第三批：星級、親密度 ---------- */
+  var STAR_COST = [10, 20, 40, 80, 160], STAR_PCT = 8, BOND_MAX = 100, BOND_DAY = 30;
+  var v3 = function (pet, make) { if (!pet) return null; if (!pet.v3 && make) pet.v3 = {}; return pet.v3 || null; };
+  var starOf = function (pet) { var v = on2() && v3(pet); return v ? Math.max(0, Math.min(5, Math.floor(num(v.star)))) : 0; };
+  var bondOf = function (pet) { var v = on2() && v3(pet); return v ? Math.max(0, Math.min(BOND_MAX, Math.floor(num(v.bond)))) : 0; };
+  var touch = function (pet) {
+    try { pet.v3V = (typeof _petNowStamp === 'function') ? _petNowStamp() : Date.now(); } catch (e) { pet.v3V = Date.now(); }
+    try { if (typeof petMarkDirty === 'function') petMarkDirty(); } catch (e) {}
+  };
+  var dayKey = function () { var t = new Date(Date.now() + 8 * 3600e3); return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate(); };
+  var starUp = function (uid) {
+    if (!on2()) return '還沒開放';
+    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return '找不到這隻寵物';
+    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return '這隻寵物正由其他角色帶著'; } catch (e) {}
+    var st = starOf(pet); if (st >= 5) return '已經是 5 星';
+    var cost = STAR_COST[st];
+    if (haveN(ITEM.soul) < cost || !take(ITEM.soul, cost)) return '寵物魂晶不夠（需要 ' + cost + ' 顆）';
+    v3(pet, true).star = st + 1; touch(pet);
+    try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {}
+    say('<span class="text-emerald-300 font-bold">' + pet.form + ' 升到 ' + (st + 1) + ' 星。</span>');
+    return '';
+  };
+  var bondTick = function () {
+    if (tk() % 600 !== 0 || typeof petsOutList !== 'function') return;
+    try { if (W.__afk && W.__afk.busy && W.__afk.busy()) return; } catch (e) {}
+    try { if (typeof _petInWild === 'function' && !_petInWild()) return; } catch (e) {}
+    var outs = petsOutList(), dk = dayKey();
+    for (var i = 0; i < outs.length; i++) {
+      var pet = outs[i]; if (!pet || pet._downed) continue;
+      var v = v3(pet, true); if (v.bd !== dk) { v.bd = dk; v.bn = 0; }
+      if (num(v.bn) >= BOND_DAY || num(v.bond) >= BOND_MAX) continue;
+      v.bond = Math.min(BOND_MAX, num(v.bond) + 1); v.bn = num(v.bn) + 1; touch(pet);
+    }
+  };
+  if (typeof W._petDown === 'function') {
+    var oDown = W._petDown;
+    W._petDown = function (pet) {
+      try { if (on2() && pet && !pet._downed) { var busy = false; try { busy = !!(W.__afk && W.__afk.busy && W.__afk.busy()); } catch (e) {} var v = v3(pet); if (!busy && v && num(v.bond) > 0) { v.bond = Math.max(0, num(v.bond) - 2); touch(pet); } } } catch (e) {}
+      return oDown.apply(this, arguments);
+    };
+    try { (0, eval)('_petDown = window._petDown'); } catch (e) {}
+  }
+  var starClick = function (uid) {
+    var w = starUp(uid);
+    if (w) say('<span class="text-red-400">' + w + '。</span>');
+    try { var d = document.getElementById('interaction-content'); if (d && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(d); } catch (e) {}
+  };
+  var rowHtml = function (pet, otherOut) {   // 寵物保管面板每一隻下面多一行
+    if (!on2() || !pet) return '';
+    var st = starOf(pet), bd = bondOf(pet), stars = '', i;
+    for (i = 0; i < 5; i++) stars += i < st ? '★' : '☆';
+    var h = '<br><span class="text-xs" style="color:#fcd34d">' + stars + '</span><span class="text-xs text-slate-400">　親密度 ' + bd + '（多繼承 ' + (Math.floor(bd / 20) * 2) + '%）</span>';
+    if (st < 5 && !otherOut) h += ' <button type="button" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:#eab308;color:#fde68a">升星（魂晶 ' + STAR_COST[st] + '）</button>';
+    return h;
+  };
+
   var TYPE_LABEL = { phys: '物理型', mag: '魔法型', spec: '特殊型', fast: '快攻型', mix: '混傷型', ele: '屬性型', sup: '輔助型' };
   var RIDER_LABEL = { pdH: '削物防（高）', pdM: '削物防（中）', mdH: '削魔防（高）', mdM: '削魔防（中）', ddL: '削雙防（低）',
     rF: '削火抗', rW: '削水抗', rA: '削風抗', rE: '削地抗', rAll: '削全屬性', mp: '回 MP', ref: '反彈', inh: '繼承主人血防', taunt: '嘲諷', weak: '相剋屬性弱點' };
   W.__afkPet3 = { on: on, FORM: FORM, info: info, addShred: addShred, addRes: addRes, expire: expire, applyRiders: applyRiders,
-    TYPE_LABEL: TYPE_LABEL, RIDER_LABEL: RIDER_LABEL, on2: on2, petEle: petEle, afterBasic: afterBasic, addWeak: addWeak, expireWeak: expireWeak,
+    TYPE_LABEL: TYPE_LABEL, RIDER_LABEL: RIDER_LABEL, on2: on2, ITEM: ITEM, STAR_COST: STAR_COST, starOf: starOf, bondOf: bondOf, starUp: starUp, starClick: starClick, rowHtml: rowHtml, rollPack: rollPack, petEle: petEle, afterBasic: afterBasic, addWeak: addWeak, expireWeak: expireWeak,
     label: function (pet) {   // 寵物保管面板用：類型·攻擊附加
       var f = on2() && info(pet); if (!f) return null;
       var t = TYPE_LABEL[f.type] || ''; if (f.type === 'ele' && f.ele) t = ELE_LABEL[f.ele] + '屬性型';

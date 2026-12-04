@@ -388,6 +388,8 @@
 
   // ── 兌換 ──
   var SHOP = [{ id: TICKET, n: 1, cost: 30 }, { id: SOUL, n: 5, cost: 10 }, { id: SHARD, n: 10, cost: 30 }, { id: 'afk_rd_thread', n: 1, cost: 20 }, { id: 'afk_card_mst_choice', n: 1, cost: 150 }, { id: 'afk_paragon_potion', n: 1, cost: 50 }];   // 12-04 11:16 Ping：討伐點數 50 點換巔峰點數藥水
+  // 分支之證（寵物第三版；只能用討伐點數換）：80 點換 1 個
+  try { if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_branch) SHOP.push({ id: 'afk_pet_branch', n: 1, cost: 80 }); } catch (e) {}
   var buy = function (i) {
     var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d) return '沒有這個兌換項目';
     if (!on()) return '多人副本還在準備中';
