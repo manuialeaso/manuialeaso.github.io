@@ -38,7 +38,6 @@
   // 升階
   var why = function () {
     var p = P(); if (!p) return '沒有角色';
-    if (!W.__giranTester) return '之魂・溯源還在準備中';
     if (p.classicMode) return '經典模式沒有之魂';
     var s = raw(p); if (s >= 3) return '已經到 3 階';
     if (!(Number(p.rebirth) >= 2)) return '要二轉以上';
@@ -61,7 +60,6 @@
     if (!host) return; var old = host.querySelector('#afk-soulstage'); if (old) old.remove();
     var p = P(); if (!p || p.classicMode) return;
     var box = document.createElement('div'); box.id = 'afk-soulstage'; box.style.cssText = 'border:1px solid #0369a1;border-radius:8px;padding:8px 10px;margin-top:10px;color:#e2e8f0;font-size:13.5px;line-height:1.55';
-    if (!W.__giranTester) return;   // 12-04：還沒開放的東西，一般玩家不顯示任何預告
     var s = raw(p), w = why(), c = COST[Math.min(3, s + 1)];
     box.innerHTML = '<b style="color:#7dd3fc">之魂・溯源</b>　目前 ' + s + '／3 階' + (s && !refined(p) ? '<span style="color:#fca5a5">（沒有裝著粹煉之魂，效果暫停）</span>' : '')
       + '<div style="color:#94a3b8;font-size:12.5px">' + [1, 2, 3].map(function (i) { return '<span style="color:' + (s >= i ? '#86efac' : '#94a3b8') + '">' + i + ' 階：' + TXT[i] + '</span>'; }).join('<br>') + '</div>'

@@ -265,7 +265,7 @@
     [].forEach.call(div.querySelectorAll('[data-lobby]'), function (b) { b.onclick = function () { lobby(div, b.getAttribute('data-lobby')); }; });
     return true;
   };
-  W.__afkLobby = function (div) { return !!W.__giranTester && lobby(div); };
+  W.__afkLobby = function (div) { return lobby(div); };   // 12-04 Ping：多人會所開放給所有人
   // 固定站位（次元版）沒有「多人」那一格：在角色的「天賦・巔峰」按鈕旁邊放「多人會所」
   var openLobby = function () {
     var old = document.getElementById('afk-lobby-win'); if (old) old.remove();
@@ -284,7 +284,7 @@
   W.__afkLobbyOpen = openLobby;
   setInterval(function () {
     try {
-      if (!W.__giranTester || document.documentElement.dataset.playMode !== 'dimension') return;
+      if (document.documentElement.dataset.playMode !== 'dimension') return;
       var bar = document.getElementById('growth-launch'); if (!bar || bar.querySelector('[data-afk-lobby]')) return;
       var ref = bar.querySelector('button'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-afk-lobby', '1');
       if (ref) b.className = ref.className; else b.className = 'btn';
@@ -294,7 +294,7 @@
     } catch (e) {}
   }, 1500);
   K.hookNpc(NPC_ID, NPC_N, '多人會所', function (div) {
-    if (W.__giranTester && lobby(div)) return;   // 世界王、多人討伐開放前，只有測試裝置看得到會所
+    if (lobby(div)) return;   // 世界王、多人討伐開放前，只有測試裝置看得到會所
     if (BUILDING) { if (div) { K.css(); div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「次元討伐隊還在整編，等人手到齊再找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人討伐建設中，敬請期待。</p></div>'; } return; }
     st.err = ''; paint(div); refresh(div);
   });

@@ -26,8 +26,8 @@
   // 每隻王各自的目標（次元難度；12-03 下午照 PLM 實測約 80% 定）。夢域鏡＝次元的 30%、瘋狂席琳＝10%（一般挑戰），單人不分難度。
   //   星期日：計時戰——前六隻各出場 35 秒，最後 90 秒是殷海薩的殘影，七隻削下的量合計（原本要一隻一隻打倒，實測 PLM 過不了）。
   var TIER_K = { rift: 1, dream: 0.3, mad: 0.1 }, GAUNT_K = 0.10, GAUNT_TICKS = 350;
-  var CAP = {0: { solo: 50000e8, team: 500000e8 }, 1: { solo: 50000e8, team: 500000e8 }, 2: { solo: 50000e8, team: 500000e8 }, 3: { solo: 50000e8, team: 500000e8 }, 4: { solo: 50000e8, team: 500000e8 }, 5: { solo: 50000e8, team: 500000e8 }, 6: { solo: 50000e8, team: 500000e8 } };   // 12-04 00:57 Ping：每天都一樣——單人 5 兆、傭兵模式 50 兆
-  var capOf = function (wd, mode, tier) { var c = (window.__giranTester && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
+  var CAP = {0: { solo: 100000e8, team: 1000000e8 }, 1: { solo: 100000e8, team: 1000000e8 }, 2: { solo: 100000e8, team: 1000000e8 }, 3: { solo: 100000e8, team: 1000000e8 }, 4: { solo: 100000e8, team: 1000000e8 }, 5: { solo: 100000e8, team: 1000000e8 }, 6: { solo: 100000e8, team: 1000000e8 } };   // 12-04 00:57 Ping：每天都一樣——單人 5 兆、傭兵模式 50 兆
+  var capOf = function (wd, mode, tier) { var c = (window.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && window.__wbCapTest) || CAP[wd] || {}; return mode === 'solo' ? (c.solo || 4e10) : (c.team || 5e11) * (TIER_K[tier] || 1); };
   var BADGE = { rift: 'afk_wb_badge_rift', dream: 'afk_wb_badge_dream', mad: 'afk_wb_badge_mad' }, POTION = 'afk_paragon_potion';
   var WK_BADGE = 60, HOLD_BADGE = 240, WK_POTION = 15;
   // 星期日=0 … 星期六=6（台灣時間）
@@ -52,7 +52,7 @@
   var TN = function () { try { var s0 = P() && P().afkWb, r = s0 && s0.run; if (r && !r.done && r.start) return r.start + (r.ticks || 0) * 100; } catch (e) {} return Date.now(); };   // 用 getUTC* 讀＝台灣時間
   var dayKey = function () { return tw().toISOString().slice(0, 10); };
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };   // 週一為一週的開始
-  var wdNow = function () { if (W.__giranTester && W.__wbDay != null) return Number(W.__wbDay) % 7; return tw().getUTCDay(); };   // __wbDay：測試裝置在主控台指定星期幾（測試用）
+  var wdNow = function () { if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbDay != null) return Number(W.__wbDay) % 7; return tw().getUTCDay(); };   // __wbDay：測試裝置在主控台指定星期幾（測試用）
   var today = function () { return BOSSES[wdNow()]; };
   //   難度（12-03 04:15 Ping）：二轉以上一律是次元難度；瘋狂席琳、夢域鏡難度只給還沒二轉的角色
   var tierOf = function (p) {
@@ -111,7 +111,7 @@
   var buy = function (tier, idx) {
     fillShop();
     var p = P(), s = store(), e = (SHOP[tier] || [])[idx], d = e && DB.items[e.id]; if (!p || !s || !e || !d) return '沒有這個兌換項目';
-    if (!on() || !W.__giranTester) return '世界王還在準備中';
+    if (!on()) return '世界王還在準備中';
     if (e.wk && (Number(s.wkBuy[e.id]) || 0) >= e.wk) return '這週已經換過了';
     if (!K.take(BADGE[tier], e.cost)) return DB.items[BADGE[tier]].n + '不夠（需要 ' + e.cost + ' 個）';
     if (e.wk) s.wkBuy[e.id] = (Number(s.wkBuy[e.id]) || 0) + 1;
@@ -252,7 +252,6 @@
   var why = function (mode) {
     var p = P(), s = store(); if (!p || !s) return '沒有角色';
     if (!on()) return '世界王目前關閉中';
-    if (!W.__giranTester) return '世界王還在準備中';
     if (p.classicMode) return '經典模式沒有世界王';
     if (p.dead) return '倒下的時候不能挑戰';
     if (run() || (W.__afkWbRaid && W.__afkWbRaid.run && W.__afkWbRaid.run())) return '這一場還沒結束';
@@ -305,6 +304,7 @@
     var r = run(); if (!r) return;
     if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
     r.done = true; r.why = reason;
+    try { if (soloBench) soloBack(); } catch (eB) {}   // 12-04：結束當下就把傭兵放回來（原本等 0.3 秒的定時檢查；分頁在背景時定時器會被瀏覽器拖慢）
     try { if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) { var secT = Math.max(1, Math.round((r.ticks || 0) / 10)); sys('<span style="color:#94a3b8">（測試用）' + esc(r.boss) + '・' + (r.mode === 'solo' ? '單人' : '一般') + '：打了 ' + secT + ' 秒，王實際掉血 ' + big(r.hpAll || 0) + '，計分 ' + big(r.dmg || 0) + '，目前目標 ' + big(r.cap) + '。照這一場的輸出打滿 5 分鐘、要剛好 80%，目標約 ' + big((r.hpAll || 0) * 300 / secT / 0.8) + '。</span>'); } } catch (eT) {}
     var p = P(), out = [];
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
@@ -558,7 +558,7 @@
       watch(m); if (m._wbSeen) m._wbAllow = 0; m._wbSeen = (m._wbSeen || 0) + 1;
       var w = m._wbW || 0, nd = m._wbND || 0, nw = m._wbNW || 0; m._wbD = 0; m._wbW = 0; m._wbND = 0; m._wbNW = 0;
       if (nd > 0) {
-        if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用：量平時輸出時不算 */ } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
+        if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbNoNukeTest) { /* 測試用：量平時輸出時不算 */ } else if (r.nukeAt == null || Math.abs((r.ticks || 0) - r.nukeAt) <= 5) { r.nukeAt = r.ticks || 0; w += nw; }
         else {
           if (!m._dead && m.curHp > 0) { m._wbAllow = 1; m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd); m._wbAllow = 0; }
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#fcd34d">照血量比例扣血的效果，一場只對世界王生效一次。</span>'); }
@@ -676,7 +676,7 @@
   var sealedCloth = function () { var p = P(), s = (p && p.cardAscension) || {}; return clothRows().filter(function (r) { return (s.owned || {})[r.id] && (s.sealed || {})[r.id]; }); };
   var special = function (key, arg) {
     var p = P(), s = store(), e = SPECIAL[key]; if (!p || !s || !e) return '沒有這個兌換項目';
-    if (!on() || !W.__giranTester) return '世界王還在準備中';
+    if (!on()) return '世界王還在準備中';
     if ((Number(s.wkBuy['sp_' + key]) || 0) >= 1) return '這週已經換過了';
     if (K.have(BADGE[e.tier]) < e.cost) return DB.items[BADGE[e.tier]].n + '不夠（需要 ' + e.cost + ' 個）';
     if (key === 'pass') { if (W.__afkSiegePass(p)) return '這一週已經免戰了'; }
@@ -724,7 +724,7 @@
   var paint = function (div, keep) {
     if (!div) return; K.css();
     var p = P(), s = store();
-    if (!on() || !W.__giranTester || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「裂口還沒完全張開。等牠探出頭來，我會第一個告訴你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 世界王準備中，敬請期待。</p></div>'; return; }
+    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「裂口還沒完全張開。等牠探出頭來，我會第一個告訴你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 世界王準備中，敬請期待。</p></div>'; return; }
     var b = today(), tier = tierOf(p), wn = why('normal'), ws = why('solo');
     var btn = function (mode, label, w) { return '<button type="button" class="btn" data-wb="' + mode + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>' + label + '</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : ''); };
     div.innerHTML = '<div class="afk-ax">'

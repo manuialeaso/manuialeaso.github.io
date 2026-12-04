@@ -123,18 +123,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wbraid.js?v=ac9d523009ff",
-      "sha256": "ac9d523009ffcaa9d7b2cbf67fa388170e0bf4faa8cb4d089a11ec41a7d968a5",
+      "url": "afk-wbraid.js?v=b3f23e1850f2",
+      "sha256": "b3f23e1850f225506ea2082461055794e603fe51cb8570877e8d01c59d2b99c7",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=14c03a2a21a8",
-      "sha256": "14c03a2a21a8d025fbb834decd1ac59b19b2ed4a1b9a91b9071aea3cca986d78",
+      "url": "afk-wiki.js?v=28928c385690",
+      "sha256": "28928c385690a846b607f82c156b015a9390d2fcf07ddff0d7f0ec74ef280f7e",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-worldboss.js?v=67fce6c92cde",
-      "sha256": "67fce6c92cde0b31d9588b338821097b6d8e468743c2adc6c4d43974e54651cc",
+      "url": "afk-worldboss.js?v=2248e5ec977a",
+      "sha256": "2248e5ec977a3b77fc0c0175e865b2d47d12761372bde1a9d817508473b57a12",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "f5d71a15c2730bd53696067e81aecbaa959801677915200d1531ec43f6bdc457",
+      "sha256": "1b24049e4c4a9d302f8b520ef539c6cc7f4eae22143689033195b233c62a5ef2",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "286d9c23d80134be016172125fe8fcfc12ea9208e47b667bb34a8b710c7f9340",
+      "sha256": "9f8be244614d13ed0f5efbf6b52b19b281908b462b22041744266bb81df19756",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -323,8 +323,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/11-world-map.js?v=18df16238f17",
-      "sha256": "18df16238f17a0346c5a5cb5322e3deb1cc28e51b27dd0c8f183d572e0a4cf42",
+      "url": "js/11-world-map.js?v=8da3b6455bd5",
+      "sha256": "8da3b6455bd5665e84d545fdd6f58ac397e2acdbdd8374a47bf37b7e75c3ddd0",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -653,11 +653,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-18fabb221769.js?v=18fabb221769",
-      "sha256": "18fabb22176999829d91e8db75783be3406c7d0a40b882955a2ff11b07d218c5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-1a797b567aef.js?v=1a797b567aef",
       "sha256": "1a797b567aef727c335e90b16d07aa91731f45e4079b7e87462237a9b2b547a7",
       "type": "text/javascript; charset=utf-8"
@@ -675,6 +670,11 @@
     {
       "url": "packs/p-2ea1db32215b.js?v=2ea1db32215b",
       "sha256": "2ea1db32215b495d7d21be241e9730804e786dcc1c989f69993173e0b45daada",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-311e238af6d6.js?v=311e238af6d6",
+      "sha256": "311e238af6d6eee9644d80d9f66e4827f63b39fe4df3134abf70f1fc119caaa4",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -773,11 +773,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-a2b325b710cf.js?v=a2b325b710cf",
-      "sha256": "a2b325b710cf60815fd2e07b5c7a330d184125c5c37dd7aa596c0f89305c1664",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-a466d10d6f4d.js?v=a466d10d6f4d",
       "sha256": "a466d10d6f4dd52a236f065f1fa0490c1208ccbf92c2b0518f27329e12dcc8ba",
       "type": "text/javascript; charset=utf-8"
@@ -825,6 +820,11 @@
     {
       "url": "packs/p-c1ecc00ffcab.js?v=c1ecc00ffcab",
       "sha256": "c1ecc00ffcabbe038a9cc444239b924bc439d08c84c35678332f5cd2a05023d0",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-c968471ac779.js?v=c968471ac779",
+      "sha256": "c968471ac779bbe8fb21758f978f05e8d3477c35384be5cf41a4613b37fe595f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1023,8 +1023,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/gates.js?v=7a96d602e929",
-      "sha256": "7a96d602e92935c3c582114c2aed357505420fd42a74d73d64f485fb6cdcdc19",
+      "url": "world/gates.js?v=23403a4746c1",
+      "sha256": "23403a4746c1bfd61469e191653bbd7061f5789f4f619d4f196abf248278b721",
       "type": "text/javascript; charset=utf-8"
     },
     {

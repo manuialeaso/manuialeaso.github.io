@@ -24,9 +24,9 @@
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 200000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 200000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 200000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 400000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 400000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 400000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -39,7 +39,7 @@
   var weekKey = function () { var d = tw(), wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return d.toISOString().slice(0, 10); };
   var FREE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !(function () { try { return sessionStorage.getItem('wbRaidLiveTest'); } catch (e) { return null; } })();   // 測試站要驗「送出→隔天查結果」時，在主控台設這個記號再重新整理   // 本機測試版：不限次數、不看開放日（正式站不受影響）
   var DAYS = { giant: [3, 6], twin: [1, 4], sky: [2, 5] }, DAY_N = { giant: '週三、週六', twin: '週一、週四', sky: '週二、週五' };   // 12-03 Ping：三個副本各開兩天；週日的王之後再做
-  var openDay = function (id) { if (FREE || (W.__giranTester && W.__wbRaidAnyDay)) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
+  var openDay = function (id) { if (FREE || (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbRaidAnyDay)) return true; var d = tw().getUTCDay(); return (DAYS[id] || []).indexOf(d) >= 0; };   // __wbRaidAnyDay：測試裝置在主控台打開後，任何一天都能進（測試用）
 
   L.addItem(POINT, { n: '討伐點數', type: 'misc', c: 'text-amber-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '多人討伐的戰功。可以在多人會所換取獎勵。' });
   L.addItem(TICKET, { n: '遺物自選卷', type: 'misc', c: 'text-yellow-300', img: 'assets/icons/items/品質鑽石.png', noUse: true, d: '集滿 10／50／150 張，可以在多人會所指定換一件小怪掉的遺物。' });
@@ -139,7 +139,6 @@
   var why = function (id) {
     var p = P(), s = store(), cfg = RAIDS[id]; if (!p || !s || !cfg) return '沒有角色';
     if (!on()) return '多人副本目前關閉中';
-    if (!W.__giranTester) return '多人副本還在準備中';
     if (p.classicMode) return '經典模式沒有多人副本';
     if (p.dead) return '倒下的時候不能出發';
     if (run() || (W.__afkWorldBoss && W.__afkWorldBoss.run())) return '上一場還沒結束';
@@ -177,7 +176,7 @@
   var cfg0 = function (r) { return RAIDS[r.id] || { ms: 5 * 60000 }; };
   // 12-04 Ping：三隊合計。自己這一隊打完只「送出傷害」，0:00（台灣時間）截止後才結算。
   //   伺服器配對還沒接上之前：另外兩隊一律當成 NPC 隊（各算自己傷害的 60%）。
-  var TOTAL_CAP = 2e13,   /* 12-04 10:52 Ping：三隊合計 30 兆 → 20 兆；照血量比例扣血的那一下照算 */ SUBMIT_MAX = 2e14, NPC_K = 0.6;
+  var TOTAL_CAP = 4e13,   /* 12-04 12:04 Ping：單人 10 兆、傭兵 100 兆、多人討伐 40 兆（全部 ×2） */   /* 12-04 10:52 Ping：三隊合計 30 兆 → 20 兆；照血量比例扣血的那一下照算 */ SUBMIT_MAX = 2e14, NPC_K = 0.6;
   // 配對伺服器（獨立的 lineage-wbraid）。連不上時不影響遊戲：過 3 天還查不到就用補位隊結算。
   var API = 'https://lineage-wbraid.manuialeaso.workers.dev';
   var uidOf = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
@@ -282,7 +281,7 @@
       watchR(m); if (m._wrSeen) m._wrAllow = 0; m._wrSeen = (m._wrSeen || 0) + 1;
       var i = m._wrI || 0, d = m._wrD || 0, nd = m._wrND || 0; m._wrD = 0; m._wrND = 0;
       if (nd > 0) {   // 照血量比例扣血的效果（或被直接打倒）：一場只算一次
-        if (W.__giranTester && W.__wbNoNukeTest) { /* 測試用 */ } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
+        if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && W.__wbNoNukeTest) { /* 測試用 */ } else if (!r.nuke || Math.abs(now - r.nuke) <= 600) { r.nuke = r.nuke || now; d += nd; }
         else {
           if (!m._dead && m.curHp > 0) { m._wrAllow = 1; m.curHp = Math.min(Number(m.hp) || 0, Number(m.curHp) + nd); m._wrAllow = 0; }
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
@@ -361,7 +360,7 @@
   var SHOP = [{ id: TICKET, n: 1, cost: 30 }, { id: SOUL, n: 5, cost: 10 }, { id: SHARD, n: 10, cost: 30 }, { id: 'afk_rd_thread', n: 1, cost: 20 }, { id: 'afk_card_mst_choice', n: 1, cost: 150 }, { id: 'afk_paragon_potion', n: 1, cost: 50 }];   // 12-04 11:16 Ping：討伐點數 50 點換巔峰點數藥水
   var buy = function (i) {
     var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d) return '沒有這個兌換項目';
-    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    if (!on()) return '多人副本還在準備中';
     if (!K.take(POINT, e.cost)) return '討伐點數不夠（需要 ' + e.cost + '）';
     give(e.id, e.n); sys('<span class="text-amber-200">用 ' + e.cost + ' 點討伐點數換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>'); try { saveGame(); } catch (er) {}
     return '';
@@ -372,7 +371,7 @@
   var missingCloth = function () { var p = P(), o = (p && p.cardAscension && p.cardAscension.owned) || {}; return clothRows().filter(function (r) { return !o[r.id]; }); };
   var zodiacAgain = function () {
     var p = P(), s = store(); if (!p || !s) return '沒有角色';
-    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    if (!on()) return '多人副本還在準備中';
     if (s.wkZodiac) return '這週已經換過了';
     if (!W.__afkZodiac) return '黃道十二宮還沒開放';
     if (!(p.afkZodiac && p.afkZodiac.day === dayNum())) return '今天還沒有挑戰過黃道十二宮，不需要重置';
@@ -383,7 +382,7 @@
     return '';
   };
   var clothPick = function (id) {
-    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    if (!on()) return '多人副本還在準備中';
     var A2 = W.AFK_CARD_ASCENSION; if (!A2 || !A2.grantClothVoucher) return '聖衣還沒開放';
     if (K.have(POINT) < 600) return '討伐點數不夠（需要 600）';
     var r = A2.grantClothVoucher(id, 'pick'); if (!r.ok) return r.msg;
@@ -402,7 +401,7 @@
   var relicList = function (ti) { if (!relicLv) buildRelicLv(); var t = TIERS[ti]; return Object.keys(relicLv).filter(function (id) { return relicLv[id] >= t.lo && relicLv[id] <= t.hi; }).sort(function (a, b) { return String(DB.items[a].n).localeCompare(String(DB.items[b].n), 'zh-Hant'); }); };
   var pick = function (ti, id) {
     var t = TIERS[ti]; if (!t || relicList(ti).indexOf(id) < 0) return '這件遺物不能用這一級的自選卷換';
-    if (!on() || !W.__giranTester) return '多人副本還在準備中';
+    if (!on()) return '多人副本還在準備中';
     if (!K.take(TICKET, t.cost)) return '遺物自選卷不夠（需要 ' + t.cost + ' 張）';
     give(id, 1); sys('<span class="font-bold text-yellow-300">用 ' + t.cost + ' 張遺物自選卷換到了 ' + esc(DB.items[id].n) + '。</span>'); try { saveGame(); } catch (e) {}
     return '';
@@ -411,7 +410,7 @@
   var paint = function (div) {
     if (!div) return; K.css();
     var p = P(), s = store();
-    if (!on() || !W.__giranTester || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「遠征隊還在整編。等名冊排好，我會來找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人副本準備中，敬請期待。</p></div>'; return; }
+    if (!on() || !p || !s) { div.innerHTML = '<div class="afk-ax"><p class="ax-lore">「遠征隊還在整編。等名冊排好，我會來找你。」</p><p style="font-size:15px;color:#fde68a;margin-top:10px">🚧 多人副本準備中，敬請期待。</p></div>'; return; }
     var tm = teams();
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
