@@ -9,7 +9,8 @@
  *     頭目寵物蛋：頭目 1%　　裂縫龍蛋：世界王徽章 40 個換（afk-worldboss）　　討伐寵物蛋：討伐點數 120 點換（afk-wbraid）
  *     離線補跑期間不掉蛋。野生蛋照地圖分：每張地圖固定對應 10 隻裡的一隻，蛋名會寫。
  *     夢艷蝶的蛋：遊戲廳一局淨贏超過 1,000 萬龍之鑽石送一顆（每個角色每天最多一顆；德州撲克不算）；黃道星獸的蛋：十二宮之印集齊送一顆；裂縫龍王的蛋：世界王遺物袋子 1%（afk-wbrelic）。
- *   新寵物魅力四階 80／120／160／200（Ping 12-04 18:32）；強度照階：一階不加、二階傷害與 HP +10%、三階傷害 +18% HP +15%、四階傷害 +30% HP +25%。
+ *   新寵物分四階（寵物魅力 6／12／15／20）：出戰一律最多 4 隻；主人魅力到 80／120／160／200 時，該階的寵物才有額外加強——
+ *     一階不加、二階傷害與 HP +10%、三階傷害 +18% HP +15%、四階傷害 +30% HP +25%（Ping 12-04 18:32、18:40）。
  *   黃金龍選完分支後，可以再選一種屬性變成炎金龍／水金龍／風金龍／地金龍（一次，不用材料）。
  *   成長造型（GPT 12-04 交付）：有分支或轉生的寵物改用 assets/anim/<名字>＠<特殊|物理|魔法|補助|坦型|轉生>，轉生優先；
  *     只對 STAGE_ART 清單裡有圖的名字生效，沒有圖的照舊用特效表現。
@@ -23,21 +24,21 @@
 
   // [一般, 進化, 類型, 一般的攻擊附加, 進化後追加, 魅力, 蛋]
   var NEW = [
-    ['地裂幼龍', '地裂龍', 'ele:earth', ['weak'], ['rE'], 200, 'rift'], ['水淵幼龍', '水淵龍', 'ele:water', ['weak'], ['rW'], 200, 'rift'],
-    ['風嘯幼龍', '風嘯龍', 'ele:wind', ['weak'], ['rA'], 200, 'rift'], ['炎獄幼龍', '炎獄龍', 'ele:fire', ['weak'], ['rF'], 200, 'rift'],
-    ['巨蟻兵', '巨蟻衛士', 'phys', ['taunt'], ['inh'], 120, 'under'], ['幽靈貓', '冥府貓', 'mag', ['mdH'], ['rAll'], 120, 'under'],
-    ['遺忘之島海龜', '玄甲海龜', 'phys', ['ref'], ['taunt'], 120, 'under'], ['歌唱之島妖精', '詠唱妖精', 'sup', ['mp'], [], 120, 'under'],
-    ['沙漏鼠', '時砂鼠', 'sup', ['mp'], [], 160, 'time'], ['裂隙狐', '次元狐', 'mix', ['ddL'], ['mdM'], 160, 'time'],
-    ['巨人幼體', '巨人少年', 'phys', ['pdH'], ['taunt'], 160, 'raid'], ['天空雛鳥', '蒼穹之鷹', 'fast', ['pdM'], ['weak'], 160, 'raid'],
-    ['史萊姆', '王者史萊姆', 'spec', ['inh'], ['ref'], 80, 'wild'], ['蟾蜍', '毒沼蟾蜍', 'mag', ['mdM'], ['rW'], 80, 'wild'],
-    ['黑豹', '影豹', 'fast', ['pdH'], ['ddL'], 120, 'wild'], ['格利芬雛', '格利芬', 'fast', ['pdM'], ['rA'], 120, 'wild'],
-    ['哈維', '風暴哈維', 'ele:wind', ['rA'], ['mp'], 80, 'wild'], ['雪怪幼體', '雪原巨怪', 'phys', ['taunt'], ['rW'], 120, 'wild'],
-    ['小歐吉', '歐吉勇士', 'phys', ['pdH'], ['ref'], 120, 'wild'], ['蜥蜴人幼兵', '蜥蜴人戰士', 'mix', ['ddL'], ['pdM'], 80, 'wild'],
-    ['巨大蜘蛛幼體', '劇毒蛛后', 'mix', ['mdM'], ['rAll'], 120, 'wild'], ['獨角獸幼駒', '獨角獸', 'sup', ['mp'], [], 160, 'wild'],
-    ['小巴風特', '巴風特之子', 'mix', ['mdH'], ['rAll'], 160, 'boss'], ['見習死亡騎士', '死亡騎士侍從', 'phys', ['pdH'], ['inh'], 160, 'boss'],
-    ['不死鳥雛', '星燼鳥', 'ele:fire', ['rF'], [], 160, 'boss'], ['雪精', '永夜雪靈', 'ele:water', ['rW'], ['mdM'], 160, 'boss'],
-    ['伊弗利特火靈', '伊弗利特', 'ele:fire', ['rAll'], ['weak'], 160, 'boss'], ['卡司特幼鱷', '卡司特巨鱷', 'phys', ['ref'], ['taunt'], 160, 'boss'],
-    ['夢艷蝶', '夢艷鳳蝶', 'sup', ['mp'], [], 120, null], ['黃道星獸', '黃道聖獸', 'mix', ['weak'], ['ddL'], 200, null]
+    ['地裂幼龍', '地裂龍', 'ele:earth', ['weak'], ['rE'], 20, 'rift'], ['水淵幼龍', '水淵龍', 'ele:water', ['weak'], ['rW'], 20, 'rift'],
+    ['風嘯幼龍', '風嘯龍', 'ele:wind', ['weak'], ['rA'], 20, 'rift'], ['炎獄幼龍', '炎獄龍', 'ele:fire', ['weak'], ['rF'], 20, 'rift'],
+    ['巨蟻兵', '巨蟻衛士', 'phys', ['taunt'], ['inh'], 12, 'under'], ['幽靈貓', '冥府貓', 'mag', ['mdH'], ['rAll'], 12, 'under'],
+    ['遺忘之島海龜', '玄甲海龜', 'phys', ['ref'], ['taunt'], 12, 'under'], ['歌唱之島妖精', '詠唱妖精', 'sup', ['mp'], [], 12, 'under'],
+    ['沙漏鼠', '時砂鼠', 'sup', ['mp'], [], 15, 'time'], ['裂隙狐', '次元狐', 'mix', ['ddL'], ['mdM'], 15, 'time'],
+    ['巨人幼體', '巨人少年', 'phys', ['pdH'], ['taunt'], 15, 'raid'], ['天空雛鳥', '蒼穹之鷹', 'fast', ['pdM'], ['weak'], 15, 'raid'],
+    ['史萊姆', '王者史萊姆', 'spec', ['inh'], ['ref'], 6, 'wild'], ['蟾蜍', '毒沼蟾蜍', 'mag', ['mdM'], ['rW'], 6, 'wild'],
+    ['黑豹', '影豹', 'fast', ['pdH'], ['ddL'], 12, 'wild'], ['格利芬雛', '格利芬', 'fast', ['pdM'], ['rA'], 12, 'wild'],
+    ['哈維', '風暴哈維', 'ele:wind', ['rA'], ['mp'], 6, 'wild'], ['雪怪幼體', '雪原巨怪', 'phys', ['taunt'], ['rW'], 12, 'wild'],
+    ['小歐吉', '歐吉勇士', 'phys', ['pdH'], ['ref'], 12, 'wild'], ['蜥蜴人幼兵', '蜥蜴人戰士', 'mix', ['ddL'], ['pdM'], 6, 'wild'],
+    ['巨大蜘蛛幼體', '劇毒蛛后', 'mix', ['mdM'], ['rAll'], 12, 'wild'], ['獨角獸幼駒', '獨角獸', 'sup', ['mp'], [], 15, 'wild'],
+    ['小巴風特', '巴風特之子', 'mix', ['mdH'], ['rAll'], 15, 'boss'], ['見習死亡騎士', '死亡騎士侍從', 'phys', ['pdH'], ['inh'], 15, 'boss'],
+    ['不死鳥雛', '星燼鳥', 'ele:fire', ['rF'], [], 15, 'boss'], ['雪精', '永夜雪靈', 'ele:water', ['rW'], ['mdM'], 15, 'boss'],
+    ['伊弗利特火靈', '伊弗利特', 'ele:fire', ['rAll'], ['weak'], 15, 'boss'], ['卡司特幼鱷', '卡司特巨鱷', 'phys', ['ref'], ['taunt'], 15, 'boss'],
+    ['夢艷蝶', '夢艷鳳蝶', 'sup', ['mp'], [], 12, null], ['黃道星獸', '黃道聖獸', 'mix', ['weak'], ['ddL'], 20, null]
   ];
   var GOLD = { fire: '炎金龍', water: '水金龍', wind: '風金龍', earth: '地金龍' }, ELE_N = { fire: '火', water: '水', wind: '風', earth: '地' };
   var RK = { fire: 'rF', water: 'rW', wind: 'rA', earth: 'rE' };
@@ -83,7 +84,7 @@
       if (!PET_BOOK[n]) PET_BOOK[n] = Object.assign({}, gd, { sk: [{ n: ELE_N[e] + '龍吐息', mp: 15, kind: 'magic', d: [1, 15], ele: e, aoe: true, w: 50 }, { n: ELE_N[e] + '龍彈', mp: 10, kind: 'magic', d: [2, 10], ele: e, w: 50 }] });
       A.FORM[n] = { type: 'ele', ele: e, riders: ['weak', RK[e]] };
     });
-    if (!PET_BOOK['裂縫龍王幼體']) PET_BOOK['裂縫龍王幼體'] = Object.assign({}, gd, { goldenAtk: 1.6, goldenMagic: 1.6, cha: 200, sk: gd.sk.map(function (s) { return Object.assign({}, s, { n: '裂縫' + s.n }); }) });
+    if (!PET_BOOK['裂縫龍王幼體']) PET_BOOK['裂縫龍王幼體'] = Object.assign({}, gd, { goldenAtk: 1.6, goldenMagic: 1.6, cha: 20, sk: gd.sk.map(function (s) { return Object.assign({}, s, { n: '裂縫' + s.n }); }) });
     A.FORM['裂縫龍王幼體'] = { type: 'mix', ele: null, riders: ['rAll', 'ddL'] };
   }
 
@@ -169,16 +170,20 @@
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
   /* ---------- 新寵物的強度：照魅力分級（魅力越高越強；一般與進化同一級） ---------- */
-  var TIERK = { 80: [1.00, 1.00], 120: [1.10, 1.10], 160: [1.18, 1.15], 200: [1.30, 1.25] };   // 魅力（Ping 12-04 18:32：四階 80／120／160／200）→ [傷害, HP]
-  var NEWK = {}; NEW.forEach(function (r) { NEWK[r[0]] = NEWK[r[1]] = TIERK[r[5]] || TIERK[80]; });
+  // 四階（Ping 12-04 18:32、18:40）：出戰一律最多 4 隻，魅力不拿來卡隻數；主人的魅力到 80／120／160／200 時，對應階級的寵物才拿到額外加強。
+  //   階級照寵物本身的魅力：6＝一階、12＝二階、15＝三階、20＝四階；[主人魅力門檻, 傷害, HP]
+  var TIERK = { 6: [80, 1.00, 1.00], 12: [120, 1.10, 1.10], 15: [160, 1.18, 1.15], 20: [200, 1.30, 1.25] }, TIER_N = { 6: '一', 12: '二', 15: '三', 20: '四' };
+  var NEWK = {}; NEW.forEach(function (r) { NEWK[r[0]] = NEWK[r[1]] = TIERK[r[5]] || TIERK[6]; });
+  var ownerCha = function () { var p = P(); return num(p && p.d && p.d.cha); };
+  var tierOn = function (k) { return !!(k && on2() && ownerCha() >= k[0]); };
   if (typeof W.petDerive === 'function') {
     var oD = W.petDerive;
-    W.petDerive = function (pet) { var d = oD.apply(this, arguments); try { var k = d && pet && NEWK[pet.form]; if (k && k[0] !== 1) d.damageMult = (d.damageMult || 1) * k[0]; } catch (e) {} return d; };
+    W.petDerive = function (pet) { var d = oD.apply(this, arguments); try { var k = d && pet && NEWK[pet.form]; if (k && k[1] !== 1 && tierOn(k)) d.damageMult = (d.damageMult || 1) * k[1]; } catch (e) {} return d; };
     try { (0, eval)('petDerive = window.petDerive'); } catch (e) {}
   }
   if (typeof W.petMhpEff === 'function') {
     var oM = W.petMhpEff;
-    W.petMhpEff = function (pet) { var v = oM.apply(this, arguments); try { var k = pet && NEWK[pet.form]; if (k && k[1] !== 1) v = Math.floor(v * k[1]); } catch (e) {} return v; };
+    W.petMhpEff = function (pet) { var v = oM.apply(this, arguments); try { var k = pet && NEWK[pet.form]; if (k && k[2] !== 1 && tierOn(k)) v = Math.floor(v * k[2]); } catch (e) {} return v; };
     try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {}
   }
   if (typeof W.petCaptureOnKill === 'function') {
@@ -216,6 +221,7 @@
   var oRow = A.HOOK.rowExtra;
   A.HOOK.rowExtra = function (pet, otherOut) {
     var h = oRow ? (oRow.apply(this, arguments) || '') : '';
+    try { var kk = pet && NEWK[pet.form], df = pet && PET_BOOK[pet.form]; if (kk && df && on2()) h += '<br><span class="text-xs" style="color:' + (tierOn(kk) ? '#fde68a' : '#94a3b8') + '">' + TIER_N[df.cha] + '階寵物：主人魅力 ' + kk[0] + ' 以上時' + (kk[1] === 1 ? '沒有額外加強' : '傷害 +' + Math.round((kk[1] - 1) * 100) + '%、HP +' + Math.round((kk[2] - 1) * 100) + '%') + (tierOn(kk) ? '（生效中）' : '（主人魅力 ' + ownerCha() + '，還沒到）') + '</span>'; } catch (e0) {}
     try {
       if (!otherOut && pet && pet.form === '黃金龍' && pet.v3 && pet.v3.br) Object.keys(GOLD).forEach(function (e) {
         h += ' <button type="button" onclick="window.__afkPet3c.act(\'goldEle\',\'' + pet.uid + '\',\'' + e + '\')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:#fbbf24;color:#fde68a" title="黃金龍化為' + GOLD[e] + '（屬性型，只能選一次）">化為' + GOLD[e] + '</button>';

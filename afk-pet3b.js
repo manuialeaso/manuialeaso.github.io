@@ -33,7 +33,7 @@
     a7: '撕咬上限 +1 層', a8: '頑強抵抗 +5%', a9: '每次攻擊 15% 連打 2 下', a10: '重擊傷害 +30%', a11: '普攻追加 20% 屬性傷害',
     a12: '對頭目傷害 +15%', a13: '對世界王傷害 +8%', a14: '吸血 3%', a15: '回 MP 的量 +50%', a16: '反彈的量 +50%', a17: '嘲諷時自己受傷 −20%',
     a18: '倒下時全隊回 10% HP', a19: '倒下後 15 秒自己復活', a20: '多繼承主人面板 5%', a21: '寵物光環效果 +20%', a22: '打倒怪時主人回 1% HP',
-    a23: '魅力需求 −3', a24: '自己的經驗 +30%', a25: '普攻 5% 暈眩 0.5 秒', a26: '技能冷卻 −15%', a27: '親密度上限 120', a28: '出場前 10 秒傷害 +40%'
+    a23: '魅力需求降低', a24: '自己的經驗 +30%', a25: '普攻 5% 暈眩 0.5 秒', a26: '技能冷卻 −15%', a27: '親密度上限 120', a28: '出場前 10 秒傷害 +40%'
   };
   var SK = {   // [名字, 冷卻秒, 說明]
     s1: ['猛擊', 8, '單體 300%'], s2: ['連爪', 10, '3 下各 120%，每下都疊攻擊附加'], s3: ['橫掃', 12, '全場 150%'], s4: ['吐息', 15, '全場 200% 屬性傷害'],
@@ -65,7 +65,7 @@
   var rollAbil = function (v, except) {
     var own = {}; (v.abil || []).forEach(function (x) { if (x) own[aid(x)] = 1; }); if (except) own[aid(except)] = 1;
     var id = pick(Object.keys(ABIL).filter(function (k) { return !own[k]; }));
-    return id === 'a11' ? id + ':' + pick(ELES) : id;
+    return id === 'a11' ? id + ':' + pick(ELES) : id === 'a23' ? id + ':' + pick([10, 15, 20]) : id;
   };
   var rollSkill = function (v, except) {
     var own = {}; (v.skl || []).forEach(function (x) { if (x) own[x] = 1; }); if (except) own[except] = 1;
@@ -169,13 +169,23 @@
     };
     try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {}
   }
+  // 能力「魅力需求 −X」（X＝10／15／20，抽到時決定）：出戰寵物的 X 合計到 60，可以多帶一隻（跟巔峰、遺物給的出戰格分開算；Ping 12-04 18:40）
+  var chaCut = function (pet) { var a = hasA(pet, 'a23'); if (!a) return 0; var x = Number(String(a).split(':')[1]); return x > 0 ? x : 15; };
+  var chaCutSum = function () { var s = 0; try { outs().forEach(function (p) { if (p && !p._downed) s += chaCut(p); else if (p) s += chaCut(p); }); } catch (e) {} return s; };
+  var hookSlots = function () {
+    var RC = W.AFK_RELIC_COMPANIONS; if (!RC || typeof RC.petSlots !== 'function' || RC.petSlots.__afkPet3) return;
+    var o = RC.petSlots;
+    RC.petSlots = function () { var v = o.apply(this, arguments); try { if (on2() && chaCutSum() >= 60) v = num(v) + 1; } catch (e) {} return v; };
+    RC.petSlots.__afkPet3 = 1;
+  };
+  hookSlots(); try { W.addEventListener('load', hookSlots); } catch (e) {}
   var oExp = W.__afkTtmiPetExpMult;
   W.__afkTtmiPetExpMult = function (pet) { var k = 1; try { if (typeof oExp === 'function') k = num(oExp.apply(this, arguments)) || 1; } catch (e) {} return (on2() && hasA(pet, 'a24')) ? k * 1.3 : k; };
   if (typeof W.petChaUsed === 'function') {
     var oCha = W.petChaUsed;
     W.petChaUsed = function () {
       var v = oCha.apply(this, arguments);
-      try { if (on2()) outs().forEach(function (p) { if (hasA(p, 'a23')) v -= Math.min(3, Math.max(0, num((def(p) || {}).cha || 6) - 1)); }); } catch (e) {}
+      try { if (on2()) outs().forEach(function (p) { var x = chaCut(p); if (x) v -= Math.min(x, Math.max(0, num((def(p) || {}).cha || 6) - 1)); }); } catch (e) {}
       return Math.max(0, v);
     };
     try { (0, eval)('petChaUsed = window.petChaUsed'); } catch (e) {}
@@ -901,7 +911,7 @@
   };
   var nameOf = function (kind, x) {
     if (!x) return '';
-    if (kind === 'a') { var id = aid(x), e = String(x).split(':')[1]; return id === 'a11' ? '普攻追加 20% ' + (ELE_N[e] || '') + '屬性傷害' : (ABIL[id] || id); }
+    if (kind === 'a') { var id = aid(x), e = String(x).split(':')[1]; return id === 'a11' ? '普攻追加 20% ' + (ELE_N[e] || '') + '屬性傷害' : id === 'a23' ? '魅力需求 −' + (Number(e) > 0 ? Number(e) : 15) + '（出戰寵物合計 60 可多帶一隻）' : (ABIL[id] || id); }
     return SK[x] ? SK[x][0] : x;
   };
   var act = function (fn, a, b, c) {
@@ -933,5 +943,5 @@
     return h;
   };
 
-  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, healPct: healPct, AURA_FORM: AURA_FORM, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, healPct: healPct, chaCutSum: chaCutSum, AURA_FORM: AURA_FORM, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
 })();
