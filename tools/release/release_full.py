@@ -18,6 +18,9 @@ for k in html:
         if v!=m.group(3): changed+=1
         return m.group(1)+path+'?v='+v+m.group(4)
     html[k]=pat.sub(sub,html[k])
+    # 12-04：小百科這類延後載入的檔案寫在 window.__AFK_LAZY_SRC 字串裡，也要重算 ?v=
+    lazy=re.compile(r'("|\')([^"\'?#\s]+\.(?:js|css))\?v=([0-9a-f]{12})(\1)')
+    html[k]=re.sub(r'window\.__AFK_LAZY_SRC=\{[^<]*?\};',lambda mm:lazy.sub(sub,mm.group(0)),html[k])
 if missing: print('MISSING FILES referenced by html:',missing[:10]); sys.exit(1)
 for k in html: open(k,'w',encoding='utf-8').write(html[k])
 by={}
