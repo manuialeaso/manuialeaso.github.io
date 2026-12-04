@@ -142,6 +142,12 @@
     if (m.e === w.set) m.e = w.orig;
     m._afkP3Weak = null;
   };
+  // 屬性型又帶「相剋屬性弱點」的寵物：自己打自己開的弱點只算 +20%，隊友照常吃完整的相剋倍率（Ping 12-04 15:00）
+  var OWN_WEAK = 1.2;
+  var ownWeak = function (f, m) {
+    var w = m && m._afkP3Weak;
+    return !!(f && f.type === 'ele' && f.ele && f.riders.indexOf('weak') >= 0 && w && tk() <= w.until && m.e === w.set && w.set === BEATS[f.ele] && w.orig !== w.set);
+  };
   /* ---------- 混傷、屬性型普攻：打完之後照實際打掉的量補差額 ---------- */
   var afterBasic = function (pet, m, dealt) {
     var f = info(pet); if (!f || !(dealt > 0) || !m || m._dead || !(m.curHp > 0)) return;
@@ -151,6 +157,7 @@
       extra = Math.floor(dealt / 2 + (dealt + Math.max(0, num(m.dr))) / 2 * W.mrMult(mr)) - dealt;
     } else if (f.type === 'ele' && f.ele) {
       var k = (typeof W.elementCounterMult === 'function') ? W.elementCounterMult(f.ele, m.e) : 1;
+      if (ownWeak(f, m)) k = OWN_WEAK;   // 自己開的弱點，自己只吃 +20%（Ping 12-04 15:00）
       var res = num(m[RESK[f.ele]]);
       k *= 1 - Math.max(-0.5, Math.min(0.85, res * 0.005));
       extra = Math.floor(dealt * (k - 1));
@@ -191,7 +198,13 @@
     var oS = W.petCastSkill;
     W.petCastSkill = function (p) {
       var pushed = on(); if (pushed) spell.push(p);
-      try { return oS.apply(this, arguments); } finally { if (pushed) spell.pop(); }
+      var tg = arguments[2], f2 = on2() ? info(p) : null, own = !!(f2 && tg && ownWeak(f2, tg)), h0 = own ? num(tg.curHp) : 0, up = 1;
+      try { if (own && typeof W.elementCounterMult === 'function') up = W.elementCounterMult(f2.ele, tg.e); } catch (e) {}
+      try { return oS.apply(this, arguments); } finally {
+        if (pushed) spell.pop();
+        // 自己的屬性法術打在自己開的弱點上：把多拿的相剋倍率（×1.4）退回到 ×1.2（只處理主目標）
+        try { if (own && up > OWN_WEAK && tg.curHp > 0) { var dl = h0 - num(tg.curHp); if (dl > 0) tg.curHp += Math.floor(dl * (1 - OWN_WEAK / up)); } } catch (e) {}
+      }
     };
     try { (0, eval)('petCastSkill = window.petCastSkill'); } catch (e) {}
   }
