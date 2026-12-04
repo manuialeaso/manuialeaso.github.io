@@ -1,4 +1,4 @@
-/* 合併檔（發版時自動產生，原始檔在各自的 .js）：afk-itemsearch.js, afk-invlist.js, afk-eqlist.js, afk-npclist.js, afk-npctext.js, afk-npclabel.js, afk-mobname.js, afk-trackinfo.js, afk-trackmaps.js, afk-relicguard.js, afk-wpnfix.js, afk-enhtarget.js, afk-retrial.js, afk-attrbatch.js, afk-dualele.js, afk-batchenh.js, afk-cursebatch.js, afk-sellguard.js, afk-battlebuffs.js, afk-skillbar.js, afk-toast.js, afk-touchtip.js, afk-notip.js, afk-dollcursor.js, afk-anyclass.js, afk-locksafe.js, afk-buyercompat.js, afk-traditional.js, afk-warehouse.js, afk-whbatch.js, afk-whall.js */
+/* 合併檔（發版時自動產生，原始檔在各自的 .js）：afk-itemsearch.js, afk-invlist.js, afk-eqlist.js, afk-npclist.js, afk-npctext.js, afk-npclabel.js, afk-mobname.js, afk-trackinfo.js, afk-titles.js, afk-trackmaps.js, afk-relicguard.js, afk-wpnfix.js, afk-enhtarget.js, afk-retrial.js, afk-attrbatch.js, afk-dualele.js, afk-batchenh.js, afk-cursebatch.js, afk-sellguard.js, afk-battlebuffs.js, afk-skillbar.js, afk-toast.js, afk-touchtip.js, afk-notip.js, afk-dollcursor.js, afk-anyclass.js, afk-locksafe.js, afk-buyercompat.js, afk-traditional.js, afk-warehouse.js, afk-whbatch.js */
 ;try{/*@ afk-itemsearch.js */
 /* ============================================================================
  * afk-itemsearch.js — 背包(武器/防具/道具分頁)的「名稱搜尋」
@@ -895,19 +895,19 @@
       if (typeof player !== 'undefined' && player && !player.classicMode) {
         var rb = Math.max(0, Math.floor(Number(player.rebirth) || 0)), RB_N = ['未轉生', '一轉', '二轉', '三轉', '四轉', '五轉'];
         var rs = document.createElement('span');
-        rs.className = 'afk-statusadd afk-rebirth-tag font-bold'; rs.id = 'afk-rebirth-tag';
+        rs.className = 'afk-statusadd afk-rebirth-tag font-bold'; rs.id = 'afk-rebirth-tag'; rs.style.cursor = 'pointer';
         // 玩家 2026-11-02 18:08：「一轉」改成「轉生者」；有隱藏稱號時接在後面
-        var ttl = []; try { var Ti = window.__afkTitles, TOn = !window.AFK_TOGGLES || window.AFK_TOGGLES.enabled('hiddenbonus'); if (Ti && TOn) ttl = Ti.list(player).filter(function (t) { return t.id !== 'reborn'; }).map(function (t) { return t.n; }); } catch (e) {}
+        // 12-04（Ping）：所有稱號都接在後面（afk-titles 的稱號一覽；隱藏稱號只顯示名字）
+        var ttl = [], ttlTip = ''; try { var TB = window.__afkTitleBook; if (TB) { ttl = TB.owned(player).map(function (t) { return t.n; }); ttlTip = TB.tip(player); } } catch (e) {}
         // 2026-11-03：打倒死亡女神的光環「勝者的榮耀」也接在後面（原本狀態列看不到，玩家以為沒生效）
         try { var FBo = window.__afkFinalBoss; if (FBo && FBo.won && FBo.won(player)) ttl.push('勝者的榮耀'); } catch (e) {}
-        try { var SWv = window.__afkStarWeaver; if (SWv && SWv.has && SWv.has(player)) ttl.push('織星者'); } catch (e) {}   // 2026-11-04：稱號「織星者」（afk-starweaver）
-        try { var GRg = window.__afkGuardRing; if (GRg && GRg.legacy && GRg.legacy(player)) ttl.push('守護傳承'); } catch (e) {}   // 守護者之戒（afk-guardring）
         var lbTip = ''; try { var LBk = window.__afkLimitBreak, ld = LBk && LBk.describe && LBk.describe(); if (ld && ld.active) { ttl.push('限界解放'); lbTip = '\n限界解放・' + ld.cls + '：' + ld.rule + '\n目前：' + ld.now; } } catch (e) {}   // 11-13 Ping：限界解放（二轉後自動生效，沒有 NPC）跟轉生資訊一起顯示
         rs.textContent = '🔄 ' + (rb === 1 ? '轉生者' : rb >= 2 ? '轉生者（' + (RB_N[rb] || (rb + ' 轉')) + '）' : RB_N[0]) + (ttl.length ? '・' + ttl.join('・') : '');
         // 玩家 11-06：打贏死亡女神（勝者的榮耀）還沒轉生也亮黃色
         rs.style.color = rb >= 2 ? '#f0abfc' : (rb === 1 || ttl.indexOf('勝者的榮耀') >= 0) ? '#fcd34d' : '#94a3b8';
         rs.title = rb ? '已轉生 ' + rb + ' 次' : '還沒轉生';
         if (lbTip) rs.title += lbTip;
+        if (ttlTip) rs.title += '\n' + ttlTip;
         if (ttl.indexOf('勝者的榮耀') >= 0) rs.title += '\n勝者的榮耀：全能力 +50、五屬性抗性 +100、AC −50、魔防 +50、傷害減免 +10、受到一般攻擊 10% 閃避';
         rebirthTag = rs;
       }
@@ -950,6 +950,93 @@
 })();
 
 }catch(e){try{console.error("[pack] afk-trackinfo.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
+;try{/*@ afk-titles.js */
+/* ============================================================================
+ * afk-titles.js — 稱號一覽（Ping 12-04 22:29）
+ *
+ *   ‧所有稱號都列出取得方式與效果；隱藏規則的稱號只顯示名字，取得方式不公開。
+ *   ‧狀態列「轉生者（二轉）」那一格：身上有的稱號全部接在後面，點一下跳出取得方式與效果（滑鼠移上去也看得到）。
+ *   ‧小百科「稱號」分頁：列出全部公開的稱號。
+ *   這支只負責「列出來」，各稱號的效果仍在原本的檔案（afk-awaken-road、afk-dimrift、afk-mio、afk-castlewar…）。
+ * ========================================================================== */
+(function () {
+  'use strict';
+  var W = window;
+  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var classic = function (p) { return !!(p && p.classicMode); };
+  var mio = function (p) { try { var M = W.__afkMio; return M && M.compute ? M.compute(p) : null; } catch (e) { return null; } };
+  var awkName = function (p) { try { var A = W.__afkAwaken; return A && A.CLS && A.CLS[p.cls] ? A.CLS[p.cls].n : ''; } catch (e) { return ''; } };
+  var hiddenOn = function () { return !W.AFK_TOGGLES || W.AFK_TOGGLES.enabled('hiddenbonus'); };
+  // n：顯示的名字（可以是函式）；how：取得方式；fx：效果；hidden：隱藏規則（不公開取得方式、小百科不列）
+  var BOOK = [
+    { id: 'awaken', n: function (p) { return '醒來的' + (awkName(p) || '〇〇'); }, list: '醒來的〇〇（〇〇＝你的覺醒職業）',
+      how: '覺醒職業完成「覺醒之路」第 5 章：單人打倒「本職的殘影」。',
+      fx: '造成的傷害 +3%、受到的傷害 −3%（覺醒職業才有效）。',
+      has: function (p) { var q = p.awkRoad; return !!(q && q.t && q.cls === p.cls); } },
+    { id: 'agent', n: '代理之人',
+      how: '第一次打通封印戰「裂縫之中」（次元裂縫副本第三階，每週一次；要先打過墮光天使 阿納金第 5 形態，入場要 1 把境滅亡域鑰匙）。',
+      fx: '次元裂縫的侵蝕每秒少扣 1% 最大 HP；最低保留點數 +50。',
+      has: function (p) { return !!(p.afkDimRift && p.afkDimRift.agent); } },
+    { id: 'astro', n: '占星者',
+      how: '密奧之卡 22 張全部升到「馬賽」以上。',
+      fx: '次元裂縫取回力量 +5%（22 張全部馬賽的套裝加成另計：造成的傷害 +10%、受到的傷害 −10%）。',
+      has: function (p) { var o = mio(p); return !!(o && o.title === '占星者'); } },
+    { id: 'astro2', n: '創世占星者',
+      how: '密奧之卡 22 張全部升到「創世」。',
+      fx: '包含占星者的效果（取回力量 +5%）；次元裂縫最低保留點數 +25。',
+      has: function (p) { var o = mio(p); return !!(o && o.title === '創世占星者'); } },
+    { id: 'unify', n: function () { try { return W.__afkCastleWar.unifyTitle() || '統一天下'; } catch (e) { return '統一天下'; } }, list: '統一天下（還有反賊沒投降時是「統一天下 肅清反賊中」）',
+      how: '血盟同時持有七座城堡。七座城的反賊全部投降後，從「統一天下 肅清反賊中」變成「統一天下」。',
+      fx: '顯示在城堡徽章；七城的血盟福利照持有城堡計算。',
+      has: function () { try { return !!W.__afkCastleWar.unifyTitle(); } catch (e) { return false; } } },
+    { id: 'lord', n: function () { try { return (typeof W.__afkCastleBadge === 'function' && W.__afkCastleBadge()) || ''; } catch (e) { return ''; } }, list: '〇〇城主（王族）／〇〇城（其他職業）',
+      how: '血盟攻下並持有城堡。王族顯示「〇〇城主」，其他職業顯示城名。',
+      fx: '顯示在城堡徽章；血盟福利照持有城堡計算。',
+      has: function () { try { return typeof W.__afkCastleBadge === 'function' && !!W.__afkCastleBadge() && !(W.__afkCastleWar && W.__afkCastleWar.unifyTitle()); } catch (e) { return false; } } },
+    // ── 隱藏規則：只顯示名字 ──
+    { id: 'politics', n: '政治手腕', hidden: true, has: function (p) { var T = W.__afkTitles; return hiddenOn() && !!(T && T.has && T.has('politics', p)); } },
+    { id: 'history', n: '知曉歷史', hidden: true, has: function (p) { var T = W.__afkTitles; return hiddenOn() && !!(T && T.has && T.has('history', p)); } },
+    { id: 'starweaver', n: '織星者', hidden: true, has: function (p) { var S = W.__afkStarWeaver; return !!(S && S.has && S.has(p)); } },
+    { id: 'legacy', n: '守護傳承', hidden: true, has: function (p) { var G = W.__afkGuardRing; return !!(G && G.legacy && G.legacy(p)); } }
+  ];
+  var nameOf = function (t, p) { return typeof t.n === 'function' ? t.n(p) : t.n; };
+  var owned = function (p) {
+    p = p || P(); if (!p || classic(p)) return [];
+    return BOOK.filter(function (t) { try { return !!t.has(p); } catch (e) { return false; } }).map(function (t) { return { id: t.id, n: nameOf(t, p), how: t.how || '', fx: t.fx || '', hidden: !!t.hidden }; }).filter(function (x) { return !!x.n; });
+  };
+  // 狀態列提示：每個稱號一行「名字：取得方式／效果」
+  var tip = function (p) {
+    return owned(p).map(function (t) { return t.hidden ? '稱號「' + t.n + '」：隱藏稱號' : '稱號「' + t.n + '」\n　取得：' + t.how + '\n　效果：' + t.fx; }).join('\n');
+  };
+  // 小百科
+  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var wiki = function () {
+    var p = P(), mine = {}; owned(p).forEach(function (t) { mine[t.id] = 1; });
+    var rows = BOOK.filter(function (t) { return !t.hidden; }).map(function (t) {
+      return '<tr><td style="padding:6px;border-bottom:1px solid #334155;white-space:nowrap;color:#fde68a;font-weight:700">' + esc(t.list || nameOf(t, p) || '') + (mine[t.id] ? '<div style="color:#86efac;font-size:12px;font-weight:400">已取得</div>' : '') + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #334155">' + esc(t.how) + '</td><td style="padding:6px;border-bottom:1px solid #334155">' + esc(t.fx) + '</td></tr>';
+    }).join('');
+    return '<div class="m-wiki-card"><div style="color:#cbd5e1;margin-bottom:8px">身上有的稱號會接在狀態列「轉生者」那一格後面；點一下那一格可以看每個稱號的取得方式與效果。另外還有幾個隱藏稱號，取得方式不公開。</div>'
+      + '<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left;padding:6px;color:#fde68a">稱號</th><th style="text-align:left;padding:6px;color:#fde68a">取得方式</th><th style="text-align:left;padding:6px;color:#fde68a">效果</th></tr>' + rows + '</table></div>';
+  };
+  // 點狀態列「轉生者」那一格：跳出身上稱號的取得方式與效果（手機看不到滑鼠提示）
+  var pop = function () {
+    var p = P(); if (!p) return; var old = document.getElementById('afk-title-pop'); if (old) { old.remove(); return; }
+    var L = owned(p), box = document.createElement('div'); box.id = 'afk-title-pop';
+    box.style.cssText = 'position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:9999;max-width:92vw;width:440px;max-height:70vh;overflow:auto;background:#0f172a;border:1px solid #a78bfa;border-radius:10px;padding:12px 14px;color:#e2e8f0;font-size:14px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.6)';
+    var rb = Math.max(0, Math.floor(Number(p.rebirth) || 0));
+    var h = '<div style="font-weight:700;color:#f0abfc;margin-bottom:6px">' + (rb ? '轉生者（已轉生 ' + rb + ' 次）' : '還沒轉生') + '</div>';
+    if (!L.length) h += '<div style="color:#94a3b8">目前沒有稱號。全部稱號的取得方式見小百科「稱號」。</div>';
+    L.forEach(function (t) { h += '<div style="margin:6px 0;padding-top:6px;border-top:1px solid #334155"><b style="color:#fde68a">' + esc(t.n) + '</b>' + (t.hidden ? '<div style="color:#94a3b8">隱藏稱號</div>' : '<div><span style="color:#93c5fd">取得：</span>' + esc(t.how) + '</div><div><span style="color:#86efac">效果：</span>' + esc(t.fx) + '</div>') + '</div>'; });
+    h += '<div style="text-align:right;margin-top:8px"><span role="button" tabindex="0" id="afk-title-pop-x" style="display:inline-block;padding:4px 14px;border:1px solid #64748b;border-radius:6px;cursor:pointer">關閉</span></div>';
+    box.innerHTML = h; document.body.appendChild(box);
+    var x = document.getElementById('afk-title-pop-x'); if (x) x.onclick = function () { box.remove(); };
+  };
+  document.addEventListener('click', function (e) { try { var t = e.target && e.target.closest && e.target.closest('#afk-rebirth-tag'); if (t) { e.stopPropagation(); pop(); } } catch (x) {} }, true);
+  W.__afkTitleBook = { BOOK: BOOK, owned: owned, tip: tip, wiki: wiki };
+})();
+
+}catch(e){try{console.error("[pack] afk-titles.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
 ;try{/*@ afk-trackmaps.js */
 /* ============================================================================
  * afk-trackmaps.js — 魔物追蹤選單補上選不到的地圖
@@ -4891,109 +4978,3 @@
 })();
 
 }catch(e){try{console.error("[pack] afk-whbatch.js",e);}catch(_){}setTimeout(function(){throw e;},0);}
-;try{/*@ afk-whall.js */
-/* ============================================================================
- * afk-whall.js — 倉庫：一鍵存入（目前分類）／一鍵取出（目前分類）（玩家 2026-10-21 指定）
- *
- * 原本的「一鍵存入」只會存「倉庫裡已經有完全相同（名字＋強化值＋詞綴）」的物品，倉庫是空的或物品詞綴不同時
- * 按了什麼都不會發生——看起來就像壞掉。這裡改成：
- *   ‧一鍵存入：把「目前分類／搜尋」下背包看得到的物品全部存入（鎖定、不可存入的除外）
- *   ‧一鍵取出：把「目前分類／搜尋」下倉庫看得到的物品全部取出
- *   ‧原本的規則保留為「存入相同物品」按鈕
- * 全部走核心的交易保護（whTxnSnapshot → 搬移 → whTxnCommit 一次），合併規則與核心 whDeposit/whWithdraw 相同。
- * ========================================================================== */
-(function () {
-  'use strict';
-  var T = window.AFK_TOGGLES;
-  if (T && !T.enabled('warehouse')) return;
-  var need = ['loadWarehouse', 'whTxnSnapshot', 'whTxnCommit', 'renderWarehouseNPC', 'whMatchFilter', 'whMatchSearch', '_whSearchActive', 'whOneClickDeposit'];
-  for (var i = 0; i < need.length; i++) if (typeof window[need[i]] !== 'function') { console.warn('[AFK-whall] 缺少 ' + need[i] + '，略過'); return; }
-
-  var inTown = function () { return typeof mapState !== 'undefined' && mapState.current && String(mapState.current).indexOf('town_') === 0; };
-  var shown = function (it) { return _whSearchActive() ? whMatchSearch(it) : whMatchFilter(it.id); };
-  var clearJunk = function (it) { if (typeof _whClearJunkState === 'function') return _whClearJunkState(it); delete it.junk; delete it.junkSince; return it; };
-  var absorb = function (stack, src, n) { stack.cnt = (stack.cnt || 1) + n; if (src && src.lock) { stack.lock = true; stack.junk = false; } };
-  var index = function (arr) { var m = new Map(); arr.forEach(function (x) { if (x && !x.gw) { var k = itemSig(x); if (!m.has(k)) m.set(k, x); } }); return m; };
-  var redraw = function () {
-    try { renderTabs(true); updateUI(); } catch (e) {}
-    try { renderWarehouseNPC(document.getElementById('interaction-content')); } catch (e) {}
-  };
-
-  // pred（可省略）：自訂要存哪些（afk-whfilter 的條件存入用）；省略＝目前分類／搜尋看得到的
-  window.whDepositShown = function (pred) {
-    if (!inTown()) { logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
-    var w = loadWarehouse(), snap = whTxnSnapshot(), cap = (typeof WH_MAX !== 'undefined') ? WH_MAX : 20000;
-    var noStore = (typeof WH_NO_STORE !== 'undefined') ? WH_NO_STORE : [];
-    var list = player.inv.filter(function (it) { return it && !it.lock && noStore.indexOf(it.id) < 0 && (typeof pred === 'function' ? pred(it) : shown(it)); });
-    if (!list.length) { logSys(typeof pred === 'function' ? '背包沒有符合條件、可存入的物品。' : '目前分類的背包沒有可存入的物品。'); return; }
-    var idx = index(w.items), moved = 0, full = false, gone = new Set();
-    list.forEach(function (it) {
-      if (full) return;
-      var stack = it.gw ? null : idx.get(itemSig(it));
-      if (!stack && w.items.length >= cap) { full = true; return; }
-      gone.add(it.uid);
-      var n = it.cnt || 1;
-      if (stack) absorb(stack, it, n);
-      else { clearJunk(it); w.items.push(it); if (!it.gw) idx.set(itemSig(it), it); }
-      moved++;
-    });
-    player.inv = player.inv.filter(function (it) { return !gone.has(it.uid); });
-    if (!whTxnCommit(w, snap)) { redraw(); return; }
-    redraw();
-    logSys('<span class="text-cyan-300 font-bold">' + (typeof pred === 'function' ? '條件存入' : '一鍵存入') + '：已存入 ' + moved + ' 項物品' + (full ? '（倉庫已滿，部分未存入）' : '') + '。</span>');
-  };
-
-  window.whWithdrawShown = function () {
-    if (!inTown()) { logSys('<span class="text-red-400">離開安全區後無法使用倉庫。</span>'); return; }
-    var w = loadWarehouse(), snap = whTxnSnapshot();
-    var list = w.items.filter(function (it) { return it && shown(it); });
-    if (!list.length) { logSys('目前分類的倉庫沒有物品。'); return; }
-    var idx = index(player.inv), uids = new Set(player.inv.map(function (x) { return x.uid; })), gone = new Set(), ids = [];
-    list.forEach(function (it) {
-      gone.add(it);
-      if (!it.uid || uids.has(it.uid)) it.uid = uid();
-      uids.add(it.uid);
-      clearJunk(it);
-      var stack = it.gw ? null : idx.get(itemSig(it));
-      if (stack) absorb(stack, it, it.cnt || 1);
-      else { player.inv.push(it); if (!it.gw) idx.set(itemSig(it), it); }
-      ids.push(it.id);
-    });
-    w.items = w.items.filter(function (it) { return !gone.has(it); });
-    if (!whTxnCommit(w, snap)) { redraw(); return; }
-    var seen = {};
-    ids.forEach(function (id) {
-      if (seen[id]) return; seen[id] = 1;
-      try { if (typeof registerEquipObtained === 'function') registerEquipObtained(id); if (typeof registerMiscObtained === 'function') registerMiscObtained(id); if (typeof registerRelicObtained === 'function') registerRelicObtained(id); } catch (e) {}
-    });
-    redraw();
-    logSys('<span class="text-amber-300 font-bold">一鍵取出：已取出 ' + list.length + ' 項物品。</span>');
-  };
-
-  // 畫面：原本的「一鍵存入」改名「存入相同物品」，旁邊加兩顆新按鈕
-  var oRender = window.renderWarehouseNPC;
-  window.renderWarehouseNPC = function () {
-    var r = oRender.apply(this, arguments);
-    try {
-      var root = document.getElementById('warehouse-window-content') || document.getElementById('interaction-content');
-      var old = root && Array.prototype.find.call(root.querySelectorAll('button'), function (b) { return (b.getAttribute('onclick') || '').indexOf('whOneClickDeposit') === 0; });
-      if (old && !root.querySelector('#afk-wh-in')) {
-        old.textContent = '存入相同物品';
-        var mk = function (id, txt, fn, bg, col, bd, tip) {
-          var b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = txt; b.title = tip;
-          b.className = 'btn px-4 text-sm font-bold h-8 inline-flex items-center justify-center';
-          b.style.cssText = 'background:' + bg + ';color:' + col + ';border-color:' + bd;
-          b.addEventListener('click', fn); return b;
-        };
-        var bIn = mk('afk-wh-in', '一鍵存入', function () { window.whDepositShown(); }, 'linear-gradient(135deg,#0c4a5e,#0e7490)', '#a5f3fc', '#0891b2', '把目前分類（或搜尋結果）下背包裡的物品全部存入；鎖定物品不會存入');
-        var bOut = mk('afk-wh-out', '一鍵取出', function () { window.whWithdrawShown(); }, 'linear-gradient(135deg,#6b2a10,#b3490e)', '#fed7aa', '#ea580c', '把目前分類（或搜尋結果）下倉庫裡的物品全部取出');
-        old.parentNode.insertBefore(bIn, old); old.parentNode.insertBefore(bOut, old);
-        old.classList.remove('ms-auto'); bIn.classList.add('ms-auto');
-      }
-    } catch (e) {}
-    return r;
-  };
-  console.log('[AFK-whall] 已啟用：倉庫一鍵存入／一鍵取出（目前分類）');
-})();
-
-}catch(e){try{console.error("[pack] afk-whall.js",e);}catch(_){}setTimeout(function(){throw e;},0);}

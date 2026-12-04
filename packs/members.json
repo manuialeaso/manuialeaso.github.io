@@ -326,6 +326,7 @@
   "afk-talent4.js",
   "afk-tamper.js",
   "afk-timeroom.js",
+  "afk-titles.js",
   "afk-toast.js",
   "afk-toggles.js",
   "afk-touchtip.js",
@@ -531,7 +532,7 @@
    "afk-bmprice.js",
    "afk-bossavoid.js"
   ],
-  "packs/p-8b1841fae108.js": [
+  "packs/p-b881a8143333.js": [
    "afk-itemsearch.js",
    "afk-invlist.js",
    "afk-eqlist.js",
@@ -540,6 +541,7 @@
    "afk-npclabel.js",
    "afk-mobname.js",
    "afk-trackinfo.js",
+   "afk-titles.js",
    "afk-trackmaps.js",
    "afk-relicguard.js",
    "afk-wpnfix.js",
@@ -561,10 +563,10 @@
    "afk-buyercompat.js",
    "afk-traditional.js",
    "afk-warehouse.js",
-   "afk-whbatch.js",
-   "afk-whall.js"
+   "afk-whbatch.js"
   ],
-  "packs/p-066a8e070f5a.js": [
+  "packs/p-f238707cb071.js": [
+   "afk-whall.js",
    "afk-whfilter.js",
    "afk-dograce.js"
   ],
@@ -751,7 +753,7 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-850b6f7b4d17.js": [
+  "packs/p-a6c8d3ba76fe.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
    "afk-pet3.js",
@@ -853,7 +855,7 @@
    "merged/class-core.js",
    "merged/class-runtime.js"
   ],
-  "packs/p-c1ecc00ffcab.js": [
+  "packs/p-01b91a24e684.js": [
    "afk-shieldblock.js",
    "merged/sherine-catalog.js",
    "merged/sherine-core.js",
@@ -930,7 +932,7 @@
    "world/creature-frames.js",
    "world/giran-atlas-data.js"
   ],
-  "packs/p-9e6138539ba8.js": [
+  "packs/p-b06a1ea2e930.js": [
    "afk-cjcharm.js",
    "afk-proofcomp.js",
    "afk-tamper.js"

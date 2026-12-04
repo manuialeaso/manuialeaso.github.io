@@ -1132,6 +1132,7 @@
     { k: 'cardforms', n: '變身卡' },
     { k: 'goddess', n: '女神戰' },
     { k: 'reborn', n: '輪迴轉生' },
+    { k: 'titles', n: '稱號' },
     { k: 'rebirtharts', n: '轉生技藝' },
     { k: 'growthguide', n: '天賦巔峰' },
     { k: 'skillupgrade', n: '技能強化' },
@@ -1386,6 +1387,7 @@
     if (key === 'magic') return renderMagic();
     if (key === 'quest') return renderQuest(cls);
     if (key === 'pets') return renderPets();
+    if (key === 'titles') return (window.__afkTitleBook ? window.__afkTitleBook.wiki() : '<div class="m-wiki-card">稱號資料載入中，請稍後重開。</div>');
     if (key === 'ally') return renderAlly();
     if (key === 'mercskill') return renderMercSkill();
     if (key === 'set') return renderSet();
@@ -1491,6 +1493,7 @@
     { key: 'stats', cls: false, label: '能力值' },
     { key: 'load', cls: false, label: '負重' },
     { key: 'pets', cls: false, label: '帶寵物' },
+    { key: 'titles', cls: false, label: '稱號' },
     { key: 'poly', cls: false, label: '變形' },
     { key: 'tower', cls: false, label: '傲慢之塔' },
     { key: 'oblivion', cls: false, label: '遺忘之島' },

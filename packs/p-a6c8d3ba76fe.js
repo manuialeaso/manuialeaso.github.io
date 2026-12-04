@@ -1912,6 +1912,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
   if (typeof W.petCaptureOnKill === 'function') {
     var oCap = W.petCaptureOnKill;
     W.petCaptureOnKill = function (mob) {
+      try { if (typeof W.__afkCjMap === 'function' && W.__afkCjMap()) return; } catch (e) {}   // 12-04 Ping：蘑菇秘境只掉 CJ的幸運符
       try {
         if (on2() && !catching()) {
           var k = eggKindFor(mob);

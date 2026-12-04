@@ -192,8 +192,11 @@
 ;try{/*@ merged/sherine-forge.js */
 (function(W){'use strict';
  const C=W.LineageSherineCore,K=W.__afkNpcKit,crystal='afk_dim_crystal',esc=K.esc;
- const dimKeys=['rift','eclipse','tide','seam','fallen','endless','mirror','ember','ink','pendulum'];
+ // 12-04 修正：縫天誓約要的是「縫天」、裁決證言要的是「裂隙行者」（原本兩個對調，持有縫天套裝的人偵測不到）
+ const dimKeys=['seam','eclipse','tide','rift','fallen','endless','mirror','ember','ink','pendulum'];
+ const SETN={seam:'縫天',eclipse:'星蝕',tide:'潮汐記憶',rift:'裂隙行者',fallen:'墜光',endless:'無盡',mirror:'倒影',ember:'燃燼',ink:'深淵墨',pendulum:'鐘擺'};
  const dimKey=name=>dimKeys[C.D.dimensions.indexOf(name)];
+ const setOf=name=>'次元遺物套裝「'+(SETN[dimKey(name)]||name)+'」';
  let selectedOld=C.D.legacy[0].name,selectedNew=C.D.fresh[0].name;
  const entries=()=>Object.values(player.eq||{}).concat(player.inv||[]).filter(Boolean);
  function state(){if(!C.valid(player))throw Error('席琳界約資料異常，請使用存檔與修復保留備份');return player.sherineMixed||{schema:1,unlocked:{},active:''};}
@@ -206,7 +209,7 @@
  function forge(id,name){return tx('席琳新系淬鍊',()=>{const e=item(id);if(!C.fresh.has(name)||!C.old.has(C.group(e)))throw Error('新系淬鍊需使用舊系遺骸');pay(C.COST.forge);const x=one(e);x.seteff=name+'夢';return x.uid;});}
  function refine(id){return tx('席琳裂縫淬鍊',()=>{const e=item(id);if(!String(e.seteff).endsWith('夢')||e.riftRef)throw Error('需使用尚未裂縫淬鍊的夢域遺骸');pay(C.COST.refine);const x=one(e);x.riftRef=1;return x.uid;});}
  function media(m){const found=new Set();for(const e of entries())if(e.uid&&!found.has(e.uid)&&DB.items[e.id]?.dimRelic&&Number(e.dimEn)>=3&&e.dimSet===dimKey(m.dimension))found.add(e.uid);return found.size;}
- function unlock(id){return tx('席琳界約解鎖',()=>{const m=C.mixes.get(id),s=state();if(!m||s.unlocked[id])throw Error('配方不存在或已解鎖');if(media(m)<3)throw Error('需要持有三件不同的「'+m.dimension+'」次元套裝，各 +3 以上；不消耗成品');pay(C.COST.unlock);player.sherineMixed={schema:1,unlocked:{...s.unlocked,[id]:true},active:id};return id;});}
+ function unlock(id){return tx('席琳界約解鎖',()=>{const m=C.mixes.get(id),s=state();if(!m||s.unlocked[id])throw Error('配方不存在或已解鎖');if(media(m)<3)throw Error('需要持有三件不同的'+setOf(m.dimension)+'，各 +3 以上；不消耗成品');pay(C.COST.unlock);player.sherineMixed={schema:1,unlocked:{...s.unlocked,[id]:true},active:id};return id;});}
  function select(id){return tx('席琳界約切換',()=>{const s=state();if(!C.mixes.has(id)||!s.unlocked[id])throw Error('尚未解鎖此界約');player.sherineMixed={...s,active:id};return id;});}
  function description(){return '<p>同時穿一套舊系 5 件和一套新系 5 件，就能結成「界約」，多一個混搭效果。之魂與符文「魂」可以各少穿 1 件（新、舊兩邊分開算），所以最少是舊系 3 件＋新系 3 件。算進界約的每一件都要先做過裂縫淬鍊；兩套都是新系或都是舊系不算。</p><p>界約一次只能啟用一個，觸發後共用 20 秒冷卻。要解鎖一個界約：身上有對應次元套裝的三件、各 +3 以上（不會消耗），再付 200 次元結晶。解鎖後在村莊可以免費切換。</p>';}
  function style(){if(document.getElementById('sherine-forge-style'))return;const el=document.createElement('style');el.id='sherine-forge-style';el.textContent='#sherine-forge{padding:10px 0;min-width:0;line-height:1.7}#sherine-forge .sf-ul{margin:0;padding-left:4px;list-style:none}#sherine-forge .sf-ul li{margin:3px 0}#sherine-forge .sf-rule{margin:8px 0}#sherine-forge select{min-height:30px}#sherine-forge p{margin:6px 0}#sherine-forge select{font:inherit;max-width:100%;min-height:32px;padding:4px 10px;border:1px solid #85724e;border-radius:4px;background:#0f172a;color:#e8d8b6}#sherine-forge summary{cursor:pointer;padding:6px 0;color:#e0ce9e}@media(max-width:800px){#sherine-forge button{min-height:36px}}';document.head.appendChild(el);}
@@ -218,7 +221,7 @@
  h+='<div class="ax-h">新系「'+esc(f.name)+'」的套裝效果</div><div class="ax-row"><div class="ax-main"><ul class="ax-note sf-ul"><li><b>2 件</b>　'+esc(f.tier2)+'</li><li><b>3 件</b>　'+esc(f.tier3)+'</li><li><b>5 件</b>　'+esc(f.tier5)+'</li></ul></div></div>';
  const act=s.active===m.id,un=!!s.unlocked[m.id];
  h+='<div class="ax-h">② 界約「'+esc(m.name)+'」</div>'+K.rowHtml({key:m.id,name:esc(m.name)+(act?'　<span style="color:#86efac;font-size:13px">生效中</span>':un?'　<span style="color:#93c5fd;font-size:13px">已解鎖</span>':''),color:'#f0abfc',desc:esc(m.effect).replaceAll('1.2P','每秒基準傷害的1.2倍').replaceAll('0.6H','施放者最大生命的60%'),
-  req:'<span class="ax-req"><span class="'+(md>=3?'ok':'no')+'">'+md+'</span>/3 件 '+esc(m.dimension)+' +3（媒介，不消耗）</span>　<span class="ax-req"><span class="'+(ro>=need?'ok':'no')+'">'+ro+'</span>/'+need+' 舊系</span>　<span class="ax-req"><span class="'+(rn>=need?'ok':'no')+'">'+rn+'</span>/'+need+' 新系（裂縫淬鍊過的遺骸）</span>'+(un?'':'　'+K.reqTxt(count(),200,'次元結晶')),
+  req:'<span class="ax-req"><span class="'+(md>=3?'ok':'no')+'">'+md+'</span>/3 件 '+esc(setOf(m.dimension))+' +3（媒介，不消耗）</span>　<span class="ax-req"><span class="'+(ro>=need?'ok':'no')+'">'+ro+'</span>/'+need+' 舊系</span>　<span class="ax-req"><span class="'+(rn>=need?'ok':'no')+'">'+rn+'</span>/'+need+' 新系（裂縫淬鍊過的遺骸）</span>'+(un?'':'　'+K.reqTxt(count(),200,'次元結晶')),
   btns:[[(un?'select':'unlock')+'|'+m.id,act?'已選定':un?'啟用界約':'解鎖界約',!act]]},'data-sherine');
  h+='<details class="sf-rule"><summary>材料與混搭規則</summary><div class="ax-note">'+description()+'</div></details>';
  h+='<div class="ax-h">③ 遺骸淬鍊</div><div class="ax-note" style="margin-bottom:6px">舊系遺骸轉成新系「'+esc(selectedNew)+'」：次元結晶 50（原套裝效果會被替換）；夢域淬鍊過的遺骸再做裂縫淬鍊：次元結晶 100。</div>';

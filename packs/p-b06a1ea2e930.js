@@ -49,9 +49,11 @@
     var f = function (id) { if (inKill > 0 && id !== ID && onMap()) return null; return o.apply(this, arguments); };
     f.__afkCj = true; W.gainItem = f; try { (0, eval)('gainItem = window.gainItem'); } catch (e) {}
     var oL = W.logSys;
-    if (typeof oL === 'function' && !oL.__afkCj) { var g = function (h) { if (inKill > 0 && onMap() && /留下了/.test(String(h)) && String(h).indexOf(DB.items[ID].n) < 0) return; return oL.apply(this, arguments); }; g.__afkCj = true; W.logSys = g; try { (0, eval)('logSys = window.logSys'); } catch (e) {} }
+    if (typeof oL === 'function' && !oL.__afkCj) { var g = function (h) { if (inKill > 0 && onMap() && /留下了|掉了/.test(String(h)) && String(h).indexOf(DB.items[ID].n) < 0) return; return oL.apply(this, arguments); }; g.__afkCj = true; W.logSys = g; try { (0, eval)('logSys = window.logSys'); } catch (e) {} }
   };
   W.addEventListener('load', function () { setTimeout(function () { wrapKill(); wrapGain(); }, 80); });
+  // 12-04 Ping：秘境裡也不掉寵物蛋、不誘捕寵物（afk-pet3c 問這個）
+  W.__afkCjMap = onMap;
   // 玩家 NPC 的「全部遺物等機率抽」不放這件
   if (typeof W.allRelicIds === 'function') {
     var oAll = W.allRelicIds;
