@@ -224,7 +224,7 @@
     try { var kk = pet && NEWK[pet.form], df = pet && PET_BOOK[pet.form]; if (kk && df && on2()) h += '<br><span class="text-xs" style="color:' + (tierOn(kk) ? '#fde68a' : '#94a3b8') + '">' + TIER_N[df.cha] + '階寵物：主人魅力 ' + kk[0] + ' 以上時' + (kk[1] === 1 ? '沒有額外加強' : '傷害 +' + Math.round((kk[1] - 1) * 100) + '%、HP +' + Math.round((kk[2] - 1) * 100) + '%') + (tierOn(kk) ? '（生效中）' : '（主人魅力 ' + ownerCha() + '，還沒到）') + '</span>'; } catch (e0) {}
     try {
       if (!otherOut && pet && pet.form === '黃金龍' && pet.v3 && pet.v3.br) Object.keys(GOLD).forEach(function (e) {
-        h += ' <button type="button" onclick="window.__afkPet3c.act(\'goldEle\',\'' + pet.uid + '\',\'' + e + '\')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:#fbbf24;color:#fde68a" title="黃金龍化為' + GOLD[e] + '（屬性型，只能選一次）">化為' + GOLD[e] + '</button>';
+        h += ' <span role="button" tabindex="0" onclick="window.__afkPet3c.act(\'goldEle\',\'' + pet.uid + '\',\'' + e + '\')" class="afkp3-btn" style="border-color:#fbbf24;color:#fde68a" title="黃金龍化為' + GOLD[e] + '（屬性型，只能選一次）">化為' + GOLD[e] + '</span>';
       });
     } catch (e) {}
     return h;
@@ -235,6 +235,8 @@
   var BR_ART = { spec: '特殊', phys: '物理', mag: '魔法', sup: '補助', tank: '坦型' };
   // 這五隻跟既有怪物同名，怪物的圖在同名資料夾；寵物的新圖放在「寵物・<名字>」
   var BASE_ART = { '伊弗利特': '寵物・伊弗利特', '哈維': '寵物・哈維', '格利芬': '寵物・格利芬', '獨角獸': '寵物・獨角獸', '黑豹': '寵物・黑豹' };
+  // 召喚物、傭兵的召喚物也走同一個畫圖入口，同名的（黑豹…）不能換成寵物圖：只認自己出戰的寵物
+  var isPet = function (o) { try { return !!(o && !o.skId && typeof petsOutList === 'function' && petsOutList().indexOf(o) >= 0); } catch (e) { return false; } };
   var artForm = function (pet) {
     if (!on2() || !pet || !STAGE_ART[pet.form]) return null;
     var v = pet.v3; if (!v) return null;
@@ -245,7 +247,7 @@
   if (typeof W._petSpriteEl === 'function') {
     var oSpr = W._petSpriteEl;
     W._petSpriteEl = function (layer, pet) {
-      try { var f = artForm(pet) || (pet && on2() && BASE_ART[pet.form]) || null; if (f) pet.formGfx = f; else if (pet && pet.formGfx && /＠|^寵物・/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
+      try { var f = artForm(pet) || (pet && on2() && BASE_ART[pet.form] && isPet(pet) && BASE_ART[pet.form]) || null; if (f) pet.formGfx = f; else if (pet && pet.formGfx && /＠|^寵物・/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
       return oSpr.apply(this, arguments);
     };
     try { (0, eval)('_petSpriteEl = window._petSpriteEl'); } catch (e) {}

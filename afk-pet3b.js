@@ -270,17 +270,27 @@
     if (num(pet._p3Thorn) > tk()) k = Math.max(k, 0.4);
     return k;
   };
-  H.taken = function (pet, mob, hp0) {
-    if (!VV(pet) || pet._downed || !(pet.hp > 0)) return;
-    var lost = hp0 - num(pet.hp); if (!(lost > 0)) return;
+  // 12-04 19:58：減傷與護盾改成在扣血之前算（原本是扣完再補回去，那一下如果剛好打死寵物就補不回來）
+  var takenCut = function (pet, mob, dmg) {
+    if (!VV(pet) || !(dmg > 0)) return dmg;
     var k = 1, t = tk();
     if (hasA(pet, 'a4')) k *= 0.88;
     if (hasA(pet, 'a17') && mob && mob._afkP3Taunt && mob._afkP3Taunt.uid === pet.uid) k *= 0.8;
     if (num(pet._p3Guard) > t) k *= 0.7;
-    var back = Math.floor(lost * (1 - k));
-    if (num(pet._p3Shield) > 0 && t <= num(pet._p3ShieldUntil)) { var ab = Math.min(pet._p3Shield, lost - back); pet._p3Shield -= ab; back += ab; }
-    if (back > 0) pet.hp = Math.min(W.petMhpEff(pet), num(pet.hp) + back);
+    if (mob && num(mob._p3Fear) > t) k *= 0.9;   // 恐懼嚎叫：寵物挨打這條路原本沒算到
+    var v = Math.max(1, Math.floor(dmg * k));
+    if (num(pet._p3Shield) > 0 && t <= num(pet._p3ShieldUntil)) { var ab = Math.min(pet._p3Shield, v); pet._p3Shield -= ab; v -= ab; }
+    return v;
   };
+  (function () {
+    var rc = W.AFK_RELIC_COMPANIONS; if (!rc || typeof rc.incoming !== 'function') return;
+    var oIn = rc.incoming;
+    rc.incoming = function (e, amount) {
+      var v = oIn.apply(this, arguments);
+      try { if (on2() && e && e.form && e.v3 && outs().indexOf(e) >= 0) v = takenCut(e, arguments[2], v); } catch (x) {}
+      return v;
+    };
+  })();
   // 全隊減傷（護主結界）、主人減傷（代傷）、敵人攻擊力下降（恐懼嚎叫）
   if (typeof W.teamDmgReduceMult === 'function') {
     var oTeam = W.teamDmgReduceMult;
@@ -330,6 +340,8 @@
     if (kind === 'mag') { var mr = (m.st && m.st.mrhalf > 0) ? Math.floor(num(m.mr) / 2) : num(m.mr); dmg = atkOf(d) * (d.magicMult || 1) * pct * ((typeof W.mrMult === 'function') ? W.mrMult(mr) : 1); }
     else if (kind === 'ele') dmg = atkOf(d) * pct * eleK(e, m);
     else dmg = atkOf(d) * (d.attackMult || 1) * pct - Math.max(0, num(m.dr));
+    // 12-04 20:05：「技能傷害 +20%」與魔法加強分支的「技能傷害 +35%」原本只加到魔法類技能，物理、屬性類技能補上（魔法類已經算在 magicMult 裡）
+    if (kind !== 'mag') dmg *= (hasA(pet, 'a2') ? 1.2 : 1) * (brOf(pet) === 'mag' ? 1.35 : 1);
     dmg = Math.max(1, Math.floor(dmg));
     ctx.push(pet); A.spell.push(pet);
     try {
@@ -524,6 +536,25 @@
       }
     } finally { comboOn = false; }
   };
+  // 12-04 20:15：很多大絕是「強化自己」那一類，不會直接打出傷害，原本只掛在傷害入口就永遠不觸發。改成主人成功放出大絕那一刻也觸發（合擊自己有 20 秒冷卻，不會重複）
+  var hookUltCast = function () {
+    try {
+      var c = W.LineageClassCombat; if (!c || typeof c.cast !== 'function' || c.cast.__afkPet3) return;
+      var oc = c.cast;
+      var f = function (id, target, sel, p) {
+        var r = oc.apply(this, arguments);
+        try {
+          if (on2() && r && r.ok && (!p || p === P())) {
+            var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(id || ''));
+            if (sk && sk.type === '大絕') { var tg = (target && target.curHp > 0) ? target : mobsAlive()[0]; if (tg) combo(tg); }
+          }
+        } catch (e) {}
+        return r;
+      };
+      Object.keys(oc).forEach(function (k) { f[k] = oc[k]; }); f.__afkPet3 = 1;
+      c.cast = f;
+    } catch (e) {}
+  };
   var hookUlt = function () {
     try {
       var Rt = W.AFK_RELIC_RUNTIME, api = Rt && Rt.api; if (!api || typeof api.damage !== 'function' || api.damage.__afkPet3) return;
@@ -541,7 +572,7 @@
       api.damage = f;
     } catch (e) {}
   };
-  hookUlt(); try { W.addEventListener('load', function () { hookUlt(); setTimeout(hookUlt, 3000); }); } catch (e) {}
+  hookUlt(); try { W.addEventListener('load', function () { var late = function () { hookUlt(); hookUltCast(); try { hookCdr(); } catch (e) {} }; late(); setTimeout(late, 3000); }); } catch (e) {}
 
   /* ---------- 離線：補跑期間當成沒有帶寵物 ---------- */
   var catching = function () { try { return !!(W.__afk && W.__afk.busy && W.__afk.busy()); } catch (e) { return false; } };
@@ -551,7 +582,23 @@
     try { (0, eval)('petsOutList = window.petsOutList'); } catch (e) {}
   }
 
+  // 自動施放的大絕不走對外的施放入口，改看大絕的共用冷卻：剩餘時間突然變長＝主人剛放了一招大絕
+  var ultWatch = { last: 0, init: false, pend: 0 };
+  var ultPoll = function () {
+    if (ultWatch.pend) { if (tk() > ultWatch.pend) ultWatch.pend = 0; else { var t1 = mobsAlive()[0]; if (t1) { ultWatch.pend = 0; combo(t1); } } }   // 放大絕那一刻場上剛好沒怪：3 秒內有怪出來就補上
+    if (tk() % 5) return;
+    var list = outs(), has = false, i;
+    for (i = 0; i < list.length; i++) if (list[i] && !list[i]._downed && hasS(list[i], 's30')) { has = true; break; }
+    if (!has) { ultWatch.init = false; return; }
+    var p = P(), c = W.LineageClassCombat, L = W.LineageClassCore, u = p && p.classPath && p.classPath.ultimates;
+    if (!u || !c || !L || typeof c.cooldown !== 'function') return;
+    var id = u[1] || u[2] || u[3], sk = id && L.skills.get(id); if (!sk) return;
+    var rem = num(c.cooldown(p, sk));
+    if (ultWatch.init && rem > ultWatch.last + 3) { var tg = mobsAlive()[0]; if (tg) combo(tg); else ultWatch.pend = tk() + 30; }
+    ultWatch.last = rem; ultWatch.init = true;
+  };
   var skillTick = function () {
+    try { ultPoll(); } catch (e0) {}
     var p = P(); if (!p || p.dead || catching()) return;
     try { if (W.__afkPetBite && W.__afkPetBite.CFG) W.__afkPetBite.CFG.dur = colHas('c35') ? 60 : 50; } catch (e) {}
     try { ignTick(); } catch (e) {}
@@ -801,11 +848,15 @@
       if (wd !== g.dr) { m.dr = num(m.dr) - (wd - g.dr); g.dr = wd; }
     }
   };
-  var oCdr = W.__afkCdrMult;
-  W.__afkCdrMult = function () {
-    var m = typeof oCdr === 'function' ? oCdr.apply(this, arguments) : 1;
-    try { if (on2() && arguments[0] === P() && colHas('c49')) m = Math.max(0.001, m * 0.98); } catch (e) {}
-    return m;
+  // 技能冷卻 −2%：冷卻倍率的入口會被後面載入的巔峰系統整個換掉，所以等遊戲開始跑之後再掛（大絕不算，跟巔峰的規則一致）
+  var hookCdr = function () {
+    var cur = W.__afkCdrMult; if (typeof cur !== 'function' || cur.__afkPet3) return;
+    var f = function (p, s) {
+      var m = cur.apply(this, arguments);
+      try { if (on2() && p === P() && !(s && s.type === '大絕') && colHas('c49')) m = Math.max(0.001, m * 0.98); } catch (e) {}
+      return m;
+    };
+    f.__afkPet3 = 1; W.__afkCdrMult = f;
   };
   var colRow = function (pet, otherOut) {
     var v = pet.v3 || {}, c = v.col || { st: 0, ab: [] }, st = Math.max(0, Math.min(3, Math.floor(num(c.st)))), u = "'" + pet.uid + "'", souls = A.haveN(ITEM.soul);
@@ -925,7 +976,7 @@
     if (w) say('<span class="text-red-400">' + w + '。</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
-  var btn = function (label, call, color, title) { return ' <button type="button" onclick="window.__afkPet3b.act(' + call + ')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</button>'; };
+  var btn = function (label, call, color, title) { return ' <span role="button" tabindex="0" onclick="window.__afkPet3b.act(' + call + ')" class="afkp3-btn" style="border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</span>'; };
   H.rowExtra = function (pet, otherOut) {
     sync(pet);
     var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;

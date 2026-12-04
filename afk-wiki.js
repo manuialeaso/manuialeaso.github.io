@@ -1556,8 +1556,15 @@
     var entryOf = (typeof mapEntryOf === 'function') ? mapEntryOf : function () { return null; };   // 由地圖 v 取 MAP_CATEGORIES 原定義(進入條件)
     MAP_REGIONS.forEach(function (reg) {
       if (!reg.maps || !reg.maps.length) return;
+      // 12-04 Ping：地界鎖著的不列——固定站位整區不列；自由走動只列走到過、或已開成一般地圖的樓層（跟地圖選單同一套規則）
+      var maps = reg.maps;
+      if (reg.key === 'giran_floors') {
+        if (document.documentElement.dataset.playMode === 'dimension') return;
+        maps = maps.filter(function (m) { try { return !!((typeof player !== 'undefined' && player && player.giranVisits && player.giranVisits[m.v]) || (window.GiranAtlas && GiranAtlas.open && GiranAtlas.open(m.v))); } catch (e) { return false; } });
+        if (!maps.length) return;
+      }
       h += '<div class="m-wiki-sub">🗺️ ' + esc(reg.label) + '</div>';
-      reg.maps.forEach(function (m) {
+      maps.forEach(function (m) {
         var lv = mapLvRange(m.v), e = entryOf(m.v), unlock = mapUnlock(Object.assign({ v: m.v }, e || {})), bits = [];
         bits.push('<span class="c-mappath">📍 領域「' + esc(reg.label) + '」</span>');
         bits.push(lv ? ('<b style="color:#86efac;margin:0;">' + lv + '</b>') : '安全區（無怪物）');

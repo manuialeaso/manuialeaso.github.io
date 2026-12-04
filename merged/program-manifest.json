@@ -128,8 +128,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=28928c385690",
-      "sha256": "28928c385690a846b607f82c156b015a9390d2fcf07ddff0d7f0ec74ef280f7e",
+      "url": "afk-wiki.js?v=9dd3e0bdee0e",
+      "sha256": "9dd3e0bdee0ee525acabc50045c43c3147b6230333c2731f791279537c3b8807",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "ba7a2903430c9c76dd042eafe5fc7cad73cdbc9948d2c1bb1b7e580bf070ac90",
+      "sha256": "556fd6ceee7bb3a28920736ea9dbc6dc539131cfff57ccda1ff78ce6fa5e7290",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "1421e76446fbdbaf219a50fb3309a0a008f9d88d7d4c624c5408bb5e381a5862",
+      "sha256": "673d4c758270a0531e4b8a3482a1bc709a15281a9f6e240a5d932b9470c08ae3",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -698,11 +698,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-45e6fae6f797.js?v=45e6fae6f797",
-      "sha256": "45e6fae6f7976cc3ff83b2031ad3ed92e73a70fe31d315677cebea07aabf7d84",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-52f33ebb4ddd.js?v=52f33ebb4ddd",
       "sha256": "52f33ebb4ddd13052546a6295a090edf15c487a6e7765272e518528c83d3a56b",
       "type": "text/javascript; charset=utf-8"
@@ -760,6 +755,11 @@
     {
       "url": "packs/p-a466d10d6f4d.js?v=a466d10d6f4d",
       "sha256": "a466d10d6f4dd52a236f065f1fa0490c1208ccbf92c2b0518f27329e12dcc8ba",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-a4fe870668ca.js?v=a4fe870668ca",
+      "sha256": "a4fe870668ca154a18d84cbc4382b3563f27568903ba539a15f2c942688e5101",
       "type": "text/javascript; charset=utf-8"
     },
     {
