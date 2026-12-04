@@ -172,10 +172,16 @@
   // 能力「魅力需求 −X」（X＝10／15／20，抽到時決定）：出戰寵物的 X 合計到 60，可以多帶一隻（跟巔峰、遺物給的出戰格分開算；Ping 12-04 18:40）
   var chaCut = function (pet) { var a = hasA(pet, 'a23'); if (!a) return 0; var x = Number(String(a).split(':')[1]); return x > 0 ? x : 15; };
   var chaCutSum = function () { var s = 0; try { outs().forEach(function (p) { if (p && !p._downed) s += chaCut(p); else if (p) s += chaCut(p); }); } catch (e) {} return s; };
+  var slotBusy = false;
   var hookSlots = function () {
     var RC = W.AFK_RELIC_COMPANIONS; if (!RC || typeof RC.petSlots !== 'function' || RC.petSlots.__afkPet3) return;
     var o = RC.petSlots;
-    RC.petSlots = function () { var v = o.apply(this, arguments); try { if (on2() && chaCutSum() >= 60) v = num(v) + 1; } catch (e) {} return v; };
+    RC.petSlots = function () {
+      if (slotBusy) return o.apply(this, arguments);   // 被包了兩層也只加一次
+      slotBusy = true; var v; try { v = o.apply(this, arguments); } finally { slotBusy = false; }
+      try { if (on2() && chaCutSum() >= 60) v = num(v) + 1; } catch (e) {}
+      return v;
+    };
     RC.petSlots.__afkPet3 = 1;
   };
   hookSlots(); try { W.addEventListener('load', hookSlots); } catch (e) {}
