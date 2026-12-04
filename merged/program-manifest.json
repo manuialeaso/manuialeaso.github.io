@@ -133,8 +133,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-worldboss.js?v=8aa4846625c3",
-      "sha256": "8aa4846625c3fcb36466dd5af025cfe47954871bbb2ff570300c8df6f86c47dc",
+      "url": "afk-worldboss.js?v=67fce6c92cde",
+      "sha256": "67fce6c92cde0b31d9588b338821097b6d8e468743c2adc6c4d43974e54651cc",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "33531d4edf71f04205c574d9990228a6b3bd7a4b34b9cb70a54835c7bebf0161",
+      "sha256": "6f699119e38bf22f06ddfe15ea524ff35ba8851d38248f7ce1376170271dad9c",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "98793b042fa97330b9931f0048684f834c57674637643b90955aa55623d6d5a6",
+      "sha256": "3704431cb26d906cd4aee80329e3273f61f1acaf8dc9354a35ae495ec350c075",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -643,11 +643,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-165629dddd5a.js?v=165629dddd5a",
-      "sha256": "165629dddd5ab6f06083ae503cad6a4a30e0dc3ba090ae0b314dcc521f85738c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-16b0eb817d80.js?v=16b0eb817d80",
       "sha256": "16b0eb817d802dc9b6d091bb400a9a009c7ea093550c308fe6a1a97346373261",
       "type": "text/javascript; charset=utf-8"
@@ -775,6 +770,11 @@
     {
       "url": "packs/p-a1d5c53c44bc.js?v=a1d5c53c44bc",
       "sha256": "a1d5c53c44bccd5cb3f87201269159aad39c0cf23fb558e5d668a25cf973f211",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-a2b325b710cf.js?v=a2b325b710cf",
+      "sha256": "a2b325b710cf60815fd2e07b5c7a330d184125c5c37dd7aa596c0f89305c1664",
       "type": "text/javascript; charset=utf-8"
     },
     {
