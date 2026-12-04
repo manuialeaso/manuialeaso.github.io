@@ -811,6 +811,7 @@
       delete hallData().duel;
       if (D.gid && W.__afkGam) W.__afkGam.done(D.gid);
       if (back > 0 && !credit(D.cur, back)) console.warn('[AFK-gamehall] 對賭入帳失敗');
+      try { if (D.cur === 'dia' && (back - D.stake) > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin('bacduel', back - D.stake); } catch (e) {}   /* 夢艷蝶：不管哪個遊戲，一局淨贏超過 1,000 萬龍之鑽石就給（Ping 12-04 20:21） */
       statAdd('bacduel', D.cur, 0, back, back / D.stake, true);
       if (win) { var hd = hallData(), dk = D.dream ? 'duelDream' : 'duel', add = {}; add[dk] = ((hd.legend && hd.legend[dk]) || 0) + 1; hd.legend = Object.assign({}, hd.legend, add); }
       ui.msg = '你 ' + fmt(D.me) + ' 分、' + duName(D) + ' ' + fmt(D.ai) + ' 分：' + (win ? '你贏了！拿回 ' + amtTxt(D.cur, back) + '。' : tie ? '平手，注金退回。' : duName(D) + '贏了。');
@@ -1099,6 +1100,7 @@
     if (part === 'half') { amt = Math.floor(m.win / unit / 2) * unit; if (amt <= 0 || amt >= m.win) amt = m.win; }
     if (!credit(cur, amt)) return 0;
     m.got = (m.got || 0) + amt;
+    try { if (cur === 'dia' && (m.got) > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin('mary', m.got); } catch (e) {}
     var all = amt >= m.win;
     statAdd('mary', cur, 0, amt, all && m.cost ? m.got / m.cost : 0, false);
     var d = hallData();
