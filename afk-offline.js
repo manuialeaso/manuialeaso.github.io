@@ -396,7 +396,7 @@
   // 📝 快轉狀態代碼 → 給玩家看的中文。紀錄裡只存代碼,顯示端(離線掛機紀錄／診斷檔)才轉字——
   //   舊紀錄沒有這欄、或代碼是新版才有的,一律回空字串不顯示,不會露出生代碼。
   var FAST_WHY_TEXT = {
-    scaled:         '快速結算：先實際打 10 分鐘，其餘時間照這 10 分鐘的收益推算；遺物等稀有掉落依這張地圖平常的掉落率另外擲骰',
+    scaled:         '快速結算：先實際打一小段時間，其餘時間照這段的收益推算；遺物等稀有掉落依這張地圖平常的掉落率另外擲骰',
     'scaled-cache': '快速結算：12 小時內在同一張地圖、同一身裝備量過收益，這次只實際打 1 分鐘確認，其餘時間照上次量到的收益推算',
     cache:          '快轉：沿用上次量到的統計，連取樣都免了',
     sampled:        '快轉：取樣通過後啟用',
@@ -691,7 +691,11 @@
   function poisson(l) { if (l <= 0) return 0; if (l > 30) return scaleRound(l); var L = Math.exp(-l), k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
   setInterval(drateSave, 60000);
   window.addEventListener('pagehide', drateSave);
-  var SCALE_REAL_TICKS = Math.round(10 * 60 * 1000 / TICK_MS);
+  // 12-04 Ping：手機實打取樣從 10 分鐘縮成 3 分鐘（滿隊補跑一次在電腦上就要約 100 秒，手機更久，畫面卡住容易被系統收掉）。
+  //   window.__afkScaleRealMin 可以指定分鐘數（比對用）。
+  var SCALE_PHONE = (function () { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || ((navigator.maxTouchPoints || 0) > 1 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
+  var SCALE_REAL_MIN = Number(window.__afkScaleRealMin) > 0 ? Number(window.__afkScaleRealMin) : (SCALE_PHONE ? 3 : 10);
+  var SCALE_REAL_TICKS = Math.round(SCALE_REAL_MIN * 60 * 1000 / TICK_MS);
   function scaleExpTot(lv, exp) { var t = exp || 0; for (var i = 1; i < (lv || 1); i++) { var r = getExpReq(i); if (!isFinite(r)) break; t += r; } return t; }
   function scaleAllies() { try { return (window.GiranPartyView && GiranPartyView.combatAllies && GiranPartyView.combatAllies()) || []; } catch (e) { return []; } }
   function scaleBegin() {
@@ -761,7 +765,9 @@
     if (rt.exp > 0) { player.exp = (player.exp || 0) + Math.floor(rt.exp * R); try { checkLvUp(); } catch (e) {} }
     scaleAllies().forEach(function (a) {
       if (!a || a._slot == null) return; var per = rt.al[String(a._slot)]; if (!(per > 0)) return;
-      a.exp = (a.exp || 0) + Math.floor(per * R);
+      var add = Math.floor(per * R); if (!(add > 0)) return;
+      a.exp = (a.exp || 0) + add;
+      a._expGained = (a._expGained || 0) + add;   // 12-04：推算的經驗也要記進「受雇期間賺到的經驗」，回村結算才會寫回那隻角色的存檔（先前只加在隊長這邊的快照上，隊員自己的存檔沒拿到，重新整理後又被打回原等級）
       var cap = typeof window.__afkLvCap === 'function' ? window.__afkLvCap(a) : 100, up = 0;
       while ((a.lv || 1) < cap && a.exp >= getExpReq(a.lv)) { a.exp -= getExpReq(a.lv); a.lv++; if (a.lv >= 50) a.bonus = (a.bonus || 0) + 1; up++; }
       if ((a.lv || 1) >= cap) a.exp = 0;
@@ -1934,6 +1940,7 @@
 
   // ----- 除錯介面 ----------------------------------------------------------
   window.__afk = {
+    scaleMin: function (n) { if (Number(n) > 0) { SCALE_REAL_MIN = Number(n); SCALE_REAL_TICKS = Math.round(SCALE_REAL_MIN * 60 * 1000 / TICK_MS); } return SCALE_REAL_MIN; },   // 比對用：改實打取樣的分鐘數
     version: '2.0.0',   // 2.x=核心版(js/offline.js);1.x=外掛版(afk-offline.js,已退役)
     capHours: CAP_HOURS,
     handover: tryHandover,   // 背景欠太多 → 改交給離線結算（測試用）
