@@ -95,7 +95,7 @@
   var take = function (t, raw, kind, mob) {
     if (busy || !(raw > 0) || !t || !on()) return 1;
     var c = pick(); if (!c || c.pet === t) return 1;
-    var pct = c.hi ? CFG.pctHi : CFG.pct, share = raw * pct;
+    var pct = (c.hi ? CFG.pctHi : CFG.pct) + (W.__afkPetTankAdd ? Math.max(0, Number(W.__afkPetTankAdd(c.pet)) || 0) : 0), share = raw * pct;   /* 寵物第三版：項圈、分支、能力可以加承受比例 */
     var load = c.hi ? Math.max(0, share - CFG.cut) : share, got = 0;
     busy++;
     try { if (load > 0) { got = petTake(c, load, kind, mob); if (got > 0) hitPet(c, got); } }

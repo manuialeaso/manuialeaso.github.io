@@ -35,7 +35,7 @@
     m._afkPetBite = null;
   };
   // 大絕第三版：靈契使「靈契號令」期間上限 ×2；「契約審判」一次疊滿
-  var maxN = function () { var k = 1; try { k = W.__afkBiteCapMult ? Math.max(1, Number(W.__afkBiteCapMult()) || 1) : 1; } catch (e) {} return CFG.max * k; };
+  var maxN = function () { var k = 1; try { k = W.__afkBiteCapMult ? Math.max(1, Number(W.__afkBiteCapMult()) || 1) : 1; } catch (e) {} return CFG.max * k + (W.__afkBiteCapAdd ? Math.max(0, Number(W.__afkBiteCapAdd()) || 0) : 0); };   /* 寵物第三版：分支、能力可以加上限 */
   var fill = function (m) { if (!on()) return; var guard = 0; while (m && !m._dead && m.curHp > 0 && (!m._afkPetBite || m._afkPetBite.n < maxN()) && guard++ < 50) add(m); };
   var cur = null;   // 正在結算的寵物一般攻擊
   if (typeof W.petAttackOnce === 'function') {

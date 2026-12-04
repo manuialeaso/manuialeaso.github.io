@@ -1,0 +1,497 @@
+/* ============================================================================
+ * afk-pet3b.js — 寵物系統第三版・第四批：能力 28 種、技能 30 種、分支五種、轉生（Ping 2026-12-04 14:15～14:41 定案）
+ *   設計稿：專案文件 pet-system-v3-design-1204。Ping 說「上線」之前只在測試裝置生效（__afkPet3.on2）。
+ *
+ *   能力欄 4 個：進化（或沒有進化型的寵物 Lv30 用果實覺醒）、3 星、分支、轉生各開 1 個；從 28 種隨機抽，同一隻不重複。
+ *   技能欄 3 個：進化（覺醒）、2 星、轉生各開 1 個；從 30 種隨機抽，同一隻不重複；冷卻好了自動放，一次放一招。
+ *     技能傷害＝寵物平均普攻（骰子平均＋固定值，含星級等倍率）× 百分比；物理吃傷害減免、魔法吃魔防、屬性吃相剋與抗性。
+ *     第 30 招「主僕合擊」要接主人放大絕的時機，這一批還沒接，先不會被抽到。
+ *   分支（Lv60＋分支之證，五選一）：特殊／物理加強／魔法加強／補助／坦型，各送一種攻擊附加（跟原本的混用；
+ *     已經有同一種就升一級，已經是高的改成層數上限 +1）。
+ *   轉生（Lv100＋轉生符石，一生一次）：等級回到 1、HP／MP 上限減半（比照進化）、保留星級與分支，再開一個能力和一個技能。
+ *   重抽：1 顆轉生符石重抽一個能力欄或技能欄。
+ *   資料：寵物身上的 v3.abil（4 格）、v3.skl（3 格）、v3.br、v3.reb、v3.awake。
+ * ========================================================================== */
+(function () {
+  'use strict';
+  var W = window, A = W.__afkPet3; if (!A || !A.HOOK) return;
+  var H = A.HOOK, on2 = A.on2, v3 = A.v3, touch = A.touch, tk = A.tk, say = A.say, ITEM = A.ITEM;
+  var num = function (v) { return Number(v) || 0; };
+  var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
+  var outs = function () { try { return (typeof petsOutList === 'function') ? petsOutList() : []; } catch (e) { return []; } };
+  var ELES = ['fire', 'water', 'wind', 'earth'], ELE_N = { fire: '火', water: '水', wind: '風', earth: '地' };
+  var RESK = { fire: 'resFire', water: 'resWater', wind: 'resWind', earth: 'resEarth' };
+
+  var ABIL = {
+    a1: '傷害 +12%', a2: '技能傷害 +20%', a3: '最大 HP +30%', a4: '受到的傷害 −12%', a5: '攻擊附加層數上限 +2', a6: '攻擊附加每次疊 2 層',
+    a7: '撕咬上限 +1 層', a8: '頑強抵抗 +5%', a9: '每次攻擊 15% 連打 2 下', a10: '重擊傷害 +30%', a11: '普攻追加 20% 屬性傷害',
+    a12: '對頭目傷害 +15%', a13: '對世界王傷害 +8%', a14: '吸血 3%', a15: '回 MP 的量 +50%', a16: '反彈的量 +50%', a17: '嘲諷時自己受傷 −20%',
+    a18: '倒下時全隊回 10% HP', a19: '倒下後 15 秒自己復活', a20: '多繼承主人面板 5%', a21: '寵物光環效果 +20%', a22: '打倒怪時主人回 1% HP',
+    a23: '魅力需求 −3', a24: '自己的經驗 +30%', a25: '普攻 5% 暈眩 0.5 秒', a26: '技能冷卻 −15%', a27: '親密度上限 120', a28: '出場前 10 秒傷害 +40%'
+  };
+  var SK = {   // [名字, 冷卻秒, 說明]
+    s1: ['猛擊', 8, '單體 300%'], s2: ['連爪', 10, '3 下各 120%，每下都疊攻擊附加'], s3: ['橫掃', 12, '全場 150%'], s4: ['吐息', 15, '全場 200% 屬性傷害'],
+    s5: ['撲殺', 12, 'HP 30% 以下的目標 500%，其他 200%'], s6: ['破甲衝撞', 12, '250%，立刻多疊 3 層攻擊附加'], s7: ['毒牙', 10, '150%＋中毒每秒 40%、6 秒'],
+    s8: ['雷擊', 10, '魔法 280%＋緩速 3 秒'], s9: ['流星墜', 18, '全場魔法 180%＋暈眩 1 秒'], s10: ['暈擊', 12, '200%＋暈眩 2 秒'],
+    s11: ['弱點標記', 15, '目標受到寵物的傷害 +20%、6 秒'], s12: ['屬性爆裂', 14, '目標身上每層攻擊附加造成 60% 屬性傷害'],
+    s13: ['守護咆哮', 16, '嘲諷全場 4 秒，自己減傷 30%'], s14: ['鐵壁', 14, '最大 HP 20% 的護盾、6 秒'], s15: ['代傷', 18, '主人受到的傷害 −20%、6 秒'],
+    s16: ['荊棘', 15, '6 秒內反彈 40%'], s17: ['不屈', 0, '致死時留 1 HP 並無敵 2 秒（每張地圖一次）'],
+    s18: ['舔舐', 12, '主人回復最大 HP 8%'], s19: ['群體治癒', 15, '全隊回復最大 HP 5%'], s20: ['魔力泉', 12, '全隊回 MP 300'], s21: ['淨化', 15, '解除主人 1 個負面狀態'],
+    s22: ['戰吼', 18, '全隊傷害 +8%、6 秒'], s23: ['鼓舞', 18, '全隊 6 秒內每次攻擊 10% 連打 2 下'], s24: ['護主結界', 20, '全隊減傷 8%、5 秒'], s25: ['復甦', 60, '復活 1 隻倒下的寵物，HP 30%'],
+    s26: ['束縛', 14, '目標緩速 4 秒'], s27: ['恐懼嚎叫', 18, '全場敵人攻擊力 −10%、5 秒'], s28: ['追獵印記', 12, '標記 1 隻怪 8 秒，牠倒下時這招立刻冷卻完畢，下一擊 +100%'],
+    s29: ['模仿', 16, '再放一次自己上一招，效果 60%'], s30: ['主僕合擊', 20, '主人放大絕時追加一擊 400%']
+  };
+  var SK_OFF = { s30: 1 };   // 還沒接好的不抽
+  var BR = { spec: '特殊', phys: '物理加強', mag: '魔法加強', sup: '補助', tank: '坦型' };
+  var BR_DESC = { spec: '攻擊附加上限 +2、持續 8 秒，撕咬 +2 層', phys: '普攻傷害 +35%', mag: '技能傷害 +35%、施法間隔 −20%', sup: '輸出 −30%，可以獻入魔術布', tank: '最大 HP +50%、頑強抵抗 +8%' };
+  var GIFT = { spec: ['ddL'], phys: ['pdM'], mag: ['mdM'], sup: ['mp'], tank: ['taunt', 'ref'] };
+
+  var VV = function (pet) { return (on2() && pet && pet.v3) || null; };
+  var aid = function (x) { return x ? String(x).split(':')[0] : ''; };
+  var hasA = function (pet, id) { var v = VV(pet); if (!v || !v.abil) return null; for (var i = 0; i < v.abil.length; i++) if (aid(v.abil[i]) === id) return v.abil[i]; return null; };
+  var hasS = function (pet, id) { var v = VV(pet); return !!(v && v.skl && v.skl.indexOf(id) >= 0); };
+  var brOf = function (pet) { var v = VV(pet); return (v && BR[v.br]) ? v.br : ''; };
+  var def = function (pet) { return (typeof PET_BOOK !== 'undefined' && pet) ? PET_BOOK[pet.form] : null; };
+  var evolved = function (pet) { var d = def(pet), v = pet && pet.v3; return !!(d && ((d.tier || 0) >= 1 || (v && v.awake))); };
+  var canAwaken = function (pet) { var d = def(pet), v = pet && pet.v3; return !!(d && !(d.tier > 0) && !d.evo && !(v && v.awake)); };
+
+  var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rollAbil = function (v, except) {
+    var own = {}; (v.abil || []).forEach(function (x) { if (x) own[aid(x)] = 1; }); if (except) own[aid(except)] = 1;
+    var id = pick(Object.keys(ABIL).filter(function (k) { return !own[k]; }));
+    return id === 'a11' ? id + ':' + pick(ELES) : id;
+  };
+  var rollSkill = function (v, except) {
+    var own = {}; (v.skl || []).forEach(function (x) { if (x) own[x] = 1; }); if (except) own[except] = 1;
+    return pick(Object.keys(SK).filter(function (k) { return !own[k] && !SK_OFF[k]; }));
+  };
+  // 該開的欄位還空著就抽（已進化的舊寵物第一次看到時補發）
+  var sync = function (pet) {
+    if (!on2() || !pet || !def(pet)) return false;
+    var st = A.starOf(pet), ev = evolved(pet), v0 = pet.v3 || {};
+    var needA = [ev, st >= 3, !!BR[v0.br], !!v0.reb], needS = [ev, st >= 2, !!v0.reb], ch = false, i;
+    if (!needA.some(Boolean) && !needS.some(Boolean)) return false;
+    var v = v3(pet, true); if (!Array.isArray(v.abil)) v.abil = [null, null, null, null]; if (!Array.isArray(v.skl)) v.skl = [null, null, null];
+    for (i = 0; i < 4; i++) if (needA[i] && !v.abil[i]) { v.abil[i] = rollAbil(v); ch = true; }
+    for (i = 0; i < 3; i++) if (needS[i] && !v.skl[i]) { v.skl[i] = rollSkill(v); ch = true; }
+    if (ch) { touch(pet); cacheBust(); }
+    return ch;
+  };
+  H.sync = sync;
+
+  /* ---------- 攻擊附加：分支送的 ---------- */
+  var rdCache = new WeakMap(), outCache = { t: -1 };
+  var cacheBust = function () { rdCache = new WeakMap(); outCache.t = -1; };
+  var giftMerge = function (base, br) {
+    var out = base.slice(), dup = 0;
+    (GIFT[br] || []).forEach(function (g) {
+      var hi = g === 'pdM' ? 'pdH' : g === 'mdM' ? 'mdH' : null;
+      if (hi && out.indexOf(hi) >= 0) { dup++; return; }
+      if (out.indexOf(g) >= 0) { if (hi) out[out.indexOf(g)] = hi; else dup++; return; }
+      out.push(g);
+    });
+    return { r: out, dup: dup };
+  };
+  H.riders = function (pet, base) {
+    var br = brOf(pet); if (!br) return base;
+    var c = rdCache.get(pet); if (c && c.k === pet.form + '|' + br) return c.r;
+    var g = giftMerge(base, br); rdCache.set(pet, { k: pet.form + '|' + br, r: g.r, dup: g.dup });
+    return g.r;
+  };
+  H.dur = function (pet) { return brOf(pet) === 'spec' ? 80 : 0; };
+  H.stackTimes = function (pet) { return hasA(pet, 'a6') ? 2 : 1; };
+  H.mpMult = function (pet) { return hasA(pet, 'a15') ? 1.5 : 1; };
+  H.bondMax = function (pet) { return hasA(pet, 'a27') ? 120 : 100; };
+  var outAgg = function () {   // 出戰寵物裡有沒有人帶某些全隊型的東西；每刻算一次
+    var t = tk(); if (outCache.t === t) return outCache;
+    var o = { t: t, cap: 0, bite: 0, aura: 0 };
+    outs().forEach(function (p) {
+      if (!p || p._downed || !VV(p)) return;
+      var c = 0, br = brOf(p); if (br === 'spec') c += 2; if (hasA(p, 'a5')) c += 2;
+      var rc = rdCache.get(p); if (rc && rc.dup) c += 1;
+      o.cap = Math.max(o.cap, c);
+      o.bite = Math.max(o.bite, (br === 'spec' ? 2 : 0) + (hasA(p, 'a7') ? 1 : 0));
+      if (hasA(p, 'a21')) o.aura = 1;
+    });
+    outCache = o; return o;
+  };
+  W.__afkPet3CapAdd = function () { return on2() ? outAgg().cap : 0; };
+  W.__afkBiteCapAdd = function () { return on2() ? outAgg().bite : 0; };
+  W.__afkPetTankAdd = function (pet) { return on2() ? (brOf(pet) === 'tank' ? 0.08 : 0) + (hasA(pet, 'a8') ? 0.05 : 0) : 0; };
+
+  /* ---------- 面板數值 ---------- */
+  if (typeof W.petDerive === 'function') {
+    var oD = W.petDerive;
+    W.petDerive = function (pet) {
+      var d = oD.apply(this, arguments);
+      try {
+        var v = d && VV(pet); if (!v) return d;
+        var br = brOf(pet);
+        if (hasA(pet, 'a1')) d.damageMult = (d.damageMult || 1) * 1.12;
+        if (hasA(pet, 'a2')) d.magicMult = (d.magicMult || 1) * 1.2;
+        if (br === 'phys') { d.dice = Math.max(1, Math.round(d.dice * 1.35)); d.flat = Math.floor(d.flat * 1.35); }
+        if (br === 'mag') { d.magicMult = (d.magicMult || 1) * 1.35; if (d.castItv > 0) d.castItv = Math.max(5, Math.round(d.castItv * 0.8)); }
+        if (br === 'sup') d.damageMult = (d.damageMult || 1) * 0.7;
+        if (hasA(pet, 'a26') && d.castItv > 0) d.castItv = Math.max(5, Math.round(d.castItv * 0.85));
+        if (hasA(pet, 'a28') && tk() < num(pet._p3OutAt) + 100) d.damageMult = (d.damageMult || 1) * 1.4;
+        var s = d._afkInherit;
+        if (s && hasA(pet, 'a20')) {
+          var k = 0.05 / 0.30;
+          d.hit += Math.floor(num(s.hit) * k); d.flat += Math.floor(num(s.dmg) * k); d.skillFlat += Math.floor(num(s.mdmg) * k);
+          d.ac += Math.floor(num(s.ac) * k); d.dr += Math.floor(num(s.dr) * k); d.er += Math.floor(num(s.er) * k); d.mr += Math.floor(num(s.mr) * k);
+        }
+      } catch (e) {}
+      return d;
+    };
+    try { (0, eval)('petDerive = window.petDerive'); } catch (e) {}
+  }
+  if (typeof W.petMhpEff === 'function') {
+    var oM = W.petMhpEff;
+    W.petMhpEff = function (pet) {
+      var v = oM.apply(this, arguments);
+      try {
+        if (VV(pet)) {
+          if (hasA(pet, 'a20') && W.__afkPetInherit) { var s = W.__afkPetInherit.share(); if (s) v += Math.floor(num(s.hp) * 0.05 / 0.30); }
+          if (hasA(pet, 'a3')) v = Math.floor(v * 1.3);
+          if (brOf(pet) === 'tank') v = Math.floor(v * 1.5);
+        }
+      } catch (e) {}
+      return v;
+    };
+    try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {}
+  }
+  var oExp = W.__afkTtmiPetExpMult;
+  W.__afkTtmiPetExpMult = function (pet) { var k = 1; try { if (typeof oExp === 'function') k = num(oExp.apply(this, arguments)) || 1; } catch (e) {} return (on2() && hasA(pet, 'a24')) ? k * 1.3 : k; };
+  if (typeof W.petChaUsed === 'function') {
+    var oCha = W.petChaUsed;
+    W.petChaUsed = function () {
+      var v = oCha.apply(this, arguments);
+      try { if (on2()) outs().forEach(function (p) { if (hasA(p, 'a23')) v -= Math.min(3, Math.max(0, num((def(p) || {}).cha || 6) - 1)); }); } catch (e) {}
+      return Math.max(0, v);
+    };
+    try { (0, eval)('petChaUsed = window.petChaUsed'); } catch (e) {}
+  }
+  if (typeof W.petAuraSum === 'function') {
+    var oAura = W.petAuraSum;
+    W.petAuraSum = function () { var v = oAura.apply(this, arguments); try { if (v && on2() && outAgg().aura) v = Math.round(v * 1.2); } catch (e) {} return v; };
+    try { (0, eval)('petAuraSum = window.petAuraSum'); } catch (e) {}
+  }
+
+  /* ---------- 傷害倍率：寵物自己的（頭目、世界王、標記、追獵）與全隊的（戰吼、鼓舞） ---------- */
+  var ctx = [], buff = { war: 0, insp: 0, ward: 0, cover: 0 }, heavy = false;
+  if (typeof W.petAttackOnce === 'function') {
+    var oAtk = W.petAttackOnce;
+    W.petAttackOnce = function (p) { ctx.push(p); try { return oAtk.apply(this, arguments); } finally { ctx.pop(); } };
+    try { (0, eval)('petAttackOnce = window.petAttackOnce'); } catch (e) {}
+  }
+  if (typeof W.petCastSkill === 'function') {
+    var oCast = W.petCastSkill;
+    W.petCastSkill = function (p) { ctx.push(p); try { return oCast.apply(this, arguments); } finally { ctx.pop(); } };
+    try { (0, eval)('petCastSkill = window.petCastSkill'); } catch (e) {}
+  }
+  var dealtMult = function (target) {
+    var k = 1, t = tk(), pet = ctx.length ? ctx[ctx.length - 1] : null;
+    if (pet && target) {
+      if (target.boss && hasA(pet, 'a12')) k *= 1.15;
+      if ((target.afkWorldBoss || target.afkWbRaid) && hasA(pet, 'a13')) k *= 1.08;
+      if (num(target._p3Mark) > t) k *= 1.2;
+      if (pet._p3Hunt) { k *= 2; pet._p3Hunt = 0; }
+    }
+    if (t < buff.war) k *= 1.08;
+    if (t < buff.insp && Math.random() < 0.10) k *= 2;
+    return k;
+  };
+  if (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') {
+    var oDmg = W.AFK_CARD_COMBAT.damage;
+    W.AFK_CARD_COMBAT.damage = function (actor, target, amount, opt) {
+      try { if (on2() && amount > 0) { var k = dealtMult(target); if (k !== 1) arguments[2] = Math.max(1, Math.floor(amount * k)); } } catch (e) {}
+      return oDmg.apply(this, arguments);
+    };
+  }
+  if (typeof W.logCombat === 'function') {   // 普攻有沒有出重擊：看戰鬥訊息
+    var oLog = W.logCombat;
+    W.logCombat = function (msg) { try { if (ctx.length && typeof msg === 'string' && msg.indexOf('（重擊）') >= 0) heavy = true; } catch (e) {} return oLog.apply(this, arguments); };
+    try { (0, eval)('logCombat = window.logCombat'); } catch (e) {}
+  }
+  var healPct = function (pct, team) {
+    var p = P(); if (!p) return;
+    if (!p.dead) p.hp = Math.min(num(p.mhp), num(p.hp) + Math.ceil(num(p.mhp) * pct));
+    if (!team) return;
+    try { GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed && a.curHp > 0) a.curHp = Math.min(num(a.mhp), num(a.curHp) + Math.ceil(num(a.mhp) * pct)); }); } catch (e) {}
+    outs().forEach(function (q) { if (q && !q._downed && q.hp > 0) { var m = W.petMhpEff(q); q.hp = Math.min(m, num(q.hp) + Math.ceil(m * pct)); } });
+  };
+  var eleK = function (ele, m) {
+    var k = (typeof W.elementCounterMult === 'function') ? W.elementCounterMult(ele, m.e) : 1;
+    return k * (1 - Math.max(-0.5, Math.min(0.85, num(m[RESK[ele]]) * 0.005)));
+  };
+  var inDouble = false;
+  H.afterBasic = function (pet, m, dealt, d) {
+    var wasHeavy = heavy; heavy = false;
+    if (!VV(pet) || !(dealt > 0) || !m) return;
+    var alive = !m._dead && m.curHp > 0, extra = 0, a11 = hasA(pet, 'a11');
+    if (alive) {
+      if (wasHeavy && hasA(pet, 'a10')) extra += Math.floor(dealt * 0.3);
+      if (a11) extra += Math.floor(dealt * 0.2 * eleK(String(a11).split(':')[1] || 'fire', m));
+      if (extra > 0) { m.curHp -= extra; try { if (typeof _dps !== 'undefined' && _dps) _dps.pet = num(_dps.pet) + extra; } catch (e) {} if (m.curHp <= 0) { try { W._petAfterDamage(m); } catch (e) {} alive = false; } }
+    }
+    if (hasA(pet, 'a14')) pet.hp = Math.min(W.petMhpEff(pet), num(pet.hp) + Math.ceil((dealt + extra) * 0.03));
+    if (!alive && hasA(pet, 'a22')) healPct(0.01, false);
+    if (alive && hasA(pet, 'a25') && !m.boss && Math.random() < 0.05) { m.st = m.st || newMobStatus(); m.st.stun = Math.max(num(m.st.stun), 5); }
+    if (alive && !inDouble && hasA(pet, 'a9') && Math.random() < 0.15) { inDouble = true; try { W.petAttackOnce(pet, d, m); } finally { inDouble = false; } }
+  };
+  H.reflect = function (pet, base) {
+    var k = base; if (!VV(pet)) return k;
+    if (hasA(pet, 'a16')) k *= 1.5;
+    if (num(pet._p3Thorn) > tk()) k = Math.max(k, 0.4);
+    return k;
+  };
+  H.taken = function (pet, mob, hp0) {
+    if (!VV(pet) || pet._downed || !(pet.hp > 0)) return;
+    var lost = hp0 - num(pet.hp); if (!(lost > 0)) return;
+    var k = 1, t = tk();
+    if (hasA(pet, 'a4')) k *= 0.88;
+    if (hasA(pet, 'a17') && mob && mob._afkP3Taunt && mob._afkP3Taunt.uid === pet.uid) k *= 0.8;
+    if (num(pet._p3Guard) > t) k *= 0.7;
+    var back = Math.floor(lost * (1 - k));
+    if (num(pet._p3Shield) > 0 && t <= num(pet._p3ShieldUntil)) { var ab = Math.min(pet._p3Shield, lost - back); pet._p3Shield -= ab; back += ab; }
+    if (back > 0) pet.hp = Math.min(W.petMhpEff(pet), num(pet.hp) + back);
+  };
+  // 全隊減傷（護主結界）、主人減傷（代傷）、敵人攻擊力下降（恐懼嚎叫）
+  if (typeof W.teamDmgReduceMult === 'function') {
+    var oTeam = W.teamDmgReduceMult;
+    W.teamDmgReduceMult = function () { var v = oTeam.apply(this, arguments); try { if (on2() && tk() < buff.ward) v *= 0.92; } catch (e) {} return v; };
+    try { (0, eval)('teamDmgReduceMult = window.teamDmgReduceMult'); } catch (e) {}
+  }
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {
+    if (!on2()) return 1;
+    var k = 1, t = tk(), p = P();
+    if (mob && num(mob._p3Fear) > t) k *= 0.9;
+    if (ent && ent === p) { if (t < buff.ward) k *= 0.92; if (t < buff.cover) k *= 0.8; }
+    return k;
+  });
+
+  /* ---------- 倒下：不屈、全隊回血、自己復活 ---------- */
+  var field = function () { return (typeof mapState !== 'undefined' && mapState.current) || ''; };
+  if (typeof W._petDown === 'function') {
+    var oDown = W._petDown;
+    W._petDown = function (pet) {
+      try {
+        if (VV(pet) && !pet._downed) {
+          var f = field();
+          if (hasS(pet, 's17') && pet._p3Unyield !== f) {
+            pet._p3Unyield = f; pet.hp = 1; pet._reviveGuardUntil = tk() + 20;
+            try { logCombat('寵物 [' + pet.form + '] <span class="text-pink-300 font-bold">不屈</span>：撐住了這一下！', 'player-special'); } catch (e) {}
+            return;
+          }
+          if (hasA(pet, 'a18') && pet._p3DownHeal !== f) { pet._p3DownHeal = f; healPct(0.10, true); }
+          if (hasA(pet, 'a19') && pet._p3SelfRezF !== f) { pet._p3SelfRezF = f; pet._p3SelfRez = tk() + 150; }
+        }
+      } catch (e) {}
+      return oDown.apply(this, arguments);
+    };
+    try { (0, eval)('_petDown = window._petDown'); } catch (e) {}
+  }
+
+  /* ---------- 技能 ---------- */
+  var mobsAlive = function () { return ((typeof mapState !== 'undefined' && mapState.mobs) || []).filter(function (m) { return m && !m._dead && m.curHp > 0; }); };
+  var atkOf = function (d) { return (num(d.dice) / 2 + num(d.flat)) * (d.damageMult || 1); };
+  // kind：phys 物理、mag 魔法、ele 屬性（e）
+  var hit = function (pet, d, m, pct, kind, e) {
+    if (!m || m._dead || !(m.curHp > 0)) return 0;
+    var dmg;
+    if (kind === 'mag') { var mr = (m.st && m.st.mrhalf > 0) ? Math.floor(num(m.mr) / 2) : num(m.mr); dmg = atkOf(d) * (d.magicMult || 1) * pct * ((typeof W.mrMult === 'function') ? W.mrMult(mr) : 1); }
+    else if (kind === 'ele') dmg = atkOf(d) * pct * eleK(e, m);
+    else dmg = atkOf(d) * (d.attackMult || 1) * pct - Math.max(0, num(m.dr));
+    dmg = Math.max(1, Math.floor(dmg));
+    ctx.push(pet); A.spell.push(pet);
+    try {
+      try { if (W.AFK_CARD_COMBAT) dmg = W.AFK_CARD_COMBAT.damage(P(), m, dmg, { nativeRefund: 'terror', kind: kind === 'phys' ? 'melee' : 'magic' }); } catch (e1) {}
+      m.curHp -= dmg;
+      try { if (typeof _dps !== 'undefined' && _dps) _dps.pet = num(_dps.pet) + dmg; } catch (e2) {}
+      try { W._petAfterDamage(m); } catch (e3) {}
+    } finally { A.spell.pop(); ctx.pop(); }
+    return dmg;
+  };
+  var st = function (m) { return m.st || (m.st = newMobStatus()); };
+  var stun = function (m, ticks, bossTicks) { if (!m || !(m.curHp > 0)) return; if (m.boss) return; st(m).stun = Math.max(num(m.st.stun), ticks); };
+  var slow = function (m, ticks) { if (!m || !(m.curHp > 0)) return; st(m).slow = Math.max(num(m.st.slow), m.boss ? Math.floor(ticks / 2) : ticks); };
+  var petEle = function (pet) { return A.petEle(pet, A.info(pet)); };
+  var NEG = ['poison', 'slow', 'curse', 'blind', 'weaken', 'disease', 'silence', 'paralyze', 'stun', 'freeze', 'sleep', 'stone', 'slowAtk', 'magicseal'];
+  var cast = function (pet, id, sc) {
+    var d = W.petDerive(pet); if (!d) return false;
+    var k = sc || 1, t = tk(), p = P(), ms = mobsAlive(), tg = null, n = 0, i;
+    try { tg = (typeof _petPickTarget === 'function') ? _petPickTarget(pet) : null; } catch (e) {}
+    if (!tg) tg = ms[0] || null;
+    var needT = { s1: 1, s2: 1, s3: 1, s4: 1, s5: 1, s6: 1, s7: 1, s8: 1, s9: 1, s10: 1, s11: 1, s12: 1, s13: 1, s26: 1, s27: 1, s28: 1 };
+    if (needT[id] && !tg) return false;
+    switch (id) {
+      case 's1': hit(pet, d, tg, 3 * k, 'phys'); break;
+      case 's2': for (i = 0; i < 3; i++) hit(pet, d, tg, 1.2 * k, 'phys'); break;
+      case 's3': ms.forEach(function (m) { hit(pet, d, m, 1.5 * k, 'phys'); }); break;
+      case 's4': var e4 = petEle(pet); ms.forEach(function (m) { hit(pet, d, m, 2 * k, 'ele', e4); }); break;
+      case 's5': hit(pet, d, tg, (tg.curHp <= num(tg.hp || tg.mhp) * 0.3 ? 5 : 2) * k, 'phys'); break;
+      case 's6': hit(pet, d, tg, 2.5 * k, 'phys'); for (i = 0; i < 3; i++) A.applyRiders(pet, tg, false); break;
+      case 's7':
+        hit(pet, d, tg, 1.5 * k, 'phys');
+        if (tg.curHp > 0) { var s7 = st(tg), dm = Math.max(1, Math.floor(atkOf(d) * 0.4 * k)); s7.poison = Math.max(num(s7.poison), 60); s7.poisonTick = Math.min(num(s7.poisonTick) || 999, 10); s7.poisonStacks = Math.max(1, num(s7.poisonStacks)); s7.poisonUnit = Math.max(num(s7.poisonUnit), dm); s7.poisonDmg = s7.poisonUnit * s7.poisonStacks; s7.poisonSrc = 'pet'; }
+        break;
+      case 's8': hit(pet, d, tg, 2.8 * k, 'mag'); slow(tg, 30); break;
+      case 's9': ms.forEach(function (m) { hit(pet, d, m, 1.8 * k, 'mag'); stun(m, 10); }); break;
+      case 's10': hit(pet, d, tg, 2 * k, 'phys'); stun(tg, 20); break;
+      case 's11': tg._p3Mark = t + 60; break;
+      case 's12':
+        var w = tg._afkP3 || {}; Object.keys(w).forEach(function (f) { n += num(w[f] && w[f].n); });
+        if (!n) return false;
+        hit(pet, d, tg, 0.6 * n * k, 'ele', petEle(pet)); break;
+      case 's13': ms.forEach(function (m) { m._afkP3Taunt = { uid: pet.uid, until: t + 40 }; }); pet._p3Guard = t + 40; break;
+      case 's14': if (num(pet.hp) >= W.petMhpEff(pet) * 0.8) return false; pet._p3Shield = Math.floor(W.petMhpEff(pet) * 0.2 * k); pet._p3ShieldUntil = t + 60; break;
+      case 's15': if (!ms.length) return false; buff.cover = t + 60; break;
+      case 's16': if (!ms.length) return false; pet._p3Thorn = t + 60; break;
+      case 's18': if (!p || p.dead || num(p.hp) >= num(p.mhp) * 0.9) return false; healPct(0.08 * k, false); break;
+      case 's19':
+        var low = p && !p.dead && num(p.hp) < num(p.mhp) * 0.9;
+        if (!low) outs().forEach(function (q) { if (q && !q._downed && num(q.hp) < W.petMhpEff(q) * 0.9) low = true; });
+        if (!low) return false; healPct(0.05 * k, true); break;
+      case 's20': if (!p || num(p.mp) >= num(p.mmp) * 0.8) return false; try { W.teamRecoverMp(Math.floor(300 * k)); } catch (e) {} break;
+      case 's21':
+        var ss = p && p.statuses, hitK = null; if (!ss) return false;
+        for (i = 0; i < NEG.length; i++) if (num(ss[NEG[i]]) > 0) { hitK = NEG[i]; break; }
+        if (!hitK) return false; ss[hitK] = 0; break;
+      case 's22': if (!ms.length) return false; buff.war = t + 60; break;
+      case 's23': if (!ms.length) return false; buff.insp = t + 60; break;
+      case 's24': if (!ms.length) return false; buff.ward = t + 50; break;
+      case 's25':
+        var dn = null; outs().forEach(function (q) { if (!dn && q && q !== pet && q._downed) dn = q; });
+        if (!dn || typeof W._petReviveDone !== 'function') return false;
+        W._petReviveDone(dn, '復甦'); dn.hp = Math.max(1, Math.floor(W.petMhpEff(dn) * 0.3)); break;
+      case 's26': slow(tg, 40); break;
+      case 's27': ms.forEach(function (m) { m._p3Fear = t + 50; }); break;
+      case 's28': pet._p3HuntMob = tg; pet._p3HuntUntil = t + 80; break;
+      case 's29':
+        var last = pet._p3Last; if (!last || last === 's29' || last === 's17' || !SK[last]) return false;
+        return cast(pet, last, 0.6);
+      default: return false;
+    }
+    if (!sc) { try { logCombat('寵物 [' + pet.form + '] 施放 <span class="text-pink-300 font-bold">' + SK[id][0] + '</span>！', 'player-special'); } catch (e) {} try { if (typeof _petAnimAct === 'function') _petAnimAct(pet, 'skill', tg && tg.uid); } catch (e) {} }
+    return true;
+  };
+  var skillTick = function () {
+    var p = P(); if (!p || p.dead) return;
+    var list = outs(), t = tk(), wild = true;
+    try { if (typeof _petInWild === 'function') wild = _petInWild(); } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var pet = list[i]; if (!pet) continue;
+      if (pet._p3OutAt == null || pet._p3OutField !== field()) { pet._p3OutAt = t; pet._p3OutField = field(); }
+      if (pet._downed) { if (num(pet._p3SelfRez) > 0 && t >= pet._p3SelfRez) { pet._p3SelfRez = 0; try { W._petReviveDone(pet, '自己復活'); } catch (e) {} } continue; }
+      if (t % 50 === 0) sync(pet);
+      var v = VV(pet); if (!v || !v.skl || !wild) continue;
+      // 追獵印記：標記的怪倒下
+      if (pet._p3HuntMob) { var hm = pet._p3HuntMob; if (hm._dead || !(hm.curHp > 0)) { if (t <= num(pet._p3HuntUntil)) { pet._p3Hunt = 1; if (pet._p3cd) pet._p3cd.s28 = t; } pet._p3HuntMob = null; } else if (t > num(pet._p3HuntUntil)) pet._p3HuntMob = null; }
+      var ps = pet._statuses || {};
+      if (num(ps.freeze) > 0 || num(ps.stun) > 0 || num(ps.stone) > 0 || num(ps.sleep) > 0 || num(ps.paralyze) > 0 || num(ps.silence) > 0 || num(ps.magicseal) > 0) continue;
+      if (t < num(pet._p3Lock)) continue;
+      var cd = pet._p3cd || (pet._p3cd = {});
+      for (var j = 0; j < v.skl.length; j++) {
+        var id = v.skl[j]; if (!id || !SK[id] || id === 's17' || SK_OFF[id]) continue;
+        if (cd[id] == null) cd[id] = t + 20 + Math.floor(Math.random() * 30);
+        if (t < cd[id]) continue;
+        var ok = false; try { ok = cast(pet, id); } catch (e) { ok = false; }
+        if (ok) { cd[id] = t + Math.round(SK[id][1] * 10 * (hasA(pet, 'a26') ? 0.85 : 1)); pet._p3Lock = t + 10; if (id !== 's29') pet._p3Last = id; break; }
+        cd[id] = t + 10;   // 現在放不出來（沒目標、沒人缺血…）：1 秒後再看
+      }
+    }
+  };
+  if (typeof W.tick === 'function') {
+    var oT = W.tick;
+    W.tick = function () { var r = oT.apply(this, arguments); try { if (on2()) skillTick(); } catch (e) {} return r; };
+    try { (0, eval)('tick = window.tick'); } catch (e) {}
+  }
+
+  /* ---------- 覺醒、分支、轉生、重抽 ---------- */
+  var find = function (uid) {
+    var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return null;
+    try { if (typeof _petRejectForeignMutation === 'function' && _petRejectForeignMutation(pet)) return null; } catch (e) {}
+    return pet;
+  };
+  var commit = function (pet) { touch(pet); cacheBust(); try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {} };
+  var FRUITS = ['item_evo_fruit', 'item_victory_fruit'];
+  var awaken = function (uid) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!canAwaken(pet)) return '這隻寵物不需要覺醒';
+    if (num(pet.lv) < 30) return '寵物等級 30 以上才能覺醒';
+    var f = FRUITS.filter(function (id) { return A.haveN(id) > 0; })[0];
+    if (!f || !A.take(f, 1)) return '需要進化果實或勝利果實';
+    v3(pet, true).awake = 1; sync(pet); commit(pet);
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' 覺醒了，得到一個能力和一個技能。</span>');
+    return '';
+  };
+  var branch = function (uid, br) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!BR[br]) return '沒有這種分支';
+    if (brOf(pet)) return '已經選過分支';
+    if (!evolved(pet)) return '要先進化（沒有進化型的要先覺醒）';
+    if (num(pet.lv) < 60) return '寵物等級 60 以上才能選分支';
+    if (!A.take(ITEM.branch, 1)) return '需要分支之證';
+    v3(pet, true).br = br; sync(pet); commit(pet);
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' 走上「' + BR[br] + '」分支：' + BR_DESC[br] + '。</span>');
+    return '';
+  };
+  var rebirth = function (uid) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (pet.v3 && pet.v3.reb) return '已經轉生過';
+    if (!evolved(pet)) return '要先進化（沒有進化型的要先覺醒）';
+    if (num(pet.lv) < 100) return '寵物等級 100 才能轉生';
+    if (!A.take(ITEM.rebirth, 1)) return '需要轉生符石';
+    pet.lv = 1; pet.exp = 0;
+    pet.mhp = Math.max(1, Math.floor(num(pet.mhp) * 0.5)); pet.mmp = Math.max(0, Math.floor(num(pet.mmp) * 0.5));
+    pet.hp = pet.mhp; pet.mp = pet.mmp;
+    v3(pet, true).reb = 1; sync(pet); commit(pet);
+    say('<span class="text-violet-300 font-bold">' + pet.form + ' 轉生了：等級回到 1，多一個能力和一個技能。</span>');
+    return '';
+  };
+  var reroll = function (uid, kind, idx) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    var v = pet.v3, arr = v && (kind === 'a' ? v.abil : v.skl); idx = Math.floor(num(idx));
+    if (!arr || !arr[idx]) return '這一格還沒開';
+    if (!A.take(ITEM.rebirth, 1)) return '需要轉生符石';
+    var old = arr[idx]; arr[idx] = kind === 'a' ? rollAbil(v, old) : rollSkill(v, old);
+    if (pet._p3cd) pet._p3cd = {};
+    commit(pet);
+    say('<span class="text-violet-300">' + pet.form + ' 重抽：' + nameOf(kind, old) + ' → ' + nameOf(kind, arr[idx]) + '。</span>');
+    return '';
+  };
+  var nameOf = function (kind, x) {
+    if (!x) return '';
+    if (kind === 'a') { var id = aid(x), e = String(x).split(':')[1]; return id === 'a11' ? '普攻追加 20% ' + (ELE_N[e] || '') + '屬性傷害' : (ABIL[id] || id); }
+    return SK[x] ? SK[x][0] : x;
+  };
+  var act = function (fn, a, b, c) {
+    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
+    if (w) say('<span class="text-red-400">' + w + '。</span>');
+    try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
+  };
+  var btn = function (label, call, color, title) { return ' <button type="button" onclick="window.__afkPet3b.act(' + call + ')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</button>'; };
+  H.rowExtra = function (pet, otherOut) {
+    sync(pet);
+    var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;
+    var br = BR[v.br] ? v.br : '';
+    if (br) h += '<span class="text-xs" style="color:#fbbf24">　' + BR[br] + '分支</span>';
+    var ab = (v.abil || []).map(function (x, k) { return x ? nameOf('a', x) + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'a'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
+    var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '（冷卻 ' + SK[x][1] + ' 秒）' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'s'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
+    if (ab.length) h += '<br><span class="text-xs text-sky-300">能力：' + ab.join('、') + '</span>';
+    if (sk.length) h += '<br><span class="text-xs text-pink-300">技能：' + sk.join('、') + '</span>';
+    if (otherOut) return h;
+    var b = '';
+    if (canAwaken(pet) && lv >= 30) b += btn('覺醒', "'awaken'," + u, '#fbbf24', '用 1 顆進化果實或勝利果實，得到一個能力和一個技能');
+    if (!br && evolved(pet) && lv >= 60 && A.haveN(ITEM.branch) > 0) for (i in BR) b += btn(BR[i], "'branch'," + u + ",'" + i + "'", '#fbbf24', '分支：' + BR_DESC[i]);
+    if (!v.reb && evolved(pet) && lv >= 100 && stones > 0) b += btn('轉生', "'rebirth'," + u, '#c4b5fd', '等級回到 1，多一個能力和一個技能');
+    if (b) h += '<br>' + b;
+    return h;
+  };
+
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+})();

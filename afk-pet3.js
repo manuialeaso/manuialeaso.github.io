@@ -74,7 +74,9 @@
     Object.keys(SOLO).forEach(function (f) { FORM[f] = mk(SOLO[f][0], SOLO[f][1]); });
   })();
   var info = function (p) { return (p && FORM[p.form]) || null; };
-  var has = function (p, k) { var f = on() && info(p); return !!(f && f.riders.indexOf(k) >= 0); };
+  var HOOK = {};   // 第四批（afk-pet3b）掛進來：riders(pet, base)、dur(pet)、rowExtra(pet, otherOut)、afterBasic(pet, m, dealt)、stackTimes(pet)
+  var RD = function (pet, f) { var r = f.riders; try { if (HOOK.riders && on2()) r = HOOK.riders(pet, r) || r; } catch (e) {} return r; };
+  var has = function (p, k) { var f = on() && info(p); return !!(f && RD(p, f).indexOf(k) >= 0); };
 
   /* ---------- 削防、削屬性 ---------- */
   var DUR = 50, CAP = 10;
@@ -90,22 +92,22 @@
     if (key === 'ac') m.ac = num(m.ac) + d; else m[key] = num(m[key]) - d;
     e.cut[key] = want;
   };
-  var addShred = function (m, code) {
+  var addShred = function (m, code, dur) {
     var s = SHRED[code], w = m._afkP3 || (m._afkP3 = {}), e = w[s[0]];
     if (!e) {
       e = w[s[0]] = { n: 0, pct: 0, until: 0, keys: s[2], cut: {},
         base: { ac: Math.max(0, -num(m.ac)), dr: Math.max(0, num(m.dr)), mr: Math.max(0, num(m.mr)) } };
     }
-    e.until = tk() + DUR;
+    e.until = Math.max(num(e.until), tk() + (dur || DUR));
     var ch = false;
     if (e.n < capN()) { e.n++; ch = true; }
     if (s[1] > e.pct) { e.pct = s[1]; ch = true; }
     if (ch) e.keys.forEach(function (k) { setCut(m, k, e, Math.round(e.base[k] * e.pct * e.n / 100)); });
   };
-  var addRes = function (m, code) {
+  var addRes = function (m, code, dur) {
     var w = m._afkP3 || (m._afkP3 = {}), per = code === 'rAll' ? 5 : 10, e = w[code];
     if (!e) e = w[code] = { n: 0, until: 0, res: RES[code], per: per };
-    e.until = tk() + DUR;
+    e.until = Math.max(num(e.until), tk() + (dur || DUR));
     if (e.n >= capN()) return;
     e.n++;
     e.res.forEach(function (k) { m[k] = num(m[k]) - per; });
@@ -170,13 +172,15 @@
   };
   var applyRiders = function (pet, m, basic) {
     var f = info(pet); if (!f || !m || m._dead || !(m.curHp > 0)) return;
-    for (var i = 0; i < f.riders.length; i++) {
-      var k = f.riders[i];
-      if (SHRED[k]) addShred(m, k); else if (RES[k]) addRes(m, k);
+    var rd = RD(pet, f), dur = 0, times = 1, mpK = 1;
+    try { if (on2()) { if (HOOK.dur) dur = num(HOOK.dur(pet)); if (HOOK.stackTimes) times = Math.max(1, num(HOOK.stackTimes(pet))); if (HOOK.mpMult) mpK = num(HOOK.mpMult(pet)) || 1; } } catch (e) {}
+    for (var n = 0; n < times; n++) for (var i = 0; i < rd.length; i++) {
+      var k = rd[i];
+      if (SHRED[k]) addShred(m, k, dur); else if (RES[k]) addRes(m, k, dur);
     }
-    if (on2() && f.riders.indexOf('weak') >= 0) addWeak(pet, f, m);
-    if (basic && f.riders.indexOf('mp') >= 0) {
-      try { var o = P(), amt = Math.min(500, Math.floor(num(o && o.mmp) * 0.02)); if (amt > 0 && typeof W.teamRecoverMp === 'function') W.teamRecoverMp(amt); } catch (e) {}
+    if (on2() && rd.indexOf('weak') >= 0) addWeak(pet, f, m);
+    if (basic && rd.indexOf('mp') >= 0) {
+      try { var o = P(), amt = Math.min(Math.floor(500 * mpK), Math.floor(num(o && o.mmp) * 0.02 * mpK)); if (amt > 0 && typeof W.teamRecoverMp === 'function') W.teamRecoverMp(amt); } catch (e) {}
     }
   };
 
@@ -189,7 +193,7 @@
       var hp0 = (target && on2()) ? num(target.curHp) : 0;
       try { return oA.apply(this, arguments); } finally {
         cur = prev;
-        try { if (hp0 > 0 && !skName) afterBasic(p, target, hp0 - num(target.curHp)); } catch (e) {}
+        try { if (hp0 > 0 && !skName) { var dl0 = hp0 - num(target.curHp); afterBasic(p, target, dl0); if (HOOK.afterBasic) HOOK.afterBasic(p, target, dl0, d); } } catch (e) {}
       }
     };
     try { (0, eval)('petAttackOnce = window.petAttackOnce'); } catch (e) {}
@@ -275,8 +279,9 @@
           d.atkItv = Math.max(3, Math.round(d.atkItv * 0.7));
           d.dice = Math.max(1, Math.round(d.dice * 0.7)); d.flat = Math.floor(d.flat * 0.7);
         }
-        if (f.riders.indexOf('mp') >= 0) d.atkItv = Math.max(3, Math.round(d.atkItv * 1.5));
-        if (f.riders.indexOf('inh') >= 0 && d._afkInherit) {
+        var rdd = RD(pet, f);
+        if (rdd.indexOf('mp') >= 0) d.atkItv = Math.max(3, Math.round(d.atkItv * 1.5));
+        if (rdd.indexOf('inh') >= 0 && d._afkInherit) {
           var s = d._afkInherit, k = 20 / 30;
           d.ac += Math.floor(num(s.ac) * k); d.dr += Math.floor(num(s.dr) * k); d.mr += Math.floor(num(s.mr) * k);
         }
@@ -321,9 +326,12 @@
       var mob = arguments[mobArg], pet = arguments[petArg], hp0 = pet ? num(pet.hp) : 0;
       var r = o.apply(this, arguments);
       try {
-        if (pet && mob && mob.curHp > 1 && has(pet, 'ref')) {
+        if (pet && on2() && HOOK.taken) HOOK.taken(pet, mob, hp0);   // 第四批：減傷、護盾（把多扣的補回去）
+        if (pet && mob && mob.curHp > 1 && on()) {
+          var rk = has(pet, 'ref') ? 0.2 : 0;
+          if (on2() && HOOK.reflect) rk = num(HOOK.reflect(pet, rk));
           var lost = hp0 - Math.max(0, num(pet.hp));
-          if (lost > 0) mob.curHp = Math.max(1, mob.curHp - Math.floor(lost * 0.2));
+          if (rk > 0 && lost > 0) mob.curHp = Math.max(1, mob.curHp - Math.floor(lost * rk));
         }
       } catch (e) {}
       return r;
@@ -373,7 +381,8 @@
   var STAR_COST = [10, 20, 40, 80, 160], STAR_PCT = 8, BOND_MAX = 100, BOND_DAY = 30;
   var v3 = function (pet, make) { if (!pet) return null; if (!pet.v3 && make) pet.v3 = {}; return pet.v3 || null; };
   var starOf = function (pet) { var v = on2() && v3(pet); return v ? Math.max(0, Math.min(5, Math.floor(num(v.star)))) : 0; };
-  var bondOf = function (pet) { var v = on2() && v3(pet); return v ? Math.max(0, Math.min(BOND_MAX, Math.floor(num(v.bond)))) : 0; };
+  var bondMax = function (pet) { var m = BOND_MAX; try { if (HOOK.bondMax) m = num(HOOK.bondMax(pet)) || m; } catch (e) {} return m; };
+  var bondOf = function (pet) { var v = on2() && v3(pet); return v ? Math.max(0, Math.min(bondMax(pet), Math.floor(num(v.bond)))) : 0; };
   var touch = function (pet) {
     try { pet.v3V = (typeof _petNowStamp === 'function') ? _petNowStamp() : Date.now(); } catch (e) { pet.v3V = Date.now(); }
     try { if (typeof petMarkDirty === 'function') petMarkDirty(); } catch (e) {}
@@ -387,6 +396,7 @@
     var cost = STAR_COST[st];
     if (haveN(ITEM.soul) < cost || !take(ITEM.soul, cost)) return '寵物魂晶不夠（需要 ' + cost + ' 顆）';
     v3(pet, true).star = st + 1; touch(pet);
+    try { if (HOOK.sync) HOOK.sync(pet); } catch (e) {}
     try { if (typeof petRosterSave === 'function') petRosterSave(); saveGame(); } catch (e) {}
     say('<span class="text-emerald-300 font-bold">' + pet.form + ' 升到 ' + (st + 1) + ' 星。</span>');
     return '';
@@ -399,8 +409,8 @@
     for (var i = 0; i < outs.length; i++) {
       var pet = outs[i]; if (!pet || pet._downed) continue;
       var v = v3(pet, true); if (v.bd !== dk) { v.bd = dk; v.bn = 0; }
-      if (num(v.bn) >= BOND_DAY || num(v.bond) >= BOND_MAX) continue;
-      v.bond = Math.min(BOND_MAX, num(v.bond) + 1); v.bn = num(v.bn) + 1; touch(pet);
+      if (num(v.bn) >= BOND_DAY || num(v.bond) >= bondMax(pet)) continue;
+      v.bond = Math.min(bondMax(pet), num(v.bond) + 1); v.bn = num(v.bn) + 1; touch(pet);
     }
   };
   if (typeof W._petDown === 'function') {
@@ -422,6 +432,7 @@
     for (i = 0; i < 5; i++) stars += i < st ? '★' : '☆';
     var h = '<br><span class="text-xs" style="color:#fcd34d">' + stars + '</span><span class="text-xs text-slate-400">　親密度 ' + bd + '（多繼承 ' + (Math.floor(bd / 20) * 2) + '%）</span>';
     if (st < 5 && !otherOut) h += ' <button type="button" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:#eab308;color:#fde68a">升星（魂晶 ' + STAR_COST[st] + '）</button>';
+    try { if (HOOK.rowExtra) h += HOOK.rowExtra(pet, otherOut) || ''; } catch (e) {}
     return h;
   };
 
@@ -429,11 +440,11 @@
   var RIDER_LABEL = { pdH: '削物防（高）', pdM: '削物防（中）', mdH: '削魔防（高）', mdM: '削魔防（中）', ddL: '削雙防（低）',
     rF: '削火抗', rW: '削水抗', rA: '削風抗', rE: '削地抗', rAll: '削全屬性', mp: '回 MP', ref: '反彈', inh: '繼承主人血防', taunt: '嘲諷', weak: '相剋屬性弱點' };
   W.__afkPet3 = { on: on, FORM: FORM, info: info, addShred: addShred, addRes: addRes, expire: expire, applyRiders: applyRiders,
-    TYPE_LABEL: TYPE_LABEL, RIDER_LABEL: RIDER_LABEL, on2: on2, ITEM: ITEM, STAR_COST: STAR_COST, starOf: starOf, bondOf: bondOf, starUp: starUp, starClick: starClick, rowHtml: rowHtml, rollPack: rollPack, petEle: petEle, afterBasic: afterBasic, addWeak: addWeak, expireWeak: expireWeak,
+    TYPE_LABEL: TYPE_LABEL, RIDER_LABEL: RIDER_LABEL, on2: on2, HOOK: HOOK, RD: RD, v3: v3, touch: touch, take: take, haveN: haveN, say: say, spell: spell, tk: tk, ITEM: ITEM, STAR_COST: STAR_COST, starOf: starOf, bondOf: bondOf, starUp: starUp, starClick: starClick, rowHtml: rowHtml, rollPack: rollPack, petEle: petEle, afterBasic: afterBasic, addWeak: addWeak, expireWeak: expireWeak,
     label: function (pet) {   // 寵物保管面板用：類型·攻擊附加
       var f = on2() && info(pet); if (!f) return null;
       var t = TYPE_LABEL[f.type] || ''; if (f.type === 'ele' && f.ele) t = ELE_LABEL[f.ele] + '屬性型';
-      var r = f.riders.map(function (k) { return k === 'weak' ? '相剋屬性弱點（' + ELE_LABEL[petEle(pet, f)] + '）' : (RIDER_LABEL[k] || k); });
+      var r = RD(pet, f).map(function (k) { return k === 'weak' ? '相剋屬性弱點（' + ELE_LABEL[petEle(pet, f)] + '）' : (RIDER_LABEL[k] || k); });
       return t + (r.length ? '·' + r.join('、') : '');
     },
     describe: function (form) { var f = FORM[form]; return f ? { type: TYPE_LABEL[f.type] || '', riders: f.riders.map(function (k) { return RIDER_LABEL[k] || k; }) } : null; } };
