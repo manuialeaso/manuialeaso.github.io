@@ -40,7 +40,7 @@
     s5: ['撲殺', 12, 'HP 30% 以下的目標 500%，其他 200%'], s6: ['破甲衝撞', 12, '250%，立刻多疊 3 層攻擊附加'], s7: ['毒牙', 10, '150%＋中毒每秒 40%、6 秒'],
     s8: ['雷擊', 10, '魔法 280%＋緩速 3 秒'], s9: ['流星墜', 18, '全場魔法 180%＋暈眩 1 秒'], s10: ['暈擊', 12, '200%＋暈眩 2 秒'],
     s11: ['弱點標記', 15, '目標受到寵物的傷害 +20%、6 秒'], s12: ['屬性爆裂', 14, '目標身上每層攻擊附加造成 60% 屬性傷害'],
-    s13: ['守護咆哮', 16, '嘲諷全場 4 秒，自己減傷 30%'], s14: ['鐵壁', 14, '最大 HP 20% 的護盾、6 秒'], s15: ['代傷', 18, '主人受到的傷害 −20%、6 秒'],
+    s13: ['守護咆哮', 16, '嘲諷全場 4 秒，自己減傷 30%'], s14: ['鐵壁', 14, '最大 HP 20% 的護盾、6 秒'], s15: ['代傷', 18, '6 秒內主人受到的傷害 −20%，少掉的部分由這隻寵物承受'],
     s16: ['荊棘', 15, '6 秒內反彈 40%'], s17: ['不屈', 0, '致死時留 1 HP 並無敵 2 秒（每張地圖一次）'],
     s18: ['舔舐', 12, '主人回復最大 HP 8%'], s19: ['群體治癒', 15, '全隊回復最大 HP 5%'], s20: ['魔力泉', 12, '全隊回 MP 300'], s21: ['淨化', 15, '解除主人 1 個負面狀態'],
     s22: ['戰吼', 18, '全隊傷害 +8%、6 秒'], s23: ['鼓舞', 18, '全隊 6 秒內每次攻擊 10% 連打 2 下'], s24: ['護主結界', 20, '全隊減傷 8%、5 秒'], s25: ['復甦', 60, '復活 1 隻倒下的寵物，HP 30%'],
@@ -213,7 +213,7 @@
   if (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') {
     var oDmg = W.AFK_CARD_COMBAT.damage;
     W.AFK_CARD_COMBAT.damage = function (actor, target, amount, opt) {
-      try { if (on2() && amount > 0) { var k = dealtMult(target) * colDealt(target, opt); if (k !== 1) arguments[2] = Math.max(1, Math.floor(amount * k)); } } catch (e) {}
+      try { if (on2() && amount > 0) { var k = dealtMult(target) * colDealt(target, Object.assign({ __actor: actor }, opt || {})); if (k !== 1) arguments[2] = Math.max(1, Math.floor(amount * k)); } } catch (e) {}
       return oDmg.apply(this, arguments);
     };
   }
@@ -357,7 +357,7 @@
         hit(pet, d, tg, 0.6 * n * k, 'ele', petEle(pet)); break;
       case 's13': ms.forEach(function (m) { m._afkP3Taunt = { uid: pet.uid, until: t + 40 }; }); pet._p3Guard = t + 40; break;
       case 's14': if (num(pet.hp) >= W.petMhpEff(pet) * 0.8) return false; pet._p3Shield = Math.floor(W.petMhpEff(pet) * 0.2 * k); pet._p3ShieldUntil = t + 60; break;
-      case 's15': if (!ms.length) return false; buff.cover = t + 60; break;
+      case 's15': if (!ms.length || num(pet.hp) < W.petMhpEff(pet) * 0.3) return false; buff.cover = t + 60; buff.coverPet = pet; buff.coverHp = num(p && p.hp); break;
       case 's16': if (!ms.length) return false; pet._p3Thorn = t + 60; break;
       case 's18': if (!p || p.dead || num(p.hp) >= num(p.mhp) * 0.9) return false; healPct(0.08 * k, false); break;
       case 's19':
@@ -484,7 +484,7 @@
         try {
           if (on2() && opt && opt.actor === P() && opt.origin === 'class' && amount > 0) {
             var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(opt.source || ''));
-            if (sk && sk.type === '大絕') combo(target);
+            if (sk && sk.type === '大絕') { combo(target); if (colHas('c50')) arguments[1] = amount * 1.03; }
           }
         } catch (e) {}
         return o.apply(this, arguments);
@@ -505,6 +505,17 @@
 
   var skillTick = function () {
     var p = P(); if (!p || p.dead || catching()) return;
+    try { if (W.__afkPetBite && W.__afkPetBite.CFG) W.__afkPetBite.CFG.dur = colHas('c35') ? 60 : 50; } catch (e) {}
+    // 代傷：主人少吃的那 20% 由放技能的寵物扣（寵物剩不到 10% 就停）
+    if (buff.coverPet) {
+      var cp = buff.coverPet, hpNow = num(p.hp);
+      if (tk() >= buff.cover || cp._downed || !(cp.hp > 0)) { buff.coverPet = null; buff.cover = 0; }
+      else {
+        var lostP = num(buff.coverHp) - hpNow;
+        if (lostP > 0) { var share = Math.floor(lostP * 0.25), mh = W.petMhpEff(cp); cp.hp = Math.max(1, num(cp.hp) - share); if (cp.hp < mh * 0.1) { buff.coverPet = null; buff.cover = 0; } }
+      }
+      buff.coverHp = hpNow;
+    }
     var list = outs().concat(offeredList()), t = tk(), wild = true;
     try { if (typeof _petInWild === 'function') wild = _petInWild(); } catch (e) {}
     for (var i = 0; i < list.length; i++) {
@@ -545,16 +556,16 @@
    *   能力加在主人身上，帶這隻寵物出戰或獻入魔術布時才生效；同一種多隻帶只算一次。
    *   還沒接到遊戲裡的能力先不會被抽到（COL 表裡 w:0 的）。資料：v3.col＝{ st, ab:[…] }。 */
   var COL = {
-    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 0], c4: ['掉寶率 +3%', 0], c5: ['負重上限 +10%', 1],
-    c6: ['HP 自然恢復 +20', 1], c7: ['MP 自然恢復 +10', 1], c8: ['藥水回復量 +10%', 0], c9: ['最大 HP +3%', 1], c10: ['最大 MP +3%', 1],
-    c11: ['異常狀態抵抗 +5%', 0], c12: ['暈眩抵抗 +8%', 0], c13: ['石化、冰凍抵抗 +8%', 0], c14: ['魔防 +15', 1], c15: ['AC −5', 1],
+    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 1], c4: ['掉寶率 +3%', 0], c5: ['負重上限 +10%', 1],
+    c6: ['HP 自然恢復 +20', 1], c7: ['MP 自然恢復 +10', 1], c8: ['藥水回復量 +10%', 1], c9: ['最大 HP +3%', 1], c10: ['最大 MP +3%', 1],
+    c11: ['異常狀態抵抗 +5%', 1], c12: ['暈眩抵抗 +8%', 1], c13: ['石化、冰凍抵抗 +8%', 1], c14: ['魔防 +15', 1], c15: ['AC −5', 1],
     c16: ['傷害減免 +5', 1], c17: ['迴避 +5', 1], c18: ['受到頭目的傷害 −3%', 1], c19: ['受到的魔法傷害 −3%', 1], c20: ['火水風地抗性各 +10', 1],
     c21: ['對頭目傷害 +3%', 1], c22: ['對世界王傷害 +2%', 1], c23: ['火屬性傷害 +4%', 0], c24: ['水屬性傷害 +4%', 0], c25: ['風屬性傷害 +4%', 0],
-    c26: ['地屬性傷害 +4%', 0], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 0], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
-    c31: ['寵物傷害 +5%', 1], c32: ['寵物最大 HP +10%', 1], c33: ['寵物技能冷卻 −5%', 1], c34: ['攻擊附加持續 +1 秒', 1], c35: ['撕咬持續 +1 秒', 0],
-    c36: ['寵物倒下後復活等待 −2 秒', 1], c37: ['親密度每天上限 +10', 1], c38: ['寵物喝藥水的回復量 +30%', 0], c39: ['召喚物傷害 +5%', 0], c40: ['傭兵傷害 +3%', 0],
+    c26: ['地屬性傷害 +4%', 0], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 1], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
+    c31: ['寵物傷害 +5%', 1], c32: ['寵物最大 HP +10%', 1], c33: ['寵物技能冷卻 −5%', 1], c34: ['攻擊附加持續 +1 秒', 1], c35: ['撕咬持續 +1 秒', 1],
+    c36: ['寵物倒下後復活等待 −2 秒', 1], c37: ['親密度每天上限 +10', 1], c38: ['寵物喝藥水的回復量 +30%', 1], c39: ['召喚物傷害 +5%', 1], c40: ['傭兵傷害 +3%', 1],
     c41: ['次元裂縫裡傷害 +3%', 1], c42: ['次元裂縫裡受到的傷害 −3%', 1], c43: ['夢域鏡裡傷害 +3%', 1], c44: ['夢域鏡裡受到的傷害 −3%', 1], c45: ['對王的魔法屏障傷害 +5%', 0],
-    c46: ['屬性相剋倍率 +5%', 0], c47: ['無視目標魔防 5%', 0], c48: ['無視目標傷害減免 5%', 0], c49: ['技能冷卻 −2%', 0], c50: ['大絕傷害 +3%', 0]
+    c46: ['屬性相剋倍率 +5%', 0], c47: ['無視目標魔防 5%', 0], c48: ['無視目標傷害減免 5%', 0], c49: ['技能冷卻 −2%', 1], c50: ['大絕傷害 +3%', 1]
   };
   var COL_COST = [30, 60, 120], COL_REROLL = 10;
   var colOf = function (pet) { var v = VV(pet), c = v && v.col; return (c && Array.isArray(c.ab)) ? c : null; };
@@ -645,7 +656,9 @@
     var h = colNow().has, k = 1, pet = ctx.length ? ctx[ctx.length - 1] : null, kind = opt && opt.kind;
     if (target) { if (h.c21 && target.boss) k *= 1.03; if (h.c22 && (target.afkWorldBoss || target.afkWbRaid)) k *= 1.02; }
     if (pet) { if (h.c31) k *= 1.05; }
-    else { if (h.c27 && kind === 'melee') k *= 1.03; if (h.c29 && kind === 'magic') k *= 1.03; }
+    else if (sumCtx > 0) { if (h.c39) k *= 1.05; }
+    else if (opt && opt.__actor && opt.__actor !== P()) { if (h.c40) k *= 1.03; }
+    else { if (h.c27 && kind === 'melee') k *= 1.03; if (h.c28 && kind === 'ranged') k *= 1.03; if (h.c29 && kind === 'magic') k *= 1.03; }
     if (h.c41 && dimOn()) k *= 1.03; if (h.c43 && dreamOn()) k *= 1.03;
     return k;
   };
@@ -656,6 +669,53 @@
     if (h.c42 && dimOn()) k *= 0.97; if (h.c44 && dreamOn()) k *= 0.97;
     return k;
   });
+  // 後來接上的：召喚物、狀態抵抗、藥水、金幣、撕咬持續、技能冷卻
+  var sumCtx = 0, petPot = 0;
+  ['summonV2AttackOnce', 'spiritAttackOnce', 'summonAttack'].forEach(function (n) {
+    if (typeof W[n] !== 'function') return; var o = W[n];
+    W[n] = function () { sumCtx++; try { return o.apply(this, arguments); } finally { sumCtx--; } };
+    try { (0, eval)(n + ' = window.' + n); } catch (e) {}
+  });
+  if (typeof W.playerStatusResisted === 'function') {
+    var oRes = W.playerStatusResisted;
+    W.playerStatusResisted = function (kind) {
+      var r = oRes.apply(this, arguments);
+      try {
+        if (!r && on2()) {
+          var h = colNow().has, pc = (h.c11 ? 5 : 0) + (h.c12 && kind === 'stun' ? 8 : 0) + (h.c13 && (kind === 'freeze' || kind === 'stone') ? 8 : 0);
+          if (pc > 0 && Math.random() * 100 < pc) return true;
+        }
+      } catch (e) {}
+      return r;
+    };
+    try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); } catch (e) {}
+  }
+  if (typeof W.petTryPotion === 'function') {
+    var oPot = W.petTryPotion;
+    W.petTryPotion = function () { petPot++; try { return oPot.apply(this, arguments); } finally { petPot--; } };
+    try { (0, eval)('petTryPotion = window.petTryPotion'); } catch (e) {}
+  }
+  if (typeof W.potionHealBase === 'function') {
+    var oHeal = W.potionHealBase;
+    W.potionHealBase = function () {
+      var v = oHeal.apply(this, arguments);
+      try { if (v > 0 && on2()) { var h = colNow().has; if (petPot > 0) { if (h.c38) v = Math.floor(v * 1.3); } else if (h.c8) v = Math.floor(v * 1.1); } } catch (e) {}
+      return v;
+    };
+    try { (0, eval)('potionHealBase = window.potionHealBase'); } catch (e) {}
+  }
+  var oGold = W.__afkGoldRate;
+  W.__afkGoldRate = function () {
+    var v = 0.7; try { if (typeof oGold === 'function') v = Number(oGold.apply(this, arguments)); } catch (e) {}
+    try { if (on2() && colHas('c3')) v = Math.min(1, v * 1.05); } catch (e) {}
+    return v;
+  };
+  var oCdr = W.__afkCdrMult;
+  W.__afkCdrMult = function () {
+    var m = typeof oCdr === 'function' ? oCdr.apply(this, arguments) : 1;
+    try { if (on2() && arguments[0] === P() && colHas('c49')) m = Math.max(0.001, m * 0.98); } catch (e) {}
+    return m;
+  };
   var colRow = function (pet, otherOut) {
     var v = pet.v3 || {}, c = v.col || { st: 0, ab: [] }, st = Math.max(0, Math.min(3, Math.floor(num(c.st)))), u = "'" + pet.uid + "'", souls = A.haveN(ITEM.soul);
     var ab = (c.ab || []).map(function (x, k) { return (x && COL[x]) ? COL[x][0] + ((!otherOut && souls >= COL_REROLL) ? btn('換', "'colReroll'," + u + ',' + k, '#6ee7b7', '用 ' + COL_REROLL + ' 顆寵物魂晶重抽') : '') : ''; }).filter(Boolean);
