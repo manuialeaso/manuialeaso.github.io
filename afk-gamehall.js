@@ -94,6 +94,7 @@
     if (d.frac[cur] >= 100) { var extra = Math.floor(d.frac[cur] / 100); whole += extra; d.frac[cur] -= extra * 100; }
     if (whole > 0 && !credit(cur, whole)) { console.warn('[AFK-gamehall] 入帳失敗', cur, whole); }
     statAdd(game, cur, bet, whole, multX, !(opt && opt.noRound));
+    try { if (cur === 'dia' && whole - bet > 10000000 && typeof W.__afkPet3DreamWin === 'function') W.__afkPet3DreamWin(game, whole - bet); } catch (e) {}   /* 寵物第三版：一局淨贏超過 1,000 萬龍之鑽石 → 夢艷蝶的蛋（Ping 12-04 18:32） */
     if (!(opt && opt.noSave)) safeSave();
     return whole;
   }
