@@ -221,6 +221,7 @@
   "afk-paragon2.js",
   "afk-partylead.js",
   "afk-perf.js",
+  "afk-pet3.js",
   "afk-petbite.js",
   "afk-petinherit.js",
   "afk-pettank.js",
@@ -746,13 +747,16 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-879d2aa25df5.js": [
+  "packs/p-3c1d37e7dd37.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
-   "afk-bosslines-data.js"
+   "afk-pet3.js"
   ],
-  "packs/p-dbfdd6d2e480.js": [
-   "afk-bosslines.js",
+  "packs/p-b393f7373da5.js": [
+   "afk-bosslines-data.js",
+   "afk-bosslines.js"
+  ],
+  "packs/p-f34334775964.js": [
    "afk-bosswatch.js",
    "afk-skillup.js",
    "afk-dreamquest.js",
