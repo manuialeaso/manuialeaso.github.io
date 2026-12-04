@@ -317,7 +317,12 @@
     ctx.push(pet); A.spell.push(pet);
     try {
       // 寵物技能不吃主人的卡片、遺物倍率（Ping 12-04 16:50）；只吃寵物自己的（頭目、世界王、標記、追獵）與全隊的（戰吼、鼓舞、項圈）
-      try { dmg = Math.max(1, Math.floor(dmg * dealtMult(m) * colDealt(m, { kind: kind === 'phys' ? 'melee' : 'magic' }))); } catch (e1) {}
+      // 傷害結算走共用入口，但出手的人填寵物自己——這樣主人的卡片、遺物倍率不會算進來，次元裂縫的魔法屏障、頭目減傷等目標那一側的規則照算
+      try {
+        var v0 = (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') ? W.AFK_CARD_COMBAT.damage(pet, m, dmg, { nativeRefund: null, kind: kind === 'phys' ? 'melee' : 'magic' }) : null;
+        dmg = (v0 != null && isFinite(v0) && v0 >= 0) ? Math.floor(v0) : Math.max(1, Math.floor(dmg * dealtMult(m) * colDealt(m, { kind: kind === 'phys' ? 'melee' : 'magic' })));
+      } catch (e1) {}
+      if (!(dmg > 0)) { return 0; }
       m.curHp -= dmg;
       try { if (typeof _dps !== 'undefined' && _dps) _dps.pet = num(_dps.pet) + dmg; } catch (e2) {}
       try { W._petAfterDamage(m); } catch (e3) {}
@@ -507,6 +512,7 @@
   var skillTick = function () {
     var p = P(); if (!p || p.dead || catching()) return;
     try { if (W.__afkPetBite && W.__afkPetBite.CFG) W.__afkPetBite.CFG.dur = colHas('c35') ? 60 : 50; } catch (e) {}
+    try { ignTick(); } catch (e) {}
     // 代傷：主人少吃的那 20% 由放技能的寵物扣（寵物剩不到 10% 就停）
     if (buff.coverPet) {
       var cp = buff.coverPet, hpNow = num(p.hp);
@@ -557,16 +563,16 @@
    *   能力加在主人身上，帶這隻寵物出戰或獻入魔術布時才生效；同一種多隻帶只算一次。
    *   還沒接到遊戲裡的能力先不會被抽到（COL 表裡 w:0 的）。資料：v3.col＝{ st, ab:[…] }。 */
   var COL = {
-    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 0], c4: ['掉寶率 +3%', 0], c5: ['負重上限 +10%', 1],
+    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 1], c4: ['掉寶率 +3%', 1], c5: ['負重上限 +10%', 1],
     c6: ['HP 自然恢復 +20', 1], c7: ['MP 自然恢復 +10', 1], c8: ['藥水回復量 +10%', 1], c9: ['最大 HP +3%', 1], c10: ['最大 MP +3%', 1],
     c11: ['異常狀態抵抗 +5%', 1], c12: ['暈眩抵抗 +8%', 1], c13: ['石化、冰凍抵抗 +8%', 1], c14: ['魔防 +15', 1], c15: ['AC −5', 1],
     c16: ['傷害減免 +5', 1], c17: ['迴避 +5', 1], c18: ['受到頭目的傷害 −3%', 1], c19: ['受到的魔法傷害 −3%', 1], c20: ['火水風地抗性各 +10', 1],
-    c21: ['對頭目傷害 +3%', 1], c22: ['對世界王傷害 +2%', 1], c23: ['火屬性傷害 +4%', 0], c24: ['水屬性傷害 +4%', 0], c25: ['風屬性傷害 +4%', 0],
-    c26: ['地屬性傷害 +4%', 0], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 1], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
+    c21: ['對頭目傷害 +3%', 1], c22: ['對世界王傷害 +2%', 1], c23: ['火屬性傷害 +4%', 1], c24: ['水屬性傷害 +4%', 1], c25: ['風屬性傷害 +4%', 1],
+    c26: ['地屬性傷害 +4%', 1], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 1], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
     c31: ['寵物傷害 +5%', 1], c32: ['寵物最大 HP +10%', 1], c33: ['寵物技能冷卻 −5%', 1], c34: ['攻擊附加持續 +1 秒', 1], c35: ['撕咬持續 +1 秒', 1],
     c36: ['寵物倒下後復活等待 −2 秒', 1], c37: ['親密度每天上限 +10', 1], c38: ['寵物喝藥水的回復量 +30%', 1], c39: ['召喚物傷害 +5%', 1], c40: ['傭兵傷害 +3%', 1],
-    c41: ['次元裂縫裡傷害 +3%', 1], c42: ['次元裂縫裡受到的傷害 −3%', 1], c43: ['夢域鏡裡傷害 +3%', 1], c44: ['夢域鏡裡受到的傷害 −3%', 1], c45: ['對王的魔法屏障傷害 +5%', 0],
-    c46: ['屬性相剋倍率 +5%', 0], c47: ['無視目標魔防 5%', 0], c48: ['無視目標傷害減免 5%', 0], c49: ['技能冷卻 −2%', 1], c50: ['大絕傷害 +3%', 1]
+    c41: ['次元裂縫裡傷害 +3%', 1], c42: ['次元裂縫裡受到的傷害 −3%', 1], c43: ['夢域鏡裡傷害 +3%', 1], c44: ['夢域鏡裡受到的傷害 −3%', 1], c45: ['對王的魔法屏障傷害 +5%', 1],
+    c46: ['屬性相剋倍率 +5%', 1], c47: ['無視目標魔防 5%', 1], c48: ['無視目標傷害減免 5%', 1], c49: ['技能冷卻 −2%', 1], c50: ['大絕傷害 +3%', 1]
   };
   var COL_COST = [30, 60, 120], COL_REROLL = 10;
   var colOf = function (pet) { var v = VV(pet), c = v && v.col; return (c && Array.isArray(c.ab)) ? c : null; };
@@ -661,6 +667,7 @@
     else if (opt && opt.__actor && opt.__actor !== P()) { if (h.c40) k *= 1.03; }
     else { if (h.c27 && kind === 'melee') k *= 1.03; if (h.c28 && kind === 'ranged') k *= 1.03; if (h.c29 && kind === 'magic') k *= 1.03; }
     if (h.c41 && dimOn()) k *= 1.03; if (h.c43 && dreamOn()) k *= 1.03;
+    if (h.c45 && target && num(target._rrShield) > 0) k *= 1.05;
     return k;
   };
   (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
@@ -677,19 +684,21 @@
     W[n] = function () { sumCtx++; try { return o.apply(this, arguments); } finally { sumCtx--; } };
     try { (0, eval)(n + ' = window.' + n); } catch (e) {}
   });
-  if (typeof W.playerStatusResisted === 'function') {
-    var oRes = W.playerStatusResisted;
-    W.playerStatusResisted = function (kind) {
-      var r = oRes.apply(this, arguments);
+  // 抵抗類：直接加在原本的抵抗率上（Ping 12-04 17:09）
+  var resKind = null;
+  if (typeof W.playerStatusResisted === 'function' && typeof W.statusResistanceFromRoll === 'function') {
+    var oRes = W.playerStatusResisted, oRoll = W.statusResistanceFromRoll;
+    W.playerStatusResisted = function (kind) { var prev = resKind; resKind = kind || ''; try { return oRes.apply(this, arguments); } finally { resKind = prev; } };
+    W.statusResistanceFromRoll = function (kind, immune, percent, poisonImmune, roll) {
       try {
-        if (!r && on2()) {
-          var h = colNow().has, pc = (h.c11 ? 5 : 0) + (h.c12 && kind === 'stun' ? 8 : 0) + (h.c13 && (kind === 'freeze' || kind === 'stone') ? 8 : 0);
-          if (pc > 0 && Math.random() * 100 < pc) return true;
+        if (resKind !== null && !immune && on2()) {
+          var h = colNow().has, add = (h.c11 ? 5 : 0) + (h.c12 && kind === 'stun' ? 8 : 0) + (h.c13 && (kind === 'freeze' || kind === 'stone') ? 8 : 0);
+          if (add > 0) { var base = Math.min(100, Math.max(0, Number(percent) || 0)); return oRoll.call(this, kind, immune, base + add, poisonImmune, base > 0 ? roll : Math.random()); }
         }
       } catch (e) {}
-      return r;
+      return oRoll.apply(this, arguments);
     };
-    try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); } catch (e) {}
+    try { (0, eval)('playerStatusResisted = window.playerStatusResisted'); (0, eval)('statusResistanceFromRoll = window.statusResistanceFromRoll'); } catch (e) {}
   }
   if (typeof W.petTryPotion === 'function') {
     var oPot = W.petTryPotion;
@@ -705,11 +714,39 @@
     };
     try { (0, eval)('potionHealBase = window.potionHealBase'); } catch (e) {}
   }
-  var oGold = W.__afkGoldRate;
-  W.__afkGoldRate = function () {
-    var v = 0.7; try { if (typeof oGold === 'function') v = Number(oGold.apply(this, arguments)); } catch (e) {}
-    try { if (on2() && colHas('c3')) v = Math.min(1, v * 1.05); } catch (e) {}
-    return v;
+  if (typeof W.dollFieldVal === 'function') {   // 金幣 +5%：加在金額上（跟魔法娃娃的金幣加成同一格）
+    var oDoll = W.dollFieldVal;
+    W.dollFieldVal = function (field) { var v = oDoll.apply(this, arguments); try { if (field === 'goldBonus' && on2() && colHas('c3')) v = (Number(v) || 0) + 5; } catch (e) {} return v; };
+    try { (0, eval)('dollFieldVal = window.dollFieldVal'); } catch (e) {}
+  }
+  var oDropM = W.__afkDropRateMult;
+  W.__afkDropRateMult = function () { var k = 1; try { if (typeof oDropM === 'function') k = Number(oDropM.apply(this, arguments)) || 1; } catch (e) {} try { if (on2() && colHas('c4')) k *= 1.03; } catch (e) {} return k; };
+  // 屬性傷害 +4%、相剋倍率 +5%：包屬性相剋倍率（怪打穿著屬性化身遺物的主人那幾處不算）
+  if (typeof W.elementCounterMult === 'function') {
+    var oEle = W.elementCounterMult, ELE_C = { fire: 'c23', water: 'c24', wind: 'c25', earth: 'c26' };
+    W.elementCounterMult = function (atkEle, defEle) {
+      var v = oEle.apply(this, arguments);
+      try {
+        if (on2() && ELE_C[atkEle]) {
+          var p = P(), we = p && p.d && p.d.wearerEle;
+          if (!(we && defEle === we)) { var h = colNow().has; if (h.c46 && v > 1) v += 0.05; if (h[ELE_C[atkEle]]) v *= 1.04; }
+        }
+      } catch (e) {}
+      return v;
+    };
+    try { (0, eval)('elementCounterMult = window.elementCounterMult'); } catch (e) {}
+  }
+  // 無視魔防／傷害減免 5%：有帶的時候，場上的怪魔防、傷害減免各少 5%（照第一次看到牠時的數值算，沒帶了就加回去）
+  var ignTick = function () {
+    var h = colNow().has, ms = (typeof mapState !== 'undefined' && mapState.mobs) || [];
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i]; if (!m || m._dead || !(m.curHp > 0)) continue;
+      var g = m._p3Ign; if (!g && !h.c47 && !h.c48) continue;
+      if (!g) g = m._p3Ign = { mr0: Math.max(0, num(m.mr)), dr0: Math.max(0, num(m.dr)), mr: 0, dr: 0 };
+      var wm = h.c47 ? Math.round(g.mr0 * 0.05) : 0, wd = h.c48 ? Math.round(g.dr0 * 0.05) : 0;
+      if (wm !== g.mr) { m.mr = num(m.mr) - (wm - g.mr); g.mr = wm; }
+      if (wd !== g.dr) { m.dr = num(m.dr) - (wd - g.dr); g.dr = wd; }
+    }
   };
   var oCdr = W.__afkCdrMult;
   W.__afkCdrMult = function () {
