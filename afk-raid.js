@@ -252,8 +252,8 @@
     tab = tab || lobby.tab || 'wb'; lobby.tab = tab; K.css();
     div.innerHTML = '<div class="afk-ax"><div style="display:flex;gap:8px;margin-bottom:10px">' + [['wb', '世界王'], ['raid', '多人討伐']].map(function (t) {
       return '<button type="button" class="btn" data-lobby="' + t[0] + '" style="flex:1;padding:8px 0;font-weight:700;' + (t[0] === tab ? 'background:#92400e;border-color:#f59e0b;color:#fff' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><div data-lobby-body></div></div>';
-    // 測試用工具（只有測試裝置看得到）：指定今天是星期幾、把今天的次數歸零、多人討伐不看開放日
-    try {
+    // 測試用工具：只在本機測試站（127.0.0.1／localhost）出現，正式站一律不顯示（12-04 Ping）
+    if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) try {
       var tb = document.createElement('div'); tb.style.cssText = 'margin-bottom:10px;padding:6px 8px;border:1px dashed #b91c1c;border-radius:6px;font-size:12.5px;color:#fca5a5';
       tb.innerHTML = '測試用：' + ['日', '一', '二', '三', '四', '五', '六'].map(function (n, i) { return '<button type="button" class="btn" data-tday="' + i + '" style="padding:2px 8px;margin:0 2px;' + (W.__wbDay === i ? 'background:#7f1d1d;color:#fff' : '') + '">' + n + '</button>'; }).join('')
         + '<button type="button" class="btn" data-treset style="padding:2px 8px;margin-left:8px">次數歸零</button>';
