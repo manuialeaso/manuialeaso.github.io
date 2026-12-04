@@ -162,6 +162,7 @@
     else if (r < 91.11) { id = ['afk_dim_crystal', 'afk_rift_shard', 'afk_rd_sand', 'afk_rd_water'][Math.floor(Math.random() * 4)]; n = 5 + Math.floor(Math.random() * 16); }
     else if (r < 96.11) { id = 'afk_dim_xcrystal'; n = 1 + Math.floor(Math.random() * 3); }
     else { id = 'afk_blood_dia'; n = 500 + Math.floor(Math.random() * 49501); }
+    try { if (DB.items.afk_egg_king && W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && Math.random() < 0.01) { id = 'afk_egg_king'; n = 1; } } catch (e) {}   // 裂縫龍王幼體的蛋：1%（寵物第三版）
     if (!id || !DB.items[id]) { id = 'afk_blood_dia'; n = 500; }
     try { gainItem(id, n, true, true); } catch (e) {}
     try { logSys('<span class="text-fuchsia-300">打開世界王遺物袋子：' + DB.items[id].n + (n > 1 ? ' ×' + n.toLocaleString() : '') + '。</span>'); saveGame(); } catch (e) {}

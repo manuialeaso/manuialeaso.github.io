@@ -7,7 +7,9 @@
  *   寵物蛋：使用後隨機孵出該種蛋的其中一隻，直接進寵物保管（保管滿了不能用）。
  *     野生寵物蛋：一般地圖的怪 0.02%　　地界寵物蛋：地界的怪 0.05%　　時空寵物蛋：扭亂時空、時光屋的怪 0.05%
  *     頭目寵物蛋：頭目 1%　　裂縫龍蛋：世界王徽章 40 個換（afk-worldboss）　　討伐寵物蛋：討伐點數 120 點換（afk-wbraid）
- *     離線補跑期間不掉蛋。夢艷蝶（遊戲廳代幣）、黃道星獸（黃道十二宮通關）、裂縫龍王幼體（排行獎勵）的取得管道還沒接。
+ *     離線補跑期間不掉蛋。野生蛋照地圖分：每張地圖固定對應 10 隻裡的一隻，蛋名會寫。
+ *     夢艷蝶的蛋：夢域鏡徽章 80 個（遊戲廳沒有代幣商店，先放這裡）；黃道星獸的蛋：十二宮之印集齊送一顆；裂縫龍王的蛋：世界王遺物袋子 1%（afk-wbrelic）。
+ *   新寵物強度照魅力分級：魅力 6 不加、12 傷害與 HP +10%、15 傷害 +18% HP +15%、20 傷害 +30% HP +25%。
  *   黃金龍選完分支後，可以再選一種屬性變成炎金龍／水金龍／風金龍／地金龍（一次，不用材料）。
  *   成長造型（GPT 12-04 交付）：有分支或轉生的寵物改用 assets/anim/<名字>＠<特殊|物理|魔法|補助|坦型|轉生>，轉生優先；
  *     只對 STAGE_ART 清單裡有圖的名字生效，沒有圖的照舊用特效表現。
@@ -64,7 +66,7 @@
     var e = ele || 'none', word = type === 'ele' ? '吐息' : type === 'sup' ? '祈光' : type === 'mag' ? '咒擊' : '混沌擊';
     return [{ n: name + word, mp: evo ? 10 : 7, kind: 'magic', d: evo ? [2, 15] : [1, 15], ele: e }];
   };
-  var EGG_POOL = { rift: [], under: [], time: [], raid: [], wild: [], boss: [] };
+  var EGG_POOL = { rift: [], under: [], time: [], raid: [], wild: [], boss: [], dream: ['夢艷蝶'], zodiac: ['黃道星獸'], king: ['裂縫龍王幼體'] };
   NEW.forEach(function (r) {
     var t = String(r[2]).split(':'), type = t[0], ele = t[1] || null, kind = KIND[type];
     if (!PET_BOOK[r[0]]) PET_BOOK[r[0]] = Object.assign({ kind: kind, tier: 0, lv0: 5, stun: 0.58, cha: r[5], evo: r[1], sk: skillOf(r[0], type, ele, false) }, BASE[type]);
@@ -86,20 +88,27 @@
   }
 
   /* ---------- 道具：蛋與圖示 ---------- */
-  var EGG = { wild: ['afk_egg_wild', '野生寵物蛋', '野生'], under: ['afk_egg_under', '地界寵物蛋', '地界'], time: ['afk_egg_time', '時空寵物蛋', '時空'], boss: ['afk_egg_boss', '頭目寵物蛋', '頭目'], rift: ['afk_egg_rift', '裂縫龍蛋', '裂縫龍'], raid: ['afk_egg_raid', '討伐寵物蛋', '頭目'] };
+  var EGG = { wild: ['afk_egg_wild', '野生寵物蛋', '野生'], under: ['afk_egg_under', '地界寵物蛋', '地界'], time: ['afk_egg_time', '時空寵物蛋', '時空'], boss: ['afk_egg_boss', '頭目寵物蛋', '頭目'], rift: ['afk_egg_rift', '裂縫龍蛋', '裂縫龍'], raid: ['afk_egg_raid', '討伐寵物蛋', '頭目'],
+    dream: ['afk_egg_dream', '夢艷蝶的蛋', '時空'], zodiac: ['afk_egg_zodiac', '黃道星獸的蛋', '裂縫龍'], king: ['afk_egg_king', '裂縫龍王的蛋', '裂縫龍'] };
   var ICON = function (n) { return 'assets/icons/items/afkpet_' + n + '.png'; };
   (function () {
     var L = W.__afkLore; if (!L || !L.addItem) return;
     Object.keys(EGG).forEach(function (k) {
       var e = EGG[k];
-      L.addItem(e[0], { n: e[1], type: 'misc', c: 'text-amber-200', img: ICON(k === 'raid' ? '頭目寵物蛋' : e[1]), d: '使用後孵出一隻寵物，直接送到寵物保管：' + EGG_POOL[k].join('、') + '（隨機一隻）。' });
+      L.addItem(e[0], { n: e[1], type: 'misc', c: 'text-amber-200', img: ICON(e[2] + (e[2] === '裂縫龍' ? '蛋' : '寵物蛋')), d: '使用後孵出一隻寵物，直接送到寵物保管：' + EGG_POOL[k].join('、') + '（隨機一隻）。' });
       DB.items[e[0]].noUse = false; DB.items[e[0]].eff = 'afk_pet_egg'; DB.items[e[0]].eggKind = k;
+    });
+    // 野生蛋照地區分：每張地圖固定對應一隻（用地圖代號算出來），蛋的名字會寫是哪一隻
+    EGG_POOL.wild.forEach(function (form, i) {
+      var id = 'afk_egg_wild_' + i;
+      L.addItem(id, { n: '野生寵物蛋（' + form + '）', type: 'misc', c: 'text-amber-200', img: ICON('野生寵物蛋'), d: '使用後孵出' + form + '，直接送到寵物保管。' });
+      DB.items[id].noUse = false; DB.items[id].eff = 'afk_pet_egg'; DB.items[id].eggForm = form;
     });
     var I = A.ITEM, set = function (id, n) { if (DB.items[id]) DB.items[id].img = ICON(n); };
     set(I.soul, '寵物魂晶'); set(I.pack, '寵物材料包'); set(I.branch, '分支之證'); set(I.rebirth, '轉生符石');
   })();
   var hatch = function (it) {
-    var d = DB.items[it.id], pool = d && EGG_POOL[d.eggKind]; if (!pool || !pool.length) return '這顆蛋孵不出東西';
+    var d = DB.items[it.id], pool = d && (d.eggForm ? [d.eggForm] : EGG_POOL[d.eggKind]); if (!pool || !pool.length) return '這顆蛋孵不出東西';
     if (!on2()) return '這顆蛋還沒到孵化的時候';
     if (typeof petRoster === 'function' && typeof PET_STORAGE_MAX !== 'undefined' && petRoster().length >= PET_STORAGE_MAX) return '寵物保管已滿（上限 ' + PET_STORAGE_MAX + ' 隻），無法孵化';
     if (!A.take(it.id, 1)) return '身上沒有這顆蛋';
@@ -133,13 +142,44 @@
     if (/twisted|spacetime|timehouse|time_house/.test(cur)) return 'time';
     return 'wild';
   };
+  var wildEggId = function () {
+    var cur = String((typeof mapState !== 'undefined' && mapState.current) || ''), h = 0;
+    for (var i = 0; i < cur.length; i++) h = (h * 31 + cur.charCodeAt(i)) >>> 0;
+    return 'afk_egg_wild_' + (h % EGG_POOL.wild.length);
+  };
+  // 黃道星獸：十二宮的印都拿到之後送一顆蛋（每個角色一次）
+  var zodiacCheck = function () {
+    var p = P(), Z = W.__afkZodiac; if (!p || p.afkPet3ZodEgg || !Z || !Z.H || !DB.items.afk_egg_zodiac) return;
+    var seals = Z.H.map(function (h) { return h.seal; }).filter(Boolean); if (seals.length < 12) return;
+    for (var i = 0; i < seals.length; i++) if (!(A.haveN(seals[i]) > 0)) return;
+    p.afkPet3ZodEgg = 1; gainItem('afk_egg_zodiac', 1, true, true);
+    say('<span class="text-amber-300 font-bold">十二宮之印集齊，得到一顆黃道星獸的蛋！</span>'); try { saveGame(); } catch (e) {}
+  };
+  if (typeof W.tick === 'function') {
+    var oT = W.tick;
+    W.tick = function () { var r = oT.apply(this, arguments); try { if (on2() && A.tk() % 300 === 0 && !catching()) zodiacCheck(); } catch (e) {} return r; };
+    try { (0, eval)('tick = window.tick'); } catch (e) {}
+  }
+  /* ---------- 新寵物的強度：照魅力分級（魅力越高越強；一般與進化同一級） ---------- */
+  var TIERK = { 6: [1.00, 1.00], 12: [1.10, 1.10], 15: [1.18, 1.15], 20: [1.30, 1.25] };   // [傷害, HP]
+  var NEWK = {}; NEW.forEach(function (r) { NEWK[r[0]] = NEWK[r[1]] = TIERK[r[5]] || TIERK[6]; });
+  if (typeof W.petDerive === 'function') {
+    var oD = W.petDerive;
+    W.petDerive = function (pet) { var d = oD.apply(this, arguments); try { var k = d && pet && NEWK[pet.form]; if (k && k[0] !== 1) d.damageMult = (d.damageMult || 1) * k[0]; } catch (e) {} return d; };
+    try { (0, eval)('petDerive = window.petDerive'); } catch (e) {}
+  }
+  if (typeof W.petMhpEff === 'function') {
+    var oM = W.petMhpEff;
+    W.petMhpEff = function (pet) { var v = oM.apply(this, arguments); try { var k = pet && NEWK[pet.form]; if (k && k[1] !== 1) v = Math.floor(v * k[1]); } catch (e) {} return v; };
+    try { (0, eval)('petMhpEff = window.petMhpEff'); } catch (e) {}
+  }
   if (typeof W.petCaptureOnKill === 'function') {
     var oCap = W.petCaptureOnKill;
     W.petCaptureOnKill = function (mob) {
       try {
         if (on2() && !catching()) {
           var k = eggKindFor(mob);
-          if (k && Math.random() < RATE[k]) { gainItem(EGG[k][0], 1, true, true); say('<span class="text-amber-200 font-bold">' + (mob.n || '怪物') + ' 掉了一顆' + EGG[k][1] + '！</span>'); }
+          if (k && Math.random() < RATE[k]) { var eid = k === 'wild' ? wildEggId() : EGG[k][0]; gainItem(eid, 1, true, true); say('<span class="text-amber-200 font-bold">' + (mob.n || '怪物') + ' 掉了一顆' + DB.items[eid].n + '！</span>'); }
         }
       } catch (e) {}
       return oCap.apply(this, arguments);

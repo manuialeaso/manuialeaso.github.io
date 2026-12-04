@@ -391,7 +391,7 @@
   // 分支之證（寵物第三版；只能用討伐點數換）：80 點換 1 個
   var p3on = function () { try { return !!(W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2()); } catch (e) { return false; } };
   SHOP.push({ id: 'afk_pet_branch', n: 1, cost: 80, p3: 1 });
-  SHOP.push({ id: 'afk_egg_raid', n: 1, cost: 120, p3: 1 });   // 討伐寵物蛋（巨人幼體／天空雛鳥）   // 開放前（p3on 為否）不顯示、不能換
+  SHOP.push({ id: 'afk_egg_raid', n: 1, cost: 400, p3: 1 });   // Ping 12-04 18:21：120 → 400   // 討伐寵物蛋（巨人幼體／天空雛鳥）   // 開放前（p3on 為否）不顯示、不能換
   var buy = function (i) {
     var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d || (e.p3 && !p3on())) return '沒有這個兌換項目';
     if (!on()) return '多人副本還在準備中';

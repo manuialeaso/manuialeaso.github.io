@@ -207,7 +207,7 @@
       if (pet._p3Hunt) { k *= 2; pet._p3Hunt = 0; }
     }
     if (t < buff.war) k *= 1.08;
-    if (t < buff.insp && Math.random() < 0.10) k *= 2;
+    if ((t < buff.insp || buff.auraInsp) && Math.random() < 0.10) k *= 2;   // 鼓舞與連打光環合計上限 10%：同時有也只算一次
     return k;
   };
   if (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') {
@@ -268,14 +268,14 @@
   // 全隊減傷（護主結界）、主人減傷（代傷）、敵人攻擊力下降（恐懼嚎叫）
   if (typeof W.teamDmgReduceMult === 'function') {
     var oTeam = W.teamDmgReduceMult;
-    W.teamDmgReduceMult = function () { var v = oTeam.apply(this, arguments); try { if (on2() && tk() < buff.ward) v *= 0.92; } catch (e) {} return v; };
+    W.teamDmgReduceMult = function () { var v = oTeam.apply(this, arguments); try { if (on2()) { if (buff.auraWard) v *= 0.90; else if (tk() < buff.ward) v *= 0.92; } } catch (e) {} return v; };   /* 護主結界與減傷光環合計上限 10% */
     try { (0, eval)('teamDmgReduceMult = window.teamDmgReduceMult'); } catch (e) {}
   }
   (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob) {
     if (!on2()) return 1;
     var k = 1, t = tk(), p = P();
     if (mob && num(mob._p3Fear) > t) k *= 0.9;
-    if (ent && ent === p) { if (t < buff.ward) k *= 0.92; if (t < buff.cover) k *= 0.8; }
+    if (ent && ent === p) { if (buff.auraWard) k *= 0.90; else if (t < buff.ward) k *= 0.92; if (t < buff.cover) k *= 0.8; }
     return k;
   });
 
@@ -294,6 +294,7 @@
           }
           if (hasA(pet, 'a18') && pet._p3DownHeal !== f) { pet._p3DownHeal = f; healPct(0.10, true); }
           if (hasA(pet, 'a19') && pet._p3SelfRezF !== f) { pet._p3SelfRezF = f; pet._p3SelfRez = tk() + 150; }
+          if (pet.form === '星燼鳥' && pet._p3EmberF !== f) { pet._p3EmberF = f; var te = tk() + 100; pet._p3SelfRez = pet._p3SelfRez ? Math.min(pet._p3SelfRez, te) : te; }   // 星燼鳥：倒下後 10 秒自己復活（每張地圖一次）
         }
       } catch (e) {}
       var rD = oDown.apply(this, arguments);
@@ -456,6 +457,7 @@
     };
     try { (0, eval)('petCastSkill = window.petCastSkill'); } catch (e) {}
   }
+  var AURA_FORM = { '詠唱妖精': 'heal', '獨角獸': 'heal', '時砂鼠': 'insp', '夢艷鳳蝶': 'ward' }, AURA_N = { heal: '治療光環（全隊每 10 秒回 3% HP）', insp: '連打光環（全隊每次攻擊 10% 連打 2 下）', ward: '減傷光環（全隊受傷 −10%）' };
   var OFFER_MAX = 4;
   var clothOn = function () { try { return !!(W.__afkSummonCloth && W.__afkSummonCloth.stage(P()) >= 0); } catch (e) { return false; } };
   var ownerKey = function () { try { return (typeof _petCurrentOwnerKey === 'function') ? String(_petCurrentOwnerKey() || '') : ''; } catch (e) { return ''; } };
@@ -537,6 +539,13 @@
     var p = P(); if (!p || p.dead || catching()) return;
     try { if (W.__afkPetBite && W.__afkPetBite.CFG) W.__afkPetBite.CFG.dur = colHas('c35') ? 60 : 50; } catch (e) {}
     try { ignTick(); } catch (e) {}
+    // 輔助型進化後的光環（出戰或獻入時生效）：治療每 10 秒全隊 3%、連打 10%、減傷 10%
+    try {
+      var au = { heal: 0, insp: 0, ward: 0 };
+      outs().concat(offeredList()).forEach(function (q) { if (q && !q._downed && AURA_FORM[q.form]) au[AURA_FORM[q.form]] = 1; });
+      buff.auraInsp = !!au.insp; buff.auraWard = !!au.ward;
+      if (au.heal && tk() % 100 === 0 && wildNow()) healPct(0.03, true);
+    } catch (e) {}
     // 代傷：主人少吃的那 20% 由放技能的寵物扣（寵物剩不到 10% 就停）
     if (buff.coverPet) {
       var cp = buff.coverPet, hpNow = num(p.hp);
@@ -906,6 +915,7 @@
     var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;
     var br = BR[v.br] ? v.br : '';
     if (br) h += '<span class="text-xs" style="color:#fbbf24">　' + BR[br] + '分支' + (v.offer ? '・已獻入' : '') + '</span>';
+    if (AURA_FORM[pet.form]) h += '<br><span class="text-xs" style="color:#86efac">' + AURA_N[AURA_FORM[pet.form]] + '</span>';
     var ab = (v.abil || []).map(function (x, k) { return x ? nameOf('a', x) + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'a'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
     var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '（冷卻 ' + SK[x][1] + ' 秒）' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'s'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
     if (ab.length) h += '<br><span class="text-xs text-sky-300">能力：' + ab.join('、') + '</span>';
@@ -923,5 +933,5 @@
     return h;
   };
 
-  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, healPct: healPct, AURA_FORM: AURA_FORM, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
 })();
