@@ -286,17 +286,26 @@
   };
   var raName = function () { var p = P(), S = W.__afkScarab; if (!p || !S || !ra(p)) return; var d = DB.items[S.ID]; if (d && /^太陽神凱布利/.test(d.n || '')) { d.n = d.n.replace('太陽神凱布利', '太陽神拉'); d.img = 'assets/icons/items/afk_scarab_ra.png'; d.d = (d.d || '') + '（繼承繁星：一般攻擊命中時 5% 施放炎爆術、火球術、流星雨或火風暴，傷害＝（智力＋精神）×1.5＋100）'; } };
   var RA_SP = [['炎爆術', false], ['火球術', false], ['流星雨', true], ['火風暴', true]];
+  // 12-04：太陽神等級上限——每種屬性分開判定（機率、傷害加成照太陽神的等級，afk-scarab 的 sunOf）
+  var RA_EL = { fire: RA_SP, water: [['冰錐', false], ['冰雪暴', true]], wind: [['風刃', false], ['龍捲風', true]], earth: [['地裂術', false], ['震裂術', true]] };
+  var RA_EZ = { fire: '火', water: '水', wind: '風', earth: '地' };
   var hookEv = function () {
     var g = G(); if (!g || g.__afkBloodEv) return; var o = g.event;
     g.event = function (name, c) {
       var r = o.apply(this, arguments);
       try {
         var p = P();
-        if (name === 'afterHit' && c && c.actor === p && c.target && !c.generated && ['normal', 'auto'].indexOf(c.origin || 'normal') >= 0 && ra(p) && !(W.__afkTpBad && W.__afkTpBad(p, 'scarab')) && Math.random() < .05) {
-          var sp = RA_SP[Math.floor(Math.random() * RA_SP.length)], d = p.d || {}, base = (N(d.int) + N(d.wis)) * 1.5 + 100;
-          var ts = sp[1] ? mobs() : [c.target];
-          ts.forEach(function (t) { var v = base * (typeof elementCounterMult === 'function' ? elementCounterMult('fire', t.e) : 1); g.secondaryHit(p, t, Math.floor(v), 'magic'); });
-          log(tag('太陽神拉', '#fbbf24') + '降下' + sp[0] + '！');
+        if (name === 'afterHit' && c && c.actor === p && c.target && !c.generated && ['normal', 'auto'].indexOf(c.origin || 'normal') >= 0 && ra(p) && !(W.__afkTpBad && W.__afkTpBad(p, 'scarab'))) {
+          var S = W.__afkScarab, sun = (S && S.sunOf) ? S.sunOf(S.store(p).lv) : { ch: { fire: 5 }, dmg: 0 }, d = p.d || {}, base = ((N(d.int) + N(d.wis)) * 1.5 + 100) * (1 + N(sun.dmg) / 100);
+          var core = W.LineageClassCombat && W.LineageClassCombat.__cores;
+          Object.keys(sun.ch).forEach(function (el) {
+            if (!(c.target && c.target.curHp > 0) || Math.random() * 100 >= N(sun.ch[el])) return;
+            var list = RA_EL[el], sp = list[Math.floor(Math.random() * list.length)];
+            var ts = sp[1] ? mobs() : [c.target];
+            ts.forEach(function (t) { var v = base * (typeof elementCounterMult === 'function' ? elementCounterMult(el, t.e) : 1); g.secondaryHit(p, t, Math.floor(v), 'magic'); });
+            try { if (p.cls === 'mage' && core && core.addEle) core.addEle(el, c.target); } catch (e2) {}   // 法師：疊進元素輪盤
+            log(tag('太陽神拉', '#fbbf24') + '降下' + sp[0] + '（' + RA_EZ[el] + '）！');
+          });
         }
       } catch (e) {}
       return r;

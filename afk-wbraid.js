@@ -239,6 +239,7 @@
     s.pend = Array.isArray(s.pend) ? s.pend : [];
     var ent = { id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now() };
     s.pend.push(ent); submit(ent);
+    try { if (W.__afkSunExp) W.__afkSunExp('raid'); } catch (e) {}   // 太陽神：每天第一場給這一級經驗的 5%
     sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + '，你的隊伍打出 ' + big(dmg) + '，已送出。' + (FREE ? '（測試版：馬上結算）' : '0:00 截止後到多人會所看結果、領獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
