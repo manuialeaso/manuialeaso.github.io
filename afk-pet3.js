@@ -31,12 +31,18 @@
  * ========================================================================== */
 (function () {
   'use strict';
+  // 面板上的小按鈕：不用遊戲的按鈕外框（會被主題撐大、位置跑掉），自己畫一顆貼齊文字的
+  try {
+    var _st = document.createElement('style'); _st.id = 'afkp3-css';
+    _st.textContent = '.afkp3-btn{display:inline-flex!important;align-items:center;justify-content:center;height:22px!important;min-height:0!important;min-width:0!important;padding:0 8px!important;margin:1px 2px!important;line-height:1!important;vertical-align:middle!important;font-size:12px!important;font-weight:700;border:1px solid;border-radius:6px;background:rgba(15,23,42,.75)!important;box-shadow:none!important;position:static!important;transform:none!important;cursor:pointer;white-space:nowrap;user-select:none}.afkp3-btn:hover{filter:brightness(1.25)}';
+    (document.head || document.documentElement).appendChild(_st);
+  } catch (e) {}
   var W = window;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var on = function () { var p = P(); return !!(p && !p.classicMode); };
   var tk = function () { return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; };
   var num = function (v) { return Number(v) || 0; };
-  var on2 = function () { return on() && !!W.__giranTester; };   // 第二批：等 Ping 說上線
+  var on2 = function () { return on(); };   // 第二批以後：12-04 20:20 Ping「檢測完成 正式上線」，開放給所有玩家（經典模式除外）
 
   // 類型：fast 快攻、mix 混傷、ele 屬性、sup 輔助；沒列的照原本（物理／魔法／特殊）
   // 攻擊附加代號：pdH pdM 削物防高／中、mdH mdM 削魔防高／中、ddL 削雙防低、rF rW rA rE 削單屬性（火水風地）、rAll 削全屬性、
@@ -435,7 +441,7 @@
     var st = starOf(pet), bd = bondOf(pet), stars = '', i;
     for (i = 0; i < 5; i++) stars += i < st ? '★' : '☆';
     var h = '<br><span class="text-xs" style="color:#fcd34d">' + stars + '</span><span class="text-xs text-slate-400">　親密度 ' + bd + '（多繼承 ' + (Math.floor(bd / 20) * 2) + '%）</span>';
-    if (st < 5 && !otherOut) h += ' <button type="button" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:#eab308;color:#fde68a">升星（魂晶 ' + STAR_COST[st] + '）</button>';
+    if (st < 5 && !otherOut) h += ' <span role="button" tabindex="0" onclick="window.__afkPet3.starClick(\'' + pet.uid + '\')" class="afkp3-btn" style="border-color:#eab308;color:#fde68a">升星（魂晶 ' + STAR_COST[st] + '）</span>';
     try { if (HOOK.rowExtra) h += HOOK.rowExtra(pet, otherOut) || ''; } catch (e) {}
     return h;
   };

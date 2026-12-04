@@ -536,6 +536,25 @@
       }
     } finally { comboOn = false; }
   };
+  // 12-04 20:15：很多大絕是「強化自己」那一類，不會直接打出傷害，原本只掛在傷害入口就永遠不觸發。改成主人成功放出大絕那一刻也觸發（合擊自己有 20 秒冷卻，不會重複）
+  var hookUltCast = function () {
+    try {
+      var c = W.LineageClassCombat; if (!c || typeof c.cast !== 'function' || c.cast.__afkPet3) return;
+      var oc = c.cast;
+      var f = function (id, target, sel, p) {
+        var r = oc.apply(this, arguments);
+        try {
+          if (on2() && r && r.ok && (!p || p === P())) {
+            var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(id || ''));
+            if (sk && sk.type === '大絕') { var tg = (target && target.curHp > 0) ? target : mobsAlive()[0]; if (tg) combo(tg); }
+          }
+        } catch (e) {}
+        return r;
+      };
+      Object.keys(oc).forEach(function (k) { f[k] = oc[k]; }); f.__afkPet3 = 1;
+      c.cast = f;
+    } catch (e) {}
+  };
   var hookUlt = function () {
     try {
       var Rt = W.AFK_RELIC_RUNTIME, api = Rt && Rt.api; if (!api || typeof api.damage !== 'function' || api.damage.__afkPet3) return;
@@ -553,7 +572,7 @@
       api.damage = f;
     } catch (e) {}
   };
-  hookUlt(); try { W.addEventListener('load', function () { var late = function () { hookUlt(); try { hookCdr(); } catch (e) {} }; late(); setTimeout(late, 3000); }); } catch (e) {}
+  hookUlt(); try { W.addEventListener('load', function () { var late = function () { hookUlt(); hookUltCast(); try { hookCdr(); } catch (e) {} }; late(); setTimeout(late, 3000); }); } catch (e) {}
 
   /* ---------- 離線：補跑期間當成沒有帶寵物 ---------- */
   var catching = function () { try { return !!(W.__afk && W.__afk.busy && W.__afk.busy()); } catch (e) { return false; } };
@@ -563,7 +582,23 @@
     try { (0, eval)('petsOutList = window.petsOutList'); } catch (e) {}
   }
 
+  // 自動施放的大絕不走對外的施放入口，改看大絕的共用冷卻：剩餘時間突然變長＝主人剛放了一招大絕
+  var ultWatch = { last: 0, init: false, pend: 0 };
+  var ultPoll = function () {
+    if (ultWatch.pend) { if (tk() > ultWatch.pend) ultWatch.pend = 0; else { var t1 = mobsAlive()[0]; if (t1) { ultWatch.pend = 0; combo(t1); } } }   // 放大絕那一刻場上剛好沒怪：3 秒內有怪出來就補上
+    if (tk() % 5) return;
+    var list = outs(), has = false, i;
+    for (i = 0; i < list.length; i++) if (list[i] && !list[i]._downed && hasS(list[i], 's30')) { has = true; break; }
+    if (!has) { ultWatch.init = false; return; }
+    var p = P(), c = W.LineageClassCombat, L = W.LineageClassCore, u = p && p.classPath && p.classPath.ultimates;
+    if (!u || !c || !L || typeof c.cooldown !== 'function') return;
+    var id = u[1] || u[2] || u[3], sk = id && L.skills.get(id); if (!sk) return;
+    var rem = num(c.cooldown(p, sk));
+    if (ultWatch.init && rem > ultWatch.last + 3) { var tg = mobsAlive()[0]; if (tg) combo(tg); else ultWatch.pend = tk() + 30; }
+    ultWatch.last = rem; ultWatch.init = true;
+  };
   var skillTick = function () {
+    try { ultPoll(); } catch (e0) {}
     var p = P(); if (!p || p.dead || catching()) return;
     try { if (W.__afkPetBite && W.__afkPetBite.CFG) W.__afkPetBite.CFG.dur = colHas('c35') ? 60 : 50; } catch (e) {}
     try { ignTick(); } catch (e) {}
@@ -941,7 +976,7 @@
     if (w) say('<span class="text-red-400">' + w + '。</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
-  var btn = function (label, call, color, title) { return ' <button type="button" onclick="window.__afkPet3b.act(' + call + ')" class="btn px-2 text-xs font-bold" style="height:20px;border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</button>'; };
+  var btn = function (label, call, color, title) { return ' <span role="button" tabindex="0" onclick="window.__afkPet3b.act(' + call + ')" class="afkp3-btn" style="border-color:' + color + ';color:' + color + '"' + (title ? ' title="' + title + '"' : '') + '>' + label + '</span>'; };
   H.rowExtra = function (pet, otherOut) {
     sync(pet);
     var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;
