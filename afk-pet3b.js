@@ -319,8 +319,10 @@
       // 寵物技能不吃主人的卡片、遺物倍率（Ping 12-04 16:50）；只吃寵物自己的（頭目、世界王、標記、追獵）與全隊的（戰吼、鼓舞、項圈）
       // 傷害結算走共用入口，但出手的人填寵物自己——這樣主人的卡片、遺物倍率不會算進來，次元裂縫的魔法屏障、頭目減傷等目標那一側的規則照算
       try {
-        var v0 = (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') ? W.AFK_CARD_COMBAT.damage(pet, m, dmg, { nativeRefund: null, kind: kind === 'phys' ? 'melee' : 'magic' }) : null;
-        dmg = (v0 != null && isFinite(v0) && v0 >= 0) ? Math.floor(v0) : Math.max(1, Math.floor(dmg * dealtMult(m) * colDealt(m, { kind: kind === 'phys' ? 'melee' : 'magic' })));
+        var ck = kind === 'phys' ? 'melee' : 'magic';
+        var v0 = (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') ? W.AFK_CARD_COMBAT.damage(pet, m, dmg, { nativeRefund: null, kind: ck }) : null;
+        // 跟對象無關、全場都有的加成（隊伍光環、世界加成之類）也不算：用一隻場外的木人量出這個倍率再除掉；寵物自己的、全隊的寵物技能加成（戰吼、項圈…）留著
+        dmg = (v0 != null && isFinite(v0) && v0 >= 0) ? Math.floor(v0 / globalK(pet, ck)) : Math.max(1, Math.floor(dmg * dealtMult(m) * colDealt(m, { kind: ck })));
       } catch (e1) {}
       if (!(dmg > 0)) { return 0; }
       m.curHp -= dmg;
@@ -328,6 +330,28 @@
       try { W._petAfterDamage(m); } catch (e3) {}
     } finally { A.spell.pop(); ctx.pop(); }
     return dmg;
+  };
+  var gkCache = { t: -1, melee: 1, magic: 1 }, gkBusy = false, GK_DUMMY = null;
+  var globalK = function (pet, ck) {
+    var t = tk();
+    if (gkCache.t !== t || gkCache.pet !== pet) {
+      gkCache = { t: t, pet: pet, melee: 1, magic: 1 };
+      if (!gkBusy) {
+        gkBusy = true;
+        try {
+          ['melee', 'magic'].forEach(function (k) {
+            GK_DUMMY = { uid: '__p3gk', n: '', lv: 1, curHp: 1e15, hp: 1e15, mhp: 1e15, ac: 10, dr: 0, mr: 0, e: 'none', st: {} };
+            var sv = ctx.slice(); ctx.length = 0;   // 量的時候不帶寵物自己的加成
+            var wB = buff.war, iB = buff.insp; buff.war = 0; buff.insp = 0;
+            var v = 0; try { v = Number(W.AFK_CARD_COMBAT.damage(pet, GK_DUMMY, 1000000, { nativeRefund: null, kind: k, __p3gk: 1 })); } catch (e) {}
+            buff.war = wB; buff.insp = iB; Array.prototype.push.apply(ctx, sv);
+            if (isFinite(v) && v > 0) gkCache[k] = Math.max(0.2, Math.min(50, v / 1000000));
+          });
+        } catch (e) {}
+        gkBusy = false;
+      }
+    }
+    return gkCache[ck] || 1;
   };
   var st = function (m) { return m.st || (m.st = newMobStatus()); };
   var hitstun = function (m, ticks) { if (m._atkCd === undefined) m._atkCd = Math.max(1, Math.floor((num(m.atkSpd) || 2) * 10)); m._atkCd += ticks; };
@@ -660,6 +684,7 @@
   var dimOn = function () { try { return !!(typeof W.__afkDimRiftOn === 'function' && W.__afkDimRiftOn()); } catch (e) { return false; } };
   var dreamOn = function () { var p = P(); return !!(p && p.sherineDream); };
   var colDealt = function (target, opt) {
+    if (opt && opt.__p3gk) return 1;
     var h = colNow().has, k = 1, pet = ctx.length ? ctx[ctx.length - 1] : null, kind = opt && opt.kind;
     if (target) { if (h.c21 && target.boss) k *= 1.03; if (h.c22 && (target.afkWorldBoss || target.afkWbRaid)) k *= 1.02; }
     if (pet) { if (h.c31) k *= 1.05; }
