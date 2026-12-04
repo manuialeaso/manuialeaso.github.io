@@ -75,7 +75,7 @@
   // 徽章兌換（價格照 12-02 草案；還沒有對應道具的項目先不列）
   var SHOP = {
     rift: [
-      { id: POTION, n: 1, cost: 60, wk: 1 },
+      { id: POTION, n: 1, cost: 15 },   // 12-04 11:16 Ping：60 → 15，拿掉每週一次的限制
       { id: 'afk_fate_unlock', n: 1, cost: 12 },
       { id: 'afk_void_stone', n: 1, cost: 8 },
       { id: SOUL, n: 2, cost: 1 }
