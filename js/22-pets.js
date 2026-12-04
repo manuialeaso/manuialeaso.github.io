@@ -358,6 +358,13 @@ function _petMergeFromBucket(cur, key) {
                 p.mhp = f.mhp || p.mhp; p.mmp = (f.mmp != null ? f.mmp : p.mmp);
                 p.hp = Math.min(p.hp, p.mhp); p.mp = Math.min(p.mp, p.mmp);
             }
+        } else if (((f.v3 && f.v3.reb) || 0) !== ((p.v3 && p.v3.reb) || 0)) {
+            // 🐾 寵物第三版：轉生會把等級歸 1、HP/MP 減半（同進化）——轉生次數多的那一邊為準，另一邊轉生前的高等級不得吃回
+            if (((f.v3 && f.v3.reb) || 0) > ((p.v3 && p.v3.reb) || 0)) {
+                p.lv = f.lv || 1; p.exp = f.exp || 0; p.expReqV = f.expReqV || PET_EXP_REQ_VERSION;
+                p.mhp = f.mhp || p.mhp; p.mmp = (f.mmp != null ? f.mmp : p.mmp);
+                p.hp = Math.min(p.hp, p.mhp); p.mp = Math.min(p.mp, p.mmp);
+            }
         } else if ((f.lv || 1) > (p.lv || 1) || ((f.lv || 1) === (p.lv || 1) && (f.exp || 0) > (p.exp || 0))) {
             p.lv = f.lv; p.exp = f.exp || 0; p.expReqV = f.expReqV || PET_EXP_REQ_VERSION;
             if ((f.mhp || 0) > (p.mhp || 0)) p.mhp = f.mhp;
