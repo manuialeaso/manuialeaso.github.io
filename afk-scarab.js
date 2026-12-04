@@ -34,9 +34,31 @@
   var K = 1900, POW = 1.2, BOSS_X = 20;
   var MS = { novice: 12500, trial: 25000, story: 7500, mastery: 15000, rank: 20000, region: 15000, event: 3750, eventDay: 5 };
   var need = function (lv) { return Math.round(K * Math.pow(lv, POW)); };
+  /* 太陽神等級上限（Ping 12-04 15:25、15:42、16:00、20:32）
+   *   換成太陽神凱布利之後，等級上限從 100 往上開到 30,000（基礎數值照 Lv100 算，不再往上加）。
+   *   繼承繁星 1 階「太陽神拉」施放法術：
+   *     火：原本 5%，Lv100 之後每 100 級 +0.5%；
+   *     每 500 級多一種屬性（Lv500 水、Lv1000 風、Lv1500 地），新屬性從 3% 起，之後一樣每 100 級 +0.5%；
+   *     每種屬性分開判定，單一屬性最多 30%；法師打出的屬性也會疊進元素輪盤。
+   *     每 1,000 級法術傷害 +1%，最多 +30%。
+   *   成長經驗：打怪照舊；世界王（一般或單人）、副本王、多人討伐每天各第一場給這一級所需經驗的 5%（一天最多 15%）。 */
+  var SUN_MAX = 30000, SUN_PCT = 0.05, SUN_SRC = { wb: '世界王', mb: '副本王', raid: '多人討伐' };
+  var SUN_ELE = [['fire', 100, 5], ['water', 500, 3], ['wind', 1000, 3], ['earth', 1500, 3]], ELE_ZH = { fire: '火', water: '水', wind: '風', earth: '地' };
+  var isSun = function (p, s) { return !!(s && s.form >= 3 && s.lv >= 100 && (s.kh || (p && p.afkDimRift && p.afkDimRift.khepriEver))); };
+  var capOf = function (p, s) { return s.form < 3 ? FORM[s.form].max : (isSun(p, s) ? SUN_MAX : 100); };
+  var sunOf = function (lv) {
+    lv = Math.max(100, Math.min(SUN_MAX, Number(lv) || 100));
+    var ch = {};
+    SUN_ELE.forEach(function (e) { if (lv >= e[1]) ch[e[0]] = Math.min(30, e[2] + Math.floor((lv - e[1]) / 100) * 0.5); });
+    return { lv: lv, ch: ch, dmg: Math.min(30, Math.floor(lv / 1000)) };
+  };
+  var sunText = function (lv) {
+    var o = sunOf(lv);
+    return '太陽神拉施放法術：' + SUN_ELE.filter(function (e) { return o.ch[e[0]] != null; }).map(function (e) { return ELE_ZH[e[0]] + ' ' + o.ch[e[0]] + '%'; }).join('、') + (o.dmg ? '；法術傷害 +' + o.dmg + '%' : '');
+  };
   var STATS = ['str', 'dex', 'con', 'int', 'wis', 'cha'], RES4 = ['resFire', 'resWater', 'resWind', 'resEarth'];
   var fx = function (s) {
-    var lv = s.lv, o = { stat: Math.floor(lv / 10), res: Math.round(lv * 0.3 * 10) / 10, mhp: lv * 5, pet: 0, petDr: 0, abn: 0 };
+    var lv = Math.min(100, s.lv), o = { stat: Math.floor(lv / 10), res: Math.round(lv * 0.3 * 10) / 10, mhp: lv * 5, pet: 0, petDr: 0, abn: 0 };
     if (s.form >= 2) { o.pet = Math.round(Math.max(0, lv - 49) * 0.24 * 10) / 10; o.petDr = Math.floor(Math.max(0, lv - 49) * 0.12); }
     if (s.form >= 3) o.abn = Math.round(Math.max(0, lv - 74) * 0.6 * 10) / 10;
     return o;
@@ -80,7 +102,7 @@
     if (o.abn) d.abnormalResist = o.abn;
     d.img = 'assets/icons/items/afk_scarab_' + s.form + '.png';
     d.n = (kp ? '太陽神凱布利' : FORM[s.form].n) + ' Lv' + s.lv;
-    d.d = '成長型遺物。裝在聖物格（裝備視窗第二頁左下）才會成長、才有效果。目前：' + fxText(o) + '。' + (s.form < 3 ? 'Lv' + FORM[s.form].max + ' 時在說話之島莉娜那裡免費進化。' : (!kp && !s.kh ? 'Lv100 時在說話之島莉娜那裡換成太陽神凱布利。' : ''));
+    d.d = '成長型遺物。裝在聖物格（裝備視窗第二頁左下）才會成長、才有效果。目前：' + fxText(o) + '。' + (s.form < 3 ? 'Lv' + FORM[s.form].max + ' 時在說話之島莉娜那裡免費進化。' : (!kp && !s.kh ? 'Lv100 時在說話之島莉娜那裡換成太陽神凱布利。' : (isSun(p, s) ? '等級上限 ' + SUN_MAX.toLocaleString() + '。' + sunText(s.lv) + '（要有繼承繁星 1 階）。' : '')));
   };
   if (typeof W.recomputeStats === 'function') {
     var oRe = W.recomputeStats;
@@ -112,15 +134,31 @@
   var fire = function (text) { var p = P(); if (X && p) X.pop('scarab', icon(p, store(p).form), text, FORM[store(p).form].c); };
   var levelUp = function (p) {
     var s = store(p), up = 0;
-    while (s.lv < FORM[s.form].max && s.exp >= need(s.lv)) { s.exp -= need(s.lv); s.lv++; up++; }
+    var cap = capOf(p, s);
+    while (s.lv < cap && s.exp >= need(s.lv)) { s.exp -= need(s.lv); s.lv++; up++; }
     if (up) {
       fire('Lv ' + s.lv);
-      sys('<span style="color:' + FORM[s.form].c + ';font-weight:bold">🪲 ' + FORM[s.form].n + '升到 Lv' + s.lv + '。</span>' + (s.lv >= FORM[s.form].max && s.form < 3 ? '<span class="text-amber-300">（可以到說話之島莉娜那裡進化了）</span>' : ''));
+      sys('<span style="color:' + FORM[s.form].c + ';font-weight:bold">🪲 ' + (isSun(p, s) ? '太陽神' : FORM[s.form].n) + '升到 Lv' + s.lv + '。</span>' + (s.lv >= FORM[s.form].max && s.form < 3 ? '<span class="text-amber-300">（可以到說話之島莉娜那裡進化了）</span>' : ''));
       try { recomputeStats(); } catch (e) {}
     }
     return up;
   };
   var addExp = function (p, n) { if (!p || !(n > 0)) return; var s = store(p); s.exp += Math.floor(n); levelUp(p); };
+  var twDay = function () { return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); };
+  // 世界王、副本王、多人討伐打完一場時呼叫（afk-worldboss／afk-mapboss／afk-wbraid）；每種每天第一場算
+  W.__afkSunExp = function (src) {
+    var p = P(); if (!p || !on(p) || !SUN_SRC[src] || !equipped(p)) return 0;
+    if (W.__afkTpBad && W.__afkTpBad(p, 'scarab')) return 0;
+    var s = store(p); if (!isSun(p, s) || s.lv >= SUN_MAX) return 0;
+    var d = twDay(); if (s.sunDay !== d) { s.sunDay = d; s.sunGot = {}; }
+    s.sunGot = s.sunGot || {}; if (s.sunGot[src]) return 0;
+    s.sunGot[src] = 1;
+    var n = Math.floor(need(s.lv) * SUN_PCT);
+    sys('<span style="color:#fbbf24;font-weight:bold">☀️ 太陽神從' + SUN_SRC[src] + '的戰鬥得到成長經驗 ' + n.toLocaleString() + '（這一級的 5%）。</span>');
+    addExp(p, n);
+    try { saveGame(); } catch (e) {}
+    return n;
+  };
   var today = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   // 里程碑：目前應得的總量（只算有紀錄的）
   var CLS_TRIAL = /^(royal|knight|elf|mage|dark|dragon|illusion|warrior)\d+$/;
@@ -185,19 +223,22 @@
   // ── 莉娜的頁面多一塊「日輪聖甲蟲」──
   var section = function (p) {
     var s = store(p), o = fx(s), f = FORM[s.form], nx = s.form < 3 ? fx({ lv: FORM[s.form].max + 1, form: s.form + 1 }) : null, m = msTotal(p).det;
-    var pct = s.lv >= 100 ? 100 : Math.min(100, Math.floor(s.exp / need(s.lv) * 100));
+    var sun = isSun(p, s), cap = capOf(p, s);
+    var pct = s.lv >= cap ? 100 : Math.min(100, Math.floor(s.exp / need(s.lv) * 100));
     var btn = function (act, label, ok) { return '<button class="btn ' + (ok ? 'bg-amber-800 hover:bg-amber-700' : 'bg-slate-700 opacity-60') + ' py-1.5 px-3 font-bold" data-afk-sc="' + act + '"' + (ok ? '' : ' disabled') + '>' + label + '</button>'; };
     var h = '<div id="afk-scarab-box" style="margin:10px 16px;padding:10px 12px;border:1px solid #8a6a2a;border-radius:8px;background:linear-gradient(135deg,rgba(120,80,20,.25),rgba(30,27,36,.9) 60%)">'
       + '<div style="font-weight:bold;color:#fde68a;margin-bottom:6px">🪲 日輪聖甲蟲（成長型遺物）</div>';
     if (!s.got || !owns(p)) return h + '<div class="text-sm text-slate-300">給新手用的成長型聖物：裝在聖物格（裝備視窗第二頁左下），打怪、完成任務會一起成長到 100 級。</div><div class="mt-2">' + btn('claim', s.got ? '再領一隻（原本的不見了）' : '領取日輪聖甲蟲', true) + '</div></div>';
     h += '<div style="display:flex;gap:10px;align-items:center"><img src="' + icon(P(), s.form) + '" style="width:56px;height:56px;border-radius:10px">'
-      + '<div style="flex:1;min-width:0"><div style="font-weight:bold;color:' + f.c + '">' + f.n + '　Lv' + s.lv + (s.lv >= f.max && s.form < 3 ? '（可以進化）' : '') + '</div>'
+      + '<div style="flex:1;min-width:0"><div style="font-weight:bold;color:' + f.c + '">' + (sun ? '太陽神凱布利' : f.n) + '　Lv' + s.lv.toLocaleString() + (s.lv >= f.max && s.form < 3 ? '（可以進化）' : '') + '</div>'
       + '<div style="height:8px;border-radius:4px;background:#1f2937;overflow:hidden;margin-top:4px"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#b45309,#fbbf24)"></div></div>'
-      + '<div class="text-xs text-slate-400 mt-1">' + (s.lv >= 100 ? '已經滿級' : '成長經驗 ' + Math.floor(s.exp).toLocaleString() + '／' + need(s.lv).toLocaleString()) + (equipped(p) ? '' : '　<span class="text-rose-300">（沒裝在聖物格，不會成長）</span>') + '</div></div></div>'
+      + '<div class="text-xs text-slate-400 mt-1">' + (s.lv >= cap ? (sun ? '已經到達上限' : (s.form >= 3 ? '已經滿級，可以換成太陽神' : '已經滿級')) : '成長經驗 ' + Math.floor(s.exp).toLocaleString() + '／' + need(s.lv).toLocaleString()) + (equipped(p) ? '' : '　<span class="text-rose-300">（沒裝在聖物格，不會成長）</span>') + '</div></div></div>'
       + '<div class="text-sm mt-2">目前：' + esc(fxText(o)) + '</div>'
       + (nx ? '<div class="text-xs text-slate-400 mt-1">進化後（Lv' + (FORM[s.form].max + 1) + '）：' + esc(fxText(nx)) + '</div>' : '')
       + (s.form < 3 ? '<div class="mt-2">' + btn('evolve', '進化成「' + FORM[s.form + 1].n + '」', s.lv >= f.max) + '</div>'
-        : (s.kh || (p.afkDimRift && p.afkDimRift.khepriEver) ? '<div class="text-sm mt-2" style="color:#fbbf24">已經成為太陽神凱布利（數值 ×1.2）。</div>'
+        : (s.kh || (p.afkDimRift && p.afkDimRift.khepriEver) ? '<div class="text-sm mt-2" style="color:#fbbf24">已經成為太陽神凱布利（數值 ×1.2）。等級上限開到 ' + SUN_MAX.toLocaleString() + '；基礎數值照 Lv100 算。</div>'
+          + '<div class="text-xs mt-1" style="color:#fde68a">' + esc(sunText(s.lv)) + '（要有繼承繁星 1 階）</div>'
+          + '<div class="text-xs text-slate-400 mt-1">每 100 級施放機率 +0.5%；Lv500、1000、1500 各多一種屬性（從 3% 起）；單一屬性最多 30%；每 1,000 級法術傷害 +1%（最多 +30%）。世界王、副本王、多人討伐每天各第一場給這一級經驗的 5%' + (s.sunDay === twDay() && s.sunGot ? '（今天已領：' + (Object.keys(s.sunGot).map(function (k) { return SUN_SRC[k]; }).join('、') || '無') + '）' : '') + '。</div>'
           : '<div class="mt-2">' + btn('evolve', '換成「太陽神凱布利」', s.lv >= 100) + '<span class="text-xs text-slate-400 ml-2">Lv100 才能換；數值 ×1.2</span></div>'))
       + '<div class="text-xs text-slate-300 mt-2">成長經驗：打倒怪物＝怪物等級（頭目 ×' + BOSS_X + '）。里程碑：新手任務 ' + (m.novice ? '✅' : '⬜') + '、職業試煉 ' + m.trial + ' 個、劇情 ' + m.story + ' 章、精通任務 ' + (m.mastery ? '✅' : '⬜') + '、冒險者等級 ' + m.rank + ' 級、地區霸主首殺 ' + m.region + ' 個地區、世界事件今天 ' + (s.weDay === today() ? s.weToday : 0) + '／' + MS.eventDay + ' 次。</div>'
       + '</div>';
@@ -214,5 +255,5 @@
     var oNpc = W.interactNPC;
     W.interactNPC = function (npcId) { var r = oNpc.apply(this, arguments); try { if (npcId === NPC_ID) paint(); } catch (e) { console.warn('[AFK-scarab]', e); } return r; };
   }
-  W.__afkScarab = { ID: ID, FORM: FORM, MS: MS, K: K, POW: POW, BOSS_X: BOSS_X, need: need, fx: fx, fxText: fxText, store: store, owns: owns, equipped: equipped, active: active, claim: claim, evolve: evolve, addExp: addExp, msTotal: msTotal, checkMs: checkMs, sync: sync, paint: paint };
+  W.__afkScarab = { SUN_MAX: SUN_MAX, isSun: isSun, capOf: capOf, sunOf: sunOf, sunText: sunText, ID: ID, FORM: FORM, MS: MS, K: K, POW: POW, BOSS_X: BOSS_X, need: need, fx: fx, fxText: fxText, store: store, owns: owns, equipped: equipped, active: active, claim: claim, evolve: evolve, addExp: addExp, msTotal: msTotal, checkMs: checkMs, sync: sync, paint: paint };
 })();

@@ -703,7 +703,7 @@
    "afk-autocancel.js",
    "afk-bufficons.js"
   ],
-  "packs/p-d32605f19655.js": [
+  "packs/p-3afce64cfdd8.js": [
    "afk-questweapon.js",
    "afk-expedition.js",
    "afk-bracelet.js",
@@ -764,7 +764,7 @@
    "afk-bosslines-data.js",
    "afk-bosslines.js"
   ],
-  "packs/p-f34334775964.js": [
+  "packs/p-1a368c80decc.js": [
    "afk-bosswatch.js",
    "afk-skillup.js",
    "afk-dreamquest.js",
@@ -888,7 +888,7 @@
    "merged/anticheat.js",
    "afk-antisl.js"
   ],
-  "packs/p-97040db0b733.js": [
+  "packs/p-9524d00ded16.js": [
    "afk-paragon2.js",
    "afk-paragon10k.js",
    "afk-clancrest.js",

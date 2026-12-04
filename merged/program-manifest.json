@@ -128,18 +128,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wbraid.js?v=1438fc307d30",
-      "sha256": "1438fc307d30a2bca4e983d729789fa11a02a612875f5d7fe0d6c22d066a4047",
+      "url": "afk-wbraid.js?v=9d30855ec4e5",
+      "sha256": "9d30855ec4e523b59d767acfd4f4028077ec454abbc8233dec0bf0ada2b09ffa",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=c6404e15600f",
-      "sha256": "c6404e15600ff000993f9c3528471764e50cc971c91410008b68cf02e1fd1ba6",
+      "url": "afk-wiki.js?v=2fff878c70f2",
+      "sha256": "2fff878c70f220003297af55a28b051eb0239fb9f85cc3708765617aef467d1f",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-worldboss.js?v=0887b93fef6e",
-      "sha256": "0887b93fef6efcaae1a3d5aa947547856d7f5bf89a16d3abdd5d9bb3d5c9475c",
+      "url": "afk-worldboss.js?v=b9485d98639f",
+      "sha256": "b9485d98639fe66a911880350ba1a1bfc2bf9d4edcd4037c0e7e63b5c775efea",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "56f2e5c8bbd3f592f40b58f26dcdc27e4538a582a8a62985b74fdc51fa0a04b3",
+      "sha256": "e697f7e43094b9e8140194cd8b0df1f70aeca5974c1f01b0e8d71237e0a154bb",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "bd277c9c115f6120db9fdd2190d3ce1ecf2f97fe72fa4ced569e178d59c05673",
+      "sha256": "6b6a6be5173a1b4341b80436ab7100958db2b5ff9148a0703767f3b3990a8317",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -668,6 +668,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "packs/p-1a368c80decc.js?v=1a368c80decc",
+      "sha256": "1a368c80decc035ce1fb71ecf4ce3498a73aef80b31b2013a38e34f820ef4c5c",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "packs/p-1a797b567aef.js?v=1a797b567aef",
       "sha256": "1a797b567aef727c335e90b16d07aa91731f45e4079b7e87462237a9b2b547a7",
       "type": "text/javascript; charset=utf-8"
@@ -700,6 +705,11 @@
     {
       "url": "packs/p-3ac2c97f2862.js?v=3ac2c97f2862",
       "sha256": "3ac2c97f2862e8c0d0dcd6e2af8abc37ac0f1af519d6272928932c04cadb9cc9",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-3afce64cfdd8.js?v=3afce64cfdd8",
+      "sha256": "3afce64cfdd8c26bebd7035d81c3873cd2ed3e94dc9179ab0f1207d8986c5a1b",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -753,8 +763,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-97040db0b733.js?v=97040db0b733",
-      "sha256": "97040db0b733930c79105f3ff0289a92e53afff8c047c8735eab54edb52bb30e",
+      "url": "packs/p-9524d00ded16.js?v=9524d00ded16",
+      "sha256": "9524d00ded1646dd8a44100c08e71e2832bda3fd37425dfaf09c09857d53cbbb",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -858,11 +868,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-d32605f19655.js?v=d32605f19655",
-      "sha256": "d32605f19655039a48030df4f35d9824f1d2853da6ec7c72091cb717bad77f55",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-d96bb2a8113c.js?v=d96bb2a8113c",
       "sha256": "d96bb2a8113c6761554561e431baced6a78e02177c1038f6f59518290c98e604",
       "type": "text/javascript; charset=utf-8"
@@ -905,11 +910,6 @@
     {
       "url": "packs/p-eda934054234.js?v=eda934054234",
       "sha256": "eda934054234251a0195d11c61498e5d25614b0f263c7c39f6ad92ac5c80129f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "packs/p-f34334775964.js?v=f34334775964",
-      "sha256": "f343347759641d1c831dbd31cebebe81dafba2acea935f61075fffee863be7da",
       "type": "text/javascript; charset=utf-8"
     },
     {

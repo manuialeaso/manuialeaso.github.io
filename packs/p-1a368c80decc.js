@@ -1981,6 +1981,7 @@
           if (!m._twisted) gainItem(BADGE, 1, true, true); stat(act.id).kills++;
           sys('<span class="font-bold" style="color:#fcd34d">👑 ' + esc(b.n) + ' 倒下了！</span>' + (m._twisted ? '' : '<span class="text-amber-300">得到 王之徽章 ×1</span>'));
           try { if (W.__afkBossCardKill) W.__afkBossCardKill(b, m); } catch (e2) {}   // 王者卡冊（afk-bosscard.js）
+          try { if (b && b.type === 'dungeon' && W.__afkSunExp) W.__afkSunExp('mb'); } catch (e3) {}   // 太陽神：副本王每天第一隻給這一級經驗的 5%
           end('kill');
         }
       } catch (e) { console.warn('[AFK-mapboss] kill', e); }
