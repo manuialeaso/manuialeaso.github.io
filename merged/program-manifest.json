@@ -3,138 +3,8 @@
   "build": "giran-0.8.25-d956b0107e85",
   "files": [
     {
-      "url": "afk-abnforce.js?v=89425fe81415",
-      "sha256": "89425fe8141536698745522157d22bda9dab8fd774efa8e4ddc84f99c6c78837",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-aden-quests.js?v=b9083865c4d6",
-      "sha256": "b9083865c4d63fb11ec950687d77df5512238dda217d77f653705ee2a862c8e6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-affix-plus.js?v=d8fd165b785d",
-      "sha256": "d8fd165b785d1aca4d879a9de48bc487be02fff5d7c57fef08a3a2b9e2c7bda3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-affixup.js?v=568509d2ea9e",
-      "sha256": "568509d2ea9ed33ba7c797e9f30fc73af480c462a220c99cbecc874b47cbf9d8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-allygear.js?v=f316bbb93988",
-      "sha256": "f316bbb939885d9eeeaf866ad4e8ba4cf103e07fb82ec7f7e4efc44f1fe00a72",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-allypoly.js?v=de3f962c3113",
-      "sha256": "de3f962c311377f5b343341f84d564639a75cc91ae6ecdbf840e56830e2981ff",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-allyslim.js?v=c4899c933bec",
-      "sha256": "c4899c933bec3d9d857f7f839e54b6e1710a2ed4b580d1076e65653808ab265d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-analytics.js?v=7b355d576ce5",
-      "sha256": "7b355d576ce550d0cd825a131ac939d4ddda000e833421b4acfae907ba1d0205",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ancdrop.js?v=2211ad2790b2",
-      "sha256": "2211ad2790b2dbf6cba6648ec5665e88fb26f34092a5cf4d487d676e0374436e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ancient.js?v=23a1e1e107e2",
-      "sha256": "23a1e1e107e25f995c1f0ef9ac322ac5288e85b17be7813e7655e46cfcf89d7e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-anim-sheets-data.js?v=07cd9ce1d15b",
       "sha256": "07cd9ce1d15be49a671a4cae634806cfa42df0cabbcdcce36c246c9ff3abbab2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-antisl.js?v=8f6857e03916",
-      "sha256": "8f6857e03916f4af92bdd0040be96c4d7b8d1ec68299be377aa8173d40b5c00c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-anyclass.js?v=8fbf0b804e02",
-      "sha256": "8fbf0b804e02c90f98e2bd635cf9f450d9e75e4276dbcd6ad43c3f504957054c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-arrowsmith.js?v=db0a76286e41",
-      "sha256": "db0a76286e4100baf6697540e72255b4f2c15b5f68c918348d11e0ac3ea71a50",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-art-v3.js?v=6e4ca0974ea0",
-      "sha256": "6e4ca0974ea0c3901c3498a86378086153f523b78c1b76439017469bdac28afa",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-artfix-data.js?v=e70ae7477047",
-      "sha256": "e70ae747704784df72ed1ef87532f4f040e76eb67eb484283da4bc64450bfe6d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-artfix.js?v=a0078bb31ab5",
-      "sha256": "a0078bb31ab5a47740516f1b20c7e22752908f2332666b829a5fddb1af0e23cb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-arts.js?v=a28005319910",
-      "sha256": "a280053199109ae2cb90c15e72a5c50f7771185a7c4ce1dc8390f3c43347ec0e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-attrbatch.js?v=499133ae0190",
-      "sha256": "499133ae0190e61d29f0fc4da2520bdf5d0a4f0a946d32d3cb3f3bbbed0182b1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-autobuy.js?v=0b3c6ef1f6b4",
-      "sha256": "0b3c6ef1f6b43507e3744633980d9ecfda8a8b435585008c3c5b65f03cbb730a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-autocancel.js?v=0cdc48e598d7",
-      "sha256": "0cdc48e598d76edf8fd99e176e1c6a60f462d2701b80312ccd68174eeaff8378",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-autoreload.js?v=42d0104819e7",
-      "sha256": "42d0104819e71cbc5a05d2a366e88d785f3dde609866210bcdcf8d2ef26d7c80",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-autosupply.js?v=bafee6c056b4",
-      "sha256": "bafee6c056b4c4744198747aad6503881aba23358afa4447921708a85c1a7255",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-autotaunt.js?v=1bfc9a6cfb91",
-      "sha256": "1bfc9a6cfb91c543727c57f873da45a8f608f41db5ad15dd7ca9cf6acb9c35c7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-avatar.js?v=645fd5dff69f",
-      "sha256": "645fd5dff69fc53a7e9acc3aaa76029c843a69360315d1615586c61882a33ccf",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-awaken-ext.js?v=ec38069a84c5",
-      "sha256": "ec38069a84c517755aa267c5e88e511a27fa1c9dacdd0bab0f6efb35ef53d4a1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-awaken-road.js?v=a41d410b470d",
-      "sha256": "a41d410b470d27942fccc6151d8a5ebb74188610a468efc2c698b1850f5ec038",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -143,118 +13,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-awaken-wiki.js?v=16ab151349fe",
-      "sha256": "16ab151349fe1d4c551a65a393dcaec0d46e1c2384012c946d9d68a9bbfaafa5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-awaken.js?v=e7a1c07df8df",
-      "sha256": "e7a1c07df8df5d4cb84863aea2559f037a3f2b5074383c22f46cb2d9926e303b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-awkmerc.js?v=566ae409df78",
-      "sha256": "566ae409df78b8284248372a612c350b39116d45ddc4ada6b655f56b0d4a8490",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-backnav.js?v=44bd32c799d2",
-      "sha256": "44bd32c799d22aff1af8c078ffca73bac825d4ddacc0900874a7e39298a1b93c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-balance1101.js?v=31e2697ab097",
-      "sha256": "31e2697ab097f45a879dcf31e38396b9a83be04e1bc3fa40d4046f65cd568833",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-balance1102.js?v=578d4d4e3694",
-      "sha256": "578d4d4e36943d52b0d2782b7e002b6d1dbb2ed93b48931fc7844be8afc36637",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-banner.js?v=46eddd214a87",
-      "sha256": "46eddd214a873a1c6a567042db1949fe1d4c2265d4f81b79af7ab62583bc7709",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-batchenh.js?v=b8f349aab60f",
-      "sha256": "b8f349aab60f4e83cc9db22c3253a6c0090b92c4582447cc0c51c3573c6fffd9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-batchopen.js?v=c996df28a467",
-      "sha256": "c996df28a467c825179dc70b4318af95cf55cfe21377eef7e50c0cf29af0882d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-battlebuffs.js?v=ad08dd1f6ed5",
-      "sha256": "ad08dd1f6ed52cd667a828ef08e55d50ea795a37c38a30db17964f134b47c59a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-battlehud.js?v=ba0bc3e100e6",
-      "sha256": "ba0bc3e100e62245def604c4070a66776d70f83a58cda843168ef9f94eb0c568",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bgboost.js?v=f84ad0c89a45",
-      "sha256": "f84ad0c89a4518a400d882634261b2f1087e0325ba35b540c7388eda283d672b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-blooddia.js?v=ac4cbace95f3",
-      "sha256": "ac4cbace95f3d02fb0a70213ef5fc8e165ae6a5a95d7cd25297adfacd88a594d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bloodline.js?v=f0901204fe71",
-      "sha256": "f0901204fe7107ca7f89c37401ac5edc1328d165cb9dbb4285286a98daf602e5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bmprice.js?v=02f6c2013918",
-      "sha256": "02f6c20139188a33ee90e22e31a4595ad22095a431a2b91cdd4433075ce15ca2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-bodyflags.js?v=57110a9af344",
       "sha256": "57110a9af34407ff7f3cf0b0a66e5b1d5e98329f7fac13f0fa0bdff59ba97d74",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bossarts.js?v=3574a15f66c0",
-      "sha256": "3574a15f66c025940282bb776fcedbef3cfb18966ac44570c7ec3ac34b5124c4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bossavoid.js?v=6caed21cf66f",
-      "sha256": "6caed21cf66f3ec21d94082a6ddd0fa6ebea6153e52d420cd5a143276b58ece4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bosscard.js?v=f17174c9c39a",
-      "sha256": "f17174c9c39a7686fc12e77a2345c515f5ea6d7654068139209d145b9c0b7993",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bossdrain.js?v=7d1fd22e50c9",
-      "sha256": "7d1fd22e50c9c677be567df5fb2bc999bf6b2de4787d679b700c0a45e5570b1f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bosslines-data.js?v=c9359c48f4b3",
-      "sha256": "c9359c48f4b39165d1b5aaffceda8280a898ba89ca9bdd819657ad4c684ffb42",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bosslines.js?v=1b420fb5efc6",
-      "sha256": "1b420fb5efc6d765bd028c15153552d20bf8dd0721e202359e65e0c665a49e3a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bossrelic.js?v=251c988a57ee",
-      "sha256": "251c988a57ee9c69b4a9a866291d8e8cad3ce8349acc07a2bc8238cb4a3f5f77",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -263,348 +23,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-bossrules.js?v=9b63d1072c61",
-      "sha256": "9b63d1072c612e7ca16caf31b113ddd2db9ce0c08885f3a7b5eae78286ec4c32",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-bossstagger.js?v=3fdfb57ab386",
       "sha256": "3fdfb57ab386d44605ebd92c78dd7fd795a8ae9447be937bddcac4a93220b0a7",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-bosstrack.js?v=f82e885a4687",
-      "sha256": "f82e885a46872b901046290fbcc9d04fb15b5ef685d6070ac4a6df5193c5ac75",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bosswatch.js?v=e2a6fb63a45f",
-      "sha256": "e2a6fb63a45f87829f4e0c76de6716adfffba030ee4b81d38325e5cd7d07123e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-boxkey.js?v=52f73b9c89ab",
-      "sha256": "52f73b9c89ab5307a4d9a2192b669afefe2a5b173277f1ed935eb1a4c8ec1f70",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bracedim.js?v=79f8a175edaf",
-      "sha256": "79f8a175edafaf289a74f5573074f0f5a4a94a5df98b56a9c7b3ed5454cc2cfa",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bracelet.js?v=7fbed2237cfc",
-      "sha256": "7fbed2237cfc1dfa36aba9fd4bac66e3de0421fd50d2a883c343117ec75f9b88",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-breakskills.js?v=fe1fcac566b0",
-      "sha256": "fe1fcac566b03b51b132c9f2e74036d4116360927c19bbbf242c5503a07ba277",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-bufficons.js?v=253a61236975",
-      "sha256": "253a61236975e4c1209a509587269e22643fa640d957fb08ce639a26d52e0408",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-buyercompat.js?v=beccce431ae5",
-      "sha256": "beccce431ae5833886780717b8a446f1f6a017949d8c69e3405c2401cf5817df",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-buyerprice.js?v=30976cabcc84",
-      "sha256": "30976cabcc84eed845d0a0f7a1cbd6376a236a175570ac69a6cd3d3a038b9480",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-callally.js?v=efae3df471ad",
-      "sha256": "efae3df471ad70d7ca8f17f84e6445ccc42ef1f77c032f833fd810bd17c9b5cc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-caps.js?v=8fab74fdc330",
-      "sha256": "8fab74fdc330af491f40a3e9d69b6937fd00d233c793d4218f4edac9c55beb7c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-card-ascension.js?v=249cd78e6368",
-      "sha256": "249cd78e6368429a52ea44c0ea44f079f01d8d1c58e08a3e7aebbf35f5cec271",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-card-codex.js?v=4855cd38974a",
-      "sha256": "4855cd38974a302a0b54f817f281da8ac99a06f027b140d688a383745127605b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-card-combat.js?v=3169c4e1b56e",
-      "sha256": "3169c4e1b56ea33cfec74f7bdd577377610f2f000bbefd0e1f7adba4c0b71ead",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-card-forms.js?v=96b917dd7d3d",
-      "sha256": "96b917dd7d3dedd2194f1cd1ed91308bac759cc8f6fef7746632f0ea35c4b74b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-card-fx.js?v=a58eaebc0bb7",
-      "sha256": "a58eaebc0bb7a44307a50a0eb37d3a64257a89d594584e67aa8d91823e007371",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-cardplus.js?v=a2ff2e19fa79",
-      "sha256": "a2ff2e19fa79caeaaaec84b474f774b0c598ac065aa4f5b941f502c899d9049a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-cardregions.js?v=4a398b3c1b29",
-      "sha256": "4a398b3c1b29ac265ea999ef0d041ed3a8eae99602bea0181d5baafb8e102cc9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-carve.js?v=7709d593a444",
-      "sha256": "7709d593a444a4692599f8e44a62802d42c261d35ab3b535af17a498aa97c528",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-castle-guards.js?v=537889617e0e",
-      "sha256": "537889617e0e3d837d5c5f24fdd925a931e3b83d4dc1d18ed3b2d25c02f53ea8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-castlewar.js?v=14009158dd14",
-      "sha256": "14009158dd14bc167e2f0eccfbed1232f91ad8e5f4b95183e4e18c000669eac6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-charm.js?v=7008dc965a58",
-      "sha256": "7008dc965a586ff7e1fa3ca4c5371136c6310770c03fe8482ad74380479b604e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-cjcharm.js?v=b43143d48115",
-      "sha256": "b43143d4811526f7d2c71bc93800a17d1a7c2e1cd14c7a5c4ced013f541d9c46",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-clanadmin.js?v=2dc642f1f4fe",
-      "sha256": "2dc642f1f4fe0e254865f4c61eb2992a223c5733ad797720cdac08229a9ff8f3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-clancrest.js?v=159bfaa15d2e",
-      "sha256": "159bfaa15d2ec9bb876527ffb2274b963750429807db85858216a2b3c6ff7665",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-clanfix.js?v=75a0842ffb44",
-      "sha256": "75a0842ffb44599783822ed6403d7e3ef3282c5ced8d21e634011de9736c2609",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-clanroster.js?v=57ca5de9032e",
-      "sha256": "57ca5de9032e81bd253e70ae733c3f937fcf99465b2c9518bfcaf8eed4fdb112",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-class-saga.js?v=edee324dc44a",
-      "sha256": "edee324dc44a9492d990516635cd1347ebd8f1d1f495f1f890c2a9e17ac68550",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-classic-core.js?v=3d67afc75842",
-      "sha256": "3d67afc75842c518962e6f37b1b17d5b89584fd3875499d13a4ea842c37b8e3b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-classic.js?v=de44d76b83a0",
-      "sha256": "de44d76b83a03a13b2f08e086e8769bb9043f195f2516533bb756e26ba50c792",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-cloth-art.js?v=97b0e6615b71",
-      "sha256": "97b0e6615b7170ab2a45d5d542e7f50c3ba4832c0359dc8f5598ed43b2c46ba8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-corrupt.js?v=ced373e81eeb",
-      "sha256": "ced373e81eebaebd40bba6110843a13f2a40897cc63e22dd36659e23ef19b4c5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-craftinfo.js?v=2f6839046b8f",
-      "sha256": "2f6839046b8fbf29ce8cdb8784640a47b8aa345113e5dbcb1fea38dc02921208",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-craftlock.js?v=c9f67d1480ca",
-      "sha256": "c9f67d1480ca4a9f603b0195212f05a15726a5dae6d8e39b474bbcce2443cb6b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-craftui.js?v=709d1498afef",
-      "sha256": "709d1498afef74c4f1842a18da51390086028c6f9add7d76193206a34b069a8a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-cursebatch.js?v=5ededab1ee53",
-      "sha256": "5ededab1ee531b5377b56a5051297016cce85aea1cd078aaa627bc6aecbc5726",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-curves.js?v=34853bcce25c",
-      "sha256": "34853bcce25c3acd7fec6831267dab9e62325c645f0b4a4c0b2985dd13c0dec5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-debuff-rules.js?v=855fffbc4678",
-      "sha256": "855fffbc46784e1f9167b35461306b6996c146a5eaf17c0f96f0eb5ac8164ea7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dex-extra.js?v=591048543ea5",
-      "sha256": "591048543ea5f02f7e749498d4e3a95948d21cc4d9345f3ddc48f2b772f95ef9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dex.js?v=9c43f8fdef08",
-      "sha256": "9c43f8fdef089722d086b65e42473ae72c9a7636f0a8ccbb37d06f80dfdcb013",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-diacost.js?v=503d9196dcd3",
-      "sha256": "503d9196dcd393a2dc5bc6162b31d6d623ddeb58d40c3f8e15bcf6fab3791edf",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-diag.js?v=1806142a0eba",
       "sha256": "1806142a0eba4f31b49ee65e1b87a61d02d9429828a1b3d7358263822962c916",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-diagreport.js?v=8eec8d4c94e4",
-      "sha256": "8eec8d4c94e490e80713df1547b9c9988340298c65f5ffab2fa693de71c00399",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dimarts.js?v=dfbad55084e0",
-      "sha256": "dfbad55084e0888d376952eb93c74164448ae2a865e980a785be7ce81cd56bee",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dimarts2.js?v=66ef79edae0e",
-      "sha256": "66ef79edae0ea4dac3d92f4588879f2fb851df57db7aa9a0cde8ff011fb232ad",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dimrelic.js?v=2f1c7650d645",
-      "sha256": "2f1c7650d645ccb5db73efba23fd142b22156e3cce8011cd808cc90e306d68a2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dimrelic24.js?v=9e6a29e44e3e",
-      "sha256": "9e6a29e44e3e5841b65f393fedffbae97d9f6d2235cd8b7db66a1f1dd7f7aaeb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dimrift.js?v=2c3cba55cd4e",
-      "sha256": "2c3cba55cd4ebf9852f9ac459a1eb6a96e7dfaa63c605619d1c1074766d49a1c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-display.js?v=d126f73ab790",
-      "sha256": "d126f73ab790eb556ea57c4de6a011a28ba36177ed8654b37ae2d87aaec89609",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dmgfont.js?v=a9b857a300f6",
-      "sha256": "a9b857a300f6822ae8b19c03fc8d06bfddfedb24dabd7f41ac1f1b124409a74e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dmglabel.js?v=1746ca026fbe",
-      "sha256": "1746ca026fbe368d6ea4980dc6b01e286c55b26f920ac32ff3ad2c8485257a04",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dograce.js?v=8ea33350062a",
-      "sha256": "8ea33350062aa3a00e37a3c8a5dbe26f3e9dbd41382979e928744c468d5eeef6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dollaffix.js?v=2e8a09410a19",
-      "sha256": "2e8a09410a19f5978f7ded1a1c8d3ff9d7c3de24319f7afcecb6a24d1fc55cb1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dollcursor.js?v=19e56e26e96e",
-      "sha256": "19e56e26e96e308530bdb04df4178c5441519f2d10470de8f22dfbd247a8a317",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dollrift.js?v=21551dcd9f63",
-      "sha256": "21551dcd9f6307f7dee695278ab5eac10d71becabe6f597e203ab08f1637c379",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dpsdetail.js?v=679b5100045d",
-      "sha256": "679b5100045d6070f3e564b7af732f5851ebe56d1a04702371de259139818e7d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dragon-npcs.js?v=f8a3881ba538",
-      "sha256": "f8a3881ba5384781bc83405a30a3fd1497348f5850c4def15cc22fa0db7dd942",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dreamboss.js?v=0ec3e12f35a4",
-      "sha256": "0ec3e12f35a4684740f428643d9e9e0a22f689d5f646783b20c4b655bc9150af",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dreamcost.js?v=1593ac2798ca",
-      "sha256": "1593ac2798ca5ed4946a797c56b313612aec53c8f2d5afd10f9de2ddab6b3f41",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dreamhell.js?v=33fb3b4a451d",
-      "sha256": "33fb3b4a451d11f3f62370ba3f7a20310a6beb1c86e12378385c553c092c93d5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dreamquest.js?v=9953a012dbfd",
-      "sha256": "9953a012dbfdea5591f098c9bc5f12386212fd5a5516fadeb6ba78fd3e40eb29",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dreamstar.js?v=9e5057b13f74",
-      "sha256": "9e5057b13f74949dc130a7fccae42b46742a8206c70767e0ea62ba324c5b34d3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dropcap.js?v=34bafa62417b",
-      "sha256": "34bafa62417b241511043b7b40dcbb44c2ccb4afdda42f0fadb182d67483b821",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dropcount.js?v=0cf7ca87c1bd",
-      "sha256": "0cf7ca87c1bd22fd1136278e9949e4439af56c4af95b48af96414c35520b748e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dropcut.js?v=9a60947a650c",
-      "sha256": "9a60947a650c7335aa64f74a61ca7a1366b2ebbc6fc9032b8397f0afd3999686",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-droplog.js?v=88b5e897b895",
-      "sha256": "88b5e897b8957786dabc59ae3d11763bc45e31d36742db3d10876a494c9ed875",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-dualele.js?v=08d6b1c36ec5",
-      "sha256": "08d6b1c36ec553efc60e113f4a81732ac247a39096a3ff7e40a695431d0aaa60",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -618,111 +43,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-echorelic.js?v=67eebca10e7c",
-      "sha256": "67eebca10e7c39b1df7d58941625e9cb856f142a1ded53502cbace18fbcea355",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-enemyx.js?v=3d1af3b4266d",
-      "sha256": "3d1af3b4266d9a012ba1f0b830b20718a4b5d645cd245519209896e8b56a5ba5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-enhtarget.js?v=69f5c8ceb8a0",
-      "sha256": "69f5c8ceb8a0eb50838fd45bb15645f3f59ceeda9289f3b01fd4a81e6c1942fd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-eqlist.js?v=6daa597c1fcc",
-      "sha256": "6daa597c1fccdd9b5bda342d425898b609e4485d940d4d57250c5ff34433327b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-evolve.js?v=b54711e2ef9b",
-      "sha256": "b54711e2ef9b03de0d44fd5fd7aa5af7b65d8e81c4e5642398760abcfd73ef96",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-expedition.js?v=e7239eb4abc6",
-      "sha256": "e7239eb4abc67686918eb920973f39e11f374d264942cfe7e28fa0250efac767",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-explog.js?v=234a06e7a1f0",
-      "sha256": "234a06e7a1f037d596524a4ebc400737be32da187441115d8b5b560d7ec94316",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-exprebirth.js?v=9c76549115ff",
-      "sha256": "9c76549115ff47f02b4c7ebe7fcdea36ea42daecb5e23d87fed78f5f92ee1d99",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-extradata.js?v=0929c517dcf2",
-      "sha256": "0929c517dcf24e58dbb0c2a8e5715e5708abf25866b32a1a33abbeac39c8f72f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fastlz.js?v=c206796e71ae",
-      "sha256": "c206796e71ae5e4490155b8b4499352c7e6e6fc670cb9cf607052f5a3d7c59fa",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fate.js?v=a00f7282c9a2",
-      "sha256": "a00f7282c9a2130601cb55e46044d258e73208e76b55420c2810860f8f6dffa1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fglag.js?v=f4e560c777da",
-      "sha256": "f4e560c777dab4e3c392b3d767787945028a8ad53f61a0dd2835106b2f538654",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-finalboss.js?v=b549d1b675f8",
-      "sha256": "b549d1b675f8a80ff6ac491804db78f7dc0cd7b2f554b49ee6c0b688527e58c7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-finaltiers.js?v=06e615c322a8",
-      "sha256": "06e615c322a858685dbdff0c5d09bf7260dad163c927e7fdd8a8cf2ff2a4b0c5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fishing.js?v=3e99f1535800",
-      "sha256": "3e99f1535800af17bae9ec48869ee0e5f7dc2b0e87ba8500a97bca022e6c2fdc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fix1030.js?v=11070b0ba469",
-      "sha256": "11070b0ba469f55fd441cca7c04fe54cc26e54449a2665397cad58d448da41ef",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fix1031.js?v=daeac30728b9",
-      "sha256": "daeac30728b9be9a22f5fc3f3a5b49320943a065a39aff6fb2b11a3bbb2e519e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fix1101.js?v=5a574ee8f062",
-      "sha256": "5a574ee8f06267a0d1ba505eb1935c2f30ab38d36cf52fdb2c99a9ba05b1d9e3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fix1102.js?v=002143bd9e33",
-      "sha256": "002143bd9e339e305c12ab0baa43cbd8c1d2d3153af75427f6b15bedfe865e5a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-forged-sprites.js?v=22ab08dfb41d",
-      "sha256": "22ab08dfb41d2817d9b63d4e9f8c07331d6e3ec95edb06ce1baac44ab40fcba6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-fpscap.js?v=324e8dd43f59",
-      "sha256": "324e8dd43f59e0170985c9488dde6af28083b9f7381496ce836b324314d514a4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-fullsave.js?v=cce302169c9e",
       "sha256": "cce302169c9e3258942825da67f7ea9ef0862ea39ae2ca00a50009253a37f1ab",
       "type": "text/javascript; charset=utf-8"
@@ -733,403 +53,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-gamehall.js?v=dfda132310b1",
-      "sha256": "dfda132310b122b0f83e9df9553ba5ddc9c284dec206531dc871c5fdc6c3abd6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-gdrift.js?v=9ef7063ecb39",
-      "sha256": "9ef7063ecb394a5fab575c2cc76eafbe60adb529f566d088a79c502f6cc9f206",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-geniewish.js?v=3c4a797c3572",
-      "sha256": "3c4a797c3572e8635647779a41c82e26c1917b832275db14f8a535af801912cc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ghostship.js?v=6ece4f6fe248",
-      "sha256": "6ece4f6fe248a5a284c6a17b3096ba27d3da596a83b3c45b0b96e365bc8eed09",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-giltas.js?v=4685e473346d",
-      "sha256": "4685e473346d4be4dc62252a40f853fe4c64f36427cf7b144c5aa15e553f5f2b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-gm-skills.js?v=b8729b9ffd52",
-      "sha256": "b8729b9ffd52ce94be28f38bc71c3ca300429b082a0e38e4b2e38a8a9964b21f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-goddess3.js?v=749ca454cfd4",
-      "sha256": "749ca454cfd4fad4047add4720134782ce20e8dcceffec43d22c0b42ab1937cb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-gptart-icons-data.js?v=e1f62a94f46b",
-      "sha256": "e1f62a94f46b9a10ce321c02538e183e51243889dd1ad02aa525d41e29382dea",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-gptart-icons.js?v=6fab114ff7cb",
-      "sha256": "6fab114ff7cb6b3e4319ac99e199be4059cf80fb403f62918529a9e088c2f351",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-guardmats.js?v=17a433d0e35f",
-      "sha256": "17a433d0e35f5cd7de32b3dec704ee9162fc36750e8ce90da4c32eae07567e29",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-guardring.js?v=cced9175ddb7",
-      "sha256": "cced9175ddb7fc220aa48a326383cae4f562b50a08fd3e25eb4fe38d5617859c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-guardup.js?v=8b018f257d5b",
-      "sha256": "8b018f257d5bfb8876005a6aa5d6ea0b5208d94d701ae9dfb1593be01ab01820",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hadesinfo.js?v=15da8387119d",
-      "sha256": "15da8387119d631ec6e320c242ca9cdbe6de32e1d33a27ba1fe6b4d757c295dc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-halpas.js?v=000f4a363299",
-      "sha256": "000f4a3632996b2711cd9e27be823e9d08db5eb3b6d8863ca0c838fffe082ac5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hardin.js?v=296a89794a2c",
-      "sha256": "296a89794a2cf1172a06ada0843a33d3cb756547b4e5cc0e7f9ad0feca496130",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hdmobs.js?v=e71049d36678",
-      "sha256": "e71049d366781bc1e054d6a5d070aa4b07bb92ac496aecb13d6d23147b801cde",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-healstat.js?v=8a91de174873",
-      "sha256": "8a91de174873a53407b3b65f7e2d9ad12f4b859d1abae5c7e67a9ab08139fe75",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-heartbeat.js?v=4f2f0b1e0ee1",
-      "sha256": "4f2f0b1e0ee1426228012b05f03acbc3457e87a1d998fa6e9859e8f6e7800bf5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hidden.js?v=17f5dee6d52e",
-      "sha256": "17f5dee6d52e2e9071781ed907d30d5bb36f006b60d3337d92c0b2a31f1a4216",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-history.js?v=d66edd2d5320",
-      "sha256": "d66edd2d5320aabb853fbfd2c9dfc1c3110d0585bc51216886d39ac8e91af990",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hitstun.js?v=48cb9b4b2955",
-      "sha256": "48cb9b4b295539a02056b7cff9205667b6e8440288c037883aa2c2c9531830ba",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hotbar.js?v=8d17e62fc7f6",
-      "sha256": "8d17e62fc7f6d72ca033cac55f76df8a6b78fb3126557e48c55401c68f725df8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hunter.js?v=48de4ddc2458",
-      "sha256": "48de4ddc245845a01db5e62f29ad0c1f2e1297f73e469bb98c95e1cd73022253",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-hybrid.js?v=fb006a9c4da7",
-      "sha256": "fb006a9c4da7ced944222b137ca7b3b8ec29a854d12f6547d95b95581f5b3090",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-icon-fix.js?v=c5aeec7faab4",
-      "sha256": "c5aeec7faab4eea4cfb6ac201b116ab9b4be018c076c26b58f723cb4db5836fb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-illufix.js?v=d4806c4f9e9b",
-      "sha256": "d4806c4f9e9b477ffaf0773bcc3a0014c0ca8b116b0d84b11dcac0fbdd93999a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-intdmg.js?v=fde77508177e",
-      "sha256": "fde77508177e57d124ebbc3ea14f7394ca209f623b39b02dc258df83dfbc6bda",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-invlist.js?v=8f771f385272",
-      "sha256": "8f771f3852722306729fd2a91a6e0a52c262fd31dfeec5c43b8ff12c19884345",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-itemguard.js?v=6e610087981d",
-      "sha256": "6e610087981d83052aadde6dadc05cd13823c6add708d4818d8debb53ad66216",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-itemsearch.js?v=e0b00b61b402",
-      "sha256": "e0b00b61b402dedc127ca87248e2d877859de6b36230a53300d2e3d77ca61f17",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-itemui.js?v=214a4720350d",
-      "sha256": "214a4720350d95f2e7c2169f62034a199fe59892965cc7fe3b454641965609f4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-junkmgr.js?v=48da09305a18",
-      "sha256": "48da09305a1871c6182c6c39763a7c34646b1b392406c72992cd77a8e02764de",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-junkquest.js?v=62595c78e62f",
-      "sha256": "62595c78e62fc18aa65d9f13edd35b4ead1d36ee5a8de3f45d1fce90b1238367",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-killlog.js?v=b67c77a56158",
-      "sha256": "b67c77a56158791d2225018d441cb9699f7f9122d49c9cb5ccf7ed4b3c80276c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-knight-shock.js?v=18dd1bdb485f",
-      "sha256": "18dd1bdb485fa983d2a9d57b06ebc0406ec17a5e9e1b33fa189eecad8d085a54",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-knightnames.js?v=be6398943979",
-      "sha256": "be63989439791a4a5c4e12ef9445d49c1f8b03942e3321b38569ce936e91c034",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-kurt-hunt.js?v=e4bc2a491c72",
-      "sha256": "e4bc2a491c72a2ed105afccd843a95ffebb9c747954ea1526d4a2bc4c9dd133e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-lazy.js?v=f24c307989d7",
       "sha256": "f24c307989d73eb2778c2672f2d3669a27cbb2b4d7246f4cc1959df8e2ccf99d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-limitbreak.js?v=4764c9f97a97",
-      "sha256": "4764c9f97a971a6e5e1606b7a74a3482fef7c434af97be883b1b370e41b2a196",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lineage-skin.js?v=5db10ff2e55c",
-      "sha256": "5db10ff2e55c955153a7c3711ee0f8262ee79fd074fda6c8e852927900628c8f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-loadslots.js?v=a892a09a295b",
-      "sha256": "a892a09a295b83207e4d2844a06cf251e1914431aa6d037c33b80a9634e4bb88",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-locksafe.js?v=e7a6ebf51cae",
-      "sha256": "e7a6ebf51caeac1e5b673edc9d8d21d559fef08dc822e1771f837637f665e5df",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lore-kit.js?v=bb92a7cc4048",
-      "sha256": "bb92a7cc404836cf4f928d86a613c842fa7431c8ebdc8b84ee6602a7877d4caf",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lore-main.js?v=09d2e7842d16",
-      "sha256": "09d2e7842d16cfceca592ebd3f0519d2597bf5d3260678de812ffda5f529095b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lostshard.js?v=7edb6dfa58c4",
-      "sha256": "7edb6dfa58c4583d508747055343928577a810797db45af0dcfb5e3992ed4bbb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lowend.js?v=64a939dd2ea3",
-      "sha256": "64a939dd2ea3ff16922a2d7cc587419ffe9a910c04222607a9238ff041b7e429",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-lzcache.js?v=c466838d97c0",
-      "sha256": "c466838d97c0cfcd111172fe755c5e4a949e3f02441b179d082b40ad1f24dca7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-magefix.js?v=c12862830af7",
-      "sha256": "c12862830af784e3cb3039d3a4ae45b0d4f5f11a792c40ef8c68ae771c968bc6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mapbar.js?v=35c2504cb43c",
-      "sha256": "35c2504cb43cf71ad7667d38fb1727de3f94e43edb2f643473ef0d72375590f2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mapboss.js?v=d8219c9b9c1c",
-      "sha256": "d8219c9b9c1cac890b3566cff06379d96d39b29f34313a208b996481ad0a66e7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-maps-data.js?v=050a19786d9d",
-      "sha256": "050a19786d9daa9c0eefe76320edd62724b169862023aa826a470777eef32421",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-maps.js?v=87b6ede6080b",
-      "sha256": "87b6ede6080b76d7d355e45b7b54cd0055b7d50fb91fa706e6f50680e789cb9d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mapsync.js?v=8e09a12b398e",
-      "sha256": "8e09a12b398efbfbcb33abfd563d8375d0833ed849f08b980958f68d59be9ab8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-marketnocard.js?v=c954e0ea6dc7",
-      "sha256": "c954e0ea6dc7ed0cbc3115d93e623842d64b49adb89026cb8fef8389a58a5a0b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-matprice.js?v=c3bc86ce9f84",
-      "sha256": "c3bc86ce9f84695cb2fdad6c913121fc321b561071a00ae514a625595b46d1c4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-matwh.js?v=128ebeb05d55",
-      "sha256": "128ebeb05d55d59412a264a09992859ccc3ebb1b81603ed0c504ec7b29a2a148",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mech1031.js?v=03c3b1a813a5",
-      "sha256": "03c3b1a813a56022e358121a62fc3646a111524189fd0ae7357fd0dd1903345a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mercguard.js?v=47275ae7f4e5",
-      "sha256": "47275ae7f4e559ced3d5d7b24a250987b81dfcc12280f542fcbd97a477449a56",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mercparagon.js?v=d576ddc81f85",
-      "sha256": "d576ddc81f85362a9b7235a39d3a7452e7d46ec77f96d522962774bdead8a419",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mio.js?v=652e00828400",
-      "sha256": "652e008284002fe4747eed80b4ab64ada2a4a56f522d7d25452528373f336b2b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobborn.js?v=81c1fe6be65b",
-      "sha256": "81c1fe6be65be65167794163605a8c233deb33c535368187629e639708d36cc1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobile-scale.js?v=15b9690838cf",
-      "sha256": "15b9690838cf82e8b96e081dc33e304047e3008caf3571a5a526387d42b87cb6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobile.js?v=f9d88805f34b",
-      "sha256": "f9d88805f34b7061f2997d24455188fb700bc51637546daf19605a75599e49af",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobmagic.js?v=f4ea6442f8b6",
-      "sha256": "f4ea6442f8b66f36bf83955fef9294d21b260a552e35deb4e85114b6727bec9f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobname.js?v=35bd37cc034f",
-      "sha256": "35bd37cc034f3934c57d794226c6b02273e489c85e288d42c3d7089d31b78fcb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-mobtags.js?v=793957dcb14e",
-      "sha256": "793957dcb14ea1544c4c9cb4e34040a157eba786c93af886912aaf34a8980397",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-nemesis.js?v=d60753fecb24",
-      "sha256": "d60753fecb2418eca504ed5f1c9e1999acb24783b577ac764dd1ab52b7469e5c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-newzones.js?v=29ad2ff57997",
-      "sha256": "29ad2ff57997a390044584b7d429e6d486deea9200afcfbee78b5ee37e604300",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-nobanner.js?v=42c9d8b3ec89",
-      "sha256": "42c9d8b3ec89f9ab34ce04fdc7cdbcbc809bc9da5d44fe9f77347b0341d24cdf",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-noptr.js?v=2ed380bd0049",
-      "sha256": "2ed380bd0049655e4b3411795c459b835a2e71aa2ade59af2de47597e6bec16e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-nosell.js?v=4dfa66fea6b3",
-      "sha256": "4dfa66fea6b34dcf4a6cfacaa0b16609f3e9d3756538876d231977251067b709",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-notice.js?v=291c2c4bba97",
-      "sha256": "291c2c4bba9776da79f31c2b6fc3ec419e7b51680c4b5f212ca5be70f0f88aa9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-notip.js?v=9781738a794e",
-      "sha256": "9781738a794e1db86d9731a4c14fba8f10807e7a3bca2f37c796f4ca8ceb8983",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-novel.js?v=38f6fcaa118e",
-      "sha256": "38f6fcaa118ebe9aa5b1547a8bd3abb9a763d3d9397cd4c4d0593e9c5352d3a1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-novice-econ.js?v=c6d9b03968d6",
-      "sha256": "c6d9b03968d6645066fdb9b731857120e2ac6d4f3945aefed27b90185a4de6a3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-nozoom.js?v=c1586fe7c799",
-      "sha256": "c1586fe7c799efaf858ba400b92a44af27f1747552b55dcc657ca559692567aa",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-npc-kit.js?v=d22d6d56d5e9",
-      "sha256": "d22d6d56d5e9d23d53c630ec88015101d20f1a1a89d0b25859b40b1cc03a01de",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-npclabel.js?v=271145f7e68a",
-      "sha256": "271145f7e68a1b558d5ee9d852e2e00ecd2f30ab45bdcfe637a0b23584197f16",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-npclist.js?v=7d4799d8bc6e",
-      "sha256": "7d4799d8bc6e666cc3083b113a3415c82265eff0acb7035570a397dede7511c9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-npcspace.js?v=821735d54129",
-      "sha256": "821735d541293f82653988a95f7c2df2095f0cd41d03ef70557cc5ff353ae4e9",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1138,93 +63,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-npctext.js?v=ee73e663e104",
-      "sha256": "ee73e663e104877d80ccf78ed262abe31872ba3939646c78bf2a7a7fa47923a6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-offline.js?v=36233aa12ed7",
-      "sha256": "36233aa12ed71e87205e6fe4e86f9ed6469c96868a36708a9f41720ddf6f2162",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-overflow.js?v=ea804493b47c",
-      "sha256": "ea804493b47c3f6d97c14369e93c150d54c40b11f9065aa3b2fd78a4fe49c267",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-paragon10k.js?v=7aaf24e827d0",
-      "sha256": "7aaf24e827d00bc013dc344b0a5c2af9793b8376c063766fc9e05e540f3c96d0",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-paragon2.js?v=a241ada40e53",
-      "sha256": "a241ada40e53b37fc7abe4eedfe3d26d672bd07a312d96ea8a4ae935fee576ca",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-partylead.js?v=a505924b4992",
-      "sha256": "a505924b499264eab76d6e044f7b2e0571725f61e189729cb9bfe37dc949d737",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-perf.js?v=5d88ca937fb8",
-      "sha256": "5d88ca937fb8ebb9a882f6f402b09acd5a7055083a8bc00418211c346a80e340",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-petbite.js?v=48570558ea50",
-      "sha256": "48570558ea5040ef418919e896c29305be97f7d0c7e77afec5557a883b187acc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-petinherit.js?v=b9bedfa9280f",
-      "sha256": "b9bedfa9280f9cde08a237fc5be086fc24404a733c974a96eca9b53a1f3d8106",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-pettank.js?v=3135bd4efc00",
-      "sha256": "3135bd4efc0047f96849d91b5e42002422d686311279c1d25f0f0daf5d9c2430",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-petui.js?v=414ddab9fcab",
-      "sha256": "414ddab9fcab864865a5167c62fc47c6d6d69427331b1c52042b5195f6f5da33",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-poker.js?v=ae816c3fc7cb",
-      "sha256": "ae816c3fc7cb53143eb81e010e8af252ded6ee9c1a1113532308f662192a22de",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-poly-codex.js?v=7b13902f40e4",
-      "sha256": "7b13902f40e4a5de66da9ae1396d10b9a2835dcff14791ed4fec1a91373061f2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-polys-item.js?v=c2667c4d16fd",
-      "sha256": "c2667c4d16fd0711d6e13105d07a79f80d379a25967ec2f8ef67f3c14669dfa1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-polys.js?v=2f6655743242",
-      "sha256": "2f66557432428b5070cb24b48d3622941ff89aa86808a196009baba861fcdc1f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-powersave.js?v=fae33a985888",
-      "sha256": "fae33a9858888036189922394f95b284516b84b2d6e845ed0cd3b32aacd50887",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-procfx.js?v=d3d396b83ea6",
-      "sha256": "d3d396b83ea646e14935936c25fc083a99b8dbe9818e40dd2f9b8325b878de70",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-proofcomp.js?v=29b27dd9d79b",
-      "sha256": "29b27dd9d79be36f6c49237e4a6ff211cf82f49b79e8817509c19cab1f8c915f",
+      "url": "afk-offline.js?v=e7aa50c7eae8",
+      "sha256": "e7aa50c7eae826d3fc0496db19d39602959ad33082722265989b21aadc450d52",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1233,118 +73,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-questweapon.js?v=3a5984249cad",
-      "sha256": "3a5984249cad3e9ea01da2a9016366f4233ae223e1c991c87c954311d7c53c37",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-quickjunk.js?v=d2b9d69989e6",
-      "sha256": "d2b9d69989e614a812798aad23a17c8d0521265cba8c9c436662da7ed9c391cf",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-quotawarn.js?v=450a384d648c",
-      "sha256": "450a384d648cefbe94346df51c69f4501bc68b7ef81a12046aeef55440e0c73a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-radio.js?v=60907126ec07",
-      "sha256": "60907126ec07dd4241aadc579ff2b7b67c7c7e87691a8a840eb6f94743719c97",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-raid.js?v=f780777a86d7",
-      "sha256": "f780777a86d79183aeb5e86033d29eb740b78df2683558529fbc4ed00edeac6a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-readability.js?v=0da98e850d33",
-      "sha256": "0da98e850d3360b87eef27bfc8f3da393b146782171578cb038587fe7454fab5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rebirth-rules.js?v=714f1920e38f",
-      "sha256": "714f1920e38f37257bf6295e05f9d9dd50b1f0be78ba21ba062bed8911811a56",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rebirth.js?v=b1e87dbd572c",
-      "sha256": "b1e87dbd572c66582046a6974a73791e31157895e5711f2ae696fb4d2e6be782",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rebirth2.js?v=35e998815d06",
-      "sha256": "35e998815d06e0d0d02b9af63945d13164203c526042965ebb5f9cbadab1ff22",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rebirthquest.js?v=bc7d6e1bd7af",
-      "sha256": "bc7d6e1bd7af9b96b4a232c120e5641ec2989acad8c8e865279623aa69d5d7d3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-redguard.js?v=a5198e73979e",
-      "sha256": "a5198e73979ef593c8323e11d1322b1d776554a1994e69d4c98e47a0a2e844f8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-reflectcap.js?v=16087e8f6d69",
-      "sha256": "16087e8f6d69bb2e3c0a89c2acf402d5001b525bcf3ae3ae0722f95299cea860",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-region-boss.js?v=314a1582a694",
-      "sha256": "314a1582a694dde4979a85b52287c99e16bc6184de253d84c8fa6c969319ba6d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-reissueid.js?v=87f3531cd0ff",
-      "sha256": "87f3531cd0ff60eea8bc30c7e2dad749dc859e16327cac6567d544a29d2aceb4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-relic-catalog.js?v=347a231cb7e3",
       "sha256": "347a231cb7e3da20ee160be6276a17ebfb4e0c9daf6c4f31cb0b9230418639e8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-companions.js?v=6799b2e3cf95",
-      "sha256": "6799b2e3cf95f4518df3f2b225efda8d98086a5d8be4a1414ef82d3ed8ec6aa1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-defense-bridge.js?v=bbec977d32fe",
-      "sha256": "bbec977d32fe8511f25df34d6b18dee6676f223cb22881121ba7b46c068f955c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-defense.js?v=e4b3d224d53e",
-      "sha256": "e4b3d224d53efeaa4ccbc53eef0b4b99d0e395afa041a7331c05c51ad3d48972",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-gm.js?v=12fc55e4da8f",
-      "sha256": "12fc55e4da8f0d80ca90882ab75abe518d55c377d487d3a219b84f5c8a5cab05",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-integration.js?v=af18c0dce9f3",
-      "sha256": "af18c0dce9f3405409b729a00f7232287bb559991b563f230ea735d9c518755c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-newfx.js?v=de8141d39963",
-      "sha256": "de8141d39963fccb785f70721a45dcbdc3c8494267270bdeca5e7d079dcdee10",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-runtime.js?v=17d14ed8db80",
-      "sha256": "17d14ed8db80d5a3ec1dc58cf22b7afcec731076b54d41e4b2ff80bcceee9cac",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relic-weapon-bridge.js?v=e1f7ee92b046",
-      "sha256": "e1f7ee92b0460fbfccf0389901887121b2dbeac682ade22a7f853974a86c9e87",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1353,203 +83,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-relic126.js?v=4a19da5d812c",
-      "sha256": "4a19da5d812ccf9ec9ffd39f786d83dda9f1b3c131b8d6bdfdb50c690769e4a0",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicaffix.js?v=4a89c0a687ae",
-      "sha256": "4a89c0a687ae8a64c8c5386f92ef64e713b6e2b34db3ee1b9cf6bf276e827994",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicbatch.js?v=ada3f30ad1d2",
-      "sha256": "ada3f30ad1d21bd705053225e3eac145dac4ac5c2fc55a77ab73c5ef89ebc03f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicevo.js?v=3c76afd7296e",
-      "sha256": "3c76afd7296ee52e6751b7a60e5a64e7e70195e4c9bd02febb749008b59a2dbd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-relicfx.js?v=b2b4245376f8",
       "sha256": "b2b4245376f8607143f53fe2499c5b334f02b0dd83ab035b8ef1aee56171961f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicguard.js?v=a51667b886ce",
-      "sha256": "a51667b886ce41bc49acf2b23d888302cf73ee36531dbf3d0457ffc37fff80ed",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicmech.js?v=881a20343d38",
-      "sha256": "881a20343d38cf2f146fe04547e3be593a215170bc92b95566a63a24aa078f2f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicmix.js?v=00bb1c911b6d",
-      "sha256": "00bb1c911b6df3334f27e5c64df9bdebd93772109042a978f13631b5a7ffcaa2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicplus.js?v=4be75e3f1e9e",
-      "sha256": "4be75e3f1e9edd8f137939845eea08ed8085d544e4775f2aff74a497c3dbd69e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicreroll.js?v=2ecda5520697",
-      "sha256": "2ecda5520697d2a2a68e3e3c6eb57828ceaf90b49847f74d34d433dabc302f57",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicsell.js?v=4e2039aa7866",
-      "sha256": "4e2039aa78668df6559fcb24c3c5ef5f090ced0710ebb3922eef1cec75ed9354",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-relicshop.js?v=f1ee167fb204",
-      "sha256": "f1ee167fb204e748be80a084534689e676a383faf0cbf6785a4a5583ff0647ae",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-reloadguard.js?v=591fcee39605",
-      "sha256": "591fcee396055acc55f44e4966ac10995aebf04c52a7102459018ba31a2733db",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-resist.js?v=c1e195961122",
-      "sha256": "c1e1959611220fe961aa04ea0c3fbc75f66d4c26fd2e759c69d2dbe7166a533f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-resonance.js?v=3140f0f72f22",
-      "sha256": "3140f0f72f22ef9a4148228cdd6610f32f57c662e46b9591164a1bc7fb90ab64",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-retrial.js?v=644d35e44e17",
-      "sha256": "644d35e44e17e31fa2498ce4850628b93566121f1a9ec3fed427e9a3c5a22c30",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-returnfast.js?v=3d1ba0515df3",
-      "sha256": "3d1ba0515df33436679eb08c3f7b70d2ae2e63c6e8698774833234fc3e72ddb1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-returnprobe.js?v=88ef3cc5fff4",
-      "sha256": "88ef3cc5fff4d1e542c923df16f8e401c688f0f38ebb869073bd7a63706ae824",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-revive.js?v=73c69626fdca",
-      "sha256": "73c69626fdca9e13c763b9eed4e42a13b37b810a4e792676eb6adeb0e2eec21f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rift2.js?v=ecfd1c0939ac",
-      "sha256": "ecfd1c0939ac1d5e4e6f364dc6f32e392edc5eed46a5c00b13ddcc6f4675737c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftchain.js?v=c3e2182f7c3c",
-      "sha256": "c3e2182f7c3c92c3b78237f38a9c5c475558b0e27f8802cfed51202db91eb5e4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftdungeons.js?v=3ceca32bef84",
-      "sha256": "3ceca32bef84d52ce06ae62cc2d6f44056b2d37eec1ad9625554dbc4a9a17b02",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftlock.js?v=c2ead4d5c2ce",
-      "sha256": "c2ead4d5c2ce0d72f69efef0bbea274e850cc85a7ff5656f93744b4baa405871",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftquest.js?v=99df4a428a10",
-      "sha256": "99df4a428a1034e53f4c0b7160d5d3371183fc73a8f0d083cdb618f6ae6cd7df",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftrules.js?v=71759e8d1d62",
-      "sha256": "71759e8d1d621dae4353a3ca406689b40c957c3ab66149a534ce583397baa0c6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-riftsupply.js?v=fba6bbf4cee8",
-      "sha256": "fba6bbf4cee81e4f22cb3bd7f279143f31805e574e4b0e0570e66b9b1f350fb2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ringany.js?v=00b4e5b62ef7",
-      "sha256": "00b4e5b62ef72971a9523bf58035367dd0023c6782e6dd3b918d7fd63615b9c7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-rotation.js?v=0d788319c838",
-      "sha256": "0d788319c8383870a26a497db30f7d3e55f58b2076d8ce84c8545ad727a67782",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-runedata.js?v=91ce384e6572",
-      "sha256": "91ce384e657256e29f994cc28eb24008dace3c7bc1a78595af67a088d8fcb17d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-runefx.js?v=0b1353524f68",
-      "sha256": "0b1353524f68b0b2c2db3f0f4d67bf568b75d312ea22be56552115cc60941d67",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-runes.js?v=3fe612be8ed6",
-      "sha256": "3fe612be8ed6e6b4ab62922ed5bd3aa1005c4adcf176c34f568bb76accda8d2a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-saint-cloth.js?v=69e435749a77",
-      "sha256": "69e435749a7743398c8bced16d75a6a3ac4d8180d8b3d9c689c2eb5f9b7989d4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-savelite.js?v=b4eb430e00bb",
-      "sha256": "b4eb430e00bbc599620dea073f30e997ddff2984d49eb79667b3b8d9779f55f9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-scarab.js?v=64c3fbc98410",
-      "sha256": "64c3fbc98410f393dbf9876fd0b32ff27f5399b1d000ae82106361fe00819744",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-screen.js?v=6f1a3416654b",
-      "sha256": "6f1a3416654bde60ffa66962fb49cc892efe2e9259d11681ecb4f30b4f101d3d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-sellguard.js?v=f00e93964f31",
-      "sha256": "f00e93964f31f886151c409f5d29ee8b210e2dd7a011d4f2c5a0759f508b4e2d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-sets.js?v=d606b8e80926",
-      "sha256": "d606b8e8092695162e8579b551e2740d8c73ff2a6c0e21604f935370116e18b0",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-sherine-dream.js?v=5a7d628a97e3",
-      "sha256": "5a7d628a97e317888fe1361b58e55272e49da64e3af73b73b645592908e37593",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-shieldblock.js?v=d2e824efa734",
-      "sha256": "d2e824efa7345239a59d2678419e7d15a9eed07f09e88b484a3f5b85d0081e03",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-shroomboost.js?v=86ad3d357b99",
-      "sha256": "86ad3d357b99172a608b60aa1f6e0c95c077e20a7e842f4c5f16144730fc87da",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1568,108 +103,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-sigil.js?v=2d62625143e9",
-      "sha256": "2d62625143e90709f1d96f64cecfdf22c417126749350464c87c83c5b355bfac",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-skillbar.js?v=6217154fbd80",
-      "sha256": "6217154fbd80795b3366405f711ea298ca006b081541cadbf91e6ae8d1dec4ef",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-skillup.js?v=139014f645d1",
-      "sha256": "139014f645d16aca6fc0a6b4ccf41ce27b28fe52dc2daea8139b48ef80261d0f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-skin.js?v=a56c7ccdae31",
-      "sha256": "a56c7ccdae319fff7913b9f5399ea2ee68506332ad14fe4cd390c028eda3487a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-slot-sg.js?v=611606efd6c6",
-      "sha256": "611606efd6c6b5ee8d1669a919675a58225af8a23607cd87295251f36b131e36",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-slotinfo.js?v=b518493dbcc2",
-      "sha256": "b518493dbcc2fbb578b1c8d139ed0241db09724bdeb410ea31bbc0a7213f15a1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-soulstage.js?v=1244b65eb8b4",
-      "sha256": "1244b65eb8b4b49288ca10a07ba0b893b9b9f598b07c791530001d6e12a79e0f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-soulstone.js?v=1e139e90c02c",
-      "sha256": "1e139e90c02c67e51cf4632ce13923af7f2986e7b74ad755af56787ad7fadc6c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-special-collection.js?v=c5a3c55cca81",
-      "sha256": "c5a3c55cca81cee3b5678d25598419c5fe82d37a361d33016fae93378dab0ef4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-squadsync.js?v=5c9844945e35",
-      "sha256": "5c9844945e351fd32cd7cc369770fa6881e52779a5744f17d9aea425bb3b109d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-stackdot.js?v=0b731f34239a",
-      "sha256": "0b731f34239af36b3bb270314f010c8f19e9ff7c13c442c2d82cffc6ed343e73",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-starcard.js?v=5316027dddaf",
-      "sha256": "5316027dddaf07742bcdfbcddae7ada8860dc17a93e0d8e5a53e68ade1d66058",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-starroad.js?v=7ef39ea8bc14",
-      "sha256": "7ef39ea8bc14d47d563e632ad2db1c6432a2537a4eba1aa7433d0fd6f4e6ef30",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-starweaver.js?v=1036457f989e",
-      "sha256": "1036457f989e5105702ff33d5f9ebd9526196a62afbc50b35b45bf34691655a7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-statlist.js?v=411dc6abfff7",
-      "sha256": "411dc6abfff7b382c7d7bca3986c4b686e6759e0273dfbd2473a48be40d40fda",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-statpts.js?v=b3562ef6f762",
-      "sha256": "b3562ef6f762bd20aa79d345f7236e7277b23e3814553af482ca1b02f875fcd4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-statsrc.js?v=7e6e742578a9",
-      "sha256": "7e6e742578a9671814dca9fa925c4d442d6cfacbd25d0bf7f5846c86ffedb662",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-statusicon.js?v=9d68288411de",
-      "sha256": "9d68288411de2ad25eefcb17dd89cfc326d8f3734f92e3b375763ebb54fb38db",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-storage.js?v=a2831ae70fbf",
       "sha256": "a2831ae70fbff691486d8cd8d624de7b02293ce0df511a3295638a9fbc323f13",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-stun.js?v=a38659621088",
-      "sha256": "a38659621088508beb27c37628319b2cec2db8e63e6d7a210530e510889b26de",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-summoncloth.js?v=5807ef78ab79",
-      "sha256": "5807ef78ab791b784d58641f2bade639ab451856dced2e29e5e51feff9c86124",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1678,103 +113,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-synccompress.js?v=c019b454e4e0",
-      "sha256": "c019b454e4e0c1b33b1f010e31680d35f65c6969f2a8deefdec82045803e2a15",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "afk-syncinfo.js?v=296edf5c0a0f",
       "sha256": "296edf5c0a0fe044978c4368916984a6bd4b646554ae3ce2efc3efd725d300c4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-tagcard-data.js?v=a75096c3f86f",
-      "sha256": "a75096c3f86faff51218d8118c406ce82bfb07042b1d6a6a0c3440c031d77f20",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-tagcard.js?v=93e511c5ba26",
-      "sha256": "93e511c5ba26c3b7b9202ff0774cb2607e2e568b8675d5f683cb24ebb15cb1e2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-talent2.js?v=8edd17f48fd1",
-      "sha256": "8edd17f48fd112a22175f97ed6189a1fafb4b51c94a4ede3f109be70384e4744",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-talent3.js?v=bd8f8975470c",
-      "sha256": "bd8f8975470ccef57511b9c44bac42a187f959f098ebfaa1fe2435d0e0b28086",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-talent4.js?v=c7a4e849a694",
-      "sha256": "c7a4e849a694ff0fb5cea15c70d2c539e5cc1b0f218cee154334305d938f94c9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-tamper.js?v=e07a1b266f03",
-      "sha256": "e07a1b266f030c610922d4b1f3e6f808375eeb2720f93d7554659408e066e2dd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-timeroom.js?v=c4251d281921",
-      "sha256": "c4251d2819214051b62daac3e3cd6031bab1bf46ca82d266778afa41d6ae09e3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-toast.js?v=bab84264fb99",
-      "sha256": "bab84264fb9935d7b1970af183763450b59f976b67f57603d135b3a05c25ef9a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-toggles.js?v=8624c5c86fa1",
-      "sha256": "8624c5c86fa140aea82285b14d6d3413da88d5c2b8a889b1c5fb6d9ced3bdf34",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-touchtip.js?v=6d65e9c2ca30",
-      "sha256": "6d65e9c2ca30e8a193e33d9b3f69c2c75986bd497b00f355c98507d1ebda98cb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-trackfind.js?v=9780ecfbf8e3",
-      "sha256": "9780ecfbf8e389f38c5c4a1f4a0509efff245649ae36fe5cf30db0533963ca50",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-trackinfo.js?v=6cd997e28b1d",
-      "sha256": "6cd997e28b1d28daf11cc01969c257a3cb7789973118169d57eae6ac007d41b5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-trackmaps.js?v=84f835107bb7",
-      "sha256": "84f835107bb7e5e6de60349c9cfe812331e59db7288878f862679d3bef12befa",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-trade.js?v=07da2f223919",
-      "sha256": "07da2f223919c9157dfa4700a42443cddbcc35ecfeef9ec04b75e979a61b951a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-traditional.js?v=f05bb4d27e13",
-      "sha256": "f05bb4d27e1335f7d0cf566497e28e90a09e476d0ecd06e5a32c0b69ec57fabd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-training.js?v=7e2897ba0647",
-      "sha256": "7e2897ba0647db7a8f44b57a420833b19a5eb40419da29f55fbf963ce9714d0d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-traitor.js?v=31cf0f5e4844",
-      "sha256": "31cf0f5e4844be7c4e175da7cc15a837eaca1496477bc48bc503dd877f33cef1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ttmi-icons-data.js?v=5d72adb1972a",
-      "sha256": "5d72adb1972a0e40f934c879e6011552c455e309125dd0bf34fa9a165c8823a3",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1783,83 +123,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-ttmi-items.js?v=0010042831bf",
-      "sha256": "0010042831bfc67b8927ed4e52717c2633398008bea4f7b8c9c9db4986f045b3",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-txnsave.js?v=4a66e0d789a3",
-      "sha256": "4a66e0d789a37d7688abb116eb8a884b0113f68200f2580c5d2b65b0450f4769",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-ui.js?v=7702f0d7ad30",
-      "sha256": "7702f0d7ad3047a6567a4e928e97a21c2eee758e2a3c5aba6c47f0ebc4934707",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-uifix.js?v=e9a22fa2d407",
-      "sha256": "e9a22fa2d407e75e93035673df510a7292a7788eee21248c07f38558d44ebc3c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-uiscale.js?v=4eeb749f3dab",
-      "sha256": "4eeb749f3dab63ff1d6e7f6367e2005887e69fa7d4e42a5b22c1d85aa5bb3f28",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-update.js?v=850c0917fa5c",
-      "sha256": "850c0917fa5ce268871d464aeedf1b5db033eff1fc00f99fd601c0859741cf07",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-village.js?v=cd7ef14b507b",
-      "sha256": "cd7ef14b507bd9e40e19fdeec90d19b65460bace368362f205f4f0acfba71641",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-warehouse.js?v=e657b0b9d2ae",
-      "sha256": "e657b0b9d2ae08b3329bac4c7a5494d32e6f65c6283612e26ffc24384c6ee8f2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-wbraid.js?v=7c43c859d8ed",
-      "sha256": "7c43c859d8ed541c25fc6d2dcf19ddc0847baada593f52f4a249c0f71cac33ee",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-wbrelic.js?v=e18df5aa3d32",
-      "sha256": "e18df5aa3d32ba18adc5319a94e8970df35e6949909f373a542435767c0ddba9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-wbwiki.js?v=4917b0874b73",
-      "sha256": "4917b0874b7323fd07e810edd9c24b305d7131f3d8e0ae553695bf1f6d0fc5bb",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-wcroster.js?v=e4ba6f3d5cbe",
-      "sha256": "e4ba6f3d5cbeb6df66adf272891a4b2afa01830b82cc090fa78cfb4b4b47e025",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-webp-frames-data.js?v=5f5a153623eb",
-      "sha256": "5f5a153623ebad7a7b9cf8269fadd21b40eb918596ba87d9fe3f9e120022fecd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-whall.js?v=8401d2622fa9",
-      "sha256": "8401d2622fa9b32c75bd7322acdf1f83c41835a7668b07dd4a9e4713257b5cb7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-whbatch.js?v=e23ab1dda4fe",
-      "sha256": "e23ab1dda4feb2a16752b1310483557c1aeeba652ec6af213d5a3c8e8b95bd41",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-whfilter.js?v=b66bc38392ab",
-      "sha256": "b66bc38392aba91af7b6e68d6d9dda43ff0b78dc43f8a254e7abe49f10b38778",
+      "url": "afk-wbraid.js?v=ac9d523009ff",
+      "sha256": "ac9d523009ffcaa9d7b2cbf67fa388170e0bf4faa8cb4d089a11ec41a7d968a5",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1868,53 +133,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-world-events.js?v=52bdfff34635",
-      "sha256": "52bdfff346358816b18c2585628e57d0597d664bc8ae9a1d688797b1b6a2e457",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldboss.js?v=a06e54c6df63",
-      "sha256": "a06e54c6df6360d22f47a69e3d21d6b76884b79cc0ca4be04bb95225c9e5aa2e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldchat-data1.js?v=fca8dd641eaf",
-      "sha256": "fca8dd641eaf3c2884041e486d6fbd603bf1a2a792b4ba47a2324c15b65de6f1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldchat-data2.js?v=f76d1bc43f06",
-      "sha256": "f76d1bc43f066c4b476767f6adb7722ffce7e5a6aa42b9f948182e504980c837",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldchat-data3.js?v=a20055fe38cf",
-      "sha256": "a20055fe38cfd115b48541becb6471450851b24f27a0452f6305e8af0dd998d0",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldchat-data4.js?v=5030b9f517a4",
-      "sha256": "5030b9f517a43e67901abed9e45d4f8905dbc0bb5870d8aabc6e871fa72f8ac9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-worldchat.js?v=27edb50b5957",
-      "sha256": "27edb50b5957951dd5ab7d8b9834b74244ef6ec06be1003145b1d1e7957b3084",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-wpnfix.js?v=836fc169c48a",
-      "sha256": "836fc169c48a939c8ebd8f4ed266bc98f399d9e7b8d9bd8c13b34b3ce39d5515",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "afk-zodiac.js?v=201968b3fa00",
-      "sha256": "201968b3fa00f33043cda6a6bc5655fc062fed59139355119bfe7e736e552205",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "art-v3/game-data.js?v=f4a42921630f",
-      "sha256": "f4a42921630f746a4ccb94e83dd82c906b8bd9810795e2ad202022489d730485",
+      "url": "afk-worldboss.js?v=8aa4846625c3",
+      "sha256": "8aa4846625c3fcb36466dd5af025cfe47954871bbb2ff570300c8df6f86c47dc",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2034,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "cad9b21200e924c27565ee8bc62bdc03eb6fb35eb41cb76492e80ea26946990d",
+      "sha256": "33531d4edf71f04205c574d9990228a6b3bd7a4b34b9cb70a54835c7bebf0161",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2044,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "e7d7bd47ee69b871201f99405baf3eb0dbfb58db831c5a298c4abd9fbc0a328e",
+      "sha256": "98793b042fa97330b9931f0048684f834c57674637643b90955aa55623d6d5a6",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -2143,16 +363,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/19-equipment-window.js?v=186d9171c24c",
-      "sha256": "186d9171c24c4f78effdfc0dad53964903b18cfb31dc926e0ccdfb7c3f12ccd6",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "js/20-warehouse-window.js?v=92e5e1d96a5a",
-      "sha256": "92e5e1d96a5afbfbca2f8f24b29718686fc32f33ef9d03e4df34d46f354ed824",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "js/21-relic-book.js?v=6aa0c4e456b6",
       "sha256": "6aa0c4e456b64f367e7ec0be636af1b667fc0b3cccd7b86bb579c12d4559f8e6",
       "type": "text/javascript; charset=utf-8"
@@ -2218,49 +428,14 @@
       "type": "application/manifest+json"
     },
     {
-      "url": "merged/activities.js?v=101b69a1bb79",
-      "sha256": "101b69a1bb79fccd5f6ca7ae3fe785b9668c30f4914d1bc525215a6d0055f97d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/admin-guard.js?v=af0321ad96e9",
-      "sha256": "af0321ad96e91088524bf8b13dfcb06a51f1b552902aa91fc7ed1559103a6596",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/anticheat.js?v=dde892b48407",
-      "sha256": "dde892b4840783de02477deb83b4c94b1a42f3a477a1178099ebbb3f73578a86",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/arcade-core.js?v=23a25978e875",
-      "sha256": "23a25978e8755e69453550428a7487c946eb30d58fd751574545e3bb531347f9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/arcade-entry.js?v=e5a72d16fa25",
       "sha256": "e5a72d16fa25826421a3dfdbdee84cf4d0032d4aab05c37f38350a708d6b4709",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/arcade-runtime.js?v=319652781d42",
-      "sha256": "319652781d421d58533ef35924fc9874bf1f7f359c823db5589c150280fbff89",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/arcade-ui.js?v=3922b1cb4402",
-      "sha256": "3922b1cb4402132a4979486be904b2bb87e8a64d193a04d5524e6faf5ca237ad",
       "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/arcade.css?v=41ee3e85c6ed",
       "sha256": "41ee3e85c6edefeda9eea3e6fe22d734efa0a89e89cd86645060c48ef98e1526",
       "type": "text/css; charset=utf-8"
-    },
-    {
-      "url": "merged/attribute-help.js?v=833211d58841",
-      "sha256": "833211d588418fb062ec895b8b71f5fbedb402df769620454fea255a0aaaee84",
-      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/backup-store.js?v=12667d7ca640",
@@ -2293,11 +468,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-core.js?v=267db78020c4",
-      "sha256": "267db78020c4aada65cad20a66ee99dc970291b7279af506751130bc2b5c882f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/class-cores.js?v=c3fff5c52002",
       "sha256": "c3fff5c520029a61667658804a542c98e9ebf76764352573b0c9c248c0ae1a79",
       "type": "text/javascript; charset=utf-8"
@@ -2308,18 +478,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/class-native.js?v=8ec7cf4ccac5",
-      "sha256": "8ec7cf4ccac5a3b7b4ff2cb89180044549edb0d08d7d01b3bd517726c8ec7d9a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/class-pets.js?v=beead7e45c13",
       "sha256": "beead7e45c13fe768fd1e03f2f0673310d5530ff11ac19b6619f50e60c36aa89",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/class-runtime.js?v=9984ffd4d018",
-      "sha256": "9984ffd4d01834232973fe7b49fb1a48aae2b1012c406139efb82272e1a54561",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2328,18 +488,8 @@
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "merged/class-ui.js?v=870130a0fab4",
-      "sha256": "870130a0fab496e9459d41ca69c3d3a5589a9e6ee2b053b71a04581b00fe183a",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/client-crypto.js?v=e09ff6f07060",
       "sha256": "e09ff6f0706054e259f86626a8b54c6c7dd9fec5a792029961d5f6d43128c4c8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/cloth-progression.js?v=999530321897",
-      "sha256": "99953032189746d23f10f82b4550c366c40d422e7c1386630eba987033990028",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2348,59 +498,9 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/dimension-names.js?v=f253943eab0c",
-      "sha256": "f253943eab0c11aa833acdfb37cf27db63b7944d3703d29bf7ab6f600c8bf26c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/doll-policy.js?v=78965e06c4ed",
-      "sha256": "78965e06c4edbd12bb057401c97117d85e68eaa6120557d0ab5a538cd7cdc62e",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/dragon-workshop.js?v=a556ae60cf54",
-      "sha256": "a556ae60cf54188e9768757c288e7810fe302efc8de7e2cc0da6f08d19ab0643",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/drop-policy-data.js?v=b4cd7bd9db7b",
-      "sha256": "b4cd7bd9db7b657233fea1f7de6c07b14d6081448d7cf799c3262e3c3761d978",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/drop-policy.js?v=cf9b9e0a1429",
-      "sha256": "cf9b9e0a14293d9a8a2db8d461d299ae0ca06b22f028a062e0bb6abd2065289f",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/fit-one-line.js?v=737b8f6820f3",
-      "sha256": "737b8f6820f3bffc234bd9b857b79aa71a85454a7107fb3cf0ac7f9946dd4630",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/growth-core.js?v=8ea88c2e6ecf",
-      "sha256": "8ea88c2e6ecf261883bc077284216b966f9e7d573c9b95ba7c26238ee553705c",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/growth-dark.css?v=796389004d0d",
       "sha256": "796389004d0dadbc0c12323a22ce5ba019745abd1d378714c00501105bf1519a",
       "type": "text/css; charset=utf-8"
-    },
-    {
-      "url": "merged/growth-runtime.js?v=9c36f7bbf3b5",
-      "sha256": "9c36f7bbf3b5a72568013acde0467ba3bb3d76445391abfb99448f66fd172ec1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/growth-ui.js?v=c93b381b65bb",
-      "sha256": "c93b381b65bbdf82c4e9bcb99f14e620a590f321e2f848673502f9e4c52c4c39",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/growth-views.js?v=cd6405805d01",
-      "sha256": "cd6405805d01961429c246304c3924b67d7efa64cc2f9997ffd7e89da61890e7",
-      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/growth.css?v=634c76226662",
@@ -2408,28 +508,13 @@
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "merged/hotbar-items.js?v=0534acb983c5",
-      "sha256": "0534acb983c512dadce5fcda2fa81d8a12b3ba77d125d18cb5d446199e3d776d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/identity-digest.js?v=680002c20cf7",
       "sha256": "680002c20cf78d8898c91ea623d70ce65db6899fce0f41f13a43b4efe2c14a06",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/integrity-core.js?v=ef733b8a57cc",
-      "sha256": "ef733b8a57cc90415a1e05ef12208a107bd3b6e2fc353c1022cf839c7593e2a4",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/integrity-runtime.js?v=4d440dde168c",
       "sha256": "4d440dde168cb8b6cbaee4b89c53809342ea59e1410e20ea9bf1a9e21e53b056",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/integrity-store.js?v=11dd49a4d0cd",
-      "sha256": "11dd49a4d0cdfb7de33ee3342a607786aa83caf4b341086c0251ef5239647bf1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2453,18 +538,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/legacy-codec.js?v=fe92258855d8",
-      "sha256": "fe92258855d8cfbe7f0fb7e635ae3f6202555c3c248e25f6d7b76b673cde06d2",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/local-action-lock.js?v=6d11b78cc142",
       "sha256": "6d11b78cc142a7a7ea0eafa66a80860206031b34d4dacc1b7bd5e75e09aa2fa1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/media-dom.js?v=e591ed95353d",
-      "sha256": "e591ed95353d4e7f1819d19e2abe8ddc535c776196135235fe9999414202b098",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2473,19 +548,9 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/media-router.js?v=ccc4e3d1d733",
-      "sha256": "ccc4e3d1d73303847fe50b9cbad295ac6a97a353cb113062dd8082b88603ddca",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/medieval-frame.css?v=d5cad514c6ac",
       "sha256": "d5cad514c6ac5d1aef50d62d6d08e645bb07437b838ed6b2dbe29cd80d70cbc2",
       "type": "text/css; charset=utf-8"
-    },
-    {
-      "url": "merged/mobile-adventure.js?v=e8b7d6fe26db",
-      "sha256": "e8b7d6fe26db2678a3ee036da83d8c5b9ca9afb04d35458377683bde50dc5a42",
-      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/mobile-finish.css?v=ad30ee32c642",
@@ -2498,29 +563,9 @@
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "merged/mobile-shell.js?v=d45275205866",
-      "sha256": "d45275205866eac82755894c514af83ccf8199603ed794f38959f7b7f2ed1160",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/mobile-theme.css?v=b976380e0987",
       "sha256": "b976380e0987b5bf24ce05b636bc8d25c92c2ee10a9b06e57e5121dad9ba0321",
       "type": "text/css; charset=utf-8"
-    },
-    {
-      "url": "merged/owner-policy.js?v=5d30b761f044",
-      "sha256": "5d30b761f044fa5f273ec423ace7c7b1c901c4034845405094542870ebca44e1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/pachinko-core.js?v=b8f5b0f4bcce",
-      "sha256": "b8f5b0f4bcceaf43a7ab8036d18a4d24b8d65254ca74ffcf70e400fa79d7d7de",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/pachinko-ui.js?v=7e6f94eba522",
-      "sha256": "7e6f94eba52202114d6dc1785cc03070b2c44d33b68b8262cc0f1f2e7d74639f",
-      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/pachinko.css?v=7b6dbceacfb3",
@@ -2558,11 +603,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/recovery-core.js?v=90417ba9defb",
-      "sha256": "90417ba9defb9ef4e34be2a113c143ee0dce0c69122e591f681a013241480d4d",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/recovery-ui.js?v=9a0d742d12cd",
       "sha256": "9a0d742d12cd2195183559a210aa21cef3ae8c79e17c255b75502ef6fdcde3ef",
       "type": "text/javascript; charset=utf-8"
@@ -2578,63 +618,293 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/save-bridge.js?v=51a54c7e9f95",
-      "sha256": "51a54c7e9f959ab162a1e19220ceec32d68fb5d1e99aafa5c3d0281dee6ebf57",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/save-gate.js?v=daac1ae5be3f",
       "sha256": "daac1ae5be3f0e2505df2cd9657f3b336a4b7b69b2efacfa00b74097ad1209ff",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/save-health.js?v=f6d5844a6394",
-      "sha256": "f6d5844a6394993723eb06a6b4b0ed1827833f0df767f43e6f733b192aafe7f7",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/save-summary.js?v=a8254966822e",
-      "sha256": "a8254966822e4137e6421cdb4580d72eeb183f6001510350e007013baa279241",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/sherine-catalog.js?v=0c410293e90b",
-      "sha256": "0c410293e90b1544780ab6a079a849355a117d7ac08c010e0ef16e5cb754fd23",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/sherine-core.js?v=9e19403e14a4",
-      "sha256": "9e19403e14a4619c85f68b1184138b2ff0e92de6111d99103fcb82c6b6a6e9a9",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/sherine-forge.js?v=273c3fd1d4ed",
-      "sha256": "273c3fd1d4ed25b55b452ba8d37ca7050988a53c83abdc1c9f0662f4c80be5cd",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/sherine-runtime.js?v=ccca8279450b",
-      "sha256": "ccca8279450b2dbc9023ac4acde43f1a8833d6bdda1b1d858c74665cd3110f49",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/talent-catalog.js?v=7f642b81f4cb",
-      "sha256": "7f642b81f4cb243c16f22de9a4638769055f3f930ec540aaea75d5c02ec941d1",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/talents.js?v=8445c9c1ba6f",
-      "sha256": "8445c9c1ba6f63c86e530dc253c98eb7a95a957371430b31bc9af62b40357ee5",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "merged/transfer-client.js?v=966f71f59c41",
-      "sha256": "966f71f59c41b5a417d17e689ce30cd0abd50b418f91a70f383cdd9428b88551",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "merged/window-exclusive.js?v=c1197615fd0f",
       "sha256": "c1197615fd0f93919590a10882fcd9b9ef11553cc46ef1ba543b86f400312d29",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-09b341de94b0.js?v=09b341de94b0",
+      "sha256": "09b341de94b0ff6c3c678848100e599464ee982a99817fb96a9eb5d25ec2a703",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-0c83a0542f7f.js?v=0c83a0542f7f",
+      "sha256": "0c83a0542f7f6eff01a46f644f6352323cd9650d6640218d82cbf6ea90901114",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-0eff26f465fb.js?v=0eff26f465fb",
+      "sha256": "0eff26f465fb6016b6fcb2ae5a13be24738fff5b671f391ba7953fd1222d4826",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-165629dddd5a.js?v=165629dddd5a",
+      "sha256": "165629dddd5ab6f06083ae503cad6a4a30e0dc3ba090ae0b314dcc521f85738c",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-16b0eb817d80.js?v=16b0eb817d80",
+      "sha256": "16b0eb817d802dc9b6d091bb400a9a009c7ea093550c308fe6a1a97346373261",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-18e72e5b76fd.js?v=18e72e5b76fd",
+      "sha256": "18e72e5b76fdd2e2851f7ee0e46f662591af9d28e8a5c861c0193d52468c4d05",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-18fabb221769.js?v=18fabb221769",
+      "sha256": "18fabb22176999829d91e8db75783be3406c7d0a40b882955a2ff11b07d218c5",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-1a797b567aef.js?v=1a797b567aef",
+      "sha256": "1a797b567aef727c335e90b16d07aa91731f45e4079b7e87462237a9b2b547a7",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-1bf76891effb.js?v=1bf76891effb",
+      "sha256": "1bf76891effbaa63e36d5cadb0e27a92457884d5ea40dc916160f8baed10655b",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-1ea4e6494fc9.js?v=1ea4e6494fc9",
+      "sha256": "1ea4e6494fc94569f7b914591dc4bcbaa38f23f0189c90ed48d1342514726086",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-2ea1db32215b.js?v=2ea1db32215b",
+      "sha256": "2ea1db32215b495d7d21be241e9730804e786dcc1c989f69993173e0b45daada",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-325d3587d69b.js?v=325d3587d69b",
+      "sha256": "325d3587d69b021e1ac38f16723434b3a46874715d9bc8ca41847936fcee8cc4",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-32cbca26621e.js?v=32cbca26621e",
+      "sha256": "32cbca26621efe078cbc7f667109932261f88a1774c090d0373d0acfa14e6867",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-3437c0be04cf.js?v=3437c0be04cf",
+      "sha256": "3437c0be04cf9e03f0eb2190d246b422c5903919c5c921ca0953b2dc99e9ada8",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-360bc49fae54.js?v=360bc49fae54",
+      "sha256": "360bc49fae545eaba516aa7af4d264ebb03495bb73a92a419832bde99f84adb0",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-3ac2c97f2862.js?v=3ac2c97f2862",
+      "sha256": "3ac2c97f2862e8c0d0dcd6e2af8abc37ac0f1af519d6272928932c04cadb9cc9",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-3b2790312c54.js?v=3b2790312c54",
+      "sha256": "3b2790312c54de7a1e408fd790afdc69cdf0d520f12e3f9ce5c266ca83abbb85",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-52f33ebb4ddd.js?v=52f33ebb4ddd",
+      "sha256": "52f33ebb4ddd13052546a6295a090edf15c487a6e7765272e518528c83d3a56b",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-652800b7cfa9.js?v=652800b7cfa9",
+      "sha256": "652800b7cfa9dae6606db8d6119b3ee4fc6b294bc3a7f28079afd7ea5d81c500",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-7244a3511109.js?v=7244a3511109",
+      "sha256": "7244a3511109cbff78ea7e94ff3b23340c640cb836b2f838e7ba5d955c235364",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-879d2aa25df5.js?v=879d2aa25df5",
+      "sha256": "879d2aa25df5b8a3b8e5d2ed3ce903e1d62c5bed087b8ee0f18d17bdd8530dc7",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-8901569de46c.js?v=8901569de46c",
+      "sha256": "8901569de46c1dce5643c1535a14a7486936fb5c870aa79d883d464e0b7652d1",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-8b1841fae108.js?v=8b1841fae108",
+      "sha256": "8b1841fae10833dadb25582f7fb75d4fe377ebfb446684733e4323a53a1b0356",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-8d7d95c59dca.js?v=8d7d95c59dca",
+      "sha256": "8d7d95c59dcacc610090809675faa1bababeb9898fa456d9303677e35d5f0822",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-92eb2711792a.js?v=92eb2711792a",
+      "sha256": "92eb2711792a38952a7a8b90b31a1a6ff04018e795a87624bf274796ca890fb4",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-94c6d9485218.js?v=94c6d9485218",
+      "sha256": "94c6d9485218dd36ff0aec27e5734a9478090697a8788cd7ee8c165206066abc",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-99411ceed72e.js?v=99411ceed72e",
+      "sha256": "99411ceed72e7f193676eabaa34758434c97fad94058d143a9308c86a2dcd343",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-9c6b9ecf9950.js?v=9c6b9ecf9950",
+      "sha256": "9c6b9ecf995068ce043852707435b7073e270d0f56800919af3ce05a9b68e2b5",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-9e6138539ba8.js?v=9e6138539ba8",
+      "sha256": "9e6138539ba8e24daa70d1b5b938bc42d15c1c72ada7da42327ed8010f1a9650",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-a1d5c53c44bc.js?v=a1d5c53c44bc",
+      "sha256": "a1d5c53c44bccd5cb3f87201269159aad39c0cf23fb558e5d668a25cf973f211",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-a466d10d6f4d.js?v=a466d10d6f4d",
+      "sha256": "a466d10d6f4dd52a236f065f1fa0490c1208ccbf92c2b0518f27329e12dcc8ba",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-aa2eb4f98c3f.js?v=aa2eb4f98c3f",
+      "sha256": "aa2eb4f98c3fe277bd4d25beb1de315fba4b481b643bb92e9234fc82cee643e1",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-b1b24751f1e7.js?v=b1b24751f1e7",
+      "sha256": "b1b24751f1e78f8a6c299624ded8b5e4fd6291bf2dde77c571e2f5afa7ffb4a0",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-b511070d1535.js?v=b511070d1535",
+      "sha256": "b511070d153581857cc991a33dabbb7d8c7b6128a92da7d2ea55e603f0e40ccf",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-b57a50b9b436.js?v=b57a50b9b436",
+      "sha256": "b57a50b9b436dfa3abff2674944496f4ecb69ded503c2e452431be629fc6faf6",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-b7421e4cc32c.js?v=b7421e4cc32c",
+      "sha256": "b7421e4cc32c2fbc746e35f6a79d2d26cc6661ebe461a6d42b2b58f31ac687cc",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-bb0310dbff7b.js?v=bb0310dbff7b",
+      "sha256": "bb0310dbff7b92876314b8f1325b6f9726cffdb549506c5ec13308e11e03031a",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-bcfbe24f0ca9.js?v=bcfbe24f0ca9",
+      "sha256": "bcfbe24f0ca9e2f4ee58d2c8e0ca5b7c1fcc673a4830f06c36e4adea2ee328ff",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-be334681df12.js?v=be334681df12",
+      "sha256": "be334681df12033eba76c784d86f08a46c8042bf17e694c4da2a16c46c0cb1ce",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-c1ecc00ffcab.js?v=c1ecc00ffcab",
+      "sha256": "c1ecc00ffcabbe038a9cc444239b924bc439d08c84c35678332f5cd2a05023d0",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-ccda8a8a4b17.js?v=ccda8a8a4b17",
+      "sha256": "ccda8a8a4b179430e2dcf316b2c62c1db8ea6e103893bb1b7fdd2796273319ee",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-ce2f5911db54.js?v=ce2f5911db54",
+      "sha256": "ce2f5911db54c42683bf202388becf01ede85dfcb426c2e38db4dc9d083204ea",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-cea47b750548.js?v=cea47b750548",
+      "sha256": "cea47b750548c29f85d17f3a995e0827f566f2984fcd9440f197cec417a213e0",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-d32605f19655.js?v=d32605f19655",
+      "sha256": "d32605f19655039a48030df4f35d9824f1d2853da6ec7c72091cb717bad77f55",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-d96bb2a8113c.js?v=d96bb2a8113c",
+      "sha256": "d96bb2a8113c6761554561e431baced6a78e02177c1038f6f59518290c98e604",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-db91e1af8476.js?v=db91e1af8476",
+      "sha256": "db91e1af84766ed6d9d19c8b83e2d33c66ee813db99ca69ca87f2379f9322103",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-dbfdd6d2e480.js?v=dbfdd6d2e480",
+      "sha256": "dbfdd6d2e4804575515aa25df19da9915b644a614b1e47bdc41b431ee9fd35fc",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-df931d204c22.js?v=df931d204c22",
+      "sha256": "df931d204c227d736c5838a46a4e0c4d12296a8b88e786ed9c1172cd1647b5d8",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-e09f4c240615.js?v=e09f4c240615",
+      "sha256": "e09f4c2406151a4789f462eadcf66307d64b5632cf662bcf8b7cae01fc063203",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-e2393a9c6f68.js?v=e2393a9c6f68",
+      "sha256": "e2393a9c6f6838d36a2442980b6c1eee6a9b4c5bb212966b862ec7221d787b44",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-e74d8a43eef4.js?v=e74d8a43eef4",
+      "sha256": "e74d8a43eef4d322d5bc73c79b130b6fb64c17bc253bafbb506e1a79ffc7f924",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-e91111cc0bca.js?v=e91111cc0bca",
+      "sha256": "e91111cc0bca834e44014e2b71ff50cce0207ce9ac7895fd9e8f6cd89510675d",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-eda934054234.js?v=eda934054234",
+      "sha256": "eda934054234251a0195d11c61498e5d25614b0f263c7c39f6ad92ac5c80129f",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-f6cf5b759414.js?v=f6cf5b759414",
+      "sha256": "f6cf5b7594140277446dbf8fa5c73b1ef0c395eb4634e99ed05497d52b9614bd",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-fa661114b0df.js?v=fa661114b0df",
+      "sha256": "fa661114b0df2f26646bb914516fe39fd444d7620747c7fec717563f2fe22ee3",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-fdb6940f8255.js?v=fdb6940f8255",
+      "sha256": "fdb6940f825561cd67d855b467671025f00290547812b10d861b9a7d8b354ab1",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2675,11 +945,6 @@
     {
       "url": "world/battle-vfx.js?v=347ca330de91",
       "sha256": "347ca330de91ffdfd501723a9e0dc5ba2dc988469a0fcd03a319a61160d5989b",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "world/boar.js?v=20b5d933e413",
-      "sha256": "20b5d933e41355b67a660015851e01a8e524b593fa1d421c03dacb7ad3d480ab",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2743,11 +1008,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/creature-frames.js?v=675677f46a8f",
-      "sha256": "675677f46a8f02aa452886cc30ca681b1bd82f1fcb6753a990ac8f84fe1c26fe",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "world/directory.js?v=137f8410d4c3",
       "sha256": "137f8410d4c3b5d61a41c11e63f031be29448f09d04f472e075f5208b215eae8",
       "type": "text/javascript; charset=utf-8"
@@ -2765,11 +1025,6 @@
     {
       "url": "world/gates.js?v=7a96d602e929",
       "sha256": "7a96d602e92935c3c582114c2aed357505420fd42a74d73d64f485fb6cdcdc19",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "world/giran-atlas-data.js?v=8acb6be9badb",
-      "sha256": "8acb6be9badb131aad204416b8ddb2a05d6468c970c080bceec1b68b2b1aa7fd",
       "type": "text/javascript; charset=utf-8"
     },
     {
