@@ -233,6 +233,8 @@
   /* ---------- 成長造型：有圖的改用 <名字>＠<造型> ---------- */
   var STAGE_ART = W.__afkPetStageArt || {};   // { '<名字>': 1 }；由 afk-pet3-stageart.js（接圖時產生）提供
   var BR_ART = { spec: '特殊', phys: '物理', mag: '魔法', sup: '補助', tank: '坦型' };
+  // 這五隻跟既有怪物同名，怪物的圖在同名資料夾；寵物的新圖放在「寵物・<名字>」
+  var BASE_ART = { '伊弗利特': '寵物・伊弗利特', '哈維': '寵物・哈維', '格利芬': '寵物・格利芬', '獨角獸': '寵物・獨角獸', '黑豹': '寵物・黑豹' };
   var artForm = function (pet) {
     if (!on2() || !pet || !STAGE_ART[pet.form]) return null;
     var v = pet.v3; if (!v) return null;
@@ -243,7 +245,7 @@
   if (typeof W._petSpriteEl === 'function') {
     var oSpr = W._petSpriteEl;
     W._petSpriteEl = function (layer, pet) {
-      try { var f = artForm(pet); if (f) pet.formGfx = f; else if (pet && pet.formGfx && /＠/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
+      try { var f = artForm(pet) || (pet && on2() && BASE_ART[pet.form]) || null; if (f) pet.formGfx = f; else if (pet && pet.formGfx && /＠|^寵物・/.test(pet.formGfx)) delete pet.formGfx; } catch (e) {}
       return oSpr.apply(this, arguments);
     };
     try { (0, eval)('_petSpriteEl = window._petSpriteEl'); } catch (e) {}
