@@ -388,8 +388,12 @@
 
   // ── 兌換 ──
   var SHOP = [{ id: TICKET, n: 1, cost: 30 }, { id: SOUL, n: 5, cost: 10 }, { id: SHARD, n: 10, cost: 30 }, { id: 'afk_rd_thread', n: 1, cost: 20 }, { id: 'afk_card_mst_choice', n: 1, cost: 150 }, { id: 'afk_paragon_potion', n: 1, cost: 50 }];   // 12-04 11:16 Ping：討伐點數 50 點換巔峰點數藥水
+  // 分支之證（寵物第三版；只能用討伐點數換）：80 點換 1 個
+  var p3on = function () { try { return !!(W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2()); } catch (e) { return false; } };
+  SHOP.push({ id: 'afk_pet_branch', n: 1, cost: 80, p3: 1 });
+  SHOP.push({ id: 'afk_egg_raid', n: 1, cost: 400, p3: 1 });   // Ping 12-04 18:21：120 → 400   // 討伐寵物蛋（巨人幼體／天空雛鳥）   // 開放前（p3on 為否）不顯示、不能換
   var buy = function (i) {
-    var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d) return '沒有這個兌換項目';
+    var e = SHOP[i], d = e && DB.items[e.id]; if (!e || !d || (e.p3 && !p3on())) return '沒有這個兌換項目';
     if (!on()) return '多人副本還在準備中';
     if (!K.take(POINT, e.cost)) return '討伐點數不夠（需要 ' + e.cost + '）';
     give(e.id, e.n); sys('<span class="text-amber-200">用 ' + e.cost + ' 點討伐點數換到了 ' + esc(d.n) + ' ×' + e.n + '。</span>'); try { saveGame(); } catch (er) {}
@@ -454,7 +458,7 @@
         + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'
-      + SHOP.filter(function (e) { return DB.items[e.id]; }).map(function (e) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '</span><button type="button" class="btn" data-wrbuy="' + SHOP.indexOf(e) + '"' + (K.have(POINT) < e.cost ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 點</button></div>'; }).join('') + '</div>';
+      + SHOP.filter(function (e) { return DB.items[e.id] && (!e.p3 || p3on()); }).map(function (e) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">' + K.itemIco(e.id, true) + '<span style="flex:1">' + esc(DB.items[e.id].n) + ' ×' + e.n + '</span><button type="button" class="btn" data-wrbuy="' + SHOP.indexOf(e) + '"' + (K.have(POINT) < e.cost ? ' disabled style="opacity:.5"' : '') + '>' + e.cost + ' 點</button></div>'; }).join('') + '</div>';
     var mc = missingCloth(), zw = s.wkZodiac ? '這週已經換過了' : '';
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">特別兌換</b>'
       + '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="flex:1">黃道十二宮再打一次<span style="color:#94a3b8;font-size:12.5px">　今天已經挑戰過的話，可以再挑戰一次。每週 1 次。' + (zw ? '<span style="color:#fca5a5">' + zw + '</span>' : '') + '</span></span><button type="button" class="btn" data-wrzd="1"' + (zw || K.have(POINT) < 100 ? ' disabled style="opacity:.5"' : '') + '>100 點</button></div>'

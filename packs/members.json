@@ -221,7 +221,11 @@
   "afk-paragon2.js",
   "afk-partylead.js",
   "afk-perf.js",
+  "afk-pet3-art.js",
+  "afk-pet3-stageart.js",
   "afk-pet3.js",
+  "afk-pet3b.js",
+  "afk-pet3c.js",
   "afk-petbite.js",
   "afk-petinherit.js",
   "afk-pettank.js",
@@ -676,7 +680,7 @@
    "afk-trackfind.js",
    "afk-novice-econ.js"
   ],
-  "packs/p-9d0c9e40aa6a.js": [
+  "packs/p-e18815be76ab.js": [
    "afk-rift2.js",
    "afk-runefx.js",
    "afk-finaltiers.js",
@@ -726,14 +730,14 @@
    "afk-blooddia.js",
    "afk-trade.js"
   ],
-  "packs/p-2ea1db32215b.js": [
+  "packs/p-dd47992664de.js": [
    "afk-poker.js",
    "afk-slot-sg.js",
    "afk-gamehall.js",
    "afk-fishing.js",
    "afk-dmgfont.js"
   ],
-  "packs/p-fa661114b0df.js": [
+  "packs/p-c13b65a59a54.js": [
    "afk-matwh.js",
    "afk-hadesinfo.js",
    "afk-riftchain.js",
@@ -747,10 +751,14 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-3c1d37e7dd37.js": [
+  "packs/p-45e6fae6f797.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
-   "afk-pet3.js"
+   "afk-pet3.js",
+   "afk-pet3b.js",
+   "afk-pet3-art.js",
+   "afk-pet3-stageart.js",
+   "afk-pet3c.js"
   ],
   "packs/p-b393f7373da5.js": [
    "afk-bosslines-data.js",
@@ -770,7 +778,7 @@
    "afk-relicevo.js",
    "afk-relicmech.js"
   ],
-  "packs/p-99411ceed72e.js": [
+  "packs/p-b9cb63e02b03.js": [
    "afk-relic126.js",
    "afk-wbrelic.js",
    "afk-timeroom.js",

@@ -63,7 +63,7 @@ const PET_BOOK = {
 };
 const PET_KIND_WEIGHT = { phys: 4, spec: 3, mag: 2 };   // 受擊權重（怪物一般攻擊選目標）
 const PET_KIND_LABEL = { phys: '物理型', spec: '特殊型', mag: '魔法型' };
-const PET_STORAGE_MAX = 32;   // 寵物保管上限（含出戰中·v3.6.37 用戶調整 20→32；v3.7.7 保管人＝亞丁 包武／古魯丁 奧斯丁·同一個桶）
+const PET_STORAGE_MAX = 60;   /* 12-04 寵物第三版：寵物增加到 108 種，保管上限 32 → 60 */ //   // 寵物保管上限（含出戰中·v3.6.37 用戶調整 20→32；v3.7.7 保管人＝亞丁 包武／古魯丁 奧斯丁·同一個桶）
 const PET_CARRY_MAX = 4;      // 同時出戰上限
 
 // 誘捕 buff（player.buffs 鍵·值=秒）→ 可捕捉怪（key=怪物名精確比對·value=獲得的寵物型態）
@@ -358,6 +358,13 @@ function _petMergeFromBucket(cur, key) {
                 p.mhp = f.mhp || p.mhp; p.mmp = (f.mmp != null ? f.mmp : p.mmp);
                 p.hp = Math.min(p.hp, p.mhp); p.mp = Math.min(p.mp, p.mmp);
             }
+        } else if (((f.v3 && f.v3.reb) || 0) !== ((p.v3 && p.v3.reb) || 0)) {
+            // 🐾 寵物第三版：轉生會把等級歸 1、HP/MP 減半（同進化）——轉生次數多的那一邊為準，另一邊轉生前的高等級不得吃回
+            if (((f.v3 && f.v3.reb) || 0) > ((p.v3 && p.v3.reb) || 0)) {
+                p.lv = f.lv || 1; p.exp = f.exp || 0; p.expReqV = f.expReqV || PET_EXP_REQ_VERSION;
+                p.mhp = f.mhp || p.mhp; p.mmp = (f.mmp != null ? f.mmp : p.mmp);
+                p.hp = Math.min(p.hp, p.mhp); p.mp = Math.min(p.mp, p.mmp);
+            }
         } else if ((f.lv || 1) > (p.lv || 1) || ((f.lv || 1) === (p.lv || 1) && (f.exp || 0) > (p.exp || 0))) {
             p.lv = f.lv; p.exp = f.exp || 0; p.expReqV = f.expReqV || PET_EXP_REQ_VERSION;
             if ((f.mhp || 0) > (p.mhp || 0)) p.mhp = f.mhp;
@@ -369,6 +376,7 @@ function _petMergeFromBucket(cur, key) {
             p.eqV = f.eqV || 0;
             if (f.eq && (f.eq.wpn || f.eq.arm)) p.eq = JSON.parse(JSON.stringify(f.eq)); else delete p.eq;
         }
+        if ((f.v3V || 0) > (p.v3V || 0)) { p.v3V = f.v3V || 0; if (f.v3 && typeof f.v3 === 'object') p.v3 = JSON.parse(JSON.stringify(f.v3)); else delete p.v3; }   // 🐾 寵物第三版資料
         // 🕐 出戰：版本戳較新者勝；舊資料若同戳卻不同歸屬，依固定排序收斂，避免雙視窗反覆互洗。
         let _fOutV = Number(f.outV) || 0, _pOutV = Number(p.outV) || 0;
         if (_fOutV > _pOutV || (_fOutV === _pOutV && _petOutStateKey(f) > _petOutStateKey(p))) {
@@ -463,6 +471,7 @@ function _petPersist(p) {   // 只序列化長生欄位（戰鬥暫存 _ 前綴�
     // 🩸 v3.5.94 倒地狀態必須入桶（例外於「_ 前綴不入桶」通則）：不存的話重新整理後 _downed 消失、
     //    hp 被夾成 1 ＝ 免費復活。_reviveCd 一併存，避免重整規避 5 秒冷卻。
     if (p._downed) { o._downed = 1; if (p._reviveCd > 0) o._reviveCd = p._reviveCd; }
+    if (p.v3 && typeof p.v3 === 'object') { o.v3 = p.v3; o.v3V = p.v3V || 0; }   // 🐾 寵物第三版（星級、親密度…）：整包跟著寵物入桶，版本戳較新者勝
     if (p.eq && (p.eq.wpn || p.eq.arm)) {   // 🦴 v3.2.39 稽核修：個別裝備隨寵物入桶（漏存＝重載後裝備蒸發）；v3.2.40 改 _petGearPack 保留祝福/屬性/鎖定
         o.eq = {};
         for (let k of ['wpn', 'arm']) { let g = p.eq[k]; if (g && g.id) o.eq[k] = _petGearPack(g); }
@@ -1360,8 +1369,8 @@ function renderPetStorageNPC(div, confirmUid) {
             <span class="flex-1 min-w-0">
                 <span class="font-bold ${isOut ? 'text-emerald-300' : 'text-white'}">${p.form}</span>
                 <span class="text-amber-300"> Lv.${p.lv}</span>
-                <span class="text-slate-400 text-xs">（${PET_KIND_LABEL[def.kind] || ''}·魅力${need}${isOut ? '·本角色出戰中' : (otherOut ? '·其他角色出戰中' : '')}）</span><br>
-                <span class="text-xs text-slate-300">HP ${p.hp}/${p.mhp}　MP ${p.mp}/${p.mmp + (d.mmpBonus || 0)}　EXP ${expPct}%　攻1D${Math.max(1, Math.round(d.dice * (d.damageMult || 1) * (d.attackMult || 1)))}+${Math.round((d.flat + cb.dmg) * (d.damageMult || 1) * (d.attackMult || 1))} 命中${d.hit + cb.hit} AC${d.ac} 減免${d.dr} ER${d.er} MR${d.mr}</span>
+                <span class="text-slate-400 text-xs">（${(window.__afkPet3 && window.__afkPet3.label && window.__afkPet3.label(p)) || PET_KIND_LABEL[def.kind] || ''}·魅力${need}${isOut ? '·本角色出戰中' : (otherOut ? '·其他角色出戰中' : '')}）</span><br>
+                <span class="text-xs text-slate-300">HP ${Math.min(p.hp, petMhpEff(p))}/${petMhpEff(p)}　MP ${p.mp}/${p.mmp + (d.mmpBonus || 0)}　EXP ${expPct}%　攻1D${Math.max(1, Math.round(d.dice * (d.damageMult || 1) * (d.attackMult || 1)))}+${Math.round((d.flat + cb.dmg) * (d.damageMult || 1) * (d.attackMult || 1))} 命中${d.hit + cb.hit} AC${d.ac} 減免${d.dr} ER${d.er} MR${d.mr}</span>${(window.__afkPet3 && window.__afkPet3.rowHtml) ? window.__afkPet3.rowHtml(p, otherOut) : ''}
             </span>
             <span class="flex gap-1 shrink-0 flex-wrap justify-end" style="max-width:210px">
                 ${!otherOut && canEvo && p.lv >= 30 ? `<button onclick="petEvolve('${p.uid}')" class="btn px-2 py-1 text-xs font-bold" style="background:linear-gradient(135deg,#713f12,#ca8a04);color:#fef9c3;border-color:#eab308;" title="進化：${_evoTip}（兩種果實都有可選擇）">進化</button>` : ''}

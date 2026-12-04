@@ -565,6 +565,7 @@ function killMob(idx) {
     dropList.forEach(entry => {
         let itemId = entry[0];
         let ratePct = entry[1];               // 機率(%)
+        if (typeof window.__afkDropRateMult === 'function') { try { ratePct *= (Number(window.__afkDropRateMult(mob, itemId)) || 1); } catch (e) {} }   /* 🔌 加掛版補丁:掉寶率倍率（寵物項圈） */
         if(!DB.items[itemId]) return;          // 該物品不存在於資料庫則略過
         if(trialDropBlocked(itemId)) return;   // 🔒 試煉兌換道具：僅本職擊殺才掉＋🔥 v3.0.78 須已接取對應試煉且未達需求數量
         if (typeof trialForced100 === 'function' && trialForced100(itemId)) { grantPartyTrialQuestDrop(itemId, 1); return; }   // 🔥 接取制試煉道具：通過閘門後 100% 掉落

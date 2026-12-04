@@ -107,6 +107,8 @@
     var add = function (tier, name, n, cost, wk) { var id = DB.items[name] ? name : byName(name); if (id) SHOP[tier].push({ id: id, n: n, cost: cost, wk: wk }); };
     SHOP.rift.push({ id: 'afk_wb_box_rift', n: 1, cost: 5 }); SHOP.dream.push({ id: 'afk_wb_box_dream', n: 1, cost: 5 }); SHOP.mad.push({ id: 'afk_wb_box_mad', n: 1, cost: 5 });
     add('mad', 'afk_card_mst_choice', 1, 30);
+    // 轉生符石（寵物第三版；只能用世界王徽章換）：三種徽章都能換，30 個換 1 顆，三種合計每週 2 顆
+    try { if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_rebirth) ['rift', 'dream', 'mad'].forEach(function (tr) { SHOP[tr].push({ id: 'afk_pet_rebirth', n: 1, cost: 30, wk: 2 }); if (DB.items.afk_egg_rift) SHOP[tr].push({ id: 'afk_egg_rift', n: 1, cost: 80 }); }); } catch (e) {}   // 裂縫龍蛋：徽章 80 個（Ping 12-04 18:21）
   };
   var buy = function (tier, idx) {
     fillShop();
@@ -289,6 +291,13 @@
       var n = give(POTION, got + extra);
       if (n) out.push('巔峰點數藥水 ×' + n + (extra ? '（含挑戰獎勵 ' + extra + ' 瓶）' : ''));
       if (base > got) out.push('這週的藥水已達上限 ' + WK_POTION + ' 瓶');
+      // 寵物材料包（寵物第三版；升星材料只從這裡來）：30% 1 包、60% 2 包、100% 3 包、250% 4 包、300% 5 包
+      try {
+        if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_pack) {
+          var pk = pct >= 300 ? 5 : pct >= 250 ? 4 : pct >= 100 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0;
+          if (give('afk_pet_pack', pk)) out.push('寵物材料包 ×' + pk);
+        }
+      } catch (e) {}
     } else {
       var want = pct >= 200 ? 10 : pct >= 150 ? 8 : pct >= 100 ? 5 : pct >= 60 ? 3 : pct >= 30 ? 2 : 1;
       want = Math.round(want * (r.mult || 1));
@@ -778,6 +787,6 @@
       if (typeof NPC_SPR_FIXED !== 'undefined') { NPC_SPR_FIXED[NPC_ID] = 'wb_norn'; NPC_SPR_FIXED.afk_npc_wbraid = 'wb_rena'; }
     } catch (e) {}
   })();
-  W.__afkWorldBoss = { paint: function (d) { return paint(d); }, regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
+  W.__afkWorldBoss = { _t: { settle: function (r) { return settle(r); } }, paint: function (d) { return paint(d); }, regArt: regArt, capOf: capOf, CAP: CAP, TIER_K: TIER_K, GAUNT_K: GAUNT_K, fillShop: fillShop, byName: byName, openBox: openBox, BOX: BOX, counterText: counterText, wpnKind: wpnKind, special: special, SPECIAL: SPECIAL, buy: buy, SHOP: SHOP, SOUL: SOUL, drink: drink, curBoss: curBoss, BOSSES: BOSSES, enter: enter, finish: finish, run: run, why: why, tierOf: tierOf, today: today, store: store, MAP: MAP, BOSS: BOSS, TIER_HP: TIER_HP, SOLO_HP: SOLO_HP, BADGE: BADGE, POTION: POTION };
   try { console.log('[AFK-worldboss] 已啟用：世界王（奇岩 時空觀測者 諾恩；目前只開給測試裝置）'); } catch (e) {}
 })();
