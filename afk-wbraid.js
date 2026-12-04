@@ -24,9 +24,9 @@
   var BOSS = 'afk_wbraid_boss', REAL_HP = 2e13, WK_POINT = 300, WK_RUNS = 2;
   var POINT = 'afk_raid_point', TICKET = 'afk_relic_ticket', SHARD = 'afk_soul_shard', SOUL = 'afk_wb_soul';
   var RAIDS = {
-    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 800000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
-    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 800000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
-    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 800000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
+    giant: { n: '巨人的遺跡', need: '隊長一轉以上', ok: function (p) { return Number(p.rebirth) >= 1; }, ms: 5 * 60000, cap: 1000000e8, bosses: [['遺跡的巨人王', ['巨人', '巴風特']]], loot: [['afk_void_stone', 2], ['afk_guard_dimcrystal', 30]], lootN: '破空石、次元結晶（戒）' },
+    twin: { n: '雙王之間', need: '隊長二轉以上', ok: function (p) { return Number(p.rebirth) >= 2; }, ms: 5 * 60000, cap: 1000000e8, bosses: [['白之王', ['死亡騎士', '巴風特']], ['黑之王', ['巴風特']]], loot: [[SHARD, 10]], lootN: '之魂碎片' },
+    sky: { n: '天空的裂口', need: '隊長已進入次元裂縫', ok: function () { try { return !!(W.__afkDimRift && W.__afkDimRift.on()); } catch (e) { return false; } }, ms: 5 * 60000, cap: 1000000e8, bosses: [['裂口的守望者', ['安塔瑞斯', '巴風特']]], loot: [['afk_rd_thread', 3], ['afk_dim_xcrystal', 1]], lootN: '天空的縫線、異化次元結晶' }
   };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = K.esc, sys = L.sys;
@@ -205,7 +205,7 @@
   var cfg0 = function (r) { return RAIDS[r.id] || { ms: 5 * 60000 }; };
   // 12-04 Ping：三隊合計。自己這一隊打完只「送出傷害」，0:00（台灣時間）截止後才結算。
   //   伺服器配對還沒接上之前：另外兩隊一律當成 NPC 隊（各算自己傷害的 60%）。
-  var TOTAL_CAP = 8e13,   /* 12-04 12:17 Ping：傭兵至少 200 兆，其餘照比例（單人 20 兆、多人討伐 80 兆） */   /* 12-04 12:04 Ping：單人 10 兆、傭兵 100 兆、多人討伐 40 兆（全部 ×2） */   /* 12-04 10:52 Ping：三隊合計 30 兆 → 20 兆；照血量比例扣血的那一下照算 */ SUBMIT_MAX = 2e14, NPC_K = 0.6;
+  var TOTAL_CAP = 1e14,   /* 12-04 14:05 Ping：單人 30 兆、傭兵 300 兆、多人討伐 100 兆 */   /* 12-04 12:17 Ping：傭兵至少 200 兆，其餘照比例（單人 20 兆、多人討伐 80 兆） */   /* 12-04 12:04 Ping：單人 10 兆、傭兵 100 兆、多人討伐 40 兆（全部 ×2） */   /* 12-04 10:52 Ping：三隊合計 30 兆 → 20 兆；照血量比例扣血的那一下照算 */ SUBMIT_MAX = 2e14, NPC_K = 0.6;
   // 配對伺服器（獨立的 lineage-wbraid）。連不上時不影響遊戲：過 3 天還查不到就用補位隊結算。
   var API = 'https://lineage-wbraid.manuialeaso.workers.dev';
   var uidOf = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
