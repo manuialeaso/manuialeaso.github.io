@@ -48,8 +48,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-game-guide.js?v=f6b2cd6dbdd0",
-      "sha256": "f6b2cd6dbdd069c46cfea7a24a812c05f2cc28e352a5c9a987e557931df96cf2",
+      "url": "afk-game-guide.js?v=0fab4fc5bcc7",
+      "sha256": "0fab4fc5bcc7263ebcefeca884cbc4a276ca5552eb38021e4429a36bcccbe43a",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -123,8 +123,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-wbraid.js?v=1438fc307d30",
+      "sha256": "1438fc307d30a2bca4e983d729789fa11a02a612875f5d7fe0d6c22d066a4047",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-wiki.js?v=c6404e15600f",
       "sha256": "c6404e15600ff000993f9c3528471764e50cc971c91410008b68cf02e1fd1ba6",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "afk-worldboss.js?v=0887b93fef6e",
+      "sha256": "0887b93fef6efcaae1a3d5aa947547856d7f5bf89a16d3abdd5d9bb3d5c9475c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -244,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "c622ec8ad97d0d2991aeba5b5c7395584e9008725e74653a93cb3cd2d4ddd71a",
+      "sha256": "700226a1b0a1b2ddc480be62ccb4c62a297f49d56202a73a1ccfd6d77952e467",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -254,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "71f6dd3a344cadb57b66ab858feae2d32aff229b79c5c2eba77152fff7418cd3",
+      "sha256": "cb98e1df33870d90ef6b5a06b09e0109e71a2d578d322b390dace36550a6e666",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -476,6 +486,11 @@
       "url": "merged/class-ui.css?v=bb7b04e1a47a",
       "sha256": "bb7b04e1a47a28fb867b973c309d7348323c666e2bd583182b9e47796649a0aa",
       "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "merged/class-v2.js?v=84c917c075b6",
+      "sha256": "84c917c075b6a98651f3977519ba92921eeeb7ec142ddcfd3125f355cfc1ff4e",
+      "type": "text/javascript; charset=utf-8"
     },
     {
       "url": "merged/client-crypto.js?v=e09ff6f07060",
