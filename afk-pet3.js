@@ -409,7 +409,8 @@
     for (var i = 0; i < outs.length; i++) {
       var pet = outs[i]; if (!pet || pet._downed) continue;
       var v = v3(pet, true); if (v.bd !== dk) { v.bd = dk; v.bn = 0; }
-      if (num(v.bn) >= BOND_DAY || num(v.bond) >= bondMax(pet)) continue;
+      var bday = BOND_DAY; try { if (HOOK.bondDay) bday = num(HOOK.bondDay(pet)) || bday; } catch (e) {}
+      if (num(v.bn) >= bday || num(v.bond) >= bondMax(pet)) continue;
       v.bond = Math.min(bondMax(pet), num(v.bond) + 1); v.bn = num(v.bn) + 1; touch(pet);
     }
   };

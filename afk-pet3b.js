@@ -104,18 +104,20 @@
     var g = giftMerge(base, br); rdCache.set(pet, { k: pet.form + '|' + br, r: g.r, dup: g.dup });
     return g.r;
   };
-  H.dur = function (pet) { return brOf(pet) === 'spec' ? 80 : 0; };
+  H.dur = function (pet) { var d = brOf(pet) === 'spec' ? 80 : 0; if (colHas('c34')) d = (d || 50) + 10; return d; };
   H.stackTimes = function (pet) { return hasA(pet, 'a6') ? 2 : 1; };
   H.mpMult = function (pet) { return hasA(pet, 'a15') ? 1.5 : 1; };
   H.bondMax = function (pet) { return hasA(pet, 'a27') ? 120 : 100; };
+  H.bondDay = function () { return colHas('c37') ? 40 : 30; };
   var outAgg = function () {   // 出戰寵物裡有沒有人帶某些全隊型的東西；每刻算一次
     var t = tk(); if (outCache.t === t) return outCache;
     var o = { t: t, cap: 0, bite: 0, aura: 0 };
     outs().forEach(function (p) {
-      if (!p || p._downed || !VV(p)) return;
+      if (!p || p._downed) return;
+      if (!VV(p)) { o.cap = Math.max(o.cap, 1); return; }
       var c = 0, br = brOf(p); if (br === 'spec') c += 2; if (hasA(p, 'a5')) c += 2;
       var rc = rdCache.get(p); if (rc && rc.dup) c += 1;
-      o.cap = Math.max(o.cap, c);
+      o.cap = Math.max(o.cap, c + 1);   /* 項圈固定 +1 */
       o.bite = Math.max(o.bite, (br === 'spec' ? 2 : 0) + (hasA(p, 'a7') ? 1 : 0));
       if (hasA(p, 'a21')) o.aura = 1;
     });
@@ -123,7 +125,7 @@
   };
   W.__afkPet3CapAdd = function () { return on2() ? outAgg().cap : 0; };
   W.__afkBiteCapAdd = function () { return on2() ? outAgg().bite : 0; };
-  W.__afkPetTankAdd = function (pet) { return on2() ? (brOf(pet) === 'tank' ? 0.08 : 0) + (hasA(pet, 'a8') ? 0.05 : 0) : 0; };
+  W.__afkPetTankAdd = function (pet) { return on2() ? 0.02 + (brOf(pet) === 'tank' ? 0.08 : 0) + (hasA(pet, 'a8') ? 0.05 : 0) : 0; };
 
   /* ---------- 面板數值 ---------- */
   if (typeof W.petDerive === 'function') {
@@ -161,6 +163,7 @@
           if (hasA(pet, 'a3')) v = Math.floor(v * 1.3);
           if (brOf(pet) === 'tank') v = Math.floor(v * 1.5);
         }
+        if (on2() && colHas('c32')) v = Math.floor(v * 1.1);
       } catch (e) {}
       return v;
     };
@@ -210,7 +213,7 @@
   if (W.AFK_CARD_COMBAT && typeof W.AFK_CARD_COMBAT.damage === 'function') {
     var oDmg = W.AFK_CARD_COMBAT.damage;
     W.AFK_CARD_COMBAT.damage = function (actor, target, amount, opt) {
-      try { if (on2() && amount > 0) { var k = dealtMult(target); if (k !== 1) arguments[2] = Math.max(1, Math.floor(amount * k)); } } catch (e) {}
+      try { if (on2() && amount > 0) { var k = dealtMult(target) * colDealt(target, opt); if (k !== 1) arguments[2] = Math.max(1, Math.floor(amount * k)); } } catch (e) {}
       return oDmg.apply(this, arguments);
     };
   }
@@ -293,7 +296,9 @@
           if (hasA(pet, 'a19') && pet._p3SelfRezF !== f) { pet._p3SelfRezF = f; pet._p3SelfRez = tk() + 150; }
         }
       } catch (e) {}
-      return oDown.apply(this, arguments);
+      var rD = oDown.apply(this, arguments);
+      try { if (on2() && pet && pet._downed && colHas('c36') && num(pet._reviveCd) > 30) pet._reviveCd = 30; } catch (e) {}
+      return rD;
     };
     try { (0, eval)('_petDown = window._petDown'); } catch (e) {}
   }
@@ -522,7 +527,7 @@
         if (cd[id] == null) cd[id] = t + 20 + Math.floor(Math.random() * 30);
         if (t < cd[id]) continue;
         var ok = false; try { ok = cast(pet, id); } catch (e) { ok = false; }
-        if (ok) { cd[id] = t + Math.round(SK[id][1] * 10 * (hasA(pet, 'a26') ? 0.85 : 1)); pet._p3Lock = t + 10; if (id !== 's29') pet._p3Last = id; break; }
+        if (ok) { cd[id] = t + Math.round(SK[id][1] * 10 * (hasA(pet, 'a26') ? 0.85 : 1) * (colHas('c33') ? 0.95 : 1)); pet._p3Lock = t + 10; if (id !== 's29') pet._p3Last = id; break; }
         cd[id] = t + 10;   // 現在放不出來（沒目標、沒人缺血…）：1 秒後再看
       }
     }
@@ -532,6 +537,117 @@
     W.tick = function () { var r = oT.apply(this, arguments); try { if (on2()) skillTick(); } catch (e) {} return r; };
     try { (0, eval)('tick = window.tick'); } catch (e) {}
   }
+
+
+  /* ---------- 項圈（寵物第三格；Ping 12-04 15:25、15:42 定案） ----------
+   *   每隻寵物一開始就有。固定效果：寵物經驗 +30%、主人經驗 +15%；攻擊附加層數上限 +1；頑強抵抗 +2%。
+   *   升三階（寵物魂晶 30／60／120），每階多一個隨機能力（50 種，同一個項圈不重複）；重抽一格 10 顆魂晶。
+   *   能力加在主人身上，帶這隻寵物出戰或獻入魔術布時才生效；同一種多隻帶只算一次。
+   *   還沒接到遊戲裡的能力先不會被抽到（COL 表裡 w:0 的）。資料：v3.col＝{ st, ab:[…] }。 */
+  var COL = {
+    c1: ['主人經驗 +5%', 1], c2: ['寵物經驗 +15%', 1], c3: ['金幣獲得 +5%', 0], c4: ['掉寶率 +3%', 0], c5: ['負重上限 +10%', 1],
+    c6: ['HP 自然恢復 +20', 1], c7: ['MP 自然恢復 +10', 1], c8: ['藥水回復量 +10%', 0], c9: ['最大 HP +3%', 1], c10: ['最大 MP +3%', 1],
+    c11: ['異常狀態抵抗 +5%', 0], c12: ['暈眩抵抗 +8%', 0], c13: ['石化、冰凍抵抗 +8%', 0], c14: ['魔防 +15', 1], c15: ['AC −5', 1],
+    c16: ['傷害減免 +5', 1], c17: ['迴避 +5', 1], c18: ['受到頭目的傷害 −3%', 1], c19: ['受到的魔法傷害 −3%', 1], c20: ['火水風地抗性各 +10', 1],
+    c21: ['對頭目傷害 +3%', 1], c22: ['對世界王傷害 +2%', 1], c23: ['火屬性傷害 +4%', 0], c24: ['水屬性傷害 +4%', 0], c25: ['風屬性傷害 +4%', 0],
+    c26: ['地屬性傷害 +4%', 0], c27: ['近距離傷害 +3%', 1], c28: ['遠距離傷害 +3%', 0], c29: ['魔法傷害 +3%', 1], c30: ['命中 +5', 1],
+    c31: ['寵物傷害 +5%', 1], c32: ['寵物最大 HP +10%', 1], c33: ['寵物技能冷卻 −5%', 1], c34: ['攻擊附加持續 +1 秒', 1], c35: ['撕咬持續 +1 秒', 0],
+    c36: ['寵物倒下後復活等待 −2 秒', 1], c37: ['親密度每天上限 +10', 1], c38: ['寵物喝藥水的回復量 +30%', 0], c39: ['召喚物傷害 +5%', 0], c40: ['傭兵傷害 +3%', 0],
+    c41: ['次元裂縫裡傷害 +3%', 1], c42: ['次元裂縫裡受到的傷害 −3%', 1], c43: ['夢域鏡裡傷害 +3%', 1], c44: ['夢域鏡裡受到的傷害 −3%', 1], c45: ['對王的魔法屏障傷害 +5%', 0],
+    c46: ['屬性相剋倍率 +5%', 0], c47: ['無視目標魔防 5%', 0], c48: ['無視目標傷害減免 5%', 0], c49: ['技能冷卻 −2%', 0], c50: ['大絕傷害 +3%', 0]
+  };
+  var COL_COST = [30, 60, 120], COL_REROLL = 10;
+  var colOf = function (pet) { var v = VV(pet), c = v && v.col; return (c && Array.isArray(c.ab)) ? c : null; };
+  var colAgg = { t: -1, has: {}, any: false };
+  var colNow = function () {
+    var t = tk(); if (colAgg.t === t) return colAgg;
+    var o = { t: t, has: {}, any: false };
+    if (on2() && !catching()) outs().concat(offeredList()).forEach(function (q) {
+      if (!q || q._downed) return; o.any = true;
+      var c = colOf(q); if (c) c.ab.forEach(function (id) { if (id) o.has[id] = 1; });
+    });
+    colAgg = o; return o;
+  };
+  var colHas = function (id) { return !!colNow().has[id]; };
+  var rollCol = function (c, except) {
+    var own = {}; c.ab.forEach(function (x) { if (x) own[x] = 1; }); if (except) own[except] = 1;
+    return pick(Object.keys(COL).filter(function (k) { return COL[k][1] && !own[k]; }));
+  };
+  var colUp = function (uid) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    var v = v3(pet, true), c = v.col || (v.col = { st: 0, ab: [] }), st = Math.max(0, Math.min(3, Math.floor(num(c.st))));
+    if (st >= 3) return '項圈已經是三階';
+    var cost = COL_COST[st];
+    if (A.haveN(ITEM.soul) < cost || !A.take(ITEM.soul, cost)) return '寵物魂晶不夠（需要 ' + cost + ' 顆）';
+    c.ab[st] = rollCol(c); c.st = st + 1; commit(pet); colAgg.t = -1; try { calcStats(); } catch (e) {}
+    say('<span class="text-emerald-300 font-bold">' + pet.form + ' 的項圈升到 ' + (st + 1) + ' 階：' + COL[c.ab[st]][0] + '。</span>');
+    return '';
+  };
+  var colReroll = function (uid, idx) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    var c = pet.v3 && pet.v3.col; idx = Math.floor(num(idx));
+    if (!c || !c.ab || !c.ab[idx]) return '這一格還沒開';
+    if (A.haveN(ITEM.soul) < COL_REROLL || !A.take(ITEM.soul, COL_REROLL)) return '寵物魂晶不夠（需要 ' + COL_REROLL + ' 顆）';
+    var old = c.ab[idx]; c.ab[idx] = rollCol(c, old); commit(pet); colAgg.t = -1; try { calcStats(); } catch (e) {}
+    say('<span class="text-emerald-300">' + pet.form + ' 的項圈重抽：' + COL[old][0] + ' → ' + COL[c.ab[idx]][0] + '。</span>');
+    return '';
+  };
+  // 主人面板（加總階段）
+  var oBoost = W.__afkAttrBoost;
+  W.__afkAttrBoost = function (p, d) {
+    try {
+      if (p && p === P() && d && on2()) {
+        var h = colNow().has;
+        if (h.c5 && d.weightCapacity) d.weightCapacity = Math.floor(d.weightCapacity * 1.1);
+        if (h.c6) d.hpR = num(d.hpR) + 20; if (h.c7) d.mpR = num(d.mpR) + 10;
+        if (h.c14) d.mr = num(d.mr) + 15; if (h.c15) d.ac = num(d.ac) - 5; if (h.c16) d.dr = num(d.dr) + 5; if (h.c17) d.er = num(d.er) + 5;
+        if (h.c20) ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { d[k] = num(d[k]) + 10; });
+        if (h.c30) ['meleeHit', 'rangedHit', 'magicHit'].forEach(function (k) { d[k] = num(d[k]) + 5; });
+      }
+    } catch (e) {}
+    if (typeof oBoost === 'function') return oBoost.apply(this, arguments);
+  };
+  if (typeof W.__afkMaxAdd === 'function' && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {
+    try { if (p && p === P() && on2()) { var h = colNow().has; if (h.c9) p.mhp = Math.floor(num(p.mhp) * 1.03); if (h.c10) p.mmp = Math.floor(num(p.mmp) * 1.03); } } catch (e) {}
+  });
+  var oPExp = W.__afkTtmiExpMult;
+  W.__afkTtmiExpMult = function (p) {
+    var k = 1; try { if (typeof oPExp === 'function') k = num(oPExp.apply(this, arguments)) || 1; } catch (e) {}
+    try { if (on2() && p && p === P()) { var c = colNow(); if (c.any) k *= 1.15; if (c.has.c1) k *= 1.05; } } catch (e) {}
+    return k;
+  };
+  var oPetExp2 = W.__afkTtmiPetExpMult;
+  W.__afkTtmiPetExpMult = function (pet) {
+    var k = 1; try { if (typeof oPetExp2 === 'function') k = num(oPetExp2.apply(this, arguments)) || 1; } catch (e) {}
+    try { if (on2()) { k *= 1.3; if (colHas('c2')) k *= 1.15; } } catch (e) {}
+    return k;
+  };
+  var dimOn = function () { try { return !!(typeof W.__afkDimRiftOn === 'function' && W.__afkDimRiftOn()); } catch (e) { return false; } };
+  var dreamOn = function () { var p = P(); return !!(p && p.sherineDream); };
+  var colDealt = function (target, opt) {
+    var h = colNow().has, k = 1, pet = ctx.length ? ctx[ctx.length - 1] : null, kind = opt && opt.kind;
+    if (target) { if (h.c21 && target.boss) k *= 1.03; if (h.c22 && (target.afkWorldBoss || target.afkWbRaid)) k *= 1.02; }
+    if (pet) { if (h.c31) k *= 1.05; }
+    else { if (h.c27 && kind === 'melee') k *= 1.03; if (h.c29 && kind === 'magic') k *= 1.03; }
+    if (h.c41 && dimOn()) k *= 1.03; if (h.c43 && dreamOn()) k *= 1.03;
+    return k;
+  };
+  (W.__afkTakenMods = W.__afkTakenMods || []).push(function (ent, mob, kind) {
+    if (!on2() || !ent || ent !== P()) return 1;
+    var h = colNow().has, k = 1;
+    if (h.c18 && mob && mob.boss) k *= 0.97; if (h.c19 && kind === 'magic') k *= 0.97;
+    if (h.c42 && dimOn()) k *= 0.97; if (h.c44 && dreamOn()) k *= 0.97;
+    return k;
+  });
+  var colRow = function (pet, otherOut) {
+    var v = pet.v3 || {}, c = v.col || { st: 0, ab: [] }, st = Math.max(0, Math.min(3, Math.floor(num(c.st)))), u = "'" + pet.uid + "'", souls = A.haveN(ITEM.soul);
+    var ab = (c.ab || []).map(function (x, k) { return (x && COL[x]) ? COL[x][0] + ((!otherOut && souls >= COL_REROLL) ? btn('換', "'colReroll'," + u + ',' + k, '#6ee7b7', '用 ' + COL_REROLL + ' 顆寵物魂晶重抽') : '') : ''; }).filter(Boolean);
+    var h = '<br><span class="text-xs text-emerald-300" title="固定：寵物經驗 +30%、主人經驗 +15%；攻擊附加層數上限 +1；頑強抵抗 +2%">項圈 ' + st + ' 階' + (ab.length ? '：' + ab.join('、') : '') + '</span>';
+    if (!otherOut && st < 3) h += btn('項圈升階（魂晶 ' + COL_COST[st] + '）', "'colUp'," + u, '#6ee7b7', '多一個隨機能力');
+    return h;
+  };
 
   /* ---------- 覺醒、分支、轉生、重抽 ---------- */
   var find = function (uid) {
@@ -610,7 +726,7 @@
     return SK[x] ? SK[x][0] : x;
   };
   var act = function (fn, a, b, c) {
-    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
+    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, colUp: colUp, colReroll: colReroll })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
     if (w) say('<span class="text-red-400">' + w + '。</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
@@ -624,7 +740,7 @@
     var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '（冷卻 ' + SK[x][1] + ' 秒）' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'s'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
     if (ab.length) h += '<br><span class="text-xs text-sky-300">能力：' + ab.join('、') + '</span>';
     if (sk.length) h += '<br><span class="text-xs text-pink-300">技能：' + sk.join('、') + '</span>';
-    if (otherOut) return h;
+    if (otherOut) return h + colRow(pet, true);
     var b = '';
     if (canAwaken(pet) && lv >= 30) b += btn('覺醒', "'awaken'," + u, '#fbbf24', '用 1 顆進化果實或勝利果實，得到一個能力和一個技能');
     if (!br && evolved(pet) && lv >= 60 && A.haveN(ITEM.branch) > 0) for (i in BR) b += btn(BR[i], "'branch'," + u + ",'" + i + "'", '#fbbf24', '分支：' + BR_DESC[i]);
@@ -633,8 +749,9 @@
     if (v.offer) b += btn('取回', "'offer'," + u, '#fbbf24', '從召喚儀式取回');
     else if (canOffer(pet) && clothOn() && !pet.outOwner) b += btn('獻入魔術布', "'offer'," + u, '#fbbf24', '不上場、不佔出戰格，治療與輔助照常生效（最多 ' + OFFER_MAX + ' 隻）');
     if (b) h += '<br>' + b;
+    h += colRow(pet, otherOut);
     return h;
   };
 
-  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, COL: COL, colUp: colUp, colReroll: colReroll, colNow: colNow, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
 })();
