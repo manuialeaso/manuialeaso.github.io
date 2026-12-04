@@ -600,15 +600,30 @@
     try {
       if (p && p === P() && d && on2()) {
         var h = colNow().has;
-        if (h.c5 && d.weightCapacity) d.weightCapacity = Math.floor(d.weightCapacity * 1.1);
-        if (h.c6) d.hpR = num(d.hpR) + 20; if (h.c7) d.mpR = num(d.mpR) + 10;
-        if (h.c14) d.mr = num(d.mr) + 15; if (h.c15) d.ac = num(d.ac) - 5; if (h.c16) d.dr = num(d.dr) + 5; if (h.c17) d.er = num(d.er) + 5;
+        if (h.c15) d.ac = num(d.ac) - 5; if (h.c16) d.dr = num(d.dr) + 5; if (h.c17) d.er = num(d.er) + 5;
         if (h.c20) ['resFire', 'resWater', 'resWind', 'resEarth'].forEach(function (k) { d[k] = num(d[k]) + 10; });
         if (h.c30) ['meleeHit', 'rangedHit', 'magicHit'].forEach(function (k) { d[k] = num(d[k]) + 5; });
       }
     } catch (e) {}
     if (typeof oBoost === 'function') return oBoost.apply(this, arguments);
   };
+  // 魔防、自然恢復、負重是後段才算出來的，重算完再加
+  if (typeof W.recomputeStats === 'function') {
+    var oRe = W.recomputeStats;
+    W.recomputeStats = function () {
+      var r = oRe.apply(this, arguments);
+      try {
+        var p = P(), d = p && p.d;
+        if (d && on2()) {
+          var h = colNow().has;
+          if (h.c5 && d.weightCapacity) d.weightCapacity = Math.floor(d.weightCapacity * 1.1);
+          if (h.c6) d.hpR = num(d.hpR) + 20; if (h.c7) d.mpR = num(d.mpR) + 10; if (h.c14) d.mr = num(d.mr) + 15;
+        }
+      } catch (e) {}
+      return r;
+    };
+    try { (0, eval)('recomputeStats = window.recomputeStats'); } catch (e) {}
+  }
   if (typeof W.__afkMaxAdd === 'function' && W.__afkMaxAdd.add) W.__afkMaxAdd.add(function (p) {
     try { if (p && p === P() && on2()) { var h = colNow().has; if (h.c9) p.mhp = Math.floor(num(p.mhp) * 1.03); if (h.c10) p.mmp = Math.floor(num(p.mmp) * 1.03); } } catch (e) {}
   });
