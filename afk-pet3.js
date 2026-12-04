@@ -13,13 +13,13 @@
  *   三、原有 43 隻的新類型與攻擊附加（下表）
  * 還沒做（下一批）：相剋屬性弱點、嘲諷、混傷、屬性型普攻、星級／親密／項圈、分支、轉生、能力、技能、蛋與新寵物、介面。
  *
- * 開放範圍：Ping 說「上線」之前只在測試裝置生效（__giranTester）；經典模式不套用。
+ * 開放範圍：全部玩家（Ping 12-04 14:41「先上線」）；經典模式不套用。
  * ========================================================================== */
 (function () {
   'use strict';
   var W = window;
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
-  var on = function () { var p = P(); return !!(p && !p.classicMode && W.__giranTester); };
+  var on = function () { var p = P(); return !!(p && !p.classicMode); };
   var tk = function () { return (typeof state !== 'undefined' && state && Number(state.ticks)) || 0; };
   var num = function (v) { return Number(v) || 0; };
 
