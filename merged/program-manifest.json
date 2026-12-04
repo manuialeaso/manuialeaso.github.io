@@ -18,6 +18,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "afk-bosslines-data.js?v=c9359c48f4b3",
+      "sha256": "c9359c48f4b39165d1b5aaffceda8280a898ba89ca9bdd819657ad4c684ffb42",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "afk-bossring.js?v=6a62383962c3",
       "sha256": "6a62383962c3f5cbad4290bf6f1b9b5e5baa97f57680b6118b56fdc425eb00f2",
       "type": "text/javascript; charset=utf-8"
@@ -254,7 +259,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "700226a1b0a1b2ddc480be62ccb4c62a297f49d56202a73a1ccfd6d77952e467",
+      "sha256": "56f2e5c8bbd3f592f40b58f26dcdc27e4538a582a8a62985b74fdc51fa0a04b3",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -264,7 +269,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "cb98e1df33870d90ef6b5a06b09e0109e71a2d578d322b390dace36550a6e666",
+      "sha256": "bd277c9c115f6120db9fdd2190d3ce1ecf2f97fe72fa4ced569e178d59c05673",
       "type": "text/html; charset=utf-8"
     },
     {
