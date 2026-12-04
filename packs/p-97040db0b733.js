@@ -435,12 +435,22 @@
     // 召喚上限
     capSummons(Math.floor(val('mCap')));
   }
+  // 12-04（Ping）：多出來的召喚物跟主召喚同一種（選了黑豹就是真的黑豹），不再一律叫無戒指預設的魔熊
+  function mainSumForm() {
+    try {
+      var L = player.summonsV2 || [];
+      for (var i = 0; i < L.length; i++) { var x = L[i]; if (x && x.skId === 'sk_summon' && !x._p10kExtra && !x._armyExtra && x.form && N(x.hp) > 0) return x.form; }
+      if (typeof summonV2ActiveForm === 'function') { var f = summonV2ActiveForm(player); if (f) return f; }
+    } catch (e) {}
+    return typeof _sumDefaultForm === 'function' ? _sumDefaultForm(player) : null;
+  }
+  W.__afkMainSumForm = mainSumForm;
   function capSummons(n) {
     try {
       var list = player.summonsV2 || []; var mine = list.filter(function (x) { return x && x._p10kExtra; });
       for (var i = list.length - 1; i >= 0; i--) { var x = list[i]; if (x && x._p10kExtra && (!(N(x.hp) > 0) || mine.length > n)) { list.splice(i, 1); mine = list.filter(function (y) { return y && y._p10kExtra; }); } }
       if (!n || mine.length >= n || !list.some(function (x) { return x && !x._p10kExtra && !x._armyExtra; })) return;
-      var form = typeof _sumDefaultForm === 'function' ? _sumDefaultForm(player) : null, e = form && typeof _sumTierOf === 'function' ? _sumTierOf(form) : null; if (!e) return;
+      var form = mainSumForm(), e = form && typeof _sumTierOf === 'function' ? _sumTierOf(form) : null; if (!e) return;
       list.push({ uid: typeof uid === 'function' ? uid() : 'p10k' + Math.random(), skId: 'sk_summon', form: form, lv: e.mob.lv, hp: e.mob.hp, mhp: e.mob.hp, _atkCd: 5, _p10kExtra: true, _classSpirit: true, _classExpires: (API() ? API().now() : 0) + 600 });
     } catch (e) {}
   }

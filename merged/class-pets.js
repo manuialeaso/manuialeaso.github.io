@@ -51,7 +51,7 @@
  // 亡者軍團多召的骷髏：換掉流派後也照樣收回
  setInterval(()=>{try{if(typeof player==='undefined'||!player||!player.summonsV2)return;const a=API();const t=a?a.now():0;const keep=rt()==='v3_mage_14'&&K.on;const list=player.summonsV2;for(let i=list.length-1;i>=0;i--){const x=list[i];if(x&&x._armyExtra&&(!keep||x._classExpires<=t))list.splice(i,1);}}catch(e){}},1000);
  function raise(cap){try{const list=player.summonsV2||(player.summonsV2=[]);if(!cap&&list.filter(x=>x._armyExtra&&!x._capExtra&&live(x)).length>=5)return;if(cap&&list.filter(x=>x._capExtra&&live(x)).length>=2)return;
-  const form=typeof _sumDefaultForm==='function'?_sumDefaultForm(player):null,e=form&&typeof _sumTierOf==='function'?_sumTierOf(form):null,a=API();if(!e||!a)return;
+  const form=window.__afkMainSumForm?window.__afkMainSumForm():(typeof _sumDefaultForm==='function'?_sumDefaultForm(player):null),e=form&&typeof _sumTierOf==='function'?_sumTierOf(form):null,a=API();if(!e||!a)return;
   list.push({uid:typeof uid==='function'?uid():'army'+Math.random(),skId:'sk_summon',form,lv:e.mob.lv,hp:e.mob.hp,mhp:e.mob.hp,_atkCd:5,_armyExtra:true,_capExtra:!!cap,_classSpirit:true,_classExpires:a.now()+(cap?30:15)});if(!cap)K.log('亡者軍團：倒下的怪站起來替你打 15 秒');}catch(e){}}
  // ---------- 打倒怪 ----------
  function killed(t,byPet){const r=rt();
