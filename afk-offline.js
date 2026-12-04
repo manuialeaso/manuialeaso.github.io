@@ -694,7 +694,7 @@
   // 12-04 Ping：手機實打取樣從 10 分鐘縮成 3 分鐘（滿隊補跑一次在電腦上就要約 100 秒，手機更久，畫面卡住容易被系統收掉）。
   //   window.__afkScaleRealMin 可以指定分鐘數（比對用）。
   var SCALE_PHONE = (function () { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || ((navigator.maxTouchPoints || 0) > 1 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
-  var SCALE_REAL_MIN = Number(window.__afkScaleRealMin) > 0 ? Number(window.__afkScaleRealMin) : (SCALE_PHONE ? 3 : 10);
+  var SCALE_REAL_MIN = Number(window.__afkScaleRealMin) > 0 ? Number(window.__afkScaleRealMin) : 10;   // 12-04 12:17 Ping：手機改回 10 分鐘（3 分鐘取樣實測三次有一次金幣少三到四成）
   var SCALE_REAL_TICKS = Math.round(SCALE_REAL_MIN * 60 * 1000 / TICK_MS);
   function scaleExpTot(lv, exp) { var t = exp || 0; for (var i = 1; i < (lv || 1); i++) { var r = getExpReq(i); if (!isFinite(r)) break; t += r; } return t; }
   function scaleAllies() { try { return (window.GiranPartyView && GiranPartyView.combatAllies && GiranPartyView.combatAllies()) || []; } catch (e) { return []; } }
