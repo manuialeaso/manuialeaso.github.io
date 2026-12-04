@@ -104,7 +104,7 @@
       row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,B.MOBN[key]||''].concat(row.stages).join(' ').toLowerCase();out.push(row);});}
     if(B&&E&&E.MAP)Object.keys(E.MAP).forEach(function(k){var d=DB.items[k];if(!d)return;var tx=function(s){try{if(B.EVO&&B.EVO[k])return B.evoText(k,s);}catch(e){}return window.__afkRelicMechTxtS?window.__afkRelicMechTxtS(k,s):'';};var st=[1,2,3,4].map(function(s){return [SN[s],tx(s)];});
       // 11-21 Ping：跟其他遺物同一個樣子（收合、編號、部位），不再用另一種卡片
-      var evoBase=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={id:0,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:String(d.d||'').replace(/^【遺物】/,'').split(' 〔')[0],stages:[null].concat(st.map(function(x){return x[1]||null;}))};
+      var evoBase=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={id:0,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:String(d.d||'').replace(/^【遺物】/,'').split(' 〔')[0],stages:[(function(){try{var l=typeof relicPurposeLabels==='function'?relicPurposeLabels(d).filter(function(t){return !/^裝備限制/.test(t);}):[];return l.length?l.join('；'):null;}catch(e){return null;}})()].concat(st.map(function(x,i){var t=x[1]||null;if(d.highestAttrPlus&&i<2)t='主屬性強化 +'+(i+2)+(t?'；'+t:'');return t;}))};
       row.id=evoBase+1;row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,'進階特效'].concat(st.map(function(x){return x[1];})).join(' ').toLowerCase();out.push(row);});
     // 11-23 Ping：原作者的回響遺物（100 件）與其他特殊遺物原本沒收進來 → 補上（各階效果讀 afk-relicmech 的說明）
     var RM=window.__afkRelicMech,seen={};(W.AFK_RELIC_CATALOG||[]).forEach(function(c){seen[c.key]=1;});out.forEach(function(r){seen[r.key]=1;});
