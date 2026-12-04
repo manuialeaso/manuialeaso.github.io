@@ -14,12 +14,12 @@
  // ---------- 連動 ----------
  const S={linkUntil:0,last:{},hits:0,guard:0,guardAt:0,guardArmed:false,guardHit:false,mark:null,markUntil:0,markAt:0,
   spiritAt:0,spiritHits:0,els:new Set(),noEle:0,dHits:0,rage:0,rageUntil:0,weak:new WeakMap(),decoyAt:0,decoy:false,comboAt:-99,backAt:-99,stepReady:false,stepAt:0};
- const L=()=>T()<S.linkUntil?1.5:1;
+ const L=()=>(T()<S.linkUntil?1.5:1)*(W.__afkShrReso&&W.__afkShrReso.borrowMul?W.__afkShrReso.borrowMul():1);
  function link(why){S.linkUntil=T()+4;K.log('連動：'+why+' → '+NAME[ptn()]+' ×1.5（4 秒）');try{combo();}catch(e){ERR(e);}}
  // ---------- 雙核共振（12-02）：本職職業底和借來的強項同時在觸發狀態時，放出一次合擊 ----------
  function armed(k){const t=target();switch(k){case 'knight':return S.guardArmed;case 'royal':return !!S.mark&&T()<S.markUntil;case 'elf':return true;case 'mage':return S.els.size>=2;
   case 'dark':return S.stepReady||T()-S.backAt<=2;case 'warrior':return T()<S.rageUntil||S.rage>=50;case 'dragon':return !!t&&(S.weak.get(t)||0)>=2;case 'illusion':return !!S.decoy;}return false;}
- function combo(){const k=ptn(),now=T();const cd=20-(Number((W.__afkCoreHooks||{}).comboCdr)||0);if(!k||now-S.comboAt<cd||!armed(k))return;const t=target();S.comboAt=now;S.busy=1;
+ function combo(){const k=ptn(),now=T();const cd=20-(()=>{try{const f=(W.__afkCoreHooks||{}).comboCdr;return Number(typeof f==='function'?f():f)||0;}catch(e){return 0;}})();if(!k||now-S.comboAt<cd||!armed(k))return;const t=target();S.comboAt=now;S.busy=1;
   try{switch(k){
    case 'knight':if(t)K.stun(t,1);S.guard=0;S.guardArmed=true;break;
    case 'royal':S.markUntil+=5;if(now<S.rageUntil)S.rageUntil+=5;if(now<P.orderUntil)P.orderUntil+=5;if(now<P.rageUntil)P.rageUntil+=5;if(now<P.burstUntil)P.burstUntil+=5;break;

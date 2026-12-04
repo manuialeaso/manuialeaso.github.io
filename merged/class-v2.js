@@ -966,7 +966,7 @@
   '影爪狂徒':[X('狂怒時的連打算背刺',{out:(c,m)=>{if(c.actor===player&&R.raging()&&c.origin==='class-chain'){markBack(c.target);return backMult()*m;}return 0;}}),X('你每背刺一次 +5 怒',{on:{back:(c,m)=>R.addRage(5*m)}})],
   '龍血破軍':[X('狂怒時的連打 +1 淺剝落',{on:{hit:(c,m)=>{if(c.actor===player&&R.raging()&&c.origin==='class-chain')R.addWeakL(c.target,1);}}}),X('你每收割一次 +20 怒',{on:{harvest:(c,m)=>R.addRage(20*m)}})],
   '幻甲巨人':[X('你狂怒時替身也會連打',{on:{chain:(c,m)=>{if(c.actor===player&&R.decoys()>0&&live(c.target))dmg(c.target,N(c.damage)*.3*m,'physical');}}}),X('替身擋下法術時你 +5 怒',{on:{decoyBlock:(c,m)=>{if(c.kind==='magic')R.addRage(5*m);}}})],
-  '龍盾守望':[X('你每收割一次 +2 借劍誓',{on:{harvest:(c,m)=>R.addBoath(2)}}),X('借劍誓每層讓剝落多留 1 秒才掉',{tick:m=>{}})],
+  '龍盾守望':[X('你每收割一次 +2 借劍誓',{on:{harvest:(c,m)=>R.addBoath(2)}}),X('借劍誓每層讓你對有剝落的目標傷害 +4%',{out:(c,m)=>c.actor===player&&R.weak(c.target)>0?.04*R.boath()*m:0})],
   '龍庭旗手':[X('你收割時對那個目標插小王旗',{on:{harvest:(c,m)=>R.plant(c.t,6)}}),X('小王旗目標每 3 秒 +1 剝落',{tick:m=>{if(now()-N(V.cnt.fw)>=3){V.cnt.fw=now();for(const t of ens())if(R.isFlag(t))R.addWeakB(t,1);}}})],
   '翡翠龍使':[X('你收割時精靈補一擊（50%）',{on:{harvest:(c,m)=>{if(c.t)spiritHit(c.t,B()*.5*m);}}}),X('精靈在場時全隊火水風地抗性各 +10',{tick:m=>{if(R.spirit())for(const x of team())buffX(x,'resist',10*m,1.2,'v2jade');}})],
   '古語龍巫':[X('你收割時小元素輪盤 +1 層',{on:{harvest:(c,m)=>R.addWheel(1)}}),X('小元素輪盤爆發時主目標 +2 剝落',{on:{wheelBurst:(c,m)=>{const t=mainT();if(t)R.addWeakB(t,2);}}})],
