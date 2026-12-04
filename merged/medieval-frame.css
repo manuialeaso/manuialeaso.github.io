@@ -22,3 +22,6 @@ body:not(.m-unified) #tab-content-panel>.h-full{min-height:0;min-width:0}
 @media(max-width:820px){
  #growth-overlay>section::after,#class-overlay>section::after,#attribute-help>section::after{display:block;border-image-width:24px}
 }
+
+/* 12-05：薇爾娜（職業傳承）嵌在 NPC 面板裡時，龍框會蓋住左右的字和上方分頁 → 嵌入時不畫龍框 */
+#class-overlay.class-embedded>section::after{display:none!important}
