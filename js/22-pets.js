@@ -495,12 +495,13 @@ window.addEventListener('storage', ev => {
 //   平常遊玩不記（領出、收回當下就要反映）。
 let _petsOutMemo = { t: -1, r: null, n: -1, owner: '', out: null };
 function petsOutList() {
+    const ff = typeof state !== 'undefined' && state && state.ff;
+    // ⚡ 12-04：補跑時同一拍、同一個角色、同一份名冊 → 直接回上次的結果，不再每次重算角色識別與名冊鍵（滿隊補跑一拍會叫上百次）。
+    if (ff && _petsOutMemo.t === state.ticks && _petsOutMemo.p === player && _petsOutMemo.r === _petRoster && _petsOutMemo.n === _petRoster.length && _petRosterKey !== null) return _petsOutMemo.out.slice();
     let owner = _petCurrentOwnerKey(); if (!owner) return [];
     let r = petRoster();
-    const ff = typeof state !== 'undefined' && state && state.ff;
-    if (ff && _petsOutMemo.t === state.ticks && _petsOutMemo.r === r && _petsOutMemo.n === r.length && _petsOutMemo.owner === owner) return _petsOutMemo.out.slice();
     let out = []; for (let i = 0; i < r.length; i++) { if (!(i in r)) continue; let p = r[i], o = p.outOwner || ''; if ((typeof o === 'string' ? o : String(o)) === owner) out.push(p); }
-    if (ff) _petsOutMemo = { t: state.ticks, r: r, n: r.length, owner: owner, out: out.slice() };
+    if (ff) _petsOutMemo = { t: state.ticks, r: r, n: r.length, owner: owner, p: player, out: out.slice() };
     return out;
 }   /* 🔌 加掛版補丁:寵物光環快取 */
 function petChaUsed() { return petsOutList().reduce((s, p) => s + ((PET_BOOK[p.form] || {}).cha || 6), 0); }

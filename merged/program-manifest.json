@@ -254,7 +254,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "6f699119e38bf22f06ddfe15ea524ff35ba8851d38248f7ce1376170271dad9c",
+      "sha256": "f5d71a15c2730bd53696067e81aecbaa959801677915200d1531ec43f6bdc457",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "3704431cb26d906cd4aee80329e3273f61f1acaf8dc9354a35ae495ec350c075",
+      "sha256": "286d9c23d80134be016172125fe8fcfc12ea9208e47b667bb34a8b710c7f9340",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -368,8 +368,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/22-pets.js?v=81d97dc146d1",
-      "sha256": "81d97dc146d161f865690701f099db38adee9077d6c5ef62bdb46c57ba1d4752",
+      "url": "js/22-pets.js?v=19c4d281c5ed",
+      "sha256": "19c4d281c5eddcc7d55be63eaaaf82c66880bcbc70c37df2b4b56787e5d523e2",
       "type": "text/javascript; charset=utf-8"
     },
     {
