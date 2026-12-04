@@ -2213,7 +2213,7 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
 
   var EFFS = { doll_bag: 1, doll_box_high: 1, osiris_box: 1, afk_runebox: 1, afk_matgift: 1,
     // 玩家 11-11：大部分道具都能一次用完（經驗兌換、萬能藥、補給包、戰利品袋、霸主寶箱、怪物卡、變身卡、星辰藥水、傲慢之塔傳送符解封）
-    expsoul: 1, panacea: 1, afk_pack: 1, afk_we_bag: 1, afk_rb_box: 1, card: 1, afk_pcard: 1, afk_star_elixir: 1, pride_unseal: 1 };   // afk_matgift：嘯龍材料禮包（afk-ttmi-items）   // afk_runebox：失去光芒的符文石（afk-runedata）
+    afk_paragon_potion: 1,   /* 12-04 Ping：巔峰點數藥水可以一次喝多瓶 */ expsoul: 1, panacea: 1, afk_pack: 1, afk_we_bag: 1, afk_rb_box: 1, card: 1, afk_pcard: 1, afk_star_elixir: 1, pride_unseal: 1 };   // afk_matgift：嘯龍材料禮包（afk-ttmi-items）   // afk_runebox：失去光芒的符文石（afk-runedata）
   var eligible = function (d) { return !!d && !d.noUse && ((d.ttmiAction === 'box' && !d.ttmiBoxCooldown) || d.ttmiAction === 'exchange' || !!EFFS[d.eff]); };
   var P = function () { return (typeof player !== 'undefined' && player && player.cls) ? player : null; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -2251,7 +2251,9 @@ window.AFK_ART_V3_DATA={"version":3,"canvas":[212,196],"ground":[106,145],"count
       var list = gains.map(function (g) { var dd = DB.items[g[0]] || {}; return '<span class="' + (dd.c || 'text-slate-200') + '">' + esc(dd.n || g[0]) + '</span> ×' + g[1].toLocaleString(); });
       if (gold > 0) list.unshift('<span class="text-yellow-300">金幣</span> ×' + gold.toLocaleString());
       try {
-        logSys('開啟了 <span class="' + (d.c || 'text-amber-200') + ' font-bold">' + esc(d.n) + '</span> ×' + done.toLocaleString() + '：' + (list.length ? list.join('、') : '沒有拿到東西') + '。'
+        var custom = W.__afkBatchMsg && W.__afkBatchMsg[d.eff];
+        if (typeof custom === 'function') { if (done > 0) logSys(custom(done) + (done < total && lastMsg ? '<span class="text-slate-400">（' + String(lastMsg).replace(/<[^>]+>/g, '') + '）</span>' : '')); else if (lastMsg) logSys(lastMsg); }
+        else logSys('開啟了 <span class="' + (d.c || 'text-amber-200') + ' font-bold">' + esc(d.n) + '</span> ×' + done.toLocaleString() + '：' + (list.length ? list.join('、') : '沒有拿到東西') + '。'
           + (done < total && lastMsg ? '<span class="text-slate-400">（停在第 ' + (done + 1) + ' 個：' + String(lastMsg).replace(/<[^>]+>/g, '') + '）</span>' : ''));
       } catch (e) {}
       try { renderTabs(); } catch (e) {} try { updateUI(); } catch (e) {} try { saveGame(); } catch (e) {}
