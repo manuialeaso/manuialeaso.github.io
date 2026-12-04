@@ -103,8 +103,36 @@
   var lost = function (m) { return Math.max(0, (Number(m.hp) || 0) - Math.max(0, Number(m.curHp) || 0)); };
   //   隊伍：隊伍裡的夥伴照順序兩人一組，最多三組
   var mates = function () { var p = P(); return ((p && p.allies) || []).filter(function (a) { return a && a.cls; }); };
-  var teams = function () { return [mates()]; };   // 12-04 Ping：改成自己出一隊（本尊＋全部傭兵），另外兩隊是別的玩家
   var keyOf = function (a) { return String(a._slot || a.name || a._allyName || ''); };
+  // 12-04 12:50 Ping：自己那一隊＝本尊＋2 名傭兵（出發前在面板上選；沒選就照隊伍順序前兩名）
+  var TEAM_MATES = 2;
+  var pickKeys = function () {
+    var s = store(), ms = mates(), have = ms.map(keyOf), keys = ((s && Array.isArray(s.pick)) ? s.pick : []).filter(function (k, i, arr) { return have.indexOf(k) >= 0 && arr.indexOf(k) === i; }).slice(0, TEAM_MATES);
+    have.forEach(function (k) { if (keys.length < TEAM_MATES && keys.indexOf(k) < 0) keys.push(k); });
+    return keys;
+  };
+  var togglePick = function (k) {
+    var s = store(); if (!s) return ''; var keys = pickKeys(), i = keys.indexOf(k);
+    if (i >= 0) keys.splice(i, 1);
+    else { if (mates().map(keyOf).indexOf(k) < 0) return ''; if (keys.length >= TEAM_MATES) keys.shift(); keys.push(k); }
+    s.pick = keys; try { saveGame(); } catch (e) {} return '';
+  };
+  var teams = function () { var keys = pickKeys(); return [mates().filter(function (a) { return keys.indexOf(keyOf(a)) >= 0; })]; };
+  // 沒被選上的傭兵不上場（不解散、不離隊）：打的時候暫時收起來，結束、存檔時放回（做法同世界王單人挑戰）
+  var raidBench = null;
+  var raidStow = function () { var p = P(), r = run(); if (!p || !r || raidBench) return; var keys = (r.teamKeys && r.teamKeys[0]) || [], all = p.allies || []; raidBench = { owner: p, list: all }; p.allies = all.filter(function (a) { return a && keys.indexOf(keyOf(a)) >= 0; }); try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} try { if (typeof renderSquadPanel === 'function') renderSquadPanel(); } catch (e) {} };
+  var raidBack = function () { if (!raidBench) return; var b = raidBench; raidBench = null; try { if (b.owner) b.owner.allies = b.list; } catch (e) {} try { calcStats(); } catch (e) {} try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} try { if (typeof renderSquadPanel === 'function') renderSquadPanel(); } catch (e) {} };
+  if (typeof W.saveGame === 'function' && !W.saveGame.__wrBench) {
+    var oSaveBench = W.saveGame;
+    W.saveGame = function () {
+      if (!raidBench || P() !== raidBench.owner) return oSaveBench.apply(this, arguments);
+      var cur = raidBench.owner.allies; raidBench.owner.allies = raidBench.list;   // 存檔永遠帶著完整的傭兵名單
+      try { return oSaveBench.apply(this, arguments); } finally { raidBench.owner.allies = cur; }
+    };
+    W.saveGame.__wrBench = 1; Object.keys(oSaveBench).forEach(function (k) { if (!(k in W.saveGame)) W.saveGame[k] = oSaveBench[k]; });
+    try { (0, eval)('saveGame = window.saveGame'); } catch (e) {}
+  }
+  setInterval(function () { try { if (run() && here()) { if (!raidBench) raidStow(); } else if (raidBench) raidBack(); } catch (e) {} }, 300);
   var onField = function (a) { var r = run(); if (!r) return true; return (r.teamKeys[r.team] || []).indexOf(keyOf(a)) >= 0; };
   var alive = function (a) { return !a._downed && (Number(a.curHp) || 0) > 0; };
 
@@ -159,7 +187,8 @@
     s.run = { id: id, start: Date.now(), until: Date.now() + cfg.ms, team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBosses();
-    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。你的隊伍上場，打 5 分鐘；另外兩隊由其他玩家出戰，0:00 截止後合計。</span>');
+    try { raidStow(); } catch (eS) {}
+    sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征開始：' + esc(cfg.n) + '。你和 ' + ((s.run.teamNames[0] || []).join('、') || '（沒有傭兵）') + ' 上場，打 5 分鐘；另外兩隊由其他玩家出戰，0:00 截止後合計。</span>');
     try { if (typeof _vfxClearAll === 'function') _vfxClearAll(); } catch (e) {}
     try { calcStats(); } catch (e) {}
     showBattle(); hud();
@@ -204,6 +233,7 @@
   var finish = function (reason) {
     var r = run(); if (!r) return;
     r.done = true; r.why = reason;
+    try { raidBack(); } catch (eB) {}   // 結束當下就把沒上場的傭兵放回來
     var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX, Math.floor(r.score)));
     r.pct = 0; r.reward = '';
     s.pend = Array.isArray(s.pend) ? s.pend : [];
@@ -414,7 +444,8 @@
     var tm = teams();
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
-      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：帶你的隊伍（你＋傭兵）打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣。守衛不能上場，寵物和召喚物可以。</p>'
+      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣。守衛不能上場，寵物和召喚物可以。</p>'
+      + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵，只有你自己上場。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
       + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')
       + (s.last ? '<p style="font-size:13px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計 ' + s.last.pct + '%' + (s.last.reward ? '　獲得：' + esc(s.last.reward) : '') + '</p>' : '');
     Object.keys(RAIDS).forEach(function (id) {
@@ -448,6 +479,7 @@
       else if ((v = c('data-wrcloth')) != null) w = clothPick(v);
       else if ((v = c('data-wrtier')) != null) { ui.tier = ui.tier === Number(v) ? -1 : Number(v); ui.q = ''; }
       else if ((v = c('data-wrpick')) != null) w = pick(ui.tier, v);
+      else if ((v = c('data-wrmate')) != null) { if (run()) w = '這一場還沒結束'; else w = togglePick(v); }
       else return;
       if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>');
       paint(div);
