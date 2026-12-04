@@ -69,8 +69,17 @@
       var lore=clean(meta&&meta.lore||c.design_concept),row={id:c.id,key:c.key,n:c.name,type:c.type,slot:c.slot,lore:lore,stages:stages};
       row.search=[row.id,row.n,row.type,row.slot,lore].concat(stages).join(' ').toLowerCase();return row;
     });
+    relicCache.forEach(withMech);
     return relicCache;
   }
+  // 12-05 Ping：小百科要跟遊戲內說明一致——遊戲內各階段由 afk-relicmech 加上的效果（新機制、原作者設計表的昇華支配 +5、種族獵手等），小百科沒寫到的補進去
+  // 12-05：強化 +5／+10 改變的本體效果（主屬性強化 +2／+3、火焰化解變快、特效機率 +5% 等）也寫進那一階
+  function withPlus(r){try{var RD=W.__afkRelicData,d=DB.items[r.key];if(!r._plus||!RD||!RD.buildDef||!d||typeof relicPurposeLabels!=='function'||!r.stages)return r;var lb=function(x){return relicPurposeLabels(x).filter(function(t){return !/^裝備限制/.test(t);});},b0=lb(d);
+    {var nz=function(x){return String(x||'').replace(/\s+/g,'');},c0=r.stages[0]==null?'':String(r.stages[0]),m0=b0.filter(function(t){return nz(c0).indexOf(nz(t))<0;});if(m0.length)r.stages[0]=m0.join('；')+(c0?'；'+c0:'');}
+    [1,2].forEach(function(s){var dn=null;try{dn=RD.buildDef(r.key,s*5);}catch(e){}if(!dn)return;var add=lb(dn).filter(function(t){return b0.indexOf(t)<0;});if(!add.length)return;var cur=r.stages[s]==null?'':String(r.stages[s]);r.stages[s]=add.join('；')+(cur?'；'+cur:'');});}catch(e){}return r;}
+  function withMech(r){try{var RM=W.__afkRelicMech,d=DB.items[r.key];if(!RM||!RM.textFor||!d||!r.stages)return r;var nz=function(x){return String(x||'').replace(/\s+/g,'').replace(/[。．]/g,'');};
+    for(var s=0;s<=4;s++){var tx='';try{tx=RM.textFor(r.key,d,s)||'';}catch(e){}if(!tx)continue;var cur=r.stages[s]==null?'':String(r.stages[s]),have=nz(cur),add=tx.split('；').filter(function(t){return nz(t)&&have.indexOf(nz(t))<0;});if(!add.length)continue;r.stages[s]=(cur?cur.replace(/[。．]\s*$/,'')+'；':'')+add.join('；');}
+    r.search=[r.id,String(r.id).padStart(3,'0'),r.n,r.type,r.slot,r.lore].concat(r.stages).join(' ').toLowerCase();}catch(e){}return r;}
   function relicCard(r,open){
     var labels=['原始效果','+5','+10','昇華支配','昇華支配 +5'];
     var body=desc('<b>來歷：</b>'+esc(r.lore));
@@ -104,17 +113,18 @@
       row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,B.MOBN[key]||''].concat(row.stages).join(' ').toLowerCase();out.push(row);});}
     if(B&&E&&E.MAP)Object.keys(E.MAP).forEach(function(k){var d=DB.items[k];if(!d)return;var tx=function(s){try{if(B.EVO&&B.EVO[k])return B.evoText(k,s);}catch(e){}return window.__afkRelicMechTxtS?window.__afkRelicMechTxtS(k,s):'';};var st=[1,2,3,4].map(function(s){return [SN[s],tx(s)];});
       // 11-21 Ping：跟其他遺物同一個樣子（收合、編號、部位），不再用另一種卡片
-      var evoBase=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={id:0,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:String(d.d||'').replace(/^【遺物】/,'').split(' 〔')[0],stages:[(function(){try{var l=typeof relicPurposeLabels==='function'?relicPurposeLabels(d).filter(function(t){return !/^裝備限制/.test(t);}):[];return l.length?l.join('；'):null;}catch(e){return null;}})()].concat(st.map(function(x,i){var t=x[1]||null;if(d.highestAttrPlus&&i<2)t='主屬性強化 +'+(i+2)+(t?'；'+t:'');return t;}))};
-      row.id=evoBase+1;row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,'進階特效'].concat(st.map(function(x){return x[1];})).join(' ').toLowerCase();out.push(row);});
+      var evoBase=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={id:0,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:String(d.d||'').replace(/^【遺物】/,'').split(' 〔')[0],stages:[(function(){try{var l=typeof relicPurposeLabels==='function'?relicPurposeLabels(d).filter(function(t){return !/^裝備限制/.test(t);}):[];return l.length?l.join('；'):null;}catch(e){return null;}})()].concat(st.map(function(x,i){var t=x[1]||null;return t;}))};
+      row._plus=1;row.id=evoBase+1;row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,'進階特效'].concat(st.map(function(x){return x[1];})).join(' ').toLowerCase();out.push(row);});
     // 11-23 Ping：原作者的回響遺物（100 件）與其他特殊遺物原本沒收進來 → 補上（各階效果讀 afk-relicmech 的說明）
     var RM=window.__afkRelicMech,seen={};(W.AFK_RELIC_CATALOG||[]).forEach(function(c){seen[c.key]=1;});out.forEach(function(r){seen[r.key]=1;});
     var more=Object.keys(DB.items).filter(function(k){var d=DB.items[k];return d&&d.relic&&!d.wbRelic&&!seen[k]&&!(d.relicBase&&d.relicBase!==k)&&k.indexOf('~')<0&&['wpn','arm','acc'].indexOf(d.type)>=0&&!d.dimRelic&&d.dimDragon==null&&d.relicEvo==null&&!d.gmOnly;});
     more.sort(function(x,y){var a=DB.items[x],b=DB.items[y];return (b.relicEcho?1:0)-(a.relicEcho?1:0)||String(x).localeCompare(String(y));});
     more.forEach(function(k){var d=DB.items[k],full=String(d.d||'').replace(/^【遺物】/,''),i=full.indexOf('〔'),lore=i>0?full.slice(0,i):full.split('。')[0]+'。',body=i>0?full.slice(i):full.slice(lore.length);
       var tx=function(s){try{return RM&&RM.textFor?RM.textFor(k,d,s)||null:null;}catch(e){return null;}};
-      if(i<0&&![1,2,3,4].some(function(s){return tx(s);}))return;   // 只有數值、沒有特殊效果的（屍魂套裝等）不列
-      var idn=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={id:idn+1,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:lore,stages:[body||null,tx(1),tx(2),tx(3),tx(4)]};
+      if(i<0&&![1,2,3,4].some(function(s){return tx(s);})&&!(function(){try{return relicPurposeLabels(d).some(function(t){return !/^裝備限制/.test(t);});}catch(e){return false;}})())return;   // 只有數值、沒有特殊效果的（屍魂套裝等）不列
+      var idn=out.reduce(function(m,r){return Math.max(m,r.id||0);},base),row={_plus:1,id:idn+1,key:k,n:d.n,type:TY[d.type]||'',slot:SLOTN[d.slot]||TY[d.type]||'',lore:lore,stages:[body||null,tx(1),tx(2),tx(3),tx(4)]};
       row.search=[row.id,String(row.id).padStart(3,'0'),row.n,row.type,row.slot,row.lore,d.relicEcho?'回響遺物':''].concat(row.stages).join(' ').toLowerCase();out.push(row);});
+    out.forEach(withPlus);out.forEach(withMech);
     return extraCache=out;
   }
   // 原本沒有進階特效的遺物（afk-relicevo.js）：+5 起每階加一層效果
