@@ -5,7 +5,13 @@
  *   能力欄 4 個：進化（或沒有進化型的寵物 Lv30 用果實覺醒）、3 星、分支、轉生各開 1 個；從 28 種隨機抽，同一隻不重複。
  *   技能欄 3 個：進化（覺醒）、2 星、轉生各開 1 個；從 30 種隨機抽，同一隻不重複；冷卻好了自動放，一次放一招。
  *     技能傷害＝寵物平均普攻（骰子平均＋固定值，含星級等倍率）× 百分比；物理吃傷害減免、魔法吃魔防、屬性吃相剋與抗性。
- *     第 30 招「主僕合擊」要接主人放大絕的時機，這一批還沒接，先不會被抽到。
+ *     第 30 招「主僕合擊」：主人的大絕打出傷害時觸發（遺物執行層的 api.damage，origin＝class、類型＝大絕），冷卻 20 秒。
+ *   暈眩類對頭目改成硬直（把牠下一次出手往後推）：暈擊 0.5 秒、流星墜與能力的 5% 暈眩 0.3 秒。
+ *   補助分支：天生的傷害法術改成治療——治療量＝原本法術傷害的 50%（至少目標最大 HP 的 2%），補隊伍裡血量比例最低的；沒人缺血就不放。
+ *   重選分支：血龍鑽 10 萬，第三個能力保留。
+ *   魔術布獻入：主人穿著召喚儀式的魔術布時，最多 4 隻補助分支（或輔助型）的寵物可以獻入——不上場、不佔出戰格，
+ *     牠的治療與輔助技能、天生法術改成的治療照常施放；脫下魔術布就停。
+ *   離線：寵物不列入離線結算與補跑（補跑期間當成沒有帶寵物）。
  *   分支（Lv60＋分支之證，五選一）：特殊／物理加強／魔法加強／補助／坦型，各送一種攻擊附加（跟原本的混用；
  *     已經有同一種就升一級，已經是高的改成層數上限 +1）。
  *   轉生（Lv100＋轉生符石，一生一次）：等級回到 1、HP／MP 上限減半（比照進化）、保留星級與分支，再開一個能力和一個技能。
@@ -41,7 +47,7 @@
     s26: ['束縛', 14, '目標緩速 4 秒'], s27: ['恐懼嚎叫', 18, '全場敵人攻擊力 −10%、5 秒'], s28: ['追獵印記', 12, '標記 1 隻怪 8 秒，牠倒下時這招立刻冷卻完畢，下一擊 +100%'],
     s29: ['模仿', 16, '再放一次自己上一招，效果 60%'], s30: ['主僕合擊', 20, '主人放大絕時追加一擊 400%']
   };
-  var SK_OFF = { s30: 1 };   // 還沒接好的不抽
+  var SK_OFF = {};
   var BR = { spec: '特殊', phys: '物理加強', mag: '魔法加強', sup: '補助', tank: '坦型' };
   var BR_DESC = { spec: '攻擊附加上限 +2、持續 8 秒，撕咬 +2 層', phys: '普攻傷害 +35%', mag: '技能傷害 +35%、施法間隔 −20%', sup: '輸出 −30%，可以獻入魔術布', tank: '最大 HP +50%、頑強抵抗 +8%' };
   var GIFT = { spec: ['ddL'], phys: ['pdM'], mag: ['mdM'], sup: ['mp'], tank: ['taunt', 'ref'] };
@@ -236,7 +242,7 @@
     }
     if (hasA(pet, 'a14')) pet.hp = Math.min(W.petMhpEff(pet), num(pet.hp) + Math.ceil((dealt + extra) * 0.03));
     if (!alive && hasA(pet, 'a22')) healPct(0.01, false);
-    if (alive && hasA(pet, 'a25') && !m.boss && Math.random() < 0.05) { m.st = m.st || newMobStatus(); m.st.stun = Math.max(num(m.st.stun), 5); }
+    if (alive && hasA(pet, 'a25') && Math.random() < 0.05) stun(m, 5, 3);
     if (alive && !inDouble && hasA(pet, 'a9') && Math.random() < 0.15) { inDouble = true; try { W.petAttackOnce(pet, d, m); } finally { inDouble = false; } }
   };
   H.reflect = function (pet, base) {
@@ -313,7 +319,8 @@
     return dmg;
   };
   var st = function (m) { return m.st || (m.st = newMobStatus()); };
-  var stun = function (m, ticks, bossTicks) { if (!m || !(m.curHp > 0)) return; if (m.boss) return; st(m).stun = Math.max(num(m.st.stun), ticks); };
+  var hitstun = function (m, ticks) { if (m._atkCd === undefined) m._atkCd = Math.max(1, Math.floor((num(m.atkSpd) || 2) * 10)); m._atkCd += ticks; };
+  var stun = function (m, ticks, bossTicks) { if (!m || !(m.curHp > 0)) return; if (m.boss) { hitstun(m, bossTicks || 3); return; } st(m).stun = Math.max(num(m.st.stun), ticks); };
   var slow = function (m, ticks) { if (!m || !(m.curHp > 0)) return; st(m).slow = Math.max(num(m.st.slow), m.boss ? Math.floor(ticks / 2) : ticks); };
   var petEle = function (pet) { return A.petEle(pet, A.info(pet)); };
   var NEG = ['poison', 'slow', 'curse', 'blind', 'weaken', 'disease', 'silence', 'paralyze', 'stun', 'freeze', 'sleep', 'stone', 'slowAtk', 'magicseal'];
@@ -336,8 +343,8 @@
         if (tg.curHp > 0) { var s7 = st(tg), dm = Math.max(1, Math.floor(atkOf(d) * 0.4 * k)); s7.poison = Math.max(num(s7.poison), 60); s7.poisonTick = Math.min(num(s7.poisonTick) || 999, 10); s7.poisonStacks = Math.max(1, num(s7.poisonStacks)); s7.poisonUnit = Math.max(num(s7.poisonUnit), dm); s7.poisonDmg = s7.poisonUnit * s7.poisonStacks; s7.poisonSrc = 'pet'; }
         break;
       case 's8': hit(pet, d, tg, 2.8 * k, 'mag'); slow(tg, 30); break;
-      case 's9': ms.forEach(function (m) { hit(pet, d, m, 1.8 * k, 'mag'); stun(m, 10); }); break;
-      case 's10': hit(pet, d, tg, 2 * k, 'phys'); stun(tg, 20); break;
+      case 's9': ms.forEach(function (m) { hit(pet, d, m, 1.8 * k, 'mag'); stun(m, 10, 3); }); break;
+      case 's10': hit(pet, d, tg, 2 * k, 'phys'); stun(tg, 20, 5); break;
       case 's11': tg._p3Mark = t + 60; break;
       case 's12':
         var w = tg._afkP3 || {}; Object.keys(w).forEach(function (f) { n += num(w[f] && w[f].n); });
@@ -375,12 +382,130 @@
     if (!sc) { try { logCombat('寵物 [' + pet.form + '] 施放 <span class="text-pink-300 font-bold">' + SK[id][0] + '</span>！', 'player-special'); } catch (e) {} try { if (typeof _petAnimAct === 'function') _petAnimAct(pet, 'skill', tg && tg.uid); } catch (e) {} }
     return true;
   };
+  /* ---------- 補助分支：天生法術改成治療；魔術布獻入 ---------- */
+  var SUP_SK = { s15: 1, s18: 1, s19: 1, s20: 1, s21: 1, s22: 1, s23: 1, s24: 1, s25: 1 };
+  var wildNow = function () { try { return (typeof _petInWild === 'function') ? _petInWild() : true; } catch (e) { return true; } };
+  var lowest = function () {   // 隊伍裡血量比例最低的（玩家、傭兵、出戰寵物）
+    var best = null, bp = 1, p = P();
+    var see = function (o, hp, mhp, set) { if (!(mhp > 0) || !(hp > 0)) return; var r = hp / mhp; if (r < bp) { bp = r; best = { o: o, mhp: mhp, set: set }; } };
+    if (p && !p.dead) see(p, num(p.hp), num(p.mhp), function (v) { p.hp = Math.min(num(p.mhp), num(p.hp) + v); });
+    try { GiranPartyView.combatAllies().forEach(function (a) { if (a && !a._downed) see(a, num(a.curHp), num(a.mhp), function (v) { a.curHp = Math.min(num(a.mhp), num(a.curHp) + v); }); }); } catch (e) {}
+    outs().forEach(function (q) { if (q && !q._downed) { var m = W.petMhpEff(q); see(q, num(q.hp), m, function (v) { q.hp = Math.min(m, num(q.hp) + v); }); } });
+    return bp < 0.98 ? best : null;
+  };
+  var supHeal = function (pet, d, sk) {
+    var tgt = lowest(); if (!tgt) return false;
+    var avg = (num(sk.d[0]) * (1 + num(sk.d[1])) / 2) + num(d.skillFlat);
+    var v = Math.max(Math.floor(avg * (d.damageMult || 1) * (d.magicMult || 1) * 0.5), Math.ceil(tgt.mhp * 0.02));
+    tgt.set(v);
+    try { logCombat('寵物 [' + pet.form + '] 施放 <span class="text-pink-300 font-bold">' + sk.n + '</span>，回復 ' + v + ' 點 HP。', 'heal'); } catch (e) {}
+    return true;
+  };
+  var magicSk = function (pet) { var df = def(pet), a = (df && df.sk || []).filter(function (x) { return x && x.kind === 'magic' && x.d; }); return a.length ? a : null; };
+  // 獻入的寵物不會跑寵物原本的行動，天生法術改成的治療由這裡照施法間隔放
+  var supInnate = function (pet, t) {
+    var sks = magicSk(pet); if (!sks || t < num(pet._p3SupAt)) return;
+    var d = W.petDerive(pet); if (!d) return;
+    pet._p3SupAt = t + (supHeal(pet, d, sks[0]) ? Math.max(20, num(d.castItv) || 50) : 10);
+  };
+  if (typeof W.petCastSkill === 'function') {
+    var oCast2 = W.petCastSkill;
+    W.petCastSkill = function (p, d) {
+      try {
+        if (VV(p) && brOf(p) === 'sup') {
+          var sks = magicSk(p);
+          if (sks) { var sk = sks[0]; if (num(p.mp) < num(sk.mp)) return false; if (!supHeal(p, d, sk)) return false; p.mp -= num(sk.mp); try { if (typeof _petAnimAct === 'function') _petAnimAct(p, 'skill'); } catch (e) {} return true; }
+        }
+      } catch (e) {}
+      return oCast2.apply(this, arguments);
+    };
+    try { (0, eval)('petCastSkill = window.petCastSkill'); } catch (e) {}
+  }
+  var OFFER_MAX = 4;
+  var clothOn = function () { try { return !!(W.__afkSummonCloth && W.__afkSummonCloth.stage(P()) >= 0); } catch (e) { return false; } };
+  var ownerKey = function () { try { return (typeof _petCurrentOwnerKey === 'function') ? String(_petCurrentOwnerKey() || '') : ''; } catch (e) { return ''; } };
+  var canOffer = function (pet) { var f = A.info(pet); return !!(brOf(pet) === 'sup' || (f && f.type === 'sup')); };
+  var isOffered = function (pet) { var v = pet && pet.v3; return !!(v && v.offer && v.offer === ownerKey()); };
+  var offCache = { t: -1, r: [] };
+  var offeredList = function () {
+    var t = tk(); if (offCache.t === t) return offCache.r;
+    var r = [];
+    try { if (on2() && clothOn() && typeof petRoster === 'function') { var ok = ownerKey(), outL = outs(); petRoster().forEach(function (q) { if (q && q.v3 && q.v3.offer && q.v3.offer === ok && outL.indexOf(q) < 0 && r.length < OFFER_MAX) r.push(q); }); } } catch (e) {}
+    offCache = { t: t, r: r }; return r;
+  };
+  var offer = function (uid) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    var v = v3(pet, true);
+    if (v.offer) { delete v.offer; commit(pet); offCache.t = -1; say('<span class="text-amber-200">' + pet.form + ' 從召喚儀式取回了。</span>'); return ''; }
+    if (!canOffer(pet)) return '只有補助分支或輔助型的寵物可以獻入';
+    if (!clothOn()) return '要先穿上召喚儀式的魔術布';
+    if (outs().indexOf(pet) >= 0 || pet.outOwner) return '出戰中的寵物要先收回';
+    var ok = ownerKey(), n = 0; petRoster().forEach(function (q) { if (q && q.v3 && q.v3.offer === ok) n++; });
+    if (n >= OFFER_MAX) return '最多獻入 ' + OFFER_MAX + ' 隻';
+    v.offer = ok; commit(pet); offCache.t = -1;
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' 獻入了召喚儀式：不上場，治療與輔助照常生效。</span>');
+    return '';
+  };
+  // 出戰時自動取消獻入
+  if (typeof W.petDeployToggle === 'function') {
+    var oDep = W.petDeployToggle;
+    W.petDeployToggle = function (uid) { try { var q = (typeof _petFind === 'function') ? _petFind(uid) : null; if (q && q.v3 && q.v3.offer) { delete q.v3.offer; touch(q); offCache.t = -1; } } catch (e) {} return oDep.apply(this, arguments); };
+    try { (0, eval)('petDeployToggle = window.petDeployToggle'); } catch (e) {}
+  }
+
+  /* ---------- 主僕合擊：主人的大絕打出傷害時 ---------- */
+  var comboOn = false;
+  var combo = function (target) {
+    if (comboOn || !target || !(target.curHp > 0)) return;
+    var t = tk(), list = outs();
+    comboOn = true;
+    try {
+      for (var i = 0; i < list.length; i++) {
+        var pet = list[i]; if (!pet || pet._downed || !hasS(pet, 's30')) continue;
+        var cd = pet._p3cd || (pet._p3cd = {}); if (t < num(cd.s30)) continue;
+        var d = W.petDerive(pet); if (!d) continue;
+        cd.s30 = t + Math.round(200 * (hasA(pet, 'a26') ? 0.85 : 1));
+        hit(pet, d, target, 4, 'phys');
+        try { logCombat('寵物 [' + pet.form + '] <span class="text-pink-300 font-bold">主僕合擊</span>！', 'player-special'); } catch (e) {}
+      }
+    } finally { comboOn = false; }
+  };
+  var hookUlt = function () {
+    try {
+      var Rt = W.AFK_RELIC_RUNTIME, api = Rt && Rt.api; if (!api || typeof api.damage !== 'function' || api.damage.__afkPet3) return;
+      var o = api.damage;
+      var f = function (target, amount, opt) {
+        try {
+          if (on2() && opt && opt.actor === P() && opt.origin === 'class' && amount > 0) {
+            var sk = W.LineageClassCore && W.LineageClassCore.skills && W.LineageClassCore.skills.get(String(opt.source || ''));
+            if (sk && sk.type === '大絕') combo(target);
+          }
+        } catch (e) {}
+        return o.apply(this, arguments);
+      };
+      Object.keys(o).forEach(function (k) { f[k] = o[k]; }); f.__afkPet3 = 1;
+      api.damage = f;
+    } catch (e) {}
+  };
+  hookUlt(); try { W.addEventListener('load', function () { hookUlt(); setTimeout(hookUlt, 3000); }); } catch (e) {}
+
+  /* ---------- 離線：補跑期間當成沒有帶寵物 ---------- */
+  var catching = function () { try { return !!(W.__afk && W.__afk.busy && W.__afk.busy()); } catch (e) { return false; } };
+  if (typeof W.petsOutList === 'function') {
+    var oOut = W.petsOutList, NONE = [];
+    W.petsOutList = function () { if (on2() && catching()) { NONE.length = 0; return NONE; } return oOut.apply(this, arguments); };
+    try { (0, eval)('petsOutList = window.petsOutList'); } catch (e) {}
+  }
+
   var skillTick = function () {
-    var p = P(); if (!p || p.dead) return;
-    var list = outs(), t = tk(), wild = true;
+    var p = P(); if (!p || p.dead || catching()) return;
+    var list = outs().concat(offeredList()), t = tk(), wild = true;
     try { if (typeof _petInWild === 'function') wild = _petInWild(); } catch (e) {}
     for (var i = 0; i < list.length; i++) {
       var pet = list[i]; if (!pet) continue;
+      var offered = isOffered(pet);
+      if (offered) { if (wildNow() && t % 10 === 0) supInnate(pet, t); }
       if (pet._p3OutAt == null || pet._p3OutField !== field()) { pet._p3OutAt = t; pet._p3OutField = field(); }
       if (pet._downed) { if (num(pet._p3SelfRez) > 0 && t >= pet._p3SelfRez) { pet._p3SelfRez = 0; try { W._petReviveDone(pet, '自己復活'); } catch (e) {} } continue; }
       if (t % 50 === 0) sync(pet);
@@ -392,7 +517,8 @@
       if (t < num(pet._p3Lock)) continue;
       var cd = pet._p3cd || (pet._p3cd = {});
       for (var j = 0; j < v.skl.length; j++) {
-        var id = v.skl[j]; if (!id || !SK[id] || id === 's17' || SK_OFF[id]) continue;
+        var id = v.skl[j]; if (!id || !SK[id] || id === 's17' || id === 's30' || SK_OFF[id]) continue;
+        if (offered && !SUP_SK[id]) continue;
         if (cd[id] == null) cd[id] = t + 20 + Math.floor(Math.random() * 30);
         if (t < cd[id]) continue;
         var ok = false; try { ok = cast(pet, id); } catch (e) { ok = false; }
@@ -438,6 +564,20 @@
     say('<span class="text-amber-300 font-bold">' + pet.form + ' 走上「' + BR[br] + '」分支：' + BR_DESC[br] + '。</span>');
     return '';
   };
+  var REBRANCH = 100000;
+  var blood = function () { try { return W.__afkBloodAcct ? num(W.__afkBloodAcct.get()) : 0; } catch (e) { return 0; } };
+  var rebranch = function (uid, br) {
+    if (!on2()) return '還沒開放';
+    var pet = find(uid); if (!pet) return '找不到這隻寵物';
+    if (!BR[br]) return '沒有這種分支';
+    var cur = brOf(pet); if (!cur) return '還沒選過分支'; if (cur === br) return '已經是這個分支';
+    if (blood() < REBRANCH || !W.__afkBloodAcct) return '血龍鑽不夠（需要 ' + REBRANCH.toLocaleString() + ' 顆）';
+    W.__afkBloodAcct.adjust(-REBRANCH);
+    var v = v3(pet, true); v.br = br; if (br !== 'sup' && v.offer && !(A.info(pet) && A.info(pet).type === 'sup')) delete v.offer;
+    commit(pet);
+    say('<span class="text-amber-300 font-bold">' + pet.form + ' 改走「' + BR[br] + '」分支（花費血龍鑽 ' + REBRANCH.toLocaleString() + '）。</span>');
+    return '';
+  };
   var rebirth = function (uid) {
     if (!on2()) return '還沒開放';
     var pet = find(uid); if (!pet) return '找不到這隻寵物';
@@ -470,7 +610,7 @@
     return SK[x] ? SK[x][0] : x;
   };
   var act = function (fn, a, b, c) {
-    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
+    var w = ''; try { w = ({ awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer })[fn](a, b, c); } catch (e) { w = '沒有成功'; }
     if (w) say('<span class="text-red-400">' + w + '。</span>');
     try { var dv = document.getElementById('interaction-content'); if (dv && typeof renderPetStorageNPC === 'function') renderPetStorageNPC(dv); } catch (e) {}
   };
@@ -479,7 +619,7 @@
     sync(pet);
     var v = pet.v3 || {}, h = '', u = "'" + pet.uid + "'", lv = num(pet.lv), stones = A.haveN(ITEM.rebirth), i;
     var br = BR[v.br] ? v.br : '';
-    if (br) h += '<span class="text-xs" style="color:#fbbf24">　' + BR[br] + '分支</span>';
+    if (br) h += '<span class="text-xs" style="color:#fbbf24">　' + BR[br] + '分支' + (v.offer ? '・已獻入' : '') + '</span>';
     var ab = (v.abil || []).map(function (x, k) { return x ? nameOf('a', x) + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'a'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
     var sk = (v.skl || []).map(function (x, k) { return x ? '<span title="' + (SK[x] ? SK[x][2] + (SK[x][1] ? '（冷卻 ' + SK[x][1] + ' 秒）' : '') : '') + '">' + nameOf('s', x) + '</span>' + ((!otherOut && stones > 0) ? btn('換', "'reroll'," + u + ",'s'," + k, '#a78bfa', '用 1 顆轉生符石重抽') : '') : ''; }).filter(Boolean);
     if (ab.length) h += '<br><span class="text-xs text-sky-300">能力：' + ab.join('、') + '</span>';
@@ -489,9 +629,12 @@
     if (canAwaken(pet) && lv >= 30) b += btn('覺醒', "'awaken'," + u, '#fbbf24', '用 1 顆進化果實或勝利果實，得到一個能力和一個技能');
     if (!br && evolved(pet) && lv >= 60 && A.haveN(ITEM.branch) > 0) for (i in BR) b += btn(BR[i], "'branch'," + u + ",'" + i + "'", '#fbbf24', '分支：' + BR_DESC[i]);
     if (!v.reb && evolved(pet) && lv >= 100 && stones > 0) b += btn('轉生', "'rebirth'," + u, '#c4b5fd', '等級回到 1，多一個能力和一個技能');
+    if (br && blood() >= REBRANCH) for (i in BR) if (i !== br) b += btn('改' + BR[i], "'rebranch'," + u + ",'" + i + "'", '#f87171', '重選分支：血龍鑽 ' + REBRANCH.toLocaleString() + ' 顆。' + BR_DESC[i]);
+    if (v.offer) b += btn('取回', "'offer'," + u, '#fbbf24', '從召喚儀式取回');
+    else if (canOffer(pet) && clothOn() && !pet.outOwner) b += btn('獻入魔術布', "'offer'," + u, '#fbbf24', '不上場、不佔出戰格，治療與輔助照常生效（最多 ' + OFFER_MAX + ' 隻）');
     if (b) h += '<br>' + b;
     return h;
   };
 
-  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
+  W.__afkPet3b = { ABIL: ABIL, SK: SK, BR: BR, GIFT: GIFT, hasA: hasA, hasS: hasS, sync: sync, cast: cast, act: act, awaken: awaken, branch: branch, rebirth: rebirth, reroll: reroll, rebranch: rebranch, offer: offer, offeredList: offeredList, combo: combo, nameOf: nameOf, buff: buff, giftMerge: giftMerge, skillTick: skillTick };
 })();
