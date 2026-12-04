@@ -640,7 +640,7 @@
   };
 
   // ── 巔峰點數藥水：喝了巔峰等級 +1（一轉 Lv100 開放巔峰之後才能喝；滿級不能喝）──
-  var drink = function () {
+  var drink = function (silent) {
     var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '現在不能使用';
     if (p.classicMode) return '經典模式不能使用';
     var g = null; try { g = G.read(p); } catch (e) {}
@@ -648,17 +648,29 @@
     if (g.paragon.level >= C.PMAX) return '巔峰等級已經到頂了';
     if (!K.take(POTION, 1)) return '身上沒有巔峰點數藥水';
     g.paragon.level += 1;
-    try { G.sync(); } catch (e) {} try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
+    try { G.sync(); } catch (e) {}
+    if (silent) return '';   // 一次喝多瓶：畫面、存檔、訊息等全部喝完再做一次
+    try { calcStats(); updateUI(); renderTabs(true); saveGame(); } catch (e) {}
     sys('<span class="font-bold text-yellow-300">你喝下巔峰點數藥水，巔峰等級提升到 ' + g.paragon.level + '。</span>');
     return '';
   };
   DB.items[POTION].noUse = false; DB.items[POTION].eff = 'afk_paragon_potion';
+  // 一次喝多瓶喝完後的訊息與收尾（afk-batchopen 會呼叫）
+  W.__afkBatchMsg = W.__afkBatchMsg || {};
+  W.__afkBatchMsg.afk_paragon_potion = function (n) { var lv = 0; try { lv = W.LineageGrowth.read(P()).paragon.level; } catch (e) {} try { calcStats(); } catch (e) {} return '<span class="font-bold text-yellow-300">你喝下巔峰點數藥水 ×' + Number(n).toLocaleString() + '，巔峰等級提升到 ' + lv + '。</span>'; };
   if (typeof W.useItem === 'function') {
     var oUse = W.useItem;
-    W.useItem = function (uid) {
+    W.useItem = function (uid, _a, batch) {
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
       if (d && d.eff === 'afk_wb_box') { var wbx = openBox(it.id); if (wbx) sys('<span class="text-rose-300">' + esc(wbx) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
-      if (d && d.eff === 'afk_paragon_potion') { var w = drink(); if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
+      if (d && d.eff === 'afk_paragon_potion') {
+        var w = drink(!!batch);
+        if (batch) { if (w) { try { logSys(esc(w)); } catch (e) {} } return; }   // 一次喝多瓶（afk-batchopen）：視窗由它處理
+        if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>');
+        // 12-04 Ping：喝一瓶之後視窗不要關，還有就留在同一疊上繼續喝
+        try { var left = (p.inv || []).find(function (x) { return x && x.uid === uid; }) || (p.inv || []).find(function (x) { return x && x.id === POTION && !x.lock; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {}
+        return;
+      }
       return oUse.apply(this, arguments);
     };
     Object.keys(oUse).forEach(function (k) { if (!(k in W.useItem)) W.useItem[k] = oUse[k]; });
