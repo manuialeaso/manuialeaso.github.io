@@ -41,7 +41,7 @@
  function cells(a,b){const g=G();const p=g&&g.point(a),q=g&&g.point(b);if(!p||!q)return null;return {d:Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y)),p,q};}
  const B=()=>{try{return CC.baseline(player);}catch(e){return 100;}};
  const SK={id:'class-core',name:'核心',plan:{channel:'magic'}};
- function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
+ function log(msg){TRC('log:'+String(msg).split(/[：:！]/)[0]);try{if(W.__afkClassLogOn&&!W.__afkClassLogOn())return;if(!state.ff&&typeof logSys==='function')logSys('<span class="text-cyan-300">'+msg+'</span>');}catch(e){}}
  const ORDER={4:'focus',5:'guard',6:'focus',7:'focus'};
  const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
  // ---------- 12-02 第四版工具 ----------
