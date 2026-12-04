@@ -664,6 +664,34 @@
     return h;
   };
 
+  /* ---------- 外型跟著成長變（Ping 12-04 16:00）：不用新圖，用大小、光暈、色調表現 ----------
+   *   星級：每星放大 3%（5 星 +15%）；分支：身上一圈該分支顏色的光暈；轉生：色調偏移、更亮，光暈加大。 */
+  var BR_GLOW = { spec: '#c084fc', phys: '#f87171', mag: '#60a5fa', sup: '#4ade80', tank: '#fbbf24' };
+  var lookOf = function (pet) {
+    var v = VV(pet); if (!v) return { k: '', tf: '', fl: '' };
+    var st = A.starOf(pet), br = brOf(pet), reb = v.reb ? 1 : 0, k = st + '|' + br + '|' + reb;
+    var fl = [];
+    if (reb) fl.push('hue-rotate(35deg) saturate(1.35) brightness(1.12)');
+    if (br) fl.push('drop-shadow(0 0 ' + (reb ? 5 : 3) + 'px ' + BR_GLOW[br] + ')'); else if (reb) fl.push('drop-shadow(0 0 4px #e9d5ff)');
+    return { k: k, tf: st > 0 ? 'scale(' + (1 + 0.03 * st).toFixed(2) + ')' : '', fl: fl.join(' ') };
+  };
+  if (typeof W._petSpriteEl === 'function') {
+    var oSpr = W._petSpriteEl;
+    W._petSpriteEl = function (layer, pet) {
+      var el = oSpr.apply(this, arguments);
+      try {
+        var L = on2() ? lookOf(pet) : { k: '', tf: '', fl: '' };
+        if (el && el.__p3look !== L.k) {
+          el.__p3look = L.k;
+          var im = el.querySelector('.pet-body');
+          if (im) { im.style.transformOrigin = '50% 100%'; im.style.transform = L.tf; im.style.filter = L.fl; }
+        }
+      } catch (e) {}
+      return el;
+    };
+    try { (0, eval)('_petSpriteEl = window._petSpriteEl'); } catch (e) {}
+  }
+
   /* ---------- 覺醒、分支、轉生、重抽 ---------- */
   var find = function (uid) {
     var pet = (typeof _petFindFresh === 'function') ? _petFindFresh(uid) : null; if (!pet) return null;
