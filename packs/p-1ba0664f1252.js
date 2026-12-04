@@ -217,11 +217,11 @@
     },
     dealt: function (p, t, v, o) {
       var m = 1, a = artOf(p);
-      if (a && ARTS[a] && ARTS[a].cls === p.cls) m *= ARTS[a].mult;
+      if (a && ARTS[a] && ARTS[a].cls === p.cls) m *= ARTS[a].mult + (W.__afkShrReso ? W.__afkShrReso.awkArt(p) : 0);
       if (a === 'aw_p_avatar' && t && X.debV(t, 'noHeal')) m *= 1.1;
       if (a === 'aw_k_dim' && o.kind !== 'magic') m *= 1.08;
       if (a === 'aw_t_storm' && t && st(t).shockUntil > X.now()) m *= 1.1;
-      stages(p).forEach(function (x) { if (x.dealt) m *= x.dealt(p, t, v, o) || 1; });
+      var shrK = W.__afkShrReso ? W.__afkShrReso.awkPassive(p) : 1; stages(p).forEach(function (x) { if (x.dealt) { var f = x.dealt(p, t, v, o) || 1; m *= f > 1 ? 1 + (f - 1) * shrK : f; } });
       if (st(p).evoRage > X.now()) m *= 1.5;
       return m;
     },
@@ -271,7 +271,7 @@
       var e = evo(p); if (!e || !t) return;
       var inFight = W.__afkProc && W.__afkProc.inCombat ? W.__afkProc.inCombat() : true; if (!inFight) return;
       S.ucd = S.ucd || {};
-      for (var j = e.stage - 1; j >= 0; j--) { if (N(S.ucd[j]) > now) continue; S.ucd[j] = now + 60; try { e.route.s[j].ult(p, t); } catch (er) { console.warn('[AFK-awaken-ext] ult', er); } X.pop(p, 'ult', e.route.s[j].u.split('：')[0], '#fbbf24'); break; }
+      for (var j = e.stage - 1; j >= 0; j--) { if (N(S.ucd[j]) > now) continue; S.ucd[j] = now + (W.__afkShrReso ? W.__afkShrReso.awkUlt(p) : 60); try { e.route.s[j].ult(p, t); } catch (er) { console.warn('[AFK-awaken-ext] ult', er); } X.pop(p, 'ult', e.route.s[j].u.split('：')[0], '#fbbf24'); break; }
     }
   });
   // 擊殺回血（黑魔王第二段）

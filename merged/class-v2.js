@@ -819,7 +819,7 @@
  // 五、光環
  // ============================================================================
  // 雙核共振（融合派）觸發後 4 秒，光環的數字 ×1.5
- const AM=()=>{const t=tree();return t&&t.requiresFusionTransfer&&now()-N(S.comboAt)<=4?1.5:1;};
+ const AM=()=>{const t=tree();let m=t&&t.requiresFusionTransfer&&now()-N(S.comboAt)<=4?1.5:1;try{if(W.__afkShrReso)m*=W.__afkShrReso.auraMul();}catch(e){}return m;};
  const ally=x=>!!x&&x!==player&&K.isTeam(x);
  const ELN={fire:'火',water:'水',wind:'風',earth:'地'};
  const SUF='包含自己、隊友與寵物、召喚物、守衛；同名取最高；不能再被分享。';

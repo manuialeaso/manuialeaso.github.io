@@ -36,7 +36,7 @@
 </head>
 <body class="h-screen w-screen overflow-hidden">
     <div id="afk-boot" aria-live="polite"><img src="pwa-icon-192.png" alt=""><div id="afk-boot-t">載入中…</div><div class="bar"><i id="afk-boot-bar"></i></div></div>
-    <script>(function(){var N=162,t=document.getElementById("afk-boot-t"),b=document.getElementById("afk-boot-bar"),iv=setInterval(function(){var n=document.scripts.length,p=Math.min(100,Math.round(n/N*100));b.style.width=p+"%";t.textContent="載入中… "+p+"%";},150);document.addEventListener("DOMContentLoaded",function(){clearInterval(iv);var e=document.getElementById("afk-boot");if(!e)return;e.style.opacity="0";setTimeout(function(){e.remove();},320);});})();</script>
+    <script>(function(){var N=163,t=document.getElementById("afk-boot-t"),b=document.getElementById("afk-boot-bar"),iv=setInterval(function(){var n=document.scripts.length,p=Math.min(100,Math.round(n/N*100));b.style.width=p+"%";t.textContent="載入中… "+p+"%";},150);document.addEventListener("DOMContentLoaded",function(){clearInterval(iv);var e=document.getElementById("afk-boot");if(!e)return;e.style.opacity="0";setTimeout(function(){e.remove();},320);});})();</script>
     <a href="recovery.html" data-merge-recovery id="merge-recovery-entry" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:#20384a;color:#fff;border:1px solid #b88a49;border-radius:8px;padding:9px 14px;font:600 15px/1.5 system-ui;text-decoration:none;box-shadow:0 3px 12px #0007">存檔與修復</a>
 
     <!-- 🖥️ v2.5.8 流動式版面：#app-stage 由 CSS position:fixed;inset:0 填滿整個視窗，內層三欄 flex 隨視窗大小自然撐開（無固定 1920×1080、無 transform 縮放、無 letterbox）。VFX/提示/游標光點掛在 body（舞台外）→ getBoundingClientRect 取真實視窗座標、天生相容。 -->
@@ -645,7 +645,7 @@
     <!-- 手機版面 / 返回鍵 -->
     <script src="packs/p-325d3587d69b.js?v=325d3587d69b"></script>
     <!-- 小百科：用到才載入（afk-lazy.js，Ping 11-13） -->
-    <script>window.__AFK_LAZY_SRC={bosslines:["afk-bosslines-data.js?v=c9359c48f4b3"],wiki:["afk-game-guide.js?v=0fab4fc5bcc7","afk-wiki.js?v=a148f9004648"]};</script>
+    <script>window.__AFK_LAZY_SRC={bosslines:["afk-bosslines-data.js?v=c9359c48f4b3"],wiki:["afk-game-guide.js?v=d35894af0dce","afk-wiki.js?v=70a1f45efeea"]};</script>
     <script src="afk-lazy.js?v=f24c307989d7"></script>
     <!-- 設定選單 / 存檔 / 診斷 / 離線紀錄 -->
     <script src="afk-storage.js?v=a2831ae70fbf"></script>
@@ -714,7 +714,7 @@
     <script src="packs/p-e09f4c240615.js?v=e09f4c240615"></script>
     <!-- afk-relic126：126 件新遺物（12-02 Ping；測試裝置） -->
     <script src="packs/p-b9cb63e02b03.js?v=b9cb63e02b03"></script>
-    <script src="packs/p-e2393a9c6f68.js?v=e2393a9c6f68"></script>
+    <script src="packs/p-80b3bf32c70b.js?v=80b3bf32c70b"></script>
     <script src="packs/p-ce2f5911db54.js?v=ce2f5911db54"></script>
     <!-- afk-intdmg：傷害與 HP 一律整數（卡冊結算、每一刻結束、能力重算、傷害飄字的最後一道保險）；要在所有包 AFK_CARD_COMBAT.damage、tick、recomputeStats 的外掛之後，放最後 -->
     <script src="packs/p-cea47b750548.js?v=cea47b750548"></script>
@@ -734,7 +734,7 @@
 <link rel="stylesheet" href="merged/medieval-frame.css?v=d5cad514c6ac">
 <script src="packs/p-a466d10d6f4d.js?v=a466d10d6f4d"></script>
 <script src="packs/p-be334681df12.js?v=be334681df12"></script>
-<script src="packs/p-db91e1af8476.js?v=db91e1af8476"></script>
+<script src="packs/p-1ba0664f1252.js?v=1ba0664f1252"></script>
 <script src="afk-awaken-transfer.js?v=71d90868dbf3"></script>
 <script src="packs/p-7244a3511109.js?v=7244a3511109"></script>
 <link rel="stylesheet" href="merged/class-ui.css?v=bb7b04e1a47a">
@@ -743,7 +743,7 @@
 <link rel="stylesheet" href="merged/growth-dark.css?v=796389004d0d">
 <script src="merged/class-catalog.js?v=a65731deed9a"></script>
 <script src="packs/p-92eb2711792a.js?v=92eb2711792a"></script>
-<script src="merged/class-combat.js?v=311eae1c2165"></script>
+<script src="merged/class-combat.js?v=07db152dbfe7"></script>
 <script src="merged/class-mobility.js?v=d4196dedc70d"></script>
 <script src="merged/class-cores.js?v=c3fff5c52002"></script>
 <script src="merged/item-text.js?v=27fb1cde3ea9"></script>
@@ -757,9 +757,10 @@
 <!-- 職業核心延伸（測試裝置）：借用強項、寵物流派、法術加速 -->
 <script src="merged/class-borrow.js?v=8578a58252bc"></script>
 <script src="merged/class-pets.js?v=32e2192aa400"></script>
-<script src="merged/class-v2.js?v=84c917c075b6"></script>
+<script src="merged/class-v2.js?v=64713eeb3ea5"></script>
 <script src="merged/cast-pace.js?v=e52cc957b8ef"></script>
-<script src="packs/p-01b91a24e684.js?v=01b91a24e684"></script>
+<script src="packs/p-e3b1c9b76c36.js?v=e3b1c9b76c36"></script>
+<script src="merged/sherine-reso.js?v=d358d5fcf4de"></script>
 <script src="packs/p-09b341de94b0.js?v=09b341de94b0"></script>
 <script src="packs/p-8901569de46c.js?v=8901569de46c"></script>
 <script src="packs/p-b57a50b9b436.js?v=b57a50b9b436"></script>
@@ -774,8 +775,8 @@
     <!-- afk-limitbreak：限界解放（二轉後八職業各一個被動；Ping 11-13）；要在 afk-hidden、afk-arts、afk-affix-plus、afk-card-combat 之後 -->
     <!-- afk-paragon2：巔峰 1000／2000 等的新能力（Ping 11-13）；要在 afk-limitbreak 之前（提供 __afkLimitBreakBoost）也可以，之後也可以 -->
     <script src="packs/p-9524d00ded16.js?v=9524d00ded16"></script>
-    <script src="afk-worldboss.js?v=b9485d98639f"></script>
-    <script src="afk-wbraid.js?v=9d30855ec4e5"></script>
+    <script src="afk-worldboss.js?v=ad0f5167782a"></script>
+    <script src="afk-wbraid.js?v=fcf246624941"></script>
     <script src="packs/p-388e86eee5fb.js?v=388e86eee5fb"></script>
     <!-- afk-cardregions：怪物卡冊補上新地圖、新地區、新副本（Ping 11-17）；要在 afk-newzones、afk-timeroom 等副本之後 -->
     <script src="packs/p-f6cf5b759414.js?v=f6cf5b759414"></script>

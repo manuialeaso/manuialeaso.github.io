@@ -789,7 +789,7 @@
    "afk-zodiac.js",
    "afk-starcard.js"
   ],
-  "packs/p-e2393a9c6f68.js": [
+  "packs/p-80b3bf32c70b.js": [
    "afk-gdrift.js",
    "afk-dollrift.js",
    "afk-riftdungeons.js",
@@ -842,7 +842,7 @@
    "afk-mercparagon.js",
    "afk-awaken.js"
   ],
-  "packs/p-db91e1af8476.js": [
+  "packs/p-1ba0664f1252.js": [
    "afk-awkmerc.js",
    "afk-awaken-ext.js"
   ],
@@ -855,7 +855,7 @@
    "merged/class-core.js",
    "merged/class-runtime.js"
   ],
-  "packs/p-01b91a24e684.js": [
+  "packs/p-e3b1c9b76c36.js": [
    "afk-shieldblock.js",
    "merged/sherine-catalog.js",
    "merged/sherine-core.js",

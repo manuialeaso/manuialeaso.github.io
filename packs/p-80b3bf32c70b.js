@@ -2440,7 +2440,7 @@
   // 分頁：上排是次元遺物本身，下排是其他裂縫裝備
   var TABS = [
     ['次元遺物', [['mine', '我的次元遺物'], ['craft', '製作'], ['sets', '套裝與遺物絕技'], ['synth', '材料合成'], ['affix', '詞綴提升']]],
-    ['裂縫裝備', [['lib', '次元支配'], ['ref', '裂縫淬鍊'], ['phantom', '幻聖紋'], ['horn', '阿納金的號角'], ['dragon', '次元時空'], ['sherine', '席琳界約']]]
+    ['裂縫裝備', [['lib', '次元支配'], ['ref', '裂縫淬鍊'], ['phantom', '幻聖紋'], ['horn', '阿納金的號角'], ['dragon', '次元時空'], ['sherine', '席琳共鳴']]]
   ];
   var TAB_INFO = {
     affix: ['解放、提升次元遺物的第二詞綴與第三詞綴。', '解放：第二詞綴要破碎詞綴的精華 100、第三詞綴要詞綴期望精華 100。之後一步步提升到 +5、+10、昇華支配、昇華支配 +5，詞綴繼承的特效改用原遺物在那個階段的版本。', ['afk_affix_shard_ess', 'afk_affix_hope_ess', 'afk_affix_shard', 'afk_affix_hope', BLOOD, XCRY, MERGE]],
@@ -2453,7 +2453,7 @@
     phantom: ['在次元裂縫裡，把裝備中的聖紋升成幻聖紋。', '', [MERGE, BLOOD]],
     horn: ['強化阿納金的號角，換自選的昇華支配強化石。', '', ['afk_anakin_horn', LSTONE, 'afk_rd_pick', BLOOD]],
     dragon: ['四龍副本・裂縫掉落的次元時空，在這裡進化。', '', [MIRROR, FRAG]],
-    sherine: ['把舊系與新系的席琳遺骸混搭，締結新舊界約。', '材料與混搭規則可以展開下面的說明。', [CRYSTAL]]
+    sherine: ['席琳共鳴：穿兩套以上席琳套裝的額外效果；舊系遺骸淬鍊成新系。', '共鳴規則可以展開下面的說明。', [CRYSTAL]]
   };
   var tabName = function (k) { var n = ''; TABS.forEach(function (g) { g[1].forEach(function (t) { if (t[0] === k) n = t[1]; }); }); return n; };
   var reqBtn = function (have, need, label) { return K.reqTxt(have, need, label); };

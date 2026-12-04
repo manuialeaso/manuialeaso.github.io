@@ -4321,7 +4321,7 @@
         ['離線', '離線結算照同一套規則：一樣只掉精華、遺物、卡片']
       ]) +
       wDesc('<b>次元獵殺證明</b>改在<b>次元模式的時光屋</b>掉落（每次擊殺 1%，掉寶加成無效；自由模式不掉）。<b>證明怎麼用</b>：裂縫之門的每日副本，每一種每天有 1 次入場。用完之後，可以用次元獵殺證明加血龍鑽依序再換 5 次——第 2 次 100 張＋500 血龍鑽、第 3 次 200 張＋1,000、第 4 次 300 張＋1,500、第 5 次 400 張＋2,000、第 6 次 500 張＋2,500（每天最多 6 次）。換到的那一次照樣要付原本的入場費用。分形態、分龍的副本，每一種各自計算；每週一次的副本不能換。'));
-    if(window.LineageSherineForge)out += wCard('席琳新舊界約',LineageSherineForge.description()+wTbl(['新系','2件','3件','5件'],LineageSherineCatalog.fresh.map(x=>[esc(x.name),esc(x.tier2),esc(x.tier3),esc(x.tier5)])));
+    if(window.LineageSherineForge)out += wCard('席琳共鳴',LineageSherineForge.description()+(window.__afkShrReso?wTbl(['舊版套裝','抽到一半','抽到完整'],window.__afkShrReso.halfRows()):'')+wTbl(['新系','2件','3件','5件'],LineageSherineCatalog.fresh.map(x=>[esc(x.name),esc(x.tier2),esc(x.tier3),esc(x.tier5)])));
     if (window.__afkAffixUp) out += window.__afkAffixUp.wiki(wCard, wTbl);
     out += wCard('⚒️ 次元的鍛造師（次元遺物）', wTbl(['項目', '說明'], [
       ['製作', '拿一件「至高的支配」遺物來（武器要先在「次元支配」把至高支配・封解放），再選一個主題，加上' + nm('afk_dim_xcrystal') + '，就能把它鍛成次元遺物。原本的強化、昇華、詞綴、屬性、符文孔都會留下來，「至高的支配」那一段則被裂縫換成「次元」'],
@@ -4332,7 +4332,7 @@
       ['幻聖紋', '在次元裂縫裡，把身上的聖紋升成幻聖紋：原本的效果保留，再多一段只在裂縫裡生效的效果（用' + nm('afk_merge_dust') + '）'],
       ['合成', '鍛造師的「材料合成」可以做' + nm('afk_alien_dust') + '、' + nm('afk_merge_dust') + '、' + nm('afk_dimlib_stone')],
       ['舊的次元遺物', '以前鍛出來的次元遺物照常可以使用與強化，但已經沒辦法再鍛新的'],
-      ['混穿', '可以跟一般遺物混著穿。另外，席琳遺骸淬鍊成新系每件 50 次元結晶、裂縫淬鍊每件 100 次元結晶；每個角色解鎖一種界約 200 次元結晶。'],
+      ['混穿', '可以跟一般遺物混著穿。另外，席琳遺骸淬鍊成新系每件 50 次元結晶、裂縫淬鍊每件 100 次元結晶。新系、舊系套裝一起穿會結成「席琳共鳴」（見「席琳共鳴」）。'],
       [(DB.items.dimr_dragon_0||{}).n||'四龍次元武器', '四龍副本・裂縫專屬掉落的武器，只在四龍副本裡有效；再用' + nm('afk_rd_mirror') + '與四龍掉落物依序進化為「' + nm('dimr_dragon_1') + '」「' + nm('dimr_dragon_2') + '」「' + nm('dimr_dragon_3') + '」']
     ]));
     if (DB.items.afk_time_mirror) out += wCard('⏳ 時光副本', wDesc('佩特拉後裔村的<b>時光的引路人</b>。用' + nm('afk_time_mirror') + '開啟，回到過去面對當時的自己——可以一個人去，也可以帶著隊伍去面對隊伍的倒影。過去的你們比現在更強一些。') +
