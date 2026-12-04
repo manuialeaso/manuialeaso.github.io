@@ -316,7 +316,8 @@
     dmg = Math.max(1, Math.floor(dmg));
     ctx.push(pet); A.spell.push(pet);
     try {
-      try { if (W.AFK_CARD_COMBAT) dmg = W.AFK_CARD_COMBAT.damage(P(), m, dmg, { nativeRefund: 'terror', kind: kind === 'phys' ? 'melee' : 'magic' }); } catch (e1) {}
+      // 寵物技能不吃主人的卡片、遺物倍率（Ping 12-04 16:50）；只吃寵物自己的（頭目、世界王、標記、追獵）與全隊的（戰吼、鼓舞、項圈）
+      try { dmg = Math.max(1, Math.floor(dmg * dealtMult(m) * colDealt(m, { kind: kind === 'phys' ? 'melee' : 'magic' }))); } catch (e1) {}
       m.curHp -= dmg;
       try { if (typeof _dps !== 'undefined' && _dps) _dps.pet = num(_dps.pet) + dmg; } catch (e2) {}
       try { W._petAfterDamage(m); } catch (e3) {}
