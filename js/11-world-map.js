@@ -849,7 +849,7 @@ function renderObelNPC(div) {
         </div>`;
         return;
     }
-    let maps = obelMapList();
+    let maps = obelMapList().filter(x => (DB.maps[x.v] || []).some(id => DB.mobs[id] && !DB.mobs[id].boss));   // 12-05：沒有可追蹤怪物的地圖（只有王、地界、競技場…）不列
     let mapOpts = '<option value="">— 選擇地區 —</option>' + maps.map(x => `<option value="${x.v}" ${_obelSel.map === x.v ? 'selected' : ''}>${x.t}</option>`).join('');
     let mobHtml = '';
     if(_obelSel.map && DB.maps[_obelSel.map]) {
