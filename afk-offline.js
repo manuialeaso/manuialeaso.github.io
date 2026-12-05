@@ -751,6 +751,7 @@
     if (killTally) for (var kk in killTally) K += killTally[kk] || 0;
     rt.K = K / done;
     rt.gold = Math.max(0, (now.gold || 0) - (before.gold || 0)) / done;
+    rt.goldNet = ((now.gold || 0) - (before.gold || 0)) / done;   // 12-05：含扭亂時空停留費的淨值（可能是負的）
     rt.exp = Math.max(0, scaleExpTot(now.lv, now.exp) - scaleExpTot(before.lv, before.exp)) / done;
     sc.allies.forEach(function (x) { var a2 = x.a; if (!a2 || a2._slot == null) return; var d = scaleExpTot(a2.lv, a2.exp) - x.t; if (d > 0) rt.al[String(a2._slot)] = d / done; });
     rt.pet = Math.max(0, sc.pet) / done; rt.growth = Math.max(0, sc.growth) / done;
@@ -820,7 +821,16 @@
       if (ratio >= 0.5) { use = cache.rates; how = 'scaled-cache'; st = cache.n || SCALE_REAL_TICKS; }
       else { use = scaleRatesMul(cache.rates, Math.max(0, ratio)); try { delete player._scaleStats; } catch (e) {} }   // 這一分鐘打得比上次差很多（少了藥水、傭兵倒了…）→ 上次的收益照殺怪速度打折，快取作廢（下次重量 10 分鐘）
     }
-    scaleApplyRates(sc, use, full - done, done, st);
+    // 12-05 Ping：扭亂時空也照比例結算（原本整段逐拍模擬，離線一天要跑將近一小時）。
+    //   停留費（每分鐘 50 萬金幣）照樣本的金幣淨值扣；金幣撐不到整段，就只算撐得到的那段，然後照規則送回席琳神殿。
+    var R = full - done, tw = !!(window.TwistedSpace && map && map === TwistedSpace.map && typeof mapState !== 'undefined' && mapState.current === map), net = 0;
+    if (tw) {
+      net = (use.goldNet != null && isFinite(use.goldNet)) ? use.goldNet : (mine.goldNet || 0);
+      if (net < 0) { var Rmax = Math.floor(Math.max(0, Number(player.gold) || 0) / -net); if (Rmax < R) { R = Math.max(0, Rmax); how = 'twisted-fee'; } }
+    }
+    scaleApplyRates(sc, use, R, done, st);
+    if (tw && net < 0) player.gold = Math.max(0, (Number(player.gold) || 0) + Math.floor(net * R));
+    if (how === 'twisted-fee') { try { mapState.twistedFeeDue = state.ticks; TwistedSpace.feeSecond(); } catch (eT) {} }
     if (!cache && (done >= SCALE_REAL_TICKS || killStopped)) { try { player._scaleStats = { v: 1, sig: scaleSig(map), at: Date.now(), rates: mine, n: done }; } catch (e) {} }
     return how;
   }
@@ -953,7 +963,7 @@
     // 12-02 重新開啟比例結算（Ping）：遺物等稀有掉落改由掉落率紀錄推算（scaleApply）。
     // 12-01 20:42 玩家回報「之前掛 8 小時有 5～6 個遺物，今天掛 12 小時 1 個都沒有」：比例結算只真跑 10 分鐘，
     //   遺物這類稀有掉落 10 分鐘內幾乎掉不到，乘多少倍都是 0 → 先關掉比例結算，回到原本的整段快轉。
-    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && totalTicks > SCALE_REAL_TICKS) {   // 12-05：扭亂時空也照比例（停留費見 scaleFinish）
       _scaleCache = window.__afkScaleNoCache ? null : scaleCacheGet(huntMap); if (_scaleCache) _scaleReal = SCALE_QUICK_TICKS;
       _scale = scaleBegin(); totalTicks = _scaleReal;   // ⏩ 只真跑前 10 分鐘（有取樣快取時 1 分鐘），剩下照比例（見 scaleFinish）
     }
