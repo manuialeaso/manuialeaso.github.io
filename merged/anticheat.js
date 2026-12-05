@@ -16,7 +16,7 @@
   'use strict';
   var fnv = function (s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
   var ACCT_SALT = 'lgacct:7d1:';
-  var stSig = function (x) { return fnv(ACCT_SALT + 'st|' + x.t + '|' + x.n + '|' + x.f + '|' + (x.c || 0)); };
+  var stSig = function (x) { return fnv(ACCT_SALT + 'st|' + x.t + '|' + x.n + '|' + x.f + '|' + (x.c || 0) + (x.a ? '|A' : '')); };   // 12-06：x.a＝管理者解封的印記（之後強化、進化不再封）
   var stampOk = function (x) { return !!(x && x.k === stSig(x) && !x.f); };
   var ONCE = { afk_fate_unlock: 20, afk_runebox_3: 20 };
   var sealKind = function (id, d) { if (!d) return ''; if (String(id) === '99998' || String(id) === '99999' || d.gmOnly) return 'gm'; if (d.dimRelic || d.dimDragon != null) return 'dim'; if (d.relicEvo != null) return 'supreme'; if (d.relicAsc != null && d.type === 'acc') return 'ascacc'; return ''; };
@@ -171,6 +171,7 @@
   };
   // 帳號時數 a.ms 已經是「掛機打對折」後的時數（Ping 11-11 16:46：掛機時間 ÷ 2）
   var charge = function (x, cost) {
+    if (x.a && x.k === stSig(x)) { x.c = Math.max(Number(x.c) || 0, cost); x.f = 0; x.k = stSig(x); return x; }   // 12-06：管理者解封過的不再封
     var need = cost - (Number(x.c) || 0); if (need <= 0 || x.f) return x;
     var a = acct(); if (availH(a) >= ONCE_H) { x.c = cost; x.f = 0; } else if (a.sh + need > availH(a)) x.f = 1; else { a.sh += need; x.c = cost; acctSave(a); }
     x.k = stSig(x); return x;
@@ -289,6 +290,24 @@
   W.__afkAcUnseal = unsealTick;
   // Ping 11-18 19:51：封印中的武器、裝備拿去做成次元遺物＝解除封鎖 → 做出來、強化、進化的次元遺物一律給正當印記（不扣帳號時數）
   W.__afkAcStampFree = function (it) { try { if (!it || !sKind(it.id)) return; delete it.acs; delete it.afkDup; stamp(it, true); } catch (e) {} };
+  // 12-06 Ping：旅人後台的「解封令」——管理者指定的道具給管理員印記（正當、不扣帳號時數、之後強化也不再封）；複本另外換新編號（afk-acorder.js）
+  W.__afkAcAdminFree = function (it) {
+    try {
+      if (!it || typeof it !== 'object' || !sKind(it.id)) return false;
+      var was = !!it.afkDup || !stampOk(it.acs) || !(it.acs && it.acs.a);
+      var x = { t: Date.now(), n: Math.floor(Math.random() * 1e9).toString(36), f: 0, c: costNow(it), a: 1 }; x.k = stSig(x);
+      it.acs = x; delete it.afkDup; delete it.afkDupAt; sealCache = new WeakMap(); return was;
+    } catch (e) { return false; }
+  };
+  W.__afkAcAdminFreeMio = function (actor, i) {
+    try {
+      var m = actor && actor.afkMio; if (!m || !m.cards || !(Number(m.cards[i]) >= 6)) return false;
+      m.acg = m.acg || {}; var was = !stampOk(m.acg[i]);
+      var x = { t: Date.now(), n: Math.floor(Math.random() * 1e9).toString(36), f: 0, c: SEAL_H.genesis, a: 1 }; x.k = stSig(x);
+      m.acg[i] = x; sealCache = new WeakMap(); return was;
+    } catch (e) { return false; }
+  };
+  W.__afkAcIsS = function (id) { try { return !!sKind(id); } catch (e) { return false; } };
   W.__afkAcStampMio = function (p, i) { try { var m = p && p.afkMio; if (!m) return; m.acg = m.acg || {}; m.acg[i] = mkStamp(SEAL_H.genesis, false); sealCache = new WeakMap(); } catch (e) {} };
   var sealCache = new WeakMap();
   var exempt = function () { var p = P(); return !p || p.classicMode || isOwner(p); };

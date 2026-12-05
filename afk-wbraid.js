@@ -215,8 +215,8 @@
     if (FREE || e.sent || e.day !== dayKey() || !uidOf()) return;
     if (!(e.dmg > 0)) { e.sent = 0; e.ready = 1; return; }   // 12-05：0 傷害不送伺服器，免得佔掉別人隊伍的位子（自己用補位隊結算）
     e.sent = 2;
-    fetch(API + '/raid/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), name: (P() || {}).name || '', boss: e.id, dmg: e.dmg }) })
-      .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });
+    fetch(API + '/raid/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), hb: (function () { try { return (JSON.parse(localStorage.getItem('afk_hb_id') || 'null') || {}).uid || ''; } catch (x) { return ''; } })(), name: (P() || {}).name || '', boss: e.id, dmg: e.dmg }) })
+      .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (!e.sent && j && /鎖定/.test(j.error || '')) { e.locked = 1; e.sent = 1; e.ready = 1; } if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });   // 12-06：帳號被管理員鎖定 → 不發獎勵
   };
   var asking = false;
   var resolve = function () {
@@ -280,6 +280,11 @@
       // 12-06 Ping：同一個帳號派好幾隊時，只有傷害最高的那一隊（伺服器記下的那隊）拿獎勵，其他角色不發
       var cleanN = function (x) { return String(x || '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 16) || '旅人'; };
       var notTop = !!(e.top && !(cleanN(e.top.name) === cleanN((P() || {}).name) && (Number(e.dmg) || 0) >= (Number(e.top.dmg) || 0)));
+      if (e.locked) {   // 12-06：旅人後台鎖帳號
+        s.last = { id: e.id, day: e.day, pct: 0, teams: teamsDmg, reward: '帳號已被管理員鎖定，不發獎勵' };
+        sys('<span class="text-red-400 font-bold">⚔️ 多人討伐結算：' + esc(cfg.n) + '　帳號已被管理員鎖定，不發獎勵。</span>');
+        done++; return;
+      }
       if (notTop) {
         out.push('這個帳號今天由「' + cleanN(e.top.name) + '」的隊伍代表（傷害最高），這隻角色不發獎勵');
         s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('；') };

@@ -627,7 +627,7 @@
   var rankUid = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
   var req = function (path, extra) {
     var uid0 = rankUid(); if (!uid0) return Promise.reject(new Error('排行暫時無法使用'));
-    return fetch(RANK_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: uid0 }, extra || {})) }).then(function (r) {
+    return fetch(RANK_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: uid0, hb: (function () { try { return (JSON.parse(localStorage.getItem('afk_hb_id') || 'null') || {}).uid || ''; } catch (x) { return ''; } })() }, extra || {})) }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.status === 404) throw new Error('排行尚未開通');
         if (!r.ok) { var e = new Error(String(d.error || '').replace(/。+$/, '') || ('連線失敗（' + r.status + '）')); e.status = r.status; throw e; }

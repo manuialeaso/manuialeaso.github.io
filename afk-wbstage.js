@@ -45,7 +45,7 @@
     if (!MODES[mode] || !(pct > 0) || LOCAL || !uidOf()) return;
     var p = P(), before = get(mode);
     try {
-      fetch(API + '/stage/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), name: (p && p.name) || '', mode: mode, pct: Math.floor(pct * 10) / 10, stage: clamp(stage) }) })
+      fetch(API + '/stage/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), hb: (function () { try { return (JSON.parse(localStorage.getItem('afk_hb_id') || 'null') || {}).uid || ''; } catch (x) { return ''; } })(), name: (p && p.name) || '', mode: mode, pct: Math.floor(pct * 10) / 10, stage: clamp(stage) }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (!j || !j.ok) return; keep(j.stages);
           if (j.up && clamp(j.stage) > before) sys('<span class="font-bold" style="color:#f472b6">⚠️ ' + MODE_N[mode] + '進入第 ' + clamp(j.stage) + ' 階：' + esc(rule(mode, clamp(j.stage))) + '</span>');
