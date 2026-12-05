@@ -470,7 +470,7 @@
    "afk-ui.js",
    "afk-extradata.js"
   ],
-  "packs/p-325d3587d69b.js": [
+  "packs/p-c5c698d854ee.js": [
    "afk-mobile.js",
    "afk-uiscale.js",
    "afk-backnav.js",
@@ -532,7 +532,7 @@
    "afk-bmprice.js",
    "afk-bossavoid.js"
   ],
-  "packs/p-b881a8143333.js": [
+  "packs/p-fcf435495468.js": [
    "afk-itemsearch.js",
    "afk-invlist.js",
    "afk-eqlist.js",
@@ -723,7 +723,7 @@
    "afk-diacost.js",
    "afk-fix1101.js"
   ],
-  "packs/p-a901cfda133c.js": [
+  "packs/p-8dfd2c5367a4.js": [
    "afk-dropcut.js",
    "afk-fix1102.js",
    "afk-soulstone.js",
@@ -753,7 +753,7 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-28ec9f231116.js": [
+  "packs/p-2b8640292f36.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
    "afk-pet3.js",
@@ -766,7 +766,7 @@
    "afk-bosslines-data.js",
    "afk-bosslines.js"
   ],
-  "packs/p-1a368c80decc.js": [
+  "packs/p-166c5ffe0f53.js": [
    "afk-bosswatch.js",
    "afk-skillup.js",
    "afk-dreamquest.js",
@@ -780,7 +780,7 @@
    "afk-relicevo.js",
    "afk-relicmech.js"
   ],
-  "packs/p-b9cb63e02b03.js": [
+  "packs/p-ec731ed5d8a5.js": [
    "afk-relic126.js",
    "afk-wbrelic.js",
    "afk-timeroom.js",

@@ -174,6 +174,7 @@
     if (ffBusy()) return '離線掛機還在結算，等它跑完再來';
     if (!openDay(id)) return '只在每' + (DAY_N[id] || '') + '開放';
     if (!cfg.ok(p)) return '需要' + cfg.need;
+    if (teams()[0].length < TEAM_MATES) return '要帶 ' + TEAM_MATES + ' 名傭兵才能出發，隊伍裡的傭兵不夠';   // 12-05 Ping：只有自己一個人不能進場
     if (!FREE && s.dayRun === dayKey()) return '今天已經出戰過了，結果在 0:00 截止後公布';
     return '';
   };
@@ -211,6 +212,7 @@
   var uidOf = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
   var submit = function (e) {
     if (FREE || e.sent || e.day !== dayKey() || !uidOf()) return;
+    if (!(e.dmg > 0)) { e.sent = 0; e.ready = 1; return; }   // 12-05：0 傷害不送伺服器，免得佔掉別人隊伍的位子（自己用補位隊結算）
     e.sent = 2;
     fetch(API + '/raid/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uidOf(), name: (P() || {}).name || '', boss: e.id, dmg: e.dmg }) })
       .then(function (r) { return r.json(); }).then(function (j) { e.sent = j && j.ok ? 1 : 0; if (e.sent) { try { saveGame(); } catch (x) {} } }).catch(function () { e.sent = 0; });
@@ -450,7 +452,7 @@
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
       + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣。守衛不能上場，寵物和召喚物可以。</p>'
-      + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵，只有你自己上場。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
+      + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵。要帶 2 名傭兵才能出發。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
       + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')
       + (s.last ? '<p style="font-size:13px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計 ' + s.last.pct + '%' + (s.last.reward ? '　獲得：' + esc(s.last.reward) : '') + '</p>' : '');
     Object.keys(RAIDS).forEach(function (id) {

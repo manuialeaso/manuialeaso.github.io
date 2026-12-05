@@ -128,13 +128,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wbraid.js?v=fcf246624941",
-      "sha256": "fcf246624941f381d8aba0b2abacedb2fd04def58ad3e4ad3b6c1ec6dbd60d40",
+      "url": "afk-wbraid.js?v=301667d50ec8",
+      "sha256": "301667d50ec8d67a415aef9c63d548b61c099b934c9504a0ac18d27fb604ca6f",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-wiki.js?v=70a1f45efeea",
-      "sha256": "70a1f45efeea09364324fb138ef01a1ea77da961a9dc2a29a3f8fdb1959af7c3",
+      "url": "afk-wiki.js?v=c3d9e41fbe99",
+      "sha256": "c3d9e41fbe993b420344dc1494897dc4e0ad401e269c91e0b8275a7f2fe7f322",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "5cf8eeb97ebd27f154125676d27b0bbe4e533ac586fc2f5d25332a6a852c1732",
+      "sha256": "c8f3e4a3f7557a6bc184782650306f8366c9ac0ae130e92c983ea3573780810c",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "058d0f629e4a7072054c23baaf166757b1602ef43e28114bab29622d62278ca2",
+      "sha256": "97a88d2da969b41bca33c99cc5e1e000d2dcff7d5e6864c2ce19a0e1dfd591b7",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -328,8 +328,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/11-world-map.js?v=6a845f1de63b",
-      "sha256": "6a845f1de63b2e25c082e633a7b0f5b9d7ba5f139ad16edf531a31065132ec2d",
+      "url": "js/11-world-map.js?v=d3b0081d1e47",
+      "sha256": "d3b0081d1e47b9179fe42da622568a975e6071b4390c6c592889293e59e6ac03",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -658,13 +658,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-18e72e5b76fd.js?v=18e72e5b76fd",
-      "sha256": "18e72e5b76fdd2e2851f7ee0e46f662591af9d28e8a5c861c0193d52468c4d05",
+      "url": "packs/p-166c5ffe0f53.js?v=166c5ffe0f53",
+      "sha256": "166c5ffe0f5321af1313315562f380f9c65b09e71ee4c91c94a8356c779cf654",
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-1a368c80decc.js?v=1a368c80decc",
-      "sha256": "1a368c80decc035ce1fb71ecf4ce3498a73aef80b31b2013a38e34f820ef4c5c",
+      "url": "packs/p-18e72e5b76fd.js?v=18e72e5b76fd",
+      "sha256": "18e72e5b76fdd2e2851f7ee0e46f662591af9d28e8a5c861c0193d52468c4d05",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -688,13 +688,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-28ec9f231116.js?v=28ec9f231116",
-      "sha256": "28ec9f231116ba7f5a3fe1148991b675627a00b0e343b8847b9be986db3f51fc",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "packs/p-325d3587d69b.js?v=325d3587d69b",
-      "sha256": "325d3587d69b021e1ac38f16723434b3a46874715d9bc8ca41847936fcee8cc4",
+      "url": "packs/p-2b8640292f36.js?v=2b8640292f36",
+      "sha256": "2b8640292f36c72239646692dd8c6843994e49d5cae0b6f8e6738027e2dd9f45",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -758,6 +753,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "packs/p-8dfd2c5367a4.js?v=8dfd2c5367a4",
+      "sha256": "8dfd2c5367a4909ff9db9aaca62bdaa9e1e7c0eb1e0e4383dbf8802d7416380f",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "packs/p-92eb2711792a.js?v=92eb2711792a",
       "sha256": "92eb2711792a38952a7a8b90b31a1a6ff04018e795a87624bf274796ca890fb4",
       "type": "text/javascript; charset=utf-8"
@@ -785,11 +785,6 @@
     {
       "url": "packs/p-a466d10d6f4d.js?v=a466d10d6f4d",
       "sha256": "a466d10d6f4dd52a236f065f1fa0490c1208ccbf92c2b0518f27329e12dcc8ba",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "packs/p-a901cfda133c.js?v=a901cfda133c",
-      "sha256": "a901cfda133cde2ed1b740e7710c0f38941ea7ceb319f0f6f30f75868c1d789c",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -823,16 +818,6 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "packs/p-b881a8143333.js?v=b881a8143333",
-      "sha256": "b881a81433334190f51bd0c91f452ffb985c945ceb1b15433546f1538eb98ac8",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "packs/p-b9cb63e02b03.js?v=b9cb63e02b03",
-      "sha256": "b9cb63e02b0383dd40145d012617c6684ca16bf26e918101c4d5effacc6ab514",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
       "url": "packs/p-bb0310dbff7b.js?v=bb0310dbff7b",
       "sha256": "bb0310dbff7b92876314b8f1325b6f9726cffdb549506c5ec13308e11e03031a",
       "type": "text/javascript; charset=utf-8"
@@ -845,6 +830,11 @@
     {
       "url": "packs/p-be334681df12.js?v=be334681df12",
       "sha256": "be334681df12033eba76c784d86f08a46c8042bf17e694c4da2a16c46c0cb1ce",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-c5c698d854ee.js?v=c5c698d854ee",
+      "sha256": "c5c698d854ee52aa1c74fb77b16232d5e3695b0fbd0a9daa052e5d16b8f8722f",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -903,6 +893,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "packs/p-ec731ed5d8a5.js?v=ec731ed5d8a5",
+      "sha256": "ec731ed5d8a5eebc8e86845b989bf3f3737511ed641fd205dbcd6ebb460cd709",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "packs/p-eda934054234.js?v=eda934054234",
       "sha256": "eda934054234251a0195d11c61498e5d25614b0f263c7c39f6ad92ac5c80129f",
       "type": "text/javascript; charset=utf-8"
@@ -920,6 +915,11 @@
     {
       "url": "packs/p-f6cf5b759414.js?v=f6cf5b759414",
       "sha256": "f6cf5b7594140277446dbf8fa5c73b1ef0c395eb4634e99ed05497d52b9614bd",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "packs/p-fcf435495468.js?v=fcf435495468",
+      "sha256": "fcf43549546881b38cfefc1cfa9c228cf7089d2b43f2edab1edf4c4215cbabac",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1218,8 +1218,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "world/twisted-space.js?v=dbd2cd0a1a0a",
-      "sha256": "dbd2cd0a1a0a233a184f8804a177905e9bda1c9038cf0c8e8de5fba78977edaa",
+      "url": "world/twisted-space.js?v=d562e32bc44c",
+      "sha256": "d562e32bc44c0cd69a0427add4a6fb96d40ae1a0c3e06f66549190861884e010",
       "type": "text/javascript; charset=utf-8"
     },
     {

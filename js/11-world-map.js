@@ -826,7 +826,7 @@ function obelMapList() {
         let _pv = 'pride_' + N + '_' + (N + 9);
         if(DB.maps[_pv] && typeof prideHasTalisman === 'function' && prideHasTalisman(N, ['dom'])) out.push({ v: _pv, t: '傲慢之塔' + N + '~' + (N + 9) + '樓' });
     });
-    return out;
+    return out.filter(e => e.v !== 'twisted_spacetime');   // 12-05 Ping：扭亂時空不能追蹤，選單不列
 }
 function renderObelNPC(div) {
     _activePanel = 'obel'; startPanelRefresh();

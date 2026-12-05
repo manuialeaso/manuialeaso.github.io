@@ -249,7 +249,7 @@ window.TwistedSpace = (() => {
     blockItem(id) {
       if (!killDepth) return false;
       const d = DB.items[id];
-      return !(d?.cardMob || d?.eff === 'afk_pcard' || d?.bossCard || id.startsWith('bcard_') || (awarding && (id===ESS || d?.relic)));
+      return !(d?.cardMob || d?.eff === 'afk_pcard' || d?.bossCard || id.startsWith('bcard_') || (awarding && (id===ESS || d?.relic)) || id === 'afk_egg_time');   // 12-05：時空寵物蛋（寵物系統）在扭亂時空照掉
     },
     blockingSideRewards:() => killDepth>0,
   };

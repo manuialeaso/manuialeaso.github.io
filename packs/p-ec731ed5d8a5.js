@@ -1238,7 +1238,14 @@ window.__afkRelic126SpecFn = function (K) {
     if (rare.length) sys('<span class="text-cyan-300">🌀 裂縫掉落：' + rare.map(esc).join('、') + '</span>');
   }
   // 裂縫地圖保留怪物專屬遺物與次元材料。卡片由卡冊掉落流程處理。
-  var DIM_KEEP = function (id) { try { var L = W.__afkCraftLock; return !!(L && L.IDS && L.IDS.indexOf(id) >= 0); } catch (e) { return false; } };
+  // 12-05 Ping：殷海薩耳環只有歐瑞的地圖王「獨眼巨人之王 波利」會掉，裂縫裡被擋、機率又只剩 0.045%，收藏裝備收不齊
+  //   → 波利掉殷海薩耳環改 1%，次元裂縫裡也照掉
+  var EIN_EAR = 'ttmi_9304', EIN_BOSS = '獨眼巨人之王 波利', EIN_PCT = 1;
+  var einFix = function () { try { var t = typeof MOB_DROPS !== 'undefined' && MOB_DROPS[EIN_BOSS]; if (!t || !DB.items[EIN_EAR]) return; var r = t.find(function (e) { return e && e[0] === EIN_EAR; }); if (r) r[1] = EIN_PCT; else t.push([EIN_EAR, EIN_PCT]);
+    var rn = EIN_BOSS + '（裂縫）', t2 = MOB_DROPS[rn] || (MOB_DROPS[rn] = []);   // 裂縫裡的地圖王名字多了「（裂縫）」，掉落表另外放一份
+    if (!t2.some(function (e) { return e && e[0] === EIN_EAR; })) t2.push([EIN_EAR, EIN_PCT]); } catch (e) {} };
+  einFix(); W.addEventListener('load', function () { setTimeout(einFix, 0); });
+  var DIM_KEEP = function (id) { if (id === EIN_EAR) return true; try { var L = W.__afkCraftLock; return !!(L && L.IDS && L.IDS.indexOf(id) >= 0); } catch (e) { return false; } };
   var dimOnlyWrap = function () {   // 包在最外層（之後載入的外掛也會往掉落表加東西）→ 載入時先包一次，load 後再包到最外面
     var prevDF = W.__afkDropListFilter; if (prevDF && prevDF.__afkDimOnly) return;
     var f = function (mob, list) {

@@ -1862,6 +1862,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
     if (!mob || mob._train || mob.afkWorldBoss || mob.afkWbRaid) return null;
     var cur = (typeof mapState !== 'undefined' && mapState.current) || '';
     if (/^town_/.test(cur) || cur === 'training' || cur === 'afk_dummy') return null;
+    if (cur === 'twisted_spacetime') return 'time';   // 12-05：扭亂時空的王也算時空寵物蛋（扭亂時空不掉頭目寵物蛋）
     if (mob.boss) return 'boss';
     if (/^giran_floor_/.test(cur)) return 'under';
     if (/twisted|spacetime|timehouse|time_house|time_room/.test(cur)) return 'time';
@@ -1917,7 +1918,7 @@ window.__afkPetStageArt = {"伊弗利特": 1, "冥府貓": 1, "劇毒蛛后": 1,
       try {
         if (on2() && !catching()) {
           var k = eggKindFor(mob);
-          if (k && Math.random() < RATE[k]) { var eid = k === 'wild' ? wildEggId() : EGG[k][0]; gainItem(eid, 1, true, true); say('<span class="text-amber-200 font-bold">' + (mob.n || '怪物') + ' 掉了一顆' + DB.items[eid].n + '！</span>'); }
+          if (k && Math.random() < RATE[k]) { var eid = k === 'wild' ? wildEggId() : EGG[k][0]; if (gainItem(eid, 1, true, true) !== null) say('<span class="text-amber-200 font-bold">' + (mob.n || '怪物') + ' 掉了一顆' + DB.items[eid].n + '！</span>'); }
         }
       } catch (e) {}
       return oCap.apply(this, arguments);

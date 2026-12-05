@@ -101,7 +101,7 @@
     }
     return true;
   };
-  var give = function (id, n) { try { gainItem(id, n || 1, true, true); } catch (e) {} };
+  var give = function (id, n) { try { return gainItem(id, n || 1, true, true) !== null; } catch (e) { return false; } };   // 12-05 Ping：扭亂時空擋掉的掉落不要再寫日誌
   var stoneLine = function (id, how) { var d = DB.items[id]; return '<span class="font-bold" style="color:#e879f9">' + esc(d ? d.n : id) + '</span>' + (how ? '（' + how + '）' : ''); };
 
   // ── 二、訓練所 ──
@@ -310,11 +310,11 @@
       if (BAD_CAT[cat] || m.siegeEnemy || m.noAttack || m.race === '建築') return;   // 2026-11-03：傲慢之塔的「往上層的樓梯」、遺忘之島傳送門算頭目，每層 5% 送靈魂石
       currentPool();
       var mbId = m._afkMb ? 'afk_mb_' + m._afkMb : m.mobId, own = mbId && MB.test(mbId) && DB.items[PREFIX + mbId] ? PREFIX + mbId : null;   // 王者系列：掉牠自己的靈魂石
-      if (Math.random() < RATE.boss) { var sid = own || randomStone(); give(sid, 1); sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid) + '！'); }
+      if (Math.random() < RATE.boss) { var sid = own || randomStone(); if (give(sid, 1)) sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid) + '！'); }
       return;
     }
     if ((m.lv || 0) < RATE.minLv || BAD_CAT[cat] || m.race === '血盟' || m.trollPlayer) return;
-    if (Math.random() < RATE.stone) { var sid2 = randomStone(); give(sid2, 1); sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid2) + '！'); }
+    if (Math.random() < RATE.stone) { var sid2 = randomStone(); if (give(sid2, 1)) sys(esc(m.n) + ' 的身上掉出了 ' + stoneLine(sid2) + '！'); }
     if (Math.random() < RATE.shard) give(SHARD, 1);
   };
   // 失去光芒的傳說裝備：每件傳說裝備（遺物除外）各有一個「失去光芒的」版本，只能拿去給扎爾做靈魂石。
@@ -349,7 +349,7 @@
     m._afkDullRolled = true;
     var list = dullSrc && dullSrc[m.n]; if (!list) return;
     list.forEach(function (x) {
-      if (Math.random() * 100 < x[1]) { give(x[0], 1); sys(esc(m.n) + ' 的身上掉出了 <span class="text-slate-300 font-bold">' + esc(DB.items[x[0]].n) + '</span>。'); }
+      if (Math.random() * 100 < x[1] && give(x[0], 1)) { sys(esc(m.n) + ' 的身上掉出了 <span class="text-slate-300 font-bold">' + esc(DB.items[x[0]].n) + '</span>。'); }
     });
   };
   if (typeof W.killMob === 'function') {
