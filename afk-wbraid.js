@@ -185,7 +185,8 @@
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     var tm = teams();
     s.runs[id] = (Number(s.runs[id]) || 0) + 1; s.dayRun = dayKey();
-    s.run = { id: id, start: Date.now(), until: Date.now() + cfg.ms, team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
+    var wst = W.__afkWbStage ? W.__afkWbStage.get('raid') : 1;   // 12-05：動態階段
+    s.run = { stage: wst, hpm: W.__afkWbStage ? W.__afkWbStage.hp('raid', wst) : 1, sup: W.__afkWbStage ? W.__afkWbStage.sup('raid', wst) : 1, id: id, start: Date.now(), until: Date.now() + cfg.ms, team: 0, teamAt: Date.now(), teamKeys: tm.map(function (t) { return t.map(keyOf); }), teamNames: tm.map(function (t) { return t.map(function (a) { return String(a.name || a._allyName || '夥伴'); }); }), score: 0, raw: 0, part: [0, 0], last: [0, 0], weak: 0, weakAt: Date.now(), done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBosses();
     try { raidStow(); } catch (eS) {}
@@ -227,19 +228,38 @@
     asking = true;
     fetch(API + '/raid/result?uid=' + uidOf() + '&day=' + e.day).then(function (r) { return r.json(); }).then(function (j) {
       asking = false;
-      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX, Number(t.d) || 0)) }; }); e.ready = 1; }
+      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX * hpmOf(e), Number(t.d) || 0)), me: !!t.me, npc: !!t.npc }; }); e.ready = 1; }
       else if (j && j.none) e.ready = 1;
     }).catch(function () { asking = false; });
   };
   var dayKey = function (t) { return new Date((t || Date.now()) + 8 * 3600000).toISOString().slice(0, 10); };
+  var hpmOf = function (e) { var S = W.__afkWbStage; return S ? S.hp('raid', (e && e.stage) || 1) : 1; };
+  // 12-05 Ping：個人材料（不給點數）——個人分＝級距分（自己這隊的傷害）＋組內比例分（自己 ÷ 同組最強的真人隊），照階段放大
+  var MY_MAT = {
+    giant: [[['afk_guard_dimcrystal', 5]], [['afk_guard_dimcrystal', 10]], [['afk_void_stone', 1], ['afk_guard_dimcrystal', 10]], [['afk_void_stone', 1], ['afk_guard_dimcrystal', 15]], [['afk_void_stone', 1], ['afk_guard_dimcrystal', 20]]],
+    twin: [[[SHARD, 1]], [[SHARD, 2]], [[SHARD, 3]], [[SHARD, 4]], [[SHARD, 5]]],
+    sky: [[['afk_rd_thread', 1]], [['afk_rd_thread', 1]], [['afk_rd_thread', 2]], [['afk_rd_thread', 2]], [['afk_rd_thread', 2], ['afk_dim_xcrystal', 1]]]
+  };
+  var myScore = function (mine, teams) {
+    var a = 0, lv = [[1e14, 15], [1e13, 13], [1e12, 11], [1e11, 9], [1e10, 7], [1e9, 5], [1e8, 3]];
+    for (var i = 0; i < lv.length; i++) if (mine >= lv[i][0]) { a = lv[i][1]; break; }
+    var top = mine; (teams || []).forEach(function (t) { if (t && !t.npc && !t.me && Number(t.d) > top) top = Number(t.d); });
+    var q = top > 0 ? mine / top : 0, b = !(mine > 0) ? 0 : q >= 0.9 ? 10 : q >= 0.6 ? 7 : q >= 0.3 ? 4 : q >= 0.1 ? 2 : 0;
+    return a + b;
+  };
+  var myMats = function (id, sc, stage) {
+    var row = MY_MAT[id], k = sc >= 25 ? 4 : sc >= 20 ? 3 : sc >= 15 ? 2 : sc >= 10 ? 1 : sc >= 5 ? 0 : -1; if (!row || k < 0) return [];
+    var m = W.__afkWbStage ? W.__afkWbStage.matMul(stage || 1) : 1;
+    return row[k].map(function (x) { return [x[0], Math.max(1, Math.round(x[1] * m))]; });
+  };
   var finish = function (reason) {
     var r = run(); if (!r) return;
     r.done = true; r.why = reason;
     try { raidBack(); } catch (eB) {}   // 結束當下就把沒上場的傭兵放回來
-    var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX, Math.floor(r.score)));
+    var p = P(), s = store(), cfg = RAIDS[r.id], dmg = Math.max(0, Math.min(SUBMIT_MAX * (r.hpm || 1), Math.floor(r.score)));
     r.pct = 0; r.reward = '';
     s.pend = Array.isArray(s.pend) ? s.pend : [];
-    var ent = { id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now() };
+    var ent = { id: r.id, day: FREE ? '測試' : dayKey(), dmg: dmg, at: Date.now(), stage: r.stage || 1 };
     s.pend.push(ent); submit(ent);
     try { if (W.__afkSunExp) W.__afkSunExp('raid'); } catch (e) {}   // 太陽神：每天第一場給這一級經驗的 5%
     sys('<span class="font-bold" style="color:#93c5fd">⚔️ 遠征結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：' + esc(cfg.n) + '，你的隊伍打出 ' + big(dmg) + '，已送出。' + (FREE ? '（測試版：馬上結算）' : '0:00 截止後到多人會所看結果、領獎勵。') + '</span>');
@@ -255,13 +275,17 @@
     s.pend.forEach(function (e) {
       if (e.day !== '測試' && (e.day >= today || !e.ready)) { keep.push(e); return; }
       var cfg = RAIDS[e.id]; if (!cfg) return;
-      var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K) }];
-      var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pct = total / TOTAL_CAP * 100, out = [];
+      var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg, me: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }];
+      var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pct = total / (TOTAL_CAP * hpmOf(e)) * 100, out = [];
       var pts = pct >= 200 ? 50 : pct >= 150 ? 38 : pct >= 100 ? 25 : pct >= 60 ? 15 : pct >= 30 ? 8 : 0, got = Math.min(pts, Math.max(0, WK_POINT - s.wkPoint));
       s.wkPoint += got;
       if (give(POINT, got)) out.push('討伐點數 ' + got);
       if (pts > got) out.push('這週的討伐點數已達上限 ' + WK_POINT);
       if (pct >= 100) cfg.loot.forEach(function (l) { var n = Math.round(l[1] * (pct >= 200 ? 2 : pct >= 150 ? 1.5 : 1)); if (give(l[0], n)) out.push(DB.items[l[0]].n + ' ×' + n); });
+      try { if (W.__afkWbStage) out = out.concat(W.__afkWbStage.stageRewards(e.stage || 1, pct)); } catch (eS) {}   // 12-05：第 2 階起的材料箱、第 5 階的世界王遺物
+      var sc = myScore(Number(e.dmg) || 0, teamsDmg), mm = myMats(e.id, sc, e.stage);
+      mm.forEach(function (x) { if (give(x[0], x[1])) out.push('個人 ' + DB.items[x[0]].n + ' ×' + x[1]); });
+      if (e.day !== '測試') try { if (W.__afkWbStage && pct > 0) W.__afkWbStage.report('raid', pct, e.stage || 1); } catch (eR) {}
       s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('；') };
       sys('<span class="font-bold" style="color:#93c5fd">⚔️ 多人討伐結算：' + esc(cfg.n) + '　' + teamsDmg.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計達成 ' + s.last.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '沒有達到 30%，這次沒有獎勵。') + '</span>');
       done++;
@@ -320,16 +344,16 @@
           if (!r.nukeSaid) { r.nukeSaid = 1; sys('<span style="color:#93c5fd">照血量比例扣血的效果，一場遠征只生效一次。</span>'); }
         }
       }
-      add[i] += Math.min(d, cfg.cap * 0.05);
+      add[i] += Math.min(d, cfg.cap * (r.hpm || 1) * 0.05);
     });
     var mult = 1;
     if (r.id === 'giant') {
       if (now - r.weakAt >= 120000) { r.weakAt = now; r.weak = r.weak ? 0 : 1; castAnim(); sys('<span style="color:#93c5fd">' + (r.weak ? '巨人把弱點藏起來了（傷害 ×0.5）。' : '巨人的弱點露出來了（傷害 ×2）。') + '</span>'); }
       mult = r.weak ? 0.5 : 2;
     }
-    r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult;
+    r.part[0] += add[0]; r.part[1] += add[1]; r.raw += add[0] + add[1]; r.score += (add[0] + add[1]) * mult * (r.sup || 1);
     if (r.id === 'twin') {
-      var gap = Math.abs(r.part[0] - r.part[1]) > cfg.cap * 0.10;
+      var gap = Math.abs(r.part[0] - r.part[1]) > cfg.cap * (r.hpm || 1) * 0.10;
       if (gap && !r.rage) { r.rage = 1; castAnim(); bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], m.dmg[1] * 2]; }); sys('<span class="text-rose-300 font-bold">兩隻王的差距太大，牠們狂暴了！把落後的那一隻追上來。</span>'); }
       else if (!gap && r.rage) { r.rage = 0; bs.forEach(function (m) { if (Array.isArray(m.dmg)) m.dmg = [m.dmg[0], Math.max(2, Math.round(m.dmg[1] / 2))]; }); sys('<span style="color:#93c5fd">兩隻王的差距拉平了，狂暴平息。</span>'); }
     }
@@ -451,13 +475,14 @@
     var tm = teams();
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
-      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣。守衛不能上場，寵物和召喚物可以。</p>'
+      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣；另外照自己這隊的表現給個人材料。守衛不能上場，寵物和召喚物可以。</p>'
+      + (W.__afkWbStage ? '<p style="color:#f0abfc;font-size:12.5px">多人討伐' + esc(W.__afkWbStage.stageLine('raid')) + '。</p>' : '')
       + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵。要帶 2 名傭兵才能出發。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
       + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')
       + (s.last ? '<p style="font-size:13px">上次結果：' + esc((RAIDS[s.last.id] || {}).n || '') + '　' + s.last.teams.map(function (t) { return esc(t.n) + ' ' + big(t.d); }).join('、') + '　合計 ' + s.last.pct + '%' + (s.last.reward ? '　獲得：' + esc(s.last.reward) : '') + '</p>' : '');
     Object.keys(RAIDS).forEach(function (id) {
       var c = RAIDS[id], w = why(id), tip = id === 'giant' ? '弱點每 2 分鐘露出、藏起一次：露出時傷害 ×2，藏起時 ×0.5。' : id === 'twin' ? '兩隻王被削下的量相差太多會狂暴，要平均地打。' : '';
-      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '三隊合計 30% 給 8 點、60% 給 15 點、100% 給 25 點、150% 給 38 點、200% 給 50 點；100% 以上另外給' + c.lootN + '。</span>'
+      html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">' + esc(c.n) + '</b>　' + c.need + '、' + Math.round(c.ms / 60000) + ' 分鐘<br><span style="color:#94a3b8;font-size:12.5px">' + tip + '三隊合計 30% 給 8 點、60% 給 15 點、100% 給 25 點、150% 給 38 點、200% 給 50 點；100% 以上另外給' + c.lootN + '。個人材料：自己這隊的傷害分（1 億 3 分～100 兆 15 分）＋同組比例分（最多 10 分），5／10／15／20／25 分各一級，照階段放大。</span>'
         + '<div style="margin-top:6px"><button type="button" class="btn" data-wr="' + id + '"' + (w ? ' disabled style="opacity:.5"' : '') + '>出發</button>' + (w ? '<span style="color:#fca5a5;font-size:12.5px;margin-left:8px">' + esc(w) + '</span>' : '') + '</div></div>';
     });
     html += '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">討伐點數兌換</b>'

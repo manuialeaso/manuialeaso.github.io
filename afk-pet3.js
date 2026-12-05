@@ -373,7 +373,7 @@
     W.useItem = function (uid, _a, batch) {
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
       if (d && d.eff === 'afk_pet_pack') {
-        if (!take(ITEM.pack, 1)) return;
+        if (!take(it.id, 1)) return;   // 12-05：綁定版（afk_pet_pack_b）也走這裡
         var g = rollPack(); try { gainItem(ITEM.soul, g, true, true); } catch (e) {}
         if (batch) { packSum += g; return; }
         say('<span class="text-emerald-300">打開寵物材料包：寵物魂晶 ×' + g + '。</span>');
