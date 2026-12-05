@@ -643,7 +643,9 @@
   setInterval(function () { try { var p = P(), s = p && p.afkWb; if (s && s.run && s.run.done && !s.run.reported && s.run.mode === 'normal' && Date.now() - s.run.start < 6 * 3600000) report(s.run); } catch (e) {} }, 120000);
   var rank = { tier: '', rows: null, mine: null, claim: null, err: '', busy: false };
   var loadRank = function (div) {
-    var p = P(), tier = tierOf(p); if (!tier || rank.busy) return; rank.busy = true; rank.tier = tier;
+    var p = P(), tier = tierOf(p);
+    if (!tier) { rank.rows = null; rank.tier = ''; rank.err = '瘋狂席琳、夢域鏡、次元裂縫的角色才有排行'; if (div && div.isConnected) paint(div, true); return; }   // 12-06：不符資格的角色原本一直顯示「讀取中」
+    if (rank.busy) return; rank.busy = true; rank.tier = tier;
     req('/wb/top', { day: dayKey(), tier: tier }).then(function (d) { rank.rows = d.top || []; rank.mine = d.mine || null; rank.claim = d.claim || null; rank.err = ''; }).catch(function (e) { rank.rows = null; rank.err = e.message; }).then(function () { rank.busy = false; if (div && div.isConnected) paint(div, true); });
   };
   var claimRank = function (div) {

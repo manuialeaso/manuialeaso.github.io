@@ -148,8 +148,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "afk-worldboss.js?v=12ac95442f2c",
-      "sha256": "12ac95442f2c80e97e0cd2d3f74a7545491fd74ba14ae620f287cda72bc148ab",
+      "url": "afk-worldboss.js?v=cec6c840533d",
+      "sha256": "cec6c840533dae1a36e2f4f090bfe9dcccb8130aafd972cec2ad518e14c9e3d7",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "6365a0f549298892bfbdab838b8fab8dcb09ebbc5d49fb0c34e88673e7e9bbf6",
+      "sha256": "e53a3b9b79d92bddd50a7ad44ce7deac96330364438a8775d084836bae832983",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -279,7 +279,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "48d46a07e6400a99eb2f6ea66c15bcf0d537067db1a811d7db9414bd11d86e29",
+      "sha256": "666b93605758bde12ca7daef834961614779cb82656989b982d4172808cfb480",
       "type": "text/html; charset=utf-8"
     },
     {
