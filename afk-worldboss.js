@@ -251,6 +251,12 @@
     try { mapState.targetIdx = slots[0]; } catch (e) {}
     try { if (!state.ff) renderMobs(); } catch (e) {}
   };
+  // 12-05：動態階段（afk-wbstage）——進場時記下這一場的階段、目標倍數與輸出壓制
+  var WBS = function () { return W.__afkWbStage || null; };
+  var wbsMode = function (mode) { return mode === 'solo' ? 'solo' : 'team'; };
+  var wbsGet = function (mode) { var S = WBS(); return S ? S.get(wbsMode(mode)) : 1; };
+  var wbsHp = function (mode) { var S = WBS(); return S ? S.hp(wbsMode(mode), wbsGet(mode)) : 1; };
+  var wbsSup = function (mode) { var S = WBS(); return S ? S.sup(wbsMode(mode), wbsGet(mode)) : 1; };
   var why = function (mode) {
     var p = P(), s = store(); if (!p || !s) return '沒有角色';
     if (!on()) return '世界王目前關閉中';
@@ -270,7 +276,7 @@
     try { if (typeof closeNpcInteraction === 'function') closeNpcInteraction(); } catch (e) {}
     try { if (typeof closeTownFloatWindow === 'function') closeTownFloatWindow(); } catch (e) {}
     if (mode === 'solo') s.solo = 1; else s.normal = 1;   // 進場就算用掉今天這一次
-    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: capOf(wdNow(), mode, tier), start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
+    s.run = { mode: mode === 'solo' ? 'solo' : 'normal', tier: tier, wd: wdNow(), phase: 0, phaseBase: 0, boss: b.n, mult: b.mult || 1, cap: capOf(wdNow(), mode, tier) * wbsHp(mode), stage: wbsGet(mode), sup: wbsSup(mode), start: Date.now(), until: Date.now() + FIGHT_MS, dmg: 0, done: false };
     mapState.current = MAP; p.lastBattleMap = MAP; mapState.forceBoss = false;
     placeBoss();
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王「' + esc(b.n) + '」現身！' + (mode === 'solo' ? '單人挑戰：只有你自己上場，傭兵在場邊等候。' : TIER_N[tier] + '難度。') + '5 分鐘內盡量削下牠的力量。</span>');
@@ -288,14 +294,17 @@
       var base = pct >= 100 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0, got = Math.min(base, Math.max(0, WK_POTION - s.wkPotion));
       var extra = (pct >= 250 ? 1 : 0) + (pct >= 300 ? 1 : 0);
       s.wkPotion += got;
-      var n = give(POTION, got + extra);
-      if (n) out.push('巔峰點數藥水 ×' + n + (extra ? '（含挑戰獎勵 ' + extra + ' 瓶）' : ''));
+      var sm = (WBS() && r.stage) ? WBS().rewardMul(r.stage) : 1, potB = WBS() ? WBS().bound(POTION) : POTION;   // 12-05：單人每升一階獎勵 ×1.5，直接拿到的是綁定版
+      var n = give(potB, Math.round((got + extra) * sm));
+      if (n) out.push(DB.items[potB].n + ' ×' + n + (extra ? '（含挑戰獎勵）' : ''));
       if (base > got) out.push('這週的藥水已達上限 ' + WK_POTION + ' 瓶');
       // 寵物材料包（寵物第三版；升星材料只從這裡來）：30% 1 包、60% 2 包、100% 3 包、250% 4 包、300% 5 包
       try {
         if (W.__afkPet3 && W.__afkPet3.on2 && W.__afkPet3.on2() && DB.items.afk_pet_pack) {
           var pk = pct >= 300 ? 5 : pct >= 250 ? 4 : pct >= 100 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0;
-          if (give('afk_pet_pack', pk)) out.push('寵物材料包 ×' + pk);
+          pk = Math.round(pk * sm);
+          var pkB = WBS() ? WBS().bound('afk_pet_pack') : 'afk_pet_pack';
+          if (give(pkB, pk)) out.push(DB.items[pkB].n + ' ×' + pk);
         }
       } catch (e) {}
     } else {
@@ -305,13 +314,14 @@
       s.wkBadge += g;
       if (give(id, g)) out.push(DB.items[id].n + ' ×' + g);
       if (want > g) out.push(s.wkBadge >= WK_BADGE ? '這週的徽章已達上限 ' + WK_BADGE + ' 個' : '身上的徽章已達上限 ' + HOLD_BADGE + ' 個');
+      try { if (WBS() && r.stage) out = out.concat(WBS().stageRewards(r.stage, pct)); } catch (e) {}   // 12-05：第 2 階起的材料箱、第 5 階的世界王遺物
     }
     r.pct = Math.floor(pct * 10) / 10; r.reward = out.join('；');
     return out;
   };
   var finish = function (reason) {
     var r = run(); if (!r) return;
-    if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P()))); }
+    if (here() && reason !== 'ff' && !ffBusy()) { r.raw = (r.raw || 0) + gained(r, P()); r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(P())) * (r.sup || 1)); }
     r.done = true; r.why = reason;
     try { if (soloBench) soloBack(); } catch (eB) {}   // 12-04：結束當下就把傭兵放回來（原本等 0.3 秒的定時檢查；分頁在背景時定時器會被瀏覽器拖慢）
     try { if (W.__giranTester && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) { var secT = Math.max(1, Math.round((r.ticks || 0) / 10)); sys('<span style="color:#94a3b8">（測試用）' + esc(r.boss) + '・' + (r.mode === 'solo' ? '單人' : '一般') + '：打了 ' + secT + ' 秒，王實際掉血 ' + big(r.hpAll || 0) + '，計分 ' + big(r.dmg || 0) + '，目前目標 ' + big(r.cap) + '。照這一場的輸出打滿 5 分鐘、要剛好 80%，目標約 ' + big((r.hpAll || 0) * 300 / secT / 0.8) + '。</span>'); } } catch (eT) {}
@@ -319,6 +329,7 @@
     try { out = settle(r); } catch (e) { console.warn('[AFK-worldboss] 結算', e); }
     try { if (W.__afkSunExp) W.__afkSunExp('wb'); } catch (e) {}   // 太陽神：每天第一場給這一級經驗的 5%
     try { report(r); } catch (e) {}
+    try { if (WBS() && r.pct > 0) WBS().report(wbsMode(r.mode), r.pct, r.stage || 1); } catch (e) {}
     sys('<span class="font-bold" style="color:#fcd34d">⚔️ 世界王挑戰結束（' + (reason === 'time' ? '時間到' : reason === 'dead' ? '你倒下了' : reason === 'ff' ? '離線結算中斷了這一場' : '離開戰場') + '）：削下 ' + big(r.dmg) + '，達成 ' + r.pct + '%。' + (out.length ? '獲得：' + esc(out.join('；')) + '。' : '這次沒有拿到獎勵。') + '</span>');
     if (here()) { try { if (p && !p.dead) { setMapSelectors(TOWN); changeMap(true); } } catch (e) {} }
     try { calcStats(); } catch (e) {}
@@ -376,7 +387,7 @@
             if (!(r.reviveAt > TN()) && !bosses().some(function (m) { return !m._dead && m.curHp > 0; })) { r.banked = r.raw || 0; placeBoss(); }   // 王被即死之類的效果直接打倒時，不把整條血算進去
             r.raw = (r.raw || 0) + gained(r, p);   // raw＝實際算進去的量（含屬性規則）；dmg＝加上「對世界王傷害」加成後的計分
             if (!r.scaled && r.mode === 'normal' && r.tier !== 'rift' && !(BOSSES[r.wd] || {}).gauntlet && TN() - r.start >= 10000) { r.scaled = 1; var est = r.raw / ((TN() - r.start) / 1000) * 300; if (est > r.cap) { r.cap = est; sys('<span style="color:#fcd34d">世界王感應到你的力量，變得更難對付了。</span>'); } }
-            r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)));
+            r.dmg = Math.max(r.dmg || 0, r.raw * (1 + wbBonus(p)) * (r.sup || 1));   // 12-05：第 3 階起輸出壓制
             try { mech(r, p); } catch (e2) { console.warn('[AFK-worldboss] 機制', e2); }
             if (p.dead) finish('dead');
             else if (TN() >= r.until || Date.now() >= r.until + FIGHT_MS) finish('time');
@@ -610,19 +621,19 @@
   }
 
   // ── 全服排行（一個難度一個榜，每天結算，前 3 名給世界王遺物袋子）──
-  //   伺服器：旅人那一台（lineage-heartbeat）的 /wb/report、/wb/top、/wb/claim；伺服器還沒更新時這一區只顯示「尚未開通」，不影響挑戰。
-  var HB = function () { return W.AFK_HEARTBEAT && W.AFK_HEARTBEAT.api && W.AFK_HEARTBEAT.api() ? W.AFK_HEARTBEAT : null; };
+  //   伺服器：12-05 改放在多人討伐那一台（lineage-wbraid）的 /wb/report、/wb/top、/wb/claim（跟動態階段同一台）。
+  //   身分：這個瀏覽器的討伐 uid（afk_wbr_uid）；一個瀏覽器一個難度一天一筆（留最高）。連不上時這一區只顯示錯誤，不影響挑戰。
+  var RANK_API = 'https://lineage-wbraid.manuialeaso.workers.dev';
+  var rankUid = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
   var req = function (path, extra) {
-    var H = HB(); if (!H) return Promise.reject(new Error('排行尚未開通'));
-    return H.ensureId().then(function (id) {
-      return fetch(H.api() + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: id.uid, token: id.token }, extra || {})) });
-    }).then(function (r) {
+    var uid0 = rankUid(); if (!uid0) return Promise.reject(new Error('排行暫時無法使用'));
+    return fetch(RANK_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: uid0 }, extra || {})) }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.status === 404) throw new Error('排行尚未開通');
         if (!r.ok) { var e = new Error(String(d.error || '').replace(/。+$/, '') || ('連線失敗（' + r.status + '）')); e.status = r.status; throw e; }
         return d;
       });
-    });
+    }, function () { throw new Error('排行暫時連不上'); });
   };
   var report = function (r) {
     if (!r || r.reported || r.mode !== 'normal' || !(r.dmg > 0)) return;
@@ -650,13 +661,13 @@
   };
 
   // ── 巔峰點數藥水：喝了巔峰等級 +1（一轉 Lv100 開放巔峰之後才能喝；滿級不能喝）──
-  var drink = function (silent) {
+  var drink = function (silent, pid) {
     var p = P(), G = W.LineageGrowth, C = W.LineageGrowthCore; if (!p || !G || !C) return '現在不能使用';
     if (p.classicMode) return '經典模式不能使用';
     var g = null; try { g = G.read(p); } catch (e) {}
     if (!g || !g.paragon || !(Number(p.rebirth) >= 1) || !(Number(p.lv) >= 100)) return '一轉 Lv100 開放巔峰之後才能使用';
     if (g.paragon.level >= C.PMAX) return '巔峰等級已經到頂了';
-    if (!K.take(POTION, 1)) return '身上沒有巔峰點數藥水';
+    if (!K.take(pid || POTION, 1)) return '身上沒有巔峰點數藥水';
     g.paragon.level += 1;
     try { G.sync(); } catch (e) {}
     if (silent) return '';   // 一次喝多瓶：畫面、存檔、訊息等全部喝完再做一次
@@ -674,11 +685,11 @@
       var p = P(), it = p && (p.inv || []).find(function (x) { return x && x.uid === uid; }), d = it && DB.items[it.id];
       if (d && d.eff === 'afk_wb_box') { var wbx = openBox(it.id); if (wbx) sys('<span class="text-rose-300">' + esc(wbx) + '。</span>'); try { if (typeof closeModal === 'function') closeModal(); } catch (e) {} return; }
       if (d && d.eff === 'afk_paragon_potion') {
-        var w = drink(!!batch);
+        var w = drink(!!batch, it.id);
         if (batch) { if (w) { try { logSys(esc(w)); } catch (e) {} } return; }   // 一次喝多瓶（afk-batchopen）：視窗由它處理
         if (w) sys('<span class="text-rose-300">' + esc(w) + '。</span>');
         // 12-04 Ping：喝一瓶之後視窗不要關，還有就留在同一疊上繼續喝
-        try { var left = (p.inv || []).find(function (x) { return x && x.uid === uid; }) || (p.inv || []).find(function (x) { return x && x.id === POTION && !x.lock; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {}
+        try { var left = (p.inv || []).find(function (x) { return x && x.uid === uid; }) || (p.inv || []).find(function (x) { return x && x.id === it.id && !x.lock; }); if (left && typeof openModal === 'function') openModal(left, false); else if (typeof closeModal === 'function') closeModal(); } catch (e) {}
         return;
       }
       return oUse.apply(this, arguments);
@@ -753,10 +764,11 @@
       + '<p class="ax-lore">「今天從裂口探出身的是' + esc(b.n) + '。牠打不倒，但削下多少力量，我都看在眼裡。」</p>'
       + '<p style="margin-top:8px">今天的世界王：<b style="color:#fcd34d">' + esc(b.n) + '</b>' + (b.mult > 1 ? '（獎勵 ×' + b.mult + '）' : '') + '　你的難度：<b>' + (tier ? TIER_N[tier] : '不符資格') + '</b></p>'
       + (counterText(b) ? '<p style="color:#fcd34d;font-size:12.5px">相剋（每個人照自己手上的武器算）：' + esc(counterText(b)) + '。你現在拿的是' + (wpnKind(p) || '其他武器') + '、' + ELE_N[wpnEle(p)] + '屬性。</p>' : '')
+      + (WBS() ? '<p style="color:#f0abfc;font-size:12.5px">一般挑戰' + esc(WBS().stageLine('team')) + '；單人挑戰' + esc(WBS().stageLine('solo')) + '。</p>' : '')
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">一般挑戰</b>　每天一次、5 分鐘<br>'
       + '<span style="color:#94a3b8;font-size:12.5px">進場給徽章 1、30% 給 2、60% 給 3、100% 給 5、150% 給 8、200% 給 10。這週已拿 ' + s.wkBadge + '／' + WK_BADGE + '，身上最多 ' + HOLD_BADGE + ' 個。</span><div style="margin-top:6px">' + btn('normal', '進場', wn) + '</div></div>'
       + '<div style="border:1px solid #334155;border-radius:8px;padding:8px 10px;margin-top:8px"><b style="color:#fde68a">單人挑戰</b>　每天另外一次、5 分鐘<br>'
-      + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
+      + '<span style="color:#94a3b8;font-size:12.5px">只有你自己上場，寵物和召喚物可以帶。單人拿到的藥水、寵物材料包是綁定版（不能存倉庫、不能交易）。獎勵是巔峰點數藥水：30% 給 1 瓶、60% 給 2 瓶、100% 給 3 瓶（這週已拿 ' + s.wkPotion + '／' + WK_POTION + '）。打滿 100% 後開啟挑戰：累計 250% 再 1 瓶、300% 再 1 瓶，不算在每週上限內。</span><div style="margin-top:6px">' + btn('solo', '單人進場', ws) + '</div></div>'
       + rankHtml()
       + shopHtml(s)
       + relicHtml()

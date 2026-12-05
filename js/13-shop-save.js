@@ -434,6 +434,29 @@ function _roleSaveAllowed(){
     if(guards[fp] && !(stored && _roleFingerprint(stored) === fp)) return false; /* 🔌 加掛版補丁:已刪除名單只擋不在這格的角色 */
     return !stored || _roleFingerprint(stored) === fp;
 }
+// 12-05 Ping：「二轉一直跳回去」——同一個角色開在兩個地方（另一個分頁、睡著很久才醒的分頁、另一個視窗），
+//   舊的那邊醒來繼續存檔，就把比較新的進度（二轉、決戰勝利）蓋回舊的。
+//   存檔前比對磁碟上的存檔序號：磁碟比記憶體新＝別的地方已經存過更新的進度 → 這邊停止存檔並提示。
+let _roleSeqCache = null, _roleStaleNotified = false;
+function _roleDiskSeq(slot){
+    try {
+        let k = 'lineage_idle_save_' + slot, raw = (typeof _lsGet === 'function') ? _lsGet(k) : localStorage.getItem(k);
+        if(_roleSeqCache && _roleSeqCache.k === k && _roleSeqCache.raw === raw) return _roleSeqCache;
+        let st = _roleReadSavePlayer(slot);
+        _roleSeqCache = { k:k, raw:raw, seq: st ? (Number(st._saveSeq) || 0) : 0, fp: st ? _roleFingerprint(st) : '' };
+        return _roleSeqCache;
+    } catch(e) { return null; }
+}
+function _roleSaveStale(){
+    try {
+        let c = _roleDiskSeq(currentSlot); if(!c || !c.fp) return false;
+        if(c.fp !== _roleFingerprint(player)) return false;
+        return c.seq > (Number(player._saveSeq) || 0);
+    } catch(e) { return false; }
+}
+function _roleSeqMark(){   // 自己剛存完：記下磁碟內容＝自己的序號，下次比對不用再解壓
+    try { let k = 'lineage_idle_save_' + currentSlot; _roleSeqCache = { k:k, raw: (typeof _lsGet === 'function') ? _lsGet(k) : localStorage.getItem(k), seq: Number(player._saveSeq) || 0, fp: _roleFingerprint(player) }; } catch(e) {}
+}
 setInterval(_roleSessionHeartbeat, 2000);
 // 🔄 登入畫面徽章活刷：只重算徽章、原地增刪 span——不整頁重繪（不打斷選取與立繪動畫），存檔面資料用 _loadSlotMeta 快取。
 //    🗑️ v3.7.94 移除離線掛機後這裡只剩「擔任傭兵」：僱主在別的分頁解散傭兵→這裡 2 秒內消失。
@@ -1555,6 +1578,14 @@ function saveGame() {
         }
         return false;
     }
+    if (_roleSaveStale()) {
+        if(!_roleStaleNotified && typeof logSys === 'function') {
+            _roleStaleNotified = true;
+            logSys('<span class="text-red-400 font-bold">⚠ 這個角色在另一個分頁或視窗已經存了比較新的進度，本分頁停止存檔，避免把舊進度蓋回去。請關閉此分頁，到最新的那邊繼續玩。</span>');
+            try { state.running = false; } catch(eS) {}
+        }
+        return false;
+    }
     try {
     player._saveSeq = (Number(player._saveSeq) || 0) + 1;   /* 🔌 加掛版補丁（11-12）：存檔序號，匯入時判斷「比較新的進度」（merged/integrity-core） */
     if (typeof sanitizeState === 'function') sanitizeState();   // 🛡️ 寫檔前合理性夾擠：把 runtime(Console)改出的不可能數值夾回合法範圍，連同簽章一起固化、不讓作弊值被存檔/匯出
@@ -1591,7 +1622,8 @@ function saveGame() {
     }   // ← _uiConfigReady 閘（審計#1）
 
     _mercMonotonicExpGuard();   // 🤝 v3.8.2 受僱中經驗只增不減：序列化前吸收磁碟較高的等級/經驗，防舊快照覆蓋待領帳本領取的經驗
-    if(!_lzSet('lineage_idle_save_' + currentSlot, _saveWrap(saveStateJson()))) throw new Error('persistent storage write failed');   // 🔧 寫入成功才回報；並由 saveStateJson 排除戰鬥面向暫存參照
+    if(!_lzSet('lineage_idle_save_' + currentSlot, _saveWrap(saveStateJson()))) throw new Error('persistent storage write failed');
+    _roleSeqMark();   // 🔧 寫入成功才回報；並由 saveStateJson 排除戰鬥面向暫存參照
     if(typeof petRosterSave === 'function' && !petRosterSave()) throw new Error('pet roster write failed');
     logSys(`遊戲進度已儲存。`);
     _saveFailureNotified = false;

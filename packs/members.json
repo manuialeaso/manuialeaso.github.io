@@ -470,7 +470,7 @@
    "afk-ui.js",
    "afk-extradata.js"
   ],
-  "packs/p-c5c698d854ee.js": [
+  "packs/p-237bc54fd410.js": [
    "afk-mobile.js",
    "afk-uiscale.js",
    "afk-backnav.js",
@@ -753,7 +753,7 @@
    "afk-carve.js",
    "afk-guardring.js"
   ],
-  "packs/p-2b8640292f36.js": [
+  "packs/p-a7e8e888a3e5.js": [
    "afk-guardmats.js",
    "afk-pettank.js",
    "afk-pet3.js",
@@ -905,7 +905,7 @@
    "afk-allygear.js",
    "afk-raid.js"
   ],
-  "packs/p-388e86eee5fb.js": [
+  "packs/p-f5e5df101fe6.js": [
    "afk-bracedim.js",
    "afk-soulstage.js",
    "afk-wbwiki.js",

@@ -36,7 +36,7 @@
 </head>
 <body class="h-screen w-screen overflow-hidden">
     <div id="afk-boot" aria-live="polite"><img src="pwa-icon-192.png" alt=""><div id="afk-boot-t">載入中…</div><div class="bar"><i id="afk-boot-bar"></i></div></div>
-    <script>(function(){var N=163,t=document.getElementById("afk-boot-t"),b=document.getElementById("afk-boot-bar"),iv=setInterval(function(){var n=document.scripts.length,p=Math.min(100,Math.round(n/N*100));b.style.width=p+"%";t.textContent="載入中… "+p+"%";},150);document.addEventListener("DOMContentLoaded",function(){clearInterval(iv);var e=document.getElementById("afk-boot");if(!e)return;e.style.opacity="0";setTimeout(function(){e.remove();},320);});})();</script>
+    <script>(function(){var N=165,t=document.getElementById("afk-boot-t"),b=document.getElementById("afk-boot-bar"),iv=setInterval(function(){var n=document.scripts.length,p=Math.min(100,Math.round(n/N*100));b.style.width=p+"%";t.textContent="載入中… "+p+"%";},150);document.addEventListener("DOMContentLoaded",function(){clearInterval(iv);var e=document.getElementById("afk-boot");if(!e)return;e.style.opacity="0";setTimeout(function(){e.remove();},320);});})();</script>
     <a href="recovery.html" data-merge-recovery id="merge-recovery-entry" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;background:#20384a;color:#fff;border:1px solid #b88a49;border-radius:8px;padding:9px 14px;font:600 15px/1.5 system-ui;text-decoration:none;box-shadow:0 3px 12px #0007">存檔與修復</a>
 
     <!-- 🖥️ v2.5.8 流動式版面：#app-stage 由 CSS position:fixed;inset:0 填滿整個視窗，內層三欄 flex 隨視窗大小自然撐開（無固定 1920×1080、無 transform 縮放、無 letterbox）。VFX/提示/游標光點掛在 body（舞台外）→ getBoundingClientRect 取真實視窗座標、天生相容。 -->
@@ -597,7 +597,7 @@
     <script src="js/03-combat-core.js?v=82bca0935908"></script>
     <script src="js/04-combat-attack.js?v=70d9391dfa0c"></script>
 <script src="js/05-kill-progression.js?v=4086044072f3"></script>
-    <script src="js/06-status-allies.js?v=c4a585a9e54c"></script>
+    <script src="js/06-status-allies.js?v=93c877f952ab"></script>
     <script src="js/07-skills-cast.js?v=9fe9cce1602f"></script>
 <script src="js/08-items-equip.js?v=dd8c7879d71e"></script>
 <link rel="stylesheet" href="world/battle-vfx.css?v=5fa446cd703d">
@@ -605,9 +605,9 @@
 <script src="world/battle-vfx.js?v=347ca330de91"></script>
 <script src="js/09-vfx-render.js?v=c92993a33c52"></script>
     <script src="js/10-ui-tabs.js?v=b924559e701a"></script>
-<script src="js/11-world-map.js?v=d3b0081d1e47"></script>
+<script src="js/11-world-map.js?v=8efebed63abf"></script>
 <script src="js/12-npc-quests.js?v=f5d76213b0d0"></script>
-<script src="js/13-shop-save.js?v=3f4b5f27bf6f"></script>
+<script src="js/13-shop-save.js?v=c3c246afb57b"></script>
 <script src="js/14-craft-pandora.js?v=fe359e292d77"></script>
 <script src="js/15-cards.js?v=371cffb95dc8"></script>
 <script src="js/16-equip-book.js?v=dc36fce0c460"></script>
@@ -642,9 +642,9 @@
     <!-- afk-dreamhell：瘋狂席琳席琳夢域鏡模式（需核心補丁 18）；排在 afk-droplog／afk-dropcount 之前，讓它們看得到新掉落 -->
     <script src="packs/p-fdb6940f8255.js?v=fdb6940f8255"></script>
     <!-- 離線快速結算（自己 monkey-patch 包核心 saveGame/loadGame/changeMap/killMob/gainItem；搭配 maybeSpawnMobs 補丁） -->
-    <script src="afk-offline.js?v=b51f2b3e1d31"></script>
+    <script src="afk-offline.js?v=0e19769c903e"></script>
     <!-- 手機版面 / 返回鍵 -->
-    <script src="packs/p-c5c698d854ee.js?v=c5c698d854ee"></script>
+    <script src="packs/p-237bc54fd410.js?v=237bc54fd410"></script>
     <!-- 小百科：用到才載入（afk-lazy.js，Ping 11-13） -->
     <script>window.__AFK_LAZY_SRC={bosslines:["afk-bosslines-data.js?v=c9359c48f4b3"],wiki:["afk-game-guide.js?v=d35894af0dce","afk-wiki.js?v=c3d9e41fbe99"]};</script>
     <script src="afk-lazy.js?v=f24c307989d7"></script>
@@ -707,7 +707,7 @@
     <!-- afk-siege2：每週守城戰（每週五 20:00 集結、血盟頁可關、攻城頁放棄城堡、回防副本 25 波（倒下轉攻城）、失城 7 天鎖與城陷之恥、奪回戰鏡像敵人）；預設開；要在 afk-castlewar、afk-castle-guards、afk-guardup、afk-soulstone 之後 -->
     <script src="afk-siege2.js?v=eeb224f3a45c"></script>
     <!-- afk-guardmats：守護者之戒的材料先開始掉（四龍眼淚改在夢域鏡四龍副本的小怪掉、原本的掉落拿掉、古物學者常駐委託不抽）；包 killMob，要在各副本外掛之後 -->
-    <script src="packs/p-2b8640292f36.js?v=2b8640292f36"></script>
+    <script src="packs/p-a7e8e888a3e5.js?v=a7e8e888a3e5"></script>
     <!-- afk-bosslines：頭目台詞（登場、半血、四分之一、倒下各一句；資料在 afk-bosslines-data.js）；包 tick、killMob，要在各副本外掛之後 -->
     <script src="packs/p-b393f7373da5.js?v=b393f7373da5"></script>
     <!-- afk-bosswatch：頭目卡住保險（HP 0 卻沒倒下 3 秒→走正常 killMob；鎖定的頭目 60 秒 HP 沒變→清掉過期的免疫屏障）；要在所有包 tick、killMob 的外掛之後，afk-intdmg 之前 -->
@@ -776,9 +776,11 @@
     <!-- afk-limitbreak：限界解放（二轉後八職業各一個被動；Ping 11-13）；要在 afk-hidden、afk-arts、afk-affix-plus、afk-card-combat 之後 -->
     <!-- afk-paragon2：巔峰 1000／2000 等的新能力（Ping 11-13）；要在 afk-limitbreak 之前（提供 __afkLimitBreakBoost）也可以，之後也可以 -->
     <script src="packs/p-f04ddca86f9b.js?v=f04ddca86f9b"></script>
-    <script src="afk-worldboss.js?v=ad0f5167782a"></script>
-    <script src="afk-wbraid.js?v=301667d50ec8"></script>
-    <script src="packs/p-388e86eee5fb.js?v=388e86eee5fb"></script>
+    <script src="afk-worldboss.js?v=12ac95442f2c"></script>
+    <script src="afk-wbraid.js?v=5e1d0b536393"></script>
+    <!-- afk-wbstage：世界王、多人討伐動態階段（全服共用、伺服器 lineage-wbraid 記錄）；要在 afk-worldboss、afk-wbraid、afk-wbrelic 之後 -->
+    <script src="afk-wbstage.js?v=97d68737b26d"></script>
+    <script src="packs/p-f5e5df101fe6.js?v=f5e5df101fe6"></script>
     <!-- afk-cardregions：怪物卡冊補上新地圖、新地區、新副本（Ping 11-17）；要在 afk-newzones、afk-timeroom 等副本之後 -->
     <script src="packs/p-f6cf5b759414.js?v=f6cf5b759414"></script>
     <script src="packs/p-18e72e5b76fd.js?v=18e72e5b76fd"></script>
@@ -823,6 +825,8 @@
     <script src="world/journal.js?v=ab4b98bb1025"></script>
     <script src="world/journal-view.js?v=48c10aeb74a1"></script>
     <script src="world/sync.js?v=68f8df110592"></script>
+    <!-- afk-droplog-guard：被擋下的掉落不寫進系統日誌（打倒怪物那一下的訊息先暫存，沒進背包的道具不印）；放最後 -->
+    <script src="afk-droplog-guard.js?v=46f07e206857"></script>
     
     
     

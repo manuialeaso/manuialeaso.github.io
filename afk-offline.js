@@ -726,6 +726,9 @@
   //   其餘時間用上次量到的每拍收益推算。手機每次回到畫面不用再滿載跑完整 10 分鐘。
   //   裝備、等級、地圖、世界模式、傭兵人數任何一項變了，或實打 1 分鐘的殺怪速度不到快取的一半，就不用快取（下次重量 10 分鐘）。
   var SCALE_QUICK_TICKS = Math.round(60 * 1000 / TICK_MS), SCALE_CACHE_MS = 12 * 3600 * 1000;
+  // 12-04 20:32 Ping 要量：取樣快取延長到 7 天、實打打滿 500 隻就停。先做成只在比對時打開的開關（預設照舊），量完再決定
+  var scaleCacheMs = function () { var d = Number(window.__afkScaleCacheDays); return d > 0 ? d * 86400000 : SCALE_CACHE_MS; };
+  var scaleKillStop = function () { var n = Number(window.__afkScaleKillStop); return n > 0 ? n : 0; };
   function scaleSig(map) {
     try {
       var eq = []; for (var k in player.eq) { var e = player.eq[k]; if (e && e.id) eq.push(k + ':' + e.id + ':' + (e.en || 0)); } eq.sort();
@@ -737,7 +740,7 @@
   function scaleCacheGet(map) {
     try {
       var c = player._scaleStats;
-      if (!c || c.v !== 1 || !c.rates || !(c.rates.K > 0) || c.sig !== scaleSig(map) || !(Date.now() - (c.at || 0) < SCALE_CACHE_MS) || Date.now() < (c.at || 0)) return null;
+      if (!c || c.v !== 1 || !c.rates || !(c.rates.K > 0) || c.sig !== scaleSig(map) || !(Date.now() - (c.at || 0) < scaleCacheMs()) || Date.now() < (c.at || 0)) return null;
       return c;
     } catch (e) { return null; }
   }
@@ -748,6 +751,7 @@
     if (killTally) for (var kk in killTally) K += killTally[kk] || 0;
     rt.K = K / done;
     rt.gold = Math.max(0, (now.gold || 0) - (before.gold || 0)) / done;
+    rt.goldNet = ((now.gold || 0) - (before.gold || 0)) / done;   // 12-05：含扭亂時空停留費的淨值（可能是負的）
     rt.exp = Math.max(0, scaleExpTot(now.lv, now.exp) - scaleExpTot(before.lv, before.exp)) / done;
     sc.allies.forEach(function (x) { var a2 = x.a; if (!a2 || a2._slot == null) return; var d = scaleExpTot(a2.lv, a2.exp) - x.t; if (d > 0) rt.al[String(a2._slot)] = d / done; });
     rt.pet = Math.max(0, sc.pet) / done; rt.growth = Math.max(0, sc.growth) / done;
@@ -756,10 +760,11 @@
     return rt;
   }
   // 每拍收益 × 剩下的拍數 → 入帳。doneNow＝這次實際跑了幾拍（擊殺紀錄用）
-  function scaleApplyRates(sc, rt, R, doneNow) {
+  function scaleApplyRates(sc, rt, R, doneNow, sampleTicks) {
     if (!(R > 0) || !rt) return;
     var hb = null; try { hb = drateLoad()[drateKey()] || null; } catch (e) {}
-    var Kest = rt.K * R, Ks = rt.K * SCALE_REAL_TICKS;   // 推算的殺怪數；10 分鐘樣本的殺怪數（判斷「樣本掉得少」用）
+    var ST = sampleTicks > 0 ? sampleTicks : SCALE_REAL_TICKS;   // 這份每拍收益是量了幾拍得來的（打滿隻數提早停時比 10 分鐘短）
+    var Kest = rt.K * R, Ks = rt.K * ST;   // 推算的殺怪數；10 分鐘樣本的殺怪數（判斷「樣本掉得少」用）
     sc.rare = {};
     if (rt.gold > 0) player.gold = (player.gold || 0) + Math.floor(rt.gold * R);
     if (rt.exp > 0) { player.exp = (player.exp || 0) + Math.floor(rt.exp * R); try { checkLvUp(); } catch (e) {} }
@@ -783,7 +788,7 @@
       if (id === 'afk_blood_dia') continue;   // 12-01：血龍鑽是帳號共用的鏡像，絕不照比例補（之前因此暴增）
       if (!DB.items[id]) continue;
       var per2 = rt.inv[id] || 0, n;
-      if (per2 * SCALE_REAL_TICKS < DRATE_SAMPLE_OK && useHb && hb.i[id] > 0) {
+      if (per2 * ST < DRATE_SAMPLE_OK && useHb && hb.i[id] > 0) {
         // 樣本掉得少：用長期紀錄的每殺掉落率 × 推算的殺怪數，照機率擲骰（紀錄只管掉落；同時有消耗的話，消耗不再另外扣）
         var _rf = (typeof isRelic === 'function' && isRelic(DB.items[id])) ? 1 : SCALE_RARE_MULT;
         n = poisson(hb.i[id] / hb.k * Kest * _rf); if (n > 0) { sc.rare[id] = n; try { gainItem(id, n, true); } catch (e) {} }
@@ -808,16 +813,25 @@
     return o;
   }
   // 結算收尾：sample＝這次實打的樣本；cache＝有的話用快取的每拍收益（實打只跑了 1 分鐘）
-  function scaleFinish(sc, before, done, full, cache, map) {
-    var mine = scaleRates(sc, before, done), use = mine, how = 'scaled';
+  function scaleFinish(sc, before, done, full, cache, map, killStopped) {
+    var mine = scaleRates(sc, before, done), use = mine, how = 'scaled', st = done;
     if (cache) {
       // 用「殺怪速度」比：金幣在 1 分鐘內很不平均（靠賣裝備賺錢的角色，這 1 分鐘可能剛好沒賣到），殺怪數穩定得多
       var ratio = mine.K / cache.rates.K;
-      if (ratio >= 0.5) { use = cache.rates; how = 'scaled-cache'; }
+      if (ratio >= 0.5) { use = cache.rates; how = 'scaled-cache'; st = cache.n || SCALE_REAL_TICKS; }
       else { use = scaleRatesMul(cache.rates, Math.max(0, ratio)); try { delete player._scaleStats; } catch (e) {} }   // 這一分鐘打得比上次差很多（少了藥水、傭兵倒了…）→ 上次的收益照殺怪速度打折，快取作廢（下次重量 10 分鐘）
     }
-    scaleApplyRates(sc, use, full - done, done);
-    if (!cache && done >= SCALE_REAL_TICKS) { try { player._scaleStats = { v: 1, sig: scaleSig(map), at: Date.now(), rates: mine }; } catch (e) {} }
+    // 12-05 Ping：扭亂時空也照比例結算（原本整段逐拍模擬，離線一天要跑將近一小時）。
+    //   停留費（每分鐘 50 萬金幣）照樣本的金幣淨值扣；金幣撐不到整段，就只算撐得到的那段，然後照規則送回席琳神殿。
+    var R = full - done, tw = !!(window.TwistedSpace && map && map === TwistedSpace.map && typeof mapState !== 'undefined' && mapState.current === map), net = 0;
+    if (tw) {
+      net = (use.goldNet != null && isFinite(use.goldNet)) ? use.goldNet : (mine.goldNet || 0);
+      if (net < 0) { var Rmax = Math.floor(Math.max(0, Number(player.gold) || 0) / -net); if (Rmax < R) { R = Math.max(0, Rmax); how = 'twisted-fee'; } }
+    }
+    scaleApplyRates(sc, use, R, done, st);
+    if (tw && net < 0) player.gold = Math.max(0, (Number(player.gold) || 0) + Math.floor(net * R));
+    if (how === 'twisted-fee') { try { mapState.twistedFeeDue = state.ticks; TwistedSpace.feeSecond(); } catch (eT) {} }
+    if (!cache && (done >= SCALE_REAL_TICKS || killStopped)) { try { player._scaleStats = { v: 1, sig: scaleSig(map), at: Date.now(), rates: mine, n: done }; } catch (e) {} }
     return how;
   }
 
@@ -945,11 +959,11 @@
     }
 
     var before = snapshot();
-    var _scaleFull = totalTicks, _scale = null, _scaleCache = null, _scaleReal = SCALE_REAL_TICKS;
+    var _scaleFull = totalTicks, _scale = null, _scaleCache = null, _scaleReal = SCALE_REAL_TICKS, _scaleKillStop = scaleKillStop(), _scaleKilled = false;
     // 12-02 重新開啟比例結算（Ping）：遺物等稀有掉落改由掉落率紀錄推算（scaleApply）。
     // 12-01 20:42 玩家回報「之前掛 8 小時有 5～6 個遺物，今天掛 12 小時 1 個都沒有」：比例結算只真跑 10 分鐘，
     //   遺物這類稀有掉落 10 分鐘內幾乎掉不到，乘多少倍都是 0 → 先關掉比例結算，回到原本的整段快轉。
-    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && !(window.TwistedSpace && TwistedSpace.here && TwistedSpace.here()) && totalTicks > SCALE_REAL_TICKS) {
+    if (SCALE_ON && !window.__afkScaleOff && !isClimb && !isKing && !isObl && totalTicks > SCALE_REAL_TICKS) {   // 12-05：扭亂時空也照比例（停留費見 scaleFinish）
       _scaleCache = window.__afkScaleNoCache ? null : scaleCacheGet(huntMap); if (_scaleCache) _scaleReal = SCALE_QUICK_TICKS;
       _scale = scaleBegin(); totalTicks = _scaleReal;   // ⏩ 只真跑前 10 分鐘（有取樣快取時 1 分鐘），剩下照比例（見 scaleFinish）
     }
@@ -1556,6 +1570,7 @@
           tick();
           settleDeadMobs();
           done++; _realSimTicks++;
+          if (_scale && !_scaleCache && _scaleKillStop > 0 && done % 10 === 0) { var _kn = 0; for (var _kk in killTally) _kn += killTally[_kk] || 0; if (_kn >= _scaleKillStop) { _scaleKilled = true; _scaleReal = done; totalTicks = done; } }   // 比對用：打滿 N 隻就停止實打
           if (huntMap === window.TwistedSpace?.map && mapState.current === 'town_sherine' && TwistedSpace.hasFeeReturn()) {
             orderTown = mapState.current;
             fastWhy = 'twisted-fee';
@@ -1640,7 +1655,7 @@
 
     scaleStop(_scale);
     if (_scale && !died && !player.dead && !_runErr && !_abortCatchup && !orderTown && done >= _scaleReal && _scaleFull > done) {
-      try { var _how = 'scaled'; _scaling = true; try { _how = scaleFinish(_scale, before, done, _scaleFull, _scaleCache, huntMap); scaleSellReady(); } finally { _scaling = false; } done = _scaleFull; totalTicks = _scaleFull; fastWhy = _how; } catch (e) { console.warn('[AFK] scale', e); }
+      try { var _how = 'scaled'; _scaling = true; try { _how = scaleFinish(_scale, before, done, _scaleFull, _scaleCache, huntMap, _scaleKilled); scaleSellReady(); } finally { _scaling = false; } done = _scaleFull; totalTicks = _scaleFull; fastWhy = _how; } catch (e) { console.warn('[AFK] scale', e); }
     }
     var after = snapshot();
     var oblEndMap = isObl ? (mapState && mapState.current) : null;   // 落點前先記下旅程實際結束地圖(死亡會被改成村莊,先存起來給摘要用)
