@@ -514,16 +514,25 @@ function petsOutList() {
     return out;
 }   /* 🔌 加掛版補丁:寵物光環快取 */
 function petChaUsed() { return petsOutList().reduce((s, p) => s + ((PET_BOOK[p.form] || {}).cha || 6), 0); }
+// 12-05：每隻寵物實際要的魅力（扣掉寵物第三版能力「魅力需求 −X」）。出戰把關與收回要用同一套算法，
+//   否則靠 −X 才帶得下的寵物會在讀檔、別分頁同步時被當成魅力不足收回保管（玩家回報「不定時被叫回去」）。
+function petChaNeed(p) {
+    let need = (PET_BOOK[p.form] || {}).cha || 6;
+    try { if (typeof window.__afkPetChaCut === 'function') need -= Math.min(Number(window.__afkPetChaCut(p)) || 0, Math.max(0, need - 1)); } catch (e) {}
+    return need;
+}
 function _petEnforceCarry() {   // 換角色載入：魅力不足/超過4隻→自動收回超出的
     let out = petsOutList();
     if (!player || !player.cls || !player.d || !Number.isFinite(Number(player.d.cha))) return;   // 載入/重算未完成時不可誤用魅力0收回寵物
     let cha = Number(player.d.cha), used = 0, n = 0;
+    // 上限在開始時算一次：收回一隻之後「−X 合計 60 多帶一隻」可能跟著消失，逐隻重算會連鎖收回
+    const cap = (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX);
     out.forEach(p => {
-        let need = (PET_BOOK[p.form] || {}).cha || 6;
-        if (n >= (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX) /* relic-companion:slots-_petEnforceCarry */ || used + need > cha) {
+        let need = petChaNeed(p);
+        if (n >= cap /* relic-companion:slots-_petEnforceCarry */ || used + need > cha) {
             p.outOwner = null; p.outSlot = null; p.outV = _petNowStamp(); _petRosterDirty = true;
             // 🐾 v3.3.30 補訊息（用戶回報黃金龍「莫名自己收回」＝原本靜默）：說明原因（魅力不足/超過上限）·同一寵收回後不再入 petsOutList→不會重複洗版
-            try { logSys(`<span class="text-amber-300">⚠ ${n >= (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX) /* relic-companion:slots-_petEnforceCarry */ ? `超過攜帶上限 ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX) /* relic-companion:slots-_petEnforceCarry */} 隻` : `魅力不足（${petDisplayName(p)} 需 ${need}·已用 ${used}／目前魅力 ${cha}）`}，${petDisplayName(p)} 已自動返回寵物保管。</span>`); } catch (e) {}
+            try { logSys(`<span class="text-amber-300">⚠ ${n >= cap ? `超過攜帶上限 ${cap} 隻` : `魅力不足（${petDisplayName(p)} 需 ${need}·已用 ${used}／目前魅力 ${cha}）`}，${petDisplayName(p)} 已自動返回寵物保管。</span>`); } catch (e) {}
         }
         else { used += need; n++; }
     });
@@ -672,7 +681,7 @@ function petDeployToggle(uidv) {
     else {
         let outs = petsOutList();
         if (outs.length >= (window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX) /* relic-companion:slots-petDeployToggle */) { logSys(`<span class="text-red-400">最多同時攜帶 ${(window.AFK_RELIC_COMPANIONS?window.AFK_RELIC_COMPANIONS.petSlots(PET_CARRY_MAX):PET_CARRY_MAX) /* relic-companion:slots-petDeployToggle */} 隻寵物。</span>`); return; }
-        let need = (PET_BOOK[p.form] || {}).cha || 6;
+        let need = petChaNeed(p);
         if (petChaUsed() + need > (player.d.cha || 0)) { logSys(`<span class="text-red-400">魅力不足：攜帶 ${p.form} 需要魅力 ${need}（目前已用 ${petChaUsed()}/${player.d.cha || 0}）。</span>`); return; }
         p.outOwner = owner; p.outSlot = slot; p.outV = _petNowStamp(); p.hp = Math.max(1, p.hp);
         logSys(`<span class="text-green-300 font-bold">${petDisplayName(p)} 加入了隊伍！</span>`);
