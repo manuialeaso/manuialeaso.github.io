@@ -228,7 +228,7 @@
     asking = true;
     fetch(API + '/raid/result?uid=' + uidOf() + '&day=' + e.day).then(function (r) { return r.json(); }).then(function (j) {
       asking = false;
-      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX * hpmOf(e), Number(t.d) || 0)), me: !!t.me, npc: !!t.npc }; }); e.ready = 1; }
+      if (j && j.ok && Array.isArray(j.teams) && j.teams.length === 3) { e.top = j.top || null; e.teams = j.teams.map(function (t) { return { n: String(t.n || '隊伍').slice(0, 24), d: Math.max(0, Math.min(SUBMIT_MAX * hpmOf(e), Number(t.d) || 0)), me: !!t.me, npc: !!t.npc }; }); e.ready = 1; }
       else if (j && j.none) e.ready = 1;
     }).catch(function () { asking = false; });
   };
@@ -277,6 +277,15 @@
       var cfg = RAIDS[e.id]; if (!cfg) return;
       var teamsDmg = Array.isArray(e.teams) && e.teams.length === 3 ? e.teams : [{ n: '你的隊伍', d: e.dmg, me: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }, { n: '傭兵團（補位）', d: Math.floor(e.dmg * NPC_K), npc: true }];
       var total = teamsDmg.reduce(function (a, t) { return a + (Number(t.d) || 0); }, 0), pct = total / (TOTAL_CAP * hpmOf(e)) * 100, out = [];
+      // 12-06 Ping：同一個帳號派好幾隊時，只有傷害最高的那一隊（伺服器記下的那隊）拿獎勵，其他角色不發
+      var cleanN = function (x) { return String(x || '').replace(/[<>&"'\u0000-\u001f]/g, '').trim().slice(0, 16) || '旅人'; };
+      var notTop = !!(e.top && !(cleanN(e.top.name) === cleanN((P() || {}).name) && (Number(e.dmg) || 0) >= (Number(e.top.dmg) || 0)));
+      if (notTop) {
+        out.push('這個帳號今天由「' + cleanN(e.top.name) + '」的隊伍代表（傷害最高），這隻角色不發獎勵');
+        s.last = { id: e.id, day: e.day, pct: Math.floor(pct * 10) / 10, teams: teamsDmg, reward: out.join('；') };
+        sys('<span class="font-bold" style="color:#93c5fd">⚔️ 多人討伐結算：' + esc(cfg.n) + '　' + esc(out[0]) + '。</span>');
+        done++; return;
+      }
       var pts = pct >= 200 ? 50 : pct >= 150 ? 38 : pct >= 100 ? 25 : pct >= 60 ? 15 : pct >= 30 ? 8 : 0, got = Math.min(pts, Math.max(0, WK_POINT - s.wkPoint));
       s.wkPoint += got;
       if (give(POINT, got)) out.push('討伐點數 ' + got);
@@ -475,7 +484,7 @@
     var tm = teams();
     var html = '<div class="afk-ax"><p class="ax-lore">「一隊打不倒牠，三隊加起來就行。你出一隊，另外兩隊我來找人。」</p>'
       + '<p style="margin-top:8px">巨人的遺跡：週三、週六；雙王之間：週一、週四；天空的裂口：週二、週五。這週的討伐點數 ' + s.wkPoint + '／' + WK_POINT + '　身上 ' + K.have(POINT) + ' 點</p>'
-      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘，傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣；另外照自己這隊的表現給個人材料。守衛不能上場，寵物和召喚物可以。</p>'
+      + '<p style="color:#94a3b8;font-size:12.5px">每天 1 次：你帶 2 名傭兵打 5 分鐘（同一個瀏覽器派好幾隻角色時，只有傷害最高的那一隊進入配對、拿獎勵），傷害送出後跟另外兩位玩家的隊伍合計；0:00 截止時不滿三隊，空位由傭兵團補上。三隊合計越高獎勵越好，三個人拿的一樣；另外照自己這隊的表現給個人材料。守衛不能上場，寵物和召喚物可以。</p>'
       + (W.__afkWbStage ? '<p style="color:#f0abfc;font-size:12.5px">多人討伐' + esc(W.__afkWbStage.stageLine('raid')) + '。</p>' : '')
       + (function () { var ms = mates(), keys = pickKeys(); if (!ms.length) return '<p style="font-size:13px;color:#94a3b8">出戰傭兵：隊伍裡沒有傭兵。要帶 2 名傭兵才能出發。</p>'; return '<div style="margin-top:6px;font-size:13px">出戰傭兵（選 2 名，其餘留在場邊）：<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">' + ms.map(function (a) { var k = keyOf(a), on2 = keys.indexOf(k) >= 0; return '<button type="button" class="btn" data-wrmate="' + esc(k) + '" style="padding:3px 10px;' + (on2 ? 'background:#92400e;border-color:#f59e0b;color:#fff' : 'opacity:.75') + '">' + (on2 ? '✔ ' : '') + esc(String(a.name || a._allyName || '夥伴')) + '</button>'; }).join('') + '</div></div>'; })()
       + (s.pend && s.pend.length ? '<p style="color:#fde68a;font-size:13px">已送出 ' + s.pend.length + ' 筆，等 0:00 截止後結算。</p>' : '')

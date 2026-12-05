@@ -636,6 +636,16 @@
     if (out.length) { sys('<span class="text-amber-300">🃏 上次離開牌桌時沒有離座，這手算棄牌；桌上剩下的籌碼已換回：' + out.join('、') + '。</span>'); try { if (typeof updateUI === 'function') updateUI(); } catch (e) {} }
     return out;
   }
+  // 12-06 Ping：「上一桌的籌碼還在結算」看不出要怎麼辦 → 說清楚原因與剩幾秒，倒數到了自動退回
+  function pendMsg() {
+    var d = readDia();
+    if (d && !(tb && tb.def.cur === 'dia')) {
+      var left = Math.ceil((STALE_MS - (Date.now() - (Number(d.hb) || 0))) / 1000);
+      if (d.tab !== TAB_ID && left > 0) return '龍之鑽石牌桌還開在另一個分頁或視窗：到那邊按「離座」；或把那邊關掉，約 ' + left + ' 秒後會自動退回';
+      return '龍之鑽石帳戶暫時忙碌，籌碼會自動退回，請稍候';
+    }
+    return '上一桌的籌碼還在換回，請稍候';
+  }
   function hasPending() { var p = P(); var d = readDia(); return !!((p && p.afkPoker && !(tb && tb.owner === p)) || (d && !(tb && tb.def.cur === 'dia'))); }
 
   var cfg = { delay: 750, next: 3500, nNpc: null };   // 測試可改
@@ -646,7 +656,7 @@
     if (!on()) return '牌桌今天不開';
     if (tb) return '你已經坐在' + tb.def.n;
     if (!curReady(def.cur)) return CURS[def.cur] + '暫時不能用';
-    if (hasPending()) { refundStale(); if (hasPending()) return '上一桌的籌碼還在結算，請稍後再試'; }
+    if (hasPending()) { refundStale(); if (hasPending()) return pendMsg(); }
     amt = Math.floor(Number(amt));
     if (def.nomax) { if (!(amt >= def.min)) return '買入至少 ' + fmt(def.min); if (amt > def.max) return '買入最多 ' + fmt(def.max); }
     else if (!(amt >= def.min && amt <= def.max)) return '買入要在 ' + fmt(def.min) + '～' + fmt(def.max) + ' 之間';
@@ -1047,8 +1057,10 @@
   // ════════════════ 荷官 NPC（歐瑞村莊） ════════════════
   var NPC_ID = 'npc_afk_poker', NPC_N = '洛蒂', NPC_T = '德州撲克';
   var sel = {}, selHard = {};   // 各桌輸入的買入金額、對手難度
+  var lastPanel = null;
   function panel(div) {
     if (!div) return;
+    lastPanel = div;
     var K = W.__afkNpcKit; if (K && K.css) K.css();
     css();
     var p = P();
@@ -1108,6 +1120,14 @@
     table: function () { return tb; }, openWin: openWin, toBall: toBall, panel: panel, render: render, on: on, openLobby: openLobby, closeLobby: closeLobby
   };
   setTimeout(function () { try { if (P()) refundStale(); } catch (e) {} }, 3000);
+  // 12-06：有卡住的籌碼就每 5 秒試著退回，並更新面板上的倒數（不用再按一次入座）
+  setInterval(function () {
+    try {
+      if (tb || !P() || !hasPending()) return;
+      refundStale();
+      if (lastPanel && lastPanel.isConnected && !(lastPanel.contains && lastPanel.contains(document.activeElement) && document.activeElement && document.activeElement.tagName === 'INPUT')) panel(lastPanel);
+    } catch (e) {}
+  }, 5000);
   if (!on()) return;   // 關掉時只留「把沒離座的籌碼換回去」
 
   // 2026-11-05 23:53（玩家）：歐瑞村莊的洛蒂不再開牌桌，改當密奧之卡的 NPC（afk-mio）；德州撲克只從遊戲廳進
