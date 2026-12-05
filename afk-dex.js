@@ -227,6 +227,7 @@
     DROPPED_SET = {};
     var mobToMaps = {};
     for (var mid in DB.maps) (DB.maps[mid] || []).forEach(function (mob) { (mobToMaps[mob] = mobToMaps[mob] || []).push(mid); });
+    try { (window.__afkMapBoss && window.__afkMapBoss.LIST || []).forEach(function (b) { if (!b.mobId) return; var l = mobToMaps[b.mobId] = mobToMaps[b.mobId] || []; (b.maps || []).forEach(function (mid) { if (l.indexOf(mid) < 0) l.unshift(mid); }); }); } catch (e) {}   // 12-05：地圖王、副本王不在出怪池，補上牠們的地圖
     // 🦊 變身鏈頭目(玉藻→九尾→殺生石):後續階不在任何出怪池,直接查會變成「沒有出沒地圖」;
     //    掉落實際上要打倒最終階才拿得到 → 出沒地圖沿用鏈根(玩家去那張圖就會遇到),掉落則整條鏈併進鏈根。
     var chainDropsOf = {};   // 鏈根 id → 後續各階 id[]
