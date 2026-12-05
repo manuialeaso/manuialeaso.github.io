@@ -621,19 +621,19 @@
   }
 
   // ── 全服排行（一個難度一個榜，每天結算，前 3 名給世界王遺物袋子）──
-  //   伺服器：旅人那一台（lineage-heartbeat）的 /wb/report、/wb/top、/wb/claim；伺服器還沒更新時這一區只顯示「尚未開通」，不影響挑戰。
-  var HB = function () { return W.AFK_HEARTBEAT && W.AFK_HEARTBEAT.api && W.AFK_HEARTBEAT.api() ? W.AFK_HEARTBEAT : null; };
+  //   伺服器：12-05 改放在多人討伐那一台（lineage-wbraid）的 /wb/report、/wb/top、/wb/claim（跟動態階段同一台）。
+  //   身分：這個瀏覽器的討伐 uid（afk_wbr_uid）；一個瀏覽器一個難度一天一筆（留最高）。連不上時這一區只顯示錯誤，不影響挑戰。
+  var RANK_API = 'https://lineage-wbraid.manuialeaso.workers.dev';
+  var rankUid = function () { try { var k = 'afk_wbr_uid', v = localStorage.getItem(k); if (!v || !/^[a-z0-9]{16,40}$/.test(v)) { v = ''; var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) v += ('0' + a[i].toString(16)).slice(-2); localStorage.setItem(k, v); } return v; } catch (e) { return ''; } };
   var req = function (path, extra) {
-    var H = HB(); if (!H) return Promise.reject(new Error('排行尚未開通'));
-    return H.ensureId().then(function (id) {
-      return fetch(H.api() + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: id.uid, token: id.token }, extra || {})) });
-    }).then(function (r) {
+    var uid0 = rankUid(); if (!uid0) return Promise.reject(new Error('排行暫時無法使用'));
+    return fetch(RANK_API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ uid: uid0 }, extra || {})) }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.status === 404) throw new Error('排行尚未開通');
         if (!r.ok) { var e = new Error(String(d.error || '').replace(/。+$/, '') || ('連線失敗（' + r.status + '）')); e.status = r.status; throw e; }
         return d;
       });
-    });
+    }, function () { throw new Error('排行暫時連不上'); });
   };
   var report = function (r) {
     if (!r || r.reported || r.mode !== 'normal' || !(r.dmg > 0)) return;
