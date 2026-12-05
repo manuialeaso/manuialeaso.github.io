@@ -3661,6 +3661,34 @@ function _settleAllyExpDirect(ally, reason) {
         return `<span class="text-emerald-300">${ally._allyName} 累積的 ${parts.join('、')}已直接結算至來源角色。</span>`;
     } catch (e) { return null; }
 }
+// 12-05 Ping：「傭兵沒有經驗？」——傭兵賺到的經驗原本只在隊長回村時才寫回那隻角色自己的存檔；
+//   一直掛在狩獵地圖（含離線結算後直接回到狩獵地圖）就一直不會寫回，切過去看那隻角色等級完全沒動。
+//   改成：離線結算一結束、以及在狩獵地圖每 10 分鐘，就把累積的經驗直接寫回來源角色（來源角色開在別的分頁時改記待領帳本）。
+function settleAllyExpNow(silent) {
+    try {
+        if (!player || !Array.isArray(player.allies)) return 0;
+        let n = 0;
+        player.allies.forEach(a => {
+            if (!a || a._slot == null || !((Number(a._expGained) || 0) > 0 || a._alignmentDelta)) return;
+            let m = _settleAllyExpDirect(a, '多人結算');
+            if (m === null) m = _settleAllyExp(a, 'town');
+            if (m) { n++; if (!silent) logSys(m); }
+        });
+        return n;
+    } catch (e) { return 0; }
+}
+window.settleAllyExpNow = settleAllyExpNow;
+(function () {
+    let wasBusy = false, last = Date.now();
+    setInterval(() => {
+        try {
+            let busy = !!(window.__afk && typeof window.__afk.busy === 'function' && window.__afk.busy()) || !!(typeof state !== 'undefined' && state && state.ff);
+            if (busy) { wasBusy = true; return; }
+            if (typeof player === 'undefined' || !player || !player.cls || !Array.isArray(player.allies) || !player.allies.length) { wasBusy = false; return; }
+            if (wasBusy || Date.now() - last >= 10 * 60000) { settleAllyExpNow(!wasBusy); wasBusy = false; last = Date.now(); }
+        } catch (e) {}
+    }, 5000);
+})();
 // 🗑️ v3.7.87 移除 mercBankAlliesAtTown（v2.6.68「隊長回村只結算不重建」）：唯一呼叫點 js/11 村莊分支已改呼叫
 //    refreshAllAllies()，而刷新本身就含 _settleAllyExp＋saveGame＝完全涵蓋原功能，留著只會變成第二條結算路徑。
 // 🤝 領取：本分頁目前角色（currentSlot＋同職業＋同名三重守衛）的所有未領紀錄→鎖內標記已結算→套用升級曲線→存檔。
