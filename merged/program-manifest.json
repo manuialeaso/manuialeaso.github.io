@@ -259,7 +259,7 @@
     },
     {
       "url": "dimension.html",
-      "sha256": "93d98d6bdd31ca3f6e6f82790ff60b53087e5102305594325539dfa570276c5e",
+      "sha256": "318078d253f19961f9d1f529b18f43cd778c81091a34b47485dba54d3ab08eb3",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
       "url": "index.html",
-      "sha256": "ceeb7a1513347333fbcef583725c96ca52e84a3b16c2f5b893cf4f00c0786e2d",
+      "sha256": "e7c0648d32d55322e0165e0bd82647fabf789e2133cd8f9a37aa525e6d386406",
       "type": "text/html; charset=utf-8"
     },
     {
@@ -328,8 +328,8 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "js/11-world-map.js?v=8da3b6455bd5",
-      "sha256": "8da3b6455bd5665e84d545fdd6f58ac397e2acdbdd8374a47bf37b7e75c3ddd0",
+      "url": "js/11-world-map.js?v=6a845f1de63b",
+      "sha256": "6a845f1de63b2e25c082e633a7b0f5b9d7ba5f139ad16edf531a31065132ec2d",
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -558,13 +558,13 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
-      "url": "merged/medieval-frame.css?v=d5cad514c6ac",
-      "sha256": "d5cad514c6ac5d1aef50d62d6d08e645bb07437b838ed6b2dbe29cd80d70cbc2",
+      "url": "merged/medieval-frame.css?v=1ffe4976994a",
+      "sha256": "1ffe4976994a6cf3825c79da42097bd41461ac483f0979314df8a802c94aa798",
       "type": "text/css; charset=utf-8"
     },
     {
-      "url": "merged/mobile-finish.css?v=ad30ee32c642",
-      "sha256": "ad30ee32c642ffc24869e0fb79c60ee1a0f2814ec860e29c908ef327a641118b",
+      "url": "merged/mobile-finish.css?v=674f463e14a2",
+      "sha256": "674f463e14a27a2d4f7b07ec4093fd52a77b285624f2e5531e44ee4810e9f05f",
       "type": "text/css; charset=utf-8"
     },
     {
@@ -788,6 +788,11 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "url": "packs/p-a901cfda133c.js?v=a901cfda133c",
+      "sha256": "a901cfda133cde2ed1b740e7710c0f38941ea7ceb319f0f6f30f75868c1d789c",
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "url": "packs/p-aa2eb4f98c3f.js?v=aa2eb4f98c3f",
       "sha256": "aa2eb4f98c3fe277bd4d25beb1de315fba4b481b643bb92e9234fc82cee643e1",
       "type": "text/javascript; charset=utf-8"
@@ -805,11 +810,6 @@
     {
       "url": "packs/p-b393f7373da5.js?v=b393f7373da5",
       "sha256": "b393f7373da52639597f04b61cfb5549a96556c1a892330171ac7dcefe891816",
-      "type": "text/javascript; charset=utf-8"
-    },
-    {
-      "url": "packs/p-b511070d1535.js?v=b511070d1535",
-      "sha256": "b511070d153581857cc991a33dabbb7d8c7b6128a92da7d2ea55e603f0e40ccf",
       "type": "text/javascript; charset=utf-8"
     },
     {

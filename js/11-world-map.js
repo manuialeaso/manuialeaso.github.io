@@ -1082,7 +1082,7 @@ function renderBianAttr(el) {
                 : `<button class="btn py-1 px-2 text-xs font-bold shrink-0 bg-slate-700 border-slate-600 text-slate-500 cursor-not-allowed" disabled title="缺少 ${c.n}">${c.n.slice(0, 2)}強化 (0)</button>`;
         }).join('') : '';
         return `<div class="flex flex-col gap-1 bg-slate-800/60 border border-slate-600 rounded p-2 text-sm">
-            <span class="truncate"><b class="text-amber-300">${sl.n}</b>：${name}｜${curTxt}</span>
+            <span style="overflow-wrap:anywhere"><b class="text-amber-300">${sl.n}</b>：${name}｜${curTxt}</span>
             <div class="flex items-center gap-1 flex-wrap">${btns}</div>
         </div>`;
     }).join('');
