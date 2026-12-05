@@ -85,7 +85,7 @@
         if (out.some(function (x) { return x && x.v === e.v; })) return;   // 上游自己補了就讓路，不出現兩筆
         out.push({ v: e.v, t: e.t });
       });
-      return out;
+      return out.filter(function (x) { return !x || x.v !== 'twisted_spacetime'; });   // 12-05 Ping：扭亂時空不能追蹤，選單不列
     };
     console.log('[AFK-trackmaps] hooks OK — 追蹤選單補上 ' + (FIXED_MAPS.length + hiddenMaps().length) + ' 張圖。');
   }

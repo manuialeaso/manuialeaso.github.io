@@ -184,7 +184,8 @@
     if (!mob) return false;
     var t = tk();
     act = { id: b.id, map: mapState.current, born: t, summonAt: t + 150, quakeAt: t + 300, regenAt: t + 100, shieldAt: t + 200, shieldKind: 0, rootAt: t + 250, ambushAt: t + 250, stealAt: t + 600, poisonAt: t + 100, invulnAt: t + 300, curseAt: t + 200, layers: 0, stolen: 0, revived: false, enraged: false };
-    if (rf) { var pool = ALL_MECH.filter(function (k) { return b.mech.indexOf(k) < 0; }); act.extra = pool[Math.floor(Math.random() * pool.length)]; mob.n = mob.n + '（裂縫）'; }
+    if (rf) { var pool = ALL_MECH.filter(function (k) { return b.mech.indexOf(k) < 0; }); act.extra = pool[Math.floor(Math.random() * pool.length)]; mob.n = mob.n + '（裂縫）';
+      try { if (typeof MOB_DROPS !== 'undefined' && MOB_DROPS[b.n]) MOB_DROPS[mob.n] = MOB_DROPS[b.n]; } catch (e) {} }   // 12-05：裂縫版改了名字，掉落表沿用本體（裂縫規則照樣只留遺物等），否則牠的遺物在次元裂縫永遠掉不出來
     stat(b.id).met++;
     try { if (typeof vfxBossEntrance === 'function' && !S().ff) vfxBossEntrance(mob); } catch (e) {}
     try { if (!S().ff) renderMobs(); } catch (e) {}
